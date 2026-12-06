@@ -156,4 +156,5 @@ function tick(){const t=$('#time');if(!running()){t.textContent='';return}const 
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 let z=0;$('#zm').onclick=()=>{z=(z+1)%3;document.documentElement.style.fontSize=[18,22,26][z]+'px'};
 setInterval(tick,1000);if(S.start&&!S.end&&Date.now()>=S.start+DUR){S.end=S.start+DUR;save()}go(running()||S.end?'test':'theory');
-</script></body></html>
+</script><script src="../pu-kit.js" data-id="MPC5FArDsPzf7ba3eB1vmR"></script>
+</body></html>

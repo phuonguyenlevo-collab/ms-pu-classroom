@@ -143,4 +143,5 @@ function tick(){const t=$('#time');if(!running()){t.textContent='';return}const 
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 const zoom=d=>{G.zoom=Math.min(210,Math.max(100,G.zoom+d));document.documentElement.style.fontSize=(16*G.zoom/100)+'px';$('#zv').textContent=G.zoom+'%';save()};$('#zu').onclick=()=>zoom(10);$('#zd').onclick=()=>zoom(-10);zoom(0);
 setInterval(tick,1000);go(running()?'test':'home');
-</script></body></html>
+</script><script src="../pu-kit.js" data-id="J2fAe3y9xYVeiNPfBXEHum"></script>
+</body></html>

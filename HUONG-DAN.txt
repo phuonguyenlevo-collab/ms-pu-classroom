@@ -1,16 +1,38 @@
-HUONG DAN DUA WEB LEN GITHUB PAGES (khong can code)
+HƯỚNG DẪN · Ms.Uyên (Pu) Classroom
+===================================
 
-1. Vao github.com, dang nhap (hoac tao tai khoan mien phi).
-2. Bam dau "+" goc tren ben phai -> New repository.
-   Dat ten, vi du: ms-pu-classroom. Chon Public. Bam Create repository.
-3. Trong trang repo moi, bam "uploading an existing file".
-4. Giai nen file zip tren may, mo thu muc ra, KEO THA TAT CA ben trong
-   (index.html, thu muc bai, file .nojekyll) vao trang GitHub.
-   Bam Commit changes.
-5. Vao Settings -> Pages. Muc "Branch" chon main, thu muc / (root). Bam Save.
-6. Doi 1-2 phut, link web se hien o dau trang Pages, dang:
-   https://TEN-TAI-KHOAN.github.io/ms-pu-classroom/
-   Gui link nay cho hoc sinh. Them #khoi-8 vao cuoi link de mo thang Khoi 8.
+A. CẬP NHẬT WEB LÊN GITHUB (làm mỗi lần có bản mới)
+1. Giải nén file zip.
+2. Vào github.com/phuonguyenlevo-collab/ms-pu-classroom → nút "+" → Upload files.
+3. Mở thư mục đã giải nén, Ctrl + A chọn hết, kéo thả vào GitHub
+   (gồm index.html, config.js, lessons.js, pu-kit.js, thư mục bai, thư mục google-sheet).
+4. Bấm Commit changes, đợi 1–2 phút rồi tải lại web.
 
-THEM BAI MOI SAU NAY: nho Claude cap nhat, roi upload lai file index.html
-va file bai moi vao thu muc bai.
+B. NỐI GOOGLE SHEET ĐỂ XEM KẾT QUẢ HỌC SINH (làm 1 lần)
+1. Vào sheets.google.com → tạo bảng tính trống, đặt tên "Kết quả Ms.Pu Classroom".
+2. Trên thanh menu: Tiện ích mở rộng → Apps Script.
+3. Xoá hết chữ có sẵn, dán toàn bộ nội dung file google-sheet/Code.gs vào.
+   Đổi mật khẩu ở dòng  const MAT_KHAU = '2026';  nếu muốn. Bấm biểu tượng Lưu.
+4. Bấm nút xanh "Triển khai" (Deploy) → "Tùy chọn triển khai mới" (New deployment).
+   - Bấm bánh răng cạnh "Chọn loại" → chọn "Ứng dụng web" (Web app).
+   - "Thực thi với tư cách" (Execute as): Tôi (Me).
+   - "Ai có quyền truy cập" (Who has access): Bất kỳ ai (Anyone).
+   - Bấm "Triển khai", cho phép quyền truy cập bằng tài khoản Google của chị
+     (nếu hiện "Google chưa xác minh ứng dụng" → Nâng cao → Đi tới ... (không an toàn) → Cho phép).
+5. Copy "URL ứng dụng web" (dạng https://script.google.com/macros/s/..../exec).
+6. Mở file config.js trên GitHub → bấm hình cây bút để sửa → dán link vào giữa hai dấu nháy:
+      scriptUrl:'https://script.google.com/macros/s/..../exec',
+   Bấm Commit changes.
+Xong! Từ giờ mỗi lần học sinh vào bài hoặc nộp bài, Sheet sẽ có thêm 1 dòng.
+
+C. CHẾ ĐỘ GIÁO VIÊN TRÊN WEB
+- Bấm nút "Giáo viên" góc trên → nhập mật khẩu (MAT_KHAU ở bước B3).
+- "Sửa tên & phân loại": đổi tên bài, mô tả, khối, môn, loại, thứ tự, ẩn bài → bấm "Lưu thay đổi".
+- "Kết quả học sinh": xem ai đã vào bài, số lần vào, số lần nộp, điểm cao nhất, lần gần nhất.
+- Toàn bộ dữ liệu gốc nằm trong Google Sheet, chị có thể mở Sheet để lọc, sắp xếp, tải về Excel.
+
+D. TRONG MỖI BÀI
+- Vào bài: học sinh nhập tên (hoặc bỏ trống → gọi là "Cục Dàng").
+- Cô dạy cả lớp trên máy chiếu: bấm "Giáo viên: cả lớp cùng làm" → nhập danh sách lớp (thêm bớt thoải mái,
+  lớp 1 em thì ghi 1 tên).
+- Thanh công cụ góc dưới trái: Đồng hồ · Gọi tên (chế độ cả lớp) · Bảng ghi chú · Nộp bài · Trang chủ.

@@ -398,5 +398,6 @@ function rs(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize
 function burst(n){const c=['#F28C38','#6B43D6','#1E9E57','#FFC93C','#FF7EB6','#22A495'];for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.6,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*7+4,c:pick(c),a:Math.random()*6,l:120+Math.random()*60});if(!running){running=true;loop()}}
 function loop(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.15;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});parts=parts.filter(p=>p.l>0&&p.y<innerHeight+20);if(parts.length)requestAnimationFrame(loop);else{running=false;cx.clearRect(0,0,cv.width,cv.height)}}
 </script>
+<script src="../pu-kit.js" data-id="DTZMFMM9ar47pa9AAWW28q"></script>
 </body>
 </html>

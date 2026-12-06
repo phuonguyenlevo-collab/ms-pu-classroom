@@ -613,5 +613,6 @@ function loop(){ cx.clearRect(0,0,cv.width,cv.height);
   parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.a+=.15;p.life--; cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore();});
   parts=parts.filter(p=>p.life>0&&p.y<innerHeight+20); if(parts.length) requestAnimationFrame(loop); else cx.clearRect(0,0,cv.width,cv.height); }
 </script>
+<script src="../pu-kit.js" data-id="QaBREHkLGsMLmwxWdpVfM9"></script>
 </body>
 </html>
