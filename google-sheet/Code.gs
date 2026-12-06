@@ -12,8 +12,19 @@ const SHEET_BAI = 'Danh sách bài';
 const COT_KQ = ['Thời gian', 'Tên học sinh', 'Mã bài', 'Tên bài', 'Khối', 'Hoạt động', 'Chế độ', 'Điểm đúng', 'Tổng câu', 'Số phút'];
 const COT_BAI = ['Mã bài', 'Khối', 'Môn', 'Loại', 'Tên bài', 'Mô tả', 'Ẩn', 'Thứ tự', 'Đường dẫn'];
 
+function ss_() {
+  // Mở từ Google Sheet thì dùng chính Sheet đó; nếu không, tự tạo 1 Sheet tên "Kết quả Ms.Pu Classroom" trong Drive.
+  let ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (ss) return ss;
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('SHEET_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  ss = SpreadsheetApp.create('Kết quả Ms.Pu Classroom');
+  props.setProperty('SHEET_ID', ss.getId());
+  return ss;
+}
 function sheet_(name, header) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = ss_();
   let sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
@@ -69,4 +80,12 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// Chạy hàm này 1 lần (chọn "taoSheet" rồi bấm ▷ Chạy) để cấp quyền và tạo sẵn bảng.
+// Xem link Google Sheet ở "Nhật ký thực thi".
+function taoSheet() {
+  sheet_(SHEET_KQ, COT_KQ);
+  sheet_(SHEET_BAI, COT_BAI);
+  Logger.log('Google Sheet kết quả: ' + ss_().getUrl());
 }
