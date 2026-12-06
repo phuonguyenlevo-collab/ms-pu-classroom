@@ -1,0 +1,460 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Minh Quân · Unit 4 Neighbourhood</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&family=Andika:wght@400;700&display=swap">
+<style>
+/* Layout: sticky toolbar over a column of real A4 sheets; the sheets are paper and keep one look in every theme. */
+:root{
+  --bg:#efe7e0; --ui:#fffaf6; --ui-fg:#3a2a1f; --ui-mute:#7d6858; --ui-line:#e2d2c4; --accent:#C55A11; --accent-fg:#ffffff;
+  /* paper (fixed: the printed sheet looks the same in both themes) */
+  --p-bg:#ffffff; --p-ink:#2b2118; --p-mute:#7a6a5e; --p-bar:#C55A11; --p-head:#ED7D31; --p-band:#FDF0E6; --p-bank:#FCE4D0; --p-text:#9C4A0E; --p-line:#e9cfb8; --p-trace:#d8c7b8; --p-noun:#2f6f8f; --p-noun-bg:#e3f0f6;
+  --f-display:"Baloo 2","Lexend",system-ui,sans-serif;
+  --f-body:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-hand:"Andika","Lexend",system-ui,sans-serif;
+  --f-emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1d1814;--ui:#2a221c;--ui-fg:#f3e8df;--ui-mute:#b9a493;--ui-line:#43372e;--accent:#f08a4b;--accent-fg:#1d1814;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1814;--ui:#2a221c;--ui-fg:#f3e8df;--ui-mute:#b9a493;--ui-line:#43372e;--accent:#f08a4b;--accent-fg:#1d1814;color-scheme:dark}
+body{background:var(--bg);color:var(--ui-fg);font-family:var(--f-body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ui)}
+
+/* toolbar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ui);border-bottom:1px solid var(--ui-line);
+  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tabs{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:10px}
+.tab{font:600 14px var(--f-body);border:0;background:transparent;color:var(--ui-mute);padding:8px 14px;border-radius:7px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ui);color:var(--ui-fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 14px var(--f-body);border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.status{width:100%;font-size:13px;color:var(--ui-mute);min-height:1em;max-width:900px;margin:0 auto}
+.wrap{padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
+.sheets{width:794px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+
+/* ---------- A4 PAPER ---------- */
+.page{width:794px;height:1123px;background:var(--p-bg);color:var(--p-ink);box-shadow:0 2px 14px rgba(60,30,10,.18);
+  padding:38px 48px 30px;display:flex;flex-direction:column;font-family:var(--f-body);font-size:17px;line-height:1.45;position:relative;overflow:hidden}
+.page::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--p-bar)}
+.pg-head{display:flex;justify-content:space-between;font-size:12px;color:var(--p-mute);border-bottom:2px solid var(--p-bank);padding-bottom:6px;margin-bottom:12px;letter-spacing:.02em}
+.pg-head b{color:var(--p-text)}
+.pg-body{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:7px}
+.pg-body>*{flex:none}
+.pg-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--p-mute);border-top:1px solid var(--p-line);padding-top:6px;margin-top:8px}
+.emo{font-family:var(--f-emoji);line-height:1}
+
+.banner{background:var(--p-bar);color:#fff;border-radius:14px;padding:16px 22px 14px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.banner h1{margin:0;font:800 40px/1 var(--f-display);letter-spacing:.01em}
+.banner p{margin:4px 0 0;font-size:15px;opacity:.95}
+.banner .unit{font:800 64px/0.9 var(--f-display);background:#fff;color:var(--p-bar);border-radius:50%;width:92px;height:92px;display:grid;place-items:center;flex:none}
+.info{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--p-head);border-radius:10px;overflow:hidden}
+.info div{padding:7px 12px;border-right:1px solid var(--p-line);border-bottom:1px solid var(--p-line);font-size:15px}
+.info div:nth-child(3n){border-right:0}
+.info div:nth-last-child(-n+3){border-bottom:0}
+.info span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--p-text);font-weight:600}
+.info b{font-size:17px}
+
+.part{background:var(--p-bar);color:#fff;font:700 21px/1.2 var(--f-display);padding:7px 16px 5px;border-radius:8px;margin-top:10px;display:flex;gap:12px;align-items:baseline}
+.part small{font:500 15px var(--f-body);opacity:.92}
+.ex{display:flex;gap:10px;align-items:baseline;margin-top:10px;border-bottom:2px solid var(--p-bank);padding-bottom:4px}
+.ex-n{flex:none;background:var(--p-head);color:#fff;font:700 15px var(--f-body);padding:2px 10px;border-radius:20px}
+.ex-t{flex:1;font-weight:600;color:var(--p-text);font-size:17px}
+.ex-t i{display:block;font-style:normal;font-weight:400;color:var(--p-mute);font-size:14px}
+.pts{flex:none;font-weight:600;color:var(--p-mute);font-size:15px;white-space:nowrap}
+
+.bank{background:var(--p-bank);border:2px dashed var(--p-head);border-radius:10px;padding:8px 14px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font-weight:600;font-size:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.card{border:2px solid var(--p-line);border-radius:12px;padding:8px 8px 10px;text-align:center;position:relative}
+.card .emo{font-size:44px;display:block;margin:4px 0 6px}
+.card .no{position:absolute;left:8px;top:6px;font-weight:700;color:var(--p-text)}
+.wl{border-bottom:2px solid var(--p-ink);height:26px;margin:0 6px}
+
+.tiles{display:inline-flex;gap:3px;vertical-align:middle}
+.tl{width:27px;height:33px;border:1.5px solid var(--p-line);border-radius:5px;display:grid;place-items:center;font:600 21px var(--f-hand);background:#fff}
+.tl.b{border:2px solid var(--p-head);background:var(--p-band)}
+.tl.sp{border:0;width:10px}
+.lt{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;background:var(--p-band)}
+.lt .emo{font-size:30px}
+.lt .hint{font-size:13px;color:var(--p-mute)}
+
+.mrow{display:grid;grid-template-columns:34px 1fr 70px 34px 1fr;align-items:center;padding:5px 8px;border-radius:8px;font-size:18px}
+.mrow:nth-child(odd){background:var(--p-band)}
+.mrow .k{font-weight:700;color:var(--p-text)}
+.mrow .bl{border-bottom:2px solid var(--p-ink);height:22px;margin:0 12px}
+.mrow small{color:var(--p-mute);font-size:13px}
+
+.pic{display:flex;gap:12px;align-items:center;border:2px solid var(--p-line);border-radius:12px;padding:8px 12px}
+.pic .emo{font-size:30px;letter-spacing:2px;flex:none;min-width:96px;text-align:center}
+.pic .s{font-size:17px}
+.opt{display:inline-block;border:1.5px solid var(--p-head);border-radius:20px;padding:0 11px;margin:2px 2px;font-weight:600;background:#fff}
+
+.panel{border:2px solid var(--p-bar);background:var(--p-band);border-radius:12px;padding:10px 16px;font-size:16px}
+.panel h3{margin:0 0 4px;font:700 19px var(--f-display);color:var(--p-text)}
+.panel p{margin:3px 0}
+.chip{display:inline-block;font:700 12px var(--f-body);padding:1px 8px;border-radius:10px;letter-spacing:.04em;vertical-align:2px}
+.chip.n{background:var(--p-noun-bg);color:var(--p-noun);border:1.5px solid var(--p-noun)}
+.chip.adj{background:var(--p-head);color:#fff;border:1.5px solid var(--p-head)}
+.hl{background:var(--p-bank);border-radius:4px;padding:0 4px;font-weight:700;color:var(--p-text)}
+.hn{background:var(--p-noun-bg);border-radius:4px;padding:0 4px;font-weight:700;color:var(--p-noun)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.two>div{background:#fff;border-radius:10px;padding:8px 12px;border:1.5px solid var(--p-line)}
+.two b.big{font:700 18px var(--f-display);color:var(--p-bar)}
+
+.wtab{display:grid;grid-template-columns:52px 1.25fr 60px 1.3fr 1.6fr;align-items:center;font-size:16px}
+.wtab>div{padding:5px 8px;border-bottom:1px solid var(--p-line)}
+.wtab.h>div{background:var(--p-head);color:#fff;font-weight:600;font-size:14px;border:0}
+.wtab .emo{font-size:24px;text-align:center}
+.wtab .w{font-weight:700;font-size:18px}
+.wtab .ipa{color:var(--p-mute);font-size:15px}
+.wtab.alt>div{background:var(--p-band)}
+.wtab.grp>div{grid-column:1/-1;background:var(--p-bank);color:var(--p-text);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+
+.nrow{display:flex;align-items:center;gap:8px;border:2px solid var(--p-line);border-radius:10px;padding:8px 10px;font-weight:600;font-size:18px;justify-content:space-between}
+.box{width:56px;height:30px;border:2px solid var(--p-head);border-radius:6px;display:inline-block;flex:none}
+
+.t8{display:grid;grid-template-columns:1fr 128px 128px;align-items:center;font-size:17px}
+.t8>div{padding:6px 10px;border-bottom:1px solid var(--p-line)}
+.t8.h>div{background:var(--p-head);color:#fff;font-weight:600;font-size:14px;text-align:center;border:0}
+.t8.h>div:first-child{text-align:left}
+.t8 .c{text-align:center}
+.sq{display:inline-block;width:22px;height:22px;border:2px solid var(--p-head);border-radius:4px;vertical-align:middle;text-align:center;line-height:18px;font-weight:700;color:var(--p-bar)}
+.t8.ex8>div{background:var(--p-band);font-style:italic}
+
+.ab{display:flex;gap:14px;align-items:center;padding:6px 10px;border-radius:10px;font-size:17px}
+.ab:nth-child(odd){background:var(--p-band)}
+.ab .k{font-weight:700;color:var(--p-text);width:22px}
+.ab .o{flex:1;display:flex;align-items:center;gap:8px}
+
+.ord{padding:6px 10px}
+.ord .wt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wtile{border:2px solid var(--p-head);background:var(--p-band);border-radius:8px;padding:1px 10px;font-weight:600;font-size:17px}
+.line{display:flex;align-items:flex-end;gap:8px;margin-top:8px;font-size:15px;color:var(--p-mute)}
+.line::after{content:"";flex:1;border-bottom:2px dotted var(--p-mute);height:1px;margin-bottom:5px}
+
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rule{border:2px solid var(--p-head);border-radius:12px;overflow:hidden}
+.rule h4{margin:0;background:var(--p-head);color:#fff;font:700 16px var(--f-body);padding:5px 10px}
+.rule h4 small{display:block;font-weight:400;font-size:12px;opacity:.95}
+.rule div{padding:6px 10px;font-size:17px}
+.rule div p{margin:7px 0;display:flex;gap:6px;align-items:flex-end;white-space:nowrap}
+.rule div p span{flex:1;border-bottom:2px solid var(--p-ink);height:18px}
+
+.cmp{display:flex;gap:12px;align-items:center;border:2px solid var(--p-line);border-radius:12px;padding:7px 12px}
+.cmp .pair{display:flex;align-items:center;gap:6px;flex:none;min-width:190px;justify-content:center;font-size:13px;color:var(--p-mute)}
+.cmp .pair .emo{font-size:28px}
+.cmp .pair i{font-style:normal;font-weight:700;color:var(--p-text);font-size:14px}
+.blank{display:inline-block;min-width:150px;border-bottom:2px solid var(--p-ink);height:20px;vertical-align:-3px}
+
+.cp{border:2px solid var(--p-line);border-radius:12px;overflow:hidden}
+.cp-h{display:flex;align-items:center;gap:10px;background:var(--p-band);padding:5px 12px}
+.cp-h .emo{font-size:24px}
+.cp-w{font-size:20px}
+.cp-h .ipa{color:var(--p-mute);font-size:14px}
+.cp-h .vn{font-weight:600;color:var(--p-text);font-size:15px}
+.cp-h .trace{margin-left:auto;font:400 30px/1 var(--f-hand);color:var(--p-trace);letter-spacing:.06em}
+.cp-g{display:grid;gap:0;padding:2px 8px 8px}
+.cp-g.c5{grid-template-columns:repeat(5,1fr)}
+.cp-g.c4{grid-template-columns:repeat(4,1fr)}
+.cell{height:42px;border-bottom:2px solid var(--p-ink);margin:0 5px;position:relative}
+.cell::before{content:"";position:absolute;left:0;right:0;top:55%;border-top:1px dashed var(--p-line)}
+.cell i{position:absolute;left:0;top:2px;font-style:normal;font-size:10px;color:var(--p-head);font-weight:700}
+.intro{font-size:15px;color:var(--p-mute)}
+.comment{border:2px solid var(--p-head);border-radius:12px;padding:10px 14px;display:grid;gap:14px}
+.comment .line{margin:0}
+
+/* answer key */
+.qa{background:var(--p-bank);border-radius:8px;padding:5px 12px;font-size:15px}
+.qa b{color:var(--p-bar)}
+.kt{display:grid;grid-template-columns:44px 170px 1fr;font-size:14.5px;align-items:center}
+.kt>div{padding:4px 8px;border-bottom:1px solid var(--p-line)}
+.kt.h>div{background:var(--p-head);color:#fff;font-weight:600;border:0}
+.kt.alt>div{background:var(--p-band)}
+.kt .a{font-weight:700;color:var(--p-text)}
+.kt .n{text-align:center;font-weight:700}
+
+#measure{position:absolute;left:-9999px;top:0}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-ws" aria-selected="true">Đề bài</button>
+      <button class="tab" role="tab" id="tab-ak" aria-selected="false">Đáp án</button>
+    </div>
+    <div class="acts">
+      <button class="btn" id="btn-pdf">Tải PDF</button>
+      <button class="btn ghost" id="btn-img">Tải ảnh PNG (.zip)</button>
+    </div>
+  </div>
+  <div class="status" id="status" aria-live="polite"></div>
+</div>
+<div class="wrap"><div class="sheets" id="sheets"><div class="sheets-ws" id="ws"></div><div class="sheets-ak" id="ak" hidden></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+/* ================= CONTENT ================= */
+const PLACES=[['⛲','square','/skweə(r)/','quảng trường'],['🖼️','art gallery','/ˈɑːt ˌɡæləri/','phòng trưng bày nghệ thuật'],['⛪','cathedral','/kəˈθiːdrəl/','nhà thờ lớn'],['🛕','temple','/ˈtempl/','đền, chùa'],['🚉','railway station','/ˈreɪlweɪ ˌsteɪʃn/','ga tàu hoả'],['🌳','park','/pɑːk/','công viên'],['🎬','cinema','/ˈsɪnəmə/','rạp chiếu phim'],['🏦','bank','/bæŋk/','ngân hàng']];
+const ADJS=[['📢','noisy','/ˈnɔɪzi/','ồn ào'],['🤫','quiet','/ˈkwaɪət/','yên tĩnh'],['👥','crowded','/ˈkraʊdɪd/','đông đúc'],['🕊️','peaceful','/ˈpiːsfl/','thanh bình, yên bình'],['🚦','busy','/ˈbɪzi/','nhộn nhịp, bận rộn'],['🥱','boring','/ˈbɔːrɪŋ/','nhàm chán'],['🏙️','modern','/ˈmɒdn/','hiện đại'],['🌸','beautiful','/ˈbjuːtɪfl/','đẹp'],['🎢','exciting','/ɪkˈsaɪtɪŋ/','thú vị, sôi động'],['💰','expensive','/ɪkˈspensɪv/','đắt'],['🏷️','cheap','/tʃiːp/','rẻ'],['🧼','clean','/kliːn/','sạch sẽ'],['😊','friendly','/ˈfrendli/','thân thiện'],['🏪','convenient','/kənˈviːniənt/','tiện lợi']];
+
+const EX1=[['🎬','cinema'],['🏦','bank'],['⛪','cathedral'],['🚉','railway station'],['🌳','park'],['🖼️','art gallery'],['🛕','temple'],['⛲','square']];
+const EX1_BANK=['park','temple','cinema','square','bank','art gallery','railway station','cathedral'];
+const EX2=[['🎬','c_nema','cinema','i','rạp chiếu phim'],['🏦','ba_k','bank','n','ngân hàng'],['🌳','pa_k','park','r','công viên'],['🛕','te_ple','temple','m','đền, chùa'],['⛲','squ_re','square','a','quảng trường'],['⛪','cath_dral','cathedral','e','nhà thờ lớn']];
+const EX3L=['noisy','quiet','crowded','peaceful','busy','boring','modern','beautiful','expensive','cheap'];
+const EX3R=['đẹp','rẻ','ồn ào','nhàm chán','đông đúc','hiện đại','yên tĩnh','đắt','thanh bình','nhộn nhịp, bận rộn'];
+const EX3A=['c','g','e','i','j','d','f','a','h','b'];
+const EX4L=[['noisy',''],['expensive',''],['boring',''],['modern',''],['clean',''],['big','to, lớn']];
+const EX4R=[['exciting',''],['old','cũ'],['quiet',''],['small','nhỏ'],['cheap',''],['dirty','bẩn']];
+const EX4A=['c','e','a','b','f','d'];
+const EX5=[['📢','n_isy','noisy','o','ồn ào'],['🤫','qu_et','quiet','i','yên tĩnh'],['🚦','b_sy','busy','u','nhộn nhịp'],['🏷️','ch_ap','cheap','e','rẻ'],['🧼','cl_an','clean','e','sạch sẽ'],['😊','frie_dly','friendly','n','thân thiện'],['🏙️','mod_rn','modern','e','hiện đại'],['🌸','beauti_ul','beautiful','f','đẹp']];
+const EX6=[['🚗🚌🛵','The street is','noisy','quiet',0,'Nhiều xe cộ, tiếng còi → noisy (ồn ào).'],
+ ['🌾🏡🐄','The village is','busy','peaceful',1,'Cánh đồng, nhà, con bò → peaceful (thanh bình).'],
+ ['👜💰💰','The bag is','cheap','expensive',1,'Nhiều túi tiền → expensive (đắt).'],
+ ['📺🥱😴','The TV show is','boring','exciting',0,'Ngáp, ngủ gật → boring (nhàm chán).'],
+ ['🎡🎢🎉','The fun fair is','exciting','boring',0,'Đu quay, tàu lượn, tiệc vui → exciting (thú vị).'],
+ ['😊👋🤝','The people are','crowded','friendly',1,'Cười, vẫy tay, bắt tay → friendly (thân thiện).'],
+ ['🧹✨🛏️','The room is','clean','noisy',0,'Chổi quét, sáng bóng → clean (sạch sẽ).'],
+ ['🏙️🏢🚄','The city is','modern','quiet',0,'Nhà cao tầng, tàu nhanh → modern (hiện đại).']];
+const EX7=[['park','N'],['quiet','ADJ'],['cinema','N'],['busy','ADJ'],['temple','N'],['modern','ADJ'],['street','N'],['cheap','ADJ'],['bank','N'],['friendly','ADJ']];
+const EX8=[['The park is beautiful.','beautiful',1],['It is a quiet street.','quiet',2],['My neighbourhood is noisy.','noisy',1],['Hoi An has friendly people.','friendly',2],['The cinema is modern.','modern',1],['There is a cheap café here.','cheap',2],['The streets are crowded.','crowded',1],['I like peaceful villages.','peaceful',2]];
+const EX9=[['a street noisy','a noisy street','B','Tính từ đứng TRƯỚC danh từ: a noisy street.'],
+ ['The park is quiet.','The park quiet is.','A','Tính từ đứng SAU to be (is): The park is quiet.'],
+ ['a modern cinema','a cinema modern','A','adj + noun: a modern cinema.'],
+ ['The food cheap is.','The food is cheap.','B','be + adj: The food is cheap.'],
+ ['beautiful a temple','a beautiful temple','B','a + adj + noun: a beautiful temple.'],
+ ['The people are friendly.','The people friendly are.','A','be + adj: The people are friendly.']];
+const EX10=[[['is','noisy','The street'],'The street is noisy.','be + adj'],[['park','a','beautiful'],'a beautiful park','a + adj + noun'],[['quiet','My village','is'],'My village is quiet.','be + adj'],[['cinema','modern','a'],'a modern cinema','a + adj + noun'],[['friendly','are','The people'],'The people are friendly.','be + adj (people → are)'],[['café','a','cheap'],'a cheap café','a + adj + noun']];
+const EX11={er:[['tall','taller'],['cheap','cheaper'],['old','older'],['clean','cleaner'],['small','smaller']],sp:[['big','bigger','gấp đôi g'],['hot','hotter','gấp đôi t'],['noisy','noisier','y → ier'],['busy','busier','y → ier']],more:[['expensive','more expensive'],['beautiful','more beautiful'],['exciting','more exciting']]};
+const EX12=[['The city is','noisier','more noisy','than the village.',0,'noisy → y thành i + er = noisier.'],
+ ['My house is','more big','bigger','than your house.',1,'big ngắn → gấp đôi g + er = bigger.'],
+ ['The cinema is','more expensive','expensiver','than the park.',0,'expensive dài → more expensive.'],
+ ['Ha Noi is','busier','busyer','than Hoi An.',0,'busy → y thành i + er = busier.'],
+ ['The village is','more peaceful','peacefuller','than the city.',0,'peaceful dài → more peaceful.'],
+ ['A bike is','more cheap','cheaper','than a car.',1,'cheap ngắn → cheaper.']];
+const EX13=[['🐘','🐭','The elephant is','than the mouse.','big','bigger','big → gấp đôi g → bigger.'],
+ ['🚗','🚲','The car is','than the bike.','expensive','more expensive','Tính từ dài → more expensive.'],
+ ['🏙️','🏡','The city is','than the village.','noisy','noisier','noisy → noisier (y → ier).'],
+ ['👴','👦','My grandfather is','than me.','old','older','old + er = older.'],
+ ['☀️|38°C','⛅|25°C','Today is','than yesterday.','hot','hotter','hot → gấp đôi t → hotter.'],
+ ['🌸🌸🌸','🌱','Park A is','than Park B.','beautiful','more beautiful','Tính từ dài → more beautiful.']];
+
+/* ================= HELPERS ================= */
+const B=(html,kn=false)=>({html,kn});
+const ex=(n,t,vi,p)=>B(`<div class="ex"><span class="ex-n">Bài ${n}</span><span class="ex-t">${t}<i>${vi}</i></span>${p?`<span class="pts">____ / ${p}</span>`:''}</div>`,true);
+const part=(l,t,vi)=>B(`<div class="part">${l} · ${t}<small>${vi}</small></div>`,true);
+const tiles=s=>`<span class="tiles">${[...s].map(c=>c==='_'?'<span class="tl b"></span>':c===' '?'<span class="tl sp"></span>':`<span class="tl">${c}</span>`).join('')}</span>`;
+const chip=p=>`<span class="chip ${p==='N'?'n':'adj'}">${p}</span>`;
+const L='abcdefghij';
+const side=s=>{const [em,lab]=s.split('|');return `<span><span class="emo">${em}</span>${lab?` <b style="color:var(--p-ink);font-size:15px">${lab}</b>`:''}</span>`;};
+
+/* ================= WORKSHEET ================= */
+function worksheet(){
+  const b=[];
+  b.push(B(`<div class="banner"><div><h1>My Neighbourhood</h1><p>Tiếng Anh 6 · Global Success · Vocabulary &amp; Grammar Practice</p></div><div class="unit">4</div></div>`));
+  b.push(B(`<div class="info"><div><span>Student</span><b>Minh Quân</b></div><div><span>Class</span><b>Lớp 6</b></div><div><span>Teacher</span><b>Phương Uyên</b></div><div><span>Date</span><b>____ / ____ / 2026</b></div><div><span>Unit</span><b>4 · My Neighbourhood</b></div><div><span>Score</span><b>________ / 100</b></div></div>`));
+
+  // Word list
+  b.push(B(`<div class="ex"><span class="ex-n">Từ vựng</span><span class="ex-t">My words · Từ vựng cần nhớ<i>Đọc to mỗi từ 3 lần trước khi làm bài. ${chip('N')} = danh từ (noun) · ${chip('ADJ')} = tính từ (adjective)</i></span></div>`,true));
+  b.push(B(`<div class="wtab h"><div></div><div>Word</div><div>Loại</div><div>Phiên âm</div><div>Nghĩa</div></div>`,true));
+  b.push(B(`<div class="wtab grp"><div>Places · Nơi chốn</div></div>`,true));
+  PLACES.forEach((w,i)=>b.push(B(`<div class="wtab${i%2?' alt':''}"><div class="emo">${w[0]}</div><div class="w">${w[1]}</div><div>${chip('N')}</div><div class="ipa">${w[2]}</div><div>${w[3]}</div></div>`)));
+  b.push(B(`<div class="wtab grp"><div>Adjectives · Tính từ miêu tả nơi chốn</div></div>`,true));
+  ADJS.forEach((w,i)=>b.push(B(`<div class="wtab${i%2?' alt':''}"><div class="emo">${w[0]}</div><div class="w">${w[1]}</div><div>${chip('ADJ')}</div><div class="ipa">${w[2]}</div><div>${w[3]}</div></div>`)));
+
+  // PART A
+  b.push(part('PART A','PLACES','Nơi chốn trong khu phố'));
+  b.push(ex(1,'Look and write the word from the box.','Nhìn hình, chọn từ trong khung và viết vào chỗ trống.',8));
+  b.push(B(`<div class="bank">${EX1_BANK.map(w=>`<span>${w}</span>`).join('')}</div>`,true));
+  for(let r=0;r<2;r++) b.push(B(`<div class="grid4">${EX1.slice(r*4,r*4+4).map((e,k)=>`<div class="card"><span class="no">${r*4+k+1}</span><span class="emo">${e[0]}</span><div class="wl"></div></div>`).join('')}</div>`));
+  b.push(ex(2,'Look and write the missing letter.','Nhìn hình, điền chữ cái còn thiếu.',6));
+  for(let r=0;r<3;r++) b.push(B(`<div class="grid2">${EX2.slice(r*2,r*2+2).map((e,k)=>`<div class="lt"><b>${r*2+k+1}.</b><span class="emo">${e[0]}</span><div>${tiles(e[1])}<div class="hint">${e[4]}</div></div></div>`).join('')}</div>`));
+
+  // PART B
+  b.push(part('PART B','ADJECTIVES','Tính từ miêu tả nơi chốn'));
+  b.push(ex(3,'Match the words with the meanings.','Nối từ tiếng Anh với nghĩa tiếng Việt. Viết chữ cái (a, b, c…) vào chỗ trống.',10));
+  EX3L.forEach((w,i)=>b.push(B(`<div class="mrow"><span class="k">${i+1}.</span><span><b>${w}</b></span><span class="bl"></span><span class="k">${L[i]}.</span><span>${EX3R[i]}</span></div>`)));
+  b.push(ex(4,'Match the opposites.','Nối các từ có nghĩa trái ngược nhau. Ví dụ: hot ↔ cold (nóng ↔ lạnh).',6));
+  EX4L.forEach((w,i)=>b.push(B(`<div class="mrow"><span class="k">${i+1}.</span><span><b>${w[0]}</b> ${w[1]?`<small>(${w[1]})</small>`:''}</span><span class="bl"></span><span class="k">${L[i]}.</span><span><b>${EX4R[i][0]}</b> ${EX4R[i][1]?`<small>(${EX4R[i][1]})</small>`:''}</span></div>`)));
+  b.push(ex(5,'Write the missing letter.','Điền chữ cái còn thiếu để được tính từ đúng.',8));
+  for(let r=0;r<4;r++) b.push(B(`<div class="grid2">${EX5.slice(r*2,r*2+2).map((e,k)=>`<div class="lt"><b>${r*2+k+1}.</b><span class="emo">${e[0]}</span><div>${tiles(e[1])}<div class="hint">${e[4]}</div></div></div>`).join('')}</div>`));
+  b.push(ex(6,'Look and circle the correct word.','Nhìn hình và khoanh tròn từ đúng.',8));
+  for(let r=0;r<4;r++) b.push(B(`<div class="grid2">${EX6.slice(r*2,r*2+2).map((e,k)=>`<div class="pic"><span class="emo">${e[0]}</span><span class="s"><b>${r*2+k+1}.</b> ${e[1]}<br><span class="opt">${e[2]}</span> / <span class="opt">${e[3]}</span></span></div>`).join('')}</div>`));
+
+  // PART C
+  b.push(part('PART C','WORD FORM','Danh từ hay tính từ?'));
+  b.push(B(`<div class="panel"><h3>Danh từ ${chip('N')} và tính từ ${chip('ADJ')}</h3>
+   <p>${chip('N')} <b>Danh từ</b> = tên của người, vật, nơi chốn: <span class="hn">park</span> <span class="hn">street</span> <span class="hn">people</span> <span class="hn">cinema</span></p>
+   <p>${chip('ADJ')} <b>Tính từ</b> = từ miêu tả (như thế nào?): <span class="hl">noisy</span> <span class="hl">quiet</span> <span class="hl">beautiful</span> <span class="hl">cheap</span></p>
+   <div class="two"><div><b class="big">① be + adj</b><br>Tính từ đứng <b>sau</b> am / is / are<br>The street <b>is</b> <span class="hl">noisy</span>.</div><div><b class="big">② adj + noun</b><br>Tính từ đứng <b>trước</b> danh từ<br>a <span class="hl">noisy</span> <span class="hn">street</span></div></div></div>`,true));
+  b.push(ex(7,'Is it a noun (N) or an adjective (ADJ)? Write N or ADJ.','Từ này là danh từ (N) hay tính từ (ADJ)? Viết N hoặc ADJ vào ô.',10));
+  for(let r=0;r<2;r++) b.push(B(`<div class="grid5">${EX7.slice(r*5,r*5+5).map((e,k)=>`<div class="nrow"><span>${r*5+k+1}. ${e[0]}</span><span class="box"></span></div>`).join('')}</div>`));
+  b.push(ex(8,'Underline the adjective. Then tick ① or ②.','Gạch chân tính từ. Sau đó đánh dấu ✓ vào ① (be + adj) hoặc ② (adj + noun).',8));
+  b.push(B(`<div class="t8 h"><div>Sentence</div><div>① be + adj</div><div>② adj + noun</div></div>`,true));
+  b.push(B(`<div class="t8 ex8"><div>Ex: The street is <u>noisy</u>.</div><div class="c"><span class="sq">✓</span></div><div class="c"><span class="sq"></span></div></div>`,true));
+  EX8.forEach((e,i)=>b.push(B(`<div class="t8"><div><b>${i+1}.</b> ${e[0]}</div><div class="c"><span class="sq"></span></div><div class="c"><span class="sq"></span></div></div>`)));
+  b.push(ex(9,'Which one is correct? Tick A or B.','Câu / cụm từ nào đúng? Đánh dấu ✓ vào A hoặc B.',6));
+  EX9.forEach((e,i)=>b.push(B(`<div class="ab"><span class="k">${i+1}.</span><span class="o"><span class="sq"></span> <b>A</b>&nbsp; ${e[0]}</span><span class="o"><span class="sq"></span> <b>B</b>&nbsp; ${e[1]}</span></div>`)));
+  b.push(ex(10,'Put the words in order.','Sắp xếp các từ thành cụm từ hoặc câu đúng.',6));
+  EX10.forEach((e,i)=>b.push(B(`<div class="ord"><div class="wt"><b>${i+1}.</b>${e[0].map(w=>`<span class="wtile">${w}</span>`).join('')}</div><div class="line">✎</div></div>`)));
+
+  // PART D
+  b.push(part('PART D','GRAMMAR','So sánh hơn của tính từ'));
+  b.push(B(`<div class="panel"><h3>Comparative adjectives · So sánh hơn</h3>
+   <p>Dùng để so sánh <b>2</b> người / vật / nơi chốn. Luôn có <b>than</b> (hơn).</p>
+   <div class="two"><div><b class="big">Tính từ ngắn + er + than</b><br>tall → tall<b>er</b> · cheap → cheap<b>er</b><br><small>big → bi<b>gg</b>er · hot → ho<b>tt</b>er · noisy → nois<b>ier</b></small><br>Tom is <span class="hl">taller than</span> Mary.</div><div><b class="big">more + tính từ dài + than</b><br>expensive → <b>more</b> expensive<br>beautiful → <b>more</b> beautiful<br>A house in the city is <span class="hl">more expensive than</span> a house in the countryside.</div></div></div>`,true));
+  b.push(ex(11,'Write the comparative.','Viết dạng so sánh hơn theo quy tắc ở mỗi khung.',12));
+  let n=0;
+  const rp=a=>a.map(e=>`<p><b>${++n}.</b> ${e[0]} → <span></span></p>`).join('');
+  b.push(B(`<div class="rules"><div class="rule"><h4>+ er<small>tính từ ngắn</small></h4><div>${rp(EX11.er)}</div></div><div class="rule"><h4>Đặc biệt<small>gấp đôi phụ âm / y → ier</small></h4><div>${rp(EX11.sp)}</div></div><div class="rule"><h4>more + adj<small>tính từ dài</small></h4><div>${rp(EX11.more)}</div></div></div>`));
+  b.push(ex(12,'Circle the correct word.','Khoanh tròn từ đúng.',6));
+  EX12.forEach((e,i)=>b.push(B(`<div class="ab"><span class="k">${i+1}.</span><span>${e[0]} <span class="opt">${e[1]}</span> / <span class="opt">${e[2]}</span> ${e[3]}</span></div>`)));
+  b.push(ex(13,'Look and write. Use the word in brackets.','Nhìn hình và viết dạng so sánh hơn của từ trong ngoặc.',6));
+  EX13.forEach((e,i)=>b.push(B(`<div class="cmp"><span class="pair">${side(e[0])}<i>vs</i>${side(e[1])}</span><span><b>${i+1}.</b> ${e[2]} <span class="blank"></span> ${e[3]} <b style="color:var(--p-text)">(${e[4]})</b></span></div>`)));
+
+  // PART E
+  b.push(part('PART E','COPY THE WORDS','Luyện chép từ vựng'));
+  b.push(B(`<div class="intro">Từ chỉ nơi chốn chép <b>8 lần</b>, tính từ chép <b>20 lần</b>, viết lần lượt vào các ô đánh số. Vừa viết vừa đọc to từ và nghĩa của từ. Nhìn chữ mờ bên phải để viết đúng chính tả. Viết xong ô cuối cùng thì che từ lại và tự viết thêm 1 lần.</div>`,true));
+  const cp=(w,p,times)=>{const cols=times===8?4:(w[1].length<=6?5:4);let cells='';for(let k=1;k<=times;k++)cells+=`<div class="cell"><i>${k}</i></div>`;
+    return B(`<div class="cp"><div class="cp-h"><span class="emo">${w[0]}</span><b class="cp-w">${w[1]}</b>${chip(p)}<span class="ipa">${w[2]}</span><span class="vn">${w[3]}</span><span class="trace">${w[1]}</span></div><div class="cp-g c${cols}">${cells}</div></div>`);};
+  PLACES.forEach(w=>b.push(cp(w,'N',8)));
+  ADJS.forEach(w=>b.push(cp(w,'ADJ',20)));
+  b.push(B(`<div class="comment"><div class="line"><b style="color:var(--p-text)">Teacher's comment · Nhận xét của giáo viên:</b></div><div class="line"></div><div class="line"><b style="color:var(--p-text)">Parent's signature · Chữ ký phụ huynh:</b></div></div>`));
+  return b;
+}
+
+/* ================= ANSWER KEY ================= */
+function answerKey(){
+  const b=[];
+  const kt=(rows)=>{b.push(B(`<div class="kt h"><div>Câu</div><div>Đáp án</div><div>Giải thích</div></div>`,true));rows.forEach((r,i)=>b.push(B(`<div class="kt${i%2?' alt':''}"><div class="n">${i+1}</div><div class="a">${r[0]}</div><div>${r[1]}</div></div>`)));};
+  const head=(n,t,quick)=>{b.push(ex(n,t,'',0));b.push(B(`<div class="qa"><b>Đáp án nhanh:</b> ${quick}</div>`,true));};
+  b.push(B(`<div class="banner"><div><h1>Answer Key</h1><p>Unit 4 · My Neighbourhood · Đáp án chi tiết dành cho giáo viên</p></div><div class="unit">4</div></div>`));
+  b.push(B(`<div class="info"><div><span>Student</span><b>Minh Quân</b></div><div><span>Class</span><b>Lớp 6</b></div><div><span>Teacher</span><b>Phương Uyên</b></div><div><span>Thang điểm</span><b>1 ý đúng = 1 điểm</b></div><div><span>Tổng</span><b>100 điểm</b></div><div><span>Part E</span><b>Không tính điểm</b></div></div>`));
+  b.push(part('PART A','PLACES','Nơi chốn'));
+  head(1,'Look and write the word from the box.',EX1.map((e,i)=>`${i+1}. ${e[1]}`).join(' · '));
+  kt(EX1.map(e=>[e[1],`Hình <span class="emo">${e[0]}</span> = <b>${e[1]}</b> (${PLACES.find(p=>p[1]===e[1])[3]}).`]));
+  head(2,'Write the missing letter.',EX2.map((e,i)=>`${i+1}. ${e[3]}`).join(' · '));
+  kt(EX2.map(e=>[`${e[3]} → ${e[2]}`,`Từ đúng là <b>${e[2]}</b> (${e[4]}), thiếu chữ “${e[3]}”.`]));
+  b.push(part('PART B','ADJECTIVES','Tính từ'));
+  head(3,'Match the words with the meanings.',EX3A.map((a,i)=>`${i+1}-${a}`).join(' · '));
+  kt(EX3L.map((w,i)=>[`${i+1} – ${EX3A[i]}`,`<b>${w}</b> = ${EX3R[L.indexOf(EX3A[i])]}.`]));
+  head(4,'Match the opposites.',EX4A.map((a,i)=>`${i+1}-${a}`).join(' · '));
+  const vn={noisy:'ồn ào',quiet:'yên tĩnh',expensive:'đắt',cheap:'rẻ',boring:'nhàm chán',exciting:'thú vị',modern:'hiện đại',old:'cũ',clean:'sạch',dirty:'bẩn',big:'to',small:'nhỏ'};
+  kt(EX4L.map((w,i)=>{const r=EX4R[L.indexOf(EX4A[i])][0];return[`${i+1} – ${EX4A[i]}`,`<b>${w[0]}</b> (${vn[w[0]]}) ↔ <b>${r}</b> (${vn[r]}).`];}));
+  head(5,'Write the missing letter.',EX5.map((e,i)=>`${i+1}. ${e[3]}`).join(' · '));
+  kt(EX5.map(e=>[`${e[3]} → ${e[2]}`,`Từ đúng là <b>${e[2]}</b> (${e[4]}), thiếu chữ “${e[3]}”.`]));
+  head(6,'Look and circle the correct word.',EX6.map((e,i)=>`${i+1}. ${e[2+e[4]]}`).join(' · '));
+  kt(EX6.map(e=>[e[2+e[4]],e[5]]));
+  b.push(part('PART C','WORD FORM','Danh từ hay tính từ?'));
+  head(7,'Noun (N) or adjective (ADJ)?',EX7.map((e,i)=>`${i+1}. ${e[1]}`).join(' · '));
+  kt(EX7.map(e=>[`${e[0]} → ${e[1]}`,e[1]==='N'?`<b>${e[0]}</b> là tên một nơi / vật → danh từ.`:`<b>${e[0]}</b> dùng để miêu tả (như thế nào?) → tính từ.`]));
+  head(8,'Underline the adjective. Tick ① or ②.',EX8.map((e,i)=>`${i+1}. ${e[1]} ${e[2]===1?'①':'②'}`).join(' · '));
+  kt(EX8.map(e=>{const nn=e[0].split(' ');const idx=nn.findIndex(x=>x.replace(/[.]/g,'')===e[1]);const nxt=(nn[idx+1]||'').replace('.','');return[`${e[1]} · ${e[2]===1?'①':'②'}`,e[2]===1?`<b>${e[1]}</b> đứng sau <b>${nn[idx-1]}</b> (to be) → ① be + adj.`:`<b>${e[1]}</b> đứng trước danh từ <b>${nxt}</b> → ② adj + noun.`];}));
+  head(9,'Which one is correct?',EX9.map((e,i)=>`${i+1}. ${e[2]}`).join(' · '));
+  kt(EX9.map(e=>[`${e[2]}: ${e[e[2]==='A'?0:1]}`,e[3]]));
+  head(10,'Put the words in order.','Xem bảng bên dưới');
+  kt(EX10.map(e=>[e[1],`Cấu trúc: ${e[2]}.`]));
+  b.push(part('PART D','GRAMMAR','So sánh hơn'));
+  const all11=[...EX11.er.map(e=>[e[1],`${e[0]} là tính từ ngắn → thêm <b>-er</b>.`]),...EX11.sp.map(e=>[e[1],`${e[0]} → ${e[1]}: <b>${e[2]}</b>.`]),...EX11.more.map(e=>[e[1],`${e[0]} là tính từ dài → thêm <b>more</b> phía trước.`])];
+  head(11,'Write the comparative.',all11.map((e,i)=>`${i+1}. ${e[0]}`).join(' · '));
+  kt(all11);
+  head(12,'Circle the correct word.',EX12.map((e,i)=>`${i+1}. ${e[1+e[4]]}`).join(' · '));
+  kt(EX12.map(e=>[e[1+e[4]],e[5]]));
+  head(13,'Look and write.',EX13.map((e,i)=>`${i+1}. ${e[5]}`).join(' · '));
+  kt(EX13.map(e=>[e[5],`${e[6]} → ${e[2]} <b>${e[5]}</b> ${e[3]}`]));
+  b.push(B(`<div class="panel"><h3>Part E · Chép từ</h3><p>Không tính điểm. Kiểm tra: chép <b>đủ số lần</b> (nơi chốn 8 lần, tính từ 20 lần), đúng chính tả, chữ rõ ràng. Gợi ý: cuối buổi đọc nghĩa tiếng Việt để con nói lại từ tiếng Anh (5–6 từ ngẫu nhiên).</p></div>`));
+  return b;
+}
+
+/* ================= PAGINATION ================= */
+const TOTAL={ws:0,ak:0};
+function newPage(host,first,label){
+  const p=document.createElement('div');p.className='page';
+  p.innerHTML=`${first?'':`<div class="pg-head"><span><b>Unit 4 · My Neighbourhood</b> · ${label}</span><span>Minh Quân · Lớp 6</span></div>`}<div class="pg-body"></div><div class="pg-foot"><span>Giáo viên Phương Uyên · Tiếng Anh 6</span><span class="pn"></span></div>`;
+  host.appendChild(p);return p.querySelector('.pg-body');
+}
+function paginate(host,blocks,label){
+  host.innerHTML='';
+  let body=newPage(host,true,label);
+  const over=()=>body.scrollHeight>body.clientHeight+1;
+  for(const bl of blocks){
+    const t=document.createElement('template');t.innerHTML=bl.html.trim();const el=t.content.firstElementChild;el.dataset.kn=bl.kn?'1':'';
+    body.appendChild(el);
+    if(over()&&body.children.length>1){
+      el.remove();
+      const carry=[];
+      while(body.lastElementChild&&body.lastElementChild.dataset.kn==='1'&&body.children.length>1){carry.unshift(body.lastElementChild);body.lastElementChild.remove();}
+      body=newPage(host,false,label);
+      carry.forEach(c=>body.appendChild(c));body.appendChild(el);
+    }
+  }
+  const pages=host.querySelectorAll('.page');
+  pages.forEach((p,i)=>p.querySelector('.pn').textContent=`Trang ${i+1} / ${pages.length}`);
+}
+
+/* ================= VIEW ================= */
+const sheets=document.getElementById('sheets'),ws=document.getElementById('ws'),ak=document.getElementById('ak'),statusEl=document.getElementById('status');
+let view='ws';
+function fit(){const avail=Math.min(document.documentElement.clientWidth-32,900);const z=Math.min(1,avail/794);sheets.style.zoom=z;}
+function setView(v){view=v;ws.hidden=v!=='ws';ak.hidden=v!=='ak';
+  document.getElementById('tab-ws').setAttribute('aria-selected',v==='ws');document.getElementById('tab-ak').setAttribute('aria-selected',v==='ak');
+  try{localStorage.setItem('u4view',v)}catch(e){}
+  statusEl.textContent='';}
+document.getElementById('tab-ws').onclick=()=>setView('ws');
+document.getElementById('tab-ak').onclick=()=>setView('ak');
+window.addEventListener('resize',fit);
+
+function build(){
+  sheets.style.zoom=1;
+  ak.hidden=false;ws.hidden=false;
+  paginate(ws,worksheet(),'Đề bài');
+  paginate(ak,answerKey(),'Đáp án');
+  let v='ws';try{v=localStorage.getItem('u4view')||'ws'}catch(e){}
+  setView(v);fit();
+}
+build();
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(build);
+
+/* ================= EXPORT ================= */
+let dl=null;
+(async()=>{try{dl=window.claude?.use?await window.claude.use('downloads'):null}catch(e){dl=null}})();
+const names={ws:'Unit4_MyNeighbourhood_MinhQuan_DeBai',ak:'Unit4_MyNeighbourhood_MinhQuan_DapAn'};
+async function capture(){
+  const host=view==='ws'?ws:ak;const pages=[...host.querySelectorAll('.page')];
+  const z=sheets.style.zoom;sheets.style.zoom=1;const y=window.scrollY;
+  const out=[];
+  try{for(let i=0;i<pages.length;i++){statusEl.textContent=`Đang dựng trang ${i+1} / ${pages.length}…`;
+      out.push(await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',scrollX:-window.scrollX,scrollY:-window.scrollY,logging:false}));}}
+  finally{sheets.style.zoom=z;window.scrollTo(0,y);}
+  return out;
+}
+async function save(filename,data){
+  if(!dl){statusEl.textContent='Không tải được file ở chế độ xem này. Hãy mở trang trên claude.ai rồi bấm lại.';return;}
+  try{await dl.save({filename,data});statusEl.textContent='Đã tải xong: '+filename;}
+  catch(e){statusEl.textContent=e&&e.code==='declined'?'Đã huỷ tải file.':'Không tải được file ('+(e&&e.code||'lỗi')+'). Vui lòng thử lại.';}
+}
+function busy(on){document.getElementById('btn-pdf').disabled=on;document.getElementById('btn-img').disabled=on;}
+document.getElementById('btn-pdf').onclick=async()=>{
+  if(!window.html2canvas||!window.jspdf){statusEl.textContent='Thư viện xuất file chưa tải xong, đợi vài giây rồi bấm lại.';return;}
+  busy(true);try{const cs=await capture();const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+    cs.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.93),'JPEG',0,0,210,297);});
+    statusEl.textContent='Đang tạo PDF…';await save(names[view]+'.pdf',pdf.output('blob'));}
+  catch(e){statusEl.textContent='Có lỗi khi tạo PDF. Vui lòng thử lại.';}finally{busy(false);}
+};
+document.getElementById('btn-img').onclick=async()=>{
+  if(!window.html2canvas||!window.JSZip){statusEl.textContent='Thư viện xuất file chưa tải xong, đợi vài giây rồi bấm lại.';return;}
+  busy(true);try{const cs=await capture();const zip=new JSZip();
+    for(let i=0;i<cs.length;i++){const blob=await new Promise(r=>cs[i].toBlob(r,'image/png'));zip.file(`${names[view]}_trang${String(i+1).padStart(2,'0')}.png`,blob);}
+    statusEl.textContent='Đang nén ảnh…';await save(names[view]+'_PNG.zip',await zip.generateAsync({type:'blob'}));}
+  catch(e){statusEl.textContent='Có lỗi khi tạo ảnh. Vui lòng thử lại.';}finally{busy(false);}
+};
+</script>
+
+</body></html>

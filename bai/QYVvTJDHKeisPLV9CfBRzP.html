@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebraic Sequences – Lesson 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --o:#F28C38; --o2:#FDBA74; --o3:#FFE8D1; --o4:#FFF6EC; --deep:#B4500F;
+  --ink:#2A2522; --mute:#6B625B; --line:#F3D9BF; --ok:#1F9D55; --okbg:#E6F6EC; --bad:#D9363E; --badbg:#FDECEC;
+  --blue:#2F6FB3; --bluebg:#EAF2FB;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Lexend',system-ui,sans-serif;font-size:19px;line-height:1.6;color:var(--ink);background:var(--o4)}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.2;margin:0}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:18px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:3px solid var(--o2);box-shadow:0 2px 10px rgba(180,80,15,.08)}
+.top-in{max-width:1000px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--deep);font-size:22px}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--o3);border-radius:999px;padding:5px 6px 5px 16px;font-weight:600}
+.who button{border:0;background:#fff;color:var(--deep);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:600}
+.prog{font-size:15px;color:var(--mute)}
+.nav{max-width:1000px;margin:0 auto;padding:0 18px 10px;display:flex;gap:8px;overflow-x:auto}
+.nav a{flex:none;text-decoration:none;color:var(--deep);background:var(--o4);border:1.5px solid var(--line);border-radius:999px;padding:4px 13px;font-size:15px;font-weight:500}
+.nav a:hover{background:var(--o3)}
+
+main{max-width:1000px;margin:0 auto;padding:24px 18px 80px}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#FFB067,#F28C38);color:#fff;border-radius:26px;padding:34px 34px 30px;position:relative;overflow:hidden}
+.hero h1{font-size:46px}
+.hero .sub{font-size:20px;opacity:.95}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.25);border-radius:999px;padding:3px 14px;font-size:15px;margin-bottom:10px;font-weight:600}
+.hero svg{position:absolute;right:-10px;bottom:-10px;opacity:.25}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:22px}
+.goal{background:rgba(255,255,255,.18);border-radius:16px;padding:12px 14px;font-size:16px}
+.goal b{display:block;font-size:22px;font-family:'Baloo 2',sans-serif}
+
+/* section */
+section.sec{margin-top:40px}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.num{flex:none;width:52px;height:52px;border-radius:16px;background:var(--o);color:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:28px;display:grid;place-items:center}
+.sec-h h2{font-size:32px;color:var(--deep)}
+.sec-h .vi{font-size:16px;color:var(--mute);font-family:'Lexend';font-weight:400}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:24px 26px}
+.card + .card{margin-top:16px}
+.theory p{margin:.4em 0 .8em}
+.tip{background:var(--bluebg);border-left:6px solid var(--blue);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:17px}
+.tip b{color:var(--blue)}
+.key{background:var(--o3);border-radius:14px;padding:14px 18px;margin:14px 0;font-weight:500}
+.big{font-size:26px;font-weight:700;font-family:'Baloo 2',sans-serif}
+.formula{display:inline-block;background:#fff;border:2.5px dashed var(--o);border-radius:14px;padding:6px 20px;font-size:28px;font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--deep)}
+
+/* vocab underline */
+.v{text-decoration:underline;text-decoration-color:var(--o);text-decoration-thickness:3px;text-underline-offset:4px;cursor:pointer;font-weight:600;color:var(--deep);border-radius:4px}
+.v:hover{background:var(--o3)}
+#pop{position:fixed;z-index:60;display:none;background:#fff;border:2.5px solid var(--o);border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:14px 16px;width:300px;max-width:calc(100vw - 20px)}
+#pop .pw{font-family:'Baloo 2',sans-serif;font-size:26px;font-weight:800;color:var(--deep);line-height:1.1}
+#pop .pi{color:var(--mute);font-size:16px}
+#pop .pv{font-size:19px;margin:6px 0 10px;font-weight:600}
+#pop .pt{font-size:13px;background:var(--o3);color:var(--deep);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.sbtn{border:0;background:var(--o);color:#fff;border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600;margin-right:6px}
+.sbtn.alt{background:var(--o3);color:var(--deep)}
+
+/* sequence chips */
+.seq{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;margin:16px 0}
+.chip{display:flex;flex-direction:column;align-items:center}
+.chip .n{min-width:60px;height:60px;padding:0 10px;border-radius:16px;background:var(--o3);border:2.5px solid var(--o2);display:grid;place-items:center;font-family:'Baloo 2',sans-serif;font-size:28px;font-weight:800}
+.chip .l{font-size:14px;color:var(--mute);margin-top:4px}
+.arr{font-size:15px;font-weight:700;color:var(--blue);align-self:center;padding:0 2px;margin-bottom:18px}
+.dots{font-size:30px;font-weight:800;align-self:center;margin-bottom:18px;color:var(--deep)}
+
+/* vocab cards */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.vc{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;min-height:150px;transition:.2s;position:relative}
+.vc:hover{border-color:var(--o);transform:translateY(-2px)}
+.vc .w{padding-right:28px;font-family:'Baloo 2',sans-serif;font-size:24px;font-weight:800;color:var(--deep);line-height:1.1}
+.vc .ipa{font-size:15px;color:var(--mute)}
+.vc .def{font-size:15px;margin-top:8px}
+.vc .vn{display:none;font-weight:700;color:var(--ok);margin-top:8px;font-size:18px}
+.vc.open .vn{display:block}
+.vc .sp{position:absolute;top:12px;right:12px;font-size:20px}
+
+/* special sequences */
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.sp-c{border-radius:16px;padding:14px;text-align:center;border:2px solid var(--line);background:var(--o4)}
+.sp-c .t{font-weight:700;color:var(--deep)}
+.sp-c .s{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:700}
+.sp-c .h{font-size:14px;color:var(--mute)}
+
+/* steps */
+.steps{display:grid;gap:10px;margin:14px 0}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--o4);border-radius:14px;padding:12px 16px}
+.step .sn{flex:none;background:var(--deep);color:#fff;border-radius:10px;font-weight:700;padding:2px 10px;font-size:15px;margin-top:3px}
+.step .res{margin-left:auto;font-family:'Baloo 2',sans-serif;font-size:26px;font-weight:800;color:var(--o);white-space:nowrap}
+
+table.tb{border-collapse:collapse;margin:14px 0;font-size:18px}
+table.tb td,table.tb th{border:2px solid var(--o2);padding:6px 16px;text-align:center}
+table.tb th{background:var(--o3);color:var(--deep)}
+
+/* practice */
+.practice{margin-top:18px;background:#fff;border:3px solid var(--o);border-radius:22px;overflow:hidden}
+.p-h{background:var(--o);color:#fff;padding:12px 22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.p-h h3{font-size:24px}
+.p-h .ins{font-size:15px;opacity:.95;width:100%}
+.p-h .best{margin-left:auto;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:600}
+.p-b{padding:18px 22px}
+.item{padding:14px 0;border-bottom:1.5px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.q{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.qn{flex:none;width:32px;height:32px;border-radius:50%;background:var(--o3);color:var(--deep);font-weight:700;display:grid;place-items:center;font-size:16px}
+.qt{flex:1;min-width:200px}
+input.ans{width:120px;padding:5px 10px;border:2.5px solid var(--o2);border-radius:10px;background:var(--o4);text-align:center;margin:3px 2px;font-weight:600;color:var(--ink)}
+input.ans.w{width:170px}
+input.ans:focus,select:focus,textarea:focus{outline:none;border-color:var(--o);background:#fff}
+.ok{border-color:var(--ok)!important;background:var(--okbg)!important}
+.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0 42px}
+.opt{border:2.5px solid var(--line);background:#fff;border-radius:14px;padding:8px 16px;font-weight:500;color:var(--ink);text-align:left}
+.opt .lt{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--o3);color:var(--deep);font-weight:700;margin-right:8px;font-size:15px}
+.opt.sel{border-color:var(--o);background:var(--o3)}
+.opt.ok .lt{background:var(--ok);color:#fff}.opt.bad .lt{background:var(--bad);color:#fff}
+.bank{background:var(--o4);border-radius:14px;padding:10px 16px;margin:6px 0 10px 42px;font-size:17px}
+.bank div{padding:3px 0}
+.bank b{color:var(--deep);margin-right:6px}
+.mrow{display:flex;align-items:center;gap:10px;margin:8px 0 8px 42px;flex-wrap:wrap}
+.mrow .ml{min-width:240px;font-weight:600}
+select.ms{padding:5px 10px;border:2.5px solid var(--o2);border-radius:10px;background:var(--o4);font-weight:700;min-width:80px}
+textarea.wr{width:calc(100% - 42px);margin:8px 0 0 42px;min-height:80px;border:2.5px solid var(--o2);border-radius:12px;padding:8px 12px;background:var(--o4)}
+.exp{display:none;margin:8px 0 0 42px;font-size:16px;border-radius:10px;padding:8px 12px;background:var(--bluebg);color:#1d3f66}
+.exp.show{display:block}
+.p-f{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 22px;background:var(--o4);border-top:2px solid var(--line)}
+.btn{border:0;border-radius:999px;padding:10px 22px;font-weight:700;background:var(--o);color:#fff;box-shadow:0 3px 0 var(--deep)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--deep)}
+.btn.ghost{background:#fff;color:var(--deep);box-shadow:0 3px 0 var(--line);border:2px solid var(--line)}
+.score{font-weight:700;font-size:20px}
+
+/* final */
+.final-hero{background:linear-gradient(135deg,#2F6FB3,#5B9BDB);color:#fff;border-radius:24px;padding:26px 30px}
+.final-hero h2{font-size:38px}
+.part{margin-top:20px}
+.part-h{font-family:'Baloo 2',sans-serif;font-size:24px;font-weight:800;color:var(--blue);margin:0 0 4px}
+.final .practice{border-color:var(--blue)}
+.final .p-h{background:var(--blue)}
+.result{display:none;margin-top:20px;background:#fff;border:3px solid var(--ok);border-radius:24px;padding:24px;text-align:center}
+.result .rs{font-family:'Baloo 2',sans-serif;font-size:56px;font-weight:800;color:var(--ok);line-height:1}
+.result .stars{font-size:38px}
+.hist{font-size:15px;color:var(--mute);margin-top:10px}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:100;background:rgba(60,30,10,.55);display:grid;place-items:center;padding:16px}
+.mbox{background:#fff;border-radius:28px;padding:30px;max-width:560px;width:100%;text-align:center}
+.mbox h2{font-size:34px;color:var(--deep)}
+.stu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.stu button{border:3px solid var(--line);background:var(--o4);border-radius:22px;padding:20px 10px;transition:.15s}
+.stu button:hover{border-color:var(--o);background:var(--o3);transform:translateY(-3px)}
+.stu .av{font-size:46px}
+.stu .nm{font-family:'Baloo 2',sans-serif;font-size:26px;font-weight:800;color:var(--deep)}
+.stu .ls{font-size:14px;color:var(--mute)}
+.hint-vocab{font-size:15px;color:var(--mute);margin-top:14px}
+#copyArea{display:none;width:100%;min-height:120px;margin-top:10px;font-size:14px}
+.end{margin-top:40px;text-align:center;color:var(--mute)}
+@media (max-width:600px){
+  body{font-size:17px}.hero h1{font-size:34px}.sec-h h2{font-size:26px}
+  .opts,.bank,.mrow,.exp{margin-left:0}textarea.wr{margin-left:0;width:100%}
+  .step{flex-wrap:wrap}.step .res{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<!-- STUDENT PICKER -->
+<div id="modal">
+  <div class="mbox">
+    <div style="font-size:44px">🧮</div>
+    <h2>Hello! Who is learning today?</h2>
+    <div style="color:var(--mute)">Chọn tên của em để bắt đầu bài học</div>
+    <div class="stu">
+      <button data-name="Gia Hân"><div class="av">🌸</div><div class="nm">Gia Hân</div><div class="ls" data-last="Gia Hân"></div></button>
+      <button data-name="Mỹ Hương"><div class="av">🌻</div><div class="nm">Mỹ Hương</div><div class="ls" data-last="Mỹ Hương"></div></button>
+    </div>
+    <div class="hint-vocab">💡 Từ mới được <span class="v" data-k="sequence">gạch chân</span> — nhấn vào để xem nghĩa và nghe phát âm.</div>
+  </div>
+</div>
+
+<div id="pop"><div><span class="pw"></span><span class="pt"></span></div><div class="pi"></div><div class="pv"></div>
+  <button class="sbtn" id="pSay">🔊 Listen</button><button class="sbtn alt" id="pSlow">🐢 Slow</button></div>
+
+<div class="top">
+  <div class="top-in">
+    <div class="logo">🧮 Algebraic Sequences</div>
+    <div class="prog" id="prog"></div>
+    <div class="who"><span id="whoName">—</span><button id="change">Đổi tên</button></div>
+  </div>
+  <nav class="nav">
+    <a href="#warm-up">1 Warm-up</a><a href="#vocabulary">2 Vocabulary</a><a href="#sequences">3 Sequences</a>
+    <a href="#special">4 Special sequences</a><a href="#arithmetic">5 Term-to-term rule</a><a href="#nth-term">6 The nth term</a>
+    <a href="#charts">7 Charts</a><a href="#formula">8 Formula</a><a href="#final-test">⭐ Final test</a>
+  </nav>
+</div>
+
+<main>
+<div class="hero">
+  <span class="tag">Maths in English · Lesson 10 · Pg. 214</span>
+  <h1>Algebraic Sequences</h1>
+  <div class="sub" id="greet">Dãy số đại số</div>
+  <div class="goals">
+    <div class="goal"><b>1</b>Describe simple number <span class="v" data-k="sequence">sequences</span>.</div>
+    <div class="goal"><b>2</b>Find <span class="v" data-k="term">terms</span> using the <span class="v" data-k="ttt">term-to-term rule</span> and the <span class="v" data-k="nth">nth term</span>.</div>
+    <div class="goal"><b>3</b>Recognise different types of sequences.</div>
+    <div class="goal"><b>4</b>Use <span class="v" data-k="linear">linear</span> <span class="v" data-k="expression">expressions</span> to describe the nth term.</div>
+  </div>
+  <svg width="220" height="160" viewBox="0 0 220 160"><g fill="#fff"><rect x="10" y="110" width="30" height="40" rx="6"/><rect x="55" y="80" width="30" height="70" rx="6"/><rect x="100" y="50" width="30" height="100" rx="6"/><rect x="145" y="20" width="30" height="130" rx="6"/></g></svg>
+</div>
+
+<!-- 1 WARM-UP -->
+<section class="sec" id="warm-up">
+  <div class="sec-h"><div class="num">1</div><div><h2>Warm-up: Powers &amp; Roots</h2><div class="vi">Khởi động: lũy thừa và căn</div></div></div>
+  <div class="card theory">
+    <p>A <span class="v" data-k="power">power</span> tells us to multiply a number by itself. A <span class="v" data-k="sqroot">square root</span> or <span class="v" data-k="cuberoot">cube root</span> takes us back.</p>
+    <div class="spec">
+      <div class="sp-c"><div class="t">squared</div><div class="s">9² = 9 × 9 = 81</div></div>
+      <div class="sp-c"><div class="t">cubed</div><div class="s">3³ = 3 × 3 × 3 = 27</div></div>
+      <div class="sp-c"><div class="t">square root</div><div class="s">√49 = 7</div><div class="h">because 7 × 7 = 49</div></div>
+      <div class="sp-c"><div class="t">cube root</div><div class="s">∛64 = 4</div><div class="h">because 4 × 4 × 4 = 64</div></div>
+    </div>
+    <div class="tip"><b>💡 Hiểu nhanh:</b> “squared” = mũ 2, “cubed” = mũ 3. Căn bậc hai là phép ngược của bình phương, căn bậc ba là phép ngược của lập phương.</div>
+  </div>
+  <div class="practice" data-ex="p1"></div>
+</section>
+
+<!-- 2 VOCAB -->
+<section class="sec" id="vocabulary">
+  <div class="sec-h"><div class="num">2</div><div><h2>Vocabulary</h2><div class="vi">Từ vựng mới – nhấn vào thẻ để xem nghĩa và nghe</div></div></div>
+  <div class="vgrid" id="vgrid"></div>
+  <div class="practice" data-ex="p2"></div>
+</section>
+
+<!-- 3 SEQUENCES -->
+<section class="sec" id="sequences">
+  <div class="sec-h"><div class="num">3</div><div><h2>Sequences &amp; Terms</h2><div class="vi">Dãy số và số hạng</div></div></div>
+  <div class="card theory">
+    <p><span class="v" data-k="sequence">Sequences</span> are lists of numbers which <span class="v" data-k="increase">increase</span> or <span class="v" data-k="decrease">decrease</span> in an ordered <span class="v" data-k="pattern">pattern</span>.</p>
+    <p>Each number in a sequence is called a <span class="v" data-k="term">term</span>.</p>
+    <div class="seq">
+      <div class="chip"><div class="n">2</div><div class="l">term 1</div></div><div class="arr">,</div>
+      <div class="chip"><div class="n">4</div><div class="l">term 2</div></div><div class="arr">,</div>
+      <div class="chip"><div class="n">6</div><div class="l">term 3</div></div><div class="arr">,</div>
+      <div class="chip"><div class="n">8</div><div class="l">term 4</div></div><div class="arr">,</div>
+      <div class="chip"><div class="n">10</div><div class="l">term 5</div></div>
+    </div>
+    <p>4 and 6 are <span class="v" data-k="consecutive">consecutive terms</span> – they are next to each other.</p>
+    <div class="spec">
+      <div class="sp-c"><div class="t"><span class="v" data-k="finite">Finite</span> sequence</div><div class="s">2, 4, 6, 8, 10</div><div class="h">The list ends.</div></div>
+      <div class="sp-c"><div class="t"><span class="v" data-k="infinite">Infinite</span> sequence</div><div class="s">2, 4, 6, 8, 10, …</div><div class="h">It continues forever. It ends with “…”</div></div>
+    </div>
+    <div class="tip"><b>💡 Hiểu nhanh:</b> Dãy có dấu “…” ở cuối là dãy <b>vô hạn</b> (infinite). Không có “…” là dãy <b>hữu hạn</b> (finite).</div>
+  </div>
+  <div class="practice" data-ex="p3"></div>
+</section>
+
+<!-- 4 SPECIAL -->
+<section class="sec" id="special">
+  <div class="sec-h"><div class="num">4</div><div><h2>Special Sequences</h2><div class="vi">Một số dãy số đặc biệt</div></div></div>
+  <div class="card theory">
+    <p>These are some common sequences. Learn their names!</p>
+    <div class="spec">
+      <div class="sp-c"><div class="t"><span class="v" data-k="even">Even numbers</span></div><div class="s">2, 4, 6, 8, 10, …</div><div class="h">+2 each time</div></div>
+      <div class="sp-c"><div class="t"><span class="v" data-k="odd">Odd numbers</span></div><div class="s">1, 3, 5, 7, 9, …</div><div class="h">+2 each time</div></div>
+      <div class="sp-c"><div class="t"><span class="v" data-k="square">Square numbers</span></div><div class="s">1, 4, 9, 16, 25, …</div><div class="h">1², 2², 3², 4², 5²</div></div>
+      <div class="sp-c"><div class="t"><span class="v" data-k="triangular">Triangular numbers</span></div><div class="s">1, 3, 6, 10, 15, …</div><div class="h">+2, +3, +4, +5 …</div></div>
+      <div class="sp-c"><div class="t"><span class="v" data-k="cube">Cube numbers</span></div><div class="s">1, 8, 27, 64, 125, …</div><div class="h">1³, 2³, 3³, 4³, 5³</div></div>
+    </div>
+    <svg viewBox="0 0 520 110" style="width:100%;max-width:520px;display:block;margin:6px auto" aria-label="Triangular numbers as dots">
+      <g fill="#F28C38">
+        <circle cx="30" cy="90" r="8"/>
+        <circle cx="110" cy="90" r="8"/><circle cx="130" cy="90" r="8"/><circle cx="120" cy="72" r="8"/>
+        <circle cx="210" cy="90" r="8"/><circle cx="230" cy="90" r="8"/><circle cx="250" cy="90" r="8"/><circle cx="220" cy="72" r="8"/><circle cx="240" cy="72" r="8"/><circle cx="230" cy="54" r="8"/>
+        <circle cx="340" cy="90" r="8"/><circle cx="360" cy="90" r="8"/><circle cx="380" cy="90" r="8"/><circle cx="400" cy="90" r="8"/><circle cx="350" cy="72" r="8"/><circle cx="370" cy="72" r="8"/><circle cx="390" cy="72" r="8"/><circle cx="360" cy="54" r="8"/><circle cx="380" cy="54" r="8"/><circle cx="370" cy="36" r="8"/>
+      </g>
+      <g font-family="Lexend" font-size="15" fill="#6B625B" text-anchor="middle"><text x="30" y="20">1</text><text x="120" y="20">3</text><text x="230" y="20">6</text><text x="370" y="20">10</text><text x="480" y="60">…</text></g>
+    </svg>
+    <div class="tip"><b>💡 Hiểu nhanh:</b> Số tam giác (triangular) là số chấm xếp được thành hình tam giác: mỗi lần cộng thêm 2, rồi 3, rồi 4, …</div>
+  </div>
+  <div class="practice" data-ex="p4"></div>
+</section>
+
+<!-- 5 ARITHMETIC -->
+<section class="sec" id="arithmetic">
+  <div class="sec-h"><div class="num">5</div><div><h2>Arithmetic Sequences &amp; the Term-to-Term Rule</h2><div class="vi">Dãy số cộng và quy tắc từ số hạng này sang số hạng sau</div></div></div>
+  <div class="card theory">
+    <p><span class="v" data-k="arithmetic">Arithmetic</span> (<span class="v" data-k="linear">linear</span>) sequences increase or decrease by the <b>same amount</b> each time.</p>
+    <p>Find the <span class="v" data-k="difference">difference</span> between <span class="v" data-k="consecutive">consecutive terms</span>. This is the <span class="v" data-k="ttt">term-to-term rule</span>.</p>
+    <div class="seq" id="seqA"></div>
+    <div class="key">Term-to-term rule: <b>+ 4</b> &nbsp;→ the next term is 28 + 4 = <b>32</b></div>
+    <div class="seq" id="seqB"></div>
+    <div class="key">Term-to-term rule: <b>− 4</b> &nbsp;(the sequence decreases)</div>
+    <div class="tip"><b>💡 Hiểu nhanh:</b> Lấy số sau trừ số trước. Kết quả dương → dãy tăng (+). Kết quả âm → dãy giảm (−).</div>
+  </div>
+  <div class="practice" data-ex="p5"></div>
+</section>
+
+<!-- 6 NTH TERM -->
+<section class="sec" id="nth-term">
+  <div class="sec-h"><div class="num">6</div><div><h2>The nth Term</h2><div class="vi">Số hạng tổng quát (số hạng thứ n)</div></div></div>
+  <div class="card theory">
+    <p>What if you need the <b>81st term</b>? Counting is too slow! We use the <span class="v" data-k="nth">nth term</span> – a rule that gives any term from its position <b>n</b>.</p>
+    <div class="seq" id="seqC"></div>
+    <div class="steps">
+      <div class="step"><span class="sn">Step 1</span><div>Find the term-to-term rule (the difference).</div><div class="res">4</div></div>
+      <div class="step"><span class="sn">Step 2</span><div>Write the letter <b>n</b> next to the difference.</div><div class="res">4n</div></div>
+      <div class="step"><span class="sn">Step 3</span><div>Find the <span class="v" data-k="zero">0th term</span> (go one step back: 8 − 4 = 4) and add it.</div><div class="res">4n + 4</div></div>
+    </div>
+    <p><b>Check:</b> n = 1 → 4 × 1 + 4 = 8 ✓ &nbsp; n = 2 → 4 × 2 + 4 = 12 ✓</p>
+    <div class="card" style="background:var(--o4)">
+      <div class="big">Find the 81st term</div>
+      <p><span class="v" data-k="substitute">Substitute</span> (swap) n for 81, then solve:</p>
+      <div class="formula">4 × 81 + 4 = 328</div>
+    </div>
+    <div class="tip"><b>💡 Hiểu nhanh:</b> nth term = (công sai) × n + (số hạng thứ 0). Số hạng thứ 0 = số hạng đầu − công sai. Muốn tìm số hạng thứ bao nhiêu thì thay n bằng số đó.</div>
+  </div>
+  <div class="practice" data-ex="p6"></div>
+</section>
+
+<!-- 7 CHARTS -->
+<section class="sec" id="charts">
+  <div class="sec-h"><div class="num">7</div><div><h2>Sequences in Charts</h2><div class="vi">Dãy số trong bảng và biểu đồ</div></div></div>
+  <div class="card theory">
+    <p>The nth term helps us <span class="v" data-k="predict">predict</span> values. The easiest way to read data from a graph is in a <span class="v" data-k="chart">chart</span>.</p>
+    <svg viewBox="0 0 380 230" style="width:100%;max-width:440px;display:block;margin:0 auto" aria-label="Plant height bar chart">
+      <g stroke="#F3D9BF" stroke-width="1.5"><line x1="50" y1="190" x2="370" y2="190"/><line x1="50" y1="130" x2="370" y2="130"/><line x1="50" y1="70" x2="370" y2="70"/></g>
+      <g font-family="Lexend" font-size="13" fill="#6B625B" text-anchor="end"><text x="42" y="194">0</text><text x="42" y="134">10</text><text x="42" y="74">20</text></g>
+      <g fill="#F28C38"><rect x="70" y="188" width="40" height="2" rx="2"/><rect x="130" y="160" width="40" height="30" rx="5"/><rect x="190" y="130" width="40" height="60" rx="5"/><rect x="250" y="100" width="40" height="90" rx="5"/><rect x="310" y="70" width="40" height="120" rx="5"/></g>
+      <g font-family="Lexend" font-size="13" fill="#2A2522" text-anchor="middle"><text x="90" y="210">Day 1</text><text x="150" y="210">Day 2</text><text x="210" y="210">Day 3</text><text x="270" y="210">Day 4</text><text x="330" y="210">Day 5</text></g>
+      <text x="210" y="24" font-family="Baloo 2" font-weight="800" font-size="18" fill="#B4500F" text-anchor="middle">Plant Height (in cm)</text>
+    </svg>
+    <table class="tb" style="margin:14px auto">
+      <tr><th>Days (term number n)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+      <tr><th>Plant height (<span class="v" data-k="value">value</span>)</th><td>0 cm</td><td>5 cm</td><td>10 cm</td><td>15 cm</td><td>20 cm</td></tr>
+    </table>
+    <div class="steps">
+      <div class="step"><span class="sn">Step 1</span><div>Term-to-term rule</div><div class="res">+ 5</div></div>
+      <div class="step"><span class="sn">Step 2</span><div>Write n next to it</div><div class="res">5n</div></div>
+      <div class="step"><span class="sn">Step 3</span><div>0th term = 0 − 5 = −5</div><div class="res">5n − 5</div></div>
+    </div>
+    <div class="key">Height on day 20: 5 × 20 − 5 = <b>95 cm</b></div>
+  </div>
+  <div class="practice" data-ex="p7"></div>
+</section>
+
+<!-- 8 FORMULA -->
+<section class="sec" id="formula">
+  <div class="sec-h"><div class="num">8</div><div><h2>The nth Term Formula</h2><div class="vi">Công thức số hạng tổng quát</div></div></div>
+  <div class="card theory">
+    <p>There is another <span class="v" data-k="formula">formula</span> you can use:</p>
+    <div style="text-align:center;margin:10px 0"><div class="formula">d (n − 1) + a</div></div>
+    <ul>
+      <li><b>d</b> = the difference between two consecutive terms</li>
+      <li><b>n</b> = the term you want to find</li>
+      <li><b>a</b> = the first term in the sequence</li>
+    </ul>
+    <div class="card" style="background:var(--o4)">
+      <div class="big">Example: the 31st term of 0, 5, 10, 15, 20, …</div>
+      <p>d = 5 &nbsp;·&nbsp; n = 31 &nbsp;·&nbsp; a = 0</p>
+      <div class="formula">5 × (31 − 1) + 0 = 150</div>
+    </div>
+    <div class="tip"><b>💡 Hiểu nhanh:</b> Nhớ làm phép tính trong ngoặc (n − 1) trước, rồi nhân với d, cuối cùng cộng a.</div>
+  </div>
+  <div class="practice" data-ex="p8"></div>
+</section>
+
+<!-- FINAL -->
+<section class="sec final" id="final-test">
+  <div class="final-hero">
+    <div style="font-size:15px;font-weight:600;opacity:.9">END-OF-LESSON TEST · BÀI TẬP TỔNG HỢP CUỐI GIỜ</div>
+    <h2>⭐ Final Test</h2>
+    <div id="finalWho">Làm hết 4 phần rồi nhấn <b>Nộp bài</b> ở cuối.</div>
+  </div>
+  <div class="part"><div class="part-h">Part A – Multiple choice</div><div class="practice" data-ex="fA" data-final="1"></div></div>
+  <div class="part"><div class="part-h">Part B – Matching</div><div class="practice" data-ex="fB" data-final="1"></div></div>
+  <div class="part"><div class="part-h">Part C – Fill in the blanks</div><div class="practice" data-ex="fC" data-final="1"></div></div>
+  <div class="part"><div class="part-h">Part D – Written questions (Tự luận)</div><div class="practice" data-ex="fD" data-final="1"></div></div>
+  <div style="text-align:center;margin-top:22px">
+    <button class="btn" id="submitFinal" style="font-size:22px;padding:14px 40px;background:var(--blue);box-shadow:0 4px 0 #1d4f85">📨 Nộp bài</button>
+    <button class="btn ghost" id="resetFinal" style="display:none">↺ Làm lại bài kiểm tra</button>
+  </div>
+  <div class="result" id="result"></div>
+</section>
+
+<div class="end">Next week: <b>Algebraic Expressions</b> · Bring your Maths books 📚</div>
+</main>
+
+<script>
+/* ---------- VOCAB ---------- */
+const V={
+ sequence:{w:'sequence',t:'n.',ipa:'/ˈsiːkwəns/',vi:'dãy số',def:'A list of numbers that increase or decrease in an ordered pattern.'},
+ term:{w:'term',t:'n.',ipa:'/tɜːm/',vi:'số hạng',def:'Each number in a sequence.'},
+ consecutive:{w:'consecutive terms',t:'n.',ipa:'/kənˈsekjətɪv tɜːmz/',vi:'các số hạng liên tiếp',def:'Terms which are next to each other.'},
+ finite:{w:'finite',t:'adj.',ipa:'/ˈfaɪnaɪt/',vi:'hữu hạn (có điểm kết thúc)',def:'A finite sequence has a fixed number of terms – it ends.'},
+ infinite:{w:'infinite',t:'adj.',ipa:'/ˈɪnfɪnət/',vi:'vô hạn (kéo dài mãi)',def:'An infinite sequence continues forever. It ends with “…”.'},
+ arithmetic:{w:'arithmetic sequence',t:'n.',ipa:'/ˌærɪθˈmetɪk ˈsiːkwəns/',vi:'dãy số cộng (cấp số cộng)',def:'Terms go up or down by adding or subtracting the same amount.'},
+ linear:{w:'linear',t:'adj.',ipa:'/ˈlɪniə(r)/',vi:'tuyến tính (tăng/giảm đều)',def:'Changing by the same amount each time; makes a straight line on a graph.'},
+ ttt:{w:'term-to-term rule',t:'n.',ipa:'/tɜːm tə tɜːm ruːl/',vi:'quy tắc từ số hạng này sang số hạng kế tiếp',def:'How much a sequence increases or decreases each time.'},
+ nth:{w:'nth term',say:'enth term',t:'n.',ipa:'/enθ tɜːm/',vi:'số hạng tổng quát (số hạng thứ n)',def:'A rule that gives the value of any term from its position n.'},
+ difference:{w:'difference',t:'n.',ipa:'/ˈdɪfrəns/',vi:'hiệu, khoảng cách (công sai)',def:'The amount between two consecutive terms.'},
+ increase:{w:'increase',t:'v.',ipa:'/ɪnˈkriːs/',vi:'tăng',def:'To become bigger.'},
+ decrease:{w:'decrease',t:'v.',ipa:'/dɪˈkriːs/',vi:'giảm',def:'To become smaller.'},
+ pattern:{w:'pattern',t:'n.',ipa:'/ˈpætn/',vi:'quy luật',def:'A regular way in which something happens.'},
+ power:{w:'power',t:'n.',ipa:'/ˈpaʊə(r)/',vi:'lũy thừa',def:'How many times a number is multiplied by itself, e.g. 3³.'},
+ sqroot:{w:'square root',t:'n.',ipa:'/ˌskweə ˈruːt/',vi:'căn bậc hai',def:'√49 = 7 because 7 × 7 = 49.'},
+ cuberoot:{w:'cube root',t:'n.',ipa:'/ˌkjuːb ˈruːt/',vi:'căn bậc ba',def:'∛64 = 4 because 4 × 4 × 4 = 64.'},
+ even:{w:'even numbers',t:'n.',ipa:'/ˈiːvn ˈnʌmbəz/',vi:'số chẵn',def:'2, 4, 6, 8, 10, …'},
+ odd:{w:'odd numbers',t:'n.',ipa:'/ɒd ˈnʌmbəz/',vi:'số lẻ',def:'1, 3, 5, 7, 9, …'},
+ square:{w:'square numbers',t:'n.',ipa:'/skweə ˈnʌmbəz/',vi:'số chính phương',def:'1, 4, 9, 16, 25, … (1², 2², 3², …)'},
+ triangular:{w:'triangular numbers',t:'n.',ipa:'/traɪˈæŋɡjələ ˈnʌmbəz/',vi:'số tam giác',def:'1, 3, 6, 10, 15, … (+2, +3, +4, …)'},
+ cube:{w:'cube numbers',t:'n.',ipa:'/kjuːb ˈnʌmbəz/',vi:'số lập phương',def:'1, 8, 27, 64, 125, … (1³, 2³, 3³, …)'},
+ zero:{w:'zero term',t:'n.',ipa:'/ˈzɪərəʊ tɜːm/',vi:'số hạng thứ 0',def:'The term before the 1st term: 1st term − difference.'},
+ substitute:{w:'substitute',t:'v.',ipa:'/ˈsʌbstɪtjuːt/',vi:'thay thế (thế số vào)',def:'To swap a letter for a number.'},
+ expression:{w:'expression',t:'n.',ipa:'/ɪkˈspreʃn/',vi:'biểu thức',def:'A group of numbers and letters, e.g. 4n + 4.'},
+ formula:{w:'formula',t:'n.',ipa:'/ˈfɔːmjələ/',vi:'công thức',def:'A rule written with letters and symbols.'},
+ value:{w:'value',t:'n.',ipa:'/ˈvæljuː/',vi:'giá trị',def:'The number that a term is equal to.'},
+ predict:{w:'predict',t:'v.',ipa:'/prɪˈdɪkt/',vi:'dự đoán',def:'To say what will happen in the future.'},
+ chart:{w:'chart',t:'n.',ipa:'/tʃɑːt/',vi:'bảng / biểu đồ',def:'A table or picture that shows information.'}
+};
+const CARD_ORDER=['sequence','term','consecutive','finite','infinite','arithmetic','linear','ttt','nth','difference','increase','decrease','pattern','power','sqroot','cuberoot','even','odd','square','triangular','cube','zero','substitute','expression','formula','value','predict','chart'];
+
+/* ---------- SPEECH ---------- */
+let voices=[];
+function loadVoices(){try{voices=speechSynthesis.getVoices()}catch(e){}}
+try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+function say(text,rate){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';
+    const v=voices.find(x=>x.lang==='en-GB')||voices.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;u.rate=rate||0.9;speechSynthesis.speak(u);}catch(e){}
+}
+
+/* ---------- POPOVER ---------- */
+const pop=document.getElementById('pop');let popKey=null;
+function showPop(el){
+  const k=el.dataset.k,d=V[k];if(!d)return;popKey=k;
+  pop.querySelector('.pw').textContent=d.w;pop.querySelector('.pt').textContent=d.t;
+  pop.querySelector('.pi').textContent=d.ipa;pop.querySelector('.pv').textContent='🇻🇳 '+d.vi;
+  pop.style.display='block';
+  const r=el.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+  let x=Math.min(Math.max(10,r.left),window.innerWidth-pw-10);
+  let y=r.bottom+8;if(y+ph>window.innerHeight-10)y=r.top-ph-8;
+  pop.style.left=x+'px';pop.style.top=Math.max(10,y)+'px';
+  say(d.say||d.w);
+}
+document.addEventListener('click',e=>{
+  const v=e.target.closest('.v');
+  if(v){showPop(v);e.stopPropagation();return}
+  if(!e.target.closest('#pop'))pop.style.display='none';
+});
+window.addEventListener('scroll',()=>{pop.style.display='none'},{passive:true});
+document.getElementById('pSay').onclick=()=>{const d=V[popKey];if(d)say(d.say||d.w,0.9)};
+document.getElementById('pSlow').onclick=()=>{const d=V[popKey];if(d)say(d.say||d.w,0.55)};
+
+/* vocab cards */
+document.getElementById('vgrid').innerHTML=CARD_ORDER.map(k=>{const d=V[k];
+ return `<div class="vc" data-card="${k}"><span class="sp">🔊</span><div class="w">${d.w}</div><div class="ipa">${d.t} ${d.ipa}</div><div class="def">${d.def}</div><div class="vn">👉 ${d.vi}</div></div>`}).join('');
+document.querySelectorAll('.vc').forEach(c=>c.onclick=()=>{c.classList.toggle('open');const d=V[c.dataset.card];say(d.say||d.w)});
+
+/* sequence visuals */
+function seqViz(id,nums,diff,more){
+  const el=document.getElementById(id);let h='';
+  nums.forEach((n,i)=>{h+=`<div class="chip"><div class="n">${n}</div><div class="l">term ${i+1}</div></div>`;
+    if(i<nums.length-1)h+=`<div class="arr">${diff}</div>`});
+  if(more)h+='<div class="dots">…</div>';el.innerHTML=h;
+}
+seqViz('seqA',[8,12,16,20,24,28],'+4',true);
+seqViz('seqB',[12,8,4,0,-4,-8],'−4',true);
+seqViz('seqC',[8,12,16,20,24,28],'+4',true);
+
+/* ---------- EXERCISES ----------
+ fill: q with {} blanks, a = checkers  (string | {num} | {lin:[a,b]} | {rule:n})
+ mcq : o options, a index
+ match: bank, rows [[label, index]]
+ text: model answer (not scored) */
+const EX={
+p1:{title:'Practice 1 · Powers & Roots',ins:'Tính kết quả. Write the answer.',items:[
+ {t:'fill',q:'6² = {}',a:[{num:36}],ex:'6 × 6 = 36'},
+ {t:'fill',q:'2³ = {}',a:[{num:8}],ex:'2 × 2 × 2 = 8'},
+ {t:'fill',q:'√81 = {}',a:[{num:9}],ex:'9 × 9 = 81, so √81 = 9'},
+ {t:'fill',q:'∛27 = {}',a:[{num:3}],ex:'3 × 3 × 3 = 27, so ∛27 = 3'},
+ {t:'fill',q:'10² = {}',a:[{num:100}],ex:'10 × 10 = 100'},
+ {t:'fill',q:'√144 = {}',a:[{num:12}],ex:'12 × 12 = 144, so √144 = 12'}]},
+p2:{title:'Practice 2 · Vocabulary matching',ins:'Nối từ với định nghĩa đúng. Choose the correct letter.',items:[
+ {t:'match',bank:['A sequence which continues forever; it doesn’t have an end.','Each number in a sequence.','How much a sequence increases or decreases each time.','A list of numbers which increase or decrease in an ordered pattern.','A sequence whose terms increase or decrease by adding or subtracting the same amount.','Terms in a sequence which are next to each other.','A sequence with a fixed number of terms; it has an end.'],
+  rows:[['sequence',3],['term',1],['consecutive terms',5],['finite sequence',6],['infinite sequence',0],['term-to-term rule',2],['arithmetic sequence',4]],ex:'1-D · 2-B · 3-F · 4-G · 5-A · 6-C · 7-E'}]},
+p3:{title:'Practice 3 · Sequences & Terms',ins:'Chọn đáp án đúng hoặc điền vào chỗ trống.',items:[
+ {t:'mcq',q:'In 5, 10, 15, 20, 25 the 3rd term is …',o:['10','15','20','25'],a:1,ex:'term 1 = 5, term 2 = 10, term 3 = 15'},
+ {t:'mcq',q:'3, 6, 9, 12, … is a ___ sequence.',o:['finite','infinite'],a:1,ex:'It ends with “…” → it continues forever → infinite.'},
+ {t:'mcq',q:'1, 2, 3, 4, 5 is a ___ sequence.',o:['finite','infinite'],a:0,ex:'No “…” → the list ends → finite.'},
+ {t:'fill',q:'In 7, 14, 21, 28, 35 the 4th term is {}',a:[{num:28}],ex:'7 (1st), 14 (2nd), 21 (3rd), 28 (4th)'},
+ {t:'mcq',q:'Which numbers are consecutive terms in 2, 4, 6, 8, 10?',o:['2 and 6','4 and 6','4 and 10','2 and 10'],a:1,ex:'4 and 6 are next to each other.'},
+ {t:'fill',q:'How many terms are in 3, 5, 7, 9, 11, 13? {}',a:[{num:6}],ex:'Count the numbers: 3, 5, 7, 9, 11, 13 → 6 terms.'}]},
+p4:{title:'Practice 4 · Special sequences',ins:'Nối dãy số với tên gọi, rồi tìm số hạng tiếp theo.',items:[
+ {t:'match',bank:['Triangular numbers','Cube numbers','Even numbers','Square numbers','Odd numbers'],
+  rows:[['2, 4, 6, 8, 10, …',2],['1, 3, 5, 7, 9, …',4],['1, 4, 9, 16, 25, …',3],['1, 3, 6, 10, 15, …',0],['1, 8, 27, 64, 125, …',1]],ex:'1-C · 2-E · 3-D · 4-A · 5-B'},
+ {t:'fill',q:'Square numbers: 1, 4, 9, 16, 25, {}',a:[{num:36}],ex:'6² = 36'},
+ {t:'fill',q:'Triangular numbers: 1, 3, 6, 10, 15, {}',a:[{num:21}],ex:'15 + 6 = 21'},
+ {t:'fill',q:'Cube numbers: 1, 8, 27, 64, 125, {}',a:[{num:216}],ex:'6³ = 6 × 6 × 6 = 216'}]},
+p5:{title:'Practice 5 · Term-to-term rule',ins:'Viết quy tắc (vd: +3 hoặc −4) và tìm các số hạng tiếp theo.',items:[
+ {t:'fill',q:'3, 6, 9, 12, 15, 18 → rule: {}',a:[{rule:3}],ex:'6 − 3 = 3 → +3'},
+ {t:'fill',q:'12, 8, 4, 0, −4, −8 → rule: {}',a:[{rule:-4}],ex:'8 − 12 = −4 → −4'},
+ {t:'fill',q:'11, 19, 27, 35, 43 → rule: {}',a:[{rule:8}],ex:'19 − 11 = 8 → +8'},
+ {t:'fill',q:'32, 26, 20, 14, 8 → rule: {}',a:[{rule:-6}],ex:'26 − 32 = −6 → −6'},
+ {t:'fill',q:'5, 9, 13, 17, {}, {}',a:[{num:21},{num:25}],ex:'Rule +4: 17 + 4 = 21, 21 + 4 = 25'},
+ {t:'fill',q:'18, 16, 14, 12, {}, {}',a:[{num:10},{num:8}],ex:'Rule −2: 12 − 2 = 10, 10 − 2 = 8'},
+ {t:'mcq',q:'Which sequence is NOT arithmetic?',o:['2, 5, 8, 11','20, 15, 10, 5','1, 4, 9, 16','7, 7.5, 8, 8.5'],a:2,ex:'1, 4, 9, 16: +3, +5, +7 → the difference is not the same.'}]},
+p6:{title:'Practice 6 · The nth term',ins:'Tìm số hạng tổng quát (vd: 4n + 4) và tính các số hạng.',items:[
+ {t:'fill',q:'3, 6, 9, 12, … → nth term = {}',a:[{lin:[3,0]}],wide:1,ex:'d = 3 → 3n; 0th term = 3 − 3 = 0 → 3n'},
+ {t:'fill',q:'11, 19, 27, 35, … → nth term = {}',a:[{lin:[8,3]}],wide:1,ex:'d = 8 → 8n; 0th term = 11 − 8 = 3 → 8n + 3'},
+ {t:'fill',q:'12, 8, 4, 0, … → nth term = {}',a:[{lin:[-4,16]}],wide:1,ex:'d = −4 → −4n; 0th term = 12 − (−4) = 16 → −4n + 16'},
+ {t:'fill',q:'32, 26, 20, 14, … → nth term = {}',a:[{lin:[-6,38]}],wide:1,ex:'d = −6 → −6n; 0th term = 32 + 6 = 38 → −6n + 38'},
+ {t:'fill',q:'5, 9, 13, 17, … → nth term = {} → 10th term = {}',a:[{lin:[4,1]},{num:41}],wide:1,ex:'4n + 1; 4 × 10 + 1 = 41'},
+ {t:'fill',q:'nth term = n + 5. Write the first 3 terms: {}, {}, {}',a:[{num:6},{num:7},{num:8}],ex:'1 + 5 = 6, 2 + 5 = 7, 3 + 5 = 8'},
+ {t:'fill',q:'2, 4, 6, 8, … → nth term = {} → 100th term = {}',a:[{lin:[2,0]},{num:200}],wide:1,ex:'2n; 2 × 100 = 200'}]},
+p7:{title:'Practice 7 · Sequences in charts',ins:'Đọc bảng và trả lời.',items:[
+ {t:'fill',q:'<table class="tb"><tr><th>Row (n)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Chairs</th><td>6</td><td>9</td><td>12</td><td>15</td><td>18</td></tr></table>a) Term-to-term rule: {}',a:[{rule:3}],ex:'9 − 6 = 3 → +3'},
+ {t:'fill',q:'b) nth term for the chairs: {}',a:[{lin:[3,3]}],wide:1,ex:'3n; 0th term = 6 − 3 = 3 → 3n + 3'},
+ {t:'fill',q:'c) How many chairs are in row 20? {}',a:[{num:63}],ex:'3 × 20 + 3 = 63'},
+ {t:'fill',q:'<table class="tb"><tr><th>Minute (n)</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Water in tank (litres)</th><td>50</td><td>46</td><td>42</td><td>38</td></tr></table>d) nth term: {}',a:[{lin:[-4,54]}],wide:1,ex:'d = −4; 0th term = 50 + 4 = 54 → −4n + 54'},
+ {t:'fill',q:'e) Water in the tank at minute 10: {} litres',a:[{num:14}],ex:'−4 × 10 + 54 = 14'}]},
+p8:{title:'Practice 8 · Using d(n − 1) + a',ins:'Dùng công thức d(n − 1) + a cho dãy 7, 9, 11, 13, 15, …',items:[
+ {t:'mcq',q:'In d(n − 1) + a, the letter a is …',o:['the difference','the first term','the term number','the last term'],a:1,ex:'a = the first term.'},
+ {t:'fill',q:'7, 9, 11, 13, 15, … → 10th term = {}',a:[{num:25}],ex:'2 × (10 − 1) + 7 = 18 + 7 = 25'},
+ {t:'fill',q:'21st term = {}',a:[{num:47}],ex:'2 × 20 + 7 = 47'},
+ {t:'fill',q:'58th term = {}',a:[{num:121}],ex:'2 × 57 + 7 = 121'},
+ {t:'fill',q:'150th term = {}',a:[{num:305}],ex:'2 × 149 + 7 = 305'},
+ {t:'fill',q:'4, 10, 16, 22, … → 20th term = {}',a:[{num:118}],ex:'d = 6, a = 4: 6 × 19 + 4 = 118'}]},
+/* FINAL */
+fA:{title:'Part A · Multiple choice',ins:'Chọn 1 đáp án đúng. (8 points)',items:[
+ {t:'mcq',q:'What is each number in a sequence called?',o:['pattern','term','rule','difference'],a:1,ex:'Each number = a term.'},
+ {t:'mcq',q:'4, 8, 12, 16, … is …',o:['a finite sequence','an infinite sequence','not a sequence','a cube sequence'],a:1,ex:'It ends with “…” → infinite.'},
+ {t:'mcq',q:'1, 4, 9, 16, 25 are …',o:['cube numbers','triangular numbers','square numbers','odd numbers'],a:2,ex:'1², 2², 3², 4², 5² → square numbers.'},
+ {t:'mcq',q:'The term-to-term rule of 40, 33, 26, 19 is …',o:['+7','−6','−7','−8'],a:2,ex:'33 − 40 = −7'},
+ {t:'mcq',q:'The next term in 1, 3, 6, 10, 15 is …',o:['21','20','18','25'],a:0,ex:'Triangular numbers: 15 + 6 = 21'},
+ {t:'mcq',q:'The nth term of 6, 11, 16, 21, … is …',o:['5n + 6','5n + 1','6n + 5','n + 5'],a:1,ex:'d = 5; 0th term = 6 − 5 = 1 → 5n + 1'},
+ {t:'mcq',q:'The nth term is 3n − 2. The 10th term is …',o:['30','32','27','28'],a:3,ex:'3 × 10 − 2 = 28'},
+ {t:'mcq',q:'Use d(n − 1) + a. The 11th term of 2, 9, 16, 23, … is …',o:['79','70','72','77'],a:2,ex:'7 × (11 − 1) + 2 = 72'}]},
+fB:{title:'Part B · Matching',ins:'Nối từ với định nghĩa. (6 points)',items:[
+ {t:'match',bank:['A rule that gives the value of any term from its position n.','Terms which are next to each other.','A sequence that goes on forever and ends with “…”.','The terms go up or down by the same amount each time.','A sequence that has an end.','The amount you add or subtract to get from one term to the next.'],
+  rows:[['finite sequence',4],['infinite sequence',2],['consecutive terms',1],['term-to-term rule',5],['nth term',0],['arithmetic sequence',3]],ex:'1-E · 2-C · 3-B · 4-F · 5-A · 6-D'}]},
+fC:{title:'Part C · Fill in the blanks',ins:'Điền đáp án. (9 points)',items:[
+ {t:'fill',q:'9, 15, 21, 27, {}, {}',a:[{num:33},{num:39}],ex:'Rule +6: 33, 39'},
+ {t:'fill',q:'50, 45, 40, 35, {}',a:[{num:30}],ex:'Rule −5: 30'},
+ {t:'fill',q:'Term-to-term rule of 2, 13, 24, 35: {}',a:[{rule:11}],ex:'13 − 2 = 11 → +11'},
+ {t:'fill',q:'nth term of 7, 10, 13, 16, …: {}',a:[{lin:[3,4]}],wide:1,ex:'d = 3; 0th term = 7 − 3 = 4 → 3n + 4'},
+ {t:'fill',q:'nth term of 20, 18, 16, 14, …: {}',a:[{lin:[-2,22]}],wide:1,ex:'d = −2; 0th term = 20 + 2 = 22 → −2n + 22'},
+ {t:'fill',q:'The nth term is 2n + 7. First three terms: {}, {}, {}',a:[{num:9},{num:11},{num:13}],ex:'2×1+7 = 9, 2×2+7 = 11, 2×3+7 = 13'}]},
+fD:{title:'Part D · Written questions',ins:'Trả lời và trình bày cách làm vào ô viết. (8 points + phần trình bày GV chấm)',items:[
+ {t:'fill',q:'<b>Question 1.</b> Look at the sequence 6, 10, 14, 18, …<br>a) nth term = {}',a:[{lin:[4,2]}],wide:1,ex:'d = 4; 0th term = 6 − 4 = 2 → 4n + 2'},
+ {t:'fill',q:'b) The 50th term = {}',a:[{num:202}],ex:'4 × 50 + 2 = 202'},
+ {t:'mcq',q:'c) Is 98 a term in this sequence?',o:['Yes','No'],a:0,ex:'4n + 2 = 98 → 4n = 96 → n = 24. Yes, it is the 24th term.'},
+ {t:'text',q:'Show your working for Question 1 (trình bày cách làm):',model:'d = 10 − 6 = 4 → 4n. 0th term = 6 − 4 = 2 → nth term = 4n + 2. 50th term = 4 × 50 + 2 = 202. 4n + 2 = 98 → 4n = 96 → n = 24 (a whole number) → Yes, 98 is the 24th term.'},
+ {t:'fill',q:'<b>Question 2.</b> Look at 3, 7, 11, 15, …<br>a) nth term = {}',a:[{lin:[4,-1]}],wide:1,ex:'d = 4; 0th term = 3 − 4 = −1 → 4n − 1'},
+ {t:'mcq',q:'b) Is 85 a term in this sequence?',o:['Yes','No'],a:1,ex:'4n − 1 = 85 → 4n = 86 → n = 21.5 – not a whole number → No.'},
+ {t:'text',q:'Explain your answer to Question 2b (giải thích):',model:'4n − 1 = 85 → 4n = 86 → n = 21.5. The position n must be a whole number, so 85 is NOT a term. (The 21st term is 83 and the 22nd term is 87.)'},
+ {t:'fill',q:'<b>Question 3.</b> A plant is 3 cm tall on day 1. It grows 2 cm every day.<br>a) nth term for its height = {}',a:[{lin:[2,1]}],wide:1,ex:'3, 5, 7, 9, … d = 2; 0th term = 1 → 2n + 1'},
+ {t:'fill',q:'b) Height on day 30 = {} cm',a:[{num:61}],ex:'2 × 30 + 1 = 61 cm'},
+ {t:'fill',q:'c) On which day is the plant 41 cm tall? Day {}',a:[{num:20}],ex:'2n + 1 = 41 → 2n = 40 → n = 20'}]}
+};
+
+/* ---------- CHECKERS ---------- */
+function norm(s){return String(s).toLowerCase().replace(/\s+/g,'').replace(/[−–—]/g,'-').replace(/,/g,'.')}
+function numOf(s){const m=norm(s).match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN}
+function parseLin(s){
+  s=norm(s).replace(/[×*x·]/g,'');if(!s)return null;
+  // d(n-1)+a style
+  let m=s.match(/^([+-]?\d*\.?\d*)\(n([+-]\d+\.?\d*)\)([+-]\d+\.?\d*)?$/);
+  if(m){let c=m[1]===''||m[1]==='+'?1:m[1]==='-'?-1:parseFloat(m[1]);return [c,c*parseFloat(m[2])+(m[3]?parseFloat(m[3]):0)]}
+  if(!/^[-+0-9.n]+$/.test(s))return null;
+  const parts=s.match(/[+-]?[^+-]+/g);if(!parts)return null;let a=0,b=0;
+  for(const t of parts){
+    if(t.endsWith('n')){let c=t.slice(0,-1);c=(c===''||c==='+')?1:(c==='-')?-1:parseFloat(c);if(isNaN(c))return null;a+=c}
+    else{const c=parseFloat(t);if(isNaN(c))return null;b+=c}
+  }
+  return [a,b];
+}
+function parseRule(s){
+  const t=norm(s);const n=numOf(t.replace(/-/g,''));if(isNaN(n))return NaN;
+  const neg=/^-|subtract|minus|take|giảm|trừ/.test(t);return neg?-n:n;
+}
+function isRight(val,ck){
+  if(val==null||String(val).trim()==='')return false;
+  if(typeof ck==='object'){
+    if('num' in ck)return Math.abs(numOf(val)-ck.num)<1e-9;
+    if('rule' in ck)return parseRule(val)===ck.rule;
+    if('lin' in ck){const p=parseLin(val);return !!p&&Math.abs(p[0]-ck.lin[0])<1e-9&&Math.abs(p[1]-ck.lin[1])<1e-9}
+  }
+  return norm(val)===norm(ck);
+}
+const L='ABCDEFGH';
+
+/* ---------- RENDER ---------- */
+function itemHTML(it,bi,ii,no){
+  let h=`<div class="item" data-i="${ii}"><div class="q"><span class="qn">${no}</span><div class="qt">`;
+  if(it.t==='fill'){let k=0;h+=it.q.replace(/\{\}/g,()=>`<input class="ans${it.wide?' w':''}" data-k="${k++}" autocomplete="off" autocapitalize="off" spellcheck="false">`)+'</div></div>'}
+  else if(it.t==='mcq'){h+=it.q+'</div></div><div class="opts">'+it.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="lt">${L[j]}</span>${o}</button>`).join('')+'</div>'}
+  else if(it.t==='match'){h+='Match each word (1–'+it.rows.length+') with a definition (A–'+L[it.bank.length-1]+').</div></div><div class="bank">'+it.bank.map((b,j)=>`<div><b>${L[j]}</b>${b}</div>`).join('')+'</div>'+
+    it.rows.map((r,j)=>`<div class="mrow"><span class="ml">${j+1}. ${r[0]}</span><select class="ms" data-k="${j}"><option value="">—</option>${it.bank.map((b,x)=>`<option value="${x}">${L[x]}</option>`).join('')}</select></div>`).join('')}
+  else if(it.t==='text'){h+=it.q+'</div></div><textarea class="wr" placeholder="Write here…"></textarea>'}
+  h+=`<div class="exp"></div></div>`;return h;
+}
+function renderBlock(el){
+  const id=el.dataset.ex,b=EX[id],fin=!!el.dataset.final;let no=0;
+  el.innerHTML=`<div class="p-h"><h3>${fin?'':'✏️ '}${b.title}</h3><span class="best" data-best></span><div class="ins">${b.ins}</div></div>
+   <div class="p-b">${b.items.map((it,i)=>itemHTML(it,id,i,++no)).join('')}</div>
+   ${fin?'':`<div class="p-f"><button class="btn" data-act="check">Kiểm tra ✓</button><button class="btn ghost" data-act="reset">Làm lại ↺</button><span class="score"></span></div>`}`;
+  el.querySelectorAll('.opts').forEach(o=>o.addEventListener('click',e=>{
+    const btn=e.target.closest('.opt');if(!btn||o.dataset.lock)return;
+    o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel','ok','bad'));btn.classList.add('sel');o.dataset.sel=btn.dataset.j}));
+  if(!fin){
+    el.querySelector('[data-act=check]').onclick=()=>{const r=gradeBlock(el,false);
+      el.querySelector('.score').textContent=`Đúng ${r[0]}/${r[1]} `+(r[0]===r[1]?'🎉 Excellent!':r[0]/r[1]>=.7?'👍 Good job!':'💪 Try again!');
+      saveBest(id,r[0],r[1])};
+    el.querySelector('[data-act=reset]').onclick=()=>{renderBlock(el);showBest(el)};
+  }
+  showBest(el);
+}
+function gradeBlock(el,lock){
+  const b=EX[el.dataset.ex];let got=0,tot=0;const wrong=[];
+  el.querySelectorAll('.item').forEach(node=>{
+    const it=b.items[+node.dataset.i];const exp=node.querySelector('.exp');let itemOk=true;
+    if(it.t==='fill'){node.querySelectorAll('input.ans').forEach(inp=>{const ok=isRight(inp.value,it.a[+inp.dataset.k]);tot++;if(ok)got++;else itemOk=false;inp.classList.toggle('ok',ok);inp.classList.toggle('bad',!ok);if(lock)inp.disabled=true})}
+    else if(it.t==='mcq'){const o=node.querySelector('.opts');const s=o.dataset.sel;tot++;const ok=s!==undefined&&+s===it.a;if(ok)got++;else itemOk=false;
+      o.querySelectorAll('.opt').forEach(x=>{x.classList.remove('ok','bad');if(+x.dataset.j===it.a&&(ok||lock))x.classList.add('ok');else if(x.dataset.j===s&&!ok)x.classList.add('bad')});if(lock)o.dataset.lock=1}
+    else if(it.t==='match'){node.querySelectorAll('select.ms').forEach(sl=>{const ok=sl.value!==''&&+sl.value===it.rows[+sl.dataset.k][1];tot++;if(ok)got++;else itemOk=false;sl.classList.toggle('ok',ok);sl.classList.toggle('bad',!ok);if(lock)sl.disabled=true})}
+    else if(it.t==='text'){if(lock)node.querySelector('textarea').readOnly=true;exp.innerHTML='<b>Model answer:</b> '+it.model;exp.classList.add('show');return}
+    if(!itemOk)wrong.push(it);
+    exp.innerHTML=(itemOk?'✅ ':'💡 ')+it.ex;exp.classList.add('show');
+  });
+  return [got,tot,wrong];
+}
+
+/* ---------- STUDENT STATE ---------- */
+let student=null,startTime=Date.now();
+function store(){try{return JSON.parse(localStorage.getItem('seq10:'+student)||'{}')}catch(e){return {}}}
+function storeSet(d){try{localStorage.setItem('seq10:'+student,JSON.stringify(d))}catch(e){}}
+let mem={best:{},results:[]};
+function saveBest(id,g,t){const p=mem.best[id];if(!p||g/t>p[0]/p[1]){mem.best[id]=[g,t];storeSet(mem)}document.querySelectorAll(`[data-ex=${id}]`).forEach(showBest);updateProg()}
+function showBest(el){const s=el.querySelector('[data-best]');const p=mem.best&&mem.best[el.dataset.ex];if(s)s.textContent=p&&!el.dataset.final?`Best: ${p[0]}/${p[1]}`:''}
+function updateProg(){const ids=['p1','p2','p3','p4','p5','p6','p7','p8'];const done=ids.filter(i=>mem.best[i]&&mem.best[i][0]/mem.best[i][1]>=.8).length;
+  document.getElementById('prog').textContent=`⭐ ${done}/8 bài luyện tập đạt ≥ 80%`}
+function renderAll(){document.querySelectorAll('.practice').forEach(renderBlock);document.getElementById('result').style.display='none';
+  document.getElementById('submitFinal').style.display='';document.getElementById('resetFinal').style.display='none';updateProg()}
+function lastText(name){try{const d=JSON.parse(localStorage.getItem('seq10:'+name)||'{}');const r=d.results&&d.results[d.results.length-1];return r?`Lần trước: ${r.score}/${r.total} điểm`:'Chưa làm bài'}catch(e){return ''}}
+function openModal(){document.querySelectorAll('[data-last]').forEach(x=>x.textContent=lastText(x.dataset.last));document.getElementById('modal').style.display='grid'}
+document.querySelectorAll('.stu button').forEach(b=>b.onclick=()=>{
+  student=b.dataset.name;mem=Object.assign({best:{},results:[]},store());startTime=Date.now();
+  document.getElementById('whoName').textContent='👩‍🎓 '+student;
+  document.getElementById('greet').textContent=`Welcome, ${student}! Let’s learn about sequences 🚀`;
+  document.getElementById('finalWho').innerHTML=`<b>${student}</b> – làm hết 4 phần rồi nhấn <b>Nộp bài</b> ở cuối.`;
+  document.getElementById('modal').style.display='none';renderAll();window.scrollTo(0,0)});
+document.getElementById('change').onclick=openModal;
+
+/* ---------- FINAL ---------- */
+document.getElementById('submitFinal').onclick=()=>{
+  let g=0,t=0;const lines=[];const parts=['fA','fB','fC','fD'];const per={};
+  parts.forEach(p=>{const el=document.querySelector(`[data-ex=${p}]`);const r=gradeBlock(el,true);g+=r[0];t+=r[1];per[p]=r[0]+'/'+r[1]});
+  const written=[...document.querySelectorAll('[data-ex=fD] textarea')].map(x=>x.value.trim()||'(trống)');
+  const mins=Math.max(1,Math.round((Date.now()-startTime)/60000));const pct=Math.round(g/t*100);
+  const stars=pct>=90?'⭐⭐⭐':pct>=70?'⭐⭐':pct>=50?'⭐':'💪';
+  const now=new Date();const when=now.toLocaleDateString('vi-VN')+' '+now.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+  mem.results.push({score:g,total:t,when});storeSet(mem);
+  const report=`📘 Algebraic Sequences – Final Test\nHọc sinh: ${student}\nThời gian: ${when} (${mins} phút học)\nĐiểm tự động: ${g}/${t} (${pct}%)\nPart A ${per.fA} · Part B ${per.fB} · Part C ${per.fC} · Part D ${per.fD}\nTrình bày Câu 1: ${written[0]}\nGiải thích Câu 2b: ${written[1]}`;
+  const hist=mem.results.slice(-5).map(r=>`${r.when}: ${r.score}/${r.total}`).join(' · ');
+  const res=document.getElementById('result');
+  res.innerHTML=`<div class="stars">${stars}</div><div style="font-size:20px;font-weight:600">${student}</div><div class="rs">${g}/${t}</div>
+   <div style="font-size:18px">${pct}% · Part A ${per.fA} · Part B ${per.fB} · Part C ${per.fC} · Part D ${per.fD}</div>
+   <div style="margin:8px 0;color:var(--mute)">Phần trình bày ở Part D sẽ được cô chấm thêm.</div>
+   <button class="btn" id="copyBtn">📋 Copy kết quả gửi cô</button><textarea id="copyArea"></textarea>
+   <div class="hist">Lịch sử: ${hist}</div>`;
+  res.style.display='block';document.getElementById('submitFinal').style.display='none';document.getElementById('resetFinal').style.display='';
+  document.getElementById('copyBtn').onclick=async()=>{const ta=document.getElementById('copyArea');
+    try{await navigator.clipboard.writeText(report);document.getElementById('copyBtn').textContent='✅ Đã copy!'}
+    catch(e){ta.style.display='block';ta.value=report;ta.select()}};
+  res.scrollIntoView({behavior:'smooth',block:'center'});
+};
+document.getElementById('resetFinal').onclick=()=>{['fA','fB','fC','fD'].forEach(p=>renderBlock(document.querySelector(`[data-ex=${p}]`)));
+  document.getElementById('result').style.display='none';document.getElementById('submitFinal').style.display='';document.getElementById('resetFinal').style.display='none';
+  document.getElementById('final-test').scrollIntoView()};
+
+openModal();renderAll();
+</script>
+</body>
+</html>

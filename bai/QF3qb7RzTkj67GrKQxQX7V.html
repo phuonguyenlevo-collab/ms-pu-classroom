@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G7 End Term 1 Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lớp học vui, rõ ràng, chữ to cho máy chiếu
+   IDEA: một cuốn sổ ôn thi Cambridge màu cam nhạt, mỗi phần là một trang thẻ
+   PICTURE: chính các thẻ từ vựng, câu hỏi 2x2 và màn hình đọc chia đôi
+   COLOUR and TYPE: cam nhạt nền, cam đậm chủ đạo, xanh ngọc phụ; Baloo 2 tiêu đề, Nunito nội dung
+   LAYOUT: thanh công cụ trên cùng, nút phần, nội dung zoom 100–210% */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff6ec,#1d140d);--card:light-dark(#ffffff,#2a1d13);--ink:light-dark(#3a2414,#f7e8da);--mute:light-dark(#8a6a52,#c9ab92);
+--or:#f28a2e;--or2:light-dark(#ffe2c4,#4a2f18);--or3:light-dark(#fff0e0,#33231a);--tl:light-dark(#0f8b8d,#43c6c8);--tl2:light-dark(#d9f3f2,#123a3b);
+--ok:light-dark(#1d9a4a,#4fd17f);--okb:light-dark(#dcf7e5,#173a24);--no:light-dark(#d63b3b,#ff7a7a);--nob:light-dark(#fde2e2,#432020);--line:light-dark(#f0d6bd,#4a3524)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0 0 .4em}
+header{position:sticky;top:0;z-index:20;background:var(--or);color:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px max(2vw,10px)}
+header .brand{font:700 20px "Baloo 2",sans-serif;margin-right:6px}
+.hb{background:rgba(255,255,255,.18);border:0;border-radius:999px;padding:8px 14px;min-height:42px;font-weight:800;color:#fff}
+.hb:hover{background:rgba(255,255,255,.3)}.hb.on{background:#fff;color:#b85a0c}
+.zoom{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.12);border-radius:999px;padding:3px}
+.zoom span{min-width:52px;text-align:center;font-weight:800}
+.sp{flex:1}
+#sub{display:flex;gap:6px;overflow-x:auto;padding:8px max(2vw,10px);background:var(--or2);position:sticky;top:58px;z-index:19}
+#sub button{flex:none;border:2px solid transparent;background:var(--card);border-radius:12px;padding:6px 12px;font-weight:800;min-height:40px}
+#sub button.on{border-color:var(--or);color:#c4610f}
+:root[data-theme=dark] #sub button.on{color:#ffb070}
+main{padding:1em max(3vw,12px) 3em;max-width:1500px;margin:0 auto}
+.title{font-size:1.6em;color:#c4610f}:root[data-theme=dark] .title{color:#ffb070}
+.lead{color:var(--mute);margin:-.2em 0 1em}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:.8em 1em;margin-bottom:.8em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:.7em}
+.say{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;border:0;background:var(--tl2);color:var(--tl);vertical-align:middle;margin-left:.25em;flex:none}
+.say svg{width:1.05em;height:1.05em}.say:hover{background:var(--tl);color:#fff}
+.btn{border:0;border-radius:12px;padding:.45em .9em;font-weight:800;background:var(--or);color:#fff;min-height:44px}
+.btn.alt{background:var(--tl)}.btn.ghost{background:var(--or3);color:inherit;border:2px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:.5em;align-items:center}
+.vw{font:700 1.45em "Baloo 2",sans-serif;color:#c4610f}:root[data-theme=dark] .vw{color:#ffb070}
+.ipa{color:var(--tl);font-weight:700}.pos{color:var(--mute);font-style:italic}
+.hide{margin-top:.5em;padding:.5em .7em;border-radius:12px;background:var(--or3);border:2px dashed var(--line)}
+.vn{font-weight:800;color:var(--tl)}
+.tag{display:inline-block;background:var(--or2);border-radius:8px;padding:0 .4em;font-weight:800}
+.big{font:700 2.4em "Baloo 2",sans-serif;color:var(--or);line-height:1}
+.tip{background:var(--tl2);border-left:6px solid var(--tl);border-radius:12px;padding:.6em .9em;margin:.6em 0}
+.warn{background:var(--nob);border-left:6px solid var(--no);border-radius:12px;padding:.6em .9em;margin:.6em 0}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:2px solid var(--line);padding:.35em .5em;text-align:left;vertical-align:top}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:.4em .8em;font-weight:800;min-height:44px}
+.chip.open{background:var(--okb);border-color:var(--ok)}
+/* questions */
+.q{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:.8em 1em;margin-bottom:.8em}
+.q .qt{font-weight:800;margin-bottom:.5em}.q .qn{display:inline-grid;place-items:center;background:var(--or);color:#fff;border-radius:10px;min-width:1.8em;height:1.8em;margin-right:.4em;font-family:"Baloo 2"}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.opt{display:flex;gap:.5em;align-items:center;text-align:left;border:3px solid var(--line);background:var(--or3);border-radius:14px;padding:.5em .7em;min-height:2.6em;transition:transform .12s}
+.opt b{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--card);flex:none;font-family:"Baloo 2"}
+.opt:hover{transform:translateY(-2px)}.opt.sel{border-color:var(--or);background:var(--or2)}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.bad{border-color:var(--no);background:var(--nob);animation:shake .4s}
+.qa{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.6em}
+.fb{margin-top:.6em;border-radius:14px;padding:.6em .8em;animation:pop .35s}
+.fb.good{background:var(--okb);border:2px solid var(--ok)}.fb.nope{background:var(--nob);border:2px solid var(--no)}
+.fb strong{font:700 1.2em "Baloo 2",sans-serif}.fb.good strong{color:var(--ok)}.fb.nope strong{color:var(--no)}
+.fb p{margin:.3em 0 0}
+.tin,textarea{width:100%;font:inherit;font-size:1em;border:3px solid var(--line);border-radius:12px;padding:.4em .6em;background:var(--or3);color:inherit}
+.tin:focus,textarea:focus{outline:3px solid var(--or);border-color:var(--or)}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+/* reading split */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1em}
+.split>div{max-height:calc(100vh - 150px);overflow-y:auto;padding-right:.3em}
+.passage{background:var(--card);border:3px solid var(--or);border-radius:18px;padding:1em 1.2em}
+.passage p{margin:.5em 0}.passage .pn{font-weight:800;color:var(--tl)}
+@media(max-width:820px){.split{grid-template-columns:1fr}.split>div{max-height:none}}
+@media(max-width:560px){.opts{grid-template-columns:1fr}#sub{top:104px}}
+.w{cursor:pointer;border-radius:6px;padding:0 .08em}.w.m{background:var(--or2);outline:2px solid var(--or)}
+.w.g{background:var(--okb);outline:2px solid var(--ok)}.w.x{background:var(--nob);outline:2px solid var(--no)}
+.t-p{background:#ffd9a8;color:#3a2414}.t-e{background:#ffc2d1;color:#3a2414}.t-pos{background:#c9f0c3;color:#3a2414}.t-s{background:#c7defc;color:#3a2414}.t-i{background:#f6e27a;color:#3a2414}
+.hl{border-radius:6px;padding:0 .15em}
+.bar{height:1em;background:var(--or3);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.next{margin-top:1.2em;text-align:right}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(40,20,5,.55);display:none;place-items:center;z-index:50;padding:16px}
+.ov.on{display:grid}
+.box{background:var(--card);border-radius:24px;padding:1.4em;max-width:640px;width:100%;max-height:90vh;overflow:auto}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:1em;margin-top:1em}
+.pick button{border:3px solid var(--line);background:var(--or3);border-radius:20px;padding:1.2em .6em;font:700 26px "Baloo 2",sans-serif}
+.pick button:hover{border-color:var(--or);transform:translateY(-3px)}
+.pick small{display:block;font:600 14px Nunito,sans-serif;color:var(--mute)}
+#spinName{font:700 clamp(44px,9vw,96px) "Baloo 2",sans-serif;color:var(--or);text-align:center;padding:.4em 0}
+.st{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:2px solid var(--line)}
+.st b{flex:1;font-size:20px}.st .pt{font:700 26px "Baloo 2";color:var(--or);min-width:44px;text-align:center}
+.st button{min-width:46px;min-height:44px;border-radius:12px;border:0;background:var(--or2);font-weight:800}
+.cf{position:fixed;top:-20px;width:12px;height:16px;z-index:60;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.cf{display:none}.opt.bad,.fb{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">G7 · End Term 1</div>
+  <button class="hb" id="classBtn" title="Đổi lớp">Chọn lớp</button>
+  <button class="hb" data-mode="review">Ôn tập</button>
+  <button class="hb" data-mode="final">Final Practice</button>
+  <div class="sp"></div>
+  <div class="zoom"><button class="hb" id="zm">A−</button><span id="zv">140%</span><button class="hb" id="zp">A+</button></div>
+  <button class="hb" id="spinBtn">Gọi tên</button>
+  <button class="hb" id="scoreBtn">Điểm</button>
+</header>
+<nav id="sub"></nav>
+<main id="view"></main>
+
+<div class="ov" id="ovClass"><div class="box">
+  <h2>Hôm nay cô dạy lớp nào?</h2>
+  <p class="lead">Mỗi lớp có bài làm, điểm và danh sách riêng, tự lưu lại.</p>
+  <div class="pick"><button data-cls="huong">Mỹ Hương<small>Lớp 7 · End Term 1</small></button><button data-cls="han">Gia Hân<small>Lớp 7 · End Term 1</small></button></div>
+</div></div>
+<div class="ov" id="ovSpin"><div class="box" style="text-align:center">
+  <h2>Ai sẽ trả lời nào?</h2><div id="spinName">…</div>
+  <div class="row" style="justify-content:center"><button class="btn" id="spinAgain">Quay lại</button><button class="btn ghost" data-close>Đóng</button></div>
+</div></div>
+<div class="ov" id="ovScore"><div class="box">
+  <h2 id="scoreTitle">Bảng điểm</h2>
+  <div id="scoreList"></div>
+  <h3 style="margin-top:1em">Sửa danh sách lớp</h3>
+  <p class="lead">Mỗi dòng 1 tên. Tên cũ giữ nguyên điểm.</p>
+  <textarea id="rosterTxt" rows="4"></textarea>
+  <div class="row" style="margin-top:.6em"><button class="btn alt" id="rosterSave">Lưu danh sách</button><button class="btn ghost" id="ptReset">Xoá điểm về 0</button><button class="btn ghost" data-close>Đóng</button></div>
+</div></div>
+
+<script>
+{
+const SPK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,'');
+const say=t=>`<button class="say" data-say="${esc(strip(t))}" aria-label="Nghe">${SPK}</button>`;
+const OKW=['Dữ vậy chòi!','Số một luôn!','Quá là vuýp!','Dữ z shaoooo!'];
+const NOW=['Ê ê ê…','Rồi xong :)))','Huhuhu…','Nào nào nào!'];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- DATA ---------- */
+const VOCAB=[
+ ['Lesson 1',[
+ ['media','n','/ˈmiːdiə/','the ways in which information is communicated','phương tiện truyền thông','Teenagers see lots of adverts on social media.','Thanh thiếu niên thấy rất nhiều quảng cáo trên mạng xã hội.'],
+ ['personal','adj','/ˈpɜːsənl/','belonging to a single or particular person','cá nhân, riêng tư','This is my personal diary, so please don’t read it.','Đây là nhật ký riêng của tớ, đừng đọc nhé.'],
+ ['product','n','/ˈprɒdʌkt/','item that is made to be sold','sản phẩm','This new product sold out in one day.','Sản phẩm mới này bán hết trong một ngày.'],
+ ['bossy','adj','/ˈbɒsi/','always telling other people what to do','hống hách, hay sai khiến','My bossy cousin always tells me what to do.','Đứa em họ hống hách lúc nào cũng sai bảo tớ.'],
+ ['urgency','n','/ˈɜːdʒənsi/','importance; needs to be responded to or fixed right away','sự cấp bách, khẩn cấp','“Buy now!” creates a sense of urgency.','“Mua ngay!” tạo cảm giác cấp bách.'],
+ ['advert','n','/ˈædvɜːt/','shortened word for advertisement','quảng cáo','I saw an advert for a new phone on TV.','Tớ thấy quảng cáo điện thoại mới trên TV.'],
+ ['wrapper','n','/ˈræpə/','packaging made of paper, plastic, or foil that covers and protects food','giấy gói, vỏ bọc','Please put your sweet wrapper in the bin.','Hãy bỏ vỏ kẹo vào thùng rác nhé.'],
+ ['concoction','n','/kənˈkɒkʃn/','mixture of various ingredients','hỗn hợp pha chế','Grandma made a strange concoction of lemon and honey.','Bà pha một hỗn hợp chanh mật ong lạ lắm.'],
+ ['sensation','n','/senˈseɪʃn/','something that causes great excitement or feeling','cơn sốt, sự gây chấn động','The new game became a sensation at school.','Trò chơi mới trở thành cơn sốt ở trường.'],
+ ['slogan','n','/ˈsləʊɡən/','a short, memorable phrase that is used to advertise a product','khẩu hiệu','A good slogan is short and catchy.','Một khẩu hiệu hay thì ngắn và dễ nhớ.']]],
+ ['Lesson 2',[
+ ['epic','adj','/ˈepɪk/','very impressive or amazing','hoành tráng, cực đỉnh','We had an epic day at the water park.','Bọn tớ có một ngày cực đỉnh ở công viên nước.'],
+ ['colleague','n','/ˈkɒliːɡ/','someone you work with at your job','đồng nghiệp','My mum has lunch with her colleagues.','Mẹ tớ ăn trưa với đồng nghiệp.'],
+ ['style','n','/staɪl/','particular way in which something is done or created','phong cách','I love the style of her new jacket.','Tớ thích phong cách chiếc áo khoác mới của bạn ấy.'],
+ ['go-kart','n','/ˈɡəʊ kɑːt/','very small, motorised vehicle with four wheels, used for racing','xe đua go-kart','We raced go-karts at the weekend.','Cuối tuần bọn tớ đua xe go-kart.'],
+ ['abbreviation','n','/əˌbriːviˈeɪʃn/','shortened form of a written word or phrase','chữ viết tắt','“TV” is an abbreviation of “television”.','“TV” là chữ viết tắt của “television”.'],
+ ['SMS','n','/ˌes em ˈes/','technology for sending short text messages between mobile phones (short message service)','tin nhắn văn bản','I sent my friend an SMS after class.','Tớ gửi tin nhắn cho bạn sau giờ học.'],
+ ['daredevil','n','/ˈdeədevl/','person who likes to do dangerous things','người liều lĩnh, thích mạo hiểm','My brother is a real daredevil on his skateboard.','Anh tớ đúng là liều lĩnh khi trượt ván.'],
+ ['enthusiast','n','/ɪnˈθjuːziæst/','person who is very interested in a particular activity or subject','người đam mê','He is a football enthusiast.','Bạn ấy là người mê bóng đá.'],
+ ['whirlwind','n','/ˈwɜːlwɪnd/','very energetic or intense person or thing','cơn lốc (người/việc rất năng động, dồn dập)','My little sister is a whirlwind in the morning.','Em gái tớ buổi sáng như một cơn lốc.'],
+ ['attraction','n','/əˈtrækʃn/','place people can go to for interest or enjoyment','điểm tham quan','The aquarium is a popular attraction.','Thủy cung là một điểm tham quan nổi tiếng.']]],
+ ['Lesson 3',[
+ ['good','n','/ɡʊd/','anything that can be bought or sold (usually “goods”)','hàng hoá','This shop sells goods from Japan.','Cửa hàng này bán hàng hoá từ Nhật Bản.'],
+ ['service','n','/ˈsɜːvɪs/','something done for others in exchange for money','dịch vụ','The hotel has excellent service.','Khách sạn có dịch vụ rất tốt.'],
+ ['occupation','n','/ˌɒkjuˈpeɪʃn/','job','nghề nghiệp','Please write your name and occupation.','Vui lòng ghi tên và nghề nghiệp.'],
+ ['logo','n','/ˈləʊɡəʊ/','a symbol used by a company to identify itself','biểu tượng, logo','The company logo is a red star.','Logo của công ty là một ngôi sao đỏ.'],
+ ['budget','n','/ˈbʌdʒɪt/','plan to compare how much money a person makes to how much they spend','ngân sách, kế hoạch chi tiêu','We made a budget for our class trip.','Bọn tớ lập ngân sách cho chuyến đi của lớp.'],
+ ['manufacturer','n','/ˌmænjuˈfæktʃərə/','business or company that makes a large amount of something to sell','nhà sản xuất','The manufacturer makes a thousand bikes a day.','Nhà sản xuất làm ra một nghìn chiếc xe đạp mỗi ngày.'],
+ ['launch','v','/lɔːntʃ/','to release a new product onto the market','ra mắt (sản phẩm)','They will launch a new phone next month.','Họ sẽ ra mắt điện thoại mới vào tháng sau.'],
+ ['event','n','/ɪˈvent/','a planned public or social occasion','sự kiện','The school sports event is on Friday.','Sự kiện thể thao của trường diễn ra vào thứ Sáu.'],
+ ['target','n','/ˈtɑːɡɪt/','an objective or goal that you work towards','mục tiêu','My target is to read ten books this year.','Mục tiêu của tớ là đọc mười cuốn sách năm nay.'],
+ ['luxury','adj','/ˈlʌkʃəri/','describing something that is expensive and of good quality','sang trọng, xa xỉ','They stayed in a luxury hotel by the sea.','Họ ở một khách sạn sang trọng cạnh biển.']]]
+];
+
+const PEPSI=[
+ ['P','Personal pronouns','Đại từ nhân xưng','Dùng you, your, we, our… để nói chuyện trực tiếp với người đọc.','<span class="hl t-p">You</span> deserve the comfiest pillow in the world.','They make it feel as though the advert is talking directly to the audience.','Người đọc cảm thấy quảng cáo đang nói chuyện trực tiếp với mình.','t-p'],
+ ['E','Emotive language','Ngôn ngữ gây cảm xúc mạnh','Từ ngữ khơi gợi cảm xúc mạnh: phấn khích, sợ hãi, xúc động, thèm thuồng…','Come and see our <span class="hl t-e">heart-pounding, jaw-dropping</span> stunt show!','It makes a strong connection with customers.','Tạo kết nối cảm xúc mạnh với khách hàng.','t-e'],
+ ['P','Positive language','Ngôn ngữ tích cực','Từ ngữ dễ chịu, tốt đẹp: happy, healthy, fresh, friendly, clean…','Our <span class="hl t-pos">fresh and healthy</span> smoothies make every morning <span class="hl t-pos">bright</span>.','It connects a positive feeling to the product.','Gắn cảm giác tích cực, dễ chịu vào sản phẩm.','t-pos'],
+ ['S','Superlatives','So sánh nhất','the + adj-est / the most + adj, hoặc từ như best, latest, #1.','This is the <span class="hl t-s">fastest</span> go-kart in town.','They let customers know that this product is better than the competition.','Cho khách thấy sản phẩm tốt hơn đối thủ.','t-s'],
+ ['I','Imperatives','Câu mệnh lệnh','Động từ nguyên mẫu đứng đầu câu: Buy, Try, Book, Join, Don’t miss…','<span class="hl t-i">Grab</span> your ticket today!','They create a sense of urgency and tell the customer what to do.','Tạo cảm giác cấp bách và bảo khách hàng phải làm gì.','t-i']
+];
+
+const PREP_PARA="^On Sunday morning, my class went ^to the science museum ^by bus. We waited ^outside the gate ^until nine o’clock. ^Inside the building, a huge whale skeleton hung ^above our heads. I stood ^between my two best friends and took lots of photos. ^After lunch, we sat ^on the grass ^behind the museum.";
+
+const PASSAGE=[
+ ['1','Are <b>you</b> a speed enthusiast? Do you dream of racing like a champion? Then Thunder Valley Go-Kart Park is the place for you! Our goal is simple: we want every visitor to enjoy an unforgettable day full of laughter, speed and new friends. We also hope to teach young drivers how to stay safe on the track.'],
+ ['2','Our brand-new track is the longest in the city, with twelve heart-pounding bends and a giant tunnel. Our friendly coaches are always ready to support you, whether you are a nervous beginner or a real daredevil. After your race, relax in our cosy café and enjoy a cold fruit concoction or a warm, cheesy toastie.'],
+ ['3','Planning a birthday party or a class event? We offer special group packages at prices that fit every budget. The park is open every day from 9 a.m. until 8 p.m. Children under ten must race with an adult.'],
+ ['4','Don’t wait – book your race today and feel the thrill!<br><b>Thunder Valley: Where Every Lap Is Epic!</b>']
+];
+
+const PARTS={
+'f-vocab':{t:'Part A · Vocabulary',d:'Đọc định nghĩa, chọn từ đúng (giống dạng Section A: 2 lựa chọn).',qs:[
+ {q:'a short, memorable phrase that is used to advertise a product',o:['logo','slogan'],a:1,x:'<b>slogan</b> = khẩu hiệu (câu ngắn, dễ nhớ). <b>logo</b> là biểu tượng hình ảnh, không phải câu.'},
+ {q:'someone you work with at your job',o:['colleague','enthusiast'],a:0,x:'<b>colleague</b> = đồng nghiệp. <b>enthusiast</b> = người đam mê một hoạt động.'},
+ {q:'to release a new product onto the market',o:['budget','launch'],a:1,x:'<b>launch</b> (v) = ra mắt sản phẩm. <b>budget</b> = ngân sách. Định nghĩa bắt đầu bằng “to…” nên đáp án là động từ.'},
+ {q:'always telling other people what to do',o:['bossy','personal'],a:0,x:'<b>bossy</b> = hay sai khiến. <b>personal</b> = thuộc về cá nhân.'},
+ {q:'person who likes to do dangerous things',o:['whirlwind','daredevil'],a:1,x:'<b>daredevil</b> = người liều lĩnh. <b>whirlwind</b> = người/việc rất năng động, dồn dập.'},
+ {q:'a symbol used by a company to identify itself',o:['logo','style'],a:0,x:'<b>logo</b> = biểu tượng công ty. Mẹo nhớ: <i>symbol</i> → logo, <i>phrase</i> → slogan.'},
+ {q:'mixture of various ingredients',o:['sensation','concoction'],a:1,x:'<b>concoction</b> = hỗn hợp pha chế. <b>sensation</b> = cơn sốt, điều gây phấn khích.'},
+ {q:'describing something that is expensive and of good quality',o:['luxury','epic'],a:0,x:'<b>luxury</b> = sang trọng, đắt tiền. <b>epic</b> = hoành tráng, tuyệt vời (không nói về giá tiền).'},
+ {q:'place people can go to for interest or enjoyment',o:['event','attraction'],a:1,x:'<b>attraction</b> là một <i>nơi chốn</i> (place). <b>event</b> là một <i>dịp, sự kiện</i> (occasion).'},
+ {q:'shortened form of a written word or phrase',o:['abbreviation','advert'],a:0,x:'<b>abbreviation</b> = chữ viết tắt (ví dụ: SMS, TV). <b>advert</b> chính là dạng viết tắt của advertisement nhưng nghĩa là “quảng cáo”.'},
+ {q:'business or company that makes a large amount of something to sell',o:['occupation','manufacturer'],a:1,x:'<b>manufacturer</b> = nhà sản xuất. <b>occupation</b> = nghề nghiệp.'},
+ {q:'importance; needs to be responded to or fixed right away',o:['urgency','media'],a:0,x:'<b>urgency</b> = sự cấp bách. Câu mệnh lệnh (imperatives) tạo ra <i>urgency</i>.'},
+ {q:'packaging made of paper, plastic, or foil that covers and protects food',o:['product','wrapper'],a:1,x:'<b>wrapper</b> = giấy/vỏ gói đồ ăn.'},
+ {q:'an objective or goal that you work towards',o:['target','service'],a:0,x:'<b>target</b> = mục tiêu. Từ khoá: <i>goal</i>.'},
+ {q:'something done for others in exchange for money',o:['good','service'],a:1,x:'<b>service</b> = dịch vụ (làm việc cho người khác). <b>good</b> = hàng hoá (đồ vật mua bán được).'}]},
+'f-pepsi':{t:'Part B · PEPSI techniques',d:'Nhìn từ in đậm, chọn kĩ thuật thuyết phục đúng.',qs:[
+ {q:'<b>Grab</b> your ticket today!',o:['Personal pronouns','Imperative','Superlative','Positive language'],a:1,x:'<b>Grab</b> là động từ đứng đầu câu ra lệnh → <b>Imperative</b>. Tác dụng: tạo sự cấp bách, bảo khách phải làm gì.'},
+ {q:'This is the <b>fastest</b> go-kart in town.',o:['Emotive language','Imperative','Superlative','Personal pronouns'],a:2,x:'fast → <b>fastest</b> (the + adj-est) → <b>Superlative</b>. Cho thấy sản phẩm tốt hơn đối thủ.'},
+ {q:'<b>We</b> made this backpack just for <b>you</b>.',o:['Personal pronouns','Positive language','Superlative','Emotive language'],a:0,x:'<b>we, you</b> là đại từ nhân xưng → nói chuyện trực tiếp với người đọc.'},
+ {q:'Feel your heart race with our <b>thrilling, jaw-dropping</b> stunts!',o:['Positive language','Superlative','Imperative','Emotive language'],a:3,x:'<b>thrilling, jaw-dropping</b> gây cảm xúc mạnh (phấn khích, choáng ngợp) → <b>Emotive language</b>.'},
+ {q:'Our <b>clean, cheerful and friendly</b> café is waiting for you.',o:['Emotive language','Positive language','Imperative','Superlative'],a:1,x:'Các từ dễ chịu, tốt đẹp → <b>Positive language</b>. Mẹo: positive = “dễ chịu”, emotive = “cảm xúc mạnh, kịch tính”.'},
+ {q:'<b>Don’t miss</b> our epic summer sale!',o:['Superlative','Personal pronouns','Imperative','Positive language'],a:2,x:'<b>Don’t + động từ</b> cũng là câu mệnh lệnh → <b>Imperative</b>.'},
+ {q:'The <b>most delicious</b> noodle soup you will ever taste.',o:['Superlative','Emotive language','Positive language','Imperative'],a:0,x:'delicious có 3 âm tiết → <b>the most delicious</b> → <b>Superlative</b>.'},
+ {q:'A <b>spine-chilling, scream-out-loud</b> night at the haunted house!',o:['Positive language','Emotive language','Personal pronouns','Superlative'],a:1,x:'Gây sợ hãi, cảm xúc mạnh → <b>Emotive language</b>.'},
+ {q:'What effect do <b>imperatives</b> have on the audience?',o:['They make the product sound cheap.','They create a sense of urgency and tell the customer what to do.','They describe the colour of the product.','They tell a funny story.'],a:1,x:'Imperatives → <b>urgency</b> + bảo khách phải làm gì (Buy! Try! Book!).'},
+ {q:'What effect do <b>superlatives</b> have on the audience?',o:['They show the product is better than the competition.','They talk directly to the reader.','They make the reader feel scared.','They give the price.'],a:0,x:'Superlatives → sản phẩm <b>tốt hơn các đối thủ</b> (better than the competition).'}]},
+'f-sup':{t:'Part C · Superlatives',d:'Chọn dạng so sánh nhất viết đúng chính tả.',qs:[
+ {q:'This is the ______ phone in the shop. (cheap)',o:['most cheap','cheapest','cheapiest','cheappest'],a:1,x:'cheap: 1 âm tiết, không phải phụ âm-nguyên âm-phụ âm → chỉ thêm <b>-est</b> → <b>cheapest</b>.'},
+ {q:'Our pizza is the ______ in town. (big)',o:['bigest','most big','biggest','bigger'],a:2,x:'big kết thúc bằng phụ âm–nguyên âm–phụ âm (b-i-g) → gấp đôi g + est → <b>biggest</b>.'},
+ {q:'These are the ______ cupcakes ever! (tasty)',o:['tastiest','tastyest','most tasty','tastier'],a:0,x:'Phụ âm + y → đổi y thành i + est → <b>tastiest</b>.'},
+ {q:'This is the ______ sofa you will ever sit on. (comfortable)',o:['comfortablest','most comfortable','comfortabler','most comfortablest'],a:1,x:'Tính từ dài (nhiều âm tiết) → <b>the most</b> + adj → <b>most comfortable</b>.'},
+ {q:'Mai is the ______ girl in our class. (nice)',o:['niceest','most nice','nicest','nicer'],a:2,x:'Tận cùng là -e → chỉ thêm <b>-st</b> → <b>nicest</b>.'},
+ {q:'July is the ______ month of the year here. (hot)',o:['hotest','hottest','most hot','hoter'],a:1,x:'h-o-t: phụ âm–nguyên âm–phụ âm → gấp đôi t → <b>hottest</b>.'},
+ {q:'This is the ______ ride in the park! (exciting)',o:['excitingest','most exciting','excitinger','more exciting'],a:1,x:'exciting có 3 âm tiết → <b>most exciting</b>.'},
+ {q:'Our ice cream is the ______ in the world! (good)',o:['goodest','most good','best','better'],a:2,x:'good là tính từ bất quy tắc: good → better → <b>best</b>.'}]},
+'f-prep':{t:'Part D · Prepositions',d:'Chọn giới từ chỉ thời gian hoặc vị trí đúng.',qs:[
+ {q:'We arrived ______ the cinema at 7 p.m.',o:['at','on','in','under'],a:0,x:'<b>arrive at</b> + một địa điểm cụ thể (cinema, station, school).'},
+ {q:'The cat is sleeping ______ the table.',o:['between','under','until','at'],a:1,x:'<b>under</b> = ở dưới. Chỉ vị trí.'},
+ {q:'The party starts ______ Saturday.',o:['in','at','on','by'],a:2,x:'<b>on</b> + thứ trong tuần / ngày cụ thể (on Saturday, on 7 December).'},
+ {q:'My birthday is ______ July.',o:['on','in','at','after'],a:1,x:'<b>in</b> + tháng / năm / mùa (in July, in 2026, in summer).'},
+ {q:'The test starts ______ eight o’clock.',o:['in','on','at','between'],a:2,x:'<b>at</b> + giờ cụ thể (at eight o’clock, at noon).'},
+ {q:'She sat ______ her two best friends.',o:['between','inside','towards','on'],a:0,x:'<b>between</b> = ở giữa hai người/vật.'},
+ {q:'We travelled to the beach ______ car.',o:['in','by','at','with'],a:1,x:'<b>by</b> + phương tiện (by car, by bus, by plane).'}]},
+'f-syn':{t:'Part E · Synonyms',d:'Chọn từ đồng nghĩa phù hợp nhất (dùng manh mối ngữ cảnh).',qs:[
+ {q:'The elephant was <b>huge</b>. Which word means the same?',o:['tiny','enormous','quick','quiet'],a:1,x:'huge = <b>enormous</b> = rất to. tiny là trái nghĩa.'},
+ {q:'The cheetah is a very <b>fast</b> animal.',o:['slow','quick','scary','small'],a:1,x:'fast = <b>quick</b> = nhanh.'},
+ {q:'The haunted house was really <b>scary</b>.',o:['frightening','funny','friendly','bright'],a:0,x:'scary = <b>frightening</b> = đáng sợ.'},
+ {q:'The baby started to <b>cry</b> when the music stopped.',o:['laugh','sleep','weep','shout'],a:2,x:'cry = <b>weep</b> = khóc.'},
+ {q:'Our staff are always ready to <b>assist</b> you.',o:['teach','help','thank','follow'],a:1,x:'assist = <b>help</b> = giúp đỡ.'},
+ {q:'After the long hike, Nam <b>devoured</b> three bowls of phở in five minutes!',o:['cooked','ate quickly','sold','looked at'],a:1,x:'Manh mối ngữ cảnh: <i>long hike</i> (đói), <i>three bowls</i>, <i>five minutes</i> → <b>devoured = ate quickly</b> (ăn ngấu nghiến).'}]},
+'f-read':{t:'Part F · Reading',d:'Đọc bài bên trái, trả lời câu hỏi bên phải.',read:true,qs:[
+ {q:'What is the main <b>purpose</b> of this text?',o:['To tell a funny story','To persuade people to visit the go-kart park','To explain how go-karts are made','To report news about a race'],a:1,x:'TAP – <b>Purpose</b>: quảng cáo luôn nhằm <b>thuyết phục</b> (persuade) người đọc mua/đến.'},
+ {q:'TRUE or FALSE? <i>This text is an advertisement.</i>',o:['TRUE','FALSE'],a:0,x:'Có slogan, câu mệnh lệnh “book your race today”, bán vé → <b>advertisement</b> (Text type).'},
+ {q:'TRUE or FALSE? <i>The audience of this text is people who enjoy cooking.</i>',o:['TRUE','FALSE'],a:1,x:'Đối tượng (Audience) là người thích tốc độ, đua xe, gia đình/nhóm bạn tổ chức tiệc – không phải người thích nấu ăn.'},
+ {q:'TRUE or FALSE? <i>The track is the shortest in the city.</i>',o:['TRUE','FALSE'],a:1,x:'Đoạn 2: “the <b>longest</b> in the city” → FALSE. Gạch chân từ khoá rồi tìm trong bài.'},
+ {q:'Look at paragraph 2: “Our friendly coaches are always ready to <b>support</b> you”. Which is the best synonym for <b>support</b>?',o:['help','pay','watch'],a:0,x:'support ở đây = <b>help</b> (giúp đỡ). Thay thử vào câu: “ready to help you” → hợp nghĩa.'},
+ {q:'<b>When</b> does the park close?',o:['9 a.m.','8 p.m.','10 p.m.','12 p.m.'],a:1,x:'Từ để hỏi <b>When</b> → tìm thời gian. Đoạn 3: “from 9 a.m. <b>until 8 p.m.</b>” → đóng cửa lúc 8 p.m.'},
+ {q:'<b>Who</b> must race with an adult?',o:['The coaches','Children under ten','Daredevils','Speed enthusiasts'],a:1,x:'<b>Who</b> → tìm người. Đoạn 3: “<b>Children under ten</b> must race with an adult.”'},
+ {t:'text',q:'Find <b>one word</b> in paragraph 2 that is a <b>superlative</b>.',acc:['longest','the longest'],m:'longest',x:'“the <b>longest</b> in the city”. Đề hỏi <b>one word</b> → chỉ ghi 1 từ.'},
+ {t:'text',q:'Find <b>one imperative verb</b> in paragraph 4.',acc:['book','feel','wait','don’t wait',"don't wait"],m:'book / feel / wait',x:'“Don’t <b>wait</b> – <b>book</b> your race today and <b>feel</b> the thrill!” Động từ nguyên mẫu đầu câu ra lệnh.'},
+ {t:'text',q:'Find <b>one word</b> in paragraph 2 that describes the <b>coaches</b>.',acc:['friendly'],m:'friendly',x:'“Our <b>friendly</b> coaches…” – đây cũng là <b>positive language</b>.'},
+ {t:'text',q:'What is the <b>slogan</b> of the advert?',acc:['where every lap is epic','thunder valley where every lap is epic','where every lap is epic!'],inc:'every lap is epic',m:'Thunder Valley: Where Every Lap Is Epic!',x:'Slogan là câu ngắn, dễ nhớ, thường ở cuối hoặc đầu quảng cáo.'},
+ {t:'open',q:'Look again at paragraph 1. <b>In your own words</b>, explain one of the goals of Thunder Valley.',m:'They want visitors to have a fun day that they will always remember. / They want to show young drivers how to be careful when they race.',x:'Không chép nguyên cụm “unforgettable day full of laughter” – phải <b>diễn đạt lại bằng từ của mình</b> và trả lời đầy đủ một câu.'}]},
+};
+const PORDER=['f-vocab','f-pepsi','f-sup','f-prep','f-syn','f-read'];
+const QS={};PORDER.forEach(p=>PARTS[p].qs.forEach((q,i)=>{q.id=p+'-'+i;QS[q.id]=q}));
+
+const WRITE_CHECK=['Có slogan ngắn, dễ nhớ','Mô tả sản phẩm (màu sắc, chất liệu, đặc điểm)','Dùng personal pronouns (you, your, we…)','Dùng emotive hoặc positive language','Có ít nhất 1 superlative viết đúng','Kết thúc bằng câu mệnh lệnh (imperative)','Không chép từ bài Reading','Viết bằng bút đen, chữ rõ ràng'];
+
+const SECTIONS={review:[['r-info','Thông tin bài thi'],['r-vocab','Vocabulary'],['r-pepsi','PEPSI'],['r-sup','Superlatives'],['r-tap','TAP'],['r-syn','Synonyms'],['r-prep','Prepositions'],['r-read','Reading tips'],['r-write','Writing']],
+final:[['f-vocab','A. Vocab'],['f-pepsi','B. PEPSI'],['f-sup','C. Superlatives'],['f-prep','D. Prepositions'],['f-syn','E. Synonyms'],['f-read','F. Reading'],['f-write','G. Writing'],['f-res','Kết quả']]};
+const CLASSES={huong:'Mỹ Hương',han:'Gia Hân'};
+
+/* ---------- STATE ---------- */
+const KEY='g7-endterm1-hh-v1';
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.cls)S={cur:null,zoom:140,mode:'review',sec:{review:'r-info',final:'f-vocab'},cls:{}};
+const C=()=>{const k=S.cur;if(!S.cls[k])S.cls[k]={roster:[{n:CLASSES[k],p:0}],called:[],ans:{},chk:{},txt:{},tick:{},rev:{},draft:''};return S.cls[k]};
+let svT;const save=()=>{clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},200)};
+
+/* ---------- SOUND ---------- */
+let AC=null;const ac=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC};
+function tone(f,d,type='sine',t0=0,vol=.15,f2){const a=ac();if(!a)return;const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
+const SND={
+ click(){tone(700,.07,'square',0,.07);tone(1050,.06,'square',.05,.05)},
+ ok(){[523,659,784,1047].forEach((f,i)=>tone(f,.16,'triangle',i*.09,.2));[1568,2093,2637].forEach((f,i)=>tone(f,.25,'sine',.4+i*.07,.08))},
+ bad(){tone(330,.32,'sawtooth',0,.11,250);tone(250,.5,'sawtooth',.32,.11,140)},
+ reveal(){tone(400,.28,'sine',0,.12,1300);tone(1300,.12,'triangle',.25,.08)},
+ tick(){tone(1200,.025,'square',0,.05)},
+ win(){[392,523,659,784,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',i*.12,.18))}
+};
+function confetti(n=46){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#f28a2e','#0f8b8d','#ffd166','#ef476f','#06d6a0','#118ab2'];for(let i=0;i<n;i++){const s=document.createElement('i');s.className='cf';s.style.left=Math.random()*100+'vw';s.style.background=rnd(cols);s.style.setProperty('--x',(Math.random()*200-100)+'px');s.style.animationDelay=Math.random()*.3+'s';s.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(s);setTimeout(()=>s.remove(),2100)}}
+
+/* ---------- SPEECH ---------- */
+let voice=null;const pickV=()=>{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang)&&/female|Libby|Sonia|Kate|Serena|Google UK English Female/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null};
+try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang='en-GB';u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- HELPERS ---------- */
+const norm=s=>String(s||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
+function isRight(q){const c=C();if(q.t==='text'){const v=norm(c.txt[q.id]);if(!v)return false;return q.acc.some(a=>norm(a)===v)||(q.inc&&v.includes(q.inc))}if(q.t==='open')return c.ans[q.id]===1;return c.ans[q.id]===q.a}
+function qBlock(q,n){
+ const c=C(),chk=c.chk[q.id];let body='';
+ if(!q.t){body=`<div class="opts">`+q.o.map((o,i)=>{let k='opt';if(c.ans[q.id]===i)k+=' sel';if(chk){if(i===q.a)k+=' ok';else if(c.ans[q.id]===i)k+=' bad'}return `<button class="${k}" data-q="${q.id}" data-i="${i}"><b>${'ABCD'[i]}</b><span>${o}</span></button>`}).join('')+`</div>`}
+ else if(q.t==='text')body=`<input class="tin" data-q="${q.id}" value="${esc(c.txt[q.id]||'')}" placeholder="Type your answer…" autocomplete="off">`;
+ else body=`<textarea class="tin" data-q="${q.id}" rows="3" placeholder="Write your answer in your own words…">${esc(c.txt[q.id]||'')}</textarea>`;
+ let fb='';
+ if(chk){
+  if(q.t==='open'){fb=`<div class="fb ${c.ans[q.id]===1?'good':c.ans[q.id]===0?'nope':''}" style="${c.ans[q.id]==null?'background:var(--or3);border:2px solid var(--line)':''}">${c.ans[q.id]!=null?`<strong>${esc(chk)}</strong>`:''}<p><b>Gợi ý đáp án:</b> ${q.m} ${say(q.m)}</p><p>${q.x}</p>${c.ans[q.id]==null?`<div class="qa"><button class="btn" style="background:var(--ok)" data-grade="${q.id}" data-v="1">Đạt</button><button class="btn" style="background:var(--no)" data-grade="${q.id}" data-v="0">Chưa đạt</button></div>`:''}</div>`}
+  else{const r=isRight(q);const ans=q.t==='text'?q.m:`${'ABCD'[q.a]}. ${q.o[q.a]}`;fb=`<div class="fb ${r?'good':'nope'}"><strong>${esc(chk)}</strong> ${r?'Correct!':'Đáp án đúng: <b>'+ans+'</b>'}<p>${q.x}</p></div>`}
+ }
+ return `<div class="q" id="b-${q.id}"><div class="qt"><span class="qn">${n}</span>${q.q} ${say(q.q.replace(/______/g,'blank'))}</div>${body}<div class="qa"><button class="btn alt" data-chk="${q.id}">${q.t==='open'?'Show đáp án':'Chấm'}</button><button class="btn ghost" data-redo="${q.id}">Làm lại</button></div>${fb}</div>`;
+}
+const reQ=id=>{const el=document.getElementById('b-'+id);const p=id.slice(0,id.lastIndexOf('-'));const i=+id.slice(id.lastIndexOf('-')+1);if(el)el.outerHTML=qBlock(QS[id],i+1)};
+const nextBtn=()=>{const L=SECTIONS[S.mode];const i=L.findIndex(x=>x[0]===S.sec[S.mode]);return i<L.length-1?`<div class="next"><button class="btn" data-go="${L[i+1][0]}">Tiếp theo: ${L[i+1][1]} →</button></div>`:''};
+const rev=(id,label,inner)=>{const o=C().rev[id];return `<button class="chip ${o?'open':''}" data-rev="${id}">${o?inner:label}</button>`};
+
+/* ---------- VIEWS ---------- */
+const V={
+'r-info':()=>`<h1 class="title">End Term 1 · Grade 7</h1><p class="lead">Ôn thật chắc trước khi thi nhé!</p>
+<div class="grid">
+<div class="card"><div class="big">7–11</div><h3>December</h3><p>Thi trên lớp, làm bài viết tay trên giấy.</p></div>
+<div class="card"><h3>Bài thi gồm 3 phần</h3><p><span class="tag">A</span> Vocabulary – 10 câu, chọn 1 trong 2 từ<br><span class="tag">B</span> Reading<br><span class="tag">C</span> Writing – viết quảng cáo</p></div>
+<div class="card"><h3>Kiểm tra những gì?</h3><p><b>Vocab:</b> Unit 2 Lessons 1, 2, 3<br><b>Reading:</b> PEPSI, TAP, synonyms, prepositions<br><b>Writing:</b> đoạn văn thuyết phục mô tả và bán một sản phẩm</p></div>
+<div class="card"><h3>Luật phòng thi</h3><p>Chỉ có bút đen và nước trên bàn. Không dùng sách, vở, tờ từ vựng. Nhìn bài của mình, giữ im lặng.</p></div></div>
+<div class="tip"><b>Mang theo:</b> black pen. Xem lại Review Lesson và vocabulary trên LMS.</div>${nextBtn()}`,
+'r-vocab':()=>{let n=0;return `<h1 class="title">Vocabulary · Unit 2</h1><p class="lead">Bấm loa để nghe. Bấm “Show nghĩa” để hiện nghĩa tiếng Việt và câu ví dụ.</p>
+<div class="row" style="margin-bottom:.8em"><button class="btn alt" data-revall="1">Hiện hết</button><button class="btn ghost" data-revall="0">Ẩn hết</button></div>`+
+VOCAB.map(([L,ws])=>`<h2 style="margin-top:.6em">${L}</h2><div class="grid">`+ws.map(w=>{const id='v'+(n++);const o=C().rev[id];return `<div class="card"><div class="row" style="gap:.2em"><span class="vw">${w[0]}</span>${say(w[0])}</div><div><span class="pos">(${w[1]})</span> <span class="ipa">${w[2]}</span></div><div style="margin-top:.3em">${w[3]}</div>${o?`<div class="hide"><div class="vn">${w[4]}</div><div>${w[5]} ${say(w[5])}</div><div class="pos">${w[6]}</div></div>`:''}<div style="margin-top:.5em"><button class="btn ghost" data-rev="${id}" data-spk="${esc(w[0]+'. '+w[5])}">${o?'Ẩn':'Show nghĩa'}</button></div></div>`}).join('')+`</div>`).join('')+nextBtn()},
+'r-pepsi':()=>`<h1 class="title">PEPSI · Persuasive techniques</h1><p class="lead">Cần cho cả Reading và Writing: nhận ra kĩ thuật và nói được tác dụng (effect).</p>
+<div class="grid">`+PEPSI.map(p=>`<div class="card"><div class="row"><span class="big">${p[0]}</span><div><h3 style="margin:0">${p[1]}</h3><span class="vn">${p[2]}</span></div></div><p>${p[3]}</p><p><span class="tag">Ví dụ</span> ${p[4]} ${say(p[4])}</p><p><b>Effect:</b> ${p[5]} ${say(p[5])}<br><span class="pos">${p[6]}</span></p></div>`).join('')+`</div>
+<div class="tip"><b>Emotive hay Positive?</b> Emotive = cảm xúc <b>mạnh, kịch tính</b> (heart-pounding, spooky, mouth-watering). Positive = từ <b>dễ chịu, tốt đẹp</b> (happy, healthy, clean, beautiful).</div>
+<div class="tip"><b>Mẹo nhận Imperative:</b> câu bắt đầu bằng động từ nguyên mẫu: <i>Try, Buy, Book, Join, Step into, Experience, Don’t miss…</i></div>${nextBtn()}`,
+'r-sup':()=>`<h1 class="title">Superlatives · Spelling rules</h1><p class="lead">So sánh nhất phải viết đúng chính tả mới được điểm.</p>
+<div class="grid">
+<div class="card"><h3>1. Tận cùng -e → + st</h3><p>nice → <b>nicest</b> ${say('nice, nicest')}<br>safe → <b>safest</b></p></div>
+<div class="card"><h3>2. Phụ âm–nguyên âm–phụ âm → gấp đôi + est</h3><p>big → <b>biggest</b> ${say('big, biggest')}<br>flat → <b>flattest</b></p></div>
+<div class="card"><h3>3. Phụ âm + y → i + est</h3><p>easy → <b>easiest</b> ${say('easy, easiest')}<br>pretty → <b>prettiest</b></p></div>
+<div class="card"><h3>4. Từ 2–3 âm tiết trở lên → most</h3><p>beautiful → <b>most beautiful</b> ${say('beautiful, most beautiful')}<br>dangerous → <b>most dangerous</b></p></div>
+<div class="card"><h3>Bonus: bất quy tắc</h3><p>good → <b>best</b> · bad → <b>worst</b> ${say('good, best. bad, worst')}</p></div></div>
+<div class="card"><h3>Thử nhanh – bấm để xem đáp án</h3><div class="row">${rev('s1','intelligent →','intelligent → most intelligent')}${rev('s2','strong →','strong → strongest')}${rev('s3','fluffy →','fluffy → fluffiest')}${rev('s4','hot →','hot → hottest')}${rev('s5','safe →','safe → safest')}${rev('s6','delicious →','delicious → most delicious')}</div></div>${nextBtn()}`,
+'r-tap':()=>`<h1 class="title">TAP · Text type, Audience, Purpose</h1><p class="lead">Dùng TAP để trả lời câu TRUE/FALSE về bài đọc.</p>
+<div class="grid">
+<div class="card"><div class="big">T</div><h3>Text type ${say('Text type')}</h3><p>Loại văn bản. Unit 2 học về <b>media</b>: TV, mail, radio, billboard, newspaper, online.</p></div>
+<div class="card"><div class="big">A</div><h3>Audience ${say('Audience')}</h3><p>Nhóm người đọc, nghe, xem văn bản. Ví dụ: <i>teenagers who like art, kids who like to read, adults who like dinosaurs and museums</i>.</p></div>
+<div class="card"><div class="big">P</div><h3>Purpose ${say('Purpose')}</h3><p>Lí do viết văn bản. Quảng cáo luôn nhằm <b>persuade</b> (thuyết phục) người đọc mua sản phẩm, bằng các kĩ thuật PEPSI.</p></div></div>
+<div class="card"><h3>Luyện TAP</h3><p style="font-size:1.1em"><i>“Calling all young bookworms! Visit Page Turner Library this summer and borrow three free comics every week!”</i> ${say('Calling all young bookworms! Visit Page Turner Library this summer and borrow three free comics every week!')}</p>
+<div class="row">${rev('t1','T = ?','T = an advertisement')}${rev('t2','A = ?','A = kids who like reading')}${rev('t3','P = ?','P = to persuade them to visit the library')}</div></div>${nextBtn()}`,
+'r-syn':()=>`<h1 class="title">Synonyms · Từ đồng nghĩa</h1><p class="lead">Synonyms là những từ có nghĩa giống hoặc gần giống nhau, như <b>happy</b> và <b>cheerful</b>.</p>
+<div class="card"><h3>Tìm từ đồng nghĩa – bấm để xem</h3><div class="row">${rev('y1','big','big = huge / large')}${rev('y2','fast','fast = quick / speedy')}${rev('y3','small','small = tiny / little')}${rev('y4','scary','scary = frightening / spooky')}${rev('y5','cry','cry = weep / sob')}${rev('y6','assist','assist = help')}${rev('y7','begin','begin = start')}${rev('y8','amazing','amazing = epic / incredible')}</div></div>
+<div class="card"><h3>Không biết từ? Dùng manh mối ngữ cảnh (context clues)!</h3><p style="font-size:1.1em"><i>“Samuel hungrily <b>ingurgitated</b> his entire lunch in two minutes flat!”</i> ${say('Samuel hungrily ingurgitated his entire lunch in two minutes flat!')}</p><p>Đọc các từ đứng trước và sau: <i>hungrily, lunch</i> …</p>${rev('y9','ingurgitated = ?','ingurgitated = ate')}</div>
+<div class="tip"><b>Mẹo làm bài:</b> thay từng đáp án vào câu, đọc lại. Câu nào vẫn đúng nghĩa thì chọn.</div>${nextBtn()}`,
+'r-prep':()=>{const c=C();let i=0;const words=PREP_PARA.split(' ').map(w=>{const p=w[0]==='^';const t=p?w.slice(1):w;const id='w'+(i++);let k='w';const m=c.rev['pm'+id],sh=c.rev.pshow;if(sh){if(p)k+=' g';else if(m)k+=' x'}else if(m)k+=' m';return `<span class="${k}" data-w="${id}">${t}</span>`}).join(' ');
+return `<h1 class="title">Prepositions · Giới từ</h1><p class="lead">Giới từ là từ nối, dùng để chỉ <b>vị trí</b> của vật hoặc <b>thời gian</b> sự việc xảy ra.</p>
+<div class="grid"><div class="card"><h3>Vị trí, hướng</h3><p>in, on, under, inside, outside, beside, next to, behind, between, above, towards, to, at ${say('in, on, under, inside, outside, beside, next to, behind, between, above, towards')}</p></div>
+<div class="card"><h3>Thời gian</h3><table><tr><td><b>at</b></td><td>giờ: at 9 o’clock, at noon</td></tr><tr><td><b>on</b></td><td>thứ, ngày: on Monday, on 7 December</td></tr><tr><td><b>in</b></td><td>tháng, năm, mùa: in July, in 2026</td></tr><tr><td><b>after / before / until</b></td><td>after lunch, until 8 p.m.</td></tr></table></div></div>
+<div class="card"><h3>Trò chơi: bấm vào tất cả giới từ trong đoạn văn</h3><p style="font-size:1.15em;line-height:1.9">${words} ${say(strip(PREP_PARA.replace(/\^/g,'')))}</p>
+<div class="row"><button class="btn alt" data-pshow="1">Show đáp án</button><button class="btn ghost" data-pshow="0">Làm lại</button><span id="pcount">${c.rev.pshow?'Có 11 giới từ – màu xanh là đáp án, màu đỏ là chọn nhầm.':''}</span></div></div>${nextBtn()}`},
+'r-read':()=>`<h1 class="title">Reading · Mẹo làm bài</h1>
+<div class="grid"><div class="card"><h3>4 kĩ thuật tìm đáp án</h3><p>1. <b>Eliminate</b> – loại đáp án chắc chắn sai<br>2. <b>Skim</b> – đọc lướt để hiểu ý chính<br>3. <b>Scan</b> – dò tìm từ khoá trong câu hỏi<br>4. Tìm <b>synonyms</b> của từ khoá nếu không thấy từ y hệt</p></div>
+<div class="card"><h3>Question words</h3><table><tr><td><b>Who</b></td><td>người</td></tr><tr><td><b>What</b></td><td>thông tin cụ thể</td></tr><tr><td><b>Where</b></td><td>nơi chốn</td></tr><tr><td><b>When</b></td><td>thời gian, ngày tháng</td></tr><tr><td><b>Why</b></td><td>lí do – tìm “because”</td></tr><tr><td><b>How</b></td><td>cách thức</td></tr></table></div></div>
+<h2>Các dạng câu hỏi</h2><div class="grid">
+<div class="card"><h3>Multiple choice</h3><p>Chỉ 1 đáp án đúng. Gạch chân từ khoá trong câu hỏi và đáp án, tìm chúng (hoặc từ đồng nghĩa) trong bài.</p></div>
+<div class="card"><h3>True / False</h3><p>Gạch chân từ khoá, tìm bằng chứng trong bài. <b>Không có “Not given”.</b></p></div>
+<div class="card"><h3>Finding information</h3><p>Đề hỏi <b>one word</b> thì chỉ viết <b>1 từ</b> – không viết 2, 3 từ hay cả câu!</p></div>
+<div class="card"><h3>Synonyms</h3><p>Dùng context clues, thay đáp án vào câu để thử.</p></div>
+<div class="card"><h3>Explain in your own words</h3><p>Diễn đạt lại bằng <b>từ của mình</b>, không chép cụm từ trong bài. Trả lời đủ ý, câu quá ngắn khó được điểm.</p></div></div>${nextBtn()}`,
+'r-write':()=>`<h1 class="title">Writing · Persuasive advert</h1><p class="lead">Đề sẽ cho sẵn sản phẩm – <b>KHÔNG đổi chủ đề</b>. Phải có slogan, mô tả sản phẩm và kĩ thuật PEPSI.</p>
+<div class="grid"><div class="card"><h3>Dàn ý 5 bước</h3><p>1. <b>Slogan</b> – ngắn, bắt tai<br>2. <b>Hook</b> – câu hỏi gây chú ý (Are you…? Do you…?)<br>3. <b>Description</b> – trông thế nào, làm bằng gì, mùi vị/cảm giác<br>4. <b>PEPSI</b> – rải đủ 5 kĩ thuật<br>5. <b>Call to action</b> – kết bằng câu mệnh lệnh</p></div>
+<div class="card"><h3>Chú thích màu</h3><p><span class="hl t-p">Personal pronouns</span> <span class="hl t-e">Emotive</span> <span class="hl t-pos">Positive</span> <span class="hl t-s">Superlative</span> <span class="hl t-i">Imperative</span></p></div></div>
+<div class="card"><h3>Bài mẫu: a new ice cream ${say('Frosty Swirl: Cool Down in Style! Are you melting in the summer heat? Frosty Swirl is the creamiest ice cream you will ever taste. Each cone is filled with smooth mango and coconut swirls and topped with crunchy rainbow sprinkles. One bite and you will feel a cool, mouth-watering explosion of flavour. It is fresh, healthy and made with real fruit. Don’t melt – grab your Frosty Swirl today!')}</h3>
+<p style="font-size:1.08em"><b>Frosty Swirl: Cool Down in Style!</b><br>Are <span class="hl t-p">you</span> melting in the summer heat? Frosty Swirl is the <span class="hl t-s">creamiest</span> ice cream <span class="hl t-p">you</span> will ever taste. Each cone is filled with smooth mango and coconut swirls and topped with crunchy rainbow sprinkles. One bite and <span class="hl t-p">you</span> will feel a cool, <span class="hl t-e">mouth-watering explosion</span> of flavour. It is <span class="hl t-pos">fresh, healthy</span> and made with real fruit. <span class="hl t-i">Don’t melt</span> – <span class="hl t-i">grab</span> <span class="hl t-p">your</span> Frosty Swirl today!</p></div>
+<div class="warn"><b>Cẩn thận!</b> KHÔNG chép thông tin từ bài Reading hay các bài viết đã làm trên lớp – sẽ bị trừ rất nhiều điểm.</div>${nextBtn()}`,
+'f-write':()=>{const c=C();const wc=(c.draft.trim().match(/\S+/g)||[]).length;return `<h1 class="title">Part G · Writing</h1>
+<div class="card" style="border-color:var(--or)"><h3>Write an advertisement for a new pair of trainers. ${say('Write an advertisement for a new pair of trainers.')}</h3><p>You should:<br>• write an interesting <b>slogan</b> for the advertisement<br>• include a <b>description</b> of the trainers<br>• include <b>persuasive writing techniques</b> (PEPSI)</p></div>
+<div class="split" style="margin-top:.6em"><div><textarea id="draft" rows="11" placeholder="Slogan:&#10;&#10;Your advert…">${esc(c.draft)}</textarea><p class="pos" id="wc">${wc} words</p></div>
+<div><div class="card"><h3>Checklist</h3>${WRITE_CHECK.map((t,i)=>`<button class="opt ${c.tick['k'+i]?'ok':''}" style="width:100%;margin-bottom:.35em" data-tick="k${i}"><b>${c.tick['k'+i]?'✓':''}</b><span>${t}</span></button>`).join('')}</div></div></div>
+<div class="row" style="margin-top:.6em"><button class="btn alt" data-rev="model">${c.rev.model?'Ẩn bài mẫu':'Show bài mẫu'}</button></div>
+${c.rev.model?`<div class="card" style="margin-top:.6em"><h3>Bài mẫu ${say('CloudStep: Walk on Air! Are you tired of heavy, boring shoes? Meet CloudStep, the lightest trainers you will ever wear! Each pair is made with soft, breathable fabric and a bouncy sole, so your feet feel happy all day long. Choose from five bright colours, from sunny yellow to ocean blue. Whether you are a sports enthusiast or you simply love style, CloudStep will make every step feel amazing. Don’t wait – grab your pair today and walk on air!')}</h3><p style="font-size:1.08em"><b>CloudStep: Walk on Air!</b><br>Are <span class="hl t-p">you</span> tired of heavy, boring shoes? Meet CloudStep, the <span class="hl t-s">lightest</span> trainers <span class="hl t-p">you</span> will ever wear! Each pair is made with soft, breathable fabric and a bouncy sole, so <span class="hl t-p">your</span> feet feel <span class="hl t-pos">happy</span> all day long. <span class="hl t-i">Choose</span> from five <span class="hl t-pos">bright</span> colours, from sunny yellow to ocean blue. Whether you are a sports enthusiast or you simply love style, CloudStep will make every step feel <span class="hl t-e">amazing</span>. <span class="hl t-i">Don’t wait</span> – <span class="hl t-i">grab</span> your pair today and walk on air!</p><p class="pos">Dùng vocab của Unit 2: enthusiast, style. Bài mẫu chỉ để tham khảo, khi thi hãy tự viết.</p></div>`:''}${nextBtn()}`},
+'f-res':()=>{const c=C();let T=0,R=0;const rows=PORDER.map(p=>{const qs=PARTS[p].qs;const r=qs.filter(q=>c.chk[q.id]&&isRight(q)).length;const d=qs.filter(q=>c.chk[q.id]).length;T+=qs.length;R+=r;return `<tr><td>${PARTS[p].t}</td><td style="width:40%"><div class="bar"><i style="width:${r/qs.length*100}%"></i></div></td><td style="text-align:right;white-space:nowrap"><b>${r}</b>/${qs.length} <span class="pos">(đã chấm ${d})</span></td></tr>`}).join('');const pc=Math.round(R/T*100);
+return `<h1 class="title">Kết quả · ${esc(CLASSES[S.cur])}</h1><div class="card"><div class="row"><span class="big">${pc}%</span><div><h3 style="margin:0">${R} / ${T} câu đúng</h3><span class="pos">${pc>=85?'Sẵn sàng đi thi rồi!':pc>=60?'Khá lắm, ôn lại phần còn yếu nhé.':'Cần ôn thêm – quay lại phần Ôn tập nha.'}</span></div></div></div>
+<div class="card"><table>${rows}</table></div><div class="row"><button class="btn" id="cele">Ăn mừng!</button><button class="btn ghost" id="wipe">Xoá toàn bộ bài làm của lớp này</button></div>`}
+};
+PORDER.forEach(p=>{V[p]=()=>{const P=PARTS[p];const qs=P.qs.map((q,i)=>qBlock(q,i+1)).join('');const tools=`<div class="row" style="margin-bottom:.8em"><button class="btn alt" data-chkall="${p}">Chấm cả phần</button><button class="btn ghost" data-redoall="${p}">Làm lại cả phần</button></div>`;
+ if(P.read)return `<h1 class="title">${P.t}</h1><p class="lead">${P.d}</p>${tools}<div class="split"><div><div class="passage"><h2>Thunder Valley Go-Kart Park ${say(PASSAGE.map(x=>strip(x[1])).join(' '))}</h2>${PASSAGE.map(x=>`<p><span class="pn">${x[0]}</span> ${x[1]}</p>`).join('')}</div></div><div>${qs}</div></div>${nextBtn()}`;
+ return `<h1 class="title">${P.t}</h1><p class="lead">${P.d}</p>${tools}${qs}${nextBtn()}`}});
+
+/* ---------- RENDER ---------- */
+const $=s=>document.querySelector(s),view=$('#view');
+function render(){if(!S.cur){$('#ovClass').classList.add('on');return}
+ C();$('#classBtn').textContent='Lớp: '+CLASSES[S.cur];
+ document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));
+ const sec=S.sec[S.mode];$('#sub').innerHTML=SECTIONS[S.mode].map(([k,l])=>`<button data-go="${k}" class="${k===sec?'on':''}">${l}</button>`).join('');
+ view.innerHTML=V[sec]();applyZoom();scoreHead()}
+function applyZoom(){view.style.fontSize=(17*S.zoom/100)+'px';$('#zv').textContent=S.zoom+'%'}
+function scoreHead(){const t=C().roster.reduce((a,s)=>a+s.p,0);$('#scoreBtn').textContent='Điểm: '+t}
+function go(k){S.sec[S.mode]=k;save();render();scrollTo({top:0,behavior:'smooth'})}
+function check(id){const q=QS[id],c=C();
+ if(q.t==='open'){c.chk[id]=' ';delete c.ans[id];SND.reveal();reQ(id);save();return}
+ if(q.t==='text'?!norm(c.txt[id]):c.ans[id]==null){SND.bad();const el=document.getElementById('b-'+id);el.querySelector('.qa').insertAdjacentHTML('afterend','<div class="fb nope"><strong>Chưa chọn đáp án!</strong></div>');setTimeout(()=>{const f=el.querySelector('.fb');if(f&&!c.chk[id])f.remove()},1500);return}
+ const r=isRight(q);c.chk[id]=r?rnd(OKW):rnd(NOW);r?(SND.ok(),confetti()):SND.bad();reQ(id);save()}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-w]');if(!t)return;const d=t.dataset;
+ if(d.say!=null){speak(d.say);return}
+ if(d.cls){S.cur=d.cls;$('#ovClass').classList.remove('on');SND.reveal();save();render();return}
+ if(d.mode){S.mode=d.mode;save();render();return}
+ if(d.go){go(d.go);return}
+ if(d.close!=null){t.closest('.ov').classList.remove('on');return}
+ const c=C();
+ if(d.q&&d.i!=null){if(c.chk[d.q])return;c.ans[d.q]=+d.i;SND.click();reQ(d.q);save();return}
+ if(d.chk){check(d.chk);return}
+ if(d.redo){delete c.chk[d.redo];delete c.ans[d.redo];delete c.txt[d.redo];SND.click();reQ(d.redo);save();return}
+ if(d.grade){const ok=d.v==='1';c.ans[d.grade]=ok?1:0;c.chk[d.grade]=ok?rnd(OKW):rnd(NOW);ok?(SND.ok(),confetti()):SND.bad();reQ(d.grade);save();return}
+ if(d.chkall){const qs=PARTS[d.chkall].qs;let r=0,n=0;qs.forEach(q=>{if(q.t==='open'){if(!c.chk[q.id])c.chk[q.id]=' ';return}const has=q.t==='text'?norm(c.txt[q.id]):c.ans[q.id]!=null;if(!has)return;n++;if(isRight(q)){r++;if(!c.chk[q.id])c.chk[q.id]=rnd(OKW)}else if(!c.chk[q.id])c.chk[q.id]=rnd(NOW)});n&&r/n>=.7?(SND.win(),confetti(80)):(n?SND.bad():SND.reveal());save();render();return}
+ if(d.redoall){PARTS[d.redoall].qs.forEach(q=>{delete c.chk[q.id];delete c.ans[q.id];delete c.txt[q.id]});SND.click();save();render();return}
+ if(d.rev){const o=!c.rev[d.rev];c.rev[d.rev]=o;if(o){SND.reveal();if(d.spk)speak(d.spk)}else SND.click();save();render();return}
+ if(d.revall){const v=d.revall==='1';for(let i=0;i<30;i++)c.rev['v'+i]=v;SND.reveal();save();render();return}
+ if(d.w){if(c.rev.pshow)return;c.rev['pm'+d.w]=!c.rev['pm'+d.w];SND.click();save();render();return}
+ if(d.pshow){if(d.pshow==='1'){c.rev.pshow=true;let ok=0,bad=0;let i=0;PREP_PARA.split(' ').forEach(w=>{const id='w'+(i++);if(c.rev['pm'+id]){w[0]==='^'?ok++:bad++}});ok>=9&&!bad?(SND.win(),confetti(70)):SND.reveal()}else{Object.keys(c.rev).forEach(k=>{if(k.startsWith('pm'))delete c.rev[k]});c.rev.pshow=false;SND.click()}save();render();return}
+ if(d.tick){c.tick[d.tick]=!c.tick[d.tick];c.tick[d.tick]?SND.ok():SND.click();save();render();return}
+});
+view.addEventListener('input',e=>{const t=e.target;if(t.id==='draft'){C().draft=t.value;$('#wc').textContent=(t.value.trim().match(/\S+/g)||[]).length+' words';save();return}if(t.dataset.q){C().txt[t.dataset.q]=t.value;save()}});
+view.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.tin')){e.preventDefault();check(e.target.dataset.q)}});
+view.addEventListener('click',e=>{if(e.target.id==='cele'){SND.win();confetti(120)}if(e.target.id==='wipe'){const b=e.target;if(b.dataset.sure){const k=S.cur;delete S.cls[k];save();render()}else{b.dataset.sure='1';b.textContent='Bấm lần nữa để xoá';b.style.background='var(--no)';b.style.color='#fff'}}});
+$('#classBtn').onclick=()=>$('#ovClass').classList.add('on');
+$('#zm').onclick=()=>{S.zoom=Math.max(100,S.zoom-10);applyZoom();save();SND.click()};
+$('#zp').onclick=()=>{S.zoom=Math.min(210,S.zoom+10);applyZoom();save();SND.click()};
+
+/* random name: spins ~2s, everyone gets called once before repeats */
+let spinning=false;
+function spin(){if(spinning)return;const c=C();const names=c.roster.map(s=>s.n);if(!names.length)return;let pool=names.filter(n=>!c.called.includes(n));if(!pool.length){c.called=[];pool=names.slice()}const win=rnd(pool);spinning=true;const el=$('#spinName');let t=0,step=60;const run=()=>{el.textContent=rnd(names);SND.tick();t+=step;step*=1.12;if(t<2000)setTimeout(run,step);else{el.textContent=win;c.called.push(win);save();SND.win();confetti(50);spinning=false}};run()}
+$('#spinBtn').onclick=()=>{$('#ovSpin').classList.add('on');spin()};$('#spinAgain').onclick=spin;
+function drawScore(){const c=C();$('#scoreTitle').textContent='Bảng điểm · '+CLASSES[S.cur];$('#scoreList').innerHTML=c.roster.map((s,i)=>`<div class="st"><b>${esc(s.n)}</b><button data-pt="${i}" data-v="-1">−1</button><span class="pt">${s.p}</span><button data-pt="${i}" data-v="1">+1</button><button data-pt="${i}" data-v="2">+2</button></div>`).join('');$('#rosterTxt').value=c.roster.map(s=>s.n).join('\n')}
+$('#scoreBtn').onclick=()=>{drawScore();$('#ovScore').classList.add('on')};
+$('#scoreList').onclick=e=>{const b=e.target.closest('[data-pt]');if(!b)return;const s=C().roster[+b.dataset.pt];const v=+b.dataset.v;s.p+=v;v>0?(SND.ok(),confetti(30)):SND.bad();save();drawScore();scoreHead()};
+$('#rosterSave').onclick=()=>{const c=C();const old=Object.fromEntries(c.roster.map(s=>[s.n,s.p]));const L=$('#rosterTxt').value.split('\n').map(x=>x.trim()).filter(Boolean);c.roster=(L.length?L:[CLASSES[S.cur]]).map(n=>({n,p:old[n]||0}));c.called=c.called.filter(n=>L.includes(n));SND.reveal();save();drawScore();scoreHead()};
+$('#ptReset').onclick=()=>{C().roster.forEach(s=>s.p=0);SND.click();save();drawScore();scoreHead()};
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o&&o.id!=='ovClass'||e.target===o&&S.cur)o.classList.remove('on')}));
+render();
+}
+</script>
+</body>
+</html>

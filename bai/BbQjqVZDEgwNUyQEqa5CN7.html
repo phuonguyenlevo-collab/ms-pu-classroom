@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An Tường · Maths End-Term 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+/* VOICE: lively, warm classroom game for a hasty Grade 8 student
+   IDEA: a maths "mission map" workbook – 8 topic stations, games, final exam
+   PICTURE: factor trees, Venn, pies, number lines, bar models drawn in SVG
+   COLOUR and TYPE: teacher's light-orange signature; Baloo 2 headings, Nunito body
+   LAYOUT: sticky toolbar + tab stations; 2x2 answer grid; big text for projector */
+:root{color-scheme:light;--fs:1.3;--bg:#fff4e8;--card:#fff;--ink:#2a1a0e;--mut:#7a5a40;--or:#ff7a1a;--or2:#ffb87a;--or3:#ffe6cf;--gr:#16a34a;--rd:#e5484d;--bl:#2f6ff0;--yl:#ffd23f;--pu:#8b5cf6;--line:#f3d2b3}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(16px*var(--fs));scroll-padding-top:6rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.bal{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select{font:inherit;font-size:max(16px,1rem)}
+.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:3px solid var(--or2);box-shadow:0 4px 14px #ff7a1a22}
+.tbar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.4rem .8rem}
+.brand{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;color:var(--or);font-size:1.05rem;margin-right:auto;white-space:nowrap}
+.tool{display:flex;align-items:center;gap:.25rem;background:var(--or3);border-radius:999px;padding:.15rem .3rem}
+.tb{border:0;background:#fff;border-radius:999px;min-height:2rem;min-width:2rem;padding:.1rem .55rem;font-weight:800;box-shadow:0 2px 0 #f1c39b}
+.tb:hover{background:var(--yl)}
+.tb.or{background:var(--or);color:#fff;box-shadow:0 2px 0 #c85500}
+#fsv{font-weight:800;min-width:3.2em;text-align:center;font-size:.85rem}
+#score{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:1.3rem;color:#b44b00;min-width:2ch;text-align:center;display:inline-block}
+#score.pop{animation:pop .5s}
+#curName{font-weight:900;color:var(--bl);max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav{display:flex;gap:.3rem;overflow-x:auto;padding:.3rem .8rem .5rem;scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;font-size:.85rem;padding:.35rem .75rem;border-radius:999px;background:var(--or3);border:2px solid transparent;white-space:nowrap}
+nav a.on{background:var(--or);color:#fff}
+nav a .ck{color:var(--gr)}nav a.on .ck{color:#fff}
+main{max-width:1240px;margin:auto;padding:1rem max(3vw,12px) 5rem}
+.sec{display:none;animation:fade .35s}.sec.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:center;background:var(--hc,#ff7a1a);color:#fff;border-radius:28px;padding:1.2rem 1.4rem;box-shadow:0 8px 0 #0002;position:relative;overflow:hidden}
+.hero h2{font-size:clamp(1.8rem,4vw,2.7rem)}
+.hero .tnum{display:inline-block;background:#fff3;border-radius:999px;padding:.1rem .7rem;font-weight:900;font-size:.85rem}
+.hero .vi{font-size:1.1rem;font-weight:800;opacity:.95;margin:.2rem 0 .5rem}
+.hero .pic{background:#fff;color:var(--ink);border-radius:22px;padding:.6rem;display:grid;place-items:center;min-height:9rem}
+.hero .pic svg{width:100%;height:auto;max-height:15rem}
+.prog{font-weight:900;background:#fff;color:var(--hc);display:inline-block;padding:.15rem .7rem;border-radius:999px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+h3.st{font-size:1.45rem;margin:1.4rem 0 .6rem;color:#b44b00;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.card{background:var(--card);border-radius:22px;padding:1rem 1.2rem;border:3px solid var(--line);box-shadow:0 5px 0 #f1c39b}
+.card ul{margin:.2rem 0;padding-left:1.2rem}.card li{margin:.35rem 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.ex-box{background:var(--or3);border-radius:14px;padding:.5rem .8rem;margin:.5rem 0;font-weight:700}
+.trap{margin-top:1rem;background:#fff0f0;border:3px dashed var(--rd);border-radius:20px;padding:.8rem 1rem;font-weight:800;color:#a3171b;display:flex;gap:.6rem;align-items:flex-start}
+.trap .ic{font-size:1.8rem;line-height:1;animation:wig 1.6s infinite}
+.chip{display:inline-block;background:var(--or3);border-radius:10px;padding:0 .4rem;margin:.1rem;font-weight:800}
+.chip.p{background:var(--or);color:#fff}
+table.t{border-collapse:collapse;width:100%;margin:.4rem 0;font-size:.92rem}
+table.t th,table.t td{border:2px solid var(--line);padding:.3rem .5rem;text-align:left;vertical-align:top}
+table.t th{background:var(--or3)}
+.scroll{overflow-x:auto}
+.big{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:1.5rem}
+.rd{position:relative;display:inline-block}
+.rd::after{content:'';position:absolute;left:50%;top:-.05em;width:.24em;height:.24em;border-radius:50%;background:currentColor;transform:translateX(-50%)}
+u.kw,b.kw{background:#fff59d;text-decoration:none;border-radius:6px;padding:0 .15rem}
+/* vocab */
+.vbar .btn{font:900 1rem Nunito,sans-serif}.vbar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}
+.btn{border:0;border-radius:14px;padding:.5rem 1rem;font-weight:900;background:var(--or);color:#fff;box-shadow:0 4px 0 #c85500;min-height:2.6rem}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #c85500}
+.btn.w{background:#fff;color:#b44b00;box-shadow:0 4px 0 #f1c39b;border:2px solid var(--line)}
+.btn.g{background:var(--gr);box-shadow:0 4px 0 #0d6b30}
+.btn.b{background:var(--bl);box-shadow:0 4px 0 #1946a8}
+.btn.r{background:var(--rd);box-shadow:0 4px 0 #9d1c20}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.8rem}
+.vc{background:#fff;border-radius:20px;border:3px solid var(--line);padding:.7rem .8rem;box-shadow:0 4px 0 #f1c39b;display:flex;flex-direction:column;gap:.15rem;transition:transform .15s}
+.vc:hover{transform:translateY(-3px) rotate(-.4deg)}
+.vc .ic{font-size:2.1rem;line-height:1}
+.vw{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:1.2rem;color:#b44b00;display:flex;gap:.3rem;align-items:center;flex-wrap:wrap}
+.ipa{color:var(--mut);font-size:.85rem}
+.vm{font-weight:900;color:var(--bl);background:#e8f0ff;border-radius:10px;padding:.1rem .45rem;cursor:pointer;align-self:flex-start}
+.vm.hide{color:transparent;background:repeating-linear-gradient(45deg,#dfe8ff,#dfe8ff 6px,#ccdafc 6px,#ccdafc 12px)}
+.vm.hide::after{content:'👁 nghĩa';color:var(--bl);font-size:.8rem}
+.vm.hide span{display:none}
+.vex{font-size:.85rem;color:#4a3524}
+.say{border:0;background:var(--yl);border-radius:999px;width:2rem;height:2rem;flex:none;font-size:.9rem;box-shadow:0 2px 0 #c9a100}
+.say:hover{transform:scale(1.12)}
+/* questions */
+.qs{display:grid;gap:1rem}
+.q{background:#fff;border-radius:22px;border:3px solid var(--line);padding:.9rem 1rem;box-shadow:0 5px 0 #f1c39b;position:relative}
+.q.done{border-color:#bfe8cd}
+.qh{display:flex;gap:.6rem;align-items:center;margin-bottom:.3rem}
+.qn{background:var(--or);color:#fff;font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;border-radius:12px;padding:0 .6rem}
+.slowtag{display:none;font-weight:900;color:var(--rd);font-size:.85rem}
+.q.wait .slowtag{display:inline-block;animation:blink .6s infinite alternate}
+.qt{font-weight:800;font-size:1.08rem;margin-bottom:.6rem}
+.qimg{margin:.2rem 0 .6rem;max-width:30rem}.qimg svg{width:100%;height:auto}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.opt{display:flex;gap:.6rem;align-items:center;padding:.6rem .8rem;border:3px solid var(--line);border-radius:16px;background:#fffaf5;font-weight:800;text-align:left;transition:transform .1s,border-color .1s;min-height:3rem}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--or)}
+.opt .L{flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--or3);color:#b44b00;font-family:'Baloo 2',Nunito,sans-serif;font-weight:800}
+.opt.sel{border-color:var(--bl);background:#e8f0ff}.opt.sel .L{background:var(--bl);color:#fff}
+.opt.right{background:#dcfce7;border-color:var(--gr)}.opt.right .L{background:var(--gr);color:#fff}
+.opt.wrong{background:#fee2e2;border-color:var(--rd);animation:shake .4s}.opt.wrong .L{background:var(--rd);color:#fff}
+.opt:disabled{cursor:default}
+.q.wait .opt{opacity:.4;filter:grayscale(.5)}
+.exb{margin-top:.6rem;border:2px dashed var(--or2);background:#fff;border-radius:12px;padding:.25rem .7rem;font-weight:800;color:#b44b00;font-size:.85rem}
+.ex{margin-top:.5rem;background:#fffbe6;border-left:6px solid var(--yl);border-radius:10px;padding:.5rem .8rem;font-weight:700}
+.fbk{font-weight:900;margin-top:.4rem;min-height:0}
+.fbk.ok{color:var(--gr)}.fbk.no{color:var(--rd)}
+/* toast & fx */
+.toast{position:fixed;left:50%;top:22%;transform:translate(-50%,-30px) scale(.6);opacity:0;pointer-events:none;z-index:90;padding:1rem 1.6rem;border-radius:26px;text-align:center;font-family:'Baloo 2',Nunito,sans-serif;font-size:2rem;font-weight:800;box-shadow:0 12px 0 #0003;transition:.25s cubic-bezier(.3,1.6,.5,1);max-width:92vw}
+.toast small{display:block;font-family:Nunito;font-size:1rem;font-weight:800;opacity:.95}
+.toast.ok{background:var(--gr);color:#fff}.toast.no{background:var(--rd);color:#fff}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.cf{position:fixed;width:12px;height:16px;z-index:95;pointer-events:none;animation:cf 1.3s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(720deg);opacity:0}}
+@keyframes pop{50%{transform:scale(1.6)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes wig{50%{transform:rotate(-12deg) scale(1.1)}}
+@keyframes blink{to{opacity:.3}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@keyframes drop{0%{transform:translateY(-110vh) rotate(-12deg)}70%{transform:translateY(12px) rotate(3deg)}100%{transform:none}}
+@keyframes float{50%{transform:translateY(-10px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* modal */
+.mod{position:fixed;inset:0;background:#2a1a0e99;z-index:80;display:none;place-items:center;padding:1rem}
+.mod.on{display:grid}
+.mbox{background:#fff;border-radius:26px;padding:1.2rem 1.4rem;max-width:min(46rem,96vw);width:100%;max-height:90vh;overflow:auto;border:4px solid var(--or2)}
+.mbtns{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:flex-end;margin-top:1rem}
+.namebig{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:clamp(2.5rem,8vw,4.5rem);color:var(--or);text-align:center;min-height:1.3em;margin:.6rem 0}
+.namebig.drop{animation:drop .8s cubic-bezier(.3,1.4,.5,1)}
+.nlist{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.nchip{display:flex;align-items:center;gap:.3rem;background:var(--or3);border-radius:999px;padding:.2rem .3rem .2rem .7rem;font-weight:800}
+.nchip.abs{opacity:.45;text-decoration:line-through}
+.nchip button{border:0;background:#fff;border-radius:999px;min-width:1.8rem;height:1.8rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.inp{border:3px solid var(--line);border-radius:12px;padding:.4rem .6rem;background:#fff;min-height:2.6rem}
+.inp:focus{outline:3px solid var(--bl);border-color:var(--bl)}
+/* home */
+.home-hero{background:linear-gradient(135deg,#ff7a1a,#ff9f4a 60%,#ffc27a);color:#fff;border-radius:30px;padding:1.6rem;position:relative;overflow:hidden;min-height:15rem}
+.home-hero h1{font-size:clamp(2rem,5vw,3.3rem);max-width:15ch}
+.fl{position:absolute;background:#fff;color:#b44b00;font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;border-radius:16px;padding:.2rem .7rem;box-shadow:0 5px 0 #0002;animation:float 3s ease-in-out infinite}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:.8rem;margin-top:1rem}
+.stn{border:0;text-align:left;background:#fff;border-radius:22px;padding:.8rem 1rem;border-bottom:6px solid var(--c);box-shadow:0 4px 12px #ff7a1a22}
+.stn:hover{transform:translateY(-3px)}
+.stn .e{font-size:2rem}.stn b{display:block;font-family:'Baloo 2',Nunito,sans-serif;font-size:1.1rem}
+.stn .pb{height:.6rem;background:#f3e3d4;border-radius:9px;overflow:hidden;margin-top:.4rem}.stn .pb i{display:block;height:100%;background:var(--c)}
+.rules{counter-reset:r;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem;margin-top:.6rem}
+.rules div{background:#fff;border-radius:18px;padding:.7rem .9rem;border:3px solid var(--line);font-weight:800}
+.rules div::before{counter-increment:r;content:counter(r);display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--rd);color:#fff;margin-right:.4rem;font-family:'Baloo 2'}
+/* radio */
+.radio{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem}
+@media(max-width:800px){.radio{grid-template-columns:1fr}}
+.rbox{background:linear-gradient(160deg,#3a2414,#5b3519);color:#fff;border-radius:30px;padding:1.2rem;box-shadow:0 8px 0 #1e1209}
+.rscreen{background:#fff7ee;color:var(--ink);border-radius:20px;padding:1rem;text-align:center;min-height:15rem;display:grid;place-items:center;border:6px solid #ff9f4a}
+.ric{font-size:3rem}.rw{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:clamp(2rem,6vw,3.2rem);color:#b44b00;line-height:1.05}
+.rvi{font-size:1.4rem;font-weight:900;color:var(--bl)}.rex{font-weight:700;margin-top:.3rem}
+.rctl{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;margin-top:.9rem}
+.rctl .btn{font-size:1.2rem}
+.rctl label{font-weight:800;display:flex;gap:.3rem;align-items:center}
+.eq{display:flex;gap:3px;height:1.6rem;align-items:flex-end;justify-content:center;margin-bottom:.5rem}
+.eq i{width:6px;background:#ffb87a;border-radius:3px;height:20%}
+.rbox.on .eq i{animation:eq .8s infinite alternate}
+@keyframes eq{to{height:100%}}
+.rlist{background:#fff;border-radius:22px;border:3px solid var(--line);max-height:30rem;overflow:auto;padding:.4rem}
+.rlist button{display:flex;width:100%;gap:.5rem;border:0;background:none;text-align:left;padding:.35rem .5rem;border-radius:10px;font-weight:700}
+.rlist button.on{background:var(--or3);color:#b44b00}
+/* games */
+.gtabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+.gtabs .btn.w.on{color:#fff;border-color:var(--pu);background:var(--pu);box-shadow:0 4px 0 #5b33b8}
+.game{background:#fff;border-radius:26px;padding:1rem 1.2rem;border:4px solid #e3d6ff;box-shadow:0 6px 0 #d4c2fb}
+.labs{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.lab{border:3px solid var(--pu);background:#f4efff;color:#5b33b8;border-radius:14px;padding:.35rem .8rem;font-weight:900}
+.lab.sel{background:var(--pu);color:#fff;transform:scale(1.06)}
+.lab.used{opacity:.3;pointer-events:none}
+.pieces{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;justify-content:center;margin:.8rem 0}
+.pc{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.pv{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:2rem;background:var(--or3);border-radius:16px;padding:.1rem .9rem}
+.slot{min-width:9rem;min-height:2.6rem;border:3px dashed var(--pu);border-radius:14px;display:grid;place-items:center;font-weight:900;color:#a58ae6;background:#fbf9ff;padding:.2rem .5rem;cursor:pointer}
+.slot.ok{border-style:solid;border-color:var(--gr);background:#dcfce7;color:#0d6b30}
+.slot.no{animation:shake .4s;border-color:var(--rd)}
+.dpic{display:grid;place-items:center}.dpic svg{max-width:28rem;width:100%;height:auto}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(3.4rem,1fr));gap:.4rem}
+.pgrid button{border:0;aspect-ratio:1;border-radius:14px;background:var(--or3);font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:1.3rem;box-shadow:0 3px 0 #f1c39b}
+.pgrid button.ok{background:var(--gr);color:#fff;box-shadow:0 3px 0 #0d6b30}
+.pgrid button.no{background:var(--rd);color:#fff;animation:shake .4s}
+.timer{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:1.8rem;color:var(--pu)}
+.hlcard{font-size:1.35rem;font-weight:800;background:#f4efff;border-radius:20px;padding:1.2rem;text-align:center;min-height:6rem;display:grid;place-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.8rem}
+.two .btn{font-size:1.6rem;min-height:4rem}
+.mcol{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.mcol>div{display:grid;gap:.5rem;align-content:start}
+.mb{border:3px solid var(--line);background:#fffaf5;border-radius:14px;padding:.5rem .7rem;font-weight:800;text-align:left}
+.mb.sel{border-color:var(--pu);background:#f4efff}
+.mb.gone{visibility:hidden}
+/* spell */
+.spell{display:grid;gap:.8rem;max-width:44rem;margin:auto;text-align:center}
+.sp-vi{font-size:1.7rem;font-weight:900;color:var(--bl)}
+.sp-hint{font-family:monospace;font-size:1.6rem;letter-spacing:.35em;color:var(--mut)}
+.sp-in{font-size:1.6rem;text-align:center;border:4px solid var(--or2);border-radius:18px;padding:.5rem;width:100%}
+.pen{background:#fff0f0;border:3px solid var(--rd);border-radius:18px;padding:.7rem 1rem;text-align:left}
+/* test */
+.tinfo{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:#fff;border-radius:22px;padding:.8rem 1.1rem;border:3px solid var(--line);position:sticky;top:5.6rem;z-index:5}
+.tclock{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:1.9rem;color:var(--bl)}
+.tclock.low{color:var(--rd);animation:blink .5s infinite alternate}
+.wq{background:#fff;border-radius:22px;border:3px solid var(--line);padding:.9rem 1rem;box-shadow:0 5px 0 #f1c39b}
+.wq .pt{background:var(--bl);color:#fff;border-radius:10px;padding:0 .5rem;font-weight:900;font-size:.85rem}
+.parts{display:grid;gap:.4rem;margin-top:.6rem}
+.part{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-weight:800}
+.part .inp{width:12rem}
+.part .mk{font-size:1.3rem}
+.tmark{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;margin-top:.6rem;font-weight:800}
+.tmark button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:.2rem .6rem;font-weight:900}
+.tmark button.on{background:var(--bl);color:#fff;border-color:var(--bl)}
+.chk{display:grid;gap:.4rem;margin:.6rem 0}
+.chk label{display:flex;gap:.5rem;align-items:center;font-weight:800}
+.chk input{width:1.4rem;height:1.4rem}
+.res{background:linear-gradient(135deg,#16a34a,#4ade80);color:#fff;border-radius:28px;padding:1.2rem 1.4rem;text-align:center}
+.res .big{font-size:clamp(3rem,10vw,5rem);line-height:1}
+.bars{display:grid;gap:.5rem}
+.bars .r{display:grid;grid-template-columns:minmax(0,12rem) 1fr 4rem;gap:.6rem;align-items:center;font-weight:800}
+.bars .tr{height:1.2rem;background:#f3e3d4;border-radius:9px;overflow:hidden}.bars .tr i{display:block;height:100%;background:var(--or)}
+.bars .n{text-align:right}
+.nextbar{display:flex;justify-content:space-between;gap:.6rem;margin-top:1.2rem;flex-wrap:wrap}
+.bm{display:flex;border-radius:12px;overflow:hidden;border:3px solid var(--ink);font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:1.3rem;text-align:center;margin:.4rem 0}
+.bm div{padding:.4rem 0;border-right:3px solid var(--ink)}.bm div:last-child{border:0}
+.tag{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:3px solid var(--or);border-radius:16px;padding:.3rem .8rem;font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;font-size:1.5rem;color:#b44b00}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="tbar">
+  <div class="brand">🧮 Maths End-Term 1 · An Tường</div>
+  <div class="tool" title="Cỡ chữ"><button class="tb" id="fsm">A−</button><span id="fsv">130%</span><button class="tb" id="fsp">A+</button></div>
+  <div class="tool"><button class="tb or" id="spin">🎲 Gọi tên</button><span id="curName"></span><button class="tb" id="cls">👥</button></div>
+  <div class="tool" title="Điểm"><span>⭐</span><span id="score">0</span><button class="tb" data-bonus="1">+1</button><button class="tb" data-bonus="2">+2</button><button class="tb" data-bonus="-1">−1</button></div>
+ </div>
+ <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<div class="mod" id="mod"><div class="mbox" id="mbox"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>String(s).replace(/\{(\d)\}/g,'<span class="rd">$1</span>');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const KEY='at8-maths-et1-v1';
+let S={fs:1.3,score:0,names:['An Tường'],absent:[],cur:'An Tường',bag:[],p:{},g:{},labDone:{},hl:{},miss:{},spOk:{},spI:0,t:{mc:{},w:{},sub:false,mark:{},end:0},slow:true};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- sound ---------- */
+let AC;const ac=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC};
+function tone(f,d,type='sine',v=.2,when=0,slide){const a=ac();if(!a)return;const t=a.currentTime+when,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const SND={
+ click(){tone(700,.07,'square',.1);tone(1050,.06,'square',.07,.05)},
+ ok(){[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.22,i*.08));tone(1568,.35,'sine',.14,.34);tone(2093,.25,'sine',.08,.45)},
+ bad(){tone(392,.22,'sawtooth',.16,0,260);tone(262,.4,'sawtooth',.16,.22,120);tone(90,.3,'square',.1,.05)},
+ tick(){tone(1400,.03,'square',.05)},
+ win(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.22,'triangle',.2,i*.11))},
+ drum(){for(let i=0;i<14;i++)tone(180+i*35,.05,'square',.07,i*.06)},
+ boing(){tone(220,.35,'sine',.25,0,880)}
+};
+/* ---------- speech ---------- */
+let VO=[];const loadV=()=>{try{VO=speechSynthesis.getVoices()}catch(e){}};loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}
+const hasVi=()=>VO.some(v=>(v.lang||'').toLowerCase().startsWith('vi'));
+function say(txt,lang='en-GB',rate=.85){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(String(txt).replace(/\//g,', ').replace(/…/g,''));u.lang=lang;u.rate=rate;const v=VO.find(v=>v.lang===lang)||VO.find(v=>(v.lang||'').replace('_','-').startsWith(lang.slice(0,2)));if(v)u.voice=v;let done=false;const fin=()=>{if(!done){done=true;res()}};u.onend=u.onerror=fin;setTimeout(fin,9000);speechSynthesis.speak(u)}catch(e){res()}})}
+
+/* ---------- feedback ---------- */
+const GOOD=n=>[`${n} số 1! 🥇`,`Quá đỉnh ${n}!`,`Dữ vậy chòi ${n}! 🔥`,`Quá là vuýp! 😎`,`Số một luôn ${n}!`,`Dữ z shaoooo ${n}!`];
+const BAD=n=>[`Ê ê ê ${n}! Đọc kỹ đề lại nha 👀`,`Rồi xong :))) ${n} hấp tấp rồi!`,`Huhuhu ${n} ơi, chậm lại 1 nhịp!`,`Nào nào nào ${n}, gạch chân từ khóa đi!`,`Ê ê nha ${n}, bẫy đó! 🪤`];
+function toast(ok,extra,silent){const n=esc(S.cur||'An Tường'),arr=ok?GOOD(n):BAD(n),el=$('#toast');el.className='toast '+(ok?'ok':'no');el.innerHTML=`${arr[Math.random()*arr.length|0]}${extra?`<small>${extra}</small>`:''}`;void el.offsetWidth;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1900);if(!silent)ok?SND.ok():SND.bad();if(ok)confetti()}
+function confetti(){const C=['#ff7a1a','#ffd23f','#16a34a','#2f6ff0','#8b5cf6','#e5484d'];for(let i=0;i<26;i++){const d=document.createElement('i');d.className='cf';d.style.left=(40+Math.random()*20)+'vw';d.style.top='28vh';d.style.background=C[i%6];d.style.setProperty('--dx',(Math.random()*60-30)+'vw');d.style.setProperty('--dy',(Math.random()*50-5)+'vh');document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}}
+function addScore(n){S.score=Math.max(0,S.score+n);save();const b=$('#score');b.textContent=S.score;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+function award(cat,n){S.g[cat]=(S.g[cat]||0)+n;addScore(n)}
+
+/* ---------- seeded shuffle ---------- */
+function rng(str){let h=1779033703;for(const c of str)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function mix(q,id){const r=rng(id),idx=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}return{...q,o:idx.map(i=>q.o[i]),a:idx.indexOf(0)}}
+
+/* ---------- pictures ---------- */
+function NL({min,max,step=1,dp=0,a=null,ac=false,b=null,bc=false}){const W=460,p=34,X=v=>p+(v-min)/(max-min)*(W-2*p);let s=`<svg viewBox="0 0 ${W} 84" class="nl"><line x1="8" y1="40" x2="${W-8}" y2="40" stroke="#2a1a0e" stroke-width="2.5"/><path d="M${W-6} 40l-10-6v12zM6 40l10-6v12z" fill="#2a1a0e"/>`;const n=Math.round((max-min)/step);for(let i=0;i<=n;i++){const v=min+i*step,x=X(v);s+=`<line x1="${x}" y1="32" x2="${x}" y2="48" stroke="#2a1a0e" stroke-width="2"/><text x="${x}" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#2a1a0e" font-family="Nunito">${String(parseFloat(v.toFixed(dp))).replace('-','−')}</text>`}const x1=a==null?14:X(a),x2=b==null?W-14:X(b);s+=`<line x1="${x1}" y1="40" x2="${x2}" y2="40" stroke="#ff7a1a" stroke-width="8" stroke-linecap="round"/>`;if(a!=null)s+=`<circle cx="${x1}" cy="40" r="9" fill="${ac?'#ff7a1a':'#fff'}" stroke="#ff7a1a" stroke-width="3.5"/>`;if(b!=null)s+=`<circle cx="${x2}" cy="40" r="9" fill="${bc?'#ff7a1a':'#fff'}" stroke="#ff7a1a" stroke-width="3.5"/>`;return s+'</svg>'}
+function pie(n,k,lab){const cx=80,cy=80,r=68;let s=`<svg viewBox="0 0 ${lab?320:160} 160">`;for(let i=0;i<n;i++){const a1=i/n*2*Math.PI-Math.PI/2,a2=(i+1)/n*2*Math.PI-Math.PI/2;s+=`<path d="M${cx} ${cy}L${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)}A${r} ${r} 0 0 1 ${cx+r*Math.cos(a2)} ${cy+r*Math.sin(a2)}Z" fill="${i<k?'#ff7a1a':'#ffe6cf'}" stroke="#fff" stroke-width="3"/>`}s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#c85500" stroke-width="3"/>`;if(lab)s+=`<text x="235" y="70" text-anchor="middle" font-size="44" font-weight="800" fill="#ff7a1a" font-family="Baloo 2">${k}</text><line x1="205" y1="84" x2="265" y2="84" stroke="#2a1a0e" stroke-width="4"/><text x="235" y="126" text-anchor="middle" font-size="44" font-weight="800" fill="#2a1a0e" font-family="Baloo 2">${n}</text>`;return s+'</svg>'}
+const TREE=(()=>{const N=[[150,26,'120',0],[95,88,'12',0],[205,88,'10',0],[58,150,'3',1],[132,150,'4',0],[180,150,'2',1],[236,150,'5',1],[106,210,'2',1],[158,210,'2',1]],E=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[4,7],[4,8]];let s='<svg viewBox="0 0 300 240">';E.forEach(([a,b])=>s+=`<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}" stroke="#7a5a40" stroke-width="3"/>`);N.forEach(([x,y,t,p])=>s+=`<circle cx="${x}" cy="${y}" r="21" fill="${p?'#ff7a1a':'#fff'}" stroke="${p?'#c85500':'#2f6ff0'}" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" font-weight="800" font-family="Baloo 2" fill="${p?'#fff':'#2a1a0e'}">${t}</text>`);return s+'<text x="6" y="16" font-size="14" font-weight="700" fill="#c85500" font-family="Nunito">● prime = circled</text></svg>'})();
+const VENN=`<svg viewBox="0 0 330 200"><ellipse cx="125" cy="105" rx="95" ry="78" fill="#2f6ff022" stroke="#2f6ff0" stroke-width="3"/><ellipse cx="205" cy="105" rx="95" ry="78" fill="#ff7a1a22" stroke="#ff7a1a" stroke-width="3"/><text x="70" y="22" font-size="20" font-weight="800" fill="#2f6ff0" font-family="Baloo 2">48</text><text x="240" y="22" font-size="20" font-weight="800" fill="#c85500" font-family="Baloo 2">180</text><g font-family="Baloo 2" font-size="22" font-weight="800" fill="#2a1a0e" text-anchor="middle"><text x="80" y="100">2</text><text x="80" y="128">2</text><text x="165" y="88">2</text><text x="165" y="114">2</text><text x="165" y="140">3</text><text x="250" y="100">3</text><text x="250" y="128">5</text></g><text x="165" y="196" text-anchor="middle" font-size="13" font-weight="800" fill="#16a34a" font-family="Nunito">HCF = middle · LCM = everything</text></svg>`;
+const SFPIC=`<div style="text-align:center"><div class="bm" style="border:0;justify-content:center;gap:.3rem">${['0','.','0','5','0','8'].map((d,i)=>`<div style="border:3px solid ${[0,2].includes(i)?'#ccc':i===1?'transparent':'#ff7a1a'};border-radius:10px;padding:.1rem .5rem;color:${[0,2].includes(i)?'#bbb':'#2a1a0e'};background:${[3,4,5].includes(i)?'#ffe6cf':'#fff'}">${d}</div>`).join('')}</div><div style="font-weight:800;font-size:.9rem">leading zeros ✗ · <span style="color:#c85500">5 0 8 → 3 s.f.</span></div><div class="big" style="margin-top:.4rem">5 200 = 5.2 × 10³</div><div style="font-weight:800;font-size:.9rem">1 ≤ 5.2 &lt; 10 ✓</div></div>`;
+const BOUNDPIC=`<div style="width:100%">${NL({min:.18,max:.2,step:.005,dp:3,a:.185,ac:true,b:.195,bc:false})}<div style="text-align:center;font-weight:900;font-size:1.1rem">0.19 (2 d.p.) → 0.185 ≤ x &lt; 0.195</div></div>`;
+const BARPIC=`<div style="width:100%"><div style="text-align:center;font-weight:900">Share 72 in the ratio 1 : 2</div><div class="bm"><div style="flex:1;background:#2f6ff033">24</div><div style="flex:1;background:#ff7a1a44">24</div><div style="flex:1;background:#ff7a1a44">24</div></div><div style="display:flex;font-weight:800;font-size:.9rem"><span style="flex:1;text-align:center">A = 1 part</span><span style="flex:2;text-align:center">B = 2 parts = 48</span></div><div style="text-align:center;font-weight:800;margin-top:.3rem">72 ÷ 3 parts = 24 per part</div></div>`;
+const INEQPIC=`<div style="width:100%">${NL({min:-4,max:4,a:-3,ac:false,b:2,bc:true})}<div style="text-align:center;font-weight:900;font-size:1.1rem">−3 &lt; x ≤ 2 → −2, −1, 0, 1, 2</div><div style="text-align:center;font-weight:800;font-size:.9rem">○ open = not included · ● closed = included</div></div>`;
+const PCTPIC=`<div style="text-align:center"><div style="display:flex;gap:.5rem;align-items:center;justify-content:center;flex-wrap:wrap"><span class="tag">🏷️ $45</span><span class="big" style="color:#e5484d">× 0.8 →</span><span class="tag" style="border-color:#e5484d">🏷️ $36</span></div><div style="font-weight:800;margin-top:.5rem">20% off → 100% − 20% = 80% → × 0.8</div><div style="font-weight:800;color:#2f6ff0">Reverse: 36 ÷ 0.8 = 45 ✓</div></div>`;
+const SIPIC=`<svg viewBox="0 0 300 200"><text x="40" y="60" font-size="54">🐷</text><polygon points="200,18 290,180 110,180" fill="#ffe6cf" stroke="#ff7a1a" stroke-width="4"/><line x1="140" y1="115" x2="260" y2="115" stroke="#ff7a1a" stroke-width="3"/><line x1="170" y1="115" x2="170" y2="180" stroke="#ff7a1a" stroke-width="3"/><line x1="230" y1="115" x2="230" y2="180" stroke="#ff7a1a" stroke-width="3"/><g font-family="Baloo 2" font-weight="800" text-anchor="middle"><text x="200" y="98" font-size="34" fill="#c85500">I</text><text x="148" y="160" font-size="26">P</text><text x="200" y="160" font-size="26">r</text><text x="252" y="160" font-size="26">t</text></g><text x="20" y="120" font-size="15" font-weight="800" font-family="Nunito" fill="#2a1a0e">I = P × r × t</text><text x="20" y="145" font-size="13" font-weight="700" font-family="Nunito" fill="#7a5a40">r: % ÷ 100</text><text x="20" y="166" font-size="13" font-weight="700" font-family="Nunito" fill="#7a5a40">t: months ÷ 12</text></svg>`;
+
+/* ---------- vocab ---------- */
+const VOC=[
+{t:'Primes, HCF & LCM',vi:'Số nguyên tố, ƯCLN & BCNN',c:'#ff7a1a',e:'🌳',w:[
+['prime number','/praɪm ˈnʌmbə/','số nguyên tố','🔑','23 is a prime number because it has only two factors.'],
+['factor','/ˈfæktə/','ước (số chia hết)','➗','4 is a factor of 12.'],
+['multiple','/ˈmʌltɪpl/','bội số','✖️','18 is a multiple of 6.'],
+['prime factor','/praɪm ˈfæktə/','thừa số nguyên tố','🧩','The prime factors of 12 are 2 and 3.'],
+['factor tree','/ˈfæktə triː/','cây phân tích thừa số','🌳','Draw a factor tree to split 120 into primes.'],
+['index notation','/ˈɪndeks nəʊˈteɪʃn/','dạng lũy thừa (viết bằng số mũ)','🔢','In index notation, 120 = 2³ × 3 × 5.'],
+['highest common factor (HCF)','/ˈhaɪɪst ˈkɒmən ˈfæktə/','ước chung lớn nhất (ƯCLN)','⬇️','The HCF of 48 and 180 is 12.'],
+['lowest common multiple (LCM)','/ˈləʊɪst ˈkɒmən ˈmʌltɪpl/','bội chung nhỏ nhất (BCNN)','⬆️','The LCM of 3 and 4 is 12.'],
+['Venn diagram','/ˌven ˈdaɪəɡræm/','biểu đồ Venn','⭕','Put the shared primes in the middle of the Venn diagram.']]},
+{t:'Fractions & Decimals',vi:'Phân số & Số thập phân',c:'#e5484d',e:'🍕',w:[
+['numerator','/ˈnjuːməreɪtə/','tử số','🔝','In 3/8, the numerator is 3.'],
+['denominator','/dɪˈnɒmɪneɪtə/','mẫu số','⬇️','In 3/8, the denominator is 8.'],
+['simplest form','/ˈsɪmplɪst fɔːm/','dạng tối giản','✨','30/48 in its simplest form is 5/8.'],
+['terminating decimal','/ˈtɜːmɪneɪtɪŋ ˈdesɪml/','số thập phân hữu hạn','🛑','5/8 = 0.625 is a terminating decimal.'],
+['recurring decimal','/rɪˈkɜːrɪŋ ˈdesɪml/','số thập phân vô hạn tuần hoàn','🔁','7/12 = 0.58333… is a recurring decimal.'],
+['decimal place (d.p.)','/ˈdesɪml pleɪs/','chữ số thập phân (sau dấu phẩy)','📍','Round 5.2727… to 3 decimal places.'],
+['left','/left/','còn lại','🍽️','What fraction of the pizza is left?']]},
+{t:'Sig. Figures & Standard Form',vi:'Chữ số có nghĩa, Dạng chuẩn & Ước lượng',c:'#2f6ff0',e:'🚀',w:[
+['significant figure (s.f.)','/sɪɡˈnɪfɪkənt ˈfɪɡə/','chữ số có nghĩa','🎯','0.0508 has 3 significant figures.'],
+['leading zero','/ˈliːdɪŋ ˈzɪərəʊ/','số 0 đứng đầu (không có nghĩa)','0️⃣','Leading zeros are not significant.'],
+['standard form','/ˈstændəd fɔːm/','dạng chuẩn A × 10ⁿ','🚀','5 200 in standard form is 5.2 × 10³.'],
+['power','/ˈpaʊə/','số mũ / lũy thừa','⚡','In 10⁵, the power is 5.'],
+['round','/raʊnd/','làm tròn','🔄','Round 58 361 to 2 significant figures.'],
+['estimate','/ˈestɪmeɪt/','ước lượng','🤔','Estimate 37 × 492 by rounding to 1 s.f.']]},
+{t:'Bounds',vi:'Cận trên & Cận dưới',c:'#16a34a',e:'📏',w:[
+['continuous data','/kənˈtɪnjuəs ˈdeɪtə/','dữ liệu liên tục (đo được)','📏','Height is continuous data.'],
+['discrete data','/dɪˈskriːt ˈdeɪtə/','dữ liệu rời rạc (đếm được)','🧮','The number of students is discrete data.'],
+['upper bound','/ˈʌpə baʊnd/','cận trên','⏫','The upper bound of 230 to the nearest 10 is 235.'],
+['lower bound','/ˈləʊə baʊnd/','cận dưới','⏬','The lower bound of 4.6 to 1 d.p. is 4.55.'],
+['to the nearest','/tə ðə ˈnɪərɪst/','làm tròn đến hàng … gần nhất','🎯','The pencil is 7 cm to the nearest centimetre.']]},
+{t:'Ratio & Proportion',vi:'Tỉ số & Tỉ lệ',c:'#8b5cf6',e:'🍰',w:[
+['ratio','/ˈreɪʃiəʊ/','tỉ số','⚖️','The ratio of red to blue is 2 : 3.'],
+['proportion','/prəˈpɔːʃn/','tỉ lệ','📐','4 : 7 and 12 : 21 are in proportion.'],
+['share','/ʃeə/','chia (theo phần)','🍰','Share 72 in the ratio 1 : 2.'],
+['part','/pɑːt/','phần','🧱','Add the parts to find the total number of parts.'],
+['direct proportion','/dəˈrekt prəˈpɔːʃn/','tỉ lệ thuận','📈','Cost and number of tickets are in direct proportion.'],
+['equivalent ratio','/ɪˈkwɪvələnt ˈreɪʃiəʊ/','tỉ số tương đương','🟰','12 : 21 is an equivalent ratio to 4 : 7.']]},
+{t:'Inequalities',vi:'Bất phương trình',c:'#0ea5a4',e:'⚖️',w:[
+['inequality','/ˌɪnɪˈkwɒləti/','bất đẳng thức / bất phương trình','↔️','x > 1 is an inequality.'],
+['integer','/ˈɪntɪdʒə/','số nguyên','🔢','−2, 0 and 5 are integers.'],
+['open circle','/ˈəʊpən ˈsɜːkl/','chấm tròn rỗng (không lấy số đó)','⚪','Use an open circle for < and >.'],
+['closed circle','/kləʊzd ˈsɜːkl/','chấm tròn đặc (có lấy số đó)','⚫','Use a closed circle for ≤ and ≥.'],
+['at least','/ət liːst/','ít nhất (≥)','🔼','You must be at least 18 years old.'],
+['at most','/ət məʊst/','nhiều nhất (≤)','🔽','At most 30 people can join.'],
+['reverse','/rɪˈvɜːs/','đảo ngược (đổi chiều)','🔃','Dividing by a negative number reverses the sign.']]},
+{t:'Percentage Change',vi:'Phần trăm thay đổi',c:'#db2777',e:'🏷️',w:[
+['percentage change','/pəˈsentɪdʒ tʃeɪndʒ/','phần trăm thay đổi','📊','From 50 to 60 is a percentage change of 20%.'],
+['increase','/ˈɪŋkriːs/','sự tăng','📈','The price had a 15% increase.'],
+['decrease','/ˈdiːkriːs/','sự giảm','📉','A 15% decrease means × 0.85.'],
+['multiplier','/ˈmʌltɪplaɪə/','hệ số nhân','✖️','The multiplier for a 20% increase is 1.2.'],
+['original','/əˈrɪdʒənl/','ban đầu (gốc)','🥚','The original price was $45.'],
+['discount','/ˈdɪskaʊnt/','giảm giá','🏷️','After a 20% discount, the bag costs $36.'],
+['reverse percentage','/rɪˈvɜːs pəˈsentɪdʒ/','tính ngược phần trăm (tìm giá gốc)','⏪','Use reverse percentages to find the original price.']]},
+{t:'Simple Interest',vi:'Lãi đơn',c:'#ca8a04',e:'🐷',w:[
+['simple interest','/ˈsɪmpl ˈɪntrəst/','lãi đơn','💰','Simple interest: I = P × r × t.'],
+['principal','/ˈprɪnsəpl/','tiền gốc','💵','The principal is the money you save at the start.'],
+['rate of interest','/reɪt əv ˈɪntrəst/','lãi suất','📶','The rate of interest is 4% per year.'],
+['accrued amount','/əˈkruːd əˈmaʊnt/','tổng tiền (gốc + lãi)','🏦','The accrued amount A = P + I.'],
+['deposit','/dɪˈpɒzɪt/','gửi (tiền vào ngân hàng)','📥','She deposits $5 000 in a bank.'],
+['borrow','/ˈbɒrəʊ/','vay (mượn)','🤝','Khoi borrows 40 000 000₫.'],
+['annual','/ˈænjuəl/','hằng năm (mỗi năm)','📅','The annual interest rate is 20%.']]}
+].map(t=>({...t,w:t.w.map(([w,ipa,vi,ic,ex])=>({w,ipa,vi,ic,ex}))}));
+const ALLV=VOC.flatMap((t,ti)=>t.w.map(w=>({...w,ti})));
+const base=w=>w.replace(/\s*\(.*\)/,'').trim();
+const hl=(ex,w)=>{const b=base(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return esc(ex).replace(new RegExp(b,'i'),m=>`<u class="kw">${m}</u>`)};
+
+/* ---------- lessons ---------- */
+const LES=[
+{pic:TREE,html:`<div class="cols"><div><ul>
+<li><b>Prime number</b> = exactly <b>2 factors</b>: 1 and itself. <b>1 is NOT prime.</b> 2 is the only even prime.</li>
+<li>Primes up to 50: ${[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47].map(n=>`<span class="chip p">${n}</span>`).join('')}</li>
+<li><b>Multiple</b>: in the times table (6, 12, 18 …). <b>Factor</b>: divides exactly.</li>
+<li><b>Factor tree</b>: 120 = 2 × 2 × 2 × 3 × 5 = <b>2³ × 3 × 5</b> (index notation, smallest first).</li></ul></div>
+<div>${VENN}<div class="ex-box">48 = 2⁴ × 3 · 180 = 2² × 3² × 5<br>HCF = 2 × 2 × 3 = <b>12</b> · LCM = <b>720</b></div>
+<div class="ex-box">Index notation: HCF = <b>lowest</b> power of shared primes · LCM = <b>highest</b> power of every prime.</div></div></div>
+<div class="ex-box" style="background:#e8f0ff">🧠 Word problems: answer <b>BIGGER</b> (happen <u>together again</u>: lights, buses, bells) → <b>LCM</b> · answer <b>SMALLER</b> (share into the <u>largest equal groups</u>) → <b>HCF</b></div>`,
+trap:'Gạch chân chữ <b>HCF</b> hay <b>LCM</b> trước khi tính! Số <b>1</b> KHÔNG phải số nguyên tố.'},
+{pic:pie(8,3,true),html:`<div class="cols"><div><ul>
+<li><b>3/8 of 64</b>: ÷ denominator (64 ÷ 8 = 8) then × numerator (8 × 3 = <b>24</b>).</li>
+<li><b>What is left?</b> Add the fractions used, then subtract from 1.</li>
+<li><b>Simplest form</b>: ÷ HCF. 30/48 → ÷6 → <b>5/8</b>.</li>
+<li><b>Terminating</b>: 5/8 = 0.625 · <b>Recurring</b>: 7/12 = 0.58333…</li>
+<li>Simplest form → terminating only if the denominator has <b>only 2s and 5s</b>. 12 = 2² × <b>3</b> → recurring.</li></ul></div>
+<div><b>Dot notation</b> – dots over the <u>first and last</u> digits of the repeating block:
+<div class="scroll"><table class="t"><tr><th>Dot notation</th><th>Means</th></tr>
+<tr><td class="big">0.{3}</td><td>0.3333…</td></tr><tr><td class="big">0.{2}{7}</td><td>0.272727…</td></tr>
+<tr><td class="big">1.{4}0{6}</td><td>1.406406406…</td></tr><tr><td class="big">0.4{1}{8}</td><td>0.4181818…</td></tr></table></div>
+<div class="ex-box">Round 5.{2}{7} to 3 d.p.: write more digits 5.272|7… → next digit 7 → <b>5.273</b></div></div></div>`,
+trap:'Làm tròn số thập phân tuần hoàn: <b>viết thêm khối lặp ít nhất 1 lần</b> rồi mới nhìn chữ số tiếp theo.'},
+{pic:SFPIC,html:`<div class="cols"><div><b>Significant figures</b><ul><li>Rule 1: every non-zero digit counts.</li><li>Rule 2: zeros <u>between</u> non-zero digits count.</li><li>Rule 3: leading (front) zeros and trailing (back) zeros do NOT count.</li></ul>
+<div class="scroll"><table class="t"><tr><th>Number</th><th>s.f.</th><th>Number</th><th>s.f.</th></tr><tr><td>274</td><td>3</td><td>3 200 000</td><td>2</td></tr><tr><td>25.032</td><td>5</td><td>60 090</td><td>4</td></tr><tr><td>0.74</td><td>2</td><td>0.0041</td><td>2</td></tr></table></div>
+<div class="ex-box">58 361 to 2 s.f. = <b>58 000</b> (NOT 58) – keep the place value!</div></div>
+<div><b>Standard form</b>: A × 10ⁿ, <b>1 ≤ A &lt; 10</b>. Big numbers → positive power; small → negative.
+<div class="scroll"><table class="t"><tr><th>×</th><td>multiply numbers, <b>add</b> powers: (2×10³)×(4×10⁵) = 8×10⁸</td></tr><tr><th>÷</th><td>divide numbers, <b>subtract</b> powers: (9×10⁶)÷(3×10⁻²) = 3×10⁸</td></tr><tr><th>+ −</th><td>make powers the same first: 4.2×10⁵ + 0.3×10⁵ = 4.5×10⁵</td></tr></table></div>
+<div class="ex-box">❌ 12 × 10⁸ → ✅ 1.2 × 10⁹</div>
+<div class="ex-box">🤔 Estimate: round <b>every</b> number to 1 s.f.: 37 × 492 ≈ 40 × 500 = <b>20 000</b></div></div></div>`,
+trap:'Số 0 đứng đầu KHÔNG có nghĩa. Dạng chuẩn: A phải <b>từ 1 đến dưới 10</b>.'},
+{pic:BOUNDPIC,html:`<div class="cols"><div><ul>
+<li><b>Continuous data</b> is measured (length, mass, time, temperature). <b>Discrete data</b> is counted (people, cars) or a fixed size (shoe size).</li>
+<li><b>Lower bound</b> = value − half a unit · <b>Upper bound</b> = value + half a unit.</li>
+<li>Write as: <b>lower bound ≤ x &lt; upper bound</b> (upper bound NOT included).</li>
+<li>Area upper bound = UB × UB; lower bound = LB × LB. 5 cm × 3 cm → 5.5 × 3.5 = <b>19.25</b>, 4.5 × 2.5 = <b>11.25</b> cm².</li></ul></div>
+<div><div class="scroll"><table class="t"><tr><th>Rounded value</th><th>Half unit</th><th>Bounds</th></tr>
+<tr><td>4.6 (1 d.p.)</td><td>0.05</td><td>4.55 ≤ x &lt; 4.65</td></tr><tr><td>230 (nearest 10)</td><td>5</td><td>225 ≤ x &lt; 235</td></tr><tr><td>7 (nearest whole)</td><td>0.5</td><td>6.5 ≤ x &lt; 7.5</td></tr><tr><td>3 400 (nearest 100)</td><td>50</td><td>3 350 ≤ x &lt; 3 450</td></tr></table></div></div></div>`,
+trap:'Cận trên dùng dấu <b>&lt;</b> (không lấy). Nearest 10 → ± <b>5</b>, không phải ± 10!'},
+{pic:BARPIC,html:`<div class="cols"><div><ul>
+<li><b>Ratio</b> = part : part (red : blue = 2 : 3). <b>Fraction</b> = part / whole (red = 2/5).</li>
+<li>Keep the <b>same order</b> as the question. Simplify: ÷ HCF.</li>
+<li><b>Same units first</b>: 30 cm : 1 m = 30 : 100 = <b>3 : 10</b> · 45 s : 2 min = 45 : 120 = <b>3 : 8</b></li></ul>
+<b>Sharing</b>: ① add the parts ② amount ÷ total parts = one part ③ × each number.</div>
+<div><div class="scroll"><table class="t"><tr><th>Value</th><th>Ratio</th><th>One part</th><th>Shares</th></tr><tr><td>16 g</td><td>3 : 1</td><td>4 g</td><td>12 g, 4 g</td></tr><tr><td>27 ml</td><td>4 : 5</td><td>3 ml</td><td>12 ml, 15 ml</td></tr><tr><td>360</td><td>2 : 3 : 4</td><td>40</td><td>80, 120, 160</td></tr></table></div>
+<div class="ex-box">Direct proportion: 4 tickets $56 → 1 ticket $14 → 7 tickets <b>$98</b></div>
+<div class="ex-box">Know one share? ÷ its parts. Know the difference? ÷ difference in parts.</div></div></div>`,
+trap:'Giữ ĐÚNG THỨ TỰ như đề. Đổi <b>cùng đơn vị</b> trước (1 m = 100 cm, 1 min = 60 s).'},
+{pic:INEQPIC,html:`<div class="cols"><div><div class="scroll"><table class="t"><tr><th>Symbol</th><th>Words</th><th>Circle</th></tr>
+<tr><td class="big">&gt;</td><td>greater than, more than, over</td><td>○ open</td></tr><tr><td class="big">≥</td><td><b>at least</b>, a minimum of</td><td>● closed</td></tr>
+<tr><td class="big">&lt;</td><td>less than, fewer than, under</td><td>○ open</td></tr><tr><td class="big">≤</td><td><b>at most</b>, a maximum of, no more than</td><td>● closed</td></tr></table></div></div>
+<div><ul><li><b>Integers</b> = whole numbers (positive, negative or 0).</li><li>Solve like an equation – do the same to every part:<br>3x + 2 &gt; 5 → 3x &gt; 3 → <b>x &gt; 1</b><br>9 &lt; 2x + 3 ≤ 15 → 6 &lt; 2x ≤ 12 → <b>3 &lt; x ≤ 6</b></li></ul>
+<div class="ex-box" style="background:#ffe0e0">× or ÷ by a <b>negative</b> → the sign <b>reverses</b>: −3x &lt; 12 → x &gt; −4</div></div></div>`,
+trap:'Nhân/chia số <b>ÂM</b> → ĐỔI CHIỀU dấu. Đếm số nguyên: <b>đừng quên số 0</b>, không lấy số ở chấm rỗng.'},
+{pic:PCTPIC,html:`<div class="cols"><div><div class="ex-box">% change = (new − original) ÷ <b>original</b> × 100</div>
+<div class="scroll"><table class="t"><tr><th>Original</th><th>New</th><th>Change</th><th>%</th><th>Multiplier</th></tr><tr><td>50</td><td>60</td><td>10</td><td>+20%</td><td>1.2</td></tr><tr><td>80</td><td>68</td><td>−12</td><td>−15%</td><td>0.85</td></tr></table></div>
+<ul><li>Increase 15% → 115% → <b>× 1.15</b> · Decrease 15% → 85% → <b>× 0.85</b></li><li>Multiplier &gt; 1 = increase; &lt; 1 = decrease.</li></ul></div>
+<div><b>Reverse percentages</b><div class="ex-box">Up 10% to £489 500 → original = 489 500 ÷ 1.1 = <b>£445 000</b></div><div class="ex-box">20% off → $36 → original = 36 ÷ 0.8 = <b>$45</b></div>
+<b>Repeated changes</b><div class="ex-box">500 × 1.1 × 0.9 = <b>495</b> (not 500!)</div></div></div>`,
+trap:'Giảm 20% còn $36 → giá gốc = 36 <b>÷ 0.8</b>. KHÔNG lấy 20% của 36 rồi cộng!'},
+{pic:SIPIC,html:`<div class="cols"><div><div class="scroll"><table class="t"><tr><th>Letter</th><th>Means</th><th>Watch out</th></tr>
+<tr><td class="big">I</td><td>simple interest (extra money)</td><td></td></tr><tr><td class="big">P</td><td>principal (money at the start)</td><td></td></tr>
+<tr><td class="big">r</td><td>rate of interest per year</td><td>5% = 0.05</td></tr><tr><td class="big">t</td><td>time</td><td>in <b>years</b>: months ÷ 12</td></tr>
+<tr><td class="big">A</td><td>accrued amount</td><td>A = P + I</td></tr></table></div></div>
+<div><div class="ex-box">I = P × r × t · P = I ÷ (r × t) · r = I ÷ (P × t) · t = I ÷ (P × r)</div>
+<div class="ex-box">$5 000 at 2.5% for 1 year → I = 5 000 × 0.025 × 1 = <b>$125</b></div>
+<div class="ex-box">3 months = 3/12 = ¼ year · 18 months = 1.5 years · 47 weeks = 47/52 year</div>
+<div class="ex-box">💡 Find interest <b>per year</b> (P × r) first – it makes multi-step problems easy.</div></div></div>`,
+trap:'% phải <b>÷ 100</b>; tháng phải <b>÷ 12</b>. Đề hỏi tổng tiền → <b>A = P + I</b>.'}
+];
+
+/* ---------- practice questions (correct option first, shuffled later) ---------- */
+const PR=[
+[{q:'Which of these is a <b class="kw">prime</b> number?',o:['23','1','9','21'],ex:'1 is NOT prime · 9 = 3 × 3 · 21 = 3 × 7 · 23 has only 2 factors.'},
+ {q:'120 written in <b class="kw">index notation</b> is…',o:['2³ × 3 × 5','2 × 3 × 4 × 5','2³ × 15','8 × 3 × 5'],ex:'120 = 2 × 2 × 2 × 3 × 5 = 2³ × 3 × 5 (only primes!).'},
+ {q:'Find the <b class="kw">HCF</b> of 48 and 180.',o:['12','6','720','4'],ex:'Shared primes (middle of Venn): 2 × 2 × 3 = 12. 720 is the LCM – bẫy!'},
+ {q:'Find the <b class="kw">LCM</b> of 6 and 8.',o:['24','48','2','14'],ex:'Multiples of 8: 8, 16, 24 → 24 is also in the 6 times table.'},
+ {q:'Bus A leaves every 12 minutes, bus B every 18 minutes. Both leave at 8:00. When do they leave <b class="kw">together again</b>?',o:['8:36','8:06','8:30','11:36'],ex:'Together again → bigger → LCM(12, 18) = 36 minutes → 8:36.'},
+ {q:'24 apples and 36 oranges go into the <b class="kw">largest</b> number of identical bags, nothing left. How many bags?',o:['12','6','72','60'],ex:'Largest equal groups → smaller → HCF(24, 36) = 12.'}],
+[{q:'Find 3/8 of 64.',o:['24','8','21','192'],ex:'64 ÷ 8 = 8 → 8 × 3 = 24.'},
+ {q:'Write 30/48 in its <b class="kw">simplest form</b>.',o:['5/8','15/24','10/16','3/4'],ex:'HCF(30, 48) = 6 → 30 ÷ 6 = 5, 48 ÷ 6 = 8.'},
+ {q:'Which fraction gives a <b class="kw">terminating</b> decimal?',o:['3/20','7/12','1/3','5/6'],ex:'20 = 2² × 5 (only 2s and 5s) → terminating: 0.15. The others have a 3.'},
+ {q:'What does 0.2{7} mean?',o:['0.27777…','0.272727…','0.27','0.2727'],ex:'Only the 7 has a dot → only 7 repeats.'},
+ {q:'Round 5.{2}{7} to 3 decimal places.',o:['5.273','5.272','5.27','5.2727'],ex:'5.272727… → 5.272|7 → next digit 7 → round up → 5.273.'},
+ {q:'Lan eats 1/4 of a pizza and Minh eats 3/8. What fraction is <b class="kw">left</b>?',o:['3/8','5/8','4/12','1/2'],ex:'1/4 + 3/8 = 2/8 + 3/8 = 5/8 eaten → 1 − 5/8 = 3/8 left.'}],
+[{q:'How many <b class="kw">significant figures</b> are in 0.0508?',o:['3','4','2','5'],ex:'Leading zeros do not count → 5, 0, 8 → 3 s.f.'},
+ {q:'Round 58 361 to 2 significant figures.',o:['58 000','58','58 400','60 000'],ex:'Keep the place value! 58 361 → 58 000.'},
+ {q:'Write 0.0052 in <b class="kw">standard form</b>.',o:['5.2 × 10⁻³','5.2 × 10³','52 × 10⁻⁴','0.52 × 10⁻²'],ex:'Small number → negative power. 1 ≤ 5.2 < 10 ✓.'},
+ {q:'(2 × 10³) × (4 × 10⁵) = ?',o:['8 × 10⁸','8 × 10¹⁵','6 × 10⁸','8 × 10²'],ex:'2 × 4 = 8, add powers: 3 + 5 = 8.'},
+ {q:'Which number is written correctly in standard form?',o:['1.2 × 10⁹','12 × 10⁸','0.12 × 10¹⁰','120 × 10⁷'],ex:'A must be 1 ≤ A < 10 → only 1.2 works.'},
+ {q:'<b class="kw">Estimate</b> 37 × 492.',o:['20 000','18 204','15 000','2 000'],ex:'Round each to 1 s.f.: 40 × 500 = 20 000. (18 204 is the exact answer – not an estimate!)'}],
+[{q:'Which of these is <b class="kw">continuous</b> data?',o:['the height of a tree','the number of students','shoe size','the number of cars'],ex:'Height is measured → continuous. The others are counted or fixed sizes.'},
+ {q:'A length is 230 cm <b class="kw">to the nearest 10</b> cm. Which shows the bounds?',o:['225 ≤ x < 235','220 ≤ x < 240','225 < x ≤ 235','229 ≤ x < 231'],ex:'Half of 10 = 5 → 225 ≤ x < 235.'},
+ {q:'What is the <b class="kw">lower bound</b> of 4.6 (to 1 d.p.)?',o:['4.55','4.5','4.59','4.65'],ex:'Half of 0.1 = 0.05 → 4.6 − 0.05 = 4.55.'},
+ {q:'0.19 is rounded to 2 d.p. What is the <b class="kw">upper bound</b>?',o:['0.195','0.199','0.2','0.185'],ex:'Half of 0.01 = 0.005 → 0.19 + 0.005 = 0.195.'},
+ {q:'A rectangle is 5 cm × 3 cm, both to the nearest cm. <b class="kw">Upper bound</b> of the area?',o:['19.25 cm²','15 cm²','11.25 cm²','24 cm²'],ex:'5.5 × 3.5 = 19.25 cm².'},
+ {q:'3 400 is rounded <b class="kw">to the nearest 100</b>. Bounds?',o:['3 350 ≤ x < 3 450','3 300 ≤ x < 3 500','3 395 ≤ x < 3 405','3 350 < x ≤ 3 450'],ex:'Half of 100 = 50 → 3 350 ≤ x < 3 450.'}],
+[{q:'Write 30 cm : 1 m in its simplest form.',o:['3 : 10','30 : 1','3 : 1','1 : 30'],ex:'Same units first: 30 cm : 100 cm → ÷10 → 3 : 10.'},
+ {q:'<b class="kw">Share</b> 72 in the ratio 1 : 2.',o:['24 and 48','36 and 36','24 and 36','12 and 60'],ex:'3 parts → 72 ÷ 3 = 24 → 24 and 48.'},
+ {q:'360 is shared in the ratio 2 : 3 : 4. What is the <b class="kw">largest</b> share?',o:['160','120','80','40'],ex:'9 parts → 40 per part → 4 × 40 = 160.'},
+ {q:'Red : blue = 2 : 3. What <b class="kw">fraction</b> of the counters is red?',o:['2/5','2/3','3/5','3/2'],ex:'Fraction = part / whole = 2 / (2 + 3) = 2/5.'},
+ {q:'4 tickets cost $56. How much do 7 tickets cost?',o:['$98','$392','$14','$84'],ex:'1 ticket = 56 ÷ 4 = $14 → 7 × 14 = $98.'},
+ {q:'Boys : girls = 3 : 5. There are 12 <b class="kw">boys</b>. How many girls?',o:['20','15','32','60'],ex:'12 ÷ 3 = 4 per part → girls = 5 × 4 = 20.'}],
+[{q:'"You must be <b class="kw">at least</b> 18." Which inequality?',o:['x ≥ 18','x > 18','x ≤ 18','x < 18'],ex:'At least = a minimum of → ≥ (closed circle).'},
+ {q:'Which <b class="kw">integers</b> satisfy −3 < x ≤ 2?',o:['−2, −1, 0, 1, 2','−3, −2, −1, 0, 1, 2','−2, −1, 1, 2','−3, −2, −1, 0, 1'],ex:'−3 not included (open), 2 included (closed). Don\'t forget 0!'},
+ {q:'Solve 3x + 2 > 5.',o:['x > 1','x > 7/3','x < 1','x > 3'],ex:'−2: 3x > 3 → ÷3: x > 1.'},
+ {q:'Solve −3x < 12.',o:['x > −4','x < −4','x > 4','x < 4'],ex:'÷ (−3) → negative → the sign REVERSES: x > −4.'},
+ {q:'Which inequality does this number line show?',img:NL({min:-1,max:6,b:4,bc:false}),o:['x < 4','x ≤ 4','x > 4','x ≥ 4'],ex:'Open circle at 4, arrow to the left → x < 4.'},
+ {q:'Solve 9 < 2x + 3 ≤ 15.',o:['3 < x ≤ 6','6 < x ≤ 12','3 ≤ x < 6','4 < x ≤ 7'],ex:'−3: 6 < 2x ≤ 12 → ÷2: 3 < x ≤ 6.'}],
+[{q:'A number goes from 50 to 60. What is the <b class="kw">percentage change</b>?',o:['+20%','+10%','+16.7%','−20%'],ex:'(60 − 50) ÷ 50 × 100 = 20% increase. Divide by the ORIGINAL (50).'},
+ {q:'The <b class="kw">multiplier</b> for a 15% <b class="kw">decrease</b> is…',o:['0.85','1.15','0.15','85'],ex:'100% − 15% = 85% → 0.85.'},
+ {q:'A price goes from 80 to 68. This is…',o:['a 15% decrease','a 15% increase','a 12% decrease','a 17.6% decrease'],ex:'(68 − 80) ÷ 80 × 100 = −15%.'},
+ {q:'After a 20% <b class="kw">discount</b> a bag costs $36. What was the <b class="kw">original</b> price?',o:['$45','$43.20','$28.80','$56'],ex:'36 ÷ 0.8 = $45. (Do NOT take 20% of $36.)'},
+ {q:'500 is increased by 10%, then decreased by 10%. The result is…',o:['495','500','490','505'],ex:'500 × 1.1 × 0.9 = 495.'},
+ {q:'A multiplier of 1.025 means…',o:['an increase of 2.5%','an increase of 25%','a decrease of 2.5%','an increase of 0.025%'],ex:'1.025 = 102.5% → +2.5%.'}],
+[{q:'Write 5% as a decimal for the formula.',o:['0.05','0.5','5','0.005'],ex:'5 ÷ 100 = 0.05.'},
+ {q:'18 months = ? years',o:['1.5','1.8','18','0.15'],ex:'18 ÷ 12 = 1.5 years.'},
+ {q:'You <b class="kw">deposit</b> $5 000 at 2.5% simple interest. Interest after 1 year?',o:['$125','$1 250','$12 500','$5 125'],ex:'I = 5 000 × 0.025 × 1 = $125. ($5 125 is the accrued amount, not the interest!)'},
+ {q:'Joshua <b class="kw">borrowed</b> $1 000 and paid $400 interest in 2 years. Annual rate?',o:['20%','40%','8%','2%'],ex:'r = 400 ÷ (1 000 × 2) = 0.2 = 20%.'},
+ {q:'Khoi borrows 40 000 000₫ at 4% and pays 8 000 000₫ interest. How many years?',o:['5','2','20','0.5'],ex:'t = 8 000 000 ÷ (40 000 000 × 0.04) = 8 000 000 ÷ 1 600 000 = 5.'},
+ {q:'$2 000 at 3% simple interest for 4 years. What is the <b class="kw">accrued amount</b>?',o:['$2 240','$240','$2 060','$2 024'],ex:'I = 2 000 × 0.03 × 4 = $240 → A = 2 000 + 240 = $2 240.'}]
+];
+const QMAP={};
+PR.forEach((arr,ti)=>arr.forEach((q,qi)=>{const id=`p${ti}_${qi}`;QMAP[id]=mix(q,id)}));
+
+/* ---------- final test ---------- */
+const MC=[
+{q:'Which number is <b class="kw">NOT</b> prime?',o:['39','29','31','37'],ex:'39 = 3 × 13.'},
+{q:'72 written as a product of prime factors in index notation is…',o:['2³ × 3²','2² × 3³','2³ × 9','8 × 3²'],ex:'72 = 2 × 2 × 2 × 3 × 3 = 2³ × 3².'},
+{q:'The <b class="kw">HCF</b> of 36 and 60 is…',o:['12','6','180','4'],ex:'36 = 2² × 3², 60 = 2² × 3 × 5 → HCF = 2² × 3 = 12.'},
+{q:'The <b class="kw">LCM</b> of 2³ × 3 and 2² × 3² × 5 is…',o:['360','12','72','1 080'],ex:'Highest powers: 2³ × 3² × 5 = 360.'},
+{q:'Two lights flash every 15 seconds and every 20 seconds. They flash together now. After how many seconds do they flash <b class="kw">together again</b>?',o:['60','5','35','300'],ex:'LCM(15, 20) = 60.'},
+{q:'5/12 of 84 = ?',o:['35','7','49','20'],ex:'84 ÷ 12 = 7 → 7 × 5 = 35.'},
+{q:'Which fraction gives a <b class="kw">recurring</b> decimal?',o:['5/14','3/8','7/25','9/40'],ex:'14 = 2 × 7 has a 7 → recurring. 8, 25, 40 have only 2s and 5s.'},
+{q:'0.4181818… in dot notation is…',o:['0.4{1}{8}','0.{4}1{8}','0.41{8}','0.{4}{1}'],ex:'The block "18" repeats → dots over 1 and 8.'},
+{q:'How many significant figures are in 60 090?',o:['4','2','3','5'],ex:'6, 0, 0, 9 count (zeros between non-zero digits). The last 0 does not.'},
+{q:'Round 0.00347 to 2 significant figures.',o:['0.0035','0.0034','0.003','35'],ex:'First non-zero digit 3 → 0.0034|7 → round up → 0.0035.'},
+{q:'(9 × 10⁶) ÷ (3 × 10⁻²) = ?',o:['3 × 10⁸','3 × 10⁴','6 × 10⁸','3 × 10⁻¹²'],ex:'9 ÷ 3 = 3; 6 − (−2) = 8.'},
+{q:'(4.2 × 10⁵) + (3 × 10⁴) = ?',o:['4.5 × 10⁵','7.2 × 10⁹','7.2 × 10⁵','4.23 × 10⁵'],ex:'3 × 10⁴ = 0.3 × 10⁵ → 4.2 + 0.3 = 4.5 × 10⁵.'},
+{q:'<b class="kw">Estimate</b> (6.1 × 39.7) ÷ 0.52',o:['480','240','120','4 800'],ex:'1 s.f.: 6 × 40 ÷ 0.5 = 240 ÷ 0.5 = 480.'},
+{q:'A length is 7.3 m to 1 d.p. Which shows the bounds?',o:['7.25 ≤ x < 7.35','7.2 ≤ x < 7.4','7.25 < x ≤ 7.35','7.29 ≤ x < 7.31'],ex:'Half of 0.1 = 0.05.'},
+{q:'Which is <b class="kw">discrete</b> data?',o:['the number of goals in a match','the mass of a bag','the time to run 100 m','the temperature'],ex:'Goals are counted → discrete.'},
+{q:'45 seconds : 2 minutes in simplest form is…',o:['3 : 8','45 : 2','9 : 24','3 : 4'],ex:'45 : 120 → ÷15 → 3 : 8.'},
+{q:'Mai and Hoa share $360 in the ratio 4 : 5. How much does <b class="kw">Mai</b> get?',o:['$160','$200','$90','$144'],ex:'9 parts → $40 each → Mai = 4 × 40 = $160.'},
+{q:'Solve 2x − 5 ≤ 7.',o:['x ≤ 6','x ≤ 1','x ≥ 6','x < 6'],ex:'+5: 2x ≤ 12 → x ≤ 6.'},
+{q:'A $240 price is <b class="kw">increased</b> by 15%. The new price is…',o:['$276','$255','$204','$36'],ex:'240 × 1.15 = $276.'},
+{q:'$3 000 is saved at 5% simple interest for <b class="kw">6 months</b>. Interest = ?',o:['$75','$900','$150','$7.50'],ex:'t = 6 ÷ 12 = 0.5 → 3 000 × 0.05 × 0.5 = $75.'}
+];
+MC.forEach((q,i)=>{const id='m'+i;QMAP[id]=mix(q,id)});
+const WR=[
+{pt:.5,q:'Use factor trees for <b>84</b> and <b>90</b>.<br>a) Write each number as a product of prime factors in index notation.<br>b) Find the <b class="kw">HCF</b> and the <b class="kw">LCM</b> of 84 and 90.',parts:[{l:'HCF =',a:[6]},{l:'LCM =',a:[1260]}],sol:'84 = 2 × 2 × 3 × 7 = <b>2² × 3 × 7</b><br>90 = 2 × 3 × 3 × 5 = <b>2 × 3² × 5</b><br>HCF = lowest powers of shared primes = 2 × 3 = <b>6</b><br>LCM = highest powers of every prime = 2² × 3² × 5 × 7 = <b>1 260</b>'},
+{pt:.5,q:'Ms Uyên has <b>48 pencils</b> and <b>72 erasers</b>. She puts them into the <b class="kw">largest</b> number of identical packs with nothing left over.<br>a) How many packs can she make?<br>b) How many pencils and how many erasers are in each pack?',parts:[{l:'a) packs =',a:[24]},{l:'b) pencils / pack =',a:[2]},{l:'erasers / pack =',a:[3]}],sol:'"Largest identical packs, nothing left" → answer smaller than 48 and 72 → <b>HCF</b><br>48 = 2⁴ × 3; 72 = 2³ × 3² → HCF = 2³ × 3 = <b>24 packs</b><br>Pencils: 48 ÷ 24 = <b>2</b> · Erasers: 72 ÷ 24 = <b>3</b>'},
+{pt:.5,q:'a) Write 7/15 as a decimal, using dot notation.<br>b) Explain why 7/15 is a recurring decimal.<br>c) Round 7/15 to 3 decimal places.',parts:[{l:'c) 3 d.p. =',a:[.467]}],sol:'a) 7 ÷ 15 = 0.4666… = <b>0.4{6}</b><br>b) 15 = 3 × 5 → it has the prime factor <b>3</b> (not only 2s and 5s) → recurring.<br>c) 0.466|6… → next digit 6 → round up → <b>0.467</b>'},
+{pt:.75,q:'Work out (5.4 × 10⁶ − 6 × 10⁵) ÷ (1.2 × 10⁻²).<br>Give your answer in <b class="kw">standard form</b> A × 10ⁿ.',parts:[{l:'A =',a:[4]},{l:'power n =',a:[8]}],sol:'Same powers first: 6 × 10⁵ = 0.6 × 10⁶<br>Top: 5.4 × 10⁶ − 0.6 × 10⁶ = 4.8 × 10⁶<br>Divide: (4.8 ÷ 1.2) × 10⁶⁻⁽⁻²⁾ = <b>4 × 10⁸</b>'},
+{pt:.75,q:'A rectangular garden is <b>12 m</b> long and <b>8 m</b> wide, both measured <b class="kw">to the nearest metre</b>.<br>a) Write the bounds of the length as an inequality.<br>b) Find the <b class="kw">upper bound</b> and the <b class="kw">lower bound</b> of the area.',parts:[{l:'b) upper bound area =',a:[106.25],u:'m²'},{l:'lower bound area =',a:[86.25],u:'m²'}],sol:'a) <b>11.5 ≤ length &lt; 12.5</b> (width: 7.5 ≤ w &lt; 8.5)<br>b) UB area = 12.5 × 8.5 = <b>106.25 m²</b><br>LB area = 11.5 × 7.5 = <b>86.25 m²</b>'},
+{pt:.75,q:'Nam, An and Bình share <b>540 000₫</b> in the ratio <b>2 : 3 : 4</b>.<br>a) How much does Bình get?<br>b) How much <b class="kw">more</b> does Bình get than Nam?',parts:[{l:'a) Bình =',a:[240000],u:'₫'},{l:'b) more =',a:[120000],u:'₫'}],sol:'Total parts = 2 + 3 + 4 = 9 → one part = 540 000 ÷ 9 = 60 000₫<br>Nam = 120 000₫ · An = 180 000₫ · Bình = 4 × 60 000 = <b>240 000₫</b><br>Bình − Nam = (4 − 2) × 60 000 = <b>120 000₫</b>'},
+{pt:.5,q:'Solve 7 &lt; 3x − 2 ≤ 16 and list all the <b class="kw">integers</b> that satisfy it.',parts:[{l:'integers:',set:[4,5,6],ph:'vd: 1, 2, 3'}],sol:'+2: 9 &lt; 3x ≤ 18 → ÷3: <b>3 &lt; x ≤ 6</b><br>3 is NOT included, 6 IS included → <b>4, 5, 6</b>'},
+{pt:.75,q:'a) After a <b class="kw">25% increase</b>, a phone costs 7 500 000₫. What was the <b class="kw">original</b> price?<br>b) Mrs Lan <b class="kw">deposits</b> $4 000 at 3% simple interest per year. How many years until she has <b>$4 600 in total</b>?',parts:[{l:'a) original =',a:[6000000],u:'₫'},{l:'b) years =',a:[5]}],sol:'a) Multiplier 1.25 → original = 7 500 000 ÷ 1.25 = <b>6 000 000₫</b> (NOT 25% of 7 500 000)<br>b) I = A − P = 4 600 − 4 000 = $600 · per year: 4 000 × 0.03 = $120 → t = 600 ÷ 120 = <b>5 years</b>'}
+];
+
+/* ---------- games data ---------- */
+const LAB=[
+{t:'Fraction',pic:pie(8,3,true),pieces:[['3 (top)','numerator'],['8 (bottom)','denominator']],extra:['ratio','power']},
+{t:'Prime factors',pic:'<div class="big">120 = 2³ × 3 × 5</div>',pieces:[['2³ × 3 × 5','index notation'],['³','power'],['5','prime factor']],extra:['multiple']},
+{t:'Standard form',pic:'<div class="big">0.0052 = 5.2 × 10⁻³</div>',pieces:[['5.2 × 10⁻³','standard form'],['⁻³','power'],['0.00','leading zero']],extra:['estimate']},
+{t:'Number line',pic:NL({min:-1,max:5,a:1,ac:false,b:3,bc:true}),pieces:[['○ at 1','open circle'],['● at 3','closed circle'],['1 < x ≤ 3','inequality']],extra:['integer']},
+{t:'Bounds',pic:'<div class="big">4.6 (1 d.p.) → 4.55 ≤ x &lt; 4.65</div>',pieces:[['4.55','lower bound'],['4.65','upper bound']],extra:['estimate']},
+{t:'Counters',pic:'<div style="font-size:2.4rem">🔴🔴🔵🔵🔵</div>',pieces:[['2 : 3','ratio'],['2 parts + 3 parts','share'],['4 : 6','equivalent ratio']],extra:['proportion']},
+{t:'Simple interest',pic:'<div class="big">I = P × r × t</div>',pieces:[['I','simple interest'],['P','principal'],['r','rate of interest'],['P + I','accrued amount']],extra:['discount']},
+{t:'Sale',pic:PCTPIC,pieces:[['$45','original'],['× 0.8','multiplier'],['20% off','discount']],extra:['increase']}
+];
+const HL=[
+['Two lights flash every 6 s and every 8 s. When do they flash together again?','LCM'],
+['Cut ribbons of 24 cm and 36 cm into the longest equal pieces.','HCF'],
+['Two bells ring every 15 and 20 minutes. When do they ring together again?','LCM'],
+['Pack 18 pens and 27 pencils into the largest number of identical packs.','HCF'],
+['Hot dogs come in packs of 8, buns in packs of 10. Smallest number to buy so they are equal?','LCM'],
+['Find the largest square tile that exactly covers a floor 120 cm × 84 cm.','HCF'],
+['Two runners lap a track in 4 min and 6 min. When do they meet again at the start?','LCM'],
+['Put 30 boys and 45 girls into equal rows (boys only or girls only), as large as possible.','HCF']
+];
+const SP=[['prime','nguyên tố'],['factor','ước số'],['multiple','bội số'],['numerator','tử số'],['denominator','mẫu số'],['decimal','số thập phân'],['recurring','tuần hoàn (lặp lại)'],['significant','có nghĩa (chữ số có nghĩa)'],['estimate','ước lượng'],['standard','chuẩn (dạng chuẩn)'],['power','số mũ'],['bound','cận'],['upper','trên'],['lower','dưới'],['discrete','rời rạc'],['continuous','liên tục'],['ratio','tỉ số'],['proportion','tỉ lệ'],['share','chia (theo phần)'],['integer','số nguyên'],['inequality','bất phương trình'],['increase','tăng'],['decrease','giảm'],['multiplier','hệ số nhân'],['discount','giảm giá'],['original','ban đầu'],['interest','tiền lãi'],['principal','tiền gốc'],['deposit','gửi tiền'],['borrow','vay']];
+
+/* ---------- renderers ---------- */
+const TABS=[['home','🏠 Start'],['radio','📻 Radio vocab'],...VOC.map((t,i)=>['t'+i,`${t.e} ${i+1}. ${t.t}`]),['games','🎮 Games'],['spell','✍️ Spell it'],['test','🏁 Final test'],['result','📊 Kết quả']];
+function qHTML(id,num){const q=QMAP[id];return `<div class="q" id="q-${id}" data-id="${id}"><div class="qh"><span class="qn">${num}</span><span class="slowtag">⏳ Đọc đề…</span></div><div class="qt">${fmt(q.q)}</div>${q.img?`<div class="qimg">${q.img}</div>`:''}<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="L">${'ABCD'[i]}</span><span>${fmt(o)}</span></button>`).join('')}</div><div class="fbk"></div><button class="exb">💡 Giải thích (GV bấm)</button><div class="ex" hidden>✅ <b>${'ABCD'[q.a]}</b> · ${fmt(q.ex)}</div></div>`}
+const vcard=w=>`<div class="vc"><div class="ic">${w.ic}</div><div class="vw">${esc(w.w)}<button class="say" data-t="${esc(w.w)}" title="Nghe">🔊</button></div><div class="ipa">${esc(w.ipa)}</div><div class="vm hide"><span>${esc(w.vi)}</span></div><div class="vex">${hl(w.ex,w.w)} <button class="say" data-t="${esc(w.ex)}" title="Nghe câu">🔊</button></div></div>`;
+function topicHTML(ti){const t=VOC[ti],L=LES[ti];return `<div class="hero" style="--hc:${t.c}"><div><span class="tnum">Topic ${ti+1} / 8</span><h2>${t.t}</h2><div class="vi">${t.vi}</div><span class="prog" id="prog-${ti}"></span></div><div class="pic">${L.pic}</div></div>
+<h3 class="st">🗂️ Vocabulary <span class="vbar"><button class="btn w" data-allm="${ti}">👁 Hiện / ẩn nghĩa</button><button class="btn b" data-radio="${ti}">📻 Radio topic này</button></span></h3>
+<div class="vgrid">${t.w.map(vcard).join('')}</div>
+<h3 class="st">📌 Key ideas</h3><div class="card">${fmt(L.html)}</div>
+<div class="trap"><span class="ic">⚠️</span><div>BẪY HẤP TẤP: ${L.trap}</div></div>
+<h3 class="st">✅ Practice <small style="font-size:.9rem;color:var(--mut)">(đúng lần 1: +1 ⭐ · sai 2 lần là mất lượt)</small></h3>
+<div class="qs">${PR[ti].map((q,qi)=>qHTML(`p${ti}_${qi}`,qi+1)).join('')}</div>
+<div class="nextbar">${ti>0?`<button class="btn w" data-go="t${ti-1}">← Topic ${ti}</button>`:'<span></span>'}<button class="btn" data-go="${ti<7?'t'+(ti+1):'games'}">${ti<7?`Topic ${ti+2} →`:'🎮 Chơi game →'}</button></div>`}
+function homeHTML(){const fl=[['HCF','8%','62%',0],['LCM','22%','78%',.5],['≤','70%','70%',1],['%','82%','14%',.3],['× 10ⁿ','60%','40%',.8],['a : b','40%','86%',1.2]];
+return `<div class="home-hero"><h1>END-TERM 1 MATHS MISSION 🚀</h1><p style="font-weight:800;font-size:1.15rem;max-width:34ch">8 trạm ôn tập · Radio từ vựng · 4 mini game · Final test cho <b>An Tường</b></p><button class="btn w" data-go="t0" style="font-size:1.2rem">Bắt đầu Topic 1 →</button>${fl.map(([t,x,y,d])=>`<span class="fl" style="right:${x};top:${y};animation-delay:${d}s">${t}</span>`).join('')}</div>
+<h3 class="st">🛑 Luật chống hấp tấp</h3><div class="rules"><div>Mỗi câu khóa <b>3 giây</b> để đọc đề – bấm sớm là bị nhắc!</div><div>Gạch chân <b>từ khóa vàng</b>: HCF / LCM, NOT, at least, decrease…</div><div>Kiểm tra <b>đơn vị</b> & dấu (cm/m, %, tháng → năm).</div><div>Sai <b>2 lần</b> là mất lượt. Sai chính tả từ vựng <b>quá 2 lần</b> → chép <b>20 lần</b>.</div></div>
+<h3 class="st">🗺️ Mission map</h3><div class="map">${VOC.map((t,i)=>`<button class="stn" style="--c:${t.c}" data-go="t${i}"><span class="e">${t.e}</span><b>${i+1}. ${t.t}</b><small>${t.vi}</small><div class="pb"><i id="hp-${i}"></i></div></button>`).join('')}
+<button class="stn" style="--c:#8b5cf6" data-go="games"><span class="e">🎮</span><b>Games</b><small>Label it · Prime hunter · HCF/LCM · Match</small></button><button class="stn" style="--c:#2f6ff0" data-go="spell"><span class="e">✍️</span><b>Spell it!</b><small>Nghe & viết từ vựng</small></button><button class="stn" style="--c:#16a34a" data-go="test"><span class="e">🏁</span><b>Final test</b><small>20 trắc nghiệm + 8 tự luận</small></button></div>
+<div class="row" style="margin-top:1rem"><label style="font-weight:800;display:flex;gap:.4rem;align-items:center"><input type="checkbox" id="slowT" ${S.slow?'checked':''} style="width:1.3rem;height:1.3rem"> Bật khóa đọc đề 3 giây</label><button class="btn r" id="reset">🔄 Làm lại từ đầu</button></div>`}
+function radioHTML(){return `<div class="radio"><div class="rbox" id="rbox"><div class="row" style="justify-content:space-between;margin-bottom:.6rem"><h2 style="color:#ffb87a">📻 Radio Vocab FM</h2><select class="inp" id="rtopic" style="color:var(--ink)"><option value="all">Tất cả (${ALLV.length} từ)</option>${VOC.map((t,i)=>`<option value="${i}">${i+1}. ${t.t}</option>`).join('')}</select></div><div class="eq">${'<i></i>'.repeat(18)}</div><div class="rscreen" id="rcard"></div>
+<div class="rctl"><button class="btn w" id="rprev">⏮</button><button class="btn" id="rplay" style="min-width:6rem">▶ Play</button><button class="btn w" id="rnext">⏭</button></div>
+<div class="rctl"><label>Tốc độ <select class="inp" id="rrate" style="color:var(--ink)"><option value=".6">Chậm</option><option value=".8" selected>Vừa</option><option value="1">Nhanh</option></select></label><label>Lặp <select class="inp" id="rrep" style="color:var(--ink)"><option>1</option><option selected>2</option><option>3</option></select></label><label><input type="checkbox" id="rex" checked> Đọc câu ví dụ</label><label><input type="checkbox" id="rvi"> Đọc nghĩa TV</label></div></div>
+<div class="rlist" id="rlist"></div></div>`}
+function gamesHTML(){return `<div class="hero" style="--hc:#8b5cf6"><div><span class="tnum">Game zone</span><h2>Học mà chơi 🎮</h2><div class="vi">Mỗi lượt đúng +⭐ · chơi cả lớp hoặc 1 bạn</div></div><div class="pic"><div style="font-size:4rem">🏷️ 🎯 ⚖️ 🧩</div></div></div>
+<div class="gtabs">${[['lab','🏷️ Label it!'],['prime','🎯 Prime hunter'],['hl','⚖️ HCF or LCM?'],['match','🧩 Vocab match']].map(([k,t])=>`<button class="btn w" data-game="${k}">${t}</button>`).join('')}</div><div class="game" id="gbox"></div>`}
+function spellHTML(){return `<div class="hero" style="--hc:#2f6ff0"><div><span class="tnum">Spelling</span><h2>Spell it! ✍️</h2><div class="vi">Nghe → viết đúng chính tả. Sai quá 2 lần → chép 20 lần.</div></div><div class="pic"><div style="font-size:4rem">🎧 ➜ ⌨️</div></div></div><div class="card" style="margin-top:1rem"><div class="spell" id="spbox"></div></div><div id="penbox" style="margin-top:1rem"></div>`}
+function testHTML(){return `<div class="hero" style="--hc:#16a34a"><div><span class="tnum">Final test · 10 điểm</span><h2>End-Term 1 Final Test 🏁</h2><div class="vi">Part A: 20 trắc nghiệm (5đ) · Part B: 8 tự luận (5đ) · 45 phút</div></div><div class="pic"><div style="font-weight:800;line-height:1.7">📝 Làm nháp ra giấy<br>🖍️ Gạch chân từ khóa<br>🔍 Check lại trước khi nộp</div></div></div>
+<div class="tinfo" style="margin-top:1rem"><div><div class="tclock" id="tclock">45:00</div><small style="font-weight:800" id="tstat"></small></div><div class="row"><button class="btn b" id="tstart">⏱ Bắt đầu 45'</button><button class="btn" id="tsubmit">📤 Nộp bài</button><button class="btn w" id="tkey">🔑 Đáp án chi tiết</button></div></div>
+<div id="tres"></div>
+<h3 class="st">Part A · Multiple choice <small style="font-size:.9rem;color:var(--mut)">(0.25 đ / câu)</small></h3><div class="qs" id="tmc">${MC.map((q,i)=>qHTML('m'+i,i+1)).join('')}</div>
+<h3 class="st">Part B · Written answers <small style="font-size:.9rem;color:var(--mut)">(làm ra giấy, ghi kết quả vào ô)</small></h3><div class="qs">${WR.map((w,i)=>`<div class="wq" id="w-${i}"><div class="qh"><span class="qn">B${i+1}</span><span class="pt">${w.pt} đ</span><span class="wsc" style="font-weight:900;color:var(--gr)"></span></div><div class="qt">${fmt(w.q)}</div><div class="parts">${w.parts.map((p,j)=>`<div class="part"><span>${p.l}</span><input class="inp win" data-k="${i}_${j}" placeholder="${p.ph||'đáp số'}" inputmode="${p.set?'text':'decimal'}" value="${esc(S.t.w[i+'_'+j]||'')}">${p.u?`<span>${p.u}</span>`:''}<span class="mk"></span></div>`).join('')}</div><div class="tmark" hidden>GV chấm: ${[w.pt,w.pt/2,0].map(v=>`<button data-mark="${i}" data-v="${v}">${v} đ</button>`).join('')}</div><div class="ex" hidden>📘 ${fmt(w.sol)}</div></div>`).join('')}</div>
+<div class="nextbar"><span></span><button class="btn" id="tsubmit2">📤 Nộp bài</button></div>`}
+
+/* ---------- build ---------- */
+$('#nav').innerHTML=TABS.map(([k,t])=>`<a href="#${k}" data-tab="${k}">${t}</a>`).join('');
+$('#main').innerHTML=TABS.map(([k])=>`<section class="sec" id="sec-${k}"></section>`).join('');
+$('#sec-home').innerHTML=homeHTML();$('#sec-radio').innerHTML=radioHTML();
+VOC.forEach((t,i)=>$('#sec-t'+i).innerHTML=topicHTML(i));
+$('#sec-games').innerHTML=gamesHTML();$('#sec-spell').innerHTML=spellHTML();$('#sec-test').innerHTML=testHTML();
+
+function show(k){if(!TABS.some(t=>t[0]===k))k='home';$$('.sec').forEach(s=>s.classList.toggle('on',s.id==='sec-'+k));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.tab===k));const a=$(`nav a[data-tab="${k}"]`);if(a)a.scrollIntoView({inline:'center',block:'nearest'});if(k==='result')renderResult();if(k==='spell')renderSpell();if(k==='games'&&!$('#gbox').innerHTML)game('lab');window.scrollTo({top:0})}
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- toolbar ---------- */
+function setFs(v){S.fs=Math.min(2.1,Math.max(1,Math.round(v*10)/10));document.documentElement.style.setProperty('--fs',S.fs);$('#fsv').textContent=Math.round(S.fs*100)+'%';save()}
+$('#fsm').onclick=()=>setFs(S.fs-.1);$('#fsp').onclick=()=>setFs(S.fs+.1);
+const present=()=>S.names.filter(n=>!S.absent.includes(n));
+function setCur(n){S.cur=n;$('#curName').textContent=n||'';save()}
+function spin(){const P=present();if(!P.length){openClass();return}S.bag=(S.bag||[]).filter(n=>P.includes(n));if(!S.bag.length){S.bag=[...P].sort(()=>Math.random()-.5)}const pick=S.bag.shift();save();
+ openModal(`<h2 style="text-align:center">🎲 Ai lên bảng nào?</h2><div class="namebig" id="nb">?</div><div class="mbtns"><button class="btn w" data-close>Đóng</button><button class="btn" id="again">🎲 Quay tiếp</button></div>`);
+ $('#again').onclick=spin;SND.drum();let k=0;const nb=$('#nb');const iv=setInterval(()=>{nb.textContent=P[k++%P.length];SND.tick()},70);setTimeout(()=>{clearInterval(iv);nb.textContent=pick;nb.classList.remove('drop');void nb.offsetWidth;nb.classList.add('drop');setCur(pick);setTimeout(()=>{SND.boing();confetti()},500)},900)}
+$('#spin').onclick=spin;
+function openClass(){openModal(`<h2>👥 Danh sách lớp</h2><p style="font-weight:700;color:var(--mut)">Bấm tên = gọi trực tiếp · 🚫 = vắng · ✕ = xóa</p><div class="nlist" id="nl"></div><div class="row"><input class="inp" id="nin" placeholder="Thêm tên học sinh…" style="flex:1"><button class="btn" id="nadd">＋ Thêm</button></div><div class="mbtns"><button class="btn w" data-close>Xong</button></div>`);
+ const draw=()=>{$('#nl').innerHTML=S.names.map((n,i)=>`<span class="nchip ${S.absent.includes(n)?'abs':''}"><span data-call="${i}" style="cursor:pointer">${esc(n)}</span><button data-abs="${i}" title="Vắng">🚫</button><button data-del="${i}" title="Xóa">✕</button></span>`).join('')||'<i>Chưa có tên</i>'};draw();
+ const add=()=>{const v=$('#nin').value.trim();if(v&&!S.names.includes(v)){S.names.push(v);save();draw()}$('#nin').value=''};$('#nadd').onclick=add;$('#nin').onkeydown=e=>{if(e.key==='Enter')add()};
+ $('#nl').onclick=e=>{const t=e.target;if(t.dataset.call!=null){setCur(S.names[+t.dataset.call]);SND.boing();closeModal();toast(true,'Mời bạn lên trả lời!',true)}else if(t.dataset.abs!=null){const n=S.names[+t.dataset.abs];S.absent=S.absent.includes(n)?S.absent.filter(x=>x!==n):[...S.absent,n];save();draw()}else if(t.dataset.del!=null){const n=S.names[+t.dataset.del];S.names=S.names.filter(x=>x!==n);S.absent=S.absent.filter(x=>x!==n);save();draw()}}}
+$('#cls').onclick=openClass;
+function openModal(h){$('#mbox').innerHTML=h;$('#mod').classList.add('on')}
+function closeModal(){$('#mod').classList.remove('on')}
+$('#mod').addEventListener('click',e=>{if(e.target.id==='mod'||e.target.closest('[data-close]'))closeModal()});
+function ask(h,yes,no,fn){openModal(`${h}<div class="mbtns"><button class="btn w" data-close>${no}</button><button class="btn" id="yes">${yes}</button></div>`);$('#yes').onclick=()=>{closeModal();fn()}}
+
+/* ---------- slow lock ---------- */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;io.unobserve(el);if(!S.slow||el.classList.contains('done')||(el.dataset.id[0]==='m'&&S.t.sub))return;el.classList.add('wait');let n=3;const tag=el.querySelector('.slowtag');tag.textContent=`⏳ Đọc đề… ${n}`;const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);el.classList.remove('wait');SND.tick()}else tag.textContent=`⏳ Đọc đề… ${n}`},1000)}),{threshold:.6});
+$$('.q').forEach(q=>io.observe(q));
+
+/* ---------- practice ---------- */
+function paintP(el){const id=el.dataset.id,q=QMAP[id],st=S.p[id];if(!st)return;el.querySelectorAll('.opt').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('wrong',st.t.includes(i)&&i!==q.a);b.classList.toggle('right',st.done&&i===q.a);b.disabled=st.done});el.classList.toggle('done',st.done);const f=el.querySelector('.fbk');if(st.done){f.className='fbk '+(st.ok?'ok':'no');f.textContent=st.ok?'✅ Đúng ngay lần đầu! +1 ⭐':st.t.at(-1)===q.a?'🟡 Đúng ở lần 2 – lần sau đọc kỹ hơn nha!':'❌ Mất lượt – đáp án đúng: '+'ABCD'[q.a]}else if(st.t.length){f.className='fbk no';f.textContent='❌ Sai rồi! Đọc lại đề, còn 1 lần thử.'}}
+function pickP(el,i){const id=el.dataset.id,q=QMAP[id],st=S.p[id]||(S.p[id]={t:[],done:false,ok:false});if(st.done||st.t.includes(i))return;st.t.push(i);if(i===q.a){st.done=true;st.ok=st.t.length===1;if(st.ok)addScore(1);toast(true,st.ok?'+1 ⭐':'Lần 2 mới đúng – không cộng điểm')}else if(st.t.length>=2){st.done=true;toast(false,'Đáp án đúng là '+'ABCD'[q.a])}else toast(false,'Còn 1 lần thử nữa!');save();paintP(el);if(st.done)el.querySelector('.ex').hidden=false;updProg()}
+function updProg(){VOC.forEach((t,ti)=>{const ids=PR[ti].map((q,qi)=>`p${ti}_${qi}`),d=ids.filter(id=>S.p[id]&&S.p[id].done).length,ok=ids.filter(id=>S.p[id]&&S.p[id].ok).length;const p=$('#prog-'+ti);if(p)p.textContent=`✅ ${ok}/${ids.length} đúng lần 1 · đã làm ${d}/${ids.length}`;const hp=$('#hp-'+ti);if(hp)hp.style.width=(d/ids.length*100)+'%';const a=$(`nav a[data-tab="t${ti}"]`);if(a)a.innerHTML=`${t.e} ${ti+1}. ${t.t}${d===ids.length?' <span class="ck">✔</span>':''}`})}
+
+/* ---------- test ---------- */
+function paintTest(){MC.forEach((_,i)=>{const id='m'+i,q=QMAP[id],el=$('#q-'+id),ch=S.t.mc[id];el.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.i;b.classList.toggle('sel',ch===k&&!S.t.sub);b.classList.toggle('right',S.t.sub&&k===q.a);b.classList.toggle('wrong',S.t.sub&&ch===k&&k!==q.a);b.disabled=S.t.sub});el.querySelector('.exb').hidden=!S.t.sub;const f=el.querySelector('.fbk');if(S.t.sub){f.className='fbk '+(ch===q.a?'ok':'no');f.textContent=ch===q.a?'✅ +0.25':ch==null?'⚪ Bỏ trống – đáp án '+'ABCD'[q.a]:'❌ Đáp án đúng: '+'ABCD'[q.a]}else f.textContent=''});
+ WR.forEach((w,i)=>{const box=$('#w-'+i);box.querySelectorAll('.win').forEach(inp=>inp.disabled=S.t.sub);box.querySelector('.tmark').hidden=!S.t.sub;if(S.t.sub){w.parts.forEach((p,j)=>{box.querySelectorAll('.mk')[j].textContent=chk(p,S.t.w[i+'_'+j])?'✅':'❌'});box.querySelectorAll('[data-mark]').forEach(b=>b.classList.toggle('on',+b.dataset.v===wScore(i)));box.querySelector('.wsc').textContent=`→ ${wScore(i)} / ${w.pt} đ`}else box.querySelector('.wsc').textContent=''});
+ $('#tsubmit').disabled=$('#tsubmit2').disabled=S.t.sub;$('#tstat').textContent=S.t.sub?'Đã nộp bài ✔':`Đã làm ${Object.keys(S.t.mc).length}/20 trắc nghiệm`;renderTRes()}
+function parseNum(s){s=String(s==null?'':s).replace(/[\s₫$£%]|dong|đồng|đ|m²|years?|năm/gi,'').replace(/−/g,'-');if(!s)return NaN;if(s.includes(',')&&s.includes('.'))s=s.replace(/,/g,'');else if(s.includes(',')){const p=s.split(',');s=(p.length===2&&(p[1].length!==3||/^-?0?$/.test(p[0])))?p.join('.'):s.replace(/,/g,'')}else if((s.match(/\./g)||[]).length>1)s=s.replace(/\./g,'');return parseFloat(s)}
+function chk(p,v){if(p.set){const n=(String(v||'').replace(/−/g,'-').match(/-?\d+/g)||[]).map(Number).sort((a,b)=>a-b);return n.length===p.set.length&&n.every((x,i)=>x===p.set[i])}const x=parseNum(v);return p.a.some(a=>Math.abs(x-a)<=1e-6*Math.max(1,Math.abs(a)))}
+function wAuto(i){const w=WR[i],ok=w.parts.filter((p,j)=>chk(p,S.t.w[i+'_'+j])).length;return Math.round(ok/w.parts.length*w.pt*4)/4}
+const wScore=i=>S.t.mark[i]!=null?S.t.mark[i]:wAuto(i);
+const mcScore=()=>MC.filter((_,i)=>S.t.mc['m'+i]===QMAP['m'+i].a).length;
+const testScore=()=>Math.round((mcScore()*.25+WR.reduce((s,_,i)=>s+wScore(i),0))*100)/100;
+function renderTRes(){const b=$('#tres');if(!S.t.sub){b.innerHTML='';return}const sc=testScore(),c=sc>=9?'Quá đỉnh! Số 1 luôn 🥇':sc>=7?'Tốt lắm! Cẩn thận hơn chút là 9+ 💪':sc>=5?'Ổn rồi – ôn lại phần sai nha 📚':'Huhuhu… ôn lại từng topic nha 🫶';b.innerHTML=`<div class="res" style="margin-top:1rem"><div style="font-weight:900">Kết quả của ${esc(S.cur||'An Tường')}</div><div class="big">${sc} / 10</div><div style="font-weight:800">Trắc nghiệm ${mcScore()}/20 (${mcScore()*.25}đ) · Tự luận ${WR.reduce((s,_,i)=>s+wScore(i),0)}/5đ</div><div style="font-weight:900;font-size:1.2rem">${c}</div><button class="btn w" id="tredo" style="margin-top:.6rem">↺ Cho làm lại bài test</button></div>`;$('#tredo').onclick=()=>ask('<h2>Xóa bài làm & làm lại test?</h2>','Làm lại','Thôi',()=>{S.t={mc:{},w:{},sub:false,mark:{},end:0};save();$$('.win').forEach(x=>x.value='');$$('#sec-test .ex').forEach(x=>x.hidden=true);paintTest();tick()})}
+function submit(){if(S.t.sub)return;const un=MC.filter((_,i)=>S.t.mc['m'+i]==null).length,ue=Object.keys(WR.flatMap((w,i)=>w.parts.map((p,j)=>i+'_'+j)).reduce((o,k)=>(String(S.t.w[k]||'').trim()?o:(o[k]=1,o)),{})).length;
+ openModal(`<h2>🛑 Khoan đã ${esc(S.cur||'')}!</h2><p style="font-weight:800">Còn <b style="color:var(--rd)">${un}</b> câu trắc nghiệm và <b style="color:var(--rd)">${ue}</b> ô tự luận chưa làm.</p><div class="chk"><label><input type="checkbox" class="cc"> Em đã đọc lại HCF / LCM, NOT, at least…</label><label><input type="checkbox" class="cc"> Em đã check đơn vị (cm/m, %, tháng→năm, ₫)</label><label><input type="checkbox" class="cc"> Em đã check dấu ≤ &lt; và đổi chiều khi chia số âm</label></div><div class="mbtns"><button class="btn w" data-close>Để em xem lại</button><button class="btn g" id="dosub" disabled>📤 Nộp luôn</button></div>`);
+ $$('.cc').forEach(c=>c.onchange=()=>{$('#dosub').disabled=!$$('.cc').every(x=>x.checked);SND.click()});$('#dosub').onclick=()=>{closeModal();S.t.sub=true;save();paintTest();SND.win();confetti();window.scrollTo({top:$('#tres').offsetTop-120,behavior:'smooth'})}}
+$('#tsubmit').onclick=submit;$('#tsubmit2').onclick=submit;
+$('#tkey').onclick=()=>{if(!S.t.sub){ask('<h2>🔑 Hiện đáp án khi chưa nộp bài?</h2><p style="font-weight:700">Chỉ GV dùng – HS đang làm thì đừng bấm nha!</p>','Hiện đáp án','Thôi',showKey)}else showKey()};
+function showKey(){$$('#sec-test .ex').forEach(x=>x.hidden=false);$$('#tmc .exb').forEach(x=>x.hidden=false)}
+$('#tstart').onclick=()=>{S.t.end=Date.now()+45*60000;save();tick();SND.boing()};
+function tick(){const c=$('#tclock');if(!S.t.end){c.textContent='45:00';c.classList.remove('low');return}const ms=Math.max(0,S.t.end-Date.now()),m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);c.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;c.classList.toggle('low',ms<300000&&ms>0);if(ms===0&&!tick.done&&!S.t.sub){tick.done=true;c.textContent='⏰ Hết giờ!';SND.bad()}}
+const clockIv=setInterval(tick,1000);
+
+/* ---------- radio ---------- */
+let R={list:ALLV,i:0,on:false,tok:0};
+function rDraw(){const w=R.list[R.i];$('#rcard').innerHTML=`<div><div class="ric">${w.ic}</div><div class="rw">${esc(w.w)}</div><div class="ipa" style="font-size:1rem">${esc(w.ipa)}</div><div class="rvi">${esc(w.vi)}</div><div class="rex">${hl(w.ex,w.w)}</div><div style="font-size:.8rem;font-weight:800;color:var(--mut);margin-top:.4rem">${R.i+1}/${R.list.length} · ${VOC[w.ti].t}</div></div>`;$('#rlist').innerHTML=R.list.map((x,i)=>`<button data-ri="${i}" class="${i===R.i?'on':''}">${x.ic} <span><b>${esc(x.w)}</b> – ${esc(x.vi)}</span></button>`).join('');const on=$('#rlist .on');if(on)on.scrollIntoView({block:'nearest'})}
+async function rLoop(){const tok=++R.tok;R.on=true;rUI();while(R.on&&tok===R.tok){rDraw();const w=R.list[R.i],rate=+$('#rrate').value,rep=+$('#rrep').value;for(let k=0;k<rep;k++){if(tok!==R.tok)return;await say(base(w.w)+(w.w.includes('(')?'. '+w.w.match(/\((.*)\)/)[1].split('').join(' '):''),'en-GB',rate);await sleep(450)}if(tok!==R.tok)return;if($('#rvi').checked&&hasVi()){await say(w.vi,'vi-VN',1);await sleep(300)}if(tok!==R.tok)return;if($('#rex').checked)await say(w.ex,'en-GB',rate);await sleep(900);if(tok!==R.tok)return;R.i=(R.i+1)%R.list.length}}
+function rStop(){R.on=false;R.tok++;try{speechSynthesis.cancel()}catch(e){}rUI()}
+function rUI(){$('#rplay').textContent=R.on?'⏸ Pause':'▶ Play';$('#rbox').classList.toggle('on',R.on)}
+$('#rplay').onclick=()=>R.on?rStop():rLoop();
+$('#rnext').onclick=()=>{R.i=(R.i+1)%R.list.length;R.on?rLoop():rDraw()};$('#rprev').onclick=()=>{R.i=(R.i-1+R.list.length)%R.list.length;R.on?rLoop():rDraw()};
+$('#rtopic').onchange=e=>{const v=e.target.value;R.list=v==='all'?ALLV:ALLV.filter(w=>w.ti===+v);R.i=0;R.on?rLoop():rDraw()};
+$('#rlist').onclick=e=>{const b=e.target.closest('[data-ri]');if(!b)return;R.i=+b.dataset.ri;R.on?rLoop():(rDraw(),say(R.list[R.i].w))};
+rDraw();
+
+/* ---------- games ---------- */
+let G={};
+function game(k){rStop();clearInterval(G.iv);G={k};$$('[data-game]').forEach(b=>b.classList.toggle('on',b.dataset.game===k));({lab:gLab,prime:gPrime,hl:gHL,match:gMatch})[k]()}
+function gLab(d){G.d=d==null?(G.d||0):d;const D=LAB[G.d],labels=[...D.pieces.map(p=>p[1]),...D.extra].sort(()=>Math.random()-.5);G.sel=null;
+ $('#gbox').innerHTML=`<div class="row" style="justify-content:space-between"><h2>🏷️ Label it! · ${G.d+1}/${LAB.length}: ${D.t}</h2><span style="font-weight:800;color:var(--mut)">Chọn nhãn tím → bấm vào ô trống đúng</span></div><div class="dpic">${D.pic}</div><div class="labs">${labels.map(l=>`<button class="lab" data-l="${esc(l)}">${esc(l)}</button>`).join('')}</div><div class="pieces">${D.pieces.map(([v,k])=>`<div class="pc"><div class="pv">${v}</div><div class="slot" data-k="${esc(k)}">?</div></div>`).join('')}</div><div class="nextbar"><button class="btn w" id="lprev" ${G.d?'':'disabled'}>← Hình trước</button><button class="btn" id="lnext">${G.d<LAB.length-1?'Hình tiếp →':'Chơi lại từ đầu ↺'}</button></div>`;
+ $('#lprev').onclick=()=>gLab(G.d-1);$('#lnext').onclick=()=>gLab(G.d<LAB.length-1?G.d+1:0)}
+function gPrime(){G.found=[];G.t=45;G.on=false;const P=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59];G.P=P;
+ $('#gbox').innerHTML=`<div class="row" style="justify-content:space-between"><h2>🎯 Prime hunter</h2><span class="timer" id="pt">45s</span></div><p style="font-weight:800">Bấm thật nhanh tất cả <b>số nguyên tố</b> từ 1 đến 60 (có ${P.length} số). Bấm nhầm là bị "bắt lỗi" nha!</p><div class="row" style="margin-bottom:.6rem"><button class="btn g" id="pgo">▶ Bắt đầu</button><b id="pf">0 / ${P.length}</b><span style="font-weight:800;color:var(--mut)">Kỷ lục: ${S.g.primeBest||0}</span></div><div class="pgrid" id="pg">${Array.from({length:60},(_,i)=>`<button data-n="${i+1}" disabled>${i+1}</button>`).join('')}</div>`;
+ $('#pgo').onclick=()=>{if(G.on)return;G.on=true;$$('#pg button').forEach(b=>b.disabled=false);SND.boing();G.iv=setInterval(()=>{G.t--;$('#pt').textContent=G.t+'s';if(G.t<=5&&G.t>0)SND.tick();if(G.t<=0)endPrime()},1000)}}
+function endPrime(){clearInterval(G.iv);G.on=false;$$('#pg button').forEach(b=>b.disabled=true);const n=G.found.length;if(n>(S.g.primeBest||0))S.g.primeBest=n;save();G.P.filter(p=>!G.found.includes(p)).forEach(p=>{const b=$(`#pg [data-n="${p}"]`);b.style.outline='4px dashed #16a34a'});n===G.P.length?(SND.win(),confetti(),toast(true,`Tìm đủ ${n} số!`,true)):toast(false,`Tìm được ${n}/${G.P.length} – ô viền xanh là số còn sót`)}
+const fz=n=>{if(n===1)return'1 KHÔNG phải số nguyên tố!';for(let d=2;d<n;d++)if(n%d===0)return`${n} = ${d} × ${n/d}`;return''};
+function gHL(){G.i=0;G.ok=0;hlDraw()}
+function hlDraw(){if(G.i>=HL.length){$('#gbox').innerHTML=`<h2>⚖️ HCF or LCM?</h2><div class="hlcard">🎉 Xong! Đúng ${G.ok}/${HL.length}</div><div class="nextbar"><span></span><button class="btn" id="hlr">Chơi lại ↺</button></div>`;$('#hlr').onclick=gHL;if(G.ok===HL.length){SND.win();confetti()}return}const [s]=HL[G.i];
+ $('#gbox').innerHTML=`<div class="row" style="justify-content:space-between"><h2>⚖️ HCF or LCM? · ${G.i+1}/${HL.length}</h2><b>✅ ${G.ok}</b></div><div class="hlcard">${esc(s)}</div><div class="two"><button class="btn b" data-hl="HCF">HCF ⬇️<br><small style="font-size:.9rem">chia nhóm lớn nhất</small></button><button class="btn" data-hl="LCM">LCM ⬆️<br><small style="font-size:.9rem">gặp lại nhau</small></button></div><div class="fbk" id="hlf" style="text-align:center;font-size:1.1rem"></div>`}
+function gMatch(){const pool=[...ALLV].sort(()=>Math.random()-.5).slice(0,6);G.pool=pool;G.left=null;G.done=0;G.start=Date.now();G.err=0;
+ const R2=[...pool].sort(()=>Math.random()-.5);$('#gbox').innerHTML=`<div class="row" style="justify-content:space-between"><h2>🧩 Vocab match</h2><span class="timer" id="mt">0s</span></div><p style="font-weight:800">Bấm từ tiếng Anh → bấm nghĩa đúng. Nhanh lên!</p><div class="mcol"><div>${pool.map((w,i)=>`<button class="mb" data-ml="${i}">${w.ic} ${esc(w.w)}</button>`).join('')}</div><div>${R2.map(w=>`<button class="mb" data-mr="${pool.indexOf(w)}">${esc(w.vi)}</button>`).join('')}</div></div><div class="nextbar"><span style="font-weight:800;color:var(--mut)">Kỷ lục: ${S.g.matchBest?S.g.matchBest+'s':'—'}</span><button class="btn w" id="mre">Bộ từ mới ↺</button></div>`;
+ $('#mre').onclick=gMatch;G.iv=setInterval(()=>{const m=$('#mt');if(m)m.textContent=Math.round((Date.now()-G.start)/1000)+'s'},500)}
+
+/* ---------- spell ---------- */
+function renderSpell(){const i=S.spI%SP.length,[w,vi]=SP[i],m=S.miss[w]||0;
+ $('#spbox').innerHTML=`<div style="font-weight:800;color:var(--mut)">Từ ${i+1} / ${SP.length} · ✅ đúng lần 1: ${Object.values(S.spOk).filter(Boolean).length}</div><div class="sp-vi">${esc(vi)}</div><div class="sp-hint">${w.split('').map((c,k)=>k===0&&m>=2?c:'_').join('')}</div><div class="row" style="justify-content:center"><button class="btn b" id="spsay">🔊 Nghe</button><button class="btn w" id="spslow">🐢 Nghe chậm</button></div><input class="sp-in" id="spin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="gõ từ tiếng Anh…"><div class="row" style="justify-content:center"><button class="btn g" id="spchk">✔ Kiểm tra</button><button class="btn w" id="spskip">Bỏ qua →</button></div><div class="fbk" id="spf" style="font-size:1.1rem">${m?`Đã sai ${m} lần`:''}</div>`;
+ $('#spsay').onclick=()=>say(w,'en-GB',.85);$('#spslow').onclick=()=>say(w,'en-GB',.5);$('#spskip').onclick=()=>{S.spI++;save();renderSpell()};
+ const go=()=>{const v=$('#spin').value.trim().toLowerCase().replace(/\s+/g,' ');if(!v)return;if(v===w){if(S.spOk[w]==null){S.spOk[w]=m===0;if(m===0)award('spell',1)}save();toast(true,`"${w}" ✔${m===0?' +1 ⭐':''}`);S.spI++;save();setTimeout(renderSpell,900)}else{S.miss[w]=m+1;if(S.spOk[w]==null)S.spOk[w]=false;save();if(S.miss[w]>2){toast(false,`Đáp án: "${w}" – vào danh sách chép phạt!`);setTimeout(()=>{S.spI++;save();renderSpell()},1800)}else{toast(false,`Sai lần ${S.miss[w]} – nghe lại nha`);renderSpell();say(w,'en-GB',.6)}}renderPen()};
+ $('#spchk').onclick=go;$('#spin').onkeydown=e=>{if(e.key==='Enter')go()};renderPen();setTimeout(()=>say(w,'en-GB',.85),300)}
+function renderPen(){const L=SP.filter(([w])=>(S.miss[w]||0)>2);$('#penbox').innerHTML=L.length?`<div class="pen"><h3>✍️ Chép phạt 20 lần (sai chính tả quá 2 lần)</h3><div style="font-size:1.3rem;font-weight:900;margin-top:.4rem">${L.map(([w,vi])=>`<span class="chip" style="background:#ffd6d6">${w} – ${vi} × 20</span>`).join(' ')}</div></div>`:''}
+
+/* ---------- results ---------- */
+function renderResult(){const rows=VOC.map((t,ti)=>{const ids=PR[ti].map((q,qi)=>`p${ti}_${qi}`),ok=ids.filter(id=>S.p[id]&&S.p[id].ok).length;return[t.t,ok,ids.length]});const tot=rows.reduce((s,r)=>s+r[1],0);const pen=SP.filter(([w])=>(S.miss[w]||0)>2).map(([w])=>w);
+ $('#sec-result').innerHTML=`<div class="hero" style="--hc:#ff7a1a"><div><span class="tnum">Báo cáo buổi học</span><h2>${esc(S.cur||'An Tường')} · ⭐ ${S.score}</h2><div class="vi">Practice ${tot}/48 đúng lần 1 · Final test ${S.t.sub?testScore()+'/10':'chưa nộp'}</div></div><div class="pic"><div style="font-size:4rem">${tot>=40?'🏆':tot>=28?'🥈':'📚'}</div></div></div>
+ <h3 class="st">📈 Practice theo topic (đúng ngay lần 1)</h3><div class="card bars">${rows.map(([t,ok,n])=>`<div class="r"><span>${t}</span><div class="tr"><i style="width:${ok/n*100}%;background:${ok/n>=.8?'var(--gr)':ok/n>=.5?'var(--or)':'var(--rd)'}"></i></div><span class="n">${ok}/${n}</span></div>`).join('')}</div>
+ <h3 class="st">🎮 Game & ✍️ Spelling</h3><div class="card"><ul><li>Label it: ${S.g.lab||0} ⭐ · HCF/LCM: ${S.g.hl||0} ⭐ · Prime hunter kỷ lục: ${S.g.primeBest||0}/17 · Vocab match kỷ lục: ${S.g.matchBest?S.g.matchBest+'s':'—'}</li><li>Spelling đúng lần 1: ${Object.values(S.spOk).filter(Boolean).length}/${SP.length} (${S.g.spell||0} ⭐)</li><li>Điểm GV cộng thêm: ${S.g.bonus||0}</li><li>Chép phạt 20 lần: <b style="color:var(--rd)">${pen.length?pen.join(', '):'không có 🎉'}</b></li></ul></div>
+ <h3 class="st">🔎 Topic cần ôn lại</h3><div class="card">${rows.filter(r=>r[1]/r[2]<.67).map(r=>`<span class="chip" style="background:#ffd6d6">${r[0]}</span>`).join(' ')||'Không có – quá đỉnh! 🥇'}</div>`}
+
+/* ---------- global clicks ---------- */
+document.addEventListener('click',e=>{const t=e.target;
+ const go=t.closest('[data-go]');if(go){location.hash=go.dataset.go;SND.click();return}
+ const sy=t.closest('.say');if(sy){say(sy.dataset.t);return}
+ const vm=t.closest('.vm');if(vm){vm.classList.toggle('hide');SND.click();return}
+ const am=t.closest('[data-allm]');if(am){const cards=$$(`#sec-t${am.dataset.allm} .vm`),h=cards.some(c=>c.classList.contains('hide'));cards.forEach(c=>c.classList.toggle('hide',!h));SND.click();return}
+ const rr=t.closest('[data-radio]');if(rr){location.hash='radio';$('#rtopic').value=rr.dataset.radio;R.list=ALLV.filter(w=>w.ti===+rr.dataset.radio);R.i=0;rLoop();return}
+ const bo=t.closest('[data-bonus]');if(bo){const n=+bo.dataset.bonus;S.g.bonus=(S.g.bonus||0)+n;addScore(n);n>0?(SND.ok(),confetti()):SND.bad();return}
+ const exb=t.closest('.exb');if(exb){exb.nextElementSibling.hidden=!exb.nextElementSibling.hidden;SND.click();return}
+ const op=t.closest('.opt');if(op){const q=op.closest('.q');if(q.classList.contains('wait')){q.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});SND.bad();toast(false,'Từ từ! Đọc hết đề đã 👀',true);return}if(q.dataset.id[0]==='p'){pickP(q,+op.dataset.i)}else if(!S.t.sub){S.t.mc[q.dataset.id]=+op.dataset.i;save();SND.click();paintTest()}return}
+ const mk=t.closest('[data-mark]');if(mk){S.t.mark[mk.dataset.mark]=+mk.dataset.v;save();SND.click();paintTest();return}
+ const gm=t.closest('[data-game]');if(gm){game(gm.dataset.game);SND.click();return}
+ const lb=t.closest('.lab');if(lb){$$('.lab').forEach(x=>x.classList.remove('sel'));lb.classList.add('sel');G.sel=lb.dataset.l;SND.click();return}
+ const sl=t.closest('.slot');if(sl&&!sl.classList.contains('ok')){if(!G.sel){toast(false,'Chọn nhãn tím trước nha!',true);SND.tick();return}if(G.sel===sl.dataset.k){sl.classList.add('ok');sl.textContent=G.sel;$(`.lab.sel`).classList.add('used');const key=G.d+'|'+G.sel;if(!S.labDone[key]){S.labDone[key]=1;award('lab',1)}G.sel=null;say(sl.dataset.k);if($$('.slot:not(.ok)').length===0){SND.win();confetti();toast(true,'Hoàn thành hình này!',true)}else toast(true,'+1 ⭐')}else{sl.classList.remove('no');void sl.offsetWidth;sl.classList.add('no');toast(false,`"${G.sel}" không phải ô này!`)}return}
+ const pn=t.closest('#pg button');if(pn&&G.on){const n=+pn.dataset.n;if(G.P.includes(n)){if(G.found.includes(n))return;G.found.push(n);pn.classList.add('ok');SND.ok();$('#pf').textContent=`${G.found.length} / ${G.P.length}`;if(G.found.length===G.P.length){award('prime',3);endPrime()}}else{pn.classList.remove('no');void pn.offsetWidth;pn.classList.add('no');toast(false,fz(n))}return}
+ const h=t.closest('[data-hl]');if(h&&G.k==='hl'){const ans=HL[G.i][1],ok=h.dataset.hl===ans;$$('[data-hl]').forEach(b=>b.disabled=true);const f=$('#hlf');f.className='fbk '+(ok?'ok':'no');f.textContent=(ok?'✅ ':'❌ ')+(ans==='LCM'?'Gặp lại / cùng lúc → số LỚN hơn → LCM':'Chia đều, lớn nhất → số NHỎ hơn → HCF');if(ok){G.ok++;const key='hl'+G.i;if(!S.hl[key]){S.hl[key]=1;award('hl',1)}}toast(ok);setTimeout(()=>{G.i++;hlDraw()},1700);return}
+ const ml=t.closest('[data-ml]');if(ml){$$('[data-ml]').forEach(x=>x.classList.remove('sel'));ml.classList.add('sel');G.left=+ml.dataset.ml;say(G.pool[G.left].w);return}
+ const mr=t.closest('[data-mr]');if(mr&&G.k==='match'){if(G.left==null){toast(false,'Chọn từ tiếng Anh bên trái trước!',true);return}if(+mr.dataset.mr===G.left){mr.classList.add('gone');$(`[data-ml="${G.left}"]`).classList.add('gone');G.left=null;G.done++;SND.ok();if(G.done===6){clearInterval(G.iv);const s=Math.round((Date.now()-G.start)/1000);if(!S.g.matchBest||s<S.g.matchBest)S.g.matchBest=s;award('match',2);toast(true,`Xong trong ${s}s! +2 ⭐`)}}else{G.err++;toast(false,'Nghĩa chưa đúng!')}return}
+ if(t.id==='reset'){ask('<h2>🔄 Xóa toàn bộ tiến độ & điểm?</h2><p style="font-weight:700">Danh sách lớp được giữ lại.</p>','Xóa hết','Thôi',()=>{const keep={names:S.names,absent:S.absent,fs:S.fs,cur:S.cur};S={fs:1.3,score:0,names:[],absent:[],cur:'',bag:[],p:{},g:{},labDone:{},hl:{},miss:{},spOk:{},spI:0,t:{mc:{},w:{},sub:false,mark:{},end:0},slow:true,...keep};save();location.reload()});return}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('win')){S.t.w[t.dataset.k]=t.value;save()}});
+document.addEventListener('change',e=>{if(e.target.id==='slowT'){S.slow=e.target.checked;save()}});
+
+/* ---------- init ---------- */
+setFs(S.fs);setCur(S.cur||S.names[0]||'');$('#score').textContent=S.score;
+$$('.q[data-id^="p"]').forEach(el=>{paintP(el);if(S.p[el.dataset.id]&&S.p[el.dataset.id].done)el.querySelector('.ex').hidden=false});
+updProg();paintTest();tick();show(location.hash.slice(1)||'home');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ms.Pu Science 9 Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful Christmas classroom, loud enough for a projector, warm not childish
+   IDEA: Santa's workshop — every topic is a wrapped present under the class tree
+   PICTURE: a tree whose ornaments light up as each topic is mastered; label diagrams are the star of practice
+   COLOUR and TYPE: pine green ground, berry red, gold ribbon, snow cream cards; Mountains of Christmas titles + Nunito body
+   LAYOUT: sticky toolbar, hero tree + gift grid, one-question-at-a-time practice with big 2x2 options */
+:root{color-scheme:light;--pine:#0d3a2b;--pine2:#15553f;--red:#c62828;--berry:#8e1b1b;--gold:#f2b632;--snow:#fffaf2;--ink:#1d2b26;--ok:#2e7d32;--no:#d32f2f;--mut:#5f6f68}
+*{box-sizing:border-box;min-width:0}
+html{font-size:20.8px;background:#082419}
+body{margin:0;background:radial-gradient(circle at 20% 0%,#1b6b4f 0,var(--pine) 45%,#082419 100%) fixed;color:var(--ink);font:1rem/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,.xmas{font-family:"Mountains of Christmas",cursive}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+.lights{display:flex;justify-content:space-around;height:18px;margin:0;padding:0 2vw;background:linear-gradient(#0000 7px,#2a1a0e 7px 9px,#0000 9px)}
+.lights b{width:12px;height:17px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:blink 1.6s infinite}
+.lights b:nth-child(4n+1){background:#ff5252;color:#ff5252}.lights b:nth-child(4n+2){background:var(--gold);color:var(--gold);animation-delay:.4s}
+.lights b:nth-child(4n+3){background:#69f0ae;color:#69f0ae;animation-delay:.8s}.lights b:nth-child(4n){background:#40c4ff;color:#40c4ff;animation-delay:1.2s}
+@keyframes blink{50%{opacity:.35;box-shadow:none}0%,100%{box-shadow:0 0 12px currentColor}}
+.bar{position:sticky;top:0;z-index:20;background:linear-gradient(var(--berry),#6d1212);box-shadow:0 4px 14px #0006;padding:.35rem max(2vw,8px);display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;color:#fff}
+.bar .ttl{font-family:"Mountains of Christmas",cursive;font-size:1.35rem;color:var(--gold);margin-right:auto;line-height:1.1}
+.tb{background:#ffffff1f;border:2px solid #ffffff40;border-radius:999px;padding:.3rem .8rem;color:#fff;font-weight:800;font-size:.8rem;min-height:44px}
+.tb:hover,.tb:focus-visible{background:#ffffff38;outline:2px solid var(--gold)}
+.tb.on{background:var(--gold);color:var(--ink)}
+.cur{background:var(--snow);color:var(--berry);border-radius:999px;padding:.3rem .8rem;font-weight:900;font-size:.8rem;max-width:12rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs{display:flex;align-items:center;gap:.2rem;font-weight:800;font-size:.75rem}
+main{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:1rem max(2vw,10px) 4rem}
+</style>
+<div class="snow" id="snow"></div>
+<div class="lights" id="lights"></div>
+<div class="bar">
+  <span class="ttl">🎄 Ms.Pu's Science Workshop</span>
+  <button class="tb" data-a="home">🏠 Home</button>
+  <button class="tb" data-a="pick">🎅 Gọi tên</button>
+  <span class="cur" id="curN" title="Học sinh đang trả lời">🎯 —</span>
+  <button class="tb" data-a="drawer">🏆 Lớp & điểm</button>
+  <button class="tb" id="keyB" data-a="key">🔑 Đáp án</button>
+  <span class="fs"><button class="tb" data-a="fs-">A−</button><span id="fsv">130%</span><button class="tb" data-a="fs+">A+</button></span>
+</div>
+
+<style>
+.card{background:var(--snow);border-radius:22px;box-shadow:0 10px 30px #0005;padding:clamp(14px,2.4vw,28px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.2rem;align-items:center;color:#fff;margin-bottom:1rem}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.05;margin:.2rem 0;color:var(--gold);text-shadow:0 3px 0 #0005}
+.hero p{margin:.3rem 0;max-width:36rem}
+.prog{height:16px;border-radius:99px;background:#ffffff26;overflow:hidden;margin:.6rem 0;max-width:28rem}
+.prog i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--red) 0 12px,#fff 12px 24px);border-radius:99px;transition:width .6s}
+.tree{width:100%;max-height:340px}
+.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:1rem}
+.gift{position:relative;border:0;border-radius:16px;padding:1.4rem .8rem .8rem;color:#fff;text-align:left;box-shadow:0 8px 0 #0003,0 12px 24px #0004;transition:transform .2s;overflow:hidden;min-height:8.5rem}
+.gift:hover,.gift:focus-visible{transform:translateY(-4px) rotate(-1deg);outline:3px solid var(--gold)}
+.gift::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:14px;margin-left:-7px;background:#ffffff55}
+.gift::after{content:"";position:absolute;left:0;right:0;top:38%;height:14px;background:#ffffff55}
+.gift>*{position:relative;z-index:1}
+.gift .ic{font-size:2rem;display:block}
+.gift .nm{font-weight:900;font-size:1rem;line-height:1.2;display:block;text-shadow:0 2px 0 #0004}
+.gift .vi{font-size:.75rem;opacity:.9;display:block}
+.gift .st{position:absolute;right:.6rem;top:.5rem;background:#fff;color:var(--ink);border-radius:99px;padding:0 .5rem;font-size:.7rem;font-weight:900}
+.gift.fin{grid-column:1/-1;background:linear-gradient(135deg,#b71c1c,#f2b632);min-height:7rem;text-align:center}
+.gift.fin .nm{font-size:1.5rem;font-family:"Mountains of Christmas",cursive}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.tree{max-height:220px}}
+</style>
+
+<main id="main"></main>
+
+<style>
+.thead{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;color:#fff;margin-bottom:.8rem}
+.thead h2{margin:0;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--gold);line-height:1.05}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem}
+.tab{border:0;border-radius:14px 14px 4px 4px;padding:.5rem 1.1rem;background:#ffffff26;color:#fff;font-weight:900;min-height:44px}
+.tab.on{background:var(--snow);color:var(--berry)}
+.btn{border:0;border-radius:14px;padding:.55rem 1.1rem;background:var(--red);color:#fff;font-weight:900;min-height:44px;box-shadow:0 4px 0 var(--berry)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--berry)}
+.btn.g{background:var(--ok);box-shadow:0 4px 0 #1b5e20}.btn.y{background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #b8860b}.btn.w{background:#fff;color:var(--ink);box-shadow:0 4px 0 #ccc}
+.mini{border:2px solid #e6d9c3;background:#fff;border-radius:99px;padding:.15rem .7rem;font-weight:800;font-size:.75rem;min-height:36px}
+.mini:hover{border-color:var(--red)}
+.v{text-decoration:underline 3px var(--red);text-underline-offset:4px;cursor:pointer;font-weight:800;color:inherit}
+.v:hover{background:#ffe9a8}
+.gl .v::after{content:" (" attr(data-vi) ")";font-weight:700;color:#1565c0;font-size:.85em;text-decoration:none;display:inline}
+/* vocab */
+.vtools{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.7rem}
+.vc{border:3px solid #f0e2c8;border-radius:16px;padding:.6rem .8rem;background:#fff;position:relative}
+.vc .w{font-size:1.15rem}
+.vc .ip{color:var(--mut);font-size:.85rem}
+.vc .me{color:var(--berry);font-weight:800}
+.vc .df{font-style:italic;font-size:.85rem;color:#33463e;margin-top:.2rem;border-top:1px dashed #e6d9c3;padding-top:.2rem}
+.hide .vc .df{filter:blur(6px)}.hide .vc.sh .df{filter:none}
+.vc .say{position:absolute;right:.5rem;top:.5rem}
+.hide .vc .me{filter:blur(7px);cursor:pointer}.hide .vc.sh .me{filter:none}
+/* notes */
+.notes h3{color:var(--berry);margin:1.1rem 0 .4rem;font-size:1.25rem}
+.notes h3:first-child{margin-top:0}
+.notes table{border-collapse:collapse;width:100%;margin:.3rem 0;font-size:.9rem;background:#fff}
+.notes th{background:var(--pine2);color:#fff;text-align:left}
+.notes td,.notes th{border:1px solid #e5d8c0;padding:.35rem .5rem;vertical-align:top}
+.warn{background:#ffebee;border-left:6px solid var(--red);padding:.5rem .8rem;border-radius:8px;margin:.5rem 0}
+.tip{background:#fff8e1;border-left:6px solid var(--gold);padding:.5rem .8rem;border-radius:8px;margin:.5rem 0}
+.flow{font-weight:900;font-size:1.1rem;color:var(--pine2)}
+.tblw{overflow-x:auto}
+</style>
+
+<style>
+.qc{position:relative}
+.qh{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.5rem}
+.qn{background:var(--pine2);color:#fff;border-radius:99px;padding:.1rem .8rem;font-weight:900;font-size:.85rem}
+.tag{background:#ffe9a8;border-radius:99px;padding:.1rem .7rem;font-weight:800;font-size:.8rem}
+.sp{flex:1}
+.qq{font-size:1.3rem;font-weight:800;line-height:1.35;margin:.3rem 0 .9rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.opt{display:flex;gap:.6rem;align-items:center;text-align:left;border:3px solid #ecdcbf;background:#fff;border-radius:18px;padding:.7rem .9rem;font-size:1.05rem;font-weight:700;min-height:3.6rem;transition:transform .15s,border-color .15s}
+.opt b{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:900}
+.opt:nth-child(2) b{background:var(--pine2)}.opt:nth-child(3) b{background:#d4a017}.opt:nth-child(4) b{background:#1565c0}
+.opt:hover:not([disabled]){transform:scale(1.02);border-color:var(--gold)}
+.opt .v{pointer-events:none}
+.opt.sel{border-color:#1565c0;background:#e3f2fd}
+.opt.ok{border-color:var(--ok);background:#e8f5e9;animation:pop .4s}
+.opt.no{border-color:var(--no);background:#ffebee;animation:shake .4s}
+.key .opt[data-c]{outline:4px dashed var(--gold);outline-offset:2px}
+.key .opt[data-c]::after{content:"🔑";margin-left:auto}
+@keyframes pop{50%{transform:scale(1.05)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fill{display:flex;gap:.6rem;flex-wrap:wrap}
+.fill input{flex:1 1 14rem;font:inherit;font-size:1.15rem;padding:.6rem .9rem;border-radius:14px;border:3px solid #ecdcbf;min-height:48px}
+.fill input.ok{border-color:var(--ok);background:#e8f5e9}.fill input.no{border-color:var(--no);background:#ffebee}
+.keyans{display:none;color:#b8860b;font-weight:900;margin-top:.3rem}.key .keyans{display:block}
+</style>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1rem;align-items:start}
+.dia{position:relative;aspect-ratio:480/300;background:#fff;border:3px solid #ecdcbf;border-radius:18px;container-type:inline-size}
+.dia svg{position:absolute;inset:0;width:100%;height:100%}
+.slot{position:absolute;transform:translate(-50%,-50%);width:24%;min-height:8.5%;border:2.5px dashed #1565c0;background:#e3f2fdee;border-radius:9px;font-size:2.5cqw;font-weight:800;line-height:1.1;padding:.25cqw .5cqw;display:flex;align-items:center;justify-content:center;gap:.6cqw;text-align:center}
+.slot.w19{width:19%}.slot.w23{width:23%}
+.slot i{font-style:normal;background:#1565c0;color:#fff;border-radius:50%;min-width:3.2cqw;height:3.2cqw;display:grid;place-items:center;font-size:2cqw;flex:none}
+.slot.fill{border-style:solid;background:#fff8e1;border-color:#d4a017}
+.slot.ok{border:3px solid var(--ok);background:#e8f5e9}.slot.no{border:3px solid var(--no);background:#ffebee}
+.slot.tgt{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 .8cqw #f2b63288}}
+.key .slot::after{content:attr(data-ans);position:absolute;top:100%;left:0;right:0;background:var(--gold);color:var(--ink);border-radius:6px;font-size:2cqw}
+.bank{display:flex;flex-wrap:wrap;gap:.5rem;align-content:flex-start}
+.bank .lbl{width:100%;font-weight:800;color:var(--mut);font-size:.85rem}
+.chip{border:3px solid var(--red);background:#fff;border-radius:99px;padding:.35rem .9rem;font-weight:800;font-size:.95rem;min-height:44px}
+.chip.on{background:var(--red);color:#fff;transform:scale(1.07)}
+.chip.used{opacity:.3;text-decoration:line-through}
+@media(max-width:760px){.lab{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
+.fb{margin-top:1rem;border-radius:18px;padding:.8rem 1rem;border:3px solid}
+.fb.ok{background:#e8f5e9;border-color:var(--ok)}.fb.no{background:#fff3e0;border-color:#ef6c00}
+.fbh{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:1.35rem;font-weight:900}
+.fb.ok .fbh{color:var(--ok)}.fb.no .fbh{color:#e65100}
+.fb ul{margin:.4rem 0;padding-left:1.2rem}
+.fb .ex{margin-top:.5rem;background:#fff;border-radius:12px;padding:.6rem .8rem;border:2px dashed #e0cfa8}
+.fb .ex b{color:var(--berry)}
+.nav{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:space-between;margin-top:1rem}
+.dots{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center;flex:1}
+.dot{width:2.3rem;height:2.3rem;border-radius:50%;border:2px solid #e0cfa8;background:#fff;font-weight:900;font-size:.8rem}
+.dot.g{background:var(--ok);color:#fff;border-color:var(--ok)}.dot.r{background:var(--no);color:#fff;border-color:var(--no)}.dot.y{background:#bbdefb;border-color:#1565c0}
+.dot.cu{outline:3px solid var(--gold);outline-offset:2px}
+.done{text-align:center;padding:1rem}
+.done .big{font-size:3rem;font-family:"Mountains of Christmas",cursive;color:var(--red)}
+</style>
+
+<style>
+.fhead{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;color:#fff;margin-bottom:.8rem}
+.timer{display:flex;align-items:center;gap:.5rem;background:var(--snow);color:var(--berry);border-radius:99px;padding:.25rem .5rem .25rem 1rem;font-weight:900;font-size:1.6rem;box-shadow:0 0 0 4px var(--gold)}
+.timer.low{animation:blink 1s infinite;color:var(--no)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:.5rem;margin:.8rem 0}
+.rrow{display:flex;justify-content:space-between;gap:.5rem;font-weight:800;font-size:.85rem}
+.rbar{height:12px;border-radius:99px;background:#eee;overflow:hidden;margin-bottom:.3rem}.rbar i{display:block;height:100%;background:var(--ok)}
+.rlist{display:flex;flex-wrap:wrap;gap:.35rem}
+.rq{border:0;border-radius:10px;padding:.3rem .6rem;font-weight:900;color:#fff;min-height:40px}
+.rq.g{background:var(--ok)}.rq.r{background:var(--no)}
+</style>
+
+<style>
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(25rem,94vw);background:var(--snow);z-index:40;box-shadow:-10px 0 30px #0007;transform:translateX(105%);transition:transform .3s;overflow-y:auto;padding:1rem}
+#drawer.open{transform:none}
+#drawer h2{margin:0 0 .5rem;color:var(--berry);font-size:2rem}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto auto;gap:.3rem;align-items:center;padding:.3rem 0;border-bottom:1px dashed #e0cfa8}
+.srow .n{font-weight:800;border:0;background:none;text-align:left;padding:.2rem;min-height:40px}
+.srow.ab .n{opacity:.4;text-decoration:line-through}
+.srow .p{font-weight:900;color:var(--red);min-width:2rem;text-align:center;font-size:1.1rem}
+.sb{border:0;border-radius:10px;min-width:38px;min-height:38px;font-weight:900;background:#eee}
+.sb.pl{background:var(--ok);color:#fff}.sb.mn{background:#ffcdd2}
+.add{display:flex;gap:.4rem;margin:.7rem 0}.add input,#bulk{flex:1;font:inherit;font-size:16px;padding:.4rem .6rem;border-radius:10px;border:2px solid #e0cfa8}
+#bulk{width:100%;min-height:10rem;margin:.4rem 0}
+#drop{position:fixed;inset:0;z-index:60;background:#06231acc;display:none;place-items:center;text-align:center;color:#fff;cursor:pointer;overflow:hidden}
+#drop.show{display:grid}
+#drop .nm{font-family:"Mountains of Christmas",cursive;font-size:clamp(3rem,12vw,8rem);color:var(--gold);text-shadow:0 6px 0 var(--berry),0 0 40px #fff8;line-height:1}
+#drop .sub{font-size:1.4rem;font-weight:900;margin-top:.6rem}
+#drop .fall{animation:drop 1s cubic-bezier(.3,1.6,.5,1) both}
+#drop .popin{animation:popin .8s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes drop{from{transform:translateY(-110vh) rotate(-12deg)}to{transform:none}}
+@keyframes popin{from{transform:scale(0) rotate(200deg)}to{transform:none}}
+#drop .conf{position:absolute;top:-20px;font-size:1.6rem;animation:fall 2.4s linear forwards}
+#pop{position:fixed;z-index:70;background:#fff;border:3px solid var(--gold);border-radius:16px;padding:.6rem .9rem;box-shadow:0 10px 30px #0006;max-width:20rem;display:none}
+#pop.show{display:block}
+#pop .w{font-size:1.25rem;font-weight:900;color:var(--berry)}
+#pop .ip{color:var(--mut)}
+#toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:900;padding:.5rem 1.2rem;border-radius:99px;z-index:80;display:none;box-shadow:0 8px 20px #0006}
+</style>
+<aside id="drawer"></aside>
+<div id="drop"></div>
+<div id="pop"></div>
+<div id="toast"></div>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2b26"/></marker></defs></svg>
+
+<script>
+{
+/* ================= DIAGRAMS (viewBox 480x300) ================= */
+const L=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1d2b26" stroke-width="2"/><circle cx="${x1}" cy="${y1}" r="3.5" fill="#1d2b26"/>`;
+const X=(x,y,c='#1d2b26')=>`<path d="M${x-6} ${y-6}l12 12m0-12l-12 12" stroke="${c}" stroke-width="3"/>`;
+const heart=`M240 150C190 115 200 80 225 85C235 87 240 95 240 100C240 95 245 87 255 85C280 80 290 115 240 150Z`;
+const D={
+cell:`<ellipse cx="240" cy="150" rx="150" ry="105" fill="#ffe3c4" stroke="#c62828" stroke-width="6"/>
+<circle cx="160" cy="110" r="3" fill="#e0a370"/><circle cx="300" cy="120" r="3" fill="#e0a370"/><circle cx="280" cy="220" r="3" fill="#e0a370"/><circle cx="130" cy="170" r="3" fill="#e0a370"/>
+<circle cx="225" cy="140" r="38" fill="#c39be3" stroke="#6a1b9a" stroke-width="3"/><circle cx="232" cy="134" r="11" fill="#6a1b9a"/>
+<g transform="translate(320 190) rotate(-20)"><ellipse rx="26" ry="12" fill="#ff8a65" stroke="#bf360c" stroke-width="2"/><path d="M-18 0q4-9 8 0t8 0t8 0t8 0" fill="none" stroke="#bf360c" stroke-width="2"/></g>
+<g transform="translate(160 205) rotate(25)"><ellipse rx="22" ry="10" fill="#ff8a65" stroke="#bf360c" stroke-width="2"/><path d="M-14 0q4-8 7 0t7 0t7 0t7 0" fill="none" stroke="#bf360c" stroke-width="2"/></g>
+${L(205,122,100,45)}${L(372,100,405,48)}${L(150,165,85,252)}${L(335,196,400,252)}`,
+hier:`<circle cx="50" cy="120" r="26" fill="#ffe3c4" stroke="#c62828" stroke-width="3"/><circle cx="52" cy="118" r="8" fill="#8e24aa"/>
+${[0,1,2].map(r=>[0,1,2].map(c=>`<circle cx="${123+c*22}" cy="${98+r*22}" r="10" fill="#ffccbc" stroke="#c62828" stroke-width="2"/><circle cx="${123+c*22}" cy="${98+r*22}" r="3" fill="#8e24aa"/>`).join('')).join('')}
+<path d="${heart}" fill="#e53935" stroke="#8e1b1b" stroke-width="3"/>
+<g transform="translate(335 122) scale(.55) translate(-240 -115)"><path d="${heart}" fill="#e53935"/></g>
+<path d="M335 100V60M335 62L310 76M335 62L360 76M335 140V182M335 180L310 168M335 180L360 168" stroke="#c62828" stroke-width="3" fill="none"/>
+<circle cx="430" cy="74" r="15" fill="#ffe0b2" stroke="#1d2b26" stroke-width="3"/><path d="M430 89V140M404 108H456M430 140L410 178M430 140L450 178" stroke="#1d2b26" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g font-size="26" font-weight="900" fill="#15553f">${[97,192,287,382].map(x=>`<text x="${x}" y="130" text-anchor="middle">→</text>`).join('')}</g>`,
+spec:`<path d="M30 120H105M18 108L30 120L16 128M22 135L30 120M105 120l12-14M105 120l14 6M105 120l10 14" stroke="#6a1b9a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="34" cy="120" r="11" fill="#c39be3" stroke="#6a1b9a" stroke-width="3"/>
+<path d="M128 120Q180 82 232 120Q180 158 128 120Z" fill="#ef9a9a" stroke="#b71c1c" stroke-width="3"/>${[150,165,180,195,210].map(x=>`<line x1="${x}" y1="${110}" x2="${x}" y2="${130}" stroke="#b71c1c" stroke-width="2"/>`).join('')}
+<ellipse cx="268" cy="120" rx="20" ry="13" fill="#fff59d" stroke="#f9a825" stroke-width="3"/><circle cx="264" cy="120" r="5" fill="#f9a825"/><path d="M288 120q10-12 20 0t20 0t20 0" stroke="#f9a825" stroke-width="3" fill="none"/>
+<rect x="385" y="112" width="72" height="58" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="3"/><path d="M385 112q6-20 12 0q6-20 12 0q6-20 12 0q6-20 12 0q6-20 12 0q6-20 12 0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="3"/><circle cx="421" cy="148" r="8" fill="#2e7d32"/>`,
+path:`<polygon points="60,92 84,106 84,134 60,148 36,134 36,106" fill="#e1bee7" stroke="#6a1b9a" stroke-width="3"/>${[[60,92,60,76],[84,106,98,98],[84,134,98,142],[60,148,60,164],[36,134,22,142],[36,106,22,98]].map(a=>`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="#6a1b9a" stroke-width="3"/><circle cx="${a[2]}" cy="${a[3]}" r="4" fill="#6a1b9a"/>`).join('')}
+<rect x="152" y="104" width="64" height="32" rx="16" fill="#a5d6a7" stroke="#2e7d32" stroke-width="3"/><path d="M165 120q6-8 12 0t12 0t12 0" stroke="#1b5e20" stroke-width="2" fill="none"/><path d="M152 120q-7-9-14 0t-14 0" stroke="#2e7d32" stroke-width="2.5" fill="none"/>
+<path d="M262 150V110M262 110H338M300 110V78M338 110V140" stroke="#8d6e63" stroke-width="14" stroke-linecap="round" fill="none"/>${[[262,135],[285,110],[315,110],[300,88],[338,128]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#3e2723"/>`).join('')}
+<path d="M392 110C398 88 432 84 444 100C460 104 462 132 446 144C432 158 404 156 396 140C384 132 386 118 392 110Z" fill="#b3e5fc" stroke="#0277bd" stroke-width="3"/><circle cx="420" cy="122" r="10" fill="#0277bd"/>`,
+atom:`<circle cx="240" cy="150" r="60" fill="none" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 5"/><circle cx="240" cy="150" r="105" fill="none" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 5"/>
+${[[247,138,'n'],[232,143,'p'],[248,153,'p'],[229,157,'n'],[240,164,'p'],[243,148,'n']].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="9" fill="${a[2]=='p'?'#e53935':'#9e9e9e'}" stroke="#fff" stroke-width="1.5"/>${a[2]=='p'?`<text x="${a[0]}" y="${a[1]+4}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">+</text>`:''}`).join('')}
+${[[240,90],[240,210],[135,150],[345,150],[166,224],[314,76]].map(e=>`<circle cx="${e[0]}" cy="${e[1]}" r="8" fill="#1e88e5"/><text x="${e[0]}" y="${e[1]+4}" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">−</text>`).join('')}
+${L(226,140,100,45)}${L(248,153,395,48)}${L(229,157,395,252)}${L(166,224,100,255)}`,
+sym:`<text x="132" y="112" text-anchor="middle" font-size="46" font-weight="900" fill="#c62828">23</text><text x="132" y="222" text-anchor="middle" font-size="46" font-weight="900" fill="#1565c0">11</text><text x="255" y="196" text-anchor="middle" font-size="130" font-weight="900" fill="#1d2b26">Na</text>
+${L(118,80,92,48)}${L(118,214,92,252)}${L(320,112,392,58)}`,
+pt:`${Array.from({length:32},(_,k)=>{const c=k%8,r=Math.floor(k/8);let f='#fff';if(c==0)f='#ef9a9a';if(r==2)f='#a5d6a7';if(c==3)f='#ffe082';return `<rect x="${130+c*30}" y="${70+r*30}" width="28" height="28" rx="3" fill="${f}" stroke="#607d8b"/>`}).join('')}
+<line x1="235" y1="38" x2="235" y2="64" stroke="#1d2b26" stroke-width="3" marker-end="url(#ar)"/><line x1="114" y1="145" x2="126" y2="145" stroke="#1d2b26" stroke-width="3" marker-end="url(#ar)"/><line x1="145" y1="238" x2="145" y2="194" stroke="#1d2b26" stroke-width="3" marker-end="url(#ar)"/>
+<text x="400" y="100" font-size="15" fill="#607d8b">part of the</text><text x="400" y="118" font-size="15" fill="#607d8b">Periodic Table</text>`,
+part:`${[20,172,325].map(x=>`<rect x="${x}" y="40" width="135" height="160" rx="10" fill="#fafafa" stroke="#607d8b" stroke-width="2"/>`).join('')}
+${[[50,78],[95,68],[128,98],[58,138],[100,128],[128,170],[48,178]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#42a5f5" stroke="#0d47a1" stroke-width="2"/>`).join('')}
+${[[200,78],[262,72],[210,140],[272,130],[236,178]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#42a5f5" stroke="#0d47a1" stroke-width="2"/><circle cx="${p[0]+17}" cy="${p[1]}" r="8" fill="#ef5350" stroke="#b71c1c" stroke-width="2"/>`).join('')}
+${[[352,80],[420,152],[366,172]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#42a5f5" stroke="#0d47a1" stroke-width="2"/>`).join('')}${[[398,82],[350,128],[412,112]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#ef5350" stroke="#b71c1c" stroke-width="2"/><circle cx="${p[0]+15}" cy="${p[1]}" r="8" fill="#ef5350" stroke="#b71c1c" stroke-width="2"/>`).join('')}`,
+eqn:`<text x="240" y="42" text-anchor="middle" font-size="30" font-weight="900" fill="#1d2b26">Fe + 2HCl → FeCl₂ + H₂</text>
+<rect x="34" y="112" width="52" height="40" rx="4" fill="#9e9e9e" stroke="#424242" stroke-width="3"/>
+${[[180,'#b3e5fc'],[300,'#c5e1a5']].map(b=>`<path d="M${b[0]-28} 92V158H${b[0]+28}V92" fill="none" stroke="#455a64" stroke-width="3"/><rect x="${b[0]-26}" y="118" width="52" height="38" fill="${b[1]}"/>`).join('')}
+${[[410,140,9],[428,118,7],[412,100,5],[432,150,6]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#fff" stroke="#1565c0" stroke-width="2.5"/>`).join('')}
+<g font-size="20" font-weight="800" fill="#1d2b26" text-anchor="middle"><text x="60" y="190">Fe</text><text x="180" y="190">2HCl</text><text x="300" y="190">FeCl₂</text><text x="420" y="190">H₂</text></g>`,
+exo:`<path d="M40 272H460M40 272V18" stroke="#1d2b26" stroke-width="3" marker-end="url(#ar)" fill="none"/><text x="24" y="160" font-size="14" transform="rotate(-90 24 160)" text-anchor="middle">Energy</text><text x="250" y="292" font-size="13" text-anchor="middle" fill="#5f6f68">progress of reaction</text>
+<path d="M150 110H430" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M60 110H150C200 110 210 50 240 50C275 50 285 210 330 210H450" stroke="#c62828" stroke-width="5" fill="none"/>
+<line x1="205" y1="108" x2="205" y2="56" stroke="#1565c0" stroke-width="3" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line x1="420" y1="112" x2="420" y2="206" stroke="#2e7d32" stroke-width="3" marker-end="url(#ar)"/>${L(173,38,202,70)}${L(390,160,418,160)}`,
+endo:`<path d="M40 272H460M40 272V18" stroke="#1d2b26" stroke-width="3" marker-end="url(#ar)" fill="none"/><text x="24" y="160" font-size="14" transform="rotate(-90 24 160)" text-anchor="middle">Energy</text><text x="250" y="292" font-size="13" text-anchor="middle" fill="#5f6f68">progress of reaction</text>
+<path d="M150 210H430" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M60 210H150C200 210 210 50 240 50C275 50 285 110 330 110H450" stroke="#1565c0" stroke-width="5" fill="none"/>
+<line x1="200" y1="206" x2="200" y2="58" stroke="#c62828" stroke-width="3" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line x1="420" y1="208" x2="420" y2="114" stroke="#2e7d32" stroke-width="3" marker-end="url(#ar)"/>${L(173,130,198,130)}${L(390,160,418,160)}`,
+filter:`<polygon points="170,50 310,50 252,140 252,178 228,178 228,140" fill="#e3f2fd" stroke="#455a64" stroke-width="3"/>
+<polygon points="182,56 298,56 240,134" fill="#fffde7" stroke="#bdbdbd" stroke-width="2"/><polygon points="220,110 260,110 240,134" fill="#8d6e63"/><path d="M186 60H294" stroke="#90caf9" stroke-width="5"/>
+<circle cx="240" cy="190" r="4" fill="#42a5f5"/><circle cx="240" cy="204" r="3" fill="#42a5f5"/>
+<path d="M218 186V206L160 282H320L262 206V186" fill="none" stroke="#455a64" stroke-width="3"/><polygon points="172,266 308,266 320,282 160,282" fill="#81d4fa"/>
+${L(200,72,100,48)}${L(290,60,382,48)}${L(228,122,132,128)}${L(285,242,345,232)}${L(180,274,132,266)}`,
+distil:`<circle cx="100" cy="190" r="40" fill="#fff" stroke="#455a64" stroke-width="3"/><path d="M65 205A40 40 0 0 0 135 205Z" fill="#81d4fa"/><rect x="92" y="112" width="16" height="42" fill="#fff" stroke="#455a64" stroke-width="3"/>
+<line x1="100" y1="70" x2="100" y2="150" stroke="#e53935" stroke-width="4"/><circle cx="100" cy="152" r="5" fill="#e53935"/>
+<line x1="150" y1="140" x2="370" y2="215" stroke="#b3e5fc" stroke-width="28" stroke-linecap="round"/><line x1="108" y1="126" x2="372" y2="216" stroke="#455a64" stroke-width="4"/>
+<path d="M350 222v22M172 132v-20" stroke="#0277bd" stroke-width="5"/><text x="356" y="258" font-size="12" fill="#0277bd">water in</text><text x="150" y="104" font-size="12" fill="#0277bd">water out</text>
+<path d="M378 226V282H440V226" fill="none" stroke="#455a64" stroke-width="3"/><rect x="380" y="258" width="58" height="22" fill="#81d4fa"/>
+<path d="M88 270Q100 236 112 270Z" fill="#ff9800"/><path d="M94 270Q100 250 106 270Z" fill="#ffeb3b"/>
+${L(104,78,150,42)}${L(268,182,288,122)}${L(390,266,330,274)}${L(118,262,140,264)}`,
+chrom:`<path d="M150 80V275H330V80" fill="none" stroke="#455a64" stroke-width="3"/><line x1="180" y1="60" x2="300" y2="60" stroke="#795548" stroke-width="6"/>
+<rect x="210" y="60" width="60" height="196" fill="#fff" stroke="#9e9e9e" stroke-width="2"/>
+<line x1="212" y1="215" x2="268" y2="215" stroke="#616161" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="228" cy="215" r="4" fill="#8e24aa" opacity=".5"/><circle cx="252" cy="215" r="4" fill="#558b2f" opacity=".5"/>
+<ellipse cx="228" cy="128" rx="7" ry="9" fill="#e53935"/><ellipse cx="228" cy="170" rx="7" ry="9" fill="#1e88e5"/><ellipse cx="252" cy="150" rx="7" ry="9" fill="#fdd835"/>
+<rect x="152" y="232" width="176" height="41" fill="#81d4fa" opacity=".75"/>
+${L(268,92,358,78)}${L(266,215,358,192)}${L(318,254,358,262)}${L(222,130,128,140)}`,
+wave:`<line x1="18" y1="150" x2="465" y2="150" stroke="#90a4ae" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M30 150C52 57 88 57 110 150C132 243 168 243 190 150C212 57 248 57 270 150C292 243 328 243 350 150C372 57 408 57 430 150" stroke="#1565c0" stroke-width="5" fill="none"/>
+<line x1="70" y1="52" x2="230" y2="52" stroke="#c62828" stroke-width="3" marker-start="url(#ar)" marker-end="url(#ar)"/><path d="M70 46V78M230 46V78" stroke="#c62828" stroke-width="1.5" stroke-dasharray="3 3"/>
+<line x1="70" y1="148" x2="70" y2="84" stroke="#2e7d32" stroke-width="3" marker-start="url(#ar)" marker-end="url(#ar)"/>
+${L(388,80,345,42)}${L(70,118,60,228)}${L(150,222,165,260)}${L(442,151,420,183)}`,
+refl:`<line x1="60" y1="220" x2="420" y2="220" stroke="#455a64" stroke-width="7"/>${Array.from({length:12},(_,k)=>`<line x1="${68+k*30}" y1="224" x2="${54+k*30}" y2="240" stroke="#90a4ae" stroke-width="2"/>`).join('')}
+<line x1="240" y1="60" x2="240" y2="220" stroke="#607d8b" stroke-width="2.5" stroke-dasharray="8 5"/>
+<line x1="100" y1="80" x2="240" y2="220" stroke="#f57c00" stroke-width="4"/><path d="M164 144l8-14l6 15z" fill="#f57c00" transform="rotate(-45 170 145)"/>
+<line x1="240" y1="220" x2="380" y2="80" stroke="#f57c00" stroke-width="4"/>
+<path d="M240 172A48 48 0 0 0 206 186" stroke="#c62828" stroke-width="3" fill="none"/><path d="M240 172A48 48 0 0 1 274 186" stroke="#1565c0" stroke-width="3" fill="none"/>
+<text x="222" y="166" font-size="18" font-weight="900" fill="#c62828">i</text><text x="250" y="166" font-size="18" font-weight="900" fill="#1565c0">r</text>${L(212,186,168,178)}`,
+refr:`<rect x="40" y="150" width="400" height="125" fill="#e1f5fe" stroke="#4fc3f7" stroke-width="3"/><text x="440" y="135" font-size="16" fill="#5f6f68" text-anchor="end">air</text>
+<line x1="240" y1="40" x2="240" y2="285" stroke="#607d8b" stroke-width="2.5" stroke-dasharray="8 5"/>
+<line x1="120" y1="50" x2="240" y2="150" stroke="#f57c00" stroke-width="4"/><line x1="240" y1="150" x2="292" y2="275" stroke="#f57c00" stroke-width="4"/><line x1="240" y1="150" x2="360" y2="50" stroke="#f57c00" stroke-width="2.5" opacity=".35"/>
+${L(170,92,148,104)}${L(240,46,220,28)}${L(273,230,330,215)}`,
+mag:`<path d="M160 140C110 60 370 60 320 140M160 135C90 20 390 20 320 135M160 160C110 240 370 240 320 160M160 165C90 280 390 280 320 165M160 150H88M320 150H392" stroke="#5c6bc0" stroke-width="2.5" fill="none"/>
+${[[240,80],[240,49],[240,220],[240,251]].map(p=>`<path d="M${p[0]-7} ${p[1]-6}L${p[0]+7} ${p[1]}L${p[0]-7} ${p[1]+6}z" fill="#5c6bc0"/>`).join('')}<path d="M104 144L92 150L104 156z" fill="#5c6bc0"/><path d="M344 144L332 150L344 156z" fill="#5c6bc0"/>
+<rect x="160" y="130" width="80" height="40" fill="#e53935"/><rect x="240" y="130" width="80" height="40" fill="#1e88e5"/><text x="200" y="158" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">N</text><text x="280" y="158" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">S</text>
+${L(240,49,240,30)}${L(190,170,128,273)}${L(290,170,352,273)}${L(158,140,118,115)}`,
+emag:`<rect x="110" y="140" width="260" height="20" rx="3" fill="#9e9e9e" stroke="#616161" stroke-width="2"/>
+${Array.from({length:9},(_,k)=>`<ellipse cx="${150+k*22}" cy="150" rx="8" ry="23" fill="none" stroke="#d84315" stroke-width="3.5"/>`).join('')}
+<path d="M150 173V240H226M326 173V240H246" stroke="#d84315" stroke-width="3" fill="none"/><line x1="228" y1="222" x2="228" y2="258" stroke="#1d2b26" stroke-width="3"/><line x1="242" y1="231" x2="242" y2="249" stroke="#1d2b26" stroke-width="7"/>
+${[[386,176],[392,198],[382,218]].map(p=>`<rect x="${p[0]-6}" y="${p[1]-10}" width="12" height="22" rx="6" fill="none" stroke="#546e7a" stroke-width="3"/>`).join('')}
+${L(165,132,120,72)}${L(360,145,330,72)}${L(235,258,240,272)}${L(394,206,410,222)}`,
+graph:`<path d="M60 252H455M60 252V22" stroke="#1d2b26" stroke-width="3" marker-end="url(#ar)" fill="none"/>
+<line x1="80" y1="228" x2="435" y2="68" stroke="#c62828" stroke-width="3.5"/>
+${[[100,214],[150,197],[200,170],[260,147],[310,121],[370,99],[420,72]].map(p=>X(p[0],p[1])).join('')}${X(230,215,'#6a1b9a')}
+${L(399,86,380,52)}${L(234,214,282,222)}`,
+vars:`<text x="110" y="26" font-size="17" font-weight="800" text-anchor="middle" fill="#1d2b26">the mass of the ball</text><text x="350" y="26" font-size="17" font-weight="800" text-anchor="middle" fill="#1d2b26">the height of the bounce</text><text x="220" y="196" font-size="17" font-weight="800" text-anchor="middle" fill="#1d2b26">the drop height</text>
+<circle cx="110" cy="118" r="26" fill="#e53935"/><circle cx="101" cy="109" r="7" fill="#fff" opacity=".6"/><text x="110" y="124" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">50 g</text>
+<line x1="110" y1="148" x2="110" y2="246" stroke="#607d8b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<circle cx="360" cy="150" r="20" fill="#e53935" opacity=".35"/><path d="M360 172V244" stroke="#607d8b" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="420" y="70" width="30" height="180" fill="#fff59d" stroke="#f9a825" stroke-width="2"/>${Array.from({length:9},(_,k)=>`<line x1="420" y1="${80+k*20}" x2="432" y2="${80+k*20}" stroke="#f9a825" stroke-width="2"/>`).join('')}
+<line x1="30" y1="250" x2="460" y2="250" stroke="#5d4037" stroke-width="6"/>`
+};
+
+/* ================= TOPICS ================= */
+const T=[
+{id:"cel",n:"Cells and Organisms",vi:"Tế bào & sinh vật",ic:"🧫",c:"#c62828",
+V:[["movement","/ˈmuːv.mənt/","sự di chuyển"],["respiration","/ˌres.pəˈreɪ.ʃən/","hô hấp tế bào"],["sensitivity","/ˌsen.səˈtɪv.ə.ti/","sự cảm ứng"],["growth","/ɡrəʊθ/","sự sinh trưởng"],["reproduction","/ˌriː.prəˈdʌk.ʃən/","sự sinh sản"],["excretion","/ɪkˈskriː.ʃən/","sự bài tiết"],["nutrition","/njuːˈtrɪʃ.ən/","dinh dưỡng"],["glucose","/ˈɡluː.kəʊs/","đường glucose"],["cytoplasm","/ˈsaɪ.təʊ.plæz.əm/","tế bào chất"],["cell membrane","/ˈsel ˌmem.breɪn/","màng tế bào"],["nucleus","/ˈnjuː.kli.əs/","nhân (tế bào / nguyên tử)"],["mitochondria","/ˌmaɪ.təʊˈkɒn.dri.ə/","ty thể"],["genetic material","/dʒəˌnet.ɪk məˈtɪə.ri.əl/","vật chất di truyền (DNA)"],["tissue","/ˈtɪʃ.uː/","mô"],["organ","/ˈɔː.ɡən/","cơ quan"],["organ system","/ˈɔː.ɡən ˌsɪs.təm/","hệ cơ quan"],["organism","/ˈɔː.ɡən.ɪ.zəm/","sinh vật"],["specialised cell","/ˈspeʃ.əl.aɪzd sel/","tế bào chuyên hoá"],["neurone","/ˈnjʊə.rəʊn/","tế bào thần kinh"],["flagellum","/fləˈdʒel.əm/","roi bơi (đuôi)"],["surface area","/ˈsɜː.fɪs ˌeə.ri.ə/","diện tích bề mặt"],["absorb","/əbˈzɔːb/","hấp thụ"]],
+N:`<h3>MRS GREN — 7 life processes</h3><div class="tblw"><table><tr><th></th><th>Process</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>M</td><td>[[Movement]]</td><td>moving all or part of the body</td><td>a flower turning towards the Sun</td></tr>
+<tr><td>R</td><td>[[Respiration]]</td><td>releasing energy from food ([[glucose]])</td><td>mitochondria using glucose</td></tr>
+<tr><td>S</td><td>[[Sensitivity]]</td><td>detecting and responding to changes</td><td>pulling your hand away from a hot pan</td></tr>
+<tr><td>G</td><td>[[Growth]]</td><td>getting bigger and more complex</td><td>a seedling growing into a tree</td></tr>
+<tr><td>R</td><td>[[Reproduction]]</td><td>making new living things</td><td>a hen laying eggs</td></tr>
+<tr><td>E</td><td>[[Excretion]]</td><td>getting rid of waste made inside the body</td><td>breathing out carbon dioxide</td></tr>
+<tr><td>N</td><td>[[Nutrition]]</td><td>taking in food / substances needed to live</td><td>a plant taking in minerals</td></tr></table></div>
+<div class="warn">⚠️ Respiration is NOT breathing. Respiration = the chemical reaction that releases energy in cells.</div>
+<h3>Animal cell</h3><ul><li>[[Cytoplasm]]: a jelly that fills the cell — most chemical reactions happen here.</li><li>[[Cell membrane]]: controls what goes into and out of the cell.</li><li>[[Nucleus]]: contains the [[genetic material]] (DNA); controls the cell.</li><li>[[Mitochondria]]: release energy from glucose in respiration.</li></ul>
+<h3>Hierarchy of life</h3><p class="flow">cell → [[tissue]] → [[organ]] → [[organ system]] → [[organism]]</p>
+<p>e.g. muscle cell → cardiac muscle tissue → heart → circulatory system → human</p>
+<div class="warn">⚠️ A tissue has ONE kind of cell; an organ has SEVERAL kinds of tissue. Every level in a list must belong to the same system.</div>
+<h3>Specialised cells — structure helps function</h3><div class="tblw"><table><tr><th>Cell</th><th>Feature</th><th>Helps it…</th></tr>
+<tr><td>[[Neurone]]</td><td>very long, branches at each end</td><td>carry electrical signals a long way, quickly</td></tr>
+<tr><td>Muscle cell</td><td>protein filaments; many mitochondria</td><td>contract to move parts of the body</td></tr>
+<tr><td>Sperm cell</td><td>tail ([[flagellum]]); many mitochondria; nucleus</td><td>swim to the egg, carry genetic material</td></tr>
+<tr><td>Small intestine cell</td><td>tiny folds → large [[surface area]]</td><td>[[absorb]] digested food quickly</td></tr></table></div>
+<div class="tip">💡 Full-mark pattern: <b>feature + so + what it helps</b>. “It has many mitochondria, so it can release lots of energy.”</div>`,
+Q:[
+{t:"l",d:"cell",q:"Label the parts of the animal cell.",s:[[75,32,"nucleus","Nucleus: hình tròn lớn màu tím ở giữa, chứa DNA và điều khiển tế bào."],[410,32,"cell membrane","Cell membrane: lớp viền mỏng bao ngoài cùng, kiểm soát chất ra/vào."],[75,268,"cytoplasm","Cytoplasm: phần “thạch” lấp đầy tế bào, nơi xảy ra hầu hết phản ứng hoá học."],[405,268,"mitochondria","Mitochondria: bào quan nhỏ hình que, giải phóng năng lượng (respiration)."]],x:["cell wall"],e:"Animal cell có 4 phần chính: [[nucleus]], [[cell membrane]], [[cytoplasm]], [[mitochondria]].<br>⚠️ Bẫy: tế bào ĐỘNG VẬT không có <b>cell wall</b> (thành tế bào) — đó là của tế bào thực vật."},
+{t:"l",d:"hier",q:"Label the levels of organisation, from the smallest to the largest.",w:"w19",s:[[50,228,"cell","Cell: đơn vị nhỏ nhất của sự sống (1 tế bào)."],[145,228,"tissue","Tissue: một nhóm tế bào GIỐNG nhau cùng làm việc."],[240,228,"organ","Organ: nhiều loại mô cùng làm 1 việc (vd: tim)."],[335,228,"organ system","Organ system: 2+ cơ quan làm việc cùng nhau (tim + mạch máu = hệ tuần hoàn)."],[430,228,"organism","Organism: cả một sinh vật hoàn chỉnh, làm đủ 7 life processes."]],e:"Thứ tự nhỏ → lớn: <b>cell → tissue → organ → organ system → organism</b>.<br>💡 Mẹo: [[tissue]] (1 loại tế bào) luôn đứng TRƯỚC [[organ]] (nhiều loại mô)."},
+{t:"l",d:"spec",q:"Name each specialised cell.",w:"w23",s:[[60,222,"neurone","Neurone: rất dài, có nhánh ở 2 đầu → truyền tín hiệu điện đi xa, nhanh."],[180,222,"muscle cell","Muscle cell: hình thoi có sợi protein co/duỗi (các vạch), nhiều mitochondria."],[300,222,"sperm cell","Sperm cell: đầu chứa nhân + đuôi dài (flagellum) để bơi tới trứng."],[420,222,"small intestine cell","Small intestine cell: mặt trên có nhiều nếp gấp nhỏ → diện tích bề mặt lớn."]],e:"“Structure helps function” — mỗi [[specialised cell|specialised cell]] có hình dạng/bộ phận đặc biệt giúp làm đúng nhiệm vụ của nó."},
+{t:"m",q:"Which life process releases energy from [[glucose]] inside cells?",o:["[[Respiration]]","Breathing","[[Nutrition]]","[[Excretion]]"],a:0,e:"✅ <b>Respiration</b> (hô hấp tế bào) là PHẢN ỨNG HOÁ HỌC giải phóng năng lượng từ glucose, xảy ra trong [[mitochondria]].<br>⚠️ Bẫy: Breathing (thở) chỉ là đưa khí vào/ra phổi — KHÔNG phải respiration. Nutrition = lấy thức ăn vào; Excretion = thải chất thải."},
+{t:"m",q:"Breathing out carbon dioxide is an example of which life process?",o:["[[Growth]]","[[Sensitivity]]","[[Excretion]]","[[Movement]]"],a:2,e:"✅ <b>Excretion</b> = getting rid of waste made INSIDE the body. CO₂ là chất thải do respiration tạo ra trong tế bào → thở ra CO₂ chính là bài tiết."},
+{t:"m",q:"Which part of the cell controls what goes into and out of the cell?",o:["[[nucleus]]","[[cell membrane]]","[[cytoplasm]]","[[mitochondria]]"],a:1,e:"✅ <b>Cell membrane</b> (màng tế bào) kiểm soát chất đi vào và ra khỏi tế bào.<br>⚠️ Nucleus điều khiển HOẠT ĐỘNG của tế bào (chứa DNA), không phải “cửa ra vào”."},
+{t:"m",q:"Which list is in the correct order AND from the same system?",o:["muscle cell → cardiac muscle tissue → heart → circulatory system","gland cell → heart → glandular tissue → digestive system","muscle cell → stomach → cardiac muscle tissue → circulatory system","heart → muscle cell → circulatory system → human"],a:0,e:"✅ A đúng thứ tự cell → tissue → organ → organ system và tất cả đều thuộc <b>circulatory system</b> (hệ tuần hoàn).<br>❌ B: heart thuộc hệ tuần hoàn nhưng lại nằm trong digestive system. C: stomach thuộc hệ tiêu hoá + organ đứng trước tissue. D: sai thứ tự.<br>💡 Luôn kiểm tra mọi level phải cùng MỘT system."},
+{t:"m",q:"A muscle cell has many [[mitochondria]]. Why?",o:["to absorb digested food","to carry genetic material to the egg","to carry electrical signals","to release lots of energy so it can contract"],a:3,e:"✅ Mitochondria giải phóng năng lượng → tế bào cơ cần NHIỀU năng lượng để contract (co) nên có nhiều mitochondria.<br>💡 Viết câu trả lời: “It has many mitochondria, <b>so</b> it can release lots of energy to contract.”"},
+{t:"f",q:"Most of the cell's chemical reactions happen in the ________.",a:["cytoplasm"],e:"✅ <b>Cytoplasm</b> — a jelly that fills the cell; most chemical reactions happen here.<br>⚠️ Không phải nucleus: nucleus chứa DNA và điều khiển tế bào."},
+{t:"m",q:"Cells lining the small intestine have tiny folds. How does this help them?",o:["they can contract faster","they carry electrical signals","they have a large [[surface area]] to [[absorb]] digested food quickly","they release more energy"],a:2,e:"✅ Nếp gấp nhỏ làm tăng <b>surface area</b> (diện tích bề mặt) → hấp thụ thức ăn đã tiêu hoá nhanh hơn.<br>Mẫu: “It has tiny folds, so it has a large surface area to absorb digested food quickly.”"},
+{t:"m",f:1,q:"A flower turning towards the Sun is an example of…",o:["[[Growth]]","[[Nutrition]]","[[Reproduction]]","[[Movement]]"],a:3,e:"✅ Theo bảng MRS GREN, a flower turning towards the Sun = <b>Movement</b> (di chuyển một phần cơ thể)."},
+{t:"m",f:1,q:"Which part of an animal cell contains the [[genetic material]] (DNA)?",o:["[[nucleus]]","[[cytoplasm]]","[[cell membrane]]","[[mitochondria]]"],a:0,e:"✅ <b>Nucleus</b> chứa DNA (genetic material) và điều khiển tế bào."},
+{t:"m",f:1,q:"Which of these is a TISSUE, not an organ?",o:["heart","stomach","cardiac muscle tissue","digestive system"],a:2,e:"✅ Tissue chỉ gồm MỘT loại tế bào → cardiac muscle tissue. Heart, stomach là organ (nhiều loại mô); digestive system là organ system."}
+]},
+{id:"pat",n:"Pathogens",vi:"Mầm bệnh",ic:"🦠",c:"#15553f",
+V:[["pathogen","/ˈpæθ.ə.dʒən/","mầm bệnh"],["microorganism","/ˌmaɪ.krəʊˈɔː.ɡən.ɪ.zəm/","vi sinh vật"],["virus","/ˈvaɪə.rəs/","vi-rút"],["bacteria","/bækˈtɪə.ri.ə/","vi khuẩn (số nhiều)"],["bacterium","/bækˈtɪə.ri.əm/","một vi khuẩn"],["fungi","/ˈfʌŋ.ɡaɪ/","nấm (số nhiều)"],["fungus","/ˈfʌŋ.ɡəs/","nấm"],["protoctist","/prəʊˈtɒk.tɪst/","sinh vật nguyên sinh"],["influenza","/ˌɪn.fluˈen.zə/","bệnh cúm"],["cholera","/ˈkɒl.ər.ə/","bệnh tả"],["athlete's foot","/ˌæθ.liːts ˈfʊt/","bệnh nấm kẽ chân"],["malaria","/məˈleə.ri.ə/","bệnh sốt rét"],["symptom","/ˈsɪmp.təm/","triệu chứng"],["diarrhoea","/ˌdaɪ.əˈrɪə/","tiêu chảy"],["dehydration","/ˌdiː.haɪˈdreɪ.ʃən/","mất nước"],["droplets","/ˈdrɒp.ləts/","giọt bắn nhỏ"],["mosquito","/məˈskiː.təʊ/","con muỗi"],["antibiotics","/ˌæn.ti.baɪˈɒt.ɪks/","thuốc kháng sinh"],["antivirals","/ˌæn.tiˈvaɪə.rəlz/","thuốc kháng vi-rút"],["antifungal cream","/ˌæn.tiˈfʌŋ.ɡəl kriːm/","kem chống nấm"],["vaccine","/ˈvæk.siːn/","vắc-xin"],["tropical","/ˈtrɒp.ɪ.kəl/","nhiệt đới"]],
+N:`<h3>4 types of pathogen</h3><p>A [[pathogen]] is a [[microorganism]] that causes disease.</p><div class="tblw"><table><tr><th></th><th>[[Virus]]</th><th>[[Bacteria]]</th><th>[[Fungi]]</th><th>[[Protoctist]]</th></tr>
+<tr><td>Cells</td><td>NOT made of cells</td><td>one cell, NO nucleus</td><td>have a nucleus</td><td>one cell, HAS a nucleus</td></tr>
+<tr><td>Disease</td><td>[[influenza]] (flu)</td><td>[[cholera]]</td><td>[[athlete's foot]]</td><td>[[malaria]]</td></tr>
+<tr><td>Spread</td><td>[[droplets]] from coughs and sneezes; touching</td><td>food or water dirty with faeces</td><td>wet floors, towels, shoes</td><td>bite of an infected female [[mosquito]], [[tropical]] places</td></tr>
+<tr><td>Symptoms</td><td>fever, coughing, sneezing, runny nose, headache</td><td>very watery [[diarrhoea]], vomiting, [[dehydration]]</td><td>itchy, flaky, cracked red skin between the toes</td><td>repeating fever, chills, sweating, headache</td></tr>
+<tr><td>Treatment</td><td>[[antivirals]]; rest; [[vaccine]] prevents</td><td>[[antibiotics]]; oral rehydration</td><td>[[antifungal cream]]</td><td>antimalarials; nets and repellent prevent</td></tr></table></div>
+<div class="warn">⚠️ Antibiotics ONLY kill bacteria. They do not work on viruses, so they do not cure the flu.</div>
+<h3>Reading a patient's case</h3><ol><li>[[Symptom]]s → which disease? (watery diarrhoea → cholera; itchy toes → athlete's foot)</li><li>How they caught it: mosquitoes, dirty water, sharing towels, crowds.</li><li>Place: tropical + mosquitoes → malaria.</li><li>Ignore details that don't link to spread or symptoms.</li></ol>
+<div class="tip">💡 Evidence: quote a clue + what it links to — “He was bitten by mosquitoes, which spread malaria.”<br>💡 Compare: “Both have a fever, <b>but</b> only Ana has diarrhoea.” / “…, <b>whereas</b> …”</div>`,
+Q:[
+{t:"l",d:"path",q:"Name each type of pathogen. (Pictures are not to scale.)",w:"w23",s:[[60,222,"virus","Virus: hình khối có gai protein, KHÔNG có cấu tạo tế bào, nhỏ nhất."],[180,222,"bacterium","Bacterium: 1 tế bào hình que, KHÔNG có nhân (DNA nằm tự do), có thể có roi."],[300,222,"fungus","Fungus: các tế bào CÓ nhân, mọc thành sợi phân nhánh."],[420,222,"protoctist","Protoctist: 1 tế bào CÓ nhân, hình dạng không cố định."]],e:"Nhớ theo “tế bào”: [[virus]] = không phải tế bào · [[bacterium]] = 1 tế bào không nhân · [[fungus]] = có nhân, dạng sợi · [[protoctist]] = 1 tế bào có nhân."},
+{t:"m",q:"Which type of [[pathogen]] is NOT made of cells?",o:["[[bacteria]]","[[virus]]","[[fungi]]","[[protoctist]]"],a:1,e:"✅ <b>Virus</b> không được cấu tạo từ tế bào (not made of cells). Bacteria = 1 tế bào không nhân; fungi và protoctists có nhân."},
+{t:"m",q:"Which disease can be treated with [[antibiotics]]?",o:["[[influenza]]","[[malaria]]","[[cholera]]","[[athlete's foot]]"],a:2,e:"✅ <b>Cholera</b> do bacteria gây ra → antibiotics + oral rehydration (bù nước).<br>⚠️ Antibiotics CHỈ diệt vi khuẩn: flu (virus) → antivirals · malaria (protoctist) → antimalarials · athlete's foot (fungi) → antifungal cream."},
+{t:"m",q:"Patient case: Minh drank water from a dirty river. Two days later he has very watery [[diarrhoea]] and keeps vomiting. Which disease is most likely?",o:["[[cholera]]","[[influenza]]","[[malaria]]","[[athlete's foot]]"],a:0,e:"✅ <b>Cholera</b>. Manh mối 1 – symptoms: very watery diarrhoea + vomiting. Manh mối 2 – spread: dirty water (cholera lây qua food or water dirty with faeces).<br>💡 Evidence: “He drank dirty river water, which spreads cholera.”"},
+{t:"m",q:"How is [[malaria]] spread?",o:["by touching wet floors and towels","by droplets from coughs and sneezes","by the bite of an infected female [[mosquito]]","by drinking dirty water"],a:2,e:"✅ Malaria lây qua <b>vết đốt của muỗi cái bị nhiễm bệnh</b>, thường ở vùng tropical. Ngừa bằng nets (màn) và repellent (thuốc chống muỗi)."},
+{t:"m",q:"What is the best treatment for [[athlete's foot]]?",o:["[[antibiotics]]","[[antifungal cream]]","[[antivirals]]","oral rehydration"],a:1,e:"✅ Athlete's foot do <b>fungi</b> (nấm) gây ra → dùng <b>antifungal cream</b>. Antibiotics chỉ dành cho bacteria."},
+{t:"m",q:"Which statement about [[bacteria]] is correct?",o:["They are not made of cells.","They have one cell with a nucleus.","They are bigger than fungi cells.","They have one cell and no nucleus."],a:3,e:"✅ Bacteria = <b>one cell, no nucleus</b>.<br>❌ A là virus. B là protoctist. C sai: fungi và protoctists có tế bào lớn hơn."},
+{t:"f",q:"Malaria is caused by a ________ (type of pathogen).",a:["protoctist","protoctists"],e:"✅ Malaria ← <b>protoctist</b> (1 tế bào, có nhân), truyền qua muỗi cái."},
+{t:"m",q:"Complete: “Both patients have a fever, ____ only Ana has diarrhoea.”",o:["so","because","but","and"],a:2,e:"✅ So sánh 2 bệnh nhân: <b>Both… but…</b> hoặc <b>…, whereas…</b> — “but” chỉ sự khác biệt."},
+{t:"m",f:1,q:"How does [[influenza]] spread?",o:["by [[droplets]] in the air from coughs and sneezes","by mosquito bites","by dirty water","by sharing towels"],a:0,e:"✅ Flu lây qua <b>droplets</b> (giọt bắn) khi ho, hắt hơi và qua tiếp xúc."},
+{t:"m",f:1,q:"Why can't antibiotics cure the flu?",o:["The flu is caused by fungi.","The flu is caused by a virus, and antibiotics only kill bacteria.","Antibiotics only work in tropical places.","The flu is not a disease."],a:1,e:"✅ Flu do <b>virus</b> → antibiotics (chỉ diệt bacteria) không có tác dụng."},
+{t:"m",f:1,q:"A swimmer shares towels and has itchy, flaky, cracked red skin between the toes. Which type of pathogen caused it?",o:["virus","bacteria","fungi","protoctist"],a:2,e:"✅ Itchy skin between the toes + sharing towels → athlete's foot → <b>fungi</b>."}
+]},
+{id:"ato",n:"Atoms and the Periodic Table",vi:"Nguyên tử & bảng tuần hoàn",ic:"⚛️",c:"#1565c0",
+V:[["atom","/ˈæt.əm/","nguyên tử"],["proton","/ˈprəʊ.tɒn/","hạt proton (+)"],["neutron","/ˈnjuː.trɒn/","hạt neutron (không mang điện)"],["electron","/iˈlek.trɒn/","hạt electron (−)"],["shell","/ʃel/","lớp vỏ electron"],["atomic number","/əˌtɒm.ɪk ˈnʌm.bər/","số hiệu nguyên tử"],["mass number","/ˈmæs ˌnʌm.bər/","số khối"],["isotope","/ˈaɪ.sə.təʊp/","đồng vị"],["element","/ˈel.ɪ.mənt/","nguyên tố"],["group","/ɡruːp/","nhóm (cột)"],["period","/ˈpɪə.ri.əd/","chu kì (hàng)"],["alkali metals","/ˈæl.kəl.aɪ ˌmet.əlz/","kim loại kiềm"],["alkaline","/ˈæl.kəl.aɪn/","có tính kiềm"],["reactivity","/ˌriː.ækˈtɪv.ə.ti/","độ hoạt động hoá học"],["vigorous","/ˈvɪɡ.ər.əs/","mãnh liệt"],["effervescence","/ˌef.əˈves.əns/","sự sủi bọt"],["hydrogen","/ˈhaɪ.drə.dʒən/","khí hiđro"],["lilac","/ˈlaɪ.lək/","màu tím hoa cà"],["outer shell","/ˌaʊ.tə ˈʃel/","lớp vỏ ngoài cùng"]],
+N:`<h3>Inside an atom</h3><ul><li>[[Proton]]s: positive (+), in the nucleus</li><li>[[Neutron]]s: no charge, in the nucleus</li><li>[[Electron]]s: negative (−), in [[shell]]s around the nucleus</li></ul>
+<h3>Atomic number and mass number</h3><p class="flow">²³₁₁Na → 23 = [[mass number]] (protons + neutrons) · 11 = [[atomic number]] (protons)</p>
+<div class="tblw"><table><tr><th>To find</th><th>Rule</th><th>Sodium</th></tr><tr><td>protons</td><td>= atomic number</td><td>11</td></tr><tr><td>electrons</td><td>= protons (in an atom)</td><td>11</td></tr><tr><td>neutrons</td><td>= mass number − atomic number</td><td>23 − 11 = 12</td></tr></table></div>
+<h3>Isotopes</h3><p>[[Isotope]]s: same number of protons, different number of neutrons → same atomic number, different mass number. Carbon-12: 6p 6n 6e · Carbon-14: 6p <b>8n</b> 6e.</p>
+<div class="tip">💡 Writing a symbol: capital first letter (Cl, not CL). The bigger number (mass number) goes on top.</div>
+<h3>The Periodic Table</h3><ul><li>[[Group]]s = columns · [[Period]]s = rows</li><li>Same group → similar properties, because same number of electrons in the [[outer shell]].</li></ul>
+<h3>Group 1: the alkali metals</h3><ul><li>React with water → [[alkaline]] solution + [[hydrogen]] gas.</li><li>[[Reactivity]] increases DOWN the group.</li><li>More reactive: more [[vigorous]] fizzing ([[effervescence]]), moves faster, may melt into a ball, hydrogen may catch fire / pop.</li><li>Flame colours: lithium red · sodium orange · potassium [[lilac]].</li></ul>`,
+Q:[
+{t:"l",d:"atom",q:"Label the parts of the atom.",x:["shell"],s:[[75,32,"nucleus","Nucleus (hạt nhân nguyên tử): phần trung tâm chứa protons + neutrons."],[410,32,"proton","Proton: hạt ĐỎ có dấu +, nằm trong nucleus."],[410,268,"neutron","Neutron: hạt XÁM không có dấu (no charge), nằm trong nucleus."],[75,268,"electron","Electron: hạt XANH dấu −, nằm trên các shell bên ngoài."]],e:"Protons (+) và neutrons (0) ở trong [[nucleus]]; [[electron]]s (−) chạy trên các [[shell]] bên ngoài."},
+{t:"l",d:"sym",q:"Label the parts of this element symbol.",x:["neutron number"],s:[[75,32,"mass number","Mass number = số LỚN đặt TRÊN = protons + neutrons."],[75,268,"atomic number","Atomic number = số NHỎ đặt DƯỚI = số protons."],[410,40,"element symbol","Element symbol: chữ cái đầu viết HOA, chữ sau viết thường (Na)."]],e:"Số lớn (23) ở trên = [[mass number]]; số nhỏ (11) ở dưới = [[atomic number]]. ⚠️ Không có “neutron number” trên kí hiệu — phải tự tính 23 − 11 = 12."},
+{t:"l",d:"pt",q:"Label this part of the Periodic Table.",w:"w23",x:["Group 7"],s:[[235,22,"group","Group = CỘT dọc (mũi tên chỉ xuống một cột)."],[58,145,"period","Period = HÀNG ngang (mũi tên chỉ vào một hàng)."],[145,255,"Group 1: alkali metals","Cột đầu tiên bên trái = Group 1 = alkali metals."]],e:"Columns = [[group]]s, rows = [[period]]s. Cột đầu tiên = Group 1 = [[alkali metals]]."},
+{t:"f",q:"Sodium has mass number 23 and atomic number 11. Number of neutrons = ________",a:["12"],e:"✅ neutrons = mass number − atomic number = 23 − 11 = <b>12</b>."},
+{t:"m",q:"How many electrons are in a sodium atom (atomic number 11)?",o:["12","23","11","34"],a:2,e:"✅ Trong nguyên tử: electrons = protons = atomic number = <b>11</b>.<br>⚠️ 12 là số neutrons; 23 là mass number."},
+{t:"m",q:"[[Isotope|isotope]]s of the same element have…",o:["the same number of protons but a different number of neutrons","the same number of neutrons but a different number of protons","different atomic numbers","the same mass number"],a:0,e:"✅ Isotopes: <b>same protons, different neutrons</b> → same atomic number, different mass number (carbon-12 và carbon-14)."},
+{t:"m",q:"How many neutrons does carbon-14 have? (atomic number 6)",o:["6","14","20","8"],a:3,e:"✅ 14 − 6 = <b>8</b> neutrons. (Carbon-12 có 6 neutrons.)"},
+{t:"m",q:"What happens to [[reactivity]] as you go DOWN Group 1?",o:["It decreases.","It increases.","It stays the same.","It increases, then decreases."],a:1,e:"✅ Reactivity <b>increases</b> down Group 1: Li < Na < K. Càng xuống dưới càng phản ứng mãnh liệt."},
+{t:"m",q:"What colour flame does potassium give?",o:["red","orange","[[lilac]]","green"],a:2,e:"✅ lithium <b>red</b> · sodium <b>orange</b> · potassium <b>lilac</b> (tím hoa cà)."},
+{t:"m",q:"Metal X reacts with water more [[vigorously|vigorous]] than potassium. Where is X in Group 1?",o:["above lithium","between lithium and sodium","between sodium and potassium","below potassium"],a:3,e:"✅ More vigorous → <b>lower</b> in the group. X phản ứng mạnh hơn K → X nằm DƯỚI potassium."},
+{t:"m",q:"Why do elements in the same group have similar properties?",o:["They have the same mass number.","They have the same number of electrons in their [[outer shell]].","They have the same number of neutrons.","They are all metals."],a:1,e:"✅ Cùng group → cùng số <b>electrons ở lớp vỏ ngoài cùng</b> → tính chất giống nhau."},
+{t:"m",f:1,q:"Which particle has NO charge?",o:["proton","electron","neutron","shell"],a:2,e:"✅ <b>Neutron</b> không mang điện. Proton (+), electron (−)."},
+{t:"m",f:1,q:"Which is the correct way to write the symbol for chlorine?",o:["CL","cl","cL","Cl"],a:3,e:"✅ <b>Cl</b>: chữ đầu viết hoa, chữ thứ hai viết thường."},
+{t:"m",f:1,q:"What does a Group 1 metal make when it reacts with water?",o:["an acidic solution and oxygen","an [[alkaline]] solution and [[hydrogen]] gas","salt and water","carbon dioxide"],a:1,e:"✅ Group 1 metal + water → <b>alkaline solution + hydrogen gas</b> (bọt khí = effervescence)."},
+{t:"f",f:1,q:"An atom has 17 protons and 18 neutrons. Its mass number is ________.",a:["35"],e:"✅ mass number = protons + neutrons = 17 + 18 = <b>35</b>."}
+]},
+{id:"sub",n:"Substances and Equations",vi:"Chất & phương trình",ic:"🧪",c:"#d4a017",
+V:[["pure substance","/pjʊə ˈsʌb.stəns/","chất tinh khiết"],["mixture","/ˈmɪks.tʃər/","hỗn hợp"],["compound","/ˈkɒm.paʊnd/","hợp chất"],["chemically bonded","/ˈkem.ɪ.kli ˈbɒn.dɪd/","liên kết hoá học"],["state symbol","/ˈsteɪt ˌsɪm.bəl/","kí hiệu trạng thái"],["solid","/ˈsɒl.ɪd/","chất rắn"],["liquid","/ˈlɪk.wɪd/","chất lỏng"],["gas","/ɡæs/","chất khí"],["aqueous","/ˈeɪ.kwi.əs/","tan trong nước (dung dịch)"],["coefficient","/ˌkəʊ.ɪˈfɪʃ.ənt/","hệ số"],["balanced equation","/ˈbæl.ənst ɪˈkweɪ.ʒən/","phương trình cân bằng"],["word equation","/ˈwɜːd ɪˌkweɪ.ʒən/","phương trình chữ"],["formula","/ˈfɔː.mjə.lə/","công thức hoá học"],["hydrochloric acid","/ˌhaɪ.drəˌklɒr.ɪk ˈæs.ɪd/","axit clohiđric"],["salt","/sɔːlt/","muối"],["toxic","/ˈtɒk.sɪk/","độc hại"]],
+N:`<h3>Elements, compounds and mixtures</h3><ul><li>A [[pure substance]] has only ONE substance: one element or one compound.</li><li>A [[mixture]] has 2+ substances NOT [[chemically bonded]] → separated by physical methods.</li><li>A [[compound]] has different properties from its elements: sodium (reactive metal) + chlorine ([[toxic]] gas) → sodium chloride (table [[salt]]).</li></ul>
+<div class="tip">💡 How to decide: (1) How many kinds of particle? one → pure; more → mixture. (2) Inside each particle: one kind of atom → element; more → compound.</div>
+<h3>State symbols</h3><div class="tblw"><table><tr><th>Symbol</th><th>Meaning</th><th>Examples</th></tr><tr><td>(s)</td><td>[[solid]]</td><td>a metal, a carbonate powder</td></tr><tr><td>(l)</td><td>[[liquid]]</td><td>pure water</td></tr><tr><td>(g)</td><td>[[gas]]</td><td>hydrogen, oxygen, carbon dioxide</td></tr><tr><td>(aq)</td><td>[[aqueous]]: dissolved in water</td><td>acids, alkalis, salt solutions</td></tr></table></div>
+<div class="warn">⚠️ Water is (l), NOT (aq) — water is the solvent, not something dissolved in water.</div>
+<h3>Balancing equations</h3><p>Mass is not created or destroyed → atoms on each side must balance. Change only the big numbers in front ([[coefficient]]s).</p>
+<p class="flow">Fe(s) + 2HCl(aq) → FeCl₂(aq) + H₂(g)</p><p>metal + acid → salt + hydrogen</p>
+<p class="flow">Mg + O₂ → MgO ✗ → 2Mg(s) + O₂(g) → 2MgO(s) ✓</p>
+<div class="warn">⚠️ Never change the small numbers: H₂O₂ is a different substance from H₂O.</div>
+<p><b>Common [[formula|formula]]e:</b> water H₂O · carbon dioxide CO₂ · oxygen O₂ · hydrogen H₂ · [[hydrochloric acid]] HCl · sulfuric acid H₂SO₄ · sodium chloride NaCl</p>`,
+Q:[
+{t:"l",d:"part",q:"Each box shows particles. Label each box: element, compound or mixture.",w:"w23",s:[[87,235,"element","Hộp 1: chỉ có MỘT loại nguyên tử (tất cả hạt xanh giống nhau) → element."],[240,235,"compound","Hộp 2: mỗi hạt gồm 2 loại nguyên tử LIÊN KẾT, các hạt đều giống nhau → compound."],[392,235,"mixture","Hộp 3: có NHIỀU loại hạt khác nhau, không liên kết với nhau → mixture."]],e:"Bước 1: đếm số LOẠI hạt (1 loại → pure; nhiều loại → [[mixture]]). Bước 2: nhìn trong mỗi hạt (1 loại nguyên tử → [[element]]; nhiều loại → [[compound]])."},
+{t:"l",d:"eqn",q:"Add the correct state symbol under each substance.",w:"w19",x:["(l)"],s:[[60,235,"(s)","Fe là kim loại → solid (s)."],[180,235,"(aq)","HCl là axit, tan trong nước → aqueous (aq)."],[300,235,"(aq)","FeCl₂ là dung dịch muối → aqueous (aq)."],[420,235,"(g)","H₂ là bọt khí → gas (g)."]],e:"Fe(s) + 2HCl(aq) → FeCl₂(aq) + H₂(g). Kim loại = rắn; axit & dung dịch muối = [[aqueous]]; bọt khí = [[gas]]."},
+{t:"m",q:"What is the correct [[state symbol]] for pure water?",o:["(aq)","(s)","(g)","(l)"],a:3,e:"✅ <b>(l)</b> liquid.<br>⚠️ Lỗi hay gặp: viết (aq). Nước là solvent (dung môi), không phải chất “tan trong nước”."},
+{t:"m",q:"Which is the balanced equation for magnesium burning in oxygen?",o:["Mg + O₂ → MgO","2Mg + O₂ → 2MgO","Mg + O₂ → MgO₂","Mg + 2O → MgO"],a:1,e:"✅ Đếm: trái 2 Mg, 2 O · phải 2 Mg, 2 O → cân bằng.<br>❌ A: thiếu O bên phải. C: đổi số nhỏ (MgO₂ là chất khác!). D: oxygen tồn tại dạng O₂."},
+{t:"m",q:"When you balance an equation, you may only change…",o:["the [[coefficient|coefficient]]s (big numbers in front)","the small numbers in formulae","the state symbols","the names of the products"],a:0,e:"✅ Chỉ đổi <b>coefficients</b> (số lớn phía trước). Đổi số nhỏ = tạo ra chất khác (H₂O → H₂O₂)."},
+{t:"m",q:"Sodium (a reactive metal) + chlorine (a toxic gas) → sodium chloride (table salt). This shows that a [[compound]]…",o:["is just a mixture of its elements","has the same properties as its elements","has different properties from the elements in it","can be separated by filtering"],a:2,e:"✅ Compound có tính chất <b>khác hẳn</b> các nguyên tố tạo nên nó: kim loại hoạt động + khí độc → muối ăn."},
+{t:"f",q:"The formula of carbon dioxide is ________.",a:["CO2"],e:"✅ <b>CO₂</b> (1 carbon, 2 oxygen). Gõ CO2 cũng được."},
+{t:"m",q:"Complete the general equation: metal + acid → …",o:["salt + water","salt + hydrogen","oxide + hydrogen","salt + carbon dioxide"],a:1,e:"✅ <b>metal + acid → salt + hydrogen</b> (vd: iron + hydrochloric acid → iron chloride + hydrogen)."},
+{t:"m",q:"Which equation is balanced?",o:["H₂ + O₂ → H₂O","H₂ + O₂ → H₂O₂","2H₂ + 2O₂ → 2H₂O","2H₂ + O₂ → 2H₂O"],a:3,e:"✅ 2H₂ + O₂ → 2H₂O: trái 4 H, 2 O · phải 4 H, 2 O.<br>❌ B đổi số nhỏ (thành chất khác). C: trái 4 O, phải chỉ 2 O."},
+{t:"m",f:1,q:"A [[mixture]] can be separated by…",o:["physical methods","only chemical reactions","changing the small numbers","it can never be separated"],a:0,e:"✅ Mixture: các chất không liên kết hoá học → tách bằng <b>physical methods</b> (lọc, bay hơi, chưng cất…)."},
+{t:"m",f:1,q:"What is the formula of sulfuric acid?",o:["HCl","H₂SO₄","H₂O","NaCl"],a:1,e:"✅ Sulfuric acid = <b>H₂SO₄</b>. HCl = hydrochloric acid."},
+{t:"m",f:1,q:"A sample has only one kind of particle, and each particle has two different kinds of atom. It is…",o:["an element","a mixture","a compound","a mixture of elements"],a:2,e:"✅ 1 loại hạt → pure; mỗi hạt có 2 loại nguyên tử → <b>compound</b>."}
+]},
+{id:"rea",n:"Chemical Reactions",vi:"Phản ứng hoá học",ic:"🔥",c:"#8e1b1b",
+V:[["collision theory","/kəˈlɪʒ.ən ˌθɪə.ri/","thuyết va chạm"],["collide","/kəˈlaɪd/","va chạm"],["activation energy","/ˌæk.tɪˈveɪ.ʃən ˌen.ə.dʒi/","năng lượng hoạt hoá"],["orientation","/ˌɔː.ri.enˈteɪ.ʃən/","hướng (va chạm)"],["exothermic","/ˌek.səʊˈθɜː.mɪk/","toả nhiệt"],["endothermic","/ˌen.dəʊˈθɜː.mɪk/","thu nhiệt"],["surroundings","/səˈraʊn.dɪŋz/","môi trường xung quanh"],["reactants","/riˈæk.tənts/","chất phản ứng"],["products","/ˈprɒd.ʌkts/","sản phẩm"],["catalyst","/ˈkæt.əl.ɪst/","chất xúc tác"],["reactivity series","/ˌriː.ækˈtɪv.ə.ti ˌsɪə.riːz/","dãy hoạt động kim loại"],["displacement","/dɪˈspleɪs.mənt/","phản ứng thế (đẩy kim loại)"],["rate of reaction","/ˌreɪt əv riˈæk.ʃən/","tốc độ phản ứng"],["concentration","/ˌkɒn.sənˈtreɪ.ʃən/","nồng độ"],["neutralisation","/ˌnjuː.trəl.aɪˈzeɪ.ʃən/","phản ứng trung hoà"],["photosynthesis","/ˌfəʊ.təʊˈsɪn.θə.sɪs/","quang hợp"],["thermal decomposition","/ˌθɜː.məl ˌdiː.kɒm.pəˈzɪʃ.ən/","nhiệt phân"]],
+N:`<h3>Collision theory — 3 things</h3><ol><li>Particles must [[collide]].</li><li>…with enough energy (at least the [[activation energy]]).</li><li>…in the correct [[orientation]].</li></ol>
+<h3>Reaction energy</h3><div class="tblw"><table><tr><th></th><th>[[Exothermic]]</th><th>[[Endothermic]]</th></tr><tr><td>Energy</td><td>given out to the [[surroundings]]</td><td>taken in from the surroundings</td></tr><tr><td>Thermometer</td><td>temperature goes UP</td><td>temperature goes DOWN</td></tr><tr><td>Diagram</td><td>[[products]] lower than [[reactants]]</td><td>products higher than reactants</td></tr><tr><td>Examples</td><td>burning, [[neutralisation]], respiration, metals + acid</td><td>[[photosynthesis]], [[thermal decomposition]]</td></tr></table></div>
+<p>A [[catalyst]] lowers the activation energy → faster; it is NOT used up.</p>
+<h3>Reactivity</h3><ul><li>Higher in the [[reactivity series]] → more vigorous (more bubbles, faster, more heat).</li><li>Metals below hydrogen (copper, mercury, silver, gold) do NOT react with dilute acid.</li><li>[[Displacement]]: magnesium + copper sulfate → magnesium sulfate + copper.</li></ul>
+<h3>Rate of reaction</h3><div class="tblw"><table><tr><th>Change</th><th>Why faster?</th></tr><tr><td>higher temperature</td><td>particles move faster → collide more often AND with more energy</td></tr><tr><td>higher [[concentration]]</td><td>more particles in the same volume → more frequent collisions</td></tr><tr><td>larger surface area</td><td>more particles of the solid exposed → more collisions</td></tr><tr><td>catalyst</td><td>lowers activation energy → more successful collisions</td></tr></table></div>
+<div class="tip">💡 Full-mark pattern: change → particles → collisions → rate. Less time = faster.</div>
+<div class="warn">⚠️ Concentration: MORE collisions, NOT “harder” collisions.</div>`,
+Q:[
+{t:"l",d:"exo",q:"Label the energy diagram of an EXOTHERMIC reaction.",x:["energy taken in"],s:[[105,85,"reactants","Reactants: mức năng lượng lúc BẮT ĐẦU (bên trái)."],[390,238,"products","Products: mức cuối (bên phải) — exothermic thì products THẤP hơn."],[115,32,"activation energy","Activation energy: mũi tên từ reactants lên ĐỈNH đồi."],[330,160,"energy given out","Energy given out: khoảng chênh từ reactants XUỐNG products."]],e:"Exothermic: products thấp hơn reactants → năng lượng được TOẢ ra môi trường (energy given out), nhiệt độ tăng."},
+{t:"l",d:"endo",q:"Label the energy diagram of an ENDOTHERMIC reaction.",x:["energy given out"],s:[[105,238,"reactants","Reactants: bắt đầu ở bên trái (ở mức thấp)."],[390,85,"products","Products: bên phải — endothermic thì products CAO hơn."],[115,130,"activation energy","Activation energy: từ reactants lên tới ĐỈNH đồi."],[330,160,"energy taken in","Energy taken in: khoảng chênh từ reactants LÊN products."]],e:"Endothermic: products cao hơn reactants → năng lượng được LẤY từ môi trường (energy taken in), nhiệt độ giảm."},
+{t:"m",q:"For a reaction to happen, particles need three things. Which is NOT one of them?",o:["[[collide]] with each other","collide with enough energy","collide in the correct [[orientation]]","be the same colour"],a:3,e:"✅ 3 điều kiện: <b>collision · enough energy · correct orientation</b>. Màu sắc không liên quan."},
+{t:"m",q:"During a reaction the thermometer reading goes DOWN. The reaction is…",o:["[[exothermic]]","[[endothermic]]","neutral","a displacement"],a:1,e:"✅ Nhiệt độ GIẢM → phản ứng lấy năng lượng từ môi trường → <b>endothermic</b>."},
+{t:"m",q:"What does a [[catalyst]] do?",o:["It lowers the [[activation energy]] and is not used up.","It raises the activation energy.","It is used up in the reaction.","It makes the reaction slower."],a:0,e:"✅ Catalyst <b>giảm activation energy</b> → nhiều va chạm thành công hơn → nhanh hơn; KHÔNG bị tiêu hao."},
+{t:"m",q:"Magnesium + copper sulfate → ?",o:["no reaction","copper + magnesium oxide","magnesium sulfate + copper","copper sulfate + magnesium"],a:2,e:"✅ <b>Displacement</b>: Mg hoạt động mạnh hơn Cu → Mg đẩy Cu ra khỏi hợp chất: magnesium sulfate + copper."},
+{t:"m",q:"Which metal does NOT react with dilute acid?",o:["magnesium","zinc","iron","copper"],a:3,e:"✅ <b>Copper</b> nằm dưới hydrogen trong reactivity series → không phản ứng với axit loãng (cũng như mercury, silver, gold)."},
+{t:"m",q:"Why does a higher [[concentration]] make a reaction faster?",o:["Particles collide harder.","There are more particles in the same volume, so collisions are more frequent.","The activation energy goes up.","The particles get bigger."],a:1,e:"✅ Nhiều hạt hơn trong cùng thể tích → va chạm <b>thường xuyên hơn</b>.<br>⚠️ Lỗi hay gặp: “collide harder” — SAI! Chỉ nhiệt độ mới làm va chạm mạnh hơn."},
+{t:"m",q:"Marble powder reacts faster with acid than marble chips because…",o:["powder has a larger surface area, so more collisions happen each second","powder is hotter","powder has more mass","powder is a catalyst"],a:0,e:"✅ Bột → <b>surface area lớn hơn</b> → nhiều hạt tiếp xúc với axit → nhiều va chạm mỗi giây → rate tăng."},
+{t:"f",q:"Burning gives out heat, so it is an ________ reaction.",a:["exothermic"],e:"✅ Toả nhiệt = <b>exothermic</b> (exo = ra ngoài)."},
+{t:"m",f:1,q:"Which reaction is [[endothermic]]?",o:["burning","[[neutralisation]]","[[photosynthesis]]","respiration"],a:2,e:"✅ <b>Photosynthesis</b> (và thermal decomposition) là endothermic. Burning, neutralisation, respiration là exothermic."},
+{t:"m",f:1,q:"Reaction A takes 20 s, reaction B takes 60 s. Which has the higher [[rate of reaction]]?",o:["A","B","they are the same","cannot tell"],a:0,e:"✅ Less time → faster → <b>A</b>."},
+{t:"m",f:1,q:"Why does a higher temperature increase the rate?",o:["Particles move faster, so they collide more often and with more energy.","The catalyst is used up.","The particles become bigger.","There are fewer particles."],a:0,e:"✅ Nhiệt độ cao → hạt chuyển động nhanh → va chạm <b>nhiều hơn và mạnh hơn</b>."}
+]},
+{id:"mix",n:"Mixtures and Separation",vi:"Hỗn hợp & tách chất",ic:"⚗️",c:"#00695c",
+V:[["solvent","/ˈsɒl.vənt/","dung môi"],["solute","/ˈsɒl.juːt/","chất tan"],["soluble","/ˈsɒl.jə.bəl/","tan được"],["insoluble","/ɪnˈsɒl.jə.bəl/","không tan"],["solution","/səˈluː.ʃən/","dung dịch"],["suspension","/səˈspen.ʃən/","huyền phù"],["filtrate","/ˈfɪl.treɪt/","nước lọc (chất lỏng qua giấy lọc)"],["residue","/ˈrez.ɪ.djuː/","cặn (chất rắn còn trên giấy lọc)"],["filtration","/fɪlˈtreɪ.ʃən/","sự lọc"],["filter paper","/ˈfɪl.tə ˌpeɪ.pər/","giấy lọc"],["funnel","/ˈfʌn.əl/","phễu"],["conical flask","/ˌkɒn.ɪ.kəl ˈflɑːsk/","bình tam giác"],["evaporation","/ɪˌvæp.əˈreɪ.ʃən/","sự bay hơi"],["crystallisation","/ˌkrɪs.təl.aɪˈzeɪ.ʃən/","sự kết tinh"],["evaporating basin","/ɪˈvæp.ə.reɪ.tɪŋ ˌbeɪ.sən/","bát bay hơi"],["distillation","/ˌdɪs.tɪˈleɪ.ʃən/","sự chưng cất"],["condenser","/kənˈden.sər/","ống sinh hàn"],["distillate","/ˈdɪs.tɪ.lət/","sản phẩm chưng cất"],["thermometer","/θəˈmɒm.ɪ.tər/","nhiệt kế"],["chromatography","/ˌkrəʊ.məˈtɒɡ.rə.fi/","sắc kí"],["dye","/daɪ/","thuốc nhuộm"]],
+N:`<h3>Key words (salty water)</h3><div class="tblw"><table><tr><th>Word</th><th>Meaning</th><th>Example</th></tr><tr><td>[[solvent]]</td><td>the liquid that does the dissolving</td><td>water</td></tr><tr><td>[[soluble]] / [[solute]]</td><td>a substance that dissolves</td><td>salt</td></tr><tr><td>[[solution]]</td><td>solute dissolved in solvent; clear</td><td>salty water</td></tr><tr><td>[[insoluble]]</td><td>does not dissolve</td><td>sand</td></tr><tr><td>[[suspension]]</td><td>undissolved bits; cloudy; settles</td><td>sand stirred into water</td></tr><tr><td>[[filtrate]] / [[residue]]</td><td>liquid through the filter / solid left in the paper</td><td>salty water / sand</td></tr></table></div>
+<h3>Separation techniques</h3><div class="tblw"><table><tr><th>Technique</th><th>Separates</th></tr><tr><td>[[Filtration]]</td><td>an insoluble solid from a liquid</td></tr><tr><td>[[Evaporation]] & [[crystallisation]]</td><td>gets a soluble solid back from a solution (heat in an [[evaporating basin]])</td></tr><tr><td>[[Distillation]]</td><td>collects the solvent: vapour cools in the [[condenser]] → [[distillate]]</td></tr><tr><td>[[Chromatography]]</td><td>separates and identifies the [[dye]]s in a mixture</td></tr></table></div>
+<h3>How to filter</h3><ol><li>Stir so any soluble solid dissolves.</li><li>Fold [[filter paper]] into a cone, put it into the [[funnel]].</li><li>Place the funnel in the neck of a [[conical flask]].</li><li>Pour slowly; keep liquid below the top of the paper.</li><li>Wait until all the filtrate has dripped through.</li></ol>
+<div class="tip">💡 Chromatography: start line in <b>pencil</b> (pen ink would run) · solvent starts <b>below</b> the line · matching dye travels the same distance.</div>
+<div class="warn">⚠️ Don't heat until completely dry — crystals can spit out. Stop when crystals START to appear.</div>
+<p><b>Sand + salt + water:</b> add water & stir → filter (sand = residue) → evaporate the filtrate (salt crystals) or distil it to keep the water too.</p>`,
+Q:[
+{t:"l",d:"filter",q:"Label the filtration apparatus.",x:["condenser"],s:[[75,40,"filter paper","Filter paper: lớp giấy gấp hình nón nằm TRONG phễu."],[410,40,"funnel","Funnel: phễu thuỷ tinh hình nón có cuống dài."],[78,128,"residue","Residue: chất rắn (cát) bị GIỮ LẠI trên giấy lọc."],[405,228,"conical flask","Conical flask: bình tam giác hứng bên dưới."],[78,266,"filtrate","Filtrate: chất lỏng đã CHẢY QUA giấy lọc, nằm trong bình."]],e:"Chất rắn không tan ở lại trên giấy = [[residue]]; chất lỏng chảy xuống bình = [[filtrate]]. Giấy lọc nằm trong [[funnel]], phễu đặt trên [[conical flask]]."},
+{t:"l",d:"distil",q:"Label the distillation apparatus.",x:["funnel"],s:[[150,30,"thermometer","Thermometer: que đỏ cắm ở cổ bình, đo nhiệt độ hơi."],[288,108,"condenser","Condenser: ống dài nghiêng có nước lạnh chảy bên ngoài → hơi ngưng tụ."],[310,278,"distillate","Distillate: chất lỏng tinh khiết thu được trong cốc."],[180,264,"heat","Heat: ngọn lửa đun nóng bình."]],e:"Chất lỏng sôi → hơi đi qua [[condenser]] được làm lạnh → ngưng tụ thành [[distillate]]. ⚠️ Nước lạnh vào ở đầu DƯỚI (water in)."},
+{t:"l",d:"chrom",q:"Label the chromatography experiment.",x:["filtrate"],s:[[410,75,"chromatography paper","Chromatography paper: dải giấy treo trong cốc."],[410,192,"pencil start line","Pencil start line: đường kẻ gạch bằng BÚT CHÌ, nơi chấm mực ban đầu."],[410,262,"solvent","Solvent: chất lỏng ở đáy cốc, phải thấp HƠN vạch xuất phát."],[75,140,"dye spots","Dye spots: các vết màu đã bị dung môi kéo lên."]],e:"[[Solvent]] thấm lên giấy và mang các [[dye]] đi những quãng đường khác nhau. Vạch xuất phát vẽ bằng pencil vì mực bút bi sẽ bị nhoè."},
+{t:"m",q:"Sand stirred into water makes a cloudy liquid that settles over time. This is a…",o:["[[solution]]","[[solvent]]","[[suspension]]","[[filtrate]]"],a:2,e:"✅ <b>Suspension</b>: hạt không tan lơ lửng, đục, lắng xuống theo thời gian.<br>⚠️ Solution thì TRONG (clear) và không lắng."},
+{t:"m",q:"Which method gets solid salt back from salty water?",o:["[[filtration]]","[[evaporation]] and [[crystallisation]]","[[chromatography]]","using a magnet"],a:1,e:"✅ Muối TAN trong nước → không lọc được → đun cho nước <b>bay hơi</b> để muối <b>kết tinh</b>."},
+{t:"m",q:"Which method collects pure water from sea water?",o:["[[distillation]]","filtration","chromatography","crystallisation"],a:0,e:"✅ <b>Distillation</b> thu lại SOLVENT (nước). Crystallisation chỉ lấy lại muối, nước bị bay mất."},
+{t:"m",q:"In chromatography, why is the start line drawn in pencil, not pen?",o:["pencil is darker","pen ink would run with the [[solvent]]","pencil dissolves in water","pen is not allowed in labs"],a:1,e:"✅ Mực bút bi cũng là hỗn hợp dye → sẽ <b>bị dung môi kéo theo (run)</b>, làm sai kết quả. Bút chì không tan."},
+{t:"m",q:"Why should you stop heating when crystals START to appear?",o:["to save gas","the salt turns into a gas","the water becomes toxic","the crystals can spit out and break if heated until completely dry"],a:3,e:"✅ Đun đến cạn khô → tinh thể <b>bắn ra và vỡ</b>. Dừng khi tinh thể bắt đầu xuất hiện rồi để nguội."},
+{t:"f",q:"In salty water, water is the ________ and salt is the solute.",a:["solvent"],e:"✅ Chất lỏng hoà tan = <b>solvent</b>; chất bị hoà tan = solute."},
+{t:"m",q:"After filtering muddy water, the sand left in the filter paper is called the…",o:["[[filtrate]]","[[residue]]","[[distillate]]","[[solute]]"],a:1,e:"✅ Chất rắn còn trên giấy = <b>residue</b>. Chất lỏng chảy qua = filtrate."},
+{t:"m",f:1,q:"Best order to get salt from a sand + salt mixture:",o:["add water and stir → filter → evaporate the filtrate","filter → add water → evaporate","evaporate → filter → add water","distil → filter → stir"],a:0,e:"✅ Hoà tan muối → lọc bỏ cát (residue) → cô cạn filtrate để thu muối."},
+{t:"m",f:1,q:"In chromatography the [[solvent]] must start…",o:["above the pencil line","below the pencil line","on the pencil line","at the top of the paper"],a:1,e:"✅ Solvent phải <b>thấp hơn</b> vạch, nếu không mực sẽ hoà tan thẳng vào cốc."},
+{t:"m",f:1,q:"A substance that does NOT dissolve is…",o:["[[soluble]]","[[insoluble]]","a solution","a solvent"],a:1,e:"✅ <b>Insoluble</b> = không tan (vd: cát)."}
+]},
+{id:"wav",n:"Waves and Sound",vi:"Sóng & âm thanh",ic:"🔊",c:"#6a1b9a",
+V:[["crest","/krest/","đỉnh sóng"],["trough","/trɒf/","đáy sóng"],["wavelength","/ˈweɪv.leŋθ/","bước sóng"],["amplitude","/ˈæm.plɪ.tjuːd/","biên độ"],["frequency","/ˈfriː.kwən.si/","tần số"],["rest position","/ˈrest pəˌzɪʃ.ən/","vị trí cân bằng"],["pitch","/pɪtʃ/","cao độ (trầm/bổng)"],["volume","/ˈvɒl.juːm/","độ to"],["interference","/ˌɪn.təˈfɪə.rəns/","sự giao thoa"],["constructive","/kənˈstrʌk.tɪv/","tăng cường"],["destructive","/dɪˈstrʌk.tɪv/","triệt tiêu"],["transverse","/trænzˈvɜːs/","sóng ngang"],["longitudinal","/ˌlɒŋ.ɡɪˈtjuː.dɪ.nəl/","sóng dọc"],["vibration","/vaɪˈbreɪ.ʃən/","sự dao động"],["noise-cancelling","/ˈnɔɪz ˌkæn.səl.ɪŋ/","chống ồn"]],
+N:`<h3>Parts of a wave</h3><ul><li>[[Crest]]: highest point · [[Trough]]: lowest point</li><li>[[Wavelength]]: crest to the next crest (or trough to trough)</li><li>[[Amplitude]]: from the [[rest position]] (middle line) to a crest or trough</li><li>[[Frequency]]: how many waves pass each second. Shorter wavelength → higher frequency.</li></ul>
+<div class="warn">⚠️ Trough to crest = TWICE the amplitude.</div>
+<h3>Volume and pitch</h3><div class="tblw"><table><tr><th>Wave feature</th><th>What you hear</th></tr><tr><td>bigger amplitude</td><td>louder sound ([[volume]])</td></tr><tr><td>shorter wavelength = higher frequency</td><td>higher [[pitch]]</td></tr></table></div>
+<div class="tip">💡 Comparing two waves: check height (amplitude → volume) and spacing (wavelength → pitch) SEPARATELY.</div>
+<h3>Interference</h3><ul><li>[[Constructive]]: crest meets crest → bigger amplitude (louder).</li><li>[[Destructive]]: crest meets trough → smaller amplitude.</li><li>Total destructive (same amplitude & wavelength) → flat line, silence → [[noise-cancelling]] headphones.</li><li>[[Interference]] does NOT change the wavelength (pitch).</li></ul>
+<h3>Transverse and longitudinal</h3><p>Light and water ripples are [[transverse]]: [[vibration]]s at 90° to the direction of travel. Sound is [[longitudinal]]: particles vibrate backwards and forwards along the direction of travel.</p>`,
+Q:[
+{t:"l",d:"wave",q:"Label the parts of the wave.",x:["frequency"],s:[[150,25,"wavelength","Wavelength: mũi tên ĐỎ nằm ngang từ đỉnh này sang đỉnh kế tiếp."],[330,28,"crest","Crest: điểm CAO nhất của sóng."],[60,240,"amplitude","Amplitude: mũi tên XANH LÁ từ đường giữa lên đỉnh."],[175,272,"trough","Trough: điểm THẤP nhất của sóng."],[420,195,"rest position","Rest position: đường gạch nằm ngang ở giữa."]],e:"Nhớ: [[wavelength]] đo NGANG (đỉnh → đỉnh); [[amplitude]] đo DỌC từ [[rest position]] → đỉnh. ⚠️ Không đo amplitude từ trough lên crest (gấp đôi!)."},
+{t:"m",q:"A sound wave has a bigger [[amplitude]]. What do you hear?",o:["a higher pitch","a lower pitch","a louder sound","a quieter sound"],a:2,e:"✅ Amplitude lớn → âm <b>to hơn</b> (louder). Amplitude liên quan volume, KHÔNG liên quan pitch."},
+{t:"m",q:"A sound wave has a shorter [[wavelength]]. What happens?",o:["higher [[frequency]] → higher [[pitch]]","lower frequency → lower pitch","a louder sound","a quieter sound"],a:0,e:"✅ Wavelength ngắn → <b>frequency cao → pitch cao</b> (âm bổng)."},
+{t:"m",q:"Amplitude is measured from…",o:["the trough to the crest","the [[rest position]] to a crest","one crest to the next crest","the floor to the crest"],a:1,e:"✅ Từ <b>rest position</b> (đường giữa) đến crest (hoặc trough).<br>⚠️ Trough → crest = 2 × amplitude. Crest → crest = wavelength."},
+{t:"m",q:"A crest meets a crest. This is…",o:["[[destructive]] interference","[[constructive]] interference","refraction","reflection"],a:1,e:"✅ Crest + crest → amplitude cộng lại → <b>constructive</b> (to hơn)."},
+{t:"m",q:"[[noise-cancelling|Noise-cancelling]] headphones use…",o:["constructive interference","reflection","total destructive interference","longitudinal waves only"],a:2,e:"✅ Tạo sóng có cùng amplitude & wavelength nhưng crest gặp trough → <b>total destructive interference</b> → đường phẳng = im lặng."},
+{t:"m",q:"Sound is a ________ wave.",o:["[[transverse]]","[[longitudinal]]","light","magnetic"],a:1,e:"✅ Sound là <b>longitudinal</b>: hạt không khí dao động tới-lui dọc theo hướng truyền. (Ta hay vẽ như sóng ngang cho dễ nhìn.)"},
+{t:"m",q:"Does [[interference]] change the pitch of a sound?",o:["Yes, it doubles the pitch.","Yes, it lowers the pitch.","No, it only changes the speed.","No — it changes the amplitude, not the wavelength."],a:3,e:"✅ Interference chỉ đổi <b>amplitude</b> (độ to), KHÔNG đổi wavelength (pitch)."},
+{t:"f",q:"The number of waves passing each second is the ________.",a:["frequency"],e:"✅ <b>Frequency</b> (tần số) = số sóng đi qua mỗi giây."},
+{t:"m",f:1,q:"Wave A is taller than wave B, but the crests are spaced the same. Wave A is…",o:["louder, same pitch","higher pitch, same volume","quieter, lower pitch","exactly the same"],a:0,e:"✅ Cao hơn → amplitude lớn → <b>louder</b>; khoảng cách giống → wavelength giống → <b>same pitch</b>."},
+{t:"f",f:1,q:"The distance from a trough to a crest is 8 cm. The amplitude is ________ cm.",a:["4"],e:"✅ Trough → crest = 2 × amplitude → 8 ÷ 2 = <b>4 cm</b>."},
+{t:"m",f:1,q:"Light and water ripples are…",o:["longitudinal","transverse","sound waves","not waves"],a:1,e:"✅ <b>Transverse</b>: dao động vuông góc 90° với hướng truyền."}
+]},
+{id:"lig",n:"Light",vi:"Ánh sáng",ic:"💡",c:"#e65100",
+V:[["reflection","/rɪˈflek.ʃən/","sự phản xạ"],["refraction","/rɪˈfræk.ʃən/","sự khúc xạ"],["normal","/ˈnɔː.məl/","pháp tuyến"],["incident ray","/ˈɪn.sɪ.dənt ˌreɪ/","tia tới"],["reflected ray","/rɪˈflek.tɪd ˌreɪ/","tia phản xạ"],["refracted ray","/rɪˈfræk.tɪd ˌreɪ/","tia khúc xạ"],["angle of incidence","/ˌæŋ.ɡəl əv ˈɪn.sɪ.dəns/","góc tới"],["angle of reflection","/ˌæŋ.ɡəl əv rɪˈflek.ʃən/","góc phản xạ"],["optically dense","/ˈɒp.tɪ.kli ˈdens/","chiết quang hơn"],["boundary","/ˈbaʊn.dər.i/","mặt phân cách"],["mirror","/ˈmɪr.ər/","gương"],["glass block","/ˈɡlɑːs ˌblɒk/","khối thuỷ tinh"]],
+N:`<h3>Reflection</h3><ul><li>The [[normal]] is an imaginary line at 90° to the surface, where the ray hits.</li><li>All angles are measured from the NORMAL, not from the surface.</li><li>Law of [[reflection]]: [[angle of incidence]] = [[angle of reflection]] (i = r).</li></ul>
+<div class="tip">💡 Given the angle to the surface? 90° − that angle = angle to the normal. (30° to surface → i = 60°)</div>
+<h3>Refraction</h3><div class="tblw"><table><tr><th>Light goes into a material that is…</th><th>The ray bends…</th></tr><tr><td>more [[optically dense]] (air → glass)</td><td>TOWARDS the normal (angle smaller)</td></tr><tr><td>less optically dense (glass → air)</td><td>AWAY from the normal (angle bigger)</td></tr><tr><td>hits along the normal (0°)</td><td>does not bend</td></tr></table></div>
+<p>At a [[boundary]], some light is also reflected (faint ray) — it obeys i = r.</p>
+<div class="tip">💡 Which is more optically dense? The side where the ray is CLOSER to the normal. “B, because the ray bends towards the normal when it enters B.”</div>`,
+Q:[
+{t:"l",d:"refl",q:"Label the reflection diagram.",x:["refracted ray"],s:[[240,30,"normal","Normal: đường GẠCH vuông góc với gương tại điểm tới."],[85,52,"incident ray","Incident ray: tia đi VÀO gương (bên trái)."],[395,52,"reflected ray","Reflected ray: tia bật RA khỏi gương (bên phải)."],[400,265,"mirror","Mirror: mặt gương có gạch chéo phía sau."],[115,176,"angle of incidence","Angle of incidence (i): góc giữa tia tới và NORMAL."]],e:"Góc luôn đo từ [[normal]], không đo từ mặt gương. Định luật: i = r."},
+{t:"l",d:"refr",q:"Label the refraction diagram (light goes from air into glass).",x:["reflected ray"],s:[[90,104,"incident ray","Incident ray: tia tới đi từ không khí xuống."],[175,22,"normal","Normal: đường gạch dọc vuông góc với mặt phân cách."],[385,212,"refracted ray","Refracted ray: tia đi trong thuỷ tinh, bị bẻ GẦN normal hơn."],[110,240,"glass block","Glass block: khối thuỷ tinh (môi trường đặc hơn)."]],e:"Air → glass (đặc hơn) → tia bị bẻ <b>towards the normal</b>. Tia mờ phía trên là phần ánh sáng bị phản xạ (không cần ghi)."},
+{t:"m",q:"A ray hits a mirror at 30° to the SURFACE. What is the angle of reflection?",o:["30°","90°","120°","60°"],a:3,e:"✅ Góc so với normal = 90° − 30° = 60° = i → r = i = <b>60°</b>.<br>⚠️ Bẫy: chọn 30° vì quên đổi sang góc so với normal."},
+{t:"m",q:"Light goes from air into glass. The ray bends…",o:["away from the normal","towards the [[normal]]","along the surface","it does not bend"],a:1,e:"✅ Vào môi trường <b>optically dense hơn</b> (glass) → bẻ <b>towards the normal</b> (góc nhỏ đi)."},
+{t:"m",q:"A ray hits the boundary along the normal (0°). What happens?",o:["It bends towards the normal.","It bends away from the normal.","It does not bend.","It disappears."],a:2,e:"✅ Đi dọc theo normal (0°) → <b>không bị bẻ</b>."},
+{t:"m",q:"The [[angle of incidence]] is 35°. The [[angle of reflection]] is…",o:["35°","55°","70°","145°"],a:0,e:"✅ i = r → <b>35°</b>."},
+{t:"m",q:"A ray goes from material A into material B and bends TOWARDS the normal. Which is more [[optically dense]]?",o:["A","B","both the same","cannot tell"],a:1,e:"✅ <b>B</b>, because the ray bends towards the normal when it enters B (tia gần normal hơn ở B)."},
+{t:"f",q:"The ________ is an imaginary line at 90° to the surface.",a:["normal"],e:"✅ <b>Normal</b> (pháp tuyến)."},
+{t:"m",f:1,q:"Light goes from glass into air. The ray bends…",o:["towards the normal","away from the normal","does not bend","backwards"],a:1,e:"✅ Vào môi trường ÍT đặc hơn (air) → bẻ <b>away from the normal</b>."},
+{t:"m",f:1,q:"All angles in ray diagrams are measured from…",o:["the surface","the mirror","the normal","the ray"],a:2,e:"✅ Luôn đo từ <b>the normal</b>."},
+{t:"m",f:1,q:"The law of reflection is…",o:["i = r","i > r","i + r = 90°","r = 2i"],a:0,e:"✅ <b>i = r</b>."}
+]},
+{id:"mag",n:"Static Electricity and Magnets",vi:"Tĩnh điện & nam châm",ic:"🧲",c:"#283593",
+V:[["static electricity","/ˌstæt.ɪk ɪl.ekˈtrɪs.ə.ti/","tĩnh điện"],["charge","/tʃɑːdʒ/","điện tích"],["repel","/rɪˈpel/","đẩy nhau"],["attract","/əˈtrækt/","hút nhau"],["electrostatic force","/ɪˌlek.trəʊˈstæt.ɪk fɔːs/","lực tĩnh điện"],["pole","/pəʊl/","cực"],["magnetic field","/mæɡˌnet.ɪk ˈfiːld/","từ trường"],["field lines","/ˈfiːld laɪnz/","đường sức từ"],["compass","/ˈkʌm.pəs/","la bàn"],["electromagnet","/ɪˌlek.trəʊˈmæɡ.nət/","nam châm điện"],["coil","/kɔɪl/","cuộn dây"],["iron core","/ˌaɪən ˈkɔːr/","lõi sắt"],["current","/ˈkʌr.ənt/","dòng điện"],["molten","/ˈməʊl.tən/","nóng chảy"],["outer core","/ˌaʊ.tə ˈkɔːr/","lõi ngoài (Trái Đất)"]],
+N:`<h3>Static electricity</h3><ul><li>Rubbing two materials → ELECTRONS (−) move from one to the other. Protons do not move.</li><li>Gains electrons → negative · loses electrons → positive (equal and opposite [[charge]]s).</li><li>Like charges [[repel]]; opposite charges [[attract]] — the [[electrostatic force]], acts without touching.</li><li>A charged object can attract small uncharged objects (paper, hair).</li></ul>
+<div class="warn">⚠️ Never say “positive charges moved”. Only electrons move: a positive object has LOST electrons.</div>
+<h3>Magnets</h3><ul><li>Same [[pole]]s (N–N, S–S) repel · opposite poles (N–S) attract.</li><li>[[Field lines]] go from N to S outside the magnet, never cross; closer lines = stronger field (strongest at the poles).</li><li>Earth's [[magnetic field]] is made by [[molten]] iron moving in the [[outer core]]. A [[compass]] north pole points to geographic North.</li></ul>
+<h3>Electromagnets</h3><p>An [[electromagnet]] = a [[coil]] of wire with a [[current]], usually around an [[iron core]]. It can be switched off.</p><p><b>Strength depends on:</b> number of coils · current (higher voltage → more current) · core material (iron = much stronger).</p>
+<div class="tip">💡 Fair test: change ONE variable, keep the other two the same, measure the number of paper clips picked up.</div>`,
+Q:[
+{t:"l",d:"mag",q:"Label the magnetic field of the bar magnet.",x:["weakest field"],s:[[240,16,"field line","Field line: đường cong đi từ N sang S bên ngoài nam châm."],[110,285,"north pole","North pole: nửa ĐỎ có chữ N — đường sức đi RA từ đây."],[370,285,"south pole","South pole: nửa XANH có chữ S — đường sức đi VÀO đây."],[60,110,"strongest field","Strongest field: ở hai CỰC, nơi các đường sức gần nhau nhất."]],e:"[[field lines|Field lines]]: N → S bên ngoài, không bao giờ cắt nhau; càng sát nhau càng mạnh (mạnh nhất ở các [[pole]])."},
+{t:"l",d:"emag",q:"Label the electromagnet experiment.",x:["compass"],s:[[110,60,"coil of wire","Coil of wire: các vòng dây màu cam quấn quanh lõi."],[330,60,"iron core","Iron core: thanh sắt xám ở giữa cuộn dây."],[240,285,"battery","Battery (cell): kí hiệu vạch dài-ngắn, cung cấp dòng điện."],[415,235,"paper clips","Paper clips: kẹp giấy bị hút — đếm số kẹp để đo độ mạnh."]],e:"[[electromagnet|Electromagnet]] = [[coil]] + [[current]] + (thường có) [[iron core]]. Đo độ mạnh bằng số paper clips hút được."},
+{t:"m",q:"A balloon is rubbed on hair and GAINS electrons. The balloon becomes…",o:["positive","negative","neutral","magnetic"],a:1,e:"✅ Nhận thêm electrons (−) → <b>negative</b>. Tóc mất electrons → positive."},
+{t:"m",q:"When two materials are rubbed together, which particles move?",o:["protons","neutrons","whole atoms","electrons"],a:3,e:"✅ Chỉ <b>electrons</b> di chuyển. ⚠️ Không bao giờ nói “positive charges moved”."},
+{t:"m",q:"Two north poles are pushed together. They…",o:["[[attract]]","[[repel]]","do nothing","become south poles"],a:1,e:"✅ Cùng cực (N–N) → <b>repel</b> (đẩy nhau)."},
+{t:"m",q:"Outside a magnet, [[field lines]] go…",o:["from north to south","from south to north","in circles around the middle","in any direction and can cross"],a:0,e:"✅ <b>From N to S</b> bên ngoài nam châm, và không bao giờ cắt nhau."},
+{t:"m",q:"Which change makes an [[electromagnet]] STRONGER?",o:["fewer coils","a plastic core","more [[coil|coil]]s of wire","a lower current"],a:2,e:"✅ <b>More coils</b>, more current, iron core → mạnh hơn. Plastic core / ít vòng / dòng nhỏ → yếu hơn."},
+{t:"m",q:"The Earth's magnetic field is made by…",o:["the Moon","the Sun's light","compasses pointing north","[[molten]] iron moving in the [[outer core]]"],a:3,e:"✅ <b>Molten (liquid) iron moving in the outer core</b> tạo ra từ trường Trái Đất."},
+{t:"f",q:"Opposite charges ________ each other.",a:["attract"],e:"✅ Trái dấu → <b>attract</b>; cùng dấu → repel."},
+{t:"m",f:1,q:"One advantage of an electromagnet over a bar magnet:",o:["it can be switched off","it never loses strength","it has no poles","it works without a current"],a:0,e:"✅ Electromagnet <b>có thể tắt</b> (switch off) khi ngắt dòng điện."},
+{t:"m",f:1,q:"Testing electromagnet strength fairly, you change the number of coils. You should…",o:["also change the current","keep the current and the core material the same","use a different core each time","change everything"],a:1,e:"✅ Fair test: đổi 1 biến (coils), <b>giữ nguyên current và core</b>."},
+{t:"m",f:1,q:"A positive object has…",o:["gained protons","lost electrons","gained electrons","lost protons"],a:1,e:"✅ Positive = <b>lost electrons</b> (protons không di chuyển)."}
+]},
+{id:"enq",n:"Scientific Enquiry Skills",vi:"Kĩ năng khoa học",ic:"📈",c:"#2e7d32",
+V:[["independent variable","/ˌɪn.dɪˈpen.dənt ˈveə.ri.ə.bəl/","biến độc lập (thứ ta thay đổi)"],["dependent variable","/dɪˈpen.dənt ˈveə.ri.ə.bəl/","biến phụ thuộc (thứ ta đo)"],["control variable","/kənˈtrəʊl ˈveə.ri.ə.bəl/","biến kiểm soát (giữ nguyên)"],["fair test","/ˌfeə ˈtest/","thí nghiệm công bằng"],["anomalous result","/əˈnɒm.ə.ləs rɪˈzʌlt/","kết quả bất thường"],["mean","/miːn/","giá trị trung bình"],["method","/ˈmeθ.əd/","cách tiến hành"],["line of best fit","/ˌlaɪn əv best ˈfɪt/","đường phù hợp nhất"],["axis","/ˈæk.sɪs/","trục"],["trend","/trend/","xu hướng"],["describe","/dɪˈskraɪb/","mô tả"],["explain","/ɪkˈspleɪn/","giải thích"],["compare","/kəmˈpeər/","so sánh"]],
+N:`<h3>Variables</h3><div class="tblw"><table><tr><th>Variable</th><th>Meaning</th><th>Bouncing ball example</th></tr><tr><td>[[independent variable|independent]]</td><td>the one you change</td><td>the mass of the ball</td></tr><tr><td>[[dependent variable|dependent]]</td><td>the one you measure</td><td>the height of the bounce</td></tr><tr><td>[[control variable|control]]</td><td>kept the same → [[fair test]]</td><td>drop height, floor surface, size of ball</td></tr></table></div>
+<div class="tip">💡 Question pattern: How does the [independent] affect the [dependent]? Write variables in full.</div>
+<h3>Results tables and repeats</h3><ul><li>Independent variable in the first column; units in the headings.</li><li>Repeat and calculate a [[mean]].</li><li>An [[anomalous result]] doesn't fit the pattern → leave it out: (38 + 40) ÷ 2 = 39.</li></ul>
+<h3>Writing a method</h3><p>Numbered steps in order · start with an action verb (measure, pour, heat, add, record, repeat) · include amounts and equipment.</p>
+<h3>Command words</h3><div class="tblw"><table><tr><th>Word</th><th>What to do</th></tr><tr><td>State / Identify</td><td>short answer, no reason</td></tr><tr><td>[[Describe]]</td><td>what happens: the pattern/[[trend]], with numbers</td></tr><tr><td>[[Explain]]</td><td>why, using science (because…, so…)</td></tr><tr><td>[[Compare]]</td><td>similarities and differences (both…, whereas…)</td></tr></table></div>
+<h3>Graphs</h3><ul><li>Independent on the x-[[axis]], dependent on the y-axis; label both with units.</li><li>Even scale; plot points with small crosses (×).</li><li>[[Line of best fit]]: one smooth line (straight or curved) following the trend, about equal points on each side. Do NOT join the dots.</li></ul>`,
+Q:[
+{t:"l",d:"graph",q:"Label the graph.",x:["control variable"],s:[[255,286,"independent variable","Trục X (nằm ngang) = independent variable (thứ ta thay đổi)."],[110,20,"dependent variable","Trục Y (thẳng đứng) = dependent variable (thứ ta đo)."],[380,40,"line of best fit","Line of best fit: đường đỏ đi theo xu hướng, số điểm 2 bên ≈ nhau."],[340,225,"anomalous result","Anomalous result: dấu × màu tím nằm xa hẳn đường xu hướng."]],e:"Independent → x-axis; dependent → y-axis. Điểm lạc khỏi xu hướng = [[anomalous result]] (bỏ ra khi tính mean)."},
+{t:"l",d:"vars",q:"Investigation: “Does the mass of a ball affect how high it bounces?” Label each variable.",s:[[110,56,"independent variable","The mass of the ball = thứ ta CỐ Ý thay đổi → independent."],[350,56,"dependent variable","The height of the bounce = thứ ta ĐO → dependent."],[220,224,"control variable","The drop height = giữ NGUYÊN để công bằng → control."]],e:"Câu hỏi “How does [independent] affect [dependent]?” → mass (independent) ảnh hưởng bounce height (dependent). Mọi thứ khác giữ nguyên = control."},
+{t:"m",q:"Bounce results for the 100 g ball: 38 cm, 21 cm, 40 cm. What is the mean?",o:["33 cm","39 cm","21 cm","99 cm"],a:1,e:"✅ 21 cm là anomalous → bỏ ra: (38 + 40) ÷ 2 = <b>39 cm</b>.<br>⚠️ 33 cm là đáp án nếu tính cả 21 (sai)."},
+{t:"m",q:"In the results above, 21 cm is…",o:["the mean","the dependent variable","an [[anomalous result]]","a control variable"],a:2,e:"✅ 21 cm không khớp với các lần đo khác (38, 40) → <b>anomalous result</b>."},
+{t:"m",q:"The command word “[[describe]]” means…",o:["say why it happens using science ideas","give a one-word answer","give similarities and differences","say what happens — the pattern or [[trend]], using numbers from the data"],a:3,e:"✅ Describe = nói <b>cái gì xảy ra</b> (xu hướng + số liệu). Explain = vì sao. Compare = giống/khác."},
+{t:"m",q:"Each step of a [[method]] should start with…",o:["an action verb (measure, pour, heat…)","a question","the result","“I think”"],a:0,e:"✅ Bắt đầu bằng <b>action verb</b>: “Measure 100 ml of water with a measuring cylinder.”"},
+{t:"m",q:"How should you draw a [[line of best fit]]?",o:["join every dot with a ruler","one smooth line following the trend, with about the same number of points on each side","always a straight line through zero","connect the first and the last point"],a:1,e:"✅ <b>Một đường trơn</b> (thẳng hoặc cong) theo xu hướng, số điểm hai bên xấp xỉ nhau. ⚠️ KHÔNG nối các điểm."},
+{t:"f",q:"The variable you MEASURE is the ________ variable.",a:["dependent"],e:"✅ Đo = <b>dependent</b>; thay đổi = independent; giữ nguyên = control."},
+{t:"m",f:1,q:"Which command word needs “both… whereas…”?",o:["state","describe","explain","[[compare]]"],a:3,e:"✅ <b>Compare</b> = nêu giống & khác."},
+{t:"m",f:1,q:"On a graph, the [[independent variable]] goes on…",o:["the x-axis (across)","the y-axis (up)","either axis","the title only"],a:0,e:"✅ Independent → <b>x-axis</b>; dependent → y-axis."},
+{t:"m",f:1,q:"“Does temperature affect reaction time?” The [[dependent variable]] is…",o:["temperature","the reaction time","the volume of acid","the size of the beaker"],a:1,e:"✅ Thứ được ĐO = <b>the reaction time</b>. Temperature là independent."},
+{t:"m",f:1,q:"Which is NOT a control variable for the bouncing ball test?",o:["the drop height","the floor surface","the size of the ball","the height of the bounce"],a:3,e:"✅ The height of the bounce là <b>dependent</b> — không thể giữ nguyên vì đó là thứ ta đang tìm hiểu."}
+]}
+];
+
+const DEF={
+"movement":"moving all or part of the body",
+"respiration":"the chemical reaction in cells that releases energy from glucose",
+"sensitivity":"detecting and responding to changes such as light, heat or touch",
+"growth":"getting bigger and more complex",
+"reproduction":"making new living things",
+"excretion":"getting rid of waste made inside the body",
+"nutrition":"taking in food or the substances needed to live",
+"glucose":"a sugar that cells use as food to release energy",
+"cytoplasm":"the jelly that fills a cell, where most chemical reactions happen",
+"cell membrane":"a thin layer around a cell that controls what goes in and out",
+"nucleus":"the centre of a cell that contains DNA and controls the cell; also the centre of an atom",
+"mitochondria":"small rod-shaped parts of a cell that release energy in respiration",
+"genetic material":"DNA, which carries the instructions for a living thing",
+"tissue":"a group of the same or similar cells working together",
+"organ":"different tissues working together to do a job",
+"organ system":"two or more organs working together",
+"organism":"a whole living thing that carries out all seven life processes",
+"specialised cell":"a cell with a special shape or parts that help it do its job",
+"neurone":"a nerve cell that carries electrical signals",
+"flagellum":"a tail that some cells use to swim",
+"surface area":"the total area of the outside of something",
+"absorb":"to take something in",
+"pathogen":"a microorganism that causes disease",
+"microorganism":"a living thing too small to see without a microscope",
+"virus":"a very small pathogen that is not made of cells",
+"bacteria":"single-celled microorganisms with no nucleus",
+"bacterium":"one single-celled microorganism with no nucleus",
+"fungi":"living things such as moulds and yeasts whose cells have a nucleus",
+"fungus":"a living thing such as a mould or yeast; its cells have a nucleus",
+"protoctist":"a single-celled organism that has a nucleus",
+"influenza":"the flu, a disease caused by a virus",
+"cholera":"a disease caused by bacteria in dirty water or food",
+"athlete's foot":"a fungal disease that makes the skin between the toes itchy and cracked",
+"malaria":"a disease caused by a protoctist and spread by mosquito bites",
+"symptom":"a sign of a disease, such as a fever or a cough",
+"diarrhoea":"very watery faeces (poo)",
+"dehydration":"losing too much water from the body",
+"droplets":"very small drops of liquid, for example from coughs and sneezes",
+"mosquito":"a small flying insect that bites and can spread malaria",
+"antibiotics":"medicines that kill bacteria",
+"antivirals":"medicines that work against viruses",
+"antifungal cream":"a cream that kills fungi",
+"vaccine":"a substance that helps the body prevent a disease",
+"tropical":"in the hot, wet parts of the world near the equator",
+"atom":"the smallest particle of an element",
+"proton":"a positive particle in the nucleus of an atom",
+"neutron":"a particle with no charge in the nucleus of an atom",
+"electron":"a negative particle in a shell around the nucleus",
+"shell":"a level around the nucleus where electrons are found",
+"atomic number":"the number of protons in an atom",
+"mass number":"the number of protons plus neutrons in an atom",
+"isotope":"an atom of the same element with a different number of neutrons",
+"element":"a substance made of only one kind of atom",
+"group":"a column in the Periodic Table",
+"period":"a row in the Periodic Table",
+"alkali metals":"the very reactive metals in Group 1",
+"alkaline":"having a pH above 7",
+"reactivity":"how easily and strongly a substance reacts",
+"vigorous":"strong, fast and full of energy",
+"effervescence":"fizzing; bubbles of gas in a liquid",
+"hydrogen":"a light gas that burns with a squeaky pop",
+"lilac":"a pale purple colour",
+"outer shell":"the shell of electrons furthest from the nucleus",
+"pure substance":"a material that contains only one substance",
+"mixture":"two or more substances that are not chemically bonded",
+"compound":"a substance made of two or more kinds of atom chemically bonded",
+"chemically bonded":"joined together by a chemical reaction",
+"state symbol":"a letter in brackets that shows the state: (s), (l), (g) or (aq)",
+"solid":"a state with a fixed shape and volume",
+"liquid":"a state that flows and takes the shape of its container",
+"gas":"a state that spreads out to fill its container",
+"aqueous":"dissolved in water",
+"coefficient":"the big number in front of a formula in an equation",
+"balanced equation":"an equation with the same number of each atom on both sides",
+"word equation":"an equation that uses the names of the substances",
+"formula":"letters and numbers that show the atoms in a substance, e.g. H₂O",
+"hydrochloric acid":"an acid with the formula HCl",
+"salt":"a compound made when an acid reacts, e.g. sodium chloride",
+"toxic":"poisonous",
+"collision theory":"the idea that particles must collide with enough energy to react",
+"collide":"to hit each other",
+"activation energy":"the smallest amount of energy particles need to react",
+"orientation":"the direction something is facing",
+"exothermic":"giving out energy to the surroundings, so the temperature goes up",
+"endothermic":"taking in energy from the surroundings, so the temperature goes down",
+"surroundings":"everything around a reaction",
+"reactants":"the substances at the start of a reaction",
+"products":"the new substances made in a reaction",
+"catalyst":"a substance that speeds up a reaction and is not used up",
+"reactivity series":"a list of metals in order of how reactive they are",
+"displacement":"when a more reactive metal pushes a less reactive metal out of its compound",
+"rate of reaction":"how fast a reaction happens",
+"concentration":"how many particles are in a certain volume",
+"neutralisation":"the reaction between an acid and an alkali",
+"photosynthesis":"how plants use light energy to make glucose",
+"thermal decomposition":"breaking down a substance by heating it",
+"solvent":"the liquid that does the dissolving",
+"solute":"the substance that dissolves",
+"soluble":"able to dissolve",
+"insoluble":"not able to dissolve",
+"solution":"a solute dissolved in a solvent; it is clear",
+"suspension":"undissolved bits spread through a liquid; it is cloudy and settles",
+"filtrate":"the liquid that passes through the filter paper",
+"residue":"the solid left in the filter paper",
+"filtration":"separating an insoluble solid from a liquid with filter paper",
+"filter paper":"paper with tiny holes that lets liquid through but not big solid bits",
+"funnel":"a cone-shaped tube used to pour liquids or hold filter paper",
+"conical flask":"a glass container with a wide bottom and a narrow neck",
+"evaporation":"when a liquid turns into a gas",
+"crystallisation":"forming solid crystals from a solution",
+"evaporating basin":"a small dish used to heat a solution",
+"distillation":"boiling a liquid and cooling the vapour to collect the solvent",
+"condenser":"a cooled tube where vapour turns back into a liquid",
+"distillate":"the liquid collected after distillation",
+"thermometer":"a tool that measures temperature",
+"chromatography":"a way to separate and identify the dyes in a mixture",
+"dye":"a coloured substance in ink or food colouring",
+"crest":"the highest point of a wave",
+"trough":"the lowest point of a wave",
+"wavelength":"the distance from one crest to the next crest",
+"amplitude":"the distance from the rest position to a crest or trough",
+"frequency":"how many waves pass each second",
+"rest position":"the middle line of a wave",
+"pitch":"how high or low a sound is",
+"volume":"how loud or quiet a sound is",
+"interference":"what happens when two waves meet and add together",
+"constructive":"crest meets crest, so the amplitude gets bigger",
+"destructive":"crest meets trough, so the amplitude gets smaller",
+"transverse":"a wave that vibrates at 90° to the direction it travels",
+"longitudinal":"a wave that vibrates backwards and forwards along its direction",
+"vibration":"a quick movement backwards and forwards",
+"noise-cancelling":"using destructive interference to remove sound",
+"reflection":"when light bounces off a surface",
+"refraction":"when light changes direction as it goes into a different material",
+"normal":"an imaginary line at 90° to the surface where a ray hits",
+"incident ray":"the ray of light going towards a surface",
+"reflected ray":"the ray of light that bounces off a surface",
+"refracted ray":"the ray of light that has changed direction in a new material",
+"angle of incidence":"the angle between the incident ray and the normal",
+"angle of reflection":"the angle between the reflected ray and the normal",
+"optically dense":"slowing light down more, so light bends towards the normal",
+"boundary":"the place where two materials meet",
+"mirror":"a smooth, shiny surface that reflects light",
+"glass block":"a solid piece of glass used to show refraction",
+"static electricity":"electric charge that builds up on a material when it is rubbed",
+"charge":"a property of particles: positive or negative",
+"repel":"to push away",
+"attract":"to pull towards",
+"electrostatic force":"the push or pull between charged objects",
+"pole":"one end of a magnet, north or south",
+"magnetic field":"the area around a magnet where it has an effect",
+"field lines":"lines that show the shape and direction of a magnetic field",
+"compass":"a small magnet that points north",
+"electromagnet":"a coil of wire with a current that acts as a magnet",
+"coil":"wire wound round and round in loops",
+"iron core":"a piece of iron in the middle of a coil that makes it stronger",
+"current":"the flow of electric charge",
+"molten":"melted; turned into liquid by heat",
+"outer core":"the liquid iron layer inside the Earth",
+"independent variable":"the variable you change on purpose",
+"dependent variable":"the variable you measure",
+"control variable":"a variable you keep the same to make a fair test",
+"fair test":"a test where only one variable is changed",
+"anomalous result":"a result that does not fit the pattern",
+"mean":"the average: add the results and divide by how many there are",
+"method":"the steps you follow in an experiment",
+"line of best fit":"one smooth line that follows the trend of the points",
+"axis":"the line across (x) or up (y) on a graph",
+"trend":"the general pattern in the data",
+"describe":"say what happens, using numbers from the data",
+"explain":"say why it happens, using science ideas",
+"compare":"give similarities and differences"
+};
+
+/* ================= CORE ================= */
+const VOC={};T.forEach(t=>t.V.forEach(([w,i,v])=>VOC[w.toLowerCase()]={w,i,v,d:DEF[w]||''}));window.__T=T;
+const QB={};T.forEach(t=>t.Q.forEach((q,i)=>{q.id=t.id+i;q.tp=t.id;QB[q.id]=q}));
+const TI=Object.fromEntries(T.map((t,i)=>[t.id,i]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fm=s=>s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(m,a,b)=>{const k=(b||a).toLowerCase(),e=VOC[k];return e?`<span class="v" data-k="${esc(k)}" data-vi="${esc(e.v)}">${a}</span>`:a});
+const hs=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h||1};
+const sh=(a,seed)=>{a=a.slice();let x=seed;for(let i=a.length-1;i>0;i--){x=(x*1103515245+12345)>>>0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const rs=a=>sh(a,(Math.random()*4e9)>>>0);
+const chips=q=>sh(q.s.map(s=>s[2]).concat(q.x||[]),hs(q.id));
+const nm=s=>String(s).toLowerCase().replace(/[₀-₉]/g,d=>String(d.charCodeAt(0)-8320)).replace(/\s+/g,' ').replace(/^the /,'').trim();
+const isR=(q,a)=>{if(a==null||a==='')return false;if(q.t==='m')return a===q.a;if(q.t==='f')return q.a.some(x=>nm(x)===nm(a));const c=chips(q);return q.s.every((s,i)=>a[i]!=null&&c[a[i]]===s[2])};
+const P=t=>t.Q.filter(q=>!q.f);
+
+let S=null;try{S=JSON.parse(localStorage.getItem('pu9sci'))}catch(e){}
+if(!S||!S.cls)S={ans:{},res:{},cls:Array.from({length:12},(_,i)=>({n:'HS '+(i+1),p:0,a:false})),fs:130,q:[],fin:null,cur:''};
+const save=()=>{try{localStorage.setItem('pu9sci',JSON.stringify(S))}catch(e){}};
+let V={p:'home'},sel=null,FB={},KEY=false,cfm=false;
+
+/* ================= SOUND ================= */
+let AC=null;
+const ac=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC};
+const tone=(f,t0,d,type='sine',v=.18,f2)=>{const a=ac();if(!a)return;const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)};
+const noise=(t0,d,v=.15,hp=6000)=>{const a=ac();if(!a)return;const t=a.currentTime+t0,b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.type='highpass';f.frequency.value=hp;g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start(t)};
+const bell=(t0=0,f=1568)=>{tone(f,t0,.35,'triangle',.12);tone(f*1.5,t0+.01,.25,'sine',.05);noise(t0,.08,.06,8000)};
+const SFX={
+click(){bell(0,1760)},
+ok(){const n=[659,659,659,0,659,659,659,0,659,784,523,587,659];n.forEach((f,i)=>f&&tone(f,i*.12,i==12?.5:.14,'square',.07));[0,.48,.96,1.44].forEach(t=>noise(t,.1,.08,7000));bell(1.5,2093)},
+no(){tone(392,0,.28,'sawtooth',.09,370);tone(370,.3,.28,'sawtooth',.09,349);tone(349,.6,.7,'sawtooth',.1,260)},
+drum(){for(let i=0;i<14;i++)noise(i*.06,.05,.12,900);bell(.95,1568);bell(1.05,2093);noise(.95,.5,.1,5000)},
+win(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.13,.3,'triangle',.14));[0,.3,.6,.9].forEach(t=>noise(t,.12,.08,7000));bell(.9,2093)}
+};
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang));if(v)u.voice=v;u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+
+const slug=w=>w.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let AU=null;
+const stopA=()=>{try{if(AU){AU.onended=null;AU.pause()}speechSynthesis.cancel()}catch(e){}};
+const play=(src,text,done)=>{stopA();const a=new Audio(src);AU=a;let fb=false;const fall=()=>{if(fb)return;fb=true;speak(text);done&&setTimeout(done,1500)};a.onerror=fall;a.onended=()=>done&&done();const p=a.play();if(p&&p.catch)p.catch(fall)};
+const playW=w=>play('audio/w/'+slug(w)+'.mp3',w);
+const playList=(ws,i=0)=>{if(i<ws.length)play('audio/w/'+slug(ws[i])+'.mp3',ws[i],()=>setTimeout(()=>playList(ws,i+1),350))};
+/* ================= UI HELPERS ================= */
+const OKL=["Quá đỉnh {n}! 🎄","{n} số một luôn! ⭐","Dữ vậy chòi {n}! 🎁","Quá là vuýp {n}! ✨","Dữ z shaoooo {n}! 🔔","Ho ho ho! {n} giỏi quá! 🎅"];
+const NOL=["Ê ê ê {n}! 🙈","Rồi xong :))) {n} ơi","Huhuhu {n} ơi 😭","Nào nào nào {n}! 🤔","Ê ê nha {n}! ❄️","Rồi xong bó tay {n} :))"];
+const ln=r=>{const a=r?OKL:NOL;return a[Math.floor(Math.random()*a.length)].replace('{n}',S.cur||'Cục Dàng')};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',1800)};
+const applyFs=()=>{document.documentElement.style.fontSize=(16*S.fs/100)+'px';$('#fsv').textContent=S.fs+'%'};
+const setCur=n=>{S.cur=n;$('#curN').textContent='🎯 '+(n||'—');save()};
+const tProg=t=>{const p=P(t);return p.filter(q=>S.res[q.id]===true).length/p.length};
+
+/* ================= RENDER: HOME ================= */
+function home(){
+ const all=T.reduce((s,t)=>s+P(t).length,0),ok=T.reduce((s,t)=>s+P(t).filter(q=>S.res[q.id]===true).length,0);
+ const orn=[[150,95],[125,140],[178,142],[100,185],[150,190],[200,182],[80,232],[128,236],[175,240],[222,230]];
+ const cols=['#e53935','#f2b632','#42a5f5','#ab47bc','#ff7043','#26c6da','#ec407a','#9ccc65','#ffa726','#5c6bc0'];
+ return `<section class="hero"><div><h1>Grade 9 Science<br>End-Term 1 Review</h1>
+ <p>Mở từng hộp quà để ôn từng bài: 📖 vocab có audio → 📝 key notes → 🎯 practice (nhiều bài label!). Ôn xong bài nào, quả châu trên cây sẽ sáng ✨</p>
+ <p><b>${ok}/${all}</b> câu luyện tập đã đúng</p><div class="prog"><i style="width:${all?ok/all*100:0}%"></i></div>
+ <p style="opacity:.8;font-size:.85rem">Lớp của cô Phương Uyên · Ms.Pu ❤️ Chúc các con thi thật tốt!</p></div>
+ <svg class="tree" viewBox="0 0 300 300" aria-label="Christmas tree progress">
+ <ellipse cx="150" cy="288" rx="120" ry="10" fill="#0006"/><rect x="135" y="255" width="30" height="32" fill="#6d4c41"/>
+ <polygon points="150,40 60,160 240,160" fill="#2e7d32"/><polygon points="150,90 40,215 260,215" fill="#1b5e20"/><polygon points="150,140 25,262 275,262" fill="#2e7d32"/>
+ <path d="M90 130Q150 160 205 125M70 195Q150 225 235 185M50 248Q150 270 255 240" stroke="#f2b632" stroke-width="3" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/>
+ <polygon points="150,12 158,32 180,32 162,45 169,66 150,53 131,66 138,45 120,32 142,32" fill="#f2b632" stroke="#fff3" stroke-width="2"/>
+ ${orn.map((o,i)=>{const lit=tProg(T[i])>=.7;return `<circle cx="${o[0]}" cy="${o[1]}" r="11" fill="${lit?cols[i]:'#ffffff30'}" stroke="#fff" stroke-width="2" ${lit?'style="filter:drop-shadow(0 0 8px '+cols[i]+')"':''}/><text x="${o[0]}" y="${o[1]+4}" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">${i+1}</text>`}).join('')}
+ <rect x="50" y="262" width="40" height="28" fill="#c62828"/><rect x="66" y="262" width="8" height="28" fill="#f2b632"/><rect x="210" y="266" width="44" height="24" fill="#1565c0"/><rect x="228" y="266" width="8" height="24" fill="#fff"/></svg></section>
+ <div class="gifts">${T.map((t,i)=>{const p=P(t),d=p.filter(q=>S.res[q.id]===true).length;return `<button class="gift" style="background:linear-gradient(150deg,${t.c},${t.c}cc)" data-a="open" data-i="${i}"><span class="st">${d}/${p.length} ⭐</span><span class="ic">${t.ic}</span><span class="nm">${i+1}. ${t.n}</span><span class="vi">${t.vi}</span></button>`}).join('')}
+ <button class="gift fin" data-a="final"><span class="ic">🎁</span><span class="nm">Final Test — Mixed Review</span><span class="vi">40 câu xáo trộn cả 10 bài · 45 phút · tự làm, nộp bài mới xem đáp án</span></button></div>`;
+}
+
+/* ================= RENDER: QUESTION ================= */
+function fbHTML(q,a,r,mode,ord){
+ const head=mode==='p'?(FB[q.id]=FB[q.id]||ln(r)):(r?'✅ Correct!':'❌ Chưa đúng');
+ let body='';
+ if(!r){
+  if(q.t==='m'){const L='ABCD'[(ord||[0,1,2,3]).indexOf(q.a)];body=`<div>Đáp án đúng: <b>${L}. ${fm(q.o[q.a])}</b></div>`}
+  else if(q.t==='f')body=`<div>Đáp án đúng: <b>${esc(q.a[0])}</b>${a?` (em viết: <s>${esc(a)}</s>)`:''}</div>`;
+  else{const c=chips(q),A=a||[];body='<ul>'+q.s.map((s,i)=>{const v=A[i]!=null?c[A[i]]:'';return v===s[2]?'':`<li>Ô <b>${i+1}</b>: ${v?`em đặt <s>${esc(v)}</s> → `:'(để trống) → '}đúng là <b>${s[2]}</b>. ${s[3]}</li>`}).join('')+'</ul>'}
+ }
+ const plus=mode==='p'&&r&&S.cur?`<button class="btn g" data-a="plus">+1 điểm cho ${esc(S.cur)}</button>`:'';
+ return `<div class="fb ${r?'ok':'no'}"><div class="fbh">${esc(head)} ${plus}</div>${body}<div class="ex">${r?'':'<b>📘 Vì sao?</b><br>'}${fm(q.e)}</div></div>`;
+}
+function qHTML(q,mode,a,num,tot){
+ const done=mode==='r'||(mode==='p'&&S.res[q.id]!=null);
+ let h=`<div class="card qc" id="qc"><div class="qh"><span class="qn">Question ${num}/${tot}</span><span class="tag">${q.t==='l'?'🏷️ Label the diagram':q.t==='f'?'✏️ Fill in':'🔤 Choose A–D'}</span>${mode!=='p'?`<span class="tag" style="background:#e8f5e9">${T[TI[q.tp]].ic} ${T[TI[q.tp]].n}</span>`:''}<span class="sp"></span>
+ <button class="mini" data-a="gl">👀 Show nghĩa</button><button class="mini" data-a="say">🔊 Đọc câu hỏi</button>${mode==='p'?'<button class="mini" data-a="reset">↺ Làm lại</button>':''}</div>
+ <div class="qq">${fm(q.q)}</div>`;
+ if(q.t==='m'){
+  const ord=mode==='p'?[0,1,2,3]:S.fin.ord[q.id];
+  h+='<div class="opts">'+ord.map((oi,k)=>{let c='opt';if(a===oi)c+=' sel';if(done){if(oi===q.a)c+=' ok';else if(a===oi)c+=' no'}return `<button class="${c}" data-a="opt" data-i="${oi}" ${oi===q.a?'data-c="1"':''} ${done?'disabled':''}><b>${'ABCD'[k]}</b><span>${fm(q.o[oi])}</span></button>`}).join('')+'</div>';
+  if(done)h+=fbHTML(q,a,isR(q,a),mode,ord);
+ }else if(q.t==='f'){
+  const r=isR(q,a);
+  h+=`<div class="fill"><input id="fi" value="${esc(a||'')}" ${done?'disabled':''} class="${done?(r?'ok':'no'):''}" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" spellcheck="false">${mode==='p'&&!done?'<button class="btn" data-a="chk">Check ✔</button>':''}</div><div class="keyans">🔑 ${esc(q.a[0])}</div>`;
+  if(done)h+=fbHTML(q,a,r,mode);
+ }else{
+  const c=chips(q),A=a||[];
+  h+=`<div class="lab"><div class="dia"><svg viewBox="0 0 480 300" aria-hidden="true">${D[q.d]}</svg>${q.s.map((s,i)=>{const v=A[i]!=null?c[A[i]]:'';let cl='slot '+(q.w||'');if(v)cl+=' fill';if(done)cl+=v===s[2]?' ok':' no';else if(sel!=null)cl+=' tgt';return `<button class="${cl}" style="left:${(s[0]/4.8).toFixed(2)}%;top:${(s[1]/3).toFixed(2)}%" data-a="slot" data-i="${i}" data-ans="${esc(s[2])}" ${done?'disabled':''}><i>${i+1}</i>${v?esc(v):'…'}</button>`}).join('')}</div>
+  <div class="bank"><span class="lbl">${done?'':'👉 Chạm 1 nhãn, rồi chạm vào ô trên hình. Chạm ô đã điền để gỡ ra.'}</span>${c.map((t,i)=>{const used=A.includes(i);return `<button class="chip${used?' used':''}${sel===i?' on':''}" data-a="chip" data-i="${i}" ${used||done?'disabled':''}>${esc(t)}</button>`}).join('')}${mode==='p'&&!done?'<button class="btn" data-a="chk" style="width:100%">Check ✔</button>':''}</div></div>`;
+  if(done)h+=fbHTML(q,a,isR(q,a),mode);
+ }
+ return h+'</div>';
+}
+
+/* ================= RENDER: TOPIC ================= */
+function topic(){
+ const t=T[V.t],p=P(t);
+ let h=`<div class="thead"><button class="btn w" data-a="home">🎄 Back</button><span style="font-size:2.2rem">${t.ic}</span><div><h2>${V.t+1}. ${t.n}</h2><div>${t.vi}</div></div></div>
+ <div class="tabs">${[['v','📖 Vocab'],['n','📝 Key notes'],['p','🎯 Practice']].map(x=>`<button class="tab${V.tab===x[0]?' on':''}" data-a="tab" data-t="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+ if(V.tab==='v'){
+  h+=`<div class="card"><div class="vtools"><button class="btn y" data-a="sayall">🔊 Nghe tất cả</button><button class="btn w" data-a="hidev">🙈 Ẩn / hiện nghĩa (tự kiểm tra)</button><button class="btn" data-a="tab" data-t="n">Tiếp: Key notes ▶</button></div>
+  <div class="vgrid${V.hide?' hide':''}">${t.V.map(([w,i,v])=>`<div class="vc" data-a="vc"><button class="mini say" data-a="sayw" data-w="${esc(w)}" aria-label="Listen">🔊</button><div class="w"><span class="v" data-k="${esc(w.toLowerCase())}" data-vi="${esc(v)}">${w}</span></div><div class="ip">${i}</div><div class="me">${v}</div><div class="df">${esc(DEF[w]||'')}</div></div>`).join('')}</div></div>`;
+ }else if(V.tab==='n'){
+  h+=`<div class="card notes">${fm(t.N)}<p style="margin-top:1rem"><button class="btn" data-a="tab" data-t="p">🎯 Luyện tập ngay ▶</button></p></div>`;
+ }else{
+  if(V.qi>=p.length){const d=p.filter(q=>S.res[q.id]===true).length;h+=`<div class="card done"><div class="big">🎉 Hoàn thành bài ${V.t+1}!</div><p style="font-size:1.4rem;font-weight:900">${d}/${p.length} câu đúng ngay lần đầu</p><p>${d/p.length>=.7?'Quả châu số '+(V.t+1)+' trên cây thông đã sáng rồi! ✨':'Làm lại các câu đỏ để thắp sáng quả châu nhé! 💪'}</p><div class="nav" style="justify-content:center"><button class="btn w" data-a="nav" data-i="0">↺ Xem lại từ đầu</button>${V.t<9?`<button class="btn" data-a="open" data-i="${V.t+1}">Bài tiếp theo ▶</button>`:`<button class="btn y" data-a="final">🎁 Làm Final Test</button>`}</div></div>`}
+  else h+=qHTML(p[V.qi],'p',S.ans[p[V.qi].id],V.qi+1,p.length);
+  h+=`<div class="nav"><button class="btn w" data-a="nav" data-i="${Math.max(0,V.qi-1)}">◀</button><div class="dots">${p.map((q,i)=>`<button class="dot ${S.res[q.id]===true?'g':S.res[q.id]===false?'r':''} ${i===V.qi?'cu':''}" data-a="nav" data-i="${i}">${i+1}</button>`).join('')}<button class="dot ${V.qi>=p.length?'cu':''}" data-a="nav" data-i="${p.length}">🏁</button></div><button class="btn" data-a="nav" data-i="${Math.min(p.length,V.qi+1)}">▶</button></div>`;
+ }
+ return h;
+}
+
+/* ================= RENDER: FINAL ================= */
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+function newFinal(){
+ let ids=[];
+ T.forEach(t=>{const L=t.Q.filter(q=>q.t==='l'),N=t.Q.filter(q=>q.t!=='l');ids.push(rs(L)[0].id);ids.push(...rs(N).slice(0,3).map(q=>q.id))});
+ ids=rs(ids);const ord={};ids.forEach(id=>{if(QB[id].t==='m')ord[id]=rs([0,1,2,3])});
+ S.fin={ids,ord,ans:{},i:0,left:45*60,run:true,done:false};save();
+}
+function final(){
+ const F=S.fin;
+ if(!F)return `<div class="card done"><div class="big">🎁 Final Test</div><p style="font-size:1.15rem"><b>40 câu</b> xáo trộn từ cả 10 bài (10 câu label + 30 câu trắc nghiệm / điền từ) · <b>45 phút</b>.</p><p>Làm hết rồi bấm <b>Nộp bài</b> mới xem điểm và giải thích từng câu sai. Bài làm được lưu tự động.</p><p><button class="btn y" data-a="fstart" style="font-size:1.3rem">🎄 Bắt đầu làm bài</button></p><p><button class="btn w" data-a="home">◀ Về cây thông</button></p></div>`;
+ if(F.done&&V.rv==null){
+  const rr=F.ids.map(id=>isR(QB[id],F.ans[id])),sc=rr.filter(Boolean).length,pct=Math.round(sc/40*100);
+  const per=T.map(t=>{const ii=F.ids.map((id,k)=>[id,k]).filter(x=>QB[x[0]].tp===t.id);return [t,ii.filter(x=>rr[x[1]]).length,ii.length]});
+  return `<div class="card"><div class="done"><div class="big">${pct>=80?'🌟 Xuất sắc!':pct>=50?'🎄 Khá lắm!':'💪 Cố lên nào!'}</div><p style="font-size:2.4rem;font-weight:900;margin:.2rem;color:var(--berry)">${sc}/40 · ${(sc/4).toFixed(1)} điểm</p></div>
+  <h3 style="color:var(--berry)">Kết quả từng bài — bài nào thấp thì mở hộp quà ôn lại nhé</h3><div class="res">${per.map(([t,a,b])=>`<div><div class="rrow"><span>${t.ic} ${t.n}</span><span>${a}/${b}</span></div><div class="rbar"><i style="width:${a/b*100}%;background:${a/b>=.75?'var(--ok)':a/b>=.5?'var(--gold)':'var(--no)'}"></i></div></div>`).join('')}</div>
+  <h3 style="color:var(--berry)">Xem lại từng câu (bấm để xem giải thích)</h3><div class="rlist">${F.ids.map((id,k)=>`<button class="rq ${rr[k]?'g':'r'}" data-a="rv" data-i="${k}">${k+1} ${rr[k]?'✓':'✗'}</button>`).join('')}</div>
+  <div class="nav"><button class="btn w" data-a="home">◀ Về cây thông</button><button class="btn y" data-a="fnew">🎲 Làm đề mới (xáo lại)</button></div></div>`;
+ }
+ const i=F.done?V.rv:F.i,id=F.ids[i],q=QB[id],answered=F.ids.filter(x=>{const a=F.ans[x];return a!=null&&a!==''&&!(Array.isArray(a)&&!a.some(v=>v!=null))}).length;
+ let h=`<div class="fhead"><h2 class="xmas" style="margin:0;color:var(--gold);font-size:2.2rem">🎁 Final Test</h2>${F.done?`<button class="btn w" data-a="rvback">◀ Về bảng kết quả</button>`:`<span style="font-weight:800">Đã làm ${answered}/40</span><div class="timer${F.left<300?' low':''}">⏱ <span id="tm">${fmt(F.left)}</span><button class="mini" data-a="tpause">${F.run?'⏸':'▶'}</button></div>`}</div>`;
+ h+=qHTML(q,F.done?'r':'f',F.ans[id],i+1,40);
+ if(!F.done)h+=`<div class="nav"><button class="btn w" data-a="fnav" data-i="${Math.max(0,i-1)}">◀</button><div class="dots">${F.ids.map((x,k)=>{const a=F.ans[x],d=a!=null&&a!==''&&!(Array.isArray(a)&&!a.some(v=>v!=null));return `<button class="dot ${d?'y':''} ${k===i?'cu':''}" data-a="fnav" data-i="${k}">${k+1}</button>`}).join('')}</div><button class="btn" data-a="fnav" data-i="${Math.min(39,i+1)}">▶</button></div>
+ <div class="nav" style="justify-content:center"><button class="btn y" data-a="fsub" style="font-size:1.2rem">${cfm?'Chắc chắn nộp bài? Bấm lần nữa ✔':'📮 Nộp bài'}</button></div>`;
+ else h+=`<div class="nav"><button class="btn w" data-a="rv" data-i="${Math.max(0,i-1)}">◀ Câu trước</button><button class="btn" data-a="rv" data-i="${Math.min(39,i+1)}">Câu sau ▶</button></div>`;
+ return h;
+}
+
+/* ================= DRAWER ================= */
+function drawer(){
+ $('#drawer').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2>🏆 Lớp & điểm</h2><button class="btn w" data-a="drawer">✕</button></div>
+ <p style="font-size:.8rem;color:var(--mut);margin:.2rem 0 .5rem">Chạm tên để gọi trực tiếp · 🚫 = vắng (không bị gọi ngẫu nhiên)</p>
+ ${S.cls.map((s,i)=>`<div class="srow${s.a?' ab':''}"><button class="n" data-a="callone" data-i="${i}">${esc(s.n)}</button><span class="p">${s.p}</span><button class="sb mn" data-a="pt" data-i="${i}" data-d="-1">−1</button><button class="sb pl" data-a="pt" data-i="${i}" data-d="1">+1</button><button class="sb" data-a="abs" data-i="${i}" title="Vắng">🚫</button><button class="sb" data-a="del" data-i="${i}" title="Xoá">✕</button></div>`).join('')}
+ <div class="add"><input id="newN" placeholder="Thêm học sinh mới…"><button class="btn g" data-a="addn">+</button></div>
+ <details><summary style="font-weight:800;cursor:pointer">✏️ Sửa cả danh sách (mỗi dòng 1 tên)</summary><textarea id="bulk">${esc(S.cls.map(s=>s.n).join('\n'))}</textarea><button class="btn" data-a="bulk">Lưu danh sách</button></details>
+ <p><button class="btn w" data-a="rstp">${cfm==='p'?'Bấm lần nữa để xoá hết điểm':'↺ Xoá điểm cả lớp'}</button></p>
+ <p><button class="btn w" data-a="rsta">${cfm==='a'?'Bấm lần nữa: xoá toàn bộ bài làm':'🧹 Xoá bài làm (làm lại từ đầu)'}</button></p>`;
+}
+
+/* ================= MAIN RENDER ================= */
+function render(keep){
+ const m=$('#main');m.innerHTML=V.p==='home'?home():V.p==='topic'?topic():final();
+ document.body.classList.toggle('key',KEY);$('#keyB').classList.toggle('on',KEY);
+ if(!keep)window.scrollTo({top:0});
+}
+
+/* ================= NAME PICK ================= */
+function pick(name){
+ const pres=S.cls.filter(s=>!s.a).map(s=>s.n);
+ if(!name){if(!pres.length){toast('Chưa có học sinh nào có mặt!');return}
+  S.q=(S.q||[]).filter(n=>pres.includes(n));if(!S.q.length){S.q=rs(pres);if(S.q.length>1&&S.q[0]===S.cur)S.q.push(S.q.shift())}name=S.q.shift()}
+ const d=$('#drop'),intro=['🎅 Ông già Noel chọn…','🔔 Leng keng! Tới lượt…','🎁 Món quà hôm nay là…','❄️ Bông tuyết rơi trúng…'];
+ d.innerHTML=`<div><div class="sub">${intro[Math.floor(Math.random()*4)]}</div><div class="nm ${Math.random()<.5?'fall':'popin'}">${esc(name)}</div><div class="sub" style="opacity:.7;font-size:1rem">(chạm để đóng)</div></div>`+Array.from({length:24},()=>`<span class="conf" style="left:${Math.random()*100}%;animation-delay:${Math.random()*.8}s">${['❄️','⭐','🎁','🔔','🎄'][Math.floor(Math.random()*5)]}</span>`).join('');
+ d.classList.add('show');SFX.drum();setCur(name);save();
+}
+
+/* ================= EVENTS ================= */
+function cur(){if(V.p==='topic'&&V.tab==='p'){const p=P(T[V.t]);if(V.qi<p.length)return{q:p[V.qi],m:'p',st:S.ans}}if(V.p==='final'&&S.fin){const F=S.fin,i=F.done?V.rv:F.i;if(i!=null)return{q:QB[F.ids[i]],m:F.done?'r':'f',st:F.ans}}return null}
+function grade(q,st){const r=isR(q,st[q.id]);S.res[q.id]=r;if(r){SFX.ok();const n=S.cur&&S.cls.find(s=>s.n===S.cur)}else SFX.no();save();render(true);const fb=document.querySelector('.fb');if(fb)fb.scrollIntoView({behavior:'smooth',block:'nearest'})}
+document.addEventListener('click',e=>{
+ const vs=e.target.closest('.v');
+ if(vs&&!e.target.closest('.opt')){const k=VOC[vs.dataset.k];if(k){const p=$('#pop'),r=vs.getBoundingClientRect();p.innerHTML=`<div class="w">${esc(k.w)} <button class="mini" data-a="sayw" data-w="${esc(k.w)}">🔊</button></div><div class="ip">${esc(k.i)}</div><div style="font-weight:800">${esc(k.v)}</div><div style="font-style:italic;color:#1d2b26;margin-top:.2rem">📘 ${esc(k.d)}</div>`;p.classList.add('show');p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.left))+'px';p.style.top=(r.bottom+8+p.offsetHeight>innerHeight?r.top-p.offsetHeight-8:r.bottom+8)+'px';playW(k.w);return}}
+ if(!e.target.closest('#pop'))$('#pop').classList.remove('show');
+ if(e.target.closest('#drop')){$('#drop').classList.remove('show');return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,c=cur();
+ if(a!=='fsub'&&a!=='rstp'&&a!=='rsta'&&cfm){cfm=false}
+ switch(a){
+ case'home':V={p:'home'};$('#drawer').classList.remove('open');render();break;
+ case'open':V={p:'topic',t:i,tab:'v',qi:0};SFX.click();render();break;
+ case'tab':V.tab=b.dataset.t;sel=null;render();break;
+ case'final':V={p:'final'};render();break;
+ case'nav':V.qi=i;sel=null;render(true);$('#main').scrollIntoView({block:'start'});break;
+ case'sayw':playW(b.dataset.w);break;
+ case'sayall':playList(T[V.t].V.map(v=>v[0]));break;
+ case'hidev':V.hide=!V.hide;render(true);break;
+ case'vc':if(V.hide)b.classList.toggle('sh');break;
+ case'gl':$('#qc').classList.toggle('gl');b.classList.toggle('on');break;
+ case'say':if(c){const tmp=document.createElement('div');tmp.innerHTML=fm(c.q.q)+(c.q.t==='m'?'. '+c.q.o.map((o,k)=>'ABCD'[k]+': '+o).join('. '):'');play('audio/q/'+c.q.id+'.mp3',tmp.textContent.replace(/_{3,}/g,'blank'))}break;
+ case'reset':if(c){delete S.ans[c.q.id];delete S.res[c.q.id];delete FB[c.q.id];sel=null;save();render(true)}break;
+ case'opt':if(!c||c.m==='r'||(c.m==='p'&&S.res[c.q.id]!=null))break;c.st[c.q.id]=i;if(c.m==='p')grade(c.q,c.st);else{SFX.click();save();render(true)}break;
+ case'chip':if(!c)break;sel=sel===i?null:i;SFX.click();render(true);break;
+ case'slot':{if(!c||c.m==='r'||(c.m==='p'&&S.res[c.q.id]!=null))break;const A=c.st[c.q.id]=c.st[c.q.id]||Array(c.q.s.length).fill(null);if(sel!=null){const j=A.indexOf(sel);if(j>-1)A[j]=null;A[i]=sel;sel=null;bell(0,1318)}else if(A[i]!=null){A[i]=null;bell(0,880)}save();render(true)}break;
+ case'chk':if(!c)break;if(c.q.t==='f'){c.st[c.q.id]=$('#fi').value.trim();if(!c.st[c.q.id]){toast('Nhập đáp án trước nhé!');break}}else if(!c.st[c.q.id]){toast('Gắn nhãn vào hình trước nhé!');break}grade(c.q,c.st);break;
+ case'plus':{const s=S.cls.find(s=>s.n===S.cur);if(s){s.p++;save();bell(0,2093);toast('+1 ⭐ '+s.n+' = '+s.p+' điểm');drawer()}}break;
+ case'pick':pick();break;
+ case'drawer':drawer();$('#drawer').classList.toggle('open');break;
+ case'callone':pick(S.cls[i].n);break;
+ case'pt':S.cls[i].p+=+b.dataset.d;save();if(+b.dataset.d>0)bell(0,2093);drawer();break;
+ case'abs':S.cls[i].a=!S.cls[i].a;save();drawer();break;
+ case'del':S.cls.splice(i,1);save();drawer();break;
+ case'addn':{const v=$('#newN').value.trim();if(v){S.cls.push({n:v,p:0,a:false});save();drawer()}}break;
+ case'bulk':{const ns=$('#bulk').value.split('\n').map(s=>s.trim()).filter(Boolean);S.cls=ns.map(n=>S.cls.find(s=>s.n===n)||{n,p:0,a:false});S.q=[];save();drawer();toast('Đã lưu danh sách lớp ✔')}break;
+ case'rstp':if(cfm==='p'){S.cls.forEach(s=>s.p=0);cfm=false;save()}else cfm='p';drawer();break;
+ case'rsta':if(cfm==='a'){S.ans={};S.res={};S.fin=null;FB={};cfm=false;save();render()}else cfm='a';drawer();break;
+ case'key':KEY=!KEY;render(true);break;
+ case'fs+':S.fs=Math.min(210,S.fs+10);applyFs();save();break;
+ case'fs-':S.fs=Math.max(80,S.fs-10);applyFs();save();break;
+ case'fstart':newFinal();V={p:'final'};SFX.win();render();break;
+ case'fnew':newFinal();V={p:'final'};render();break;
+ case'fnav':S.fin.i=i;sel=null;save();render(true);break;
+ case'tpause':S.fin.run=!S.fin.run;save();render(true);break;
+ case'fsub':if(!cfm){cfm=true;render(true);break}cfm=false;submit();break;
+ case'rv':V.rv=i;render();break;
+ case'rvback':V.rv=null;render();break;
+ }
+});
+document.addEventListener('input',e=>{if(e.target.id==='fi'){const c=cur();if(c&&c.m==='f'){c.st[c.q.id]=e.target.value.trim();save()}}});
+document.addEventListener('keydown',e=>{if(e.target.id==='fi'&&e.key==='Enter'){const b=document.querySelector('[data-a="chk"]');if(b)b.click()}});
+function submit(){S.fin.done=true;S.fin.run=false;V.rv=null;save();SFX.win();render()}
+setInterval(()=>{const F=S.fin;if(!F||F.done||!F.run||V.p!=='final')return;F.left=Math.max(0,F.left-1);const t=$('#tm');if(t){t.textContent=fmt(F.left);t.parentNode.classList.toggle('low',F.left<300)}if(F.left%10===0)save();if(F.left===0){toast('⏰ Hết giờ! Tự động nộp bài');submit()}},1000);
+
+/* ================= INIT ================= */
+$('#snow').innerHTML=Array.from({length:36},()=>`<i style="left:${Math.random()*100}%;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*15}s;transform:scale(${.4+Math.random()})"></i>`).join('');
+$('#lights').innerHTML='<b></b>'.repeat(28);
+applyFs();setCur(S.cur||'');render();
+try{speechSynthesis.getVoices()}catch(e){}
+}
+</script>
+</body>
+</html>

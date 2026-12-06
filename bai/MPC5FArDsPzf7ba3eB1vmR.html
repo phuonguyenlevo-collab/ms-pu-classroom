@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test 40 phút – Percentage Change (An Tường)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--o:#e8590c;--ink:#33251c;--line:#f1c9a5}*{box-sizing:border-box}html{font-size:18px}
+body{margin:0;background:#fff3e8;color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#ff922b,#ffc078);padding:14px 16px}h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.25;margin:.2em 0 .5em}h1{font-size:1.6rem}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--line);padding:8px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;max-width:900px;margin:auto;align-items:center}
+main{max-width:900px;margin:auto;padding:14px 12px 60px}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;overflow-x:auto}
+button{font:800 1rem Nunito,sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;cursor:pointer}
+button.on{background:var(--o);border-color:var(--o);color:#fff}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #1c7ed6}
+input[type=text]{font:700 1.15rem Nunito;padding:10px;border:2.5px solid var(--line);border-radius:12px;width:200px;max-width:100%}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.tip{background:#fff9db;border-left:6px solid #f59f00;border-radius:8px;padding:8px 12px;margin:10px 0}
+.ok{border-color:#2b8a3e;background:#ebfbee}.no{border-color:#e03131;background:#fff5f5}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#ffe8cc}
+.t{display:inline-block;border-radius:8px;padding:2px 10px;font-weight:800;color:#fff}
+.sol{background:#f8f9fa;border-radius:10px;padding:8px 12px;margin:8px 0}
+mark{background:#ffe066;font-weight:800;border-radius:4px;padding:0 3px}
+#time{font:800 1.35rem 'Baloo 2';margin-left:auto}
+</style></head><body>
+<header><h1>📝 PERCENTAGE CHANGE – Test tổng hợp 40 phút</h1><div>Maths Grade 8 · Học sinh: <b>An Tường</b></div></header>
+<div class="bar"><div class="row" id="nav"><button data-v="theory">📚 Lý thuyết</button><button data-v="test">✍️ Làm test</button><button data-v="key">🔑 Đáp án (GV)</button><button id="zm">🔍</button><span id="time"></span></div></div>
+<main id="m"></main>
+<script>
+const $=s=>document.querySelector(s);
+const el=h=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild};
+const TY={A:['A · Tìm % thay đổi','#1c7ed6'],B:['B · Tìm số mới (TĂNG)','#2b8a3e'],C:['C · Tìm số mới (GIẢM)','#c92a2a'],D:['D · Tìm số GỐC','#7048e8']};
+const tag=k=>`<span class="t" style="background:${TY[k][1]}">${TY[k][0]}</span>`;
+
+const EX=[
+['A','A shirt cost £40. Now it costs £50. <mark>Find the percentage change</mark>.','Có 2 số tiền, hỏi %.',['Original = 40, New = 50','Change = 50 − 40 = +10','10 ÷ 40 × 100 = 25','Dương → <b>25% increase</b>']],
+['A','A bike cost $80. Now it costs $60. <mark>Find the percentage change</mark>.','Có 2 số tiền, hỏi %.',['Original = 80, New = 60','Change = 60 − 80 = −20','−20 ÷ 80 × 100 = −25','Âm → <b>25% decrease</b>']],
+['B','A ticket costs $40. It is <mark>increased by</mark> 10%. Find the <mark>new</mark> price.','Biết giá cũ + %, hỏi giá mới.',['Multiplier = (100 + 10) ÷ 100 = 1.1','New = 40 × 1.1 = <b>$44</b>','Cách unitary: 1% = 0.4 → 10% = 4 → 40 + 4 = 44']],
+['C','A ticket costs $40. It is <mark>reduced by</mark> 10%. Find the <mark>new</mark> price.','Biết giá cũ + %, hỏi giá mới.',['Multiplier = (100 − 10) ÷ 100 = 0.9','New = 40 × 0.9 = <b>$36</b>','Cách unitary: 1% = 0.4 → 10% = 4 → 40 − 4 = 36']],
+['D','A jacket was reduced by 15% <mark>to</mark> £76.50. Find the <mark>original</mark> price.','Số tiền đề cho là giá SAU khi đổi.',['Multiplier = 0.85','Original × 0.85 = 76.50','Original = 76.50 ÷ 0.85 = <b>£90</b>']],
+['D','A bike’s price increased by 50% <mark>to</mark> $1,095. Find the <mark>original</mark> value.','Số tiền đề cho là giá SAU khi đổi.',['Multiplier = 1.5','Original = 1,095 ÷ 1.5 = <b>$730</b>']]];
+
+/* test data */
+const P1=[['A coat was £60. It is now £45. What is the percentage change?','A'],['A phone costs $300. Its price goes up by 8%. What is the new price?','B'],['After a 20% increase, a ticket costs £36. What was the price before?','D'],['A $90 bag is reduced by 30%. How much is it now?','C'],['There were 50 students. Now there are 62. Find the percentage change.','A'],['A TV was reduced by 25% to $450. What was the original price?','D'],['A salary of £500 rises by 4%. Find the new salary.','B'],['A town of 2,000 people falls by 15%. Find the new population.','C']];
+const P2=[['12% increase',1.12],['7% decrease',.93],['3.5% increase',1.035],['40% decrease',.6],['100% increase',2],['2.5% decrease',.975],['9% increase',1.09],['65% decrease',.35],['0.5% increase',1.005],['8% decrease',.92],['150% increase',2.5],['17.5% decrease',.825]];
+const P3=[
+['A','A game cost £25. Now it costs £31. Find the percentage change.',24,'%',['Original = 25, New = 31','(31 − 25) ÷ 25 × 100 = 24','24% increase']],
+['A','A tree had 120 apples. Now it has 90. Find the percentage change. (giảm → ghi dấu −)',-25,'%',['(90 − 120) ÷ 120 × 100 = −25','25% decrease']],
+['B','A laptop costs $600. The price is increased by 15%. Find the new price.',690,'$',['Multiplier = 1.15','600 × 1.15 = 690']],
+['B','A club has 80 members. The number goes up by 35%. Find the new number.',108,'',['Multiplier = 1.35','80 × 1.35 = 108']],
+['C','A £75 pair of shoes is reduced by 20%. Find the new price.',60,'£',['Multiplier = 0.8','75 × 0.8 = 60']],
+['C','A car worth $12,000 loses 12% of its value. Find its new value.',10560,'$',['Multiplier = 0.88','12,000 × 0.88 = 10,560']],
+['D','A watch was increased by 25% to £150. Find the original price.',120,'£',['Multiplier = 1.25','150 ÷ 1.25 = 120']],
+['D','A dress was reduced by 40% to $54. Find the original price.',90,'$',['Multiplier = 0.6','54 ÷ 0.6 = 90']],
+['D','A business increased in value by 10% to £489,500. What was it worth before?',445000,'£',['Multiplier = 1.1','489,500 ÷ 1.1 = 445,000']],
+['D','After a 5% decrease, a school has 760 students. How many were there before?',800,'students',['Multiplier = 0.95','760 ÷ 0.95 = 800']],
+['A','A bus fare was $2.50. It is now $3. Find the percentage change.',20,'%',['(3 − 2.50) ÷ 2.50 × 100 = 20','20% increase']],
+['A','A class had 32 books. Now it has 28. Find the percentage change. (giảm → ghi dấu −)',-12.5,'%',['(28 − 32) ÷ 32 × 100 = −12.5','12.5% decrease']],
+['A','The price of a game falls from £48 to £36. Find the percentage change. (giảm → ghi dấu −)',-25,'%',['(36 − 48) ÷ 48 × 100 = −25','25% decrease']],
+['B','A man earns $850. His pay rises by 6%. Find his new pay.',901,'$',['Multiplier = 1.06','850 × 1.06 = 901']],
+['B','A village has 3,400 people. The population increases by 2.5%. Find the new population.',3485,'people',['Multiplier = 1.025','3,400 × 1.025 = 3,485']],
+['C','A $240 table is reduced by 35%. Find the sale price.',156,'$',['Multiplier = 0.65','240 × 0.65 = 156']],
+['C','A tank holds 500 litres of water. It loses 18%. How much water is left?',410,'litres',['Multiplier = 0.82','500 × 0.82 = 410']],
+['D','A ticket price went up by 8% to £27. Find the original price.',25,'£',['Multiplier = 1.08','27 ÷ 1.08 = 25']],
+['D','In a sale, everything is reduced by 30%. A coat now costs £63. What did it cost before?',90,'£',['Multiplier = 0.7','63 ÷ 0.7 = 90']],
+['D','A plant grew by 60% and is now 40 cm tall. How tall was it before?',25,'cm',['Multiplier = 1.6','40 ÷ 1.6 = 25']]];
+/* mix the types so each question must be read */
+const ORDER=[0,6,12,4,18,2,13,10,15,7,1,17,5,14,8,3,11,19,9,16];
+P3.splice(0,P3.length,...ORDER.map(i=>P3[i]));
+/* step by step: type, question, step label, step answer, unit, final answer */
+const P5=[
+['C','A £360 bike is reduced by 45%. Find the new price.','Multiplier',0.55,'£',198],
+['A','A shop sold 80 cakes on Monday and 108 on Tuesday. Find the percentage change.','New − original',28,'%',35],
+['D','A phone was reduced by 12% to $308. Find the original price.','Multiplier',0.88,'$',350],
+['B','A £1,200 computer goes up in price by 7.5%. Find the new price.','Multiplier',1.075,'£',1290],
+['D','A club’s members increased by 15% to 276. How many members were there before?','Multiplier',1.15,'members',240],
+['A','A house price changed from $200,000 to $170,000. Find the percentage change. (giảm → ghi dấu −)','New − original',-30000,'$ → %',-15]];
+const P4=[
+['“£50 → £65. Change = 15 ÷ 65 × 100.” Lỗi sai là gì?',['Phải chia cho 50 (original)','Phải chia cho 15','Không được nhân 100'],'15 ÷ 50 × 100 = 30% increase. Luôn chia cho số ban đầu.'],
+['“Price after 20% decrease is $80. Original = 80 × 1.2 = $96.” Sửa thế nào?',['80 ÷ 0.8 = $100','80 × 0.8 = $64','80 ÷ 1.2'],'Tìm số gốc: lấy số mới CHIA multiplier (0.8).'],
+['“5% increase → multiplier 1.5.” Đúng phải là?',['1.05','0.95','0.5'],'105 ÷ 100 = 1.05. 1.5 là tăng 50%.'],
+['“£100 tăng 10% rồi giảm 10% thì vẫn là £100.” Kết quả đúng?',['£99','£100','£101'],'100 × 1.1 = 110; 110 × 0.9 = 99.']];
+/* points: total 40 */
+const MAX=P1.length+P2.length+P3.length*2+P4.length+P5.length*3;
+const N2=P1.length+1,N3=N2+P2.length,N4=N3+P3.length,N5=N4+P4.length;
+const DUR=40*60*1000,KEY='pctest40v2';
+let S={start:0,end:0,a:{}},view='theory';
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let ac;function beep(f){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.07;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.12)}catch(e){}}
+const num=(s,a)=>{s=String(s||'').replace(/[£$%\s]|[a-z]+$/gi,'').replace('−','-');if(Math.abs(a)>=1000)s=s.replace(/[,.](?=\d{3}(\D|$))/g,'');else s=s.replace(',','.');return /^-?\d*\.?\d+$/.test(s)?Number(s):NaN};
+const same=(s,a)=>Math.abs(num(s,a)-a)<1e-9;
+const running=()=>S.start&&!S.end;
+/* shuffle-free fixed option order so reload keeps layout */
+const P4o=P4.map((q,i)=>{const o=[...q[1]];const r=(i+1)%o.length;return o.slice(r).concat(o.slice(0,r))});
+
+function theory(m){m.append(el(`<div class="card"><h2>🧭 Hỏi 2 câu để nhận dạng</h2><div class="tip"><b>Câu 1:</b> Đề hỏi <b>%</b>? → ${tag('A')}<br><b>Câu 2:</b> Nếu đề đã cho %, số tiền đề cho là <b>TRƯỚC</b> hay <b>SAU</b> khi đổi?<br>• TRƯỚC, tăng → ${tag('B')}<br>• TRƯỚC, giảm → ${tag('C')}<br>• SAU (hỏi số ban đầu) → ${tag('D')}</div>
+<table><tr><th>Dạng</th><th>Từ khóa</th><th>Công thức</th></tr>
+<tr><td>${tag('A')}</td><td>percentage change; from … to …</td><td>(new − original) ÷ original × 100</td></tr>
+<tr><td>${tag('B')}</td><td><mark>increased by</mark>, goes up, rises + <b>new</b></td><td>original × (100 + %) ÷ 100</td></tr>
+<tr><td>${tag('C')}</td><td><mark>reduced by</mark>, decreased, loses, falls + <b>new</b></td><td>original × (100 − %) ÷ 100</td></tr>
+<tr><td>${tag('D')}</td><td><b>original</b>, <b>before</b>, “by …% <mark>to</mark> …”, “after …%”</td><td>new ÷ multiplier</td></tr></table></div>`));
+m.append(el(`<div class="card"><h2>📖 Từ vựng cần nhớ</h2><table>${[['original','ban đầu, gốc'],['new','mới'],['increase / rise / go up','tăng'],['decrease / reduce / fall','giảm'],['lose','mất, giảm đi'],['by 10%','(thay đổi) một lượng 10%'],['to £90','thành £90'],['before / after','trước / sau'],['value / worth','giá trị / đáng giá'],['multiplier','hệ số nhân'],['population','dân số'],['salary','lương'],['member','thành viên']].map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table><div class="tip">⚠️ <b>by</b> 20 = thay đổi 20. <b>to</b> 20 = kết quả cuối là 20.</div></div>`));
+m.append(el('<h2>✅ Bài giải mẫu</h2>'));
+EX.forEach(([k,q,why,steps],i)=>m.append(el(`<div class="card">${tag(k)}<p><b>Ví dụ ${i+1}.</b> ${q}</p><p>🔎 Nhận dạng: ${why}</p><details><summary><b>👀 Xem lời giải (tự làm trước!)</b></summary><div class="sol">${steps.join('<br>')}</div></details></div>`)));
+const b=el('<button class="on" style="width:100%">Đã ôn xong → sang phần Test ➡️</button>');b.onclick=()=>go('test');m.append(b)}
+
+const choice=(id,opts,labels)=>`<div class="opts" data-id="${id}">${opts.map((o,i)=>`<button type="button" data-val="${i}" class="${S.a[id]===o?'on':''}">${labels?labels[i]:o}</button>`).join('')}</div>`;
+const input=(id,label)=>`<input type="text" inputmode="decimal" autocomplete="off" data-id="${id}" aria-label="${label}">`;
+const OPT={};
+function blanks(){const ids=[...P1.map((_,i)=>'a'+i),...P2.map((_,i)=>'b'+i),...P3.flatMap((_,i)=>['t'+i,'c'+i]),...P4.map((_,i)=>'d'+i),...P5.flatMap((_,i)=>['e'+i,'f'+i,'g'+i])];return ids.filter(k=>!S.a[k]).length}
+
+function test(m){if(S.end)return result(m);
+if(!S.start){m.append(el(`<div class="card"><h2>⏱️ Luật làm bài</h2><p>• 40 phút, ${MAX} điểm.<br>• Khi bấm Bắt đầu, phần Lý thuyết và Đáp án bị <b>khóa</b> đến khi nộp.<br>• Không báo đúng/sai trong lúc làm.<br>• Hết giờ bài tự nộp.</p><div class="tip">🐢 Làm xong sớm thì <b>dò lại từng câu</b>, nộp sớm không được cộng điểm. Mỗi câu: <b>gạch chân từ khóa → chọn dạng → tính → kiểm tra lại</b>. Có giấy nháp và máy tính nếu cô cho phép.</div><button class="on" id="st">▶️ Bắt đầu tính giờ</button></div>`));$('#st').onclick=()=>{S.start=Date.now();save();go('test')};return}
+const sec=(t,d)=>{const c=el(`<div class="card"><h2>${t}</h2><p>${d}</p></div>`);m.append(c);return c};
+let c=sec('Part 1 · Nhận dạng (8đ)','Chỉ chọn dạng, KHÔNG cần tính. A: tìm % · B: số mới khi tăng · C: số mới khi giảm · D: số gốc.');
+P1.forEach((q,i)=>c.append(el(`<div><p><b>${i+1}.</b> ${q[0]}</p>${choice('a'+i,['A','B','C','D'])}</div>`)));
+c=sec('Part 2 · Multiplier (12đ)','Viết hệ số nhân (dùng dấu chấm, ví dụ 1.2).');
+P2.forEach((q,i)=>c.append(el(`<div><p><b>${i+N2}.</b> ${q[0]} → ${input('b'+i,'multiplier câu '+(i+N2))}</p></div>`)));
+c=sec('Part 3 · Giải toán – các dạng trộn lẫn (40đ)','Mỗi câu 2 điểm: 1đ chọn đúng dạng + 1đ đáp số đúng.');
+P3.forEach((q,i)=>c.append(el(`<div style="margin-bottom:22px"><p><b>${i+N3}.</b> ${q[1]}</p>Dạng: ${choice('t'+i,['A','B','C','D'])}<p>Đáp số: ${input('c'+i,'đáp số câu '+(i+N3))} ${q[3]}</p></div>`)));
+c=sec('Part 4 · Bắt lỗi sai (4đ)','Đọc thật chậm.');
+P4.forEach((q,i)=>c.append(el(`<div><p><b>${i+N4}.</b> ${q[0]}</p>${choice('d'+i,P4o[i])}</div>`)));
+c=sec('Part 5 · Giải từng bước (18đ)','Mỗi câu 3 điểm: dạng + bước trung gian + đáp số. Không được nhảy bước.');
+P5.forEach((q,i)=>c.append(el(`<div style="margin-bottom:22px"><p><b>${i+N5}.</b> ${q[1]}</p>Dạng: ${choice('e'+i,['A','B','C','D'])}<p>${q[2]}: ${input('f'+i,'bước trung gian câu '+(i+N5))}</p><p>Đáp số: ${input('g'+i,'đáp số câu '+(i+N5))} ${q[4].replace('$ → ','')}</p></div>`)));
+const end=el(`<div class="card"><div class="tip">✅ Kiểm tra trước khi nộp: chia cho <b>original</b> chưa? Dạng D đã <b>chia</b> multiplier chưa? Câu giảm ở dạng A có dấu − chưa?</div><p id="left"></p><button class="on" id="sub">📤 Nộp bài</button></div>`);m.append(end);
+m.querySelectorAll('input[data-id]').forEach(x=>{x.value=S.a[x.dataset.id]||'';x.oninput=()=>{S.a[x.dataset.id]=x.value.trim();save();left()}});
+m.querySelectorAll('.opts').forEach(g=>{const id=g.dataset.id,list=id[0]=='d'?P4o[+id.slice(1)]:['A','B','C','D'];g.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.a[id]=list[+b.dataset.val];save();g.querySelectorAll('button').forEach(z=>z.classList.toggle('on',z==b));beep(520);armed=false;left()})});
+let armed=false;function left(){const n=blanks();$('#left').innerHTML=n?`Còn <b>${n}</b> ô chưa làm.`:'Đã điền đủ. Dò lại một lần nữa nhé!'}left();
+$('#sub').onclick=()=>{if(blanks()&&!armed){armed=true;$('#sub').textContent=`Còn ${blanks()} ô trống. Bấm lần nữa để vẫn nộp`;return}finish()}}
+function finish(){S.end=Math.min(Date.now(),S.start+DUR);save();beep(880);go('test');scrollTo(0,0)}
+
+const stepSol=([k,t,l,st,u,ans])=>k=='A'?`New − original = ${st.toLocaleString('en')} → chia original × 100 = ${ans}%`:k=='D'?`Multiplier = ${st} → số sau khi đổi ÷ ${st} = ${ans}`:`Multiplier = ${st} → original × ${st} = ${ans.toLocaleString('en')}`;
+function grade(){const by={A:[0,0],B:[0,0],C:[0,0],D:[0,0]},rows=[];let score=0;
+const add=(n,q,mine,right,ok,pts,sol,type)=>{if(ok)score+=pts;if(type){by[type][1]+=pts;if(ok)by[type][0]+=pts}rows.push({n,q,mine,right,ok,sol})};
+P1.forEach((q,i)=>add(i+1,q[0],S.a['a'+i],q[1],S.a['a'+i]===q[1],1,TY[q[1]][0],q[1]));
+P2.forEach((q,i)=>{const down=q[0].includes('decrease'),p=parseFloat(q[0]);add(i+N2,q[0],S.a['b'+i],q[1],same(S.a['b'+i],q[1]),1,`(100 ${down?'−':'+'} ${p}) ÷ 100 = ${q[1]}`)});
+P3.forEach((q,i)=>{add((i+N3)+' (dạng)',q[1],S.a['t'+i],q[0],S.a['t'+i]===q[0],1,TY[q[0]][0],q[0]);add((i+N3)+' (đáp số)',q[1],S.a['c'+i],q[2],same(S.a['c'+i],q[2]),1,q[4].join(' → '),q[0])});
+P4.forEach((q,i)=>add(i+N4,q[0],S.a['d'+i],q[1][0],S.a['d'+i]===q[1][0],1,q[2]));
+P5.forEach((q,i)=>{const[k,t,l,st,u,ans]=q,n=i+N5,sol=stepSol(q);add(n+' (dạng)',t,S.a['e'+i],k,S.a['e'+i]===k,1,TY[k][0],k);add(n+' ('+l+')',t,S.a['f'+i],st,same(S.a['f'+i],st),1,sol,k);add(n+' (đáp số)',t,S.a['g'+i],ans,same(S.a['g'+i],ans),1,sol,k)});
+return{score,by,rows}}
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function result(m){const{score,by,rows}=grade(),ten=(score/MAX*10).toFixed(1),mins=Math.max(1,Math.round((S.end-S.start)/60000)),weak=Object.keys(by).filter(k=>by[k][0]/by[k][1]<.8);
+m.append(el(`<div class="card"><h2>📊 Kết quả: ${score}/${MAX} → ${ten}/10</h2><p>Thời gian làm: ${mins} phút.</p><table><tr><th>Dạng</th><th>Điểm</th></tr>${Object.keys(by).map(k=>`<tr><td>${tag(k)}</td><td><b>${by[k][0]}/${by[k][1]}</b></td></tr>`).join('')}</table><div class="tip">${weak.length?'Cần ôn lại dạng: <b>'+weak.join(', ')+'</b>.':'Các dạng đều đạt từ 80% trở lên. 🏆'}</div></div>`));
+const w=rows.filter(r=>!r.ok);m.append(el(`<div class="card"><h2>🔧 Chữa ${w.length} lỗi sai</h2><p>Chép lại lời giải câu sai vào vở rồi tự làm lại.</p>${w.map(r=>`<div class="sol no"><b>Câu ${r.n}.</b> ${r.q}<br>Con trả lời: <b>${esc(r.mine)||'(bỏ trống)'}</b> · Đáp án: <b>${r.right}</b><br>💡 ${r.sol}</div>`).join('')||'<p>🎉 Không sai câu nào!</p>'}</div>`))}
+
+let unlocked=false;
+function keyView(m){const c=el(`<div class="card"><h2>🔑 Dành cho giáo viên</h2><form><input type="text" id="pw" aria-label="mã giáo viên" placeholder="Mã giáo viên"> <button>Mở</button></form><div id="k"></div></div>`);m.append(c);
+const show=()=>{const t=(h,r)=>`<h3>${h}</h3><table><tr><th>Câu</th><th>Đáp án</th><th>Lời giải</th></tr>${r.map(x=>`<tr><td>${x[0]}</td><td><b>${x[1]}</b></td><td>${x[2]}</td></tr>`).join('')}</table>`,g=grade().rows;const pick=f=>g.filter(f).map(r=>[r.n,r.right,r.sol]);
+c.querySelector('#k').innerHTML=t('Part 1–2',pick(r=>parseInt(r.n)<N3))+t('Part 3',P3.map((q,i)=>[i+N3,`Dạng ${q[0]} · ${q[2]} ${q[3]}`,q[4].join('<br>')]))+t('Part 4',pick(r=>parseInt(r.n)>=N4&&parseInt(r.n)<N5))+t('Part 5',P5.map((q,i)=>[i+N5,`Dạng ${q[0]} · ${q[2]}: ${q[3]} · Đáp số: ${q[5]}`,stepSol(q)]))+`<h3>Thang điểm</h3><p>Part 1: 8 · Part 2: 12 · Part 3: 40 · Part 4: 4 · Part 5: 18 = ${MAX} điểm. Điểm hệ 10 = điểm ÷ ${MAX} × 10.</p><p><button id="reset">🗑️ Xóa bài làm để thi lại</button></p>`;
+let arm=0;c.querySelector('#reset').onclick=e=>{if(!arm){arm=1;e.target.textContent='Bấm lần nữa để xóa';return}S={start:0,end:0,a:{}};unlocked=false;save();go('test')}};
+c.querySelector('form').onsubmit=e=>{e.preventDefault();if(c.querySelector('#pw').value.trim().toUpperCase()!='UYEN'){c.querySelector('#k').textContent='Sai mã.';return}unlocked=true;show()};if(unlocked)show()}
+
+function go(v){if(running())v='test';view=v;const m=$('#m');m.innerHTML='';({theory,test,key:keyView})[v](m);document.querySelectorAll('[data-v]').forEach(b=>{b.classList.toggle('on',b.dataset.v==v);b.disabled=!!running()&&b.dataset.v!='test'});tick()}
+function tick(){const t=$('#time');if(!running()){t.textContent='';return}const l=Math.max(0,S.start+DUR-Date.now());t.textContent=`⏱️ ${Math.floor(l/60000)}:${String(Math.floor(l/1000)%60).padStart(2,'0')}`;t.style.color=l<300000?'#e03131':'';if(l<=0)finish()}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+let z=0;$('#zm').onclick=()=>{z=(z+1)%3;document.documentElement.style.fontSize=[18,22,26][z]+'px'};
+setInterval(tick,1000);if(S.start&&!S.end&&Date.now()>=S.start+DUR){S.end=S.start+DUR;save()}go(running()||S.end?'test':'theory');
+</script></body></html>

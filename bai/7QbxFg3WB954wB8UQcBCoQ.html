@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Term 1 Revision Test Part 2 – Lớp 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Light-orange Cambridge-style worksheet; single column, sticky teacher bar */
+  --paper:#FFF8F1; --card:#FFFFFF; --ink:#2B211A; --muted:#7A6557;
+  --accent:#E8772E; --accent-deep:#B9541A; --soft:#FFE6D1; --line:#F2D6BD;
+  --ok:#2E8B57; --ok-soft:#E3F4EA; --no:#C8432B; --no-soft:#FBE5E0;
+  --display:'Lexend',system-ui,sans-serif; --body:'Be Vietnam Pro',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 120px}
+header.hero{padding:28px 0 18px;border-bottom:4px solid var(--accent)}
+.hero .tag{display:inline-block;background:var(--accent);color:#fff;font-family:var(--display);font-weight:600;font-size:14px;padding:3px 12px;border-radius:4px;letter-spacing:.04em}
+.hero h1{font-family:var(--display);font-size:36px;line-height:1.2;margin:10px 0 6px;text-wrap:balance}
+.hero p{margin:0;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.meta label{display:flex;align-items:center;gap:8px;font-weight:600}
+.meta input{border:2px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff;min-width:220px}
+.guide{background:var(--soft);border-left:6px solid var(--accent);border-radius:8px;padding:12px 16px;margin:18px 0;font-size:16px}
+.guide b{color:var(--accent-deep)}
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,248,241,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0}
+.bar .in{max-width:900px;margin:0 auto;padding:0 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.score{font-family:var(--display);font-weight:700;background:var(--ink);color:#fff;border-radius:8px;padding:6px 14px;font-variant-numeric:tabular-nums}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:15px;font-weight:600;text-decoration:none;color:var(--ink)}
+.chip:hover{border-color:var(--accent)}
+.btn{border:0;border-radius:8px;padding:8px 14px;font-weight:600;font-size:16px}
+.btn.check{background:var(--accent);color:#fff}
+.btn.show{background:var(--ink);color:#fff}
+.btn.ghost{background:#fff;border:2px solid var(--line)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+section.sec{margin-top:34px}
+.sec h2{font-family:var(--display);font-size:24px;margin:0 0 4px;display:flex;gap:10px;align-items:baseline}
+.sec h2 .l{background:var(--accent);color:#fff;border-radius:6px;padding:0 10px}
+.sec .ins{margin:0 0 14px;color:var(--muted);font-style:italic}
+.q{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.q.ok{border-color:var(--ok)} .q.no{border-color:var(--no)}
+.qh{display:flex;gap:12px}
+.qn{flex:none;font-family:var(--display);font-weight:700;color:#fff;background:var(--accent);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.qt{flex:1}
+.qt u{text-decoration-thickness:2px;text-underline-offset:4px}
+.qt sup{font-weight:700;color:var(--accent-deep)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:12px 0 0}
+.opts.long{grid-template-columns:1fr}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;display:flex;gap:8px;align-items:flex-start}
+.opt .k{font-family:var(--display);font-weight:700;color:var(--accent-deep)}
+.opt.sel{border-color:var(--accent);background:var(--soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--no);background:var(--no-soft)}
+.opt u{text-decoration-thickness:2px;text-underline-offset:4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.res{margin-top:12px;border-radius:10px;padding:12px 14px;font-size:17px}
+.res.ok{background:var(--ok-soft)} .res.no{background:var(--no-soft)}
+.res .v{font-family:var(--display);font-weight:700}
+.res.ok .v{color:var(--ok)} .res.no .v{color:var(--no)}
+.cmt{display:inline-block;font-family:var(--display);font-weight:700;font-size:1.15em;padding:0 10px;border-radius:999px;background:#fff}
+.res.ok .cmt,.vc.ok .cmt{color:var(--ok)} .res.no .cmt,.vc.no .cmt{color:var(--no)}
+@media (prefers-reduced-motion:no-preference){.cmt{animation:pop .35s ease-out}@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}}
+.ask{margin-top:10px;background:#FFF3E6;border:2px dashed var(--accent);border-radius:10px;padding:10px 14px;font-weight:600;color:var(--accent-deep)}
+.mean{margin-top:10px;border-top:2px solid var(--line);padding-top:10px;display:grid;gap:8px}
+.mrow{display:flex;gap:10px;align-items:flex-start;font-size:17px}
+.mrow .k{font-family:var(--display);font-weight:700;min-width:22px;color:var(--accent-deep)}
+.mrow.ans{background:var(--ok-soft);border-radius:8px;padding:4px 8px}
+.ipa{font-family:'Segoe UI','Lucida Sans Unicode',Arial,sans-serif;color:var(--accent-deep)}
+.pos{color:var(--muted);font-style:italic}
+.note{color:var(--ink)}
+.gist{color:var(--muted)}
+.spk{border:0;background:var(--soft);border-radius:50%;width:32px;height:32px;flex:none;font-size:15px}
+.spk:hover{background:var(--accent);color:#fff}
+.vw{text-decoration:none}
+.rev .vw,.passage.open .vw{text-decoration:underline wavy var(--accent);text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer;font-weight:600;color:var(--accent-deep)}
+.vchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.vchip{border:2px solid var(--accent);background:#fff;border-radius:999px;padding:2px 10px;font-size:15px;font-weight:600;color:var(--accent-deep)}
+.passage{background:#fff;border:2px solid var(--line);border-left:8px solid var(--accent);border-radius:12px;padding:16px 20px;max-width:none}
+.passage p{margin:0 0 10px}
+textarea{width:100%;min-height:70px;border:2px solid var(--line);border-radius:10px;padding:10px;background:#fff;resize:vertical}
+.cue{font-weight:700;color:var(--accent-deep);margin:8px 0 4px}
+.model{font-weight:600}
+.vgrid{display:grid;gap:12px}
+.vc{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;gap:8px}
+.vc.ok{border-color:var(--ok)} .vc.no{border-color:var(--no)}
+.vc .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vc .word{font-family:var(--display);font-size:22px;font-weight:700}
+.vc .vn{font-size:20px;font-weight:700}
+.vc .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.vc select,.vc input{border:2px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}
+.vc input{min-width:200px;flex:1}
+.src{font-size:13px;font-weight:600;border-radius:4px;padding:1px 8px;background:var(--soft);color:var(--accent-deep)}
+.src.wrong{background:var(--no-soft);color:var(--no)}
+.key{display:none;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:14px 18px;margin-top:18px}
+.key.open{display:block}
+.key ol{columns:2;column-gap:28px;margin:0;padding-left:28px;font-size:16px}
+@media (max-width:560px){.key ol{columns:1}.hero h1{font-size:28px}body{font-size:18px}}
+#pop{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;width:min(520px,calc(100% - 32px));background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 10px 30px rgba(43,33,26,.35);display:none}
+#pop.open{display:block}
+#pop .w{font-family:var(--display);font-size:24px;font-weight:700}
+#pop .ipa{color:#FFC08F}
+#pop .pos{color:#E7D3C3}
+#pop .x{position:absolute;right:10px;top:8px;background:none;border:0;color:#fff;font-size:22px}
+#pop .row{display:flex;gap:8px;margin-top:8px}
+#pop .row button{border:0;border-radius:8px;padding:6px 12px;background:var(--accent);color:#fff;font-weight:600}
+.fin{margin-top:30px;background:var(--ink);color:#fff;border-radius:12px;padding:18px 20px}
+.fin b{color:#FFC08F}
+@media (prefers-reduced-motion:no-preference){.q,.opt{transition:border-color .2s,background .2s}}
+.who{display:inline-block;font-weight:700;background:var(--ink);color:#fff;border-radius:999px;padding:0 10px;font-size:.9em}
+.actpill{font-weight:700;background:var(--soft);border:2px solid var(--accent);border-radius:999px;padding:4px 12px;font-size:15px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rp{position:fixed;top:64px;right:12px;z-index:40;width:min(420px,calc(100% - 24px));max-height:calc(100% - 80px);overflow:auto;background:#fff;border:3px solid var(--accent);border-radius:14px;box-shadow:0 12px 30px rgba(43,33,26,.25);padding:14px 16px;display:none}
+#rp.open{display:block}
+#rp h3{font-family:var(--display);margin:0 0 8px;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+#rp h3 button{border:0;background:none;font-size:22px}
+.stage{background:var(--soft);border-radius:12px;padding:12px;text-align:center;font-family:var(--display);font-weight:700;font-size:22px;min-height:58px;display:grid;place-items:center}
+.rtools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rtools label{font-size:15px;display:flex;gap:6px;align-items:center}
+.rt{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.rt td,.rt th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left}
+.rt th{font-size:13px;color:var(--muted)}
+.rt tr.act{background:var(--soft)}
+.rt tr.done .nm{color:var(--muted)}
+.rt .nm{cursor:pointer;font-weight:600}
+.rt .pt{font-family:var(--display);font-weight:700;color:var(--accent-deep);text-align:center}
+.rt button{border:1px solid var(--line);background:#fff;border-radius:6px;width:26px;height:26px;padding:0;font-weight:700}
+#rEdit{display:none;margin-top:8px}
+#rEdit.open{display:block}
+#rEdit textarea{min-height:200px;font-size:15px}
+#spin{position:fixed;inset:0;z-index:60;background:rgba(43,33,26,.82);display:none;place-items:center;text-align:center;color:#fff;padding:20px}
+#spin.open{display:grid}
+#spin .lab{font-size:22px;color:#FFC08F;font-family:var(--display)}
+#spin .big{font-family:var(--display);font-weight:700;font-size:clamp(34px,7vw,80px);line-height:1.15;margin:10px 0;text-wrap:balance}
+#spin .big.win{color:#FFD9B8;animation:pop .5s ease-out}
+#spin .id{font-size:22px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <span class="tag">ENGLISH 8 · PART 2 · TERM 1 REVISION</span>
+  <h1>Ethnic Groups &amp; Life in the Countryside – Practice Test</h1>
+  <p>43 câu + Vocab Check cuối bài · Giáo viên: cô Phương Uyên</p>
+  <div class="meta">
+    <label for="sname">Học sinh:</label><input id="sname" placeholder="Nhập tên học sinh">
+    <label for="sdate">Ngày:</label><input id="sdate" style="min-width:140px">
+  </div>
+</header>
+<div class="guide">
+  <b>Cách dùng:</b> HS chọn/viết đáp án → GV bấm <b>Check</b> để hiện đúng/sai + giải thích → HS giải thích nghĩa đáp án bằng lời → GV bấm <b>Show nghĩa</b> để hiện phiên âm, nghĩa và 🔊 giọng đọc. Từ gạch chân lượn sóng bấm vào để nghe và xem nghĩa. Cuối bài có <b>Vocab Check</b> lấy từ mới + từ HS làm sai.
+</div>
+</div>
+
+<div class="bar"><div class="in">
+  <span class="score" id="score">Điểm: 0 / 43</span>
+  <a class="chip" href="#sA">A</a><a class="chip" href="#sB">B</a><a class="chip" href="#sC">C</a><a class="chip" href="#sD">D</a><a class="chip" href="#sE">E</a><a class="chip" href="#sF">F</a><a class="chip" href="#sG">G</a><a class="chip" href="#vocab">Vocab</a>
+  <label for="fz" style="font-weight:600;font-size:15px">🔠 Cỡ chữ</label>
+  <select id="fz" class="chip" style="padding:4px 8px">
+    <option value="1">100%</option><option value="1.25" selected>125%</option><option value="1.5">150%</option><option value="1.75">175%</option><option value="2">200%</option>
+  </select>
+  <button class="btn ghost" id="fzMinus" aria-label="Giảm cỡ chữ">A−</button>
+  <button class="btn ghost" id="fzPlus" aria-label="Tăng cỡ chữ">A+</button>
+  <button class="btn ghost" id="rBtn">🎲 Gọi tên</button>
+  <span class="actpill" id="actPill">👤 Chưa chọn HS</span>
+  <button class="btn ghost" id="sfxBtn" aria-pressed="true">🔔 Âm báo: Bật</button>
+  <button class="btn ghost" id="keyBtn">🔑 Key GV</button>
+  <button class="btn ghost" id="resetBtn">↺ Làm lại</button>
+</div></div>
+
+<div class="wrap">
+  <div class="key" id="key"><h3 style="font-family:var(--display);margin:0 0 8px">Answer Key</h3><ol id="keyList"></ol></div>
+  <main id="test"></main>
+
+  <section class="sec" id="vocab">
+    <h2><span class="l">H</span> Vocab Check</h2>
+    <p class="ins">Ôn lại từ mới trong bài + từ ở các câu em làm sai. Chọn loại từ và viết dạng từ, hoặc nhìn nghĩa tiếng Việt và viết từ tiếng Anh.</p>
+    <div class="tools" style="margin-bottom:12px">
+      <button class="btn show" id="buildV">⟳ Cập nhật theo câu sai</button>
+      <button class="btn check" id="checkAllV">✔ Check tất cả</button>
+      <span class="score" id="vscore" style="background:var(--accent)">Vocab: 0 / 0</span>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+  </section>
+
+  <div class="fin" id="fin"></div>
+</div>
+
+<div id="rp" role="dialog" aria-label="Danh sách lớp">
+  <h3>🎲 Gọi tên &amp; tính điểm <button id="rpX" aria-label="Đóng">×</button></h3>
+  <div class="stage" id="stage">Bấm “Quay” để gọi một bạn</div>
+  <div class="rtools">
+    <button class="btn check" id="rSpin">🎲 Quay random</button>
+    <label><input type="checkbox" id="rNoRep" checked> Không gọi lại bạn đã gọi</label>
+  </div>
+  <div class="rtools">
+    <button class="btn ghost" id="rRound">↺ Lượt gọi mới</button>
+    <button class="btn ghost" id="rSort">🏆 Xếp hạng</button>
+    <button class="btn ghost" id="rCopy">📋 Copy bảng điểm</button>
+    <button class="btn ghost" id="rEditBtn">✏️ Sửa DS</button>
+    <button class="btn ghost" id="rClear">🗑 Xoá điểm</button>
+  </div>
+  <div id="rMsg" class="pos" style="font-size:14px"></div>
+  <div id="rEdit"><label for="rTa" style="font-size:14px">Mỗi dòng: mã số + họ tên</label><textarea id="rTa"></textarea><div class="rtools"><button class="btn check" id="rSave">Lưu danh sách</button><button class="btn ghost" id="rDef">Khôi phục DS gốc</button></div></div>
+  <table class="rt"><thead><tr><th>#</th><th>Họ tên (bấm để chọn)</th><th>Điểm</th><th></th></tr></thead><tbody id="rBody"></tbody></table>
+</div>
+<div id="spin" role="dialog" aria-live="assertive"><div><div class="lab" id="spinLab">Đang quay…</div><div class="big" id="spinName"></div><div class="id" id="spinId"></div><div class="rtools" style="justify-content:center;margin-top:18px"><button class="btn check" id="spinOk">Bắt đầu trả lời!</button></div></div></div>
+<div id="pop" role="dialog" aria-live="polite"><button class="x" id="popX" aria-label="Đóng">×</button><div id="popBody"></div></div>
+
+<script>
+/* ---------- VOCAB BANK ---------- */
+const V={};
+function d(k,w,pos,ipa,vi,ck,alt){V[k]={w,pos,ipa,vi,ck,alt:alt||[]}}
+d('custom','custom','n','/ˈkʌstəm/','phong tục',{to:'adj',a:['customary']});
+d('cutlery','cutlery','n','/ˈkʌtləri/','bộ dao, dĩa, thìa');
+d('unity','unity','n','/ˈjuːnəti/','sự đoàn kết, thống nhất',{to:'v',a:['unite']});
+d('hunt','hunt','v','/hʌnt/','săn bắt');
+d('pray','pray','v','/preɪ/','cầu nguyện',{to:'n',a:['prayer']});
+d('spray','spray','v','/spreɪ/','xịt, phun');
+d('said','said','v','/sed/','đã nói (quá khứ của say)');
+d('rain','rain','n','/reɪn/','mưa');
+d('celebrate','celebrate','v','/ˈselɪbreɪt/','tổ chức (lễ), kỷ niệm',{to:'n',a:['celebration']});
+d('decorate','decorate','v','/ˈdekəreɪt/','trang trí',{to:'n',a:['decoration']});
+d('visit','visit','v','/ˈvɪzɪt/','thăm');
+d('wrap','wrap','v','/ræp/','gói');
+d('chase','chase','v','/tʃeɪs/','đuổi theo');
+d('chopsticks','chopsticks','n','/ˈtʃɒpstɪks/','đôi đũa');
+d('character','character','n','/ˈkærəktə(r)/','nhân vật; tính cách');
+d('children','children','n','/ˈtʃɪldrən/','trẻ em (số nhiều của child)');
+d('palm','palm','n','/pɑːm/','lòng bàn tay');
+d('sharp','sharp','adv','/ʃɑːp/','đúng (giờ), chính xác');
+d('carp','carp','n','/kɑːp/','cá chép');
+d('family','family','n','/ˈfæməli/','gia đình');
+d('generous','generous','adj','/ˈdʒenərəs/','hào phóng, rộng lượng',{to:'n',a:['generosity']});
+d('generation','generation','n','/ˌdʒenəˈreɪʃn/','thế hệ',{to:'v',a:['generate']});
+d('gather','gather','v','/ˈɡæðə(r)/','tụ họp, tập hợp',{to:'n',a:['gathering']});
+d('region','region','n','/ˈriːdʒən/','vùng, khu vực',{to:'adj',a:['regional']});
+d('costume','costume','n','/ˈkɒstjuːm/','trang phục');
+d('accept','accept','v','/əkˈsept/','chấp nhận',{to:'adj',a:['acceptable']});
+d('offer','offer','v','/ˈɒfə(r)/','mời, đề nghị, dâng',{to:'n',a:['offering','offer']});
+d('tradition','tradition','n','/trəˈdɪʃn/','truyền thống',{to:'adj',a:['traditional']});
+d('ceremony','ceremony','n','/ˈserəməni/','nghi lễ, buổi lễ');
+d('festival','festival','n','/ˈfestɪvl/','lễ hội',{to:'adj',a:['festive']});
+d('ancestor','ancestor','n','/ˈænsestə(r)/','tổ tiên',{to:'adj',a:['ancestral']});
+d('decorative','decorative','adj','/ˈdekərətɪv/','có tính trang trí',{to:'v',a:['decorate']});
+d('ornamental','ornamental','adj','/ˌɔːnəˈmentl/','để làm cảnh, trang trí',{to:'n',a:['ornament']});
+d('picturesque','picturesque','adj','/ˌpɪktʃəˈresk/','đẹp như tranh');
+d('customer','customer','n','/ˈkʌstəmə(r)/','khách hàng');
+d('customary','customary','adj','/ˈkʌstəməri/','theo phong tục, thông thường');
+d('costume2','costume','n','/ˈkɒstjuːm/','trang phục');
+d('lucky-money','lucky money','n phr','/ˈlʌki ˈmʌni/','tiền lì xì',null,['lucky money']);
+d('keep-alive','keep something alive','phr v','/kiːp əˈlaɪv/','giữ gìn, duy trì điều gì',null,['keep alive']);
+d('traditional','traditional','adj','/trəˈdɪʃənl/','thuộc về truyền thống',{to:'adv',a:['traditionally']});
+d('traditionally','traditionally','adv','/trəˈdɪʃənəli/','theo truyền thống',{to:'n',a:['tradition']});
+d('table-manners','table manners','n phr','/ˈteɪbl ˈmænəz/','phép tắc ăn uống trên bàn ăn',null,['table manners']);
+d('lunar-new-year','Lunar New Year','n phr','/ˈluːnə njuː ˈjɪə(r)/','Tết Âm lịch, Tết Nguyên Đán',null,['lunar new year']);
+d('honest','honest','adj','/ˈɒnɪst/','trung thực',{to:'n',a:['honesty']});
+d('university','university','n','/ˌjuːnɪˈvɜːsəti/','trường đại học');
+d('energetically','energetically','adv','/ˌenəˈdʒetɪkli/','một cách hăng hái, đầy năng lượng',{to:'adj',a:['energetic']});
+d('admire','admire','v','/ədˈmaɪə(r)/','ngắm nhìn; ngưỡng mộ',{to:'n',a:['admiration']});
+d('look-forward-to','look forward to','phr v','/lʊk ˈfɔːwəd tə/','mong chờ, trông đợi',null,['look forward to']);
+d('bamboo-pole','bamboo pole','n phr','/bæmˈbuː pəʊl/','cây nêu',null,['bamboo pole']);
+d('tea-set','tea set','n phr','/ˈtiː set/','bộ ấm chén');
+d('staircase','staircase','n','/ˈsteəkeɪs/','cầu thang');
+d('waterwheel','waterwheel','n','/ˈwɔːtəwiːl/','cọn nước, guồng nước');
+d('chase-away','chase away','phr v','/tʃeɪs əˈweɪ/','xua đuổi',null,['chase away']);
+d('bad-spirits','bad spirits','n phr','/bæd ˈspɪrɪts/','tà ma, ma quỷ',null,['bad spirits','evil spirits']);
+d('break-with','break with (tradition)','phr v','/breɪk wɪð/','phá lệ, không theo (truyền thống)',null,['break with','break with tradition']);
+d('pass-down','pass down','phr v','/pɑːs daʊn/','truyền lại (cho thế hệ sau)',null,['pass down','hand down','pass on']);
+d('compliment','compliment','n','/ˈkɒmplɪmənt/','lời khen');
+d('get-together','get together','phr v','/ɡet təˈɡeðə(r)/','tụ họp, quây quần',null,['get together','gather']);
+d('separate','separate','v','/ˈsepəreɪt/','chia tách, tách ra');
+d('hurry','hurry','v','/ˈhʌri/','vội vã');
+d('wait','wait','v','/weɪt/','chờ đợi');
+d('obliged','be obliged to','adj','/əˈblaɪdʒd/','bị bắt buộc phải',{to:'n',a:['obligation']},['obliged','be obliged to']);
+d('allowed','allowed','adj','/əˈlaʊd/','được cho phép');
+d('required','required','adj','/rɪˈkwaɪəd/','bắt buộc, được yêu cầu');
+d('invited','invited','adj','/ɪnˈvaɪtɪd/','được mời');
+d('encouraged','encouraged','adj','/ɪnˈkʌrɪdʒd/','được khuyến khích');
+d('follow','follow','v','/ˈfɒləʊ/','làm theo, tuân theo');
+d('keep','keep','v','/kiːp/','giữ, duy trì');
+d('respect','respect','n','/rɪˈspekt/','sự tôn trọng, kính trọng',{to:'adj',a:['respectful']});
+d('crowded','crowded','adj','/ˈkraʊdɪd/','đông đúc',{to:'n',a:['crowd']});
+d('busy','busy','adj','/ˈbɪzi/','bận rộn, nhộn nhịp');
+d('noisy','noisy','adj','/ˈnɔɪzi/','ồn ào');
+d('empty','empty','adj','/ˈempti/','trống rỗng, vắng');
+d('full','full','adj','/fʊl/','đầy');
+d('worship','worship','v','/ˈwɜːʃɪp/','thờ cúng, thờ phụng');
+d('food-offerings','food offerings','n phr','/fuːd ˈɒfərɪŋz/','đồ cúng, lễ vật',null,['food offerings','offerings']);
+d('peach-blossom','peach blossom','n phr','/piːtʃ ˈblɒsəm/','hoa đào',null,['peach blossom','peach blossoms']);
+d('kumquat','kumquat tree','n phr','/ˈkʌmkwɒt triː/','cây quất',null,['kumquat tree','kumquat']);
+d('gratitude','gratitude','n','/ˈɡrætɪtjuːd/','lòng biết ơn',{to:'adj',a:['grateful']});
+d('first-footer','first-footer','n','/ˌfɜːst ˈfʊtə(r)/','người xông đất (xông nhà)',null,['first footer','first-footer','firstfooter']);
+d('successful','successful','adj','/səkˈsesfl/','thành công',{to:'n',a:['success']});
+d('envelope','envelope','n','/ˈenvələʊp/','phong bì, bao lì xì');
+d('family-reunion','family reunion','n phr','/ˈfæməli riːˈjuːniən/','sự đoàn tụ gia đình',null,['family reunion','reunion']);
+d('nowadays','nowadays','adv','/ˈnaʊədeɪz/','ngày nay');
+d('instead-of','instead of','prep','/ɪnˈsted əv/','thay vì');
+d('in-return','in return','phr','/ɪn rɪˈtɜːn/','để đáp lại');
+d('thankfulness','thankfulness','n','/ˈθæŋkflnəs/','lòng biết ơn');
+d('anger','anger','n','/ˈæŋɡə(r)/','sự tức giận');
+d('sadness','sadness','n','/ˈsædnəs/','nỗi buồn');
+d('fear','fear','n','/fɪə(r)/','nỗi sợ');
+d('take-part-in','take part in','phr v','/teɪk pɑːt ɪn/','tham gia',null,['take part in','participate in','join']);
+d('interested-in','be interested in','adj','/ˈɪntrəstɪd ɪn/','quan tâm, thích thú',null,['interested in','be interested in']);
+d('cancel','cancel','v','/ˈkænsl/','hủy bỏ',{to:'n',a:['cancellation']});
+d('heavily','heavily','adv','/ˈhevɪli/','nặng hạt, dữ dội',{to:'adj',a:['heavy']});
+
+d('heat','heat','n','/hiːt/','sức nóng, nhiệt');
+d('sweater','sweater','n','/ˈswetə(r)/','áo len');
+d('threaten','threaten','v','/ˈθretn/','đe dọa');
+d('ready','ready','adj','/ˈredi/','sẵn sàng');
+d('knock','knock','v','/nɒk/','gõ (cửa)');
+d('stop','stop','v','/stɒp/','dừng lại');
+d('live','live','v','/lɪv/','sống');
+d('wash','wash','v','/wɒʃ/','rửa, giặt');
+d('cheese','cheese','n','/tʃiːz/','phô mai');
+d('chemistry','chemistry','n','/ˈkemɪstri/','môn hóa học');
+d('chess','chess','n','/tʃes/','cờ vua');
+d('church','church','n','/tʃɜːtʃ/','nhà thờ');
+d('kite','kite','n','/kaɪt/','con diều');
+d('nice','nice','adj','/naɪs/','đẹp, dễ chịu');
+d('milk','milk','n','/mɪlk/','sữa');
+d('lighthouse','lighthouse','n','/ˈlaɪthaʊs/','ngọn hải đăng');
+d('bamboo','bamboo','n','/ˌbæmˈbuː/','cây tre');
+d('soon','soon','adv','/suːn/','sớm, chẳng bao lâu');
+d('food','food','n','/fuːd/','thức ăn');
+d('flood','flood','n','/flʌd/','lũ lụt');
+d('garden','garden','n','/ˈɡɑːdn/','khu vườn');
+d('guide','guide','n','/ɡaɪd/','hướng dẫn viên');
+d('good','good','adj','/ɡʊd/','tốt');
+d('happen','happen','v','/ˈhæpən/','xảy ra');
+d('english','English','n','/ˈɪŋɡlɪʃ/','tiếng Anh');
+d('finish','finish','v','/ˈfɪnɪʃ/','hoàn thành');
+d('important','important','adj','/ɪmˈpɔːtnt/','quan trọng',{to:'n',a:['importance']});
+d('picture','picture','n','/ˈpɪktʃə(r)/','bức tranh, bức ảnh');
+d('dislike','dislike','v','/dɪsˈlaɪk/','không thích');
+d('ethnic','ethnic','adj','/ˈeθnɪk/','thuộc về dân tộc',{to:'n',a:['ethnicity']});
+d('ethnicity','ethnicity','n','/eθˈnɪsəti/','sắc tộc, dân tộc');
+d('ethnic-group','ethnic group','n phr','/ˈeθnɪk ɡruːp/','nhóm dân tộc',null,['ethnic group','ethnic groups']);
+d('minority','ethnic minority','n phr','/ˈeθnɪk maɪˈnɒrəti/','dân tộc thiểu số',null,['ethnic minority','ethnic minorities']);
+d('festival2','festival','n','/ˈfestɪvl/','lễ hội');
+d('musical','musical','adj','/ˈmjuːzɪkl/','thuộc về âm nhạc',{to:'n',a:['music']});
+d('music','music','n','/ˈmjuːzɪk/','âm nhạc');
+d('musician','musician','n','/mjuˈzɪʃn/','nhạc sĩ, nhạc công');
+d('musically','musically','adv','/ˈmjuːzɪkli/','về mặt âm nhạc');
+d('instrument','instrument','n','/ˈɪnstrəmənt/','nhạc cụ');
+d('colourful','colourful','adj','/ˈkʌləfl/','sặc sỡ, nhiều màu sắc',{to:'n',a:['colour','color']});
+d('colour','colour','n','/ˈkʌlə(r)/','màu sắc');
+d('colourless','colourless','adj','/ˈkʌlələs/','không màu');
+d('colouring','colouring','n','/ˈkʌlərɪŋ/','việc tô màu; phẩm màu');
+d('delicious','delicious','adj','/dɪˈlɪʃəs/','ngon');
+d('play-role','play a role','phr v','/pleɪ ə rəʊl/','đóng vai trò',null,['play a role','play an important role','play a part']);
+d('earn-living','earn a living','phr v','/ɜːn ə ˈlɪvɪŋ/','kiếm sống',null,['earn a living','earn their living','make a living']);
+d('rural','rural','adj','/ˈrʊərəl/','thuộc về nông thôn');
+d('farming','farming','n','/ˈfɑːmɪŋ/','nghề nông, việc trồng trọt');
+d('barbecue','barbecue','n','/ˈbɑːbɪkjuː/','tiệc nướng ngoài trời');
+d('rule','rule','n','/ruːl/','quy tắc, nội quy');
+d('law','law','n','/lɔː/','luật pháp');
+d('regulation','regulation','n','/ˌreɡjuˈleɪʃn/','quy định (của tổ chức, nhà nước)');
+d('carefully','carefully','adv','/ˈkeəfəli/','một cách cẩn thận',{to:'adj',a:['careful']});
+d('mind','mind','v','/maɪnd/','phiền, ngại');
+d('tea-ceremony','tea ceremony','n phr','/tiː ˈserəməni/','trà đạo, nghi lễ trà');
+d('elegant','elegant','adj','/ˈelɪɡənt/','tao nhã, thanh lịch');
+d('put-on','put on','phr v','/pʊt ɒn/','mặc vào, đội vào',null,['put on','wear']);
+d('take-off','take off','phr v','/teɪk ɒf/','cởi ra; (máy bay) cất cánh',null,['take off']);
+d('put-up','put up','phr v','/pʊt ʌp/','dựng lên, treo lên');
+d('look-after','look after','phr v','/lʊk ˈɑːftə(r)/','chăm sóc');
+d('wear','wear','v','/weə(r)/','mặc, đeo');
+d('discover','discover','v','/dɪˈskʌvə(r)/','phát hiện, tìm thấy',{to:'n',a:['discovery']});
+d('give-up','give up','phr v','/ɡɪv ʌp/','từ bỏ');
+d('find','find','v','/faɪnd/','tìm thấy');
+d('turn-on','turn on','phr v','/tɜːn ɒn/','bật (thiết bị)');
+d('look-for','look for','phr v','/lʊk fɔː(r)/','tìm kiếm');
+d('land','land','v','/lænd/','hạ cánh');
+d('take-after','take after','phr v','/teɪk ˈɑːftə(r)/','giống (bố mẹ, người thân)');
+d('go-to','go to','phr v','/ɡəʊ tə/','đi đến');
+d('build','build','v','/bɪld/','xây dựng');
+d('destroy','destroy','v','/dɪˈstrɔɪ/','phá hủy',{to:'n',a:['destruction']});
+d('rebuild','rebuild','v','/ˌriːˈbɪld/','xây lại');
+d('renew','renew','v','/rɪˈnjuː/','làm mới, gia hạn');
+d('decorate2','decorate','v','/ˈdekəreɪt/','trang trí');
+d('mountainous','mountainous','adj','/ˈmaʊntənəs/','có nhiều núi, miền núi',{to:'n',a:['mountain']});
+d('terraced-field','terraced field','n phr','/ˈterəst fiːld/','ruộng bậc thang',null,['terraced field','terraced fields','terraced rice field']);
+d('raise','raise','v','/reɪz/','chăn nuôi; nâng lên',null,['raise','breed']);
+d('cattle','cattle','n','/ˈkætl/','gia súc (trâu, bò)');
+d('weave','weave','v','/wiːv/','dệt (vải)',null,['weave']);
+d('cloth','cloth','n','/klɒθ/','vải');
+d('dye','dye','v','/daɪ/','nhuộm',null,['dye']);
+d('indigo','indigo','n','/ˈɪndɪɡəʊ/','cây chàm, màu chàm');
+d('embroider','embroider','v','/ɪmˈbrɔɪdə(r)/','thêu',{to:'n',a:['embroidery']});
+d('pattern','pattern','n','/ˈpætn/','hoa văn, họa tiết');
+d('by-hand','by hand','phr','/baɪ hænd/','bằng tay, thủ công');
+d('folk-song','folk song','n phr','/ˈfəʊk sɒŋ/','bài dân ca',null,['folk song','folk songs']);
+d('khen','khèn','n','/ken/','khèn (nhạc cụ bằng tre của người Mông)');
+d('made-of','be made of','phr','/meɪd əv/','được làm bằng',null,['made of','be made of']);
+d('hospitable','hospitable','adj','/hɒˈspɪtəbl/','hiếu khách',{to:'n',a:['hospitality']});
+d('surprised','surprised','adj','/səˈpraɪzd/','ngạc nhiên',{to:'n',a:['surprise']});
+d('local','local','adj','/ˈləʊkl/','(thuộc) địa phương');
+d('village','village','n','/ˈvɪlɪdʒ/','ngôi làng');
+d('needle','needle and thread','n phr','/ˈniːdl ənd θred/','kim và chỉ');
+d('museum','museum','n','/mjuˈziːəm/','viện bảo tàng');
+d('wild-animal','wild animal','n phr','/waɪld ˈænɪml/','động vật hoang dã');
+d('mystery','mystery','n','/ˈmɪstri/','điều bí ẩn',{to:'adj',a:['mysterious']});
+d('interesting','interesting','adj','/ˈɪntrəstɪŋ/','thú vị',{to:'adj',a:['interested']});
+d('cancel2','cancel','v','/ˈkænsl/','hủy bỏ');
+
+/* helpers for option meanings */
+const W=(w,pos,ipa,vi)=>({w,pos,ipa,vi});
+const N=t=>({n:t});
+const S=vi=>({s:1,vi});
+
+/* ---------- SECTIONS ---------- */
+const SEC={
+ A:['Pronunciation','Chọn từ có phần gạch chân được phát âm khác với các từ còn lại.'],
+ B:['Stress','Chọn từ có trọng âm chính rơi vào vị trí khác với các từ còn lại.'],
+ C:['Vocabulary & Grammar','Chọn đáp án A, B, C hoặc D đúng nhất để hoàn thành câu.'],
+ D:['Closest / Opposite meaning','Chọn từ/cụm từ GẦN NGHĨA NHẤT (CLOSEST) hoặc TRÁI NGHĨA (OPPOSITE) với phần gạch chân.'],
+ E:['Reading','Đọc đoạn văn và chọn đáp án đúng.'],
+ F:['Error identification','Chọn phần gạch chân (A, B, C hoặc D) cần sửa.'],
+ G:['Sentence transformation','Viết lại câu sao cho nghĩa không đổi, bắt đầu bằng từ gợi ý.']
+};
+const PASSAGE=`<p>Viet Nam has 54 {{ethnic-group|ethnic groups}}. The Hmong are one of the largest groups in the northern {{mountainous}} areas. Most Hmong people live in small {{village|villages}} high in the mountains. They grow rice and corn on {{terraced-field|terraced fields}}, and they also {{raise}} {{cattle}}, pigs and chickens.</p>
+<p>Hmong women are famous for their {{colourful}} costumes. They {{weave}} {{cloth}}, {{dye}} it with {{indigo}}, and {{embroider}} beautiful {{pattern|patterns}} {{by-hand|by hand}}. Mothers often {{pass-down|pass down}} these skills to their daughters.</p>
+<p>Every year, the Hmong hold many festivals. During the festivals, young people play traditional games, sing {{folk-song|folk songs}} and play the {{khen|khèn}}, a {{musical}} {{instrument}} {{made-of|made of}} {{bamboo}}. Visitors who come to the villages are often {{surprised}} by how friendly and {{hospitable}} the {{local}} people are.</p>`;
+
+/* ---------- QUESTIONS ---------- */
+const Q=[
+// A
+{s:'A',q:'',o:['h<u>ea</u>t','sw<u>ea</u>ter','thr<u>ea</u>ten','r<u>ea</u>dy'],a:0,m:['heat','sweater','threaten','ready'],
+ e:'"ea" trong sweater /ˈswetə(r)/, threaten /ˈθretn/, ready /ˈredi/ đọc là <b>/e/</b>. Trong <b>heat</b> /hiːt/, "ea" đọc là <b>/iː/</b> (i dài) → chọn A.',v:['sweater','threaten']},
+{s:'A',q:'',o:['knock<u>ed</u>','stopp<u>ed</u>','liv<u>ed</u>','wash<u>ed</u>'],a:2,m:['knock','stop','live','wash'],
+ e:'Đuôi -ed đọc <b>/t/</b> sau các âm vô thanh /k/, /p/, /ʃ/: knocked, stopped, washed. <b>lived</b> kết thúc bằng âm hữu thanh /v/ → đọc <b>/d/</b> → chọn C.',v:['knock']},
+{s:'A',q:'',o:['<u>ch</u>eese','<u>ch</u>emistry','<u>ch</u>ess','<u>ch</u>urch'],a:1,m:['cheese','chemistry','chess','church'],
+ e:'"ch" trong cheese, chess, church đọc là <b>/tʃ/</b>. Trong <b>chemistry</b> /ˈkemɪstri/, "ch" đọc là <b>/k/</b> → chọn B.',v:['chemistry']},
+{s:'A',q:'',o:['k<u>i</u>te','n<u>i</u>ce','m<u>i</u>lk','l<u>i</u>ghthouse'],a:2,m:['kite','nice','milk','lighthouse'],
+ e:'kite /kaɪt/, nice /naɪs/, lighthouse /ˈlaɪthaʊs/: chữ "i" đọc là <b>/aɪ/</b>. <b>milk</b> /mɪlk/ đọc là <b>/ɪ/</b> → chọn C.',v:['lighthouse']},
+{s:'A',q:'',o:['bamb<u>oo</u>','s<u>oo</u>n','f<u>oo</u>d','fl<u>oo</u>d'],a:3,m:['bamboo','soon','food','flood'],
+ e:'"oo" trong bamboo, soon, food đọc là <b>/uː/</b>. <b>flood</b> /flʌd/ là trường hợp đặc biệt, đọc là <b>/ʌ/</b> (giống blood) → chọn D.',v:['bamboo','flood']},
+{s:'A',q:'',o:['<u>g</u>arden','<u>g</u>uide','<u>g</u>enerous','<u>g</u>ood'],a:2,m:['garden','guide','generous','good'],
+ e:'"g" đứng trước a, u, o đọc là <b>/ɡ/</b>: garden, guide, good. <b>generous</b> /ˈdʒenərəs/: "g" đứng trước "e" → đọc <b>/dʒ/</b> → chọn C.',v:['guide','generous']},
+// B
+{s:'B',q:'',o:['happen','English','finish','important'],a:3,m:['happen','english','finish','important'],
+ e:'happen /<b>ˈhæp</b>ən/, English /<b>ˈɪŋ</b>ɡlɪʃ/, finish /<b>ˈfɪn</b>ɪʃ/: trọng âm <b>âm tiết 1</b>. <b>important</b> /ɪm<b>ˈpɔː</b>tnt/: trọng âm <b>âm tiết 2</b> → chọn D.',v:['important']},
+{s:'B',q:'',o:['picture','dislike','ethnic','costume'],a:1,m:['picture','dislike','ethnic','costume'],
+ e:'picture /<b>ˈpɪk</b>tʃə(r)/, ethnic /<b>ˈeθ</b>nɪk/, costume /<b>ˈkɒs</b>tjuːm/: trọng âm <b>âm 1</b>. <b>dislike</b> /dɪs<b>ˈlaɪk</b>/: tiền tố "dis-" không nhận trọng âm → nhấn <b>âm 2</b> → chọn B.',v:['dislike','ethnic']},
+{s:'B',q:'',o:['festival','musical','colourful','delicious'],a:3,m:['festival2','musical','colourful','delicious'],
+ e:'festival /<b>ˈfes</b>tɪvl/, musical /<b>ˈmjuː</b>zɪkl/, colourful /<b>ˈkʌl</b>əfl/: trọng âm <b>âm 1</b> (đuôi -al, -ful không làm đổi trọng âm). <b>delicious</b> /dɪ<b>ˈlɪʃ</b>əs/: từ đuôi <b>-ious</b> → nhấn âm ngay trước nó (âm 2) → chọn D.',v:['musical','colourful','delicious']},
+// C
+{s:'C',q:'Each ______ group in Viet Nam has its own culture, including music, dance and art.',o:['ethnic','ethnicity','person','pair'],a:0,m:['ethnic','ethnicity',W('person','n','/ˈpɜːsn/','người'),W('pair','n','/peə(r)/','đôi, cặp')],
+ e:'Trước danh từ <b>group</b> cần một <b>tính từ</b> → <b>ethnic</b> group = nhóm dân tộc. ethnicity là danh từ; person group, pair group không có nghĩa.',v:['ethnic-group','ethnic']},
+{s:'C',q:'Many {{minority|ethnic minority}} groups have their own unique ______ instruments, such as the K\'ni of the Jarai people.',o:['music','musician','musical','musically'],a:2,m:['music','musician','musical','musically'],
+ e:'Trước danh từ <b>instruments</b> cần <b>tính từ</b> → <b>musical</b> instruments = nhạc cụ. music (n), musician (n), musically (adv) đều sai loại từ.',v:['musical','instrument','minority']},
+{s:'C',q:'Traditional costumes ______ an important role in the culture of ethnic groups.',o:['run','play','do','make'],a:1,m:[W('run','v','/rʌn/','chạy; điều hành'),W('play','v','/pleɪ/','chơi; đóng (vai trò)'),W('do','v','/duː/','làm'),W('make','v','/meɪk/','làm, tạo ra')],
+ e:'Cụm cố định: <b>play an important role (in)</b> = đóng vai trò quan trọng (trong). "Trang phục truyền thống <b>đóng vai trò</b> quan trọng trong văn hóa các dân tộc."',v:['play-role','costume']},
+{s:'C',q:'Many people in {{rural}} areas ______ their living by {{farming}}.',o:['earn','take','produce','give'],a:0,m:[W('earn','v','/ɜːn/','kiếm (tiền)'),W('take','v','/teɪk/','lấy, cầm'),W('produce','v','/prəˈdjuːs/','sản xuất'),W('give','v','/ɡɪv/','cho, tặng')],
+ e:'Cụm cố định: <b>earn a/their living</b> = kiếm sống. "Nhiều người ở nông thôn <b>kiếm sống</b> bằng nghề nông."',v:['earn-living','rural','farming']},
+{s:'C',q:'During the festival, people fly many ______ kites in different shapes and sizes.',o:['colour','colourless','colourful','colouring'],a:2,m:['colour','colourless','colourful','colouring'],
+ e:'Trước danh từ <b>kites</b> cần <b>tính từ</b>. Xét nghĩa "những con diều <b>sặc sỡ</b>" → <b>colourful</b>. colourless (không màu) sai nghĩa; colour, colouring là danh từ.',v:['colourful','kite']},
+{s:'C',q:'Viet Nam is a country with ______ ethnic groups.',o:['many','a little','much','an'],a:0,m:[N('many + danh từ đếm được số nhiều ✓'),N('a little + danh từ không đếm được'),N('much + danh từ không đếm được'),N('an + danh từ số ít bắt đầu bằng nguyên âm')],
+ e:'<b>groups</b> là danh từ <b>đếm được số nhiều</b> → dùng <b>many</b>. much, a little đi với danh từ không đếm được; "an" chỉ dùng với danh từ số ít.',v:['ethnic-group']},
+{s:'C',q:'How ______ meat do we need for the {{barbecue}} tonight?',o:['many','far','much','often'],a:2,m:[N('How many + N đếm được số nhiều'),N('How far: bao xa'),N('How much + N không đếm được ✓'),N('How often: bao lâu một lần')],
+ e:'<b>meat</b> (thịt) là danh từ <b>không đếm được</b> → hỏi số lượng bằng <b>How much</b>.',v:['barbecue']},
+{s:'C',q:'There are only ______ {{waterwheel|waterwheels}} left in my village.',o:['many','a little','much','a few'],a:3,m:[N('many: nhiều (không hợp với "only")'),N('a little + N không đếm được'),N('much + N không đếm được'),N('a few + N đếm được số nhiều: một vài ✓')],
+ e:'<b>waterwheels</b> là danh từ đếm được số nhiều, và "only" (chỉ còn) mang nghĩa ít → <b>a few</b> = một vài. a little/much dùng với danh từ không đếm được.',v:['waterwheel','village']},
+{s:'C',q:'______ is the Hoa Ban Festival celebrated? – Every year.',o:['When','How often','How','What'],a:1,m:[W('When','adv','/wen/','khi nào'),W('How often','adv','/haʊ ˈɒfn/','bao lâu một lần'),W('How','adv','/haʊ/','như thế nào'),W('What','pron','/wɒt/','cái gì')],
+ e:'Câu trả lời "Every year" (hằng năm) chỉ <b>tần suất</b> → hỏi bằng <b>How often</b> (bao lâu một lần).',v:['festival2']},
+{s:'C',q:'How ______ is it from here to the ethnic {{village}}? – About 5 kilometres.',o:['far','long','often','old'],a:0,m:[W('How far','adv','/haʊ fɑː(r)/','bao xa'),W('How long','adv','/haʊ lɒŋ/','bao lâu; dài bao nhiêu'),W('How often','adv','/haʊ ˈɒfn/','bao lâu một lần'),W('How old','adv','/haʊ əʊld/','bao nhiêu tuổi')],
+ e:'Câu trả lời "About 5 kilometres" chỉ <b>khoảng cách</b> → hỏi bằng <b>How far</b> (bao xa).',v:['village']},
+{s:'C',q:'He did the test ______ I did.',o:['as bad as','badly than','more badly than','worse than'],a:3,m:[N('as bad as: bad là tính từ, không bổ nghĩa cho "did"'),N('badly than: thiếu dạng so sánh'),N('more badly: sai, badly so sánh bất quy tắc'),N('badly → worse (bất quy tắc) ✓')],
+ e:'Bổ nghĩa cho động từ "did" → trạng từ <b>badly</b>. So sánh hơn bất quy tắc: badly → <b>worse</b> → "worse than" (làm bài tệ hơn tôi).',v:[]},
+{s:'C',q:'He drives ______ his brother.',o:['more careful than','more carefully','more carefully than','as careful as'],a:2,m:[N('careful là tính từ ✗'),N('thiếu "than" ✗'),N('more + adv + than ✓'),N('careful là tính từ ✗')],
+ e:'Bổ nghĩa cho động từ <b>drives</b> → trạng từ <b>carefully</b>. So sánh hơn với trạng từ dài: <b>more carefully than</b>. B thiếu "than" nên không nối được với "his brother".',v:['carefully']},
+{s:'C',q:'Would you {{mind}} ______ your bags somewhere else?',o:['put','putting','to put','puts'],a:1,m:[N('put: nguyên mẫu'),N('mind + V-ing ✓'),N('to put: to + V'),N('puts: chia ngôi 3 số ít')],
+ e:'Cấu trúc lịch sự: <b>Would you mind + V-ing?</b> = Bạn có phiền… không? → <b>putting</b>.',v:['mind']},
+{s:'C',q:'It is a ______ of my family that children mustn\'t go out after 9 p.m.',o:['rule','law','regulation','tradition'],a:0,m:['rule','law','regulation','tradition'],
+ e:'Quy định trong <b>gia đình</b> → dùng <b>rule</b> (nội quy, quy tắc). law là luật của nhà nước; regulation là quy định của tổ chức/nhà nước; tradition là truyền thống, không phải điều bắt buộc kiểu "mustn\'t".',v:['rule']},
+{s:'C',q:'Mr Long worked in ______ UK when he was young.',o:['the','an','a','Ø'],a:0,m:[N('the + tên nước có 2 từ trở lên / viết tắt (the UK, the USA) ✓'),N('an ✗'),N('a ✗'),N('Ø: dùng với tên nước 1 từ (Japan, France)')],
+ e:'Tên nước dạng viết tắt hoặc có từ "Kingdom, States, Republic" dùng <b>the</b>: <b>the UK</b>, the USA. Tên nước 1 từ (Japan, France) thì không dùng mạo từ.',v:[]},
+{s:'C',q:'A traditional {{tea-ceremony|tea ceremony}} in ______ Japan is a formal and {{elegant}} event.',o:['a','an','the','Ø'],a:3,m:[N('a ✗'),N('an ✗'),N('the ✗: Japan là tên nước 1 từ'),N('Ø: không dùng mạo từ trước tên nước 1 từ ✓')],
+ e:'<b>Japan</b> là tên nước chỉ có một từ → <b>không dùng mạo từ (Ø)</b>. So sánh: in the UK, in the Philippines nhưng in Japan, in Viet Nam.',v:['tea-ceremony','elegant']},
+{s:'C',q:'My father arrives in Singapore ______ Monday evening.',o:['in','at','from','on'],a:3,m:[N('in + tháng/năm/buổi chung (in the evening)'),N('at + giờ (at 7 p.m.)'),N('from: từ'),N('on + thứ / ngày cụ thể ✓')],
+ e:'Dùng <b>on</b> trước thứ trong tuần, kể cả khi có buổi đi kèm: <b>on Monday evening</b>, on Sunday morning. (Nhưng: in the evening.)',v:[]},
+{s:'C',q:'Son Tung: "Would you like to have lunch with us?" – Jack: "______"',o:['All right.','Yes, I would.','No, I wouldn\'t like.','Yes, I\'d love to.'],a:3,long:1,m:[S('Được rồi. (đáp lời đề nghị Let\'s…)'),S('Vâng, tôi sẽ. (chưa tự nhiên)'),S('Sai ngữ pháp: thiếu "to"'),S('Vâng, mình rất thích!')],
+ e:'Đáp lại lời mời <b>Would you like to…?</b> một cách tự nhiên: <b>Yes, I\'d love to.</b> (đồng ý) hoặc "I\'d love to, but…" (từ chối lịch sự). C sai ngữ pháp.',v:[]},
+// D
+{s:'D',q:'<b>CLOSEST:</b> This is the first time she has <u>worn</u> a traditional costume.',o:['taken off','put on','put up','looked after'],a:1,m:['take-off','put-on','put-up','look-after'],
+ e:'<b>wear</b> (worn) = mặc ≈ <b>put on</b> = mặc vào. take off (cởi ra) là nghĩa trái ngược; put up = dựng lên; look after = chăm sóc.',v:['wear','put-on']},
+{s:'D',q:'<b>CLOSEST:</b> While Angela was cleaning her room, she <u>discovered</u> her lost earring.',o:['gave up','found','turned on','looked for'],a:1,m:['give-up','find','turn-on','look-for'],
+ e:'<b>discover</b> = phát hiện, tìm thấy ≈ <b>find</b> (found). look for = tìm kiếm (đang tìm, chưa thấy) – dễ nhầm! give up = từ bỏ; turn on = bật.',v:['discover','look-for']},
+{s:'D',q:'<b>OPPOSITE:</b> The plane <u>landed</u> at Noi Bai Airport at 6 p.m.',o:['took off','took after','went to','turned on'],a:0,m:['take-off','take-after','go-to','turn-on'],
+ e:'<b>land</b> = (máy bay) hạ cánh. Trái nghĩa: <b>take off</b> = cất cánh. take after = giống (người thân); go to = đi đến; turn on = bật.',v:['land','take-off']},
+{s:'D',q:'<b>OPPOSITE:</b> A new hospital will be <u>built</u> in this area next year.',o:['destroyed','rebuilt','renewed','decorated'],a:0,m:['destroy','rebuild','renew','decorate2'],
+ e:'<b>build</b> = xây dựng. Trái nghĩa: <b>destroy</b> = phá hủy. rebuild (xây lại), renew (làm mới), decorate (trang trí) không mang nghĩa ngược lại.',v:['build','destroy']},
+// E
+{s:'E',q:'How many ethnic groups are there in Viet Nam?',o:['45','54','64','50'],a:1,m:[N('forty-five'),N('fifty-four ✓'),N('sixty-four'),N('fifty')],
+ e:'Câu đầu tiên: "Viet Nam has <b>54</b> ethnic groups." → B.',v:['ethnic-group']},
+{s:'E',q:'Hmong people grow rice and corn ______.',o:['on {{terraced-field|terraced fields}}','in big cities','near the sea','in their houses'],a:0,long:1,m:[S(''),S(''),S(''),S('')],
+ e:'Đoạn 1: "They grow rice and corn <b>on terraced fields</b>" → A (trên ruộng bậc thang).',v:['terraced-field']},
+{s:'E',q:'The word "<b>embroider</b>" in paragraph 2 is CLOSEST in meaning to ______.',o:['decorate cloth with patterns using a {{needle|needle and thread}}','wash clothes in the river','buy clothes at the market','sell cloth to visitors'],a:0,long:1,m:[S('trang trí vải bằng hoa văn dùng kim chỉ'),S('giặt quần áo ở sông'),S('mua quần áo ở chợ'),S('bán vải cho du khách')],
+ e:'"…and <b>embroider</b> beautiful patterns by hand" – tạo hoa văn đẹp bằng tay trên vải → <b>thêu</b> = dùng kim và chỉ trang trí hoa văn lên vải → A.',v:['embroider','pattern','needle']},
+{s:'E',q:'Who often teaches girls the skills of making costumes?',o:['their fathers','their mothers','visitors','teachers at school'],a:1,long:1,m:[S('bố của các em'),S('mẹ của các em'),S('du khách'),S('thầy cô ở trường')],
+ e:'Đoạn 2: "<b>Mothers</b> often pass down these skills to their daughters." → B.',v:['pass-down']},
+{s:'E',q:'Which of the following is NOT true according to the passage?',o:['The {{khen|khèn}} is {{made-of|made of}} {{bamboo}}.','Hmong women make costumes {{by-hand|by hand}}.','Most Hmong people live in big cities.','The {{local}} people are friendly and {{hospitable}}.'],a:2,long:1,m:[S(''),S(''),S(''),S('')],
+ e:'Đoạn 1: "Most Hmong people live in <b>small villages high in the mountains</b>" → câu C (sống ở thành phố lớn) là <b>SAI</b>. A, B, D đều có trong bài.',v:['hospitable','local','mountainous']},
+// F
+{s:'F',q:'My sister <u>enjoys</u><sup>A</sup> <u>read</u><sup>B</sup> about <u>wild animals</u><sup>C</sup> <u>and</u><sup>D</sup> natural mysteries.',o:['enjoys','read','wild animals','and'],a:1,m:[N('enjoys ✓'),N('read ✗ → reading'),N('wild animals ✓'),N('and ✓')],
+ e:'<b>enjoy + V-ing</b>. Sửa: read → <b>reading</b>. "Chị tôi thích đọc về động vật hoang dã và những bí ẩn tự nhiên."',v:['wild-animal','mystery']},
+{s:'F',q:'My father <u>asked</u><sup>A</sup> us not <u>to spending</u><sup>B</sup> too much <u>time</u><sup>C</sup> <u>playing</u><sup>D</sup> computer games.',o:['asked','to spending','time','playing'],a:1,m:[N('asked ✓'),N('to spending ✗ → to spend'),N('time ✓'),N('spend time + V-ing ✓')],
+ e:'Cấu trúc: <b>ask somebody (not) to + V nguyên mẫu</b>. Sửa: to spending → <b>to spend</b>. (Còn "spend time playing" là đúng: spend time + V-ing.)',v:[]},
+{s:'F',q:'Mr Long, <u>who</u><sup>A</sup> <u>sing</u><sup>B</sup> English songs very <u>well</u><sup>C</sup>, <u>is</u><sup>D</sup> my English teacher.',o:['who','sing','well','is'],a:1,m:[N('who: thay cho người ✓'),N('sing ✗ → sings'),N('well: trạng từ bổ nghĩa cho sing ✓'),N('is ✓')],
+ e:'"who" thay cho <b>Mr Long</b> (ngôi 3 số ít) → động từ chia <b>sings</b>. Sửa: sing → <b>sings</b>.',v:[]},
+// G
+{s:'G',t:'w',q:'I enjoy visiting the museums.',cue:'I am interested',acc:['i am interested in visiting the museums','i am interested in visiting museums'],mk:'I am {{interested-in|interested in}} visiting the {{museum|museums}}.',
+ e:'<b>enjoy + V-ing</b> = <b>be interested in + V-ing</b> (thích, hứng thú với). Sau giới từ "in" giữ V-ing.',v:['interested-in','museum']},
+{s:'G',t:'w',q:'My English isn\'t as good as yours.',cue:'Your English',acc:['your english is better than mine','your english is better than my english'],mk:'Your English is better than mine.',
+ e:'<b>A isn\'t as good as B</b> = <b>B is better than A</b>. good → better. "mine" = my English (đại từ sở hữu).',v:[]},
+{s:'G',t:'w',q:'This book isn\'t as interesting as that one.',cue:'That book',acc:['that book is more interesting than this one','that book is more interesting than this book','that book is more interesting than this'],mk:'That book is more {{interesting}} than this one.',
+ e:'<b>A isn\'t as + adj + as B</b> = <b>B is more + adj dài + than A</b>. interesting là tính từ dài → <b>more interesting than</b>.',v:['interesting']},
+{s:'G',t:'w',q:'It was raining hard, so we had to cancel the game.',cue:'We had to cancel the game',acc:['we had to cancel the game because it was raining hard','we had to cancel the game because it rained hard'],mk:'We had to {{cancel2|cancel}} the game because it was raining hard.',
+ e:'<b>so</b> + kết quả ⇄ <b>because</b> + nguyên nhân. Câu bắt đầu bằng kết quả "We had to cancel the game" → nối với nguyên nhân bằng <b>because</b>.',v:['cancel2']}
+];
+Q.forEach((q,i)=>{q.n=i+1});
+
+const CORE=['ethnic','musical','colourful','play-role','earn-living','terraced-field','raise','weave','embroider','hospitable','mountainous','folk-song','put-on','take-off','destroy','discover','carefully','minority'];
+
+/* ---------- UTIL ---------- */
+const $=s=>document.querySelector(s);
+const L='ABCD';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const rich=s=>s.replace(/\{\{([^}|]+)(?:\|([^}]+))?\}\}/g,(m,k,t)=>`<span class="vw" data-k="${k}" tabindex="0">${t||(V[k]?V[k].w:k)}</span>`);
+const plain=s=>s.replace(/\{\{([^}|]+)(?:\|([^}]+))?\}\}/g,(m,k,t)=>t||(V[k]?V[k].w:k)).replace(/<[^>]+>/g,'');
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/\bi'm\b/g,'i am').replace(/\bdoesn't\b/g,'does not').replace(/\bdon't\b/g,'do not').replace(/[.,!?;:"]/g,' ').replace(/\s+/g,' ').trim();
+function say(t,rate){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=rate||0.9;const vs=s.getVoices();const v=vs.find(x=>/en-GB/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;s.speak(u)}catch(e){}}
+
+/* ---------- FUN COMMENTS ---------- */
+const PRAISE=['Dữ vậy chòi! 🤩','Số một luôn! 🥇','Quá là vuýp! ✨','Dữ z shaoooo! 🔥'];
+const OOPS=['Ê ê ê… 😳','Rồi xong :)))','Huhuhu 😭','Nào nào nào… 🤨'];
+let lastC='';
+function cmt(ok){const a=ok?PRAISE:OOPS;let c;do{c=a[Math.floor(Math.random()*a.length)]}while(c===lastC&&a.length>1);lastC=c;return c}
+
+/* ---------- SOUND EFFECTS (Web Audio, no files needed) ---------- */
+let AC=null,sfxOn=true;
+function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
+function tone(c,f,t0,dur,type,vol,f2){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+dur+0.05)}
+function sfx(ok){
+  if(!sfxOn)return;const c=ac();if(!c)return;const t=c.currentTime+0.02;
+  if(ok){ // ting ting: vui tươi đi lên
+    [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(c,f,t+i*0.09,0.28,'triangle',0.35));
+    tone(c,2093,t+0.36,0.35,'sine',0.15);
+  }else{ // "oẳng oẳng": tụt xuống buồn cười
+    tone(c,392,t,0.28,'sawtooth',0.18,370);
+    tone(c,370,t+0.3,0.28,'sawtooth',0.18,349);
+    tone(c,349,t+0.6,0.6,'sawtooth',0.2,260);
+  }
+}
+
+/* ---------- FONT SIZE ---------- */
+const FZ=['1','1.25','1.5','1.75','2'];
+function setFz(v){document.body.style.zoom=v;$('#fz').value=v;try{localStorage.setItem('pu-fz',v)}catch(e){}}
+$('#sfxBtn').onclick=()=>{sfxOn=!sfxOn;const b=$('#sfxBtn');b.textContent=sfxOn?'🔔 Âm báo: Bật':'🔕 Âm báo: Tắt';b.setAttribute('aria-pressed',sfxOn);if(sfxOn)sfx(true)};
+$('#fz').onchange=e=>setFz(e.target.value);
+$('#fzPlus').onclick=()=>{const i=FZ.indexOf($('#fz').value);setFz(FZ[Math.min(FZ.length-1,i+1)])};
+$('#fzMinus').onclick=()=>{const i=FZ.indexOf($('#fz').value);setFz(FZ[Math.max(0,i-1)])};
+(function(){let v='1.25';try{v=localStorage.getItem('pu-fz')||v}catch(e){}setFz(FZ.includes(v)?v:'1.25')})();
+
+/* ---------- STATE ---------- */
+const st={}; Q.forEach(q=>st[q.n]={sel:null,txt:'',checked:false,ok:null,shown:false});
+
+/* ---------- RENDER ---------- */
+function render(){
+  let h='',cur='';
+  Q.forEach(q=>{
+    if(q.s!==cur){
+      if(cur)h+='</section>';
+      cur=q.s;
+      h+=`<section class="sec" id="s${cur}"><h2><span class="l">${cur}</span>${SEC[cur][0]}</h2><p class="ins">${SEC[cur][1]}</p>`;
+      if(cur==='E')h+=`<div class="passage" id="passage">${rich(PASSAGE)}<div class="tools"><button class="btn show" id="pBtn">📖 Hiện từ vựng bài đọc</button><button class="btn ghost" id="pRead">🔊 Đọc cả bài</button></div></div>`;
+    }
+    h+=`<div class="q" id="q${q.n}"></div>`;
+  });
+  h+='</section>';
+  $('#test').innerHTML=h;
+  Q.forEach(drawQ);
+  $('#pBtn').onclick=()=>{const p=$('#passage');p.classList.toggle('open');$('#pBtn').textContent=p.classList.contains('open')?'🙈 Ẩn từ vựng bài đọc':'📖 Hiện từ vựng bài đọc'};
+  $('#pRead').onclick=()=>say(plain(PASSAGE),0.85);
+}
+function meaningRow(q,i){
+  let m=q.m[i]; if(typeof m==='string')m=V[m];
+  const optTxt=q.o[i], isA=i===q.a;
+  let body;
+  if(m.n) body=`<span class="note">${m.n}</span>`;
+  else if(m.s) body=`<button class="spk" data-say="${esc(plain(optTxt))}" aria-label="Đọc">🔊</button><span>${rich(optTxt)}${m.vi?` <span class="gist">– ${m.vi}</span>`:''}</span>`;
+  else body=`<button class="spk" data-say="${esc(m.w)}" aria-label="Đọc ${esc(m.w)}">🔊</button><span><b>${m.w}</b> <span class="pos">(${m.pos})</span> <span class="ipa">${m.ipa}</span> – ${m.vi}</span>`;
+  return `<div class="mrow${isA?' ans':''}"><span class="k">${L[i]}</span>${body}</div>`;
+}
+function vchips(q){return q.v&&q.v.length?`<div><b>Từ mới trong câu:</b><div class="vchips">${q.v.map(k=>`<button class="vchip vw" data-k="${k}">${V[k].w}</button>`).join('')}</div></div>`:''}
+function drawQ(q){
+  const s=st[q.n],el=$('#q'+q.n);
+  el.className='q'+(s.checked?(s.ok?' ok':' no'):'')+(s.shown?' rev':'');
+  let h=`<div class="qh"><div class="qn">${q.n}</div><div class="qt">${q.q?rich(q.q):'<span class="pos">Chọn đáp án:</span>'}`;
+  if(q.t==='w'){
+    h+=`<div class="cue">→ ${q.cue} …</div><textarea id="t${q.n}" placeholder="Em viết lại cả câu ở đây…" ${s.checked?'readonly':''}>${esc(s.txt)}</textarea>`;
+  }else{
+    h+=`<div class="opts${q.long?' long':''}">`+q.o.map((o,i)=>{
+      let c='opt';
+      if(s.checked){if(i===q.a)c+=' right';else if(i===s.sel)c+=' wrong'}
+      else if(i===s.sel)c+=' sel';
+      return `<button class="${c}" data-q="${q.n}" data-i="${i}" ${s.checked?'disabled':''}><span class="k">${L[i]}.</span><span>${rich(o)}</span></button>`;
+    }).join('')+'</div>';
+  }
+  h+=`<div class="tools"><button class="btn check" data-act="check" data-q="${q.n}" ${s.checked?'disabled':''}>✔ Check</button><button class="btn show" data-act="show" data-q="${q.n}" ${!s.checked||s.shown?'disabled':''}>📖 Show nghĩa</button><button class="btn ghost" data-act="redo" data-q="${q.n}">↺</button></div>`;
+  if(s.checked){
+    const ans=q.t==='w'?`<span class="model">${q.mk.replace(/\{\{([^}|]+)(?:\|([^}]+))?\}\}/g,(m,k,t)=>t||V[k].w)}</span>`:`<b>${L[q.a]}. ${plain(q.o[q.a])}</b>`;
+    h+=`<div class="res ${s.ok?'ok':'no'}"><span class="v">${s.ok?'✓ ĐÚNG':'✗ SAI'}</span> <span class="cmt">${s.cmt||''}</span>${s.who?` <span class="who">👤 ${esc(nm(s.who))}</span>`:''} · Đáp án: ${ans}`;
+    if(q.t==='w')h+=` <span class="tools" style="display:inline-flex;margin:0 0 0 8px"><button class="btn ghost" data-act="mark1" data-q="${q.n}">GV chấm ✓</button><button class="btn ghost" data-act="mark0" data-q="${q.n}">GV chấm ✗</button></span>`;
+    h+=`<div style="margin-top:6px">${q.e}</div></div>`;
+    h+=`<div class="ask">🗣️ Em hãy giải thích nghĩa của ${q.t==='w'?'câu đáp án':'các đáp án'} và vì sao chọn như vậy, rồi cô bấm “Show nghĩa”.</div>`;
+  }
+  if(s.shown){
+    h+='<div class="mean">';
+    if(q.t==='w') h+=`<div class="mrow ans"><button class="spk" data-say="${esc(plain(q.mk))}">🔊</button><span>${rich(q.mk)}</span></div>`;
+    else q.o.forEach((o,i)=>h+=meaningRow(q,i));
+    h+=vchips(q)+'</div>';
+  }
+  h+='</div></div>';
+  el.innerHTML=h;
+  const ta=$('#t'+q.n); if(ta)ta.oninput=e=>{s.txt=e.target.value};
+}
+
+/* ---------- ACTIONS ---------- */
+document.addEventListener('click',e=>{
+  const o=e.target.closest('.opt');
+  if(o&&!o.disabled){const n=+o.dataset.q;st[n].sel=+o.dataset.i;drawQ(Q[n-1]);return}
+  const sp=e.target.closest('[data-say]');
+  if(sp){say(sp.dataset.say);return}
+  const vw=e.target.closest('.vw');
+  if(vw&&(vw.closest('.rev')||vw.closest('.passage.open')||vw.classList.contains('vchip'))){openPop(vw.dataset.k);return}
+  const b=e.target.closest('[data-act]');
+  if(b){
+    const n=+b.dataset.q,q=Q[n-1],s=st[n];
+    if(b.dataset.act==='check'){
+      if(q.t==='w'){
+        const raw=norm(s.txt),c=norm(q.cue);
+        if(!raw){flash(n,'Học sinh chưa viết câu trả lời.');return}
+        const full=raw.startsWith(c)?raw:c+' '+raw;
+        s.ok=q.acc.includes(full);
+      }else{
+        if(s.sel===null){flash(n,'Học sinh chưa chọn đáp án.');return}
+        s.ok=s.sel===q.a;
+      }
+      s.checked=true;s.cmt=cmt(s.ok);sfx(s.ok);credit(s);
+    }
+    if(b.dataset.act==='show')s.shown=true;
+    if(b.dataset.act==='redo'){uncredit(s);st[n]={sel:null,txt:'',checked:false,ok:null,shown:false}}
+    if(b.dataset.act==='mark1'){s.ok=true;s.cmt=cmt(true);sfx(true);if(s.cw)credit(s)}
+    if(b.dataset.act==='mark0'){s.ok=false;s.cmt=cmt(false);sfx(false);if(s.cw)credit(s)}
+    drawQ(q);updScore();
+  }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('vw'))e.target.click();if(e.key==='Escape')closePop()});
+function flash(n,msg){const el=$('#q'+n);let f=el.querySelector('.flash');if(!f){f=document.createElement('div');f.className='flash ask';el.appendChild(f)}f.textContent='⚠️ '+msg;setTimeout(()=>f.remove(),2200)}
+function openPop(k){const v=V[k];if(!v)return;$('#popBody').innerHTML=`<div class="w">${v.w}</div><div><span class="pos">(${v.pos})</span> <span class="ipa">${v.ipa}</span></div><div style="font-size:20px;margin-top:4px">${v.vi}</div><div class="row"><button data-say="${esc(v.w)}">🔊 Nghe</button><button id="slow">🐢 Đọc chậm</button></div>`;$('#pop').classList.add('open');$('#slow').onclick=()=>say(v.w,0.6);say(v.w)}
+function closePop(){$('#pop').classList.remove('open')}
+$('#popX').onclick=closePop;
+
+function updScore(){
+  const ok=Q.filter(q=>st[q.n].ok===true).length, done=Q.filter(q=>st[q.n].checked).length;
+  $('#score').textContent=`Điểm: ${ok} / ${Q.length}`;
+  const name=$('#sname').value.trim()||'Học sinh';
+  $('#fin').innerHTML=`<b>${esc(name)}</b> đã được chấm ${done}/${Q.length} câu · Đúng <b>${ok}</b> câu · Điểm hệ 10: <b>${(ok/Q.length*10).toFixed(1)}</b> · Vocab Check: <b>${vOk()}/${VL.length}</b>`;
+}
+
+/* ---------- VOCAB CHECK ---------- */
+let VL=[],vst={};
+const POSMAP=p=>/phr|idiom/.test(p)?'phr':p.split(' ')[0];
+const POSNAME={n:'danh từ (n)',v:'động từ (v)',adj:'tính từ (adj)',adv:'trạng từ (adv)',phr:'cụm từ (phrase)',prep:'giới từ (prep)'};
+function buildV(){
+  const wrong=new Set();
+  Q.forEach(q=>{if(st[q.n].checked&&!st[q.n].ok){(q.v||[]).forEach(k=>wrong.add(k));if(typeof q.m[q.a]==='string'&&V[q.m[q.a]])wrong.add(q.m[q.a])}});
+  const list=[...wrong].map(k=>({k,src:'wrong'}));
+  CORE.forEach(k=>{if(!wrong.has(k))list.push({k,src:'new'})});
+  VL=list.filter(x=>V[x.k]).slice(0,26);
+  vst={};VL.forEach(x=>vst[x.k]={chk:false,ok:null});
+  drawV();
+}
+function drawV(){
+  $('#vgrid').innerHTML=VL.map((x,i)=>{
+    const v=V[x.k],s=vst[x.k],form=!!v.ck;
+    let h=`<div class="vc${s.chk?(s.ok?' ok':' no'):''}" id="vc${i}"><div class="top"><span class="qn">${i+1}</span><span class="src ${x.src==='wrong'?'wrong':''}">${x.src==='wrong'?'Từ câu làm sai':'Từ mới'}</span>`;
+    if(form){
+      h+=`<span class="word">${v.w}</span><button class="spk" data-say="${esc(v.w)}">🔊</button></div>
+      <div class="row"><label for="vp${i}">1) Loại từ:</label><select id="vp${i}"><option value="">– chọn –</option><option value="n">n (danh từ)</option><option value="v">v (động từ)</option><option value="adj">adj (tính từ)</option><option value="adv">adv (trạng từ)</option><option value="phr">phrase (cụm từ)</option></select></div>
+      <div class="row"><label for="vi${i}">2) Viết dạng <b>${POSNAME[v.ck.to]}</b>:</label><input id="vi${i}" autocomplete="off"></div>`;
+    }else{
+      h+=`<span class="vn">“${v.vi}”</span></div><div class="row"><label for="vi${i}">Viết từ/cụm từ tiếng Anh:</label><input id="vi${i}" autocomplete="off"></div>`;
+    }
+    h+=`<div class="row"><button class="btn check" data-v="${i}">✔ Check</button><span id="vr${i}"></span></div></div>`;
+    return h;
+  }).join('');
+  $('#vgrid').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>checkV(+b.dataset.v));
+  updV();
+}
+function checkV(i,quiet){
+  const x=VL[i],v=V[x.k],s=vst[x.k],inp=norm($('#vi'+i).value);
+  let ok,msg;
+  if(v.ck){
+    const p=$('#vp'+i).value,pOk=p===POSMAP(v.pos),fOk=v.ck.a.map(norm).includes(inp);
+    ok=pOk&&fOk;
+    msg=`${pOk?'✓':'✗'} Loại từ: <b>${POSMAP(v.pos)}</b> · ${fOk?'✓':'✗'} ${POSNAME[v.ck.to]}: <b>${v.ck.a[0]}</b>`;
+  }else{
+    const accs=[v.w,...v.alt].map(norm);
+    ok=accs.includes(inp)||accs.includes(inp.replace(/s$/,''));
+    msg=`${ok?'✓':'✗'} Đáp án: <b>${v.w}</b>`;
+  }
+  s.chk=true;s.ok=ok;if(!quiet){sfx(ok);credit(s)}
+  $('#vc'+i).className='vc '+(ok?'ok':'no');
+  $('#vr'+i).innerHTML=`<span class="cmt">${cmt(ok)}</span> ${msg} <span class="ipa">${v.ipa}</span> – ${v.vi} <button class="spk" data-say="${esc(v.ck?v.ck.a[0]:v.w)}">🔊</button>`;
+  updV();
+}
+const vOk=()=>VL.filter(x=>vst[x.k]&&vst[x.k].ok).length;
+function updV(){$('#vscore').textContent=`Vocab: ${vOk()} / ${VL.length}`;updScore()}
+$('#buildV').onclick=buildV;
+$('#checkAllV').onclick=()=>{VL.forEach((x,i)=>checkV(i,true));const n=VL.length,k=vOk();sfx(n>0&&k>=n/2)};
+
+/* ---------- KEY / RESET ---------- */
+$('#keyList').innerHTML=Q.map(q=>`<li>${q.t==='w'?plain(q.mk):`<b>${L[q.a]}</b> – ${plain(q.o[q.a])}`}</li>`).join('');
+$('#keyBtn').onclick=()=>$('#key').classList.toggle('open');
+const reset=$('#resetBtn');
+reset.onclick=()=>{if(reset.dataset.c){Q.forEach(q=>st[q.n]={sel:null,txt:'',checked:false,ok:null,shown:false});render();buildV();updScore();reset.textContent='↺ Làm lại';delete reset.dataset.c}else{reset.dataset.c=1;reset.textContent='Bấm lần nữa để xoá hết';setTimeout(()=>{reset.textContent='↺ Làm lại';delete reset.dataset.c},2500)}};
+$('#sname').oninput=updScore;
+$('#sdate').value=new Date().toLocaleDateString('vi-VN');
+try{speechSynthesis.getVoices()}catch(e){}
+/* ---------- CLASS ROSTER & SCORES ---------- */
+const PART='p2';
+const ROSTER0=[['8027','NGUYỄN THU THỦY'],['8056','NGUYỄN QUANG HUY'],['8085','NGUYỄN HOÀNG GIA PHÚ'],['8093','NGUYỄN PHƯƠNG OANH'],['8097','MAI LÊ QUỲNH ANH'],['8153','VÕ NGỌC MINH ANH'],['8177','ĐỖ ĐẶNG BẢO CHÂU'],['8183','LÊ QUANG ANH'],['8185','TRẦN GIA HIẾU'],['8204','CAO NGỌC PHƯƠNG VY'],['8214','ĐOÀN MINH ĐĂNG'],['8240','LÊ HOÀNG THANH TRÚC'],['8166','NGUYỄN NGỌC BỬU']];
+let ROS=ROSTER0.map(x=>({id:x[0],name:x[1]})),PTS={},CALLED=[],ACT=null,SORTR=false;
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+(function(){const r=ls.get('pu-roster-8');if(Array.isArray(r)&&r.length)ROS=r;const p=ls.get('pu-pts-'+PART);if(p)PTS=p;const c=ls.get('pu-called-'+PART);if(Array.isArray(c))CALLED=c})();
+const P=id=>PTS[id]||(PTS[id]={ok:0,tried:0,bonus:0});
+const nm=id=>{const r=ROS.find(x=>x.id===id);return r?r.name:id};
+const score=id=>{const p=P(id);return p.ok+p.bonus};
+function rsave(){ls.set('pu-pts-'+PART,PTS);ls.set('pu-called-'+PART,CALLED)}
+function setAct(id){ACT=id;$('#actPill').textContent=id?'👤 '+nm(id):'👤 Chưa chọn HS';$('#actPill').title=id?nm(id):'';$('#stage').textContent=id?nm(id):'Bấm “Quay” để gọi một bạn';drawRoster()}
+function drawRoster(){
+  let list=ROS.map((r,i)=>({...r,i}));
+  if(SORTR)list.sort((a,b)=>score(b.id)-score(a.id)||a.i-b.i);
+  $('#rBody').innerHTML=list.map(r=>{const p=P(r.id);return `<tr class="${r.id===ACT?'act':''} ${CALLED.includes(r.id)?'done':''}"><td>${r.i+1}</td><td class="nm" data-pick="${r.id}">${esc(r.name)}${CALLED.includes(r.id)?' ✓':''}</td><td class="pt" title="Đúng ${p.ok}/${p.tried} câu, cộng thêm ${p.bonus}">${score(r.id)}<div style="font-size:11px;font-weight:400;color:var(--muted)">${p.ok}/${p.tried}</div></td><td style="white-space:nowrap"><button data-pl="${r.id}" aria-label="Cộng 1 điểm">+</button> <button data-mi="${r.id}" aria-label="Trừ 1 điểm">−</button></td></tr>`}).join('');
+  $('#rMsg').textContent=`Đã gọi ${CALLED.length}/${ROS.length} bạn · Điểm = số câu đúng + điểm cộng của cô`;
+}
+/* credit a checked question / vocab item to the student answering */
+function credit(s){
+  const w=s.cw||ACT;
+  if(s.cw){const p=P(s.cw);p.tried--;if(s.cok)p.ok--;s.cw=null}
+  if(!w){rsave();drawRoster();return}
+  const p=P(w);p.tried++;if(s.ok)p.ok++;s.cw=w;s.cok=s.ok;s.who=w;rsave();drawRoster();
+}
+function uncredit(s){if(s&&s.cw){const p=P(s.cw);p.tried--;if(s.cok)p.ok--;s.cw=null;rsave();drawRoster()}}
+function tick(){if(!sfxOn)return;const c=ac();if(!c)return;tone(c,1200,c.currentTime+0.005,0.05,'square',0.06)}
+function spin(){
+  let pool=ROS.map(r=>r.id);
+  if($('#rNoRep').checked){pool=pool.filter(id=>!CALLED.includes(id));if(!pool.length){$('#rMsg').textContent='Cả lớp đã được gọi hết! Bấm “Lượt gọi mới” để quay lại từ đầu.';return}}
+  const win=pool[Math.floor(Math.random()*pool.length)];
+  const all=ROS.map(r=>r.id);
+  const sp=$('#spin'),big=$('#spinName');sp.classList.add('open');big.classList.remove('win');$('#spinLab').textContent='Đang quay…';$('#spinId').textContent='';$('#spinOk').style.visibility='hidden';
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t=0,delay=50,k=Math.floor(Math.random()*all.length);
+  const step=()=>{
+    if(reduce||t>2200){
+      big.textContent=nm(win);big.classList.add('win');$('#spinLab').textContent='Mời bạn…';$('#spinId').textContent='Mã số '+win;$('#spinOk').style.visibility='visible';
+      if(!CALLED.includes(win))CALLED.push(win);setAct(win);rsave();sfx(true);return;
+    }
+    k=(k+1)%all.length;big.textContent=nm(all[k]);tick();t+=delay;delay=Math.min(delay*1.12,320);setTimeout(step,delay);
+  };
+  step();
+}
+$('#rBtn').onclick=()=>{$('#rp').classList.toggle('open');drawRoster()};
+$('#rpX').onclick=()=>$('#rp').classList.remove('open');
+$('#rSpin').onclick=spin;
+$('#actPill').onclick=()=>{$('#rp').classList.add('open');drawRoster()};
+$('#spinOk').onclick=()=>$('#spin').classList.remove('open');
+$('#spin').addEventListener('click',e=>{if(e.target.id==='spin'&&$('#spinOk').style.visibility!=='hidden')$('#spin').classList.remove('open')});
+$('#rRound').onclick=()=>{CALLED=[];rsave();drawRoster()};
+$('#rSort').onclick=()=>{SORTR=!SORTR;$('#rSort').textContent=SORTR?'🔢 Theo STT':'🏆 Xếp hạng';drawRoster()};
+$('#rBody').addEventListener('click',e=>{
+  const pk=e.target.closest('[data-pick]');if(pk){setAct(pk.dataset.pick===ACT?null:pk.dataset.pick);return}
+  const pl=e.target.closest('[data-pl]');if(pl){P(pl.dataset.pl).bonus++;rsave();drawRoster();sfx(true);return}
+  const mi=e.target.closest('[data-mi]');if(mi){P(mi.dataset.mi).bonus--;rsave();drawRoster();return}
+});
+const rClear=$('#rClear');
+rClear.onclick=()=>{if(rClear.dataset.c){PTS={};CALLED=[];rsave();setAct(null);rClear.textContent='🗑 Xoá điểm';delete rClear.dataset.c}else{rClear.dataset.c=1;rClear.textContent='Bấm lần nữa để xoá';setTimeout(()=>{rClear.textContent='🗑 Xoá điểm';delete rClear.dataset.c},2500)}};
+$('#rCopy').onclick=async()=>{
+  const lines=['STT\tMã\tHọ tên\tĐúng/Đã trả lời\tĐiểm cộng\tTổng điểm'].concat(ROS.map((r,i)=>{const p=P(r.id);return `${i+1}\t${r.id}\t${r.name}\t${p.ok}/${p.tried}\t${p.bonus}\t${score(r.id)}`}));
+  try{await navigator.clipboard.writeText(lines.join('\n'));$('#rMsg').textContent='Đã copy! Dán thẳng vào Excel / Google Sheets.'}catch(e){$('#rMsg').textContent='Trình duyệt chặn copy. Chị bôi đen bảng để copy giúp em.'}
+};
+$('#rEditBtn').onclick=()=>{$('#rTa').value=ROS.map(r=>r.id+' '+r.name).join('\n');$('#rEdit').classList.toggle('open')};
+$('#rSave').onclick=()=>{
+  const out=$('#rTa').value.split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=>{const m=l.match(/^(\d+)\s+(.+)$/);return m?{id:m[1],name:m[2].trim()}:{id:'HS'+(i+1),name:l}});
+  if(!out.length)return;ROS=out;ls.set('pu-roster-8',ROS);$('#rEdit').classList.remove('open');if(ACT&&!ROS.find(r=>r.id===ACT))setAct(null);drawRoster();
+};
+$('#rDef').onclick=()=>{$('#rTa').value=ROSTER0.map(x=>x.join(' ')).join('\n')};
+drawRoster();
+render();buildV();updScore();
+</script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebraic Expressions 1 – Grade 7 Maths</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--o:#f28c38;--od:#a94f0c;--ol:#fff1e2;--om:#ffd9b0;--bg:#fffaf4;--ink:#2d2420;--ok:#1d7a45;--okb:#e5f6ec;--no:#b3261e;--nob:#fdeceb}
+*{box-sizing:border-box}
+html{font-size:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:500;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--o);background:#fff;border-radius:12px;padding:.35em .9em;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+button.main{background:var(--om);border-color:var(--od)}
+button:disabled{opacity:.5;cursor:default}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:4px solid var(--o);padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:16px}
+header .who{font-weight:900;margin-right:auto}
+header label{display:flex;gap:6px;align-items:center}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;font-size:16px}
+nav button{white-space:nowrap;flex:none}
+nav button[aria-current=true]{background:var(--o);color:#fff}
+main{max-width:1100px;margin:auto;padding:0 14px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:.3em 0}
+h2{font-size:1.35rem;line-height:1.25;background:var(--o);color:#2d1600;border-radius:14px;padding:.35em .7em}
+h3{font-size:1.1rem;margin:1.2em 0 .4em;color:var(--od)}
+.card{background:#fff;border:2px solid var(--om);border-radius:16px;padding:.8em 1em;margin:.8em 0;overflow-wrap:anywhere}
+.theory{background:var(--ol)}
+.ex{font-size:1.2rem;font-weight:900;background:#fff;border-left:6px solid var(--o);border-radius:8px;padding:.4em .8em;margin:.5em 0}
+.vn{color:#6b5446;font-size:.88em}
+.v{cursor:pointer;text-decoration:underline;text-decoration-color:var(--o);text-decoration-thickness:3px;text-underline-offset:5px;font-weight:900}
+.q{border-top:2px dashed var(--om);padding:.7em 0}
+.q:first-of-type{border-top:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:.4em}
+input[type=text],select,textarea{border:2px solid #c9a98c;border-radius:10px;padding:.3em .6em;background:#fff;min-width:0;max-width:100%}
+input[type=text]{flex:1 1 9em;max-width:20em}
+textarea{width:100%;min-height:4.5em}
+.opt[aria-pressed=true]{background:var(--om);border-color:var(--od);box-shadow:0 0 0 3px var(--od) inset}
+.fb{font-weight:900;margin-top:.4em;border-radius:10px;padding:.1em .6em;display:none}
+.fb.ok{display:block;color:var(--ok);background:var(--okb)}
+.fb.no{display:block;color:var(--no);background:var(--nob)}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px;align-items:center;margin:.4em 0}
+.match select{width:100%}
+table{width:100%;border-collapse:collapse}
+td{border-bottom:1px solid var(--om);padding:.35em .3em;vertical-align:middle;overflow-wrap:anywhere}
+#pop{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(620px,94vw);background:#fff;border:4px solid var(--o);border-radius:18px;padding:.7em 1em;box-shadow:0 10px 40px #0004;z-index:20;max-height:70vh;overflow:auto}
+#pop b{font-size:1.4rem}
+#start{max-width:640px;margin:6vh auto;padding:14px;text-align:center}
+#start select{font-size:1.2rem;margin:.6em;padding:.4em 1em}
+.score{font-size:2.4rem;font-weight:900;color:var(--od);text-align:center}
+[hidden]{display:none!important}
+@media(max-width:600px){.match{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="start">
+  <div class="card theory">
+    <h1>🍊 Algebraic Expressions 1</h1>
+    <p>Grade 7 Maths · Biểu thức đại số</p>
+    <label for="stu"><b>Em tên là gì?</b></label><br>
+    <select id="stu"><option value="">— Chọn tên học sinh —</option><option>Gia Hân</option><option>Mỹ Hương</option></select><br>
+    <button class="main" id="go" disabled>Bắt đầu học ▶</button>
+  </div>
+</section>
+
+<div id="app" hidden>
+<header>
+  <span class="who" id="who"></span>
+  <label>🔍 Cỡ chữ <input type="range" id="zoom" min="125" max="200" step="5" value="125"><output id="zv">125%</output></label>
+  <button id="reset">Làm lại từ đầu</button>
+  <button id="swap">Đổi học sinh</button>
+</header>
+<nav id="nav" aria-label="Các phần của bài"></nav>
+<main id="main"></main>
+</div>
+
+<div id="pop" hidden role="dialog" aria-label="Từ vựng">
+  <b id="pw"></b> <span id="pi"></span>
+  <div id="pm"></div>
+  <div class="vn" id="pn"></div>
+  <div class="row"><button class="main" id="say">🔊 Nghe</button><button id="slow">🐢 Đọc chậm</button><button id="close">Đóng</button></div>
+</div>
+
+<script>
+const VOCAB={
+"algebraic expression":["/ˌæl.dʒɪˈbreɪ.ɪk ɪkˈspreʃ.ən/","biểu thức đại số"],
+"expression":["/ɪkˈspreʃ.ən/","biểu thức"],
+"variable":["/ˈveə.ri.ə.bəl/","biến số (chữ cái có thể thay đổi giá trị)"],
+"constant":["/ˈkɒn.stənt/","hằng số (số không đổi)"],
+"coefficient":["/ˌkəʊ.ɪˈfɪʃ.ənt/","hệ số (số đứng trước biến)"],
+"term":["/tɜːm/","số hạng"],
+"like terms":["/ˌlaɪk ˈtɜːmz/","các số hạng đồng dạng"],
+"unlike terms":["/ˌʌnˈlaɪk ˈtɜːmz/","các số hạng không đồng dạng"],
+"simplify":["/ˈsɪm.plɪ.faɪ/","rút gọn"],
+"combine":["/kəmˈbaɪn/","gộp lại, kết hợp"],
+"index":["/ˈɪn.deks/","số mũ (số nhiều: indices /ˈɪn.dɪ.siːz/)"],
+"power":["/paʊər/","luỹ thừa"],
+"multiply":["/ˈmʌl.tɪ.plaɪ/","nhân"],
+"operator":["/ˈɒp.ər.eɪ.tər/","dấu phép tính (+, −, ×, ÷)"],
+"equation":["/ɪˈkweɪ.ʒən/","phương trình (có dấu =)"],
+"brackets":["/ˈbræk.ɪts/","dấu ngoặc"],
+"expand":["/ɪkˈspænd/","khai triển, phá ngoặc"],
+"factorise":["/ˈfæk.tər.aɪz/","phân tích thành nhân tử (Mỹ viết: factorize)"],
+"common factor":["/ˌkɒm.ən ˈfæk.tər/","thừa số chung"]
+};
+const v=(w,t)=>`<span class="v" role="button" tabindex="0" data-w="${w}">${t||w}</span>`;
+const sup=s=>s.replace(/\^(\d)/g,'<sup>$1</sup>');
+
+/* q types: s=simplify, f=factorise, m=multiple choice, w=written */
+const S=(p,a,h)=>({t:'s',p,a,h});
+const F=(p,a,h)=>({t:'f',p,a,h});
+const M=(p,o,a,h)=>({t:'m',p,o,a,h});
+
+const LESSONS=[
+{nav:'1 · Expressions',title:'1. Variables, constants & expressions',
+theory:`<p>An ${v('algebraic expression')} is a maths ${v('expression')} in which one or more values are represented by a ${v('variable')}.</p>
+<p>A ${v('variable')} is usually a letter. Its value can change. A ${v('constant')} is a number on its own. Its value never changes.</p>
+<div class="ex">2 + n &nbsp;·&nbsp; 5 − y &nbsp;·&nbsp; 3x + 7</div>
+<p>In <b>3x + 7</b>: 3 is the ${v('coefficient')}, x is the variable, 7 is the constant. <b>3x</b> and <b>7</b> are two ${v('term','terms')}.</p>
+<p>An algebraic expression can have constants and variables, or only variables, but <b>not only constants</b>. An ${v('equation')} has an equals sign (=); an expression does not.</p>
+<p class="vn">💡 Biểu thức đại số phải có ít nhất một chữ (biến). Chỉ toàn số như 17 × 78 thì không phải biểu thức đại số.</p>`,
+qs:[
+M('Which one is an algebraic expression?',['17 × 78','x − h','9 × 2'],1,'Tìm biểu thức có chữ cái.'),
+M('Which one is NOT an algebraic expression?',['7y + 3x','6y × 34','5 × 2 × 2'],2,'Biểu thức nào chỉ toàn số?'),
+M('In 5y − 8, the variable is …',['5','y','8'],1,'Variable là chữ cái.'),
+M('In 5y − 8, the coefficient of y is …',['5','y','8'],0,'Số đứng ngay trước biến.'),
+M('Which one is an equation?',['2n + 1','4a − b','3x = 12'],2,'Equation có dấu bằng.')
+]},
+{nav:'2 · Index notation',title:'2. Combining variables: coefficient or index?',
+theory:`<p>If two variables are identical, we can ${v('combine')} them to make the expression easier to read.</p>
+<p><b>Adding</b> → use a ${v('coefficient')}: it tells you <i>how many</i> of the variable there are.</p>
+<div class="ex">g + g = 2g</div>
+<p><b>${v('multiply','Multiplying')}</b> → use an ${v('index')} (${v('power')}): it tells you how many times the variable is multiplied by itself.</p>
+<div class="ex">g × g = g<sup>2</sup> &nbsp;&nbsp; m × m × m = m<sup>3</sup></div>
+<p class="vn">💡 Cộng thì đếm số lượng (hệ số). Nhân thì đếm số lần nhân (số mũ).</p>`,
+qs:[
+S('x + x + x + x','4x','Có mấy chữ x được cộng?'),
+S('b × b × b','b^3','Đây là phép nhân, dùng số mũ.'),
+S('y^2 + y^2 + y^2 + y^2 + y^2','5y^2','Đếm xem có mấy y². Số mũ giữ nguyên.'),
+S('c × c × c × c × c × c','c^6','Đếm số chữ c được nhân.'),
+S('a + a + a','3a','Phép cộng, dùng hệ số.'),
+S('k × k','k^2','k nhân với chính nó 2 lần.')
+]},
+{nav:'3 · Like terms',title:'3. Collecting like terms',
+theory:`<p>${v('like terms','Like terms')} have the same variables <b>and</b> the same ${v('index','indices')}. We can ${v('simplify')} an expression by adding or subtracting their coefficients.</p>
+<div class="ex">a + b + 2a + 4b = 3a + 5b</div>
+<div class="ex">a<sup>2</sup> + 3a<sup>3</sup> + 2a<sup>2</sup> = 3a<sup>2</sup> + 3a<sup>3</sup></div>
+<p>a<sup>2</sup> and a<sup>3</sup> are ${v('unlike terms')}, so they stay separate. Use as few ${v('operator','operators')} as possible.</p>
+<p class="vn">💡 Chỉ gộp những số hạng giống hệt phần chữ và số mũ. Nhớ mang theo dấu + hoặc − đứng trước mỗi số hạng.</p>`,
+qs:[
+S('2x^2 + 3x^2','5x^2','Cộng hệ số, giữ nguyên x².'),
+S('2b^2 + 3b + b^2','3b^2 + 3b','b² và b không đồng dạng.'),
+S('4a + 2b^2 + 3b^2','4a + 5b^2','Chỉ gộp hai số hạng chứa b².'),
+S('5x + 2x^2 + 7x','2x^2 + 12x','Gộp 5x với 7x.'),
+S('9m + n + 2m','11m + n','Gộp các số hạng chứa m.'),
+S('8y − 3 − y + 9','7y + 6','Gộp y với y, số với số. Chú ý dấu.')
+]},
+{nav:'4 · Multiplying terms',title:'4. Multiplying unlike terms',
+theory:`<p>${v('unlike terms','Unlike terms')} <b>can</b> be combined when they are ${v('multiply','multiplied')}. They cannot be combined when added or subtracted.</p>
+<p><b>Step 1:</b> multiply the coefficients. <b>Step 2:</b> multiply the variables.</p>
+<div class="ex">3a × 4b = 12ab &nbsp;&nbsp; 2a<sup>2</sup> × 7b = 14a<sup>2</sup>b</div>
+<p>Same letter → add the indices:</p>
+<div class="ex">a<sup>2</sup> × a<sup>3</sup> = a<sup>5</sup></div>
+<p class="vn">💡 Viết số trước, chữ sau theo thứ tự bảng chữ cái, bỏ dấu ×.</p>`,
+qs:[
+S('x × 5','5x','Số viết trước chữ.'),
+S('p × p × p × y × y','p^3y^2','Đếm số chữ p và số chữ y.'),
+S('q × 7 × p','7pq','Số trước, rồi p, q.'),
+S('t × t × b','bt^2','t được nhân 2 lần.'),
+S('4m × 6n','24mn','Nhân 4 với 6 trước.'),
+S('3w × 2w','6w^2','w × w = w².')
+]},
+{nav:'5 · Expanding',title:'5. Expanding brackets',
+theory:`<p>To ${v('expand')} ${v('brackets')}, multiply <b>every</b> term inside by the number or term in front.</p>
+<div class="ex">2(a + b) = 2a + 2b</div>
+<div class="ex">3(x − 4) = 3x − 12</div>
+<p>A ${v('power')} outside the brackets tells you how many times to multiply the brackets by themselves.</p>
+<div class="ex">(a + b)<sup>2</sup> = (a + b) × (a + b) = a<sup>2</sup> + 2ab + b<sup>2</sup></div>
+<p class="vn">💡 Đừng quên nhân số bên ngoài với số hạng thứ hai. (a + b)² KHÔNG bằng a² + b².</p>`,
+qs:[
+S('2(x^2 + 3)','2x^2 + 6','Nhân 2 với cả x² và 3.'),
+S('2(3a + 5b)','6a + 10b','2 × 3a và 2 × 5b.'),
+S('3(x + 4)','3x + 12','3 × x và 3 × 4.'),
+S('6(10 − b)','60 − 6b','Giữ dấu trừ.'),
+S('m(m + 1)','m^2 + m','m × m và m × 1.'),
+S('d(3 + d)','3d + d^2','d × 3 và d × d.'),
+S('(x + y)^2','x^2 + 2xy + y^2','Viết thành (x + y)(x + y) rồi nhân từng cặp.'),
+S('(ab + 5)^2','a^2b^2 + 10ab + 25','(ab + 5)(ab + 5), có 4 phép nhân.')
+]},
+{nav:'6 · Factorising',title:'6. Factorising',
+theory:`<p>To ${v('factorise')} is the reverse of expanding: we put the expression back into brackets.</p>
+<p><b>Step 1:</b> find the highest ${v('common factor')} of all the terms. <b>Step 2:</b> write it outside the brackets. <b>Step 3:</b> divide each term by it.</p>
+<div class="ex">6x + 9 = 3(2x + 3)</div>
+<div class="ex">y<sup>2</sup> + 5y = y(y + 5)</div>
+<p>Check your answer by expanding it again.</p>
+<p class="vn">💡 Tìm thừa số chung lớn nhất, đặt ra ngoài ngoặc.</p>`,
+qs:[
+F('2a + 8','2(a + 4)','Số nào chia được cả 2 và 8?'),
+F('5y − 15','5(y − 3)','Thừa số chung là 5.'),
+F('12m + 18','6(2m + 3)','Tìm ước chung LỚN NHẤT của 12 và 18.'),
+F('x^2 + 7x','x(x + 7)','Cả hai số hạng đều có x.'),
+F('4b^2 − 6b','2b(2b − 3)','Thừa số chung gồm cả số và chữ.')
+]}
+];
+
+const FINAL={
+mc:[
+M('The constant in 4k + 9 is …',['4','k','9'],2),
+M('n × n × n = …',['3n','n^3','n + 3'],1),
+M('Which pair are like terms?',['3x and 3y','2a^2 and 5a^2','b and b^2'],1),
+M('Simplify 7p − 2p + p',['6p','4p','5p'],0),
+M('5a × 3b = …',['8ab','15ab','15a + b'],1),
+M('Expand 4(2c − 3)',['8c − 3','6c − 7','8c − 12'],2)
+],
+words:['variable','constant','coefficient','equation','like terms','simplify'],
+defs:[
+['equation','It says two things are equal and has an equals sign.'],
+['simplify','To make an expression shorter by combining like terms.'],
+['variable','A letter whose value can change.'],
+['like terms','Terms with the same variables and the same indices.'],
+['constant','A number that does not change.'],
+['coefficient','A number used to multiply a variable.']
+],
+pairs:[['3(a + 2)','3a + 6'],['a + a + a','3a'],['a × a × a','a^3'],['3a × 2a','6a^2'],['a(a + 3)','a^2 + 3a']],
+pairOrder:['a^3','a^2 + 3a','6a^2','3a + 6','3a'],
+wr:[
+S('6x + 4y − 2x + y','4x + 5y'),
+S('3t^2 + 5t − t^2 + 2t','2t^2 + 7t'),
+S('2r × 5r × s','10r^2s'),
+S('5(2m − 3)','10m − 15'),
+S('2(x + 3) + 4x','6x + 6'),
+S('(n + 4)^2','n^2 + 8n + 16'),
+F('9a + 12','3(3a + 4)'),
+F('k^2 − 8k','k(k − 8)')
+],
+open:[
+'Lan says: 2a + 3b = 5ab. Is she correct? Explain why. (Em có thể trả lời bằng tiếng Việt.)',
+'A rectangle has length (x + 5) cm and width 3 cm. Write an expression for its perimeter and for its area. Simplify both.'
+]
+};
+
+/* ---------- polynomial checker ---------- */
+function norm(s){return s.toLowerCase().replace(/[²³⁴⁵⁶]/g,c=>'^'+('²³⁴⁵⁶'.indexOf(c)+2)).replace(/[−–—]/g,'-').replace(/[×·.]/g,'*').replace(/\s+/g,'')}
+function mono(vars){return Object.keys(vars).sort().map(k=>k+vars[k]).join(' ')}
+function add(a,b,sign){const r=new Map(a);for(const[k,c]of b){const n=(r.get(k)||0)+sign*c;n?r.set(k,n):r.delete(k)}return r}
+function mul(a,b){let r=new Map();for(const[k1,c1]of a)for(const[k2,c2]of b){const m={};for(const p of(k1+' '+k2).split(' ').filter(Boolean))m[p[0]]=(m[p[0]]||0)+ +p.slice(1);r=add(r,new Map([[mono(m),c1*c2]]),1)}return r}
+function poly(src){const s=norm(src);let i=0;
+ function expr(){let sign=1;if(s[i]==='-'){sign=-1;i++}else if(s[i]==='+')i++;let r=add(new Map(),term(),sign);while(s[i]==='+'||s[i]==='-'){const g=s[i++]==='+'?1:-1;r=add(r,term(),g)}return r}
+ function term(){let r=factor();while(i<s.length&&/[0-9a-z(*]/.test(s[i])){if(s[i]==='*')i++;r=mul(r,factor())}return r}
+ function factor(){let b;if(s[i]==='('){i++;b=expr();if(s[i++]!==')')throw 1}else if(/\d/.test(s[i]||'')){let n='';while(/\d/.test(s[i]||''))n+=s[i++];b=+n?new Map([['',+n]]):new Map()}else if(/[a-z]/.test(s[i]||'')){b=new Map([[s[i++]+'1',1]])}else throw 1;
+  if(s[i]==='^'){i++;let n='';while(/\d/.test(s[i]||''))n+=s[i++];if(!n||+n>12)throw 1;let r=new Map([['',1]]);for(let k=0;k<+n;k++)r=mul(r,b);return r}return b}
+ const r=expr();if(i!==s.length)throw 1;return r}
+const same=(a,b)=>a.size===b.size&&[...a].every(([k,c])=>b.get(k)===c);
+function tidy(s){const parts=s.replace(/^-/,'').split(/[+-]/);return parts.every(t=>{if(!/^\d*([a-z](\^\d+)?)*$/.test(t)||!t)return false;const l=t.match(/[a-z]/g)||[];return new Set(l).size===l.length})}
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+/* returns 'ok' | 'form' | 'no' */
+function judge(q,input){let u,a;try{u=poly(input);a=poly(q.a)}catch(e){return'no'}
+ if(!same(u,a))return'no';const s=norm(input).replace(/\*/g,'');
+ if(q.t==='s')return tidy(s)&&s.replace(/^-/,'').split(/[+-]/).length===a.size?'ok':'form';
+ const m=s.match(/^(\d*[a-z]?)\(([^()]+)\)$/);if(!m||!m[1]||m[1]==='1'||!tidy(m[2]))return'form';
+ const inner=[...poly(m[2])];
+ const g=inner.reduce((x,[,c])=>gcd(x,c),0);
+ const shared=inner[0][0].split(' ').filter(Boolean).some(p=>inner.every(([k])=>k.split(' ').some(r=>r[0]===p[0])));
+ return g===1&&!shared?'ok':'form'}
+
+/* ---------- state ---------- */
+const RIGHT=['dữ vậy chòi 😎','số một luôn 🥇','quá là vuýp ✨','dữ z shaoooo 🔥'];
+const WRONG=['ê ê ê 👀','rồi xong :)))','huhuhu 🥲','nào nào nào ☝️'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let student='',state={},page=0;
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem('alg1:'+student,JSON.stringify(state))}catch(e){}};
+const load=()=>{try{state=JSON.parse(localStorage.getItem('alg1:'+student))||{}}catch(e){state={}}};
+const NAV=['📚 Vocabulary',...LESSONS.map(l=>l.nav),'🏁 Final test'];
+
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+function say(text,rate){if(!('speechSynthesis'in window)){$('pn').textContent='Thiết bị này không hỗ trợ giọng đọc.';return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate;const vs=speechSynthesis.getVoices();const gb=vs.find(x=>/en[-_]GB/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang));if(gb)u.voice=gb;speechSynthesis.speak(u)}
+let word='';
+function openWord(w){word=w;$('pw').textContent=w;$('pi').textContent=VOCAB[w][0];$('pm').textContent='🇻🇳 '+VOCAB[w][1];$('pn').textContent='';$('pop').hidden=false;say(w,.9)}
+
+/* input with ² ³ keys */
+function algebraInput(key,store){const row=el('div','row');const inp=el('input');inp.type='text';inp.value=store[key]||'';inp.placeholder='Your answer';inp.autocomplete='off';inp.autocapitalize='off';inp.spellcheck=false;inp.setAttribute('aria-label','Your answer');
+ inp.oninput=()=>{store[key]=inp.value;save()};row.append(inp);
+ for(const ch of['²','³','(',')']){const b=el('button','',ch==='²'?'x²':ch==='³'?'x³':ch);b.type='button';b.setAttribute('aria-label','Chèn '+ch);b.onclick=()=>{if(inp.disabled)return;inp.setRangeText(ch,inp.selectionStart,inp.selectionEnd,'end');inp.focus();inp.oninput()};row.append(b)}
+ return{row,inp}}
+function options(q,key,store,onpick){const row=el('div','row');q.o.forEach((o,i)=>{const b=el('button','opt',sup(o));b.setAttribute('aria-pressed',store[key]===i);b.onclick=()=>{store[key]=i;save();[...row.children].forEach((c,j)=>c.setAttribute('aria-pressed',j===i));onpick&&onpick()};row.append(b)});return row}
+const prompt_=q=>q.t==='m'?sup(q.p):`${q.t==='f'?'Factorise':/\)\s*\+\s*\d/.test(q.p)?'Expand and simplify':/\(/.test(q.p)?'Expand':'Simplify'}: <b>${sup(q.p)}</b>`;
+function setFb(f,ok,msg){f.className='fb '+(ok?'ok':'no');f.textContent=msg}
+
+function practice(li){const ans=state.p||(state.p={});const done=state.done||(state.done={});
+ const card=el('div','card','<h3>✏️ Your turn – Bài tập vận dụng</h3>');
+ LESSONS[li].qs.forEach((q,i)=>{const key=li+'-'+i;let tries=0;
+  const box=el('div','q',`<div>${i+1}. ${prompt_(q)}</div>`),fb=el('div','fb');fb.setAttribute('aria-live','polite');
+  const check=()=>{const val=ans[key];if(val===undefined||val==='')return;
+   const r=q.t==='m'?(val===q.a?'ok':'no'):judge(q,val);
+   if(r==='ok'){done[key]=1;setFb(fb,true,'✔ '+pick(RIGHT))}
+   else{delete done[key];tries++;setFb(fb,false,'✘ '+(r==='form'?(q.t==='f'?'Gần đúng rồi! Đặt thừa số chung LỚN NHẤT ra ngoài ngoặc.':'Gần đúng rồi! Em viết gọn hơn nữa nhé.'):pick(WRONG)+(tries>=2?' Gợi ý: '+q.h:' Thử lại nha.')))}
+   save()};
+  if(q.t==='m')box.append(options(q,key,ans,check));
+  else{const{row,inp}=algebraInput(key,ans);const b=el('button','main','Check');b.onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()};row.append(b);box.append(row)}
+  if(done[key])setFb(fb,true,'✔ Đã làm đúng');
+  box.append(fb);card.append(box)});
+ return card}
+
+function vocabPage(m){m.append(el('h2','','📚 New words – Từ vựng mới'));
+ const c=el('div','card','<p>Bấm vào từ <u>gạch chân</u> để xem nghĩa và nghe đọc.</p>');const t=el('table');
+ for(const w in VOCAB)t.append(el('tr','',`<td>${v(w)}</td><td class="vn">${VOCAB[w][0]}</td>`));
+ c.append(t);m.append(c)}
+
+function finalPage(m){const a=state.f||(state.f={});const locked=!!state.submitted;
+ m.append(el('h2','','🏁 Final test – Bài tổng hợp cuối giờ'));
+ m.append(el('p','','Làm hết các phần rồi bấm <b>Nộp bài</b>. Phần A, B, C, D được chấm tự động (25 điểm); phần E cô chấm.'));
+ const marks=[];
+ const mark=(host,ok)=>{const f=el('div','fb');setFb(f,ok,ok?'✔ Đúng':'✘ Chưa đúng');host.append(f)};
+ let c=el('div','card','<h3>A. Multiple choice – Trắc nghiệm (6)</h3>');
+ FINAL.mc.forEach((q,i)=>{const b=el('div','q',`<div>${i+1}. ${sup(q.p)}</div>`);b.append(options(q,'a'+i,a));const ok=a['a'+i]===q.a;marks.push(['A'+(i+1),ok,a['a'+i]===undefined?'':q.o[a['a'+i]]]);if(locked)mark(b,ok);c.append(b)});m.append(c);
+
+ const matching=(title,prefix,label,items,opts,correct)=>{const card=el('div','card',`<h3>${title}</h3>`);
+  items.forEach((it,i)=>{const r=el('div','match',`<div>${i+1}. ${it}</div>`),s=el('select');s.setAttribute('aria-label','Chọn đáp án câu '+(i+1));
+   s.append(new Option('— chọn —',''));opts.forEach(([val,text])=>s.append(new Option(text,val)));s.value=a[prefix+i]||'';s.onchange=()=>{a[prefix+i]=s.value;save()};r.append(s);card.append(r);
+   const ok=a[prefix+i]===correct[i];marks.push([label+(i+1),ok,a[prefix+i]||'']);if(locked)mark(card,ok)});m.append(card)};
+ const pretty=s=>s.replace(/\^2/g,'²').replace(/\^3/g,'³');
+ matching('B. Matching – Nối định nghĩa với từ (6)','b','B',FINAL.defs.map(d=>d[1]),FINAL.words.map(w=>[w,w]),FINAL.defs.map(d=>d[0]));
+ matching('C. Matching – Nối biểu thức bằng nhau (5)','c','C',FINAL.pairs.map(p=>'<b>'+sup(p[0])+'</b>'),FINAL.pairOrder.map(x=>[x,pretty(x)]),FINAL.pairs.map(p=>p[1]));
+
+ c=el('div','card','<h3>D. Written answers – Tự luận ngắn (8)</h3><p class="vn">Bấm x², x³ để viết số mũ.</p>');
+ FINAL.wr.forEach((q,i)=>{const b=el('div','q',`<div>${i+1}. ${prompt_(q)}</div>`);const{row,inp}=algebraInput('d'+i,a);b.append(row);const ok=judge(q,a['d'+i]||'')==='ok';marks.push(['D'+(i+1),ok,a['d'+i]||'']);if(locked)mark(b,ok);c.append(b)});m.append(c);
+
+ c=el('div','card','<h3>E. Explain – Tự luận (cô chấm)</h3>');
+ FINAL.open.forEach((p,i)=>{const b=el('div','q',`<div>${i+1}. ${p}</div>`),t=el('textarea');t.value=a['e'+i]||'';t.setAttribute('aria-label','Câu trả lời E'+(i+1));t.oninput=()=>{a['e'+i]=t.value;save()};b.append(t);c.append(b)});m.append(c);
+
+ if(!locked){const b=el('button','main','📮 Nộp bài'),warn=el('div','fb');let armed=false;
+  b.onclick=()=>{const empty=[...marks.keys()].filter(k=>{const id=marks[k][0];return a[id[0].toLowerCase()+(+id.slice(1)-1)]===undefined||a[id[0].toLowerCase()+(+id.slice(1)-1)]===''}).length;
+   if(empty&&!armed){armed=true;setFb(warn,false,`Em còn ${empty} câu chưa làm. Bấm Nộp bài lần nữa nếu muốn nộp luôn.`);return}
+   state.submitted=true;save();render();$('result').scrollIntoView()};
+  m.append(b,warn)}
+ else{[...m.querySelectorAll('.card button,.card input,.card select,.card textarea')].forEach(x=>x.disabled=true);
+  const n=marks.filter(x=>x[1]).length,total=marks.length;
+  const r=el('div','card theory');r.id='result';
+  r.innerHTML=`<div class="score">${student}: ${n}/${total}</div><p style="text-align:center"><b>${n>=total*.8?pick(RIGHT):n>=total*.5?'Ổn áp đó, xem lại mấy câu sai nha 💪':pick(WRONG)+' Mình ôn lại rồi làm tiếp nha 💪'}</b></p>`;
+  const report=[`${student} – Algebraic Expressions 1: ${n}/${total}`,...marks.map(x=>`${x[0]} ${x[1]?'✔':'✘'} ${x[2]}`),...FINAL.open.map((p,i)=>`E${i+1}: ${a['e'+i]||'(chưa làm)'}`)].join('\n');
+  const row=el('div','row'),copy=el('button','main','📋 Copy kết quả'),redo=el('button','','🔁 Làm lại bài cuối giờ'),out=el('textarea');out.value=report;out.readOnly=true;out.hidden=true;out.setAttribute('aria-label','Kết quả');
+  copy.onclick=()=>{const fail=()=>{out.hidden=false;out.select()};try{navigator.clipboard.writeText(report).then(()=>copy.textContent='Đã copy ✔',fail)}catch(e){fail()}};
+  redo.onclick=()=>{delete state.f;delete state.submitted;save();render();scrollTo(0,0)};
+  row.append(copy,redo);r.append(row,out);m.append(r)}}
+
+function render(){const m=$('main');m.innerHTML='';$('pop').hidden=true;
+ [...$('nav').children].forEach((b,i)=>b.setAttribute('aria-current',i===page));
+ if(page===0)vocabPage(m);
+ else if(page<=LESSONS.length){const l=LESSONS[page-1];m.append(el('h2','',l.title));m.append(el('div','card theory',l.theory));m.append(practice(page-1))}
+ else finalPage(m);
+ if(page<NAV.length-1){const n=el('button','main','Phần tiếp theo ▶');n.onclick=()=>go(page+1);m.append(n)}}
+function go(i){page=i;render();scrollTo(0,0);$('nav').children[i].scrollIntoView({block:'nearest',inline:'center'})}
+
+NAV.forEach((t,i)=>{const b=el('button','',t);b.onclick=()=>go(i);$('nav').append(b)});
+$('stu').onchange=()=>$('go').disabled=!$('stu').value;
+$('go').onclick=()=>{student=$('stu').value;if(!student)return;load();$('who').textContent='👩‍🎓 '+student;$('start').hidden=true;$('app').hidden=false;go(0)};
+$('swap').onclick=()=>{$('app').hidden=true;$('pop').hidden=true;$('start').hidden=false;$('stu').value='';$('go').disabled=true};
+let armedReset=false;
+$('reset').onclick=()=>{if(!armedReset){armedReset=true;$('reset').textContent='Bấm lần nữa để xoá bài';setTimeout(()=>{armedReset=false;$('reset').textContent='Làm lại từ đầu'},3000);return}armedReset=false;$('reset').textContent='Làm lại từ đầu';state={};save();go(0)};
+/* base 16px × zoom */
+function zoom(z){document.documentElement.style.fontSize=(16*z/100)+'px';$('zv').textContent=z+'%'}
+$('zoom').oninput=e=>{zoom(+e.target.value);try{localStorage.setItem('alg1:zoom',e.target.value)}catch(x){}};
+let z=125;try{z=+localStorage.getItem('alg1:zoom')||125}catch(e){}
+$('zoom').value=z;zoom(z);
+document.addEventListener('click',e=>{const w=e.target.closest('.v');if(w)openWord(w.dataset.w)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('v')){e.preventDefault();openWord(e.target.dataset.w)}});
+$('say').onclick=()=>say(word,.9);$('slow').onclick=()=>say(word,.55);$('close').onclick=()=>$('pop').hidden=true;
+</script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Axit và Kiềm</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@700&display=swap">
+
+<style>
+/* Layout: a lab bench — the indicator beaker is the hero instrument, the test tools sit on the shelf below it. */
+:root{
+  --bench:#F6F4F2; --card:#FFFFFF; --ink:#211B2A; --muted:#6C6378;
+  --plum:#6A3D8C; --plum-soft:#F3EEF8; --line:#E0D9E8;
+  --acid:#C0392B; --neutral:#2E7D32; --alkali:#5A3E9E; --warn:#B4510F;
+  --f-display:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;
+  --f-body:'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono','Consolas',monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bench:#14111A; --card:#1C1824; --ink:#EDE8F2; --muted:#A197AE;
+    --plum:#C39BE0; --plum-soft:#231C2D; --line:#2E2739;
+    --acid:#EE8878; --neutral:#73C98A; --alkali:#B6A1E8; --warn:#E8A163;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bench:#14111A; --card:#1C1824; --ink:#EDE8F2; --muted:#A197AE;
+  --plum:#C39BE0; --plum-soft:#231C2D; --line:#2E2739;
+  --acid:#EE8878; --neutral:#73C98A; --alkali:#B6A1E8; --warn:#E8A163;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bench);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.en{color:var(--muted);font-style:italic;font-size:.9rem}
+
+header.hero{padding-block:40px 24px}
+.kicker{font-family:var(--f-display);font-size:.76rem;letter-spacing:.17em;text-transform:uppercase;color:var(--plum)}
+h1{font-size:clamp(2.1rem,6vw,3.4rem);font-weight:700;margin-top:10px;letter-spacing:-.02em}
+.lead{margin-top:12px;color:var(--muted);max-width:58ch}
+.aims{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin-top:20px;list-style:none;padding:0}
+.aims li{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--plum);
+  border-radius:0 9px 9px 0;padding:10px 14px;font-size:.9rem;min-width:0}
+.aims b{font-family:var(--f-display);color:var(--plum)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-block:18px;min-width:0}
+.chead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tagnum{font-family:var(--f-display);font-size:.74rem;font-weight:700;letter-spacing:.11em;color:var(--card);
+  background:var(--plum);border-radius:5px;padding:4px 10px;flex:none}
+h2{font-size:clamp(1.22rem,3vw,1.58rem);font-weight:700}
+.sub{color:var(--muted);font-size:.92rem;margin-top:8px;max-width:70ch}
+
+/* --- hero instrument --- */
+.benchrow{display:grid;grid-template-columns:190px minmax(0,1fr);gap:26px;align-items:center;margin-top:22px}
+@media (max-width:640px){.benchrow{grid-template-columns:1fr}}
+.beaker{position:relative;width:170px;height:200px;margin:0 auto}
+.beaker svg{display:block;width:100%;height:100%}
+.readout{min-width:0}
+.phbig{font-family:var(--f-mono);font-size:clamp(2.4rem,8vw,3.6rem);line-height:1;font-weight:700}
+.verdict{font-family:var(--f-display);font-size:clamp(1.2rem,3.4vw,1.7rem);font-weight:700;margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:.82rem;font-weight:600;border-radius:999px;padding:5px 13px;border:1.5px solid}
+.detail{margin-top:12px;font-size:.95rem;color:var(--muted)}
+.detail b{color:var(--ink)}
+.slider{margin-top:20px}
+.slider input{width:100%;accent-color:var(--plum)}
+.scalebar{display:grid;grid-template-columns:repeat(15,1fr);gap:2px;margin-top:10px;border-radius:6px;overflow:hidden}
+.scalebar span{height:16px;display:block}
+.scalemarks{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.76rem;color:var(--muted);margin-top:4px}
+
+/* --- litmus bench --- */
+.pickrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pick{font:inherit;font-size:.88rem;font-weight:500;background:var(--bench);color:var(--ink);
+  border:1.5px solid var(--line);border-radius:999px;padding:7px 15px;cursor:pointer}
+.pick:hover{border-color:var(--plum)}
+.pick[aria-pressed="true"]{background:var(--plum);color:var(--card);border-color:var(--plum)}
+.strips{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px;align-items:flex-start}
+.stripset{display:flex;align-items:center;gap:14px;min-width:0}
+.strip{width:48px;height:118px;border-radius:7px;border:2px solid rgba(0,0,0,.25);
+  transition:background .45s ease}
+.arrow{font-family:var(--f-mono);color:var(--muted);font-size:1.3rem}
+.striplab{font-size:.82rem;color:var(--muted);text-align:center;margin-top:7px;width:62px}
+.result{margin-top:18px;font-size:.98rem;background:var(--plum-soft);border-radius:10px;padding:14px 16px}
+
+/* --- comparison --- */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px;margin-top:20px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bench);min-width:0}
+.panel h3{font-size:1.08rem}
+.panel ul{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:.92rem}
+
+/* --- cabbage --- */
+.cabrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:20px}
+.cab{border-radius:11px;padding:16px 8px;text-align:center;color:#fff;border:1px solid rgba(0,0,0,.2)}
+.cab .p{font-family:var(--f-mono);font-size:1.25rem;font-weight:700}
+.cab .n{font-size:.78rem;margin-top:4px;opacity:.95}
+
+/* --- sort game --- */
+.gamebox{margin-top:18px}
+.subject{font-family:var(--f-display);font-size:clamp(1.5rem,5vw,2.3rem);font-weight:700;text-align:center;
+  background:var(--plum-soft);border-radius:13px;padding:26px 18px}
+.subject .vi{display:block;font-family:var(--f-body);font-size:.95rem;font-weight:400;color:var(--muted);margin-top:6px}
+.binrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media (max-width:480px){.binrow{grid-template-columns:1fr}}
+.bin{font:inherit;font-family:var(--f-display);font-weight:700;font-size:1rem;border-radius:11px;
+  padding:15px 8px;cursor:pointer;border:2px solid;background:var(--card)}
+.bin.a{color:var(--acid);border-color:var(--acid)}
+.bin.n{color:var(--neutral);border-color:var(--neutral)}
+.bin.k{color:var(--alkali);border-color:var(--alkali)}
+.bin:disabled{cursor:default;opacity:.55}
+.bin.hit{opacity:1;color:#fff}
+.bin.a.hit{background:var(--acid)}.bin.n.hit{background:var(--neutral)}.bin.k.hit{background:var(--alkali)}
+.gfoot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.score{font-family:var(--f-mono);font-size:.94rem;color:var(--muted)}
+.score b{color:var(--neutral);font-size:1.15rem}
+.btn{font:inherit;font-weight:600;background:var(--plum);color:var(--card);border:0;border-radius:9px;padding:10px 22px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--plum)}
+.fb{font-size:.94rem;margin-top:12px;min-height:1.6em}
+.fb.ok{color:var(--neutral)}.fb.no{color:var(--acid)}
+
+button:focus-visible,input:focus-visible{outline:2.5px solid var(--plum);outline-offset:2px}
+footer{padding-block:26px 44px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">Science 7 · Bài 1 · trang 28–29</div>
+  <h1>Axit và Kiềm</h1>
+  <p class="lead">Acids and Alkalis — bàn thí nghiệm ảo. Kéo, bấm và cho học sinh đoán trước khi máy đổi màu.</p>
+  <ul class="aims">
+    <li><b>1.</b> Thang pH từ 0 đến 14<br><span class="en">the pH scale, 0 – 14</span></li>
+    <li><b>2.</b> Phát hiện axit, kiềm bằng chất chỉ thị<br><span class="en">detect them using indicators</span></li>
+    <li><b>3.</b> Axit và kiềm thường gặp<br><span class="en">common acids and alkalis</span></li>
+  </ul>
+</header>
+
+<!-- 1. BEAKER -->
+<section class="card">
+  <div class="chead"><span class="tagnum">DỤNG CỤ 1</span><h2>Cốc chất chỉ thị vạn năng</h2></div>
+  <p class="sub">Kéo thanh trượt để đổi pH. Cốc đổi màu đúng theo bảng universal indicator, kèm luôn nhãn cảnh báo và một chất thật có pH đó. Hỏi học sinh đoán màu <b>trước</b> khi kéo.</p>
+  <div class="benchrow">
+    <div class="beaker">
+      <svg viewBox="0 0 170 200" role="img" aria-label="Cốc thuỷ tinh chứa dung dịch đổi màu theo pH">
+        <path d="M34 18 L34 160 Q34 184 58 184 L112 184 Q136 184 136 160 L136 18"
+              fill="none" stroke="currentColor" stroke-width="4" opacity=".35"/>
+        <clipPath id="cup"><path d="M38 22 L38 160 Q38 180 58 180 L112 180 Q132 180 132 160 L132 22 Z"/></clipPath>
+        <rect id="liquid" x="38" y="70" width="94" height="112" clip-path="url(#cup)" fill="#3FA64A"/>
+        <ellipse id="surface" cx="85" cy="70" rx="47" ry="6" fill="#fff" opacity=".28" clip-path="url(#cup)"/>
+        <g stroke="currentColor" stroke-width="2.5" opacity=".35">
+          <line x1="34" y1="60" x2="48" y2="60"/><line x1="34" y1="96" x2="48" y2="96"/><line x1="34" y1="132" x2="48" y2="132"/>
+        </g>
+        <path d="M30 16 L140 16" stroke="currentColor" stroke-width="5" opacity=".35" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="readout">
+      <div class="phbig" id="phbig">pH 7</div>
+      <div class="verdict" id="verdict">TRUNG TÍNH</div>
+      <div class="chips" id="chips"></div>
+      <div class="detail" id="detail"></div>
+    </div>
+  </div>
+  <div class="slider">
+    <input type="range" id="ph" min="0" max="14" step="1" value="7" aria-label="Chọn giá trị pH">
+    <div class="scalebar" id="scalebar"></div>
+    <div class="scalemarks"><span>0 — axit mạnh nhất</span><span>7</span><span>14 — kiềm mạnh nhất</span></div>
+  </div>
+</section>
+
+<!-- 2. LITMUS -->
+<section class="card">
+  <div class="chead"><span class="tagnum">DỤNG CỤ 2</span><h2>Bàn thử giấy quỳ</h2></div>
+  <p class="sub">Chọn một dung dịch, rồi bấm <b>Nhúng giấy quỳ</b>. Hai mẩu giấy — một xanh, một đỏ — sẽ đổi màu đúng quy tắc của bài.</p>
+  <div class="pickrow" id="picks"></div>
+  <div class="strips">
+    <div>
+      <div class="stripset">
+        <div><div class="strip" id="bstrip" style="background:#2E6FB7"></div><div class="striplab">quỳ XANH</div></div>
+        <span class="arrow">→</span>
+        <div><div class="strip" id="bout" style="background:#2E6FB7"></div><div class="striplab">kết quả</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="stripset">
+        <div><div class="strip" id="rstrip" style="background:#D13A2E"></div><div class="striplab">quỳ ĐỎ</div></div>
+        <span class="arrow">→</span>
+        <div><div class="strip" id="rout" style="background:#D13A2E"></div><div class="striplab">kết quả</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="result" id="litres"></div>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn" id="dip">Nhúng giấy quỳ</button>
+    <button class="btn ghost" id="rinse">Rửa sạch</button>
+  </div>
+</section>
+
+<!-- 3. COMPARISON -->
+<section class="card">
+  <div class="chead"><span class="tagnum">DỤNG CỤ 3</span><h2>Giấy quỳ hay chất chỉ thị vạn năng?</h2></div>
+  <p class="sub">Câu hỏi thi rất hay gặp. Chốt một câu cho học sinh chép: <b>quỳ cho biết LÀ GÌ, universal cho biết MẠNH ĐẾN ĐÂU.</b></p>
+  <div class="two">
+    <div class="panel">
+      <h3 style="color:var(--acid)">Litmus — giấy quỳ</h3>
+      <p class="en">tells you IF, not how strong</p>
+      <ul>
+        <li>Chỉ có <b>hai màu</b>: đỏ và xanh</li>
+        <li>Axit làm quỳ <b>xanh hoá đỏ</b></li>
+        <li>Kiềm làm quỳ <b>đỏ hoá xanh</b></li>
+        <li>Trung tính thì <b>không đổi màu nào</b></li>
+        <li><b>Không</b> cho biết mạnh hay yếu</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 style="color:var(--alkali)">Universal indicator</h3>
+      <p class="en">tells you HOW STRONG</p>
+      <ul>
+        <li>Có <b>cả dải màu</b> ứng với từng số pH</li>
+        <li>Cho biết <b>chính xác mức độ</b> axit hay kiềm</li>
+        <li>Đỏ → cam → vàng = axit</li>
+        <li>Xanh lá = trung tính</li>
+        <li>Xanh dương → tím = kiềm</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. CABBAGE -->
+<section class="card">
+  <div class="chead"><span class="tagnum">DỤNG CỤ 4</span><h2>Bảng màu bắp cải tím</h2></div>
+  <p class="sub">Dùng khi làm thí nghiệm STEM. Nhắc học sinh: màu bắp cải tím <b>khác</b> màu universal indicator — không được đọc nhầm bảng.</p>
+  <div class="cabrow" id="cabrow"></div>
+</section>
+
+<!-- 5. GAME -->
+<section class="card">
+  <div class="chead"><span class="tagnum">DỤNG CỤ 5</span><h2>Phân loại nhanh</h2></div>
+  <p class="sub">Máy đưa ra một chất, lớp đoán axit – trung tính – kiềm. Chia hai đội, đội nào sai thì nhường lượt.</p>
+  <div class="gamebox">
+    <div class="subject" id="subject"></div>
+    <div class="binrow">
+      <button class="bin a" data-k="acid">AXIT<br><span style="font-weight:400;font-size:.82rem">pH &lt; 7</span></button>
+      <button class="bin n" data-k="neutral">TRUNG TÍNH<br><span style="font-weight:400;font-size:.82rem">pH = 7</span></button>
+      <button class="bin k" data-k="alkali">KIỀM<br><span style="font-weight:400;font-size:.82rem">pH &gt; 7</span></button>
+    </div>
+    <div class="fb" id="gfb"></div>
+    <div class="gfoot">
+      <span class="score">Đúng <b id="sc">0</b> / <span id="tot">0</span></span>
+      <span style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn ghost" id="reset">Đặt lại điểm</button>
+        <button class="btn" id="next">Chất tiếp theo</button>
+      </span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Giáo viên Phương Uyên · THCS Huỳnh Khương Ninh</span>
+  <span>Science 7 · Acids and Alkalis</span>
+</footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var PH = ['#E02020','#E8482A','#F06A20','#F58A1F','#F7A81D','#F2CE1B','#C6D21A',
+            '#3FA64A','#2FA98A','#2E94B9','#2E6FB7','#3B4FA8','#5A3E9E','#7B3192','#8E2A86'];
+  var EXAMPLE = ['axit ắc quy (battery acid)','axit clohidric loãng (HCl)','nước chanh (lemon juice)',
+    'giấm (vinegar)','cà chua (tomato)','cà phê đen (coffee)','sữa tươi (milk)','nước tinh khiết (pure water)',
+    'nước biển (sea water)','kem đánh răng (toothpaste)','xà phòng (soap)','amoniac (ammonia)',
+    'thuốc tẩy (bleach)','nước thông cống (drain cleaner)','natri hidroxit (NaOH)'];
+
+  /* colour strip under the slider */
+  $('scalebar').innerHTML = PH.map(function(c){ return '<span style="background:'+c+'"></span>'; }).join('');
+
+  function hazard(p){
+    if (p <= 2) return ['ĂN MÒN  ·  corrosive','var(--acid)'];
+    if (p <= 4) return ['KÍCH ỨNG  ·  irritant','var(--warn)'];
+    if (p >= 13) return ['ĂN MÒN  ·  corrosive','var(--alkali)'];
+    if (p >= 10) return ['KÍCH ỨNG  ·  irritant','var(--warn)'];
+    return ['Không có nhãn cảnh báo trong bài','var(--muted)'];
+  }
+  function strength(p){
+    if (p === 7) return 'trung tính';
+    if (p < 7) return p <= 2 ? 'axit RẤT MẠNH' : (p <= 4 ? 'axit mạnh' : 'axit yếu');
+    return p >= 13 ? 'kiềm RẤT MẠNH' : (p >= 10 ? 'kiềm mạnh' : 'kiềm yếu');
+  }
+  function setPH(){
+    var p = +$('ph').value;
+    var col = PH[p];
+    $('liquid').setAttribute('fill', col);
+    $('phbig').textContent = 'pH ' + p;
+    var kind = p < 7 ? ['AXIT','var(--acid)'] : (p === 7 ? ['TRUNG TÍNH','var(--neutral)'] : ['KIỀM','var(--alkali)']);
+    $('verdict').textContent = kind[0];
+    $('verdict').style.color = kind[1];
+    var hz = hazard(p);
+    $('chips').innerHTML =
+      '<span class="chip" style="color:' + kind[1] + ';border-color:' + kind[1] + '">' + strength(p) + '</span>'
+      + '<span class="chip" style="color:' + hz[1] + ';border-color:' + hz[1] + '">' + hz[0] + '</span>';
+    var lit = p < 7 ? 'Giấy quỳ <b>xanh hoá đỏ</b>.' : (p === 7 ? 'Giấy quỳ <b>không đổi màu</b>.' : 'Giấy quỳ <b>đỏ hoá xanh</b>.');
+    $('detail').innerHTML = 'Ví dụ thật: <b>' + EXAMPLE[p] + '</b><br>' + lit;
+  }
+  $('ph').addEventListener('input', setPH);
+  setPH();
+
+  /* ---- litmus bench ---- */
+  var SOL = [
+    ['Nước chanh', 2], ['Giấm', 3], ['Nước tinh khiết', 7], ['Xà phòng', 10],
+    ['Thuốc tẩy', 12], ['Axit HCl', 1], ['Dung dịch NaOH', 14], ['Sữa', 6]
+  ];
+  var current = 0, dipped = false;
+  $('picks').innerHTML = SOL.map(function(s, i){
+    return '<button class="pick" aria-pressed="' + (i === 0) + '" data-i="' + i + '">' + s[0] + '</button>';
+  }).join('');
+  function rinse(){
+    dipped = false;
+    $('bout').style.background = '#2E6FB7';
+    $('rout').style.background = '#D13A2E';
+    var s = SOL[current];
+    $('litres').innerHTML = 'Đã chọn <b>' + s[0] + '</b>. Hỏi lớp xem hai mẩu giấy sẽ ra màu gì, rồi bấm <b>Nhúng giấy quỳ</b>.';
+  }
+  function dip(){
+    dipped = true;
+    var s = SOL[current], p = s[1];
+    var blueOut, redOut, txt;
+    if (p < 7){
+      blueOut = '#D13A2E'; redOut = '#D13A2E';
+      txt = '<b>' + s[0] + '</b> có pH ' + p + ' → <b style="color:var(--acid)">AXIT</b>. Quỳ xanh <b>hoá đỏ</b>; quỳ đỏ <b>giữ nguyên đỏ</b>.';
+    } else if (p === 7){
+      blueOut = '#2E6FB7'; redOut = '#D13A2E';
+      txt = '<b>' + s[0] + '</b> có pH 7 → <b style="color:var(--neutral)">TRUNG TÍNH</b>. <b>Không mẩu nào đổi màu</b> — đây chính là cách nhận ra nước.';
+    } else {
+      blueOut = '#2E6FB7'; redOut = '#2E6FB7';
+      txt = '<b>' + s[0] + '</b> có pH ' + p + ' → <b style="color:var(--alkali)">KIỀM</b>. Quỳ đỏ <b>hoá xanh</b>; quỳ xanh <b>giữ nguyên xanh</b>.';
+    }
+    $('bout').style.background = blueOut;
+    $('rout').style.background = redOut;
+    $('litres').innerHTML = txt;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.pick'), function(b){
+    b.addEventListener('click', function(){
+      current = +b.dataset.i;
+      Array.prototype.forEach.call(document.querySelectorAll('.pick'), function(o){
+        o.setAttribute('aria-pressed', String(o === b));
+      });
+      rinse();
+    });
+  });
+  $('dip').addEventListener('click', dip);
+  $('rinse').addEventListener('click', rinse);
+  rinse();
+
+  /* ---- cabbage chart ---- */
+  var CAB = [[2,'#C62828','Đỏ','Red'],[4,'#8E24AA','Tím','Purple'],[6,'#6A3D9A','Tím hoa cà','Violet'],
+             [8,'#2E5FB7','Xanh dương','Blue'],[10,'#1E9E8A','Xanh lục lam','Blue-Green'],[12,'#B8C62E','Vàng lục','Greenish Yellow']];
+  $('cabrow').innerHTML = CAB.map(function(c){
+    return '<div class="cab" style="background:' + c[1] + '"><div class="p">pH ' + c[0] + '</div>'
+      + '<div class="n">' + c[2] + '</div><div class="n" style="opacity:.8">' + c[3] + '</div></div>';
+  }).join('');
+
+  /* ---- sort game ---- */
+  var ITEMS = [
+    ['Nước chanh','lemon juice',2],['Giấm','vinegar',3],['Nước tinh khiết','pure water',7],
+    ['Xà phòng','soap',10],['Thuốc tẩy','bleach',12],['Kem đánh răng','toothpaste',9],
+    ['Cà phê','coffee',5],['Sữa tươi','milk',6],['Bột nở','baking powder',8],
+    ['Nước thông cống','drain cleaner',13],['Axit ắc quy','battery acid',1],['Amoniac','ammonia',11],
+    ['Nước cam','orange juice',3],['Thuốc đau dạ dày','indigestion medicine',10],
+    ['Nước ngọt có ga','soda',3],['Nước biển','sea water',8]
+  ];
+  var score = 0, asked = 0, cur = null, answered = false;
+  function kindOf(p){ return p < 7 ? 'acid' : (p === 7 ? 'neutral' : 'alkali'); }
+  function label(k){ return k === 'acid' ? 'AXIT' : (k === 'neutral' ? 'TRUNG TÍNH' : 'KIỀM'); }
+  function nextItem(){
+    answered = false;
+    cur = ITEMS[Math.floor(Math.random() * ITEMS.length)];
+    $('subject').innerHTML = cur[0] + '<span class="vi">' + cur[1] + '</span>';
+    $('gfb').textContent = '';
+    $('gfb').className = 'fb';
+    Array.prototype.forEach.call(document.querySelectorAll('.bin'), function(b){
+      b.disabled = false; b.classList.remove('hit');
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.bin'), function(b){
+    b.addEventListener('click', function(){
+      if (answered) return;
+      answered = true; asked++;
+      var right = kindOf(cur[2]);
+      var ok = b.dataset.k === right;
+      if (ok) score++;
+      Array.prototype.forEach.call(document.querySelectorAll('.bin'), function(o){
+        o.disabled = true;
+        if (o.dataset.k === right) o.classList.add('hit');
+      });
+      $('sc').textContent = score;
+      $('tot').textContent = asked;
+      $('gfb').textContent = (ok ? 'Chính xác. ' : 'Chưa đúng. ')
+        + cur[0] + ' có pH khoảng ' + cur[2] + ' → ' + label(right) + '.';
+      $('gfb').className = 'fb ' + (ok ? 'ok' : 'no');
+    });
+  });
+  $('next').addEventListener('click', nextItem);
+  $('reset').addEventListener('click', function(){
+    score = 0; asked = 0; $('sc').textContent = '0'; $('tot').textContent = '0'; nextItem();
+  });
+  nextItem();
+})();
+</script>
+
+</body></html>

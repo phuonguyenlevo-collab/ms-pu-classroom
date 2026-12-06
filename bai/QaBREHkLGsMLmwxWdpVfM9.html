@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5 Food & Drink – Team Battle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF6EC; --card:#FFFFFF; --ink:#3B2414; --muted:#8A6A55;
+  --or:#F28C38; --or-d:#D9631A; --or-l:#FFE3C7; --or-xl:#FFF0E0;
+  --A:#F2683A; --A-l:#FFE1D4; --B:#22A495; --B-l:#D3F2EE;
+  --ok:#21A35B; --ok-l:#DDF6E7; --no:#E2483D; --no-l:#FDE1DE;
+  --shadow:0 6px 0 rgba(120,60,20,.12), 0 14px 30px rgba(120,60,20,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  background-image:radial-gradient(circle at 10% 10%,#FFE6CC 0 120px,transparent 121px),radial-gradient(circle at 95% 85%,#FFE6CC 0 160px,transparent 161px);
+  background-attachment:fixed;min-height:100vh}
+h1,h2,h3,.baloo,button{font-family:'Baloo 2',system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 22px 40px}
+.hidden{display:none!important}
+button{cursor:pointer;border:none;border-radius:16px;font-weight:700;font-size:20px;padding:12px 22px;transition:transform .08s, box-shadow .08s, filter .15s}
+button:active{transform:translateY(3px)}
+.btn{background:var(--or);color:#fff;box-shadow:0 5px 0 var(--or-d)}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:#fff;color:var(--or-d);box-shadow:0 5px 0 #F0CDAE;border:2px solid #F6D3B4}
+.btn.big{font-size:26px;padding:16px 34px;border-radius:20px}
+.card{background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:26px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:58px;height:58px;border-radius:18px;background:var(--or);display:grid;place-items:center;font-size:32px;box-shadow:0 5px 0 var(--or-d)}
+.brand h1{font-size:30px;line-height:1;color:var(--or-d)}
+.brand p{font-size:15px;color:var(--muted);font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--or-l);color:var(--or-d);font-weight:700;border-radius:999px;padding:4px 14px;font-size:15px}
+
+/* setup */
+.setup-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+@media(max-width:860px){.setup-grid{grid-template-columns:1fr}}
+label.lb{display:block;font-weight:700;font-size:17px;margin:2px 0 8px}
+textarea{width:100%;min-height:330px;border:2px solid #F3D2B3;border-radius:18px;padding:14px 16px;font:500 18px/1.55 'Be Vietnam Pro';color:var(--ink);background:var(--or-xl);resize:vertical}
+textarea:focus,input:focus,select:focus{outline:3px solid #FFC58F;border-color:var(--or)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.field{margin-bottom:16px}
+input[type=text],select{width:100%;border:2px solid #F3D2B3;border-radius:14px;padding:10px 14px;font:600 18px 'Be Vietnam Pro';background:#fff;color:var(--ink)}
+.seg{display:flex;background:var(--or-xl);border-radius:14px;padding:4px;gap:4px;border:2px solid #F3D2B3}
+.seg button{flex:1;background:transparent;color:var(--muted);box-shadow:none;font-size:18px;padding:8px 10px;border-radius:11px}
+.seg button.on{background:var(--or);color:#fff}
+.note{font-size:14.5px;color:var(--muted);line-height:1.55}
+.count{font-weight:800;color:var(--or-d)}
+
+/* teams preview */
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.team{border-radius:24px;padding:20px;box-shadow:var(--shadow);background:#fff;border-top:10px solid var(--c)}
+.team h3{font-size:28px;color:var(--c);display:flex;align-items:center;gap:10px}
+.team ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.team li{background:var(--cl);color:var(--ink);font-weight:600;padding:7px 14px;border-radius:999px;font-size:18px;animation:pop .35s both}
+.team li.done{opacity:.45;text-decoration:line-through}
+.team li.now{outline:3px solid var(--c);background:#fff}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* game */
+.score{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin-bottom:18px}
+.sc{border-radius:22px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;color:#fff;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.sc.A{background:var(--A)} .sc.B{background:var(--B)}
+.sc .nm{font-family:'Baloo 2';font-weight:800;font-size:24px;line-height:1.1}
+.sc .pt{font-family:'Baloo 2';font-weight:800;font-size:54px;line-height:1}
+.sc.turn{transform:scale(1.04);box-shadow:0 0 0 5px #fff,0 0 0 10px var(--c),var(--shadow)}
+.sc.A{--c:var(--A)} .sc.B{--c:var(--B)}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border-radius:22px;padding:8px 20px;box-shadow:var(--shadow);min-width:150px}
+.mid b{font-family:'Baloo 2';font-size:26px;color:var(--or-d);line-height:1}
+.mid span{font-size:13px;color:var(--muted);font-weight:600}
+.bar{height:8px;background:var(--or-l);border-radius:9px;overflow:hidden;width:100%;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--or);width:0;transition:width .4s}
+
+.stage{display:grid;grid-template-columns:1fr 210px;gap:20px}
+@media(max-width:900px){.stage{grid-template-columns:1fr}}
+.player{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.avatar{width:70px;height:70px;border-radius:22px;display:grid;place-items:center;font-size:36px;color:#fff;font-family:'Baloo 2';font-weight:800;flex:none}
+.pname{font-family:'Baloo 2';font-weight:800;font-size:42px;line-height:1}
+.pteam{font-weight:700;font-size:17px}
+.slot{animation:flick .08s linear infinite}
+@keyframes flick{50%{opacity:.6}}
+.qtag{display:inline-flex;gap:6px;align-items:center;padding:5px 14px;border-radius:999px;font-weight:800;font-size:15px;letter-spacing:.3px;text-transform:uppercase}
+.tG{background:#EDE4FF;color:#6B43D6} .tV{background:#DFF1FF;color:#1C78C0} .tW{background:#FFE4F0;color:#C23577}
+.qtext{font-size:34px;font-weight:600;line-height:1.4;margin:16px 0 14px}
+.qtext b,.qtext u{color:var(--or-d)}
+.qtext .blank{display:inline-block;min-width:110px;border-bottom:4px solid var(--or);margin:0 6px}
+.qhint{font-size:18px;color:var(--muted);font-weight:600;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.opt{background:var(--or-xl);border:2px solid #F6D3B4;border-radius:16px;padding:12px 18px;font-size:24px;font-weight:600}
+.opt b{font-family:'Baloo 2';color:var(--or-d);margin-right:8px}
+.opt.right{background:var(--ok-l);border-color:var(--ok)}
+
+.timer{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ring{position:relative;width:180px;height:180px}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:64px}
+.ring.warn .num{color:var(--no);animation:beat .5s infinite}
+@keyframes beat{50%{transform:scale(1.12)}}
+.judge{display:flex;flex-direction:column;gap:12px;width:100%}
+.judge button{font-size:24px;padding:14px}
+.j-ok{background:var(--ok);color:#fff;box-shadow:0 5px 0 #16804A}
+.j-no{background:var(--no);color:#fff;box-shadow:0 5px 0 #B32F26}
+.small{font-size:15px!important;padding:8px 12px!important}
+.timesup{font-family:'Baloo 2';font-weight:800;color:var(--no);font-size:22px;text-align:center}
+
+.result{margin-top:18px;border-radius:22px;padding:20px 24px;animation:pop .35s both}
+.result.ok{background:var(--ok-l);border:3px solid var(--ok)}
+.result.no{background:var(--no-l);border:3px solid var(--no)}
+.hype{font-family:'Baloo 2';font-weight:800;font-size:34px;line-height:1.15}
+.result.ok .hype{color:#14814A} .result.no .hype{color:#C0322A}
+.ans{margin-top:12px;font-size:24px;font-weight:700}
+.ans .k{display:inline-block;background:#fff;border-radius:10px;padding:2px 12px;margin-right:6px;font-size:16px;color:var(--muted);vertical-align:middle}
+.ex{margin-top:8px;font-size:19px;line-height:1.6;color:#4C3526}
+.ex b{color:var(--or-d)}
+.after{display:flex;gap:12px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+
+.roster{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.roster .team{padding:14px 16px}
+.roster .team h3{font-size:20px}
+.roster .team li{font-size:15px;padding:4px 11px}
+.kbd{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+.kbd span{background:#fff;border:1px solid #F0CDAE;border-radius:6px;padding:1px 7px;font-weight:700}
+
+/* end */
+.end{text-align:center}
+.crown{font-size:90px;animation:bounce 1s infinite}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+.end h2{font-size:56px;line-height:1.05;margin:6px 0}
+.end .sub{font-size:24px;font-weight:600;color:var(--muted)}
+.final{display:flex;gap:20px;justify-content:center;margin:24px 0}
+.final .sc{min-width:260px}
+.tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}
+.tbl td{padding:6px 10px;border-bottom:1px dashed #F0CDAE;text-align:left}
+.tbl td:last-child{text-align:right;font-weight:700}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.toast{position:fixed;left:50%;top:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:14px;font-weight:600;z-index:60;animation:pop .25s both}
+.spinbox{text-align:center;padding:30px 0}
+.spinbox .big{font-family:'Baloo 2';font-weight:800;font-size:64px;line-height:1.1}
+.spinbox .lbl{font-size:22px;font-weight:700;color:var(--muted)}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <div class="logo">🍜</div>
+      <div>
+        <h1>Food Battle · Unit 5</h1>
+        <p>Global Success 7 · Grammar · Vocabulary · Word Form</p>
+      </div>
+    </div>
+    <span class="chip">👩‍🏫 Cô Phương Uyên</span>
+  </div>
+
+  <!-- ============ SETUP ============ -->
+  <section id="setup">
+    <div class="setup-grid">
+      <div class="card">
+        <label class="lb">📋 Danh sách học sinh <span class="note">(mỗi dòng 1 bạn · hiện có <span class="count" id="cnt">0</span> bạn)</span></label>
+        <textarea id="names" spellcheck="false"></textarea>
+      </div>
+      <div class="card">
+        <div class="field">
+          <label class="lb">🔥 Tên Team A</label>
+          <input type="text" id="tA" value="Team Phở Bò 🍜">
+        </div>
+        <div class="field">
+          <label class="lb">⚡ Tên Team B</label>
+          <input type="text" id="tB" value="Team Gà Quay 🍗">
+        </div>
+        <div class="field">
+          <label class="lb">⏱️ Thời gian trả lời</label>
+          <div class="seg" id="segTime">
+            <button data-v="15">15 giây</button><button data-v="20" class="on">20 giây</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lb">🔁 Số vòng (mỗi vòng = tất cả HS đều trả lời 1 lần)</label>
+          <div class="seg" id="segRound">
+            <button data-v="1">1 vòng</button><button data-v="2" class="on">2 vòng</button><button data-v="3">3 vòng</button>
+          </div>
+        </div>
+        <p class="note">Máy tự bốc thăm người trả lời, <b>không trùng</b> trong 1 vòng, xen kẽ 2 đội. Câu hỏi bốc ngẫu nhiên, <b>không lặp</b>. Câu Word Form phải nói <b>đủ hết</b> các dạng từ mới tính đúng.</p>
+        <div class="row" style="margin-top:18px">
+          <button class="btn big" id="btnSplit">🎲 Chia đội ngẫu nhiên</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="preview" class="hidden">
+      <div class="teams" id="teamsBox"></div>
+      <div class="row" style="justify-content:center;margin-top:24px">
+        <button class="btn ghost big" id="btnReshuffle">🔀 Chia lại</button>
+        <button class="btn big" id="btnStart">🚀 Vào game!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="game" class="hidden">
+    <div class="score">
+      <div class="sc A" id="scA"><div class="nm" id="nmA"></div><div class="pt" id="ptA">0</div></div>
+      <div class="mid"><span>LƯỢT</span><b id="turnNo">1/28</b><span id="roundNo">Vòng 1</span><div class="bar"><i id="prog"></i></div></div>
+      <div class="sc B" id="scB"><div class="nm" id="nmB"></div><div class="pt" id="ptB">0</div></div>
+    </div>
+
+    <div class="card" id="spinCard">
+      <div class="spinbox">
+        <div class="lbl" id="spinTeam">Đang bốc thăm…</div>
+        <div class="big slot" id="spinName">???</div>
+      </div>
+    </div>
+
+    <div class="stage hidden" id="stage">
+      <div class="card">
+        <div class="player">
+          <div class="avatar" id="av">A</div>
+          <div>
+            <div class="pname" id="pname"></div>
+            <div class="pteam" id="pteam"></div>
+          </div>
+        </div>
+        <span class="qtag" id="qtag"></span>
+        <div class="qtext" id="qtext"></div>
+        <div class="qhint" id="qhint"></div>
+        <div class="opts" id="opts"></div>
+
+        <div id="result" class="result hidden">
+          <div class="hype" id="hype"></div>
+          <div class="ans"><span class="k">ĐÁP ÁN</span><span id="ansText"></span></div>
+          <div class="ex" id="exText"></div>
+          <div class="after">
+            <button class="btn ghost small" id="btnFlip">↩️ Chấm lại</button>
+            <button class="btn" id="btnNext">Lượt tiếp ➜</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card timer">
+        <div class="ring" id="ring">
+          <svg width="180" height="180"><circle cx="90" cy="90" r="78" stroke="#FFE3C7" stroke-width="16" fill="none"/>
+          <circle id="arc" cx="90" cy="90" r="78" stroke="#F28C38" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="0"/></svg>
+          <div class="num" id="tnum">20</div>
+        </div>
+        <div class="timesup hidden" id="timesup">⏰ HẾT GIỜ!</div>
+        <div class="judge" id="judge">
+          <button class="j-ok" id="btnOk">✅ Đúng</button>
+          <button class="j-no" id="btnNo">❌ Sai</button>
+          <button class="btn ghost small" id="btnPause">⏸ Tạm dừng</button>
+          <button class="btn ghost small" id="btnSwap">🔄 Đổi câu khác</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="roster" id="roster"></div>
+    <div class="kbd">Phím tắt: <span>1</span> Đúng · <span>2</span> Sai · <span>Space</span> Lượt tiếp / tạm dừng · <button class="btn ghost small" id="btnEnd" style="margin-left:10px">🏁 Kết thúc sớm</button></div>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="end" class="hidden">
+    <div class="card end">
+      <div class="crown" id="crown">🏆</div>
+      <h2 id="winTitle"></h2>
+      <div class="sub" id="winSub"></div>
+      <div class="final">
+        <div class="sc A"><div class="nm" id="fA"></div><div class="pt" id="fpA">0</div></div>
+        <div class="sc B"><div class="nm" id="fB"></div><div class="pt" id="fpB">0</div></div>
+      </div>
+      <div class="roster" id="finalRoster" style="text-align:left"></div>
+      <div class="row" style="justify-content:center;margin-top:24px">
+        <button class="btn ghost big" id="btnAgainSame">🔁 Chơi lại (giữ đội)</button>
+        <button class="btn big" id="btnNew">🎲 Chia đội mới</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ================== DỮ LIỆU ================== */
+const DEFAULT_NAMES = ["Quỳnh Anh","Minh Khoa","Bảo Ngọc","Linh Phương","Quốc Thịnh","Thiên Ân","Hiếu Đông","Quang Anh","Thiệu Nghi","Thúy Vy","Cao Minh","Tiến Thịnh","Thảo Ngân","Đăng Quang"];
+
+const B = '<span class="blank"></span>';
+// t: G = Grammar, V = Vocabulary, W = Word form
+const BANK = [
+ /* ---------- WORD FAMILY: nói hết các dạng từ ---------- */
+ {t:'W',q:'Kể HẾT các dạng từ của <b>LEAVE</b> 🍽️',h:'Nói đủ từ + từ loại + nghĩa thì mới được tính đúng nha!',a:'leave (v) · leaving (n) · left (adj)',ex:'<b>leave</b> (v): rời đi, để lại · <b>leaving</b> (n): sự rời đi · <b>left</b> (adj): còn lại, còn thừa → <i>Is there any meat <b>left</b> in the fridge?</i>'},
+ {t:'W',q:'Kể HẾT các dạng từ của <b>TASTE</b> 😋',h:'Có tới 4 từ lận đó, đừng bỏ sót!',a:'taste (v/n) · tasty (adj) · tasteful (adj) · tasteless (adj)',ex:'<b>taste</b>: nếm / vị · <b>tasty</b>: ngon (đồ ăn) · <b>tasteful</b>: có gu, trang nhã (dùng cho thời trang, trang trí) · <b>tasteless</b>: nhạt nhẽo, vô vị.'},
+ {t:'W',q:'Kể HẾT các dạng từ của <b>FRAGRANCE</b> 🌸',h:'Danh từ → tính từ → trạng từ',a:'fragrance (n) · fragrant (adj) · fragrantly (adv)',ex:'<b>fragrance</b>: hương thơm · <b>fragrant</b>: thơm ngát · <b>fragrantly</b>: một cách thơm ngát. Mẹo: adj + <b>-ly</b> → adv.'},
+ {t:'W',q:'Kể HẾT các dạng từ của <b>VARY</b> 🔀',h:'Có 2 danh từ đó nha!',a:'vary (v) · variety (n) · variation (n) · variable (adj) · variably (adv)',ex:'<b>vary</b>: thay đổi · <b>variety</b>: sự đa dạng (<i>a variety of</i> = nhiều loại) · <b>variation</b>: sự biến đổi · <b>variable</b>: hay thay đổi · <b>variably</b>: một cách khác nhau.'},
+ {t:'W',q:'Kể HẾT các dạng từ của <b>STEW</b> 🍲',h:'Từ này hơi "lừa" đó…',a:'stew (v): hầm, ninh · stew (n): món hầm',ex:'<b>stew</b> vừa là động từ (<i>stew beef bones</i> – hầm xương bò) vừa là danh từ (<i>a beef stew</i> – món bò hầm). Cùng 1 hình thức!'},
+ {t:'W',q:'Kể HẾT các dạng từ của <b>SALT</b> 🧂',h:'Có 1 tính từ và 1 danh từ chỉ "độ mặn"',a:'salt (n/v) · salty (adj) · saltiness (n)',ex:'<b>salt</b>: muối / ướp muối · <b>salty</b>: mặn · <b>saltiness</b>: độ mặn. Mẹo: adj + <b>-ness</b> → danh từ.'},
+ {t:'W',q:'Kể HẾT các dạng từ của <b>MIX</b> 🥣',h:'1 danh từ + 2 tính từ',a:'mix (v) · mixture (n) · mixed (adj) · mixable (adj)',ex:'<b>mix</b>: trộn · <b>mixture</b>: hỗn hợp · <b>mixed</b>: được trộn lẫn (<i>mixed salad</i>) · <b>mixable</b>: có thể trộn được.'},
+ {t:'W',q:'Kể HẾT các dạng từ của <b>FRY</b> 🍳',h:'Nhớ món khoai tây chiên nha 🍟',a:'fry (v/n) · fries (n, số nhiều) · fried (adj)',ex:'<b>fry</b>: chiên, rán / món chiên · <b>fries</b>: khoai tây chiên · <b>fried</b>: được chiên (<i>fried tofu, fried vegetables</i>).'},
+ {t:'W',q:'Kể HẾT các dạng từ của <b>JUICE</b> 🧃',h:'Danh từ, động từ và 1 tính từ',a:'juice (n/v) · juicy (adj)',ex:'<b>juice</b>: nước ép / ép lấy nước · <b>juicy</b>: mọng nước (<i>juicy oranges</i>).'},
+ {t:'W',q:'Kể HẾT các dạng từ của <b>COMMON</b> 🌏',h:'Tính từ → trạng từ → danh từ',a:'common (adj) · commonly (adv) · commonness (n)',ex:'<b>common</b>: phổ biến · <b>commonly</b>: một cách phổ biến · <b>commonness</b>: sự phổ biến.'},
+
+ /* ---------- WORD FORM trong câu ---------- */
+ {t:'W',q:'There aren\'t any vegetables '+B+'. We should go to the supermarket. <b>(leave)</b>',a:'left',ex:'Sau danh từ cần <b>adj</b> nghĩa "còn lại" → <b>left</b>.'},
+ {t:'W',q:'It was so '+B+' when I tried sticky rice for the first time. <b>(taste)</b>',a:'tasty',ex:'Sau <b>so</b> cần tính từ; nói về đồ ăn ngon → <b>tasty</b> (không phải tasteful).'},
+ {t:'W',q:'Viet Nam\'s cuisine has a '+B+' of unique foods from different areas. <b>(vary)</b>',a:'variety',ex:'Cấu trúc <b>a variety of</b> + N = nhiều loại. Sau "a" cần danh từ.'},
+ {t:'W',q:'This soup is too '+B+'. You put too much salt in it! <b>(salt)</b>',a:'salty',ex:'Sau <b>too</b> cần tính từ → <b>salty</b> (mặn).'},
+ {t:'W',q:'Phở is '+B+' eaten for breakfast in Viet Nam. <b>(common)</b>',a:'commonly',ex:'Bổ nghĩa cho động từ <b>eaten</b> → cần trạng từ <b>commonly</b>.'},
+ {t:'W',q:'These oranges are very sweet and '+B+'. <b>(juice)</b>',a:'juicy',ex:'Sau <b>very</b>, nối với "sweet" (adj) → cần tính từ <b>juicy</b>.'},
+ {t:'W',q:'Mix the flour, eggs and milk to make a smooth '+B+'. <b>(mix)</b>',a:'mixture',ex:'Sau <b>a smooth</b> (adj) cần danh từ → <b>mixture</b> (hỗn hợp).'},
+ {t:'W',q:'I\'d like some '+B+' tofu and a bowl of rice, please. <b>(fry)</b>',a:'fried',ex:'Đứng trước danh từ "tofu" cần tính từ → <b>fried</b> tofu (đậu phụ chiên).'},
+ {t:'W',q:'My grandma\'s sweet soup smells so '+B+'! <b>(fragrance)</b>',a:'fragrant',ex:'<b>smell</b> là động từ chỉ giác quan → theo sau là <b>tính từ</b> → fragrant.'},
+ {t:'W',q:'Without salt and pepper, the dish is completely '+B+'. <b>(taste)</b>',a:'tasteless',ex:'Không có muối tiêu → món ăn <b>nhạt nhẽo</b> → <b>tasteless</b>.'},
+
+ /* ---------- VOCABULARY ---------- */
+ {t:'V',q:'Nói tiếng Anh: <b>"nước mắm"</b>',a:'fish sauce',ex:'<b>fish sauce</b> /fɪʃ sɔːs/ – món chấm "quốc dân" của người Việt.'},
+ {t:'V',q:'Nói tiếng Anh: <b>"lươn"</b> và <b>"súp lươn"</b>',a:'eel · eel soup',ex:'<b>eel</b> /iːl/ → <b>eel soup</b>: súp lươn (đặc sản Nghệ An).'},
+ {t:'V',q:'Nói tiếng Anh: <b>"thìa canh"</b> và <b>"thìa cà phê"</b>',a:'tablespoon · teaspoon',ex:'<b>tablespoon</b> (to) và <b>teaspoon</b> (nhỏ) – dùng để đong trong công thức nấu ăn.'},
+ {t:'V',q:'Nói tiếng Anh: <b>"nước dùng"</b> (nước hầm xương)',a:'broth',ex:'<b>broth</b> /brɒθ/ → <i>The broth for beef noodle soup is made by stewing beef bones.</i>'},
+ {t:'V',q:'Nói tiếng Anh: <b>"nguyên liệu / thành phần"</b> (món ăn)',a:'ingredient',ex:'<b>ingredient</b> /ɪnˈɡriːdiənt/ – nhấn âm 2. <i>What are the ingredients?</i>'},
+ {t:'V',q:'Nói tiếng Anh: <b>"bột mì"</b> 🌾',a:'flour',ex:'<b>flour</b> /ˈflaʊə/ – đọc giống "flower" nhưng nghĩa khác hoàn toàn!'},
+ {t:'V',q:'Nói tiếng Anh: <b>"trứng tráng / ốp-lết"</b> 🍳',a:'omelette',ex:'<b>omelette</b> /ˈɒmlət/ – <i>He has some bread and an omelette for breakfast.</i>'},
+ {t:'V',q:'Nói tiếng Anh: <b>"nước sâm / nước bí đao"</b>',a:'winter melon juice',ex:'<b>winter melon juice</b> – winter melon = quả bí đao.'},
+ {t:'V',q:'Nói tiếng Anh: <b>"chả giò / nem cuốn"</b> và <b>"đậu phụ chiên"</b>',a:'spring roll · fried tofu',ex:'<b>spring roll</b> · <b>fried tofu</b>. Spring rolls are often served with fish sauce.'},
+ {t:'V',q:'Nói tiếng Anh: <b>"nước khoáng"</b> và <b>"nước chanh"</b>',a:'mineral water · lemonade',ex:'<b>mineral water</b> · <b>lemonade</b> /ˌleməˈneɪd/ – nhấn âm cuối.'},
+ {t:'V',q:'Từ <b>"dish"</b> có mấy nghĩa? Nói hết nhé!',a:'2 nghĩa: món ăn · cái đĩa',ex:'<i>My favourite <b>dish</b> is bún bò</i> (món ăn) · <i>wash the <b>dishes</b></i> (bát đĩa).'},
+ {t:'V',q:'Từ <b>"order"</b> và <b>"cook"</b> có nghĩa gì? (cả động từ & danh từ)',a:'order: gọi món / đơn hàng · cook: nấu ăn / đầu bếp',ex:'Chú ý: <b>cook</b> (n) = đầu bếp, còn <b>cooker</b> = cái nồi/bếp!'},
+ {t:'V',q:'Từ nào KHÁC LOẠI?',o:['fork','teaspoon','omelette','glass'],a:'C. omelette',ex:'fork, teaspoon, glass là <b>dụng cụ ăn uống</b>; <b>omelette</b> là món ăn.'},
+ {t:'V',q:'Lemonade is a drink made with the juice of '+B+', water and sugar.',o:['lemons','grapes','oranges','apples'],a:'A. lemons',ex:'<b>Lemon</b>ade ← <b>lemon</b> (chanh). Nhìn tên là ra!'},
+ {t:'V',q:'The '+B+' for beef noodle soup is made by stewing beef bones in a large pot.',o:['sauce','broth','sausage','butter'],a:'B. broth',ex:'Hầm xương để lấy <b>nước dùng</b> → <b>broth</b>.'},
+ {t:'V',q:'She wants to buy a '+B+' of tomatoes and two cabbages.',o:['litre','bottle','glass','kilo'],a:'D. kilo',ex:'Cà chua tính bằng <b>cân</b> → a <b>kilo</b> of tomatoes. litre/bottle/glass dùng cho chất lỏng.'},
+ {t:'V',q:'You need eggs, sugar, flour, milk and '+B+' to make pancakes.',o:['pepper','salt','chili','butter'],a:'D. butter',ex:'Làm bánh kếp ngọt cần <b>butter</b> (bơ), không cho tiêu hay ớt 😆'},
+ {t:'V',q:'Đồng nghĩa với <u>taste</u> trong: "<u>Taste</u> this soup and tell me if it needs salt."',o:['Drink','Examine','Try','Cook'],a:'C. Try',ex:'<b>taste</b> = <b>try</b>: nếm thử.'},
+ {t:'V',q:'Trái nghĩa với <u>raw</u> trong: "Don\'t eat <u>raw</u> meat."',o:['red','clean','cooked','fresh'],a:'C. cooked',ex:'<b>raw</b> (sống) ↔ <b>cooked</b> (chín).'},
+ {t:'V',q:'Kể tên 5 món ăn hoặc đồ uống bằng tiếng Anh trong <b>10 giây</b>! ⚡',a:'VD: beef noodle soup, roast chicken, spring roll, eel soup, pancake, lemonade, green tea…',ex:'Bất kỳ 5 từ đúng chủ đề Food & Drink đều được tính. Phát âm phải rõ nha!'},
+
+ /* ---------- GRAMMAR ---------- */
+ {t:'G',q:'Đếm được (C) hay không đếm được (U)?<br><b>sugar · apple · bread · onion · milk · advice</b>',a:'U: sugar, bread, milk, advice · C: apple, onion',ex:'Danh từ <b>không đếm được</b>: chất lỏng, nguyên liệu, khái niệm trừu tượng → không thêm -s, không đi với a/an.'},
+ {t:'G',q:'Đếm được (C) hay không đếm được (U)?<br><b>rice · egg · money · banana · information · water</b>',a:'U: rice, money, information, water · C: egg, banana',ex:'<b>money</b> và <b>information</b> luôn không đếm được → <i>How <b>much</b> money…?</i>, KHÔNG có "informations".'},
+ {t:'G',q:'Nói dạng SỐ NHIỀU:<br><b>potato · child · leaf · fish · bus</b>',a:'potatoes · children · leaves · fish · buses',ex:'phụ âm + o → <b>-es</b> · bất quy tắc: child→<b>children</b>, leaf→<b>leaves</b> · fish giữ nguyên · -s → <b>-es</b>.'},
+ {t:'G',q:'Nói dạng SỐ NHIỀU:<br><b>sandwich · tomato · man · strawberry · sheep</b>',a:'sandwiches · tomatoes · men · strawberries · sheep',ex:'-ch → <b>-es</b> · phụ âm + y → <b>-ies</b> · man → <b>men</b> · sheep giữ nguyên.'},
+ {t:'G',q:'Điền đơn vị đo:<br>a '+B+' of water · a '+B+' of bread · a '+B+' of advice',a:'a bottle/glass of water · a loaf/slice of bread · a piece of advice',ex:'Danh từ <b>không đếm được</b> muốn đếm phải đi kèm đơn vị: <b>a piece of</b>, <b>a bottle of</b>, <b>a kilo of</b>…'},
+ {t:'G',q:'Would you like '+B+' fruits?',o:['some','any'],a:'some',ex:'Câu <b>mời / đề nghị</b> (Would you like…?) dùng <b>some</b> dù là câu hỏi.'},
+ {t:'G',q:'I want to make lemonade but there isn\'t '+B+' sugar in the jar.',o:['any','lots of','some','much'],a:'A. any',ex:'Câu <b>phủ định</b> với danh từ không đếm được → <b>any</b>.'},
+ {t:'G',q:'How '+B+' carrots are there left in the basket?',o:['much','many'],a:'many',ex:'carrots là danh từ <b>đếm được số nhiều</b> → <b>How many</b>.'},
+ {t:'G',q:'How '+B+' milk do you drink every day?',o:['much','many'],a:'much',ex:'milk <b>không đếm được</b> → <b>How much</b>.'},
+ {t:'G',q:'How '+B+' kilos of rice do you want? 🤔',o:['much','many'],a:'many',ex:'Bẫy nè! rice không đếm được, nhưng câu hỏi đếm <b>kilos</b> (đếm được) → <b>How many</b> kilos.'},
+ {t:'G',q:'How '+B+' money do you have?',o:['much','many'],a:'much',ex:'<b>money</b> không đếm được → <b>How much</b>.'},
+ {t:'G',q:'I drink '+B+' of water every day.',o:['lots','much'],a:'lots',ex:'Cấu trúc <b>lots of</b> / a lot of. "much of water" sai.'},
+ {t:'G',q:'There are '+B+' few bananas on the table.',o:['an','a','lots','some'],a:'B. a',ex:'<b>a few</b> + danh từ đếm được số nhiều = một vài.'},
+ {t:'G',q:'Add '+B+' salt and '+B+' onions to the soup.',o:['a little / a few','a few / a little'],a:'a little salt · a few onions',ex:'<b>a little</b> + không đếm được (salt) · <b>a few</b> + đếm được số nhiều (onions).'},
+ {t:'G',q:'He needs '+B+' piece of advice from his father.',o:['a','an','much','many'],a:'A. a',ex:'"piece" đếm được, bắt đầu bằng phụ âm → <b>a</b> piece of advice.'},
+ {t:'G',q:'Would you like '+B+' apple? 🍎',o:['any','an','some','a'],a:'B. an',ex:'apple bắt đầu bằng <b>nguyên âm</b> /æ/ → <b>an</b> apple.'},
+ {t:'G',q:'Điền a / an / some / any:<br>There is '+B+' egg in the frying pan, and there is '+B+' bread on the plate.',a:'an egg · some bread',ex:'egg đếm được, âm đầu nguyên âm → <b>an</b>. bread không đếm được, câu khẳng định → <b>some</b>.'},
+ {t:'G',q:'Điền a / an / some / any:<br>Is there '+B+' water in the fridge? – No, but there is '+B+' can of juice.',a:'any water · a can of juice',ex:'Câu hỏi → <b>any</b>. "can" đếm được số ít → <b>a</b> can.'},
+ {t:'G',q:'Is there any meat '+B+' in the fridge?',o:['leave','left','leaving','to leave'],a:'B. left',ex:'<b>left</b> (adj) = còn lại, đứng sau danh từ.'},
+ {t:'G',q:'Tìm lỗi sai & sửa:<br>"There are <b>much</b> people in the park."',a:'much → many',ex:'people là danh từ <b>đếm được số nhiều</b> → <b>many</b> people.'},
+ {t:'G',q:'Tìm lỗi sai & sửa:<br>"I need some <b>informations</b> about the recipe."',a:'informations → information',ex:'<b>information</b> không đếm được → KHÔNG thêm -s.'},
+ {t:'G',q:'Tìm lỗi sai & sửa:<br>"Can I have <b>a bread</b>, please?"',a:'a bread → some bread / a slice (loaf) of bread',ex:'bread không đếm được → không dùng <b>a</b>. Dùng <b>some bread</b> hoặc <b>a slice of bread</b>.'},
+ {t:'G',q:'Tìm lỗi sai & sửa:<br>"How <b>many</b> sugar do you need for the cake?"',a:'many → much',ex:'sugar không đếm được → <b>How much</b> sugar.'},
+ {t:'G',q:'Pour 2 '+B+' of water in the pot and boil.',o:['litres','kilos'],a:'litres',ex:'Nước là chất lỏng → đo bằng <b>litres</b>. kilos dùng cho đồ rắn.'},
+ {t:'G',q:'You need 300 '+B+' of flour to make this cake.',o:['gram','grams'],a:'grams',ex:'300 là số nhiều → đơn vị đo phải thêm -s: <b>grams</b>.'},
+ {t:'G',q:'Đặt 1 câu HỎI với <b>How much</b> và 1 câu với <b>How many</b> về đồ ăn 🍕',a:'VD: How much rice do you need? · How many eggs are there?',ex:'How much + N <b>không đếm được</b> · How many + N <b>đếm được số nhiều</b>. Câu đúng ngữ pháp là được điểm.'},
+];
+
+/* ================== GEN Z HYPE ================== */
+const PRAISE = [
+ "Đỉnh nóc kịch trần bay phấp phới! 🔥",
+ "Slay quá trời slay luôn bestie ơi! 💅",
+ "Khét lẹt! IQ vô cực, out trình cả lớp! 🧠",
+ "Xịn xò con bò! Cho xin chữ ký cái! ✍️",
+ "Chuẩn không cần chỉnh, 10 điểm không có nhưng! 💯",
+ "Ủa giỏi vậy ai chơi lại?! 😎",
+ "Main character đây rồi! Đội nhà gánh còng lưng nè 💪",
+ "Mlem mlem, câu trả lời ngon như phở bò! 🍜",
+ "Real không fake, nhân tài tiếng Anh là đây! 🌟",
+ "Hết nước chấm, à mà có fish sauce nè! 🥢",
+ "Very good, chấm 10 điểm 10 cho sự tự tin! 🫶",
+ "Ăn điểm gọn như ăn chả giò! 😋"
+];
+const ROAST = [
+ "Toang rồi ông giáo ạ! 😵",
+ "Ét ô ét! Cứu đội nhà với 🚨",
+ "Hơi non nha bạn ơi, về luyện thêm 🐣",
+ "Sai nhưng tự tin, respect! 🫡",
+ "Flop nhẹ thôi, lần sau gỡ nha bestie 😅",
+ "Gà quá… à nhầm, gà QUAY mới đúng chủ đề 🍗",
+ "Khum sao khum sao, làm lại cuộc đời! 🔄",
+ "Câu trả lời nhạt như canh không muối — tasteless luôn 🧂",
+ "Đội bạn đang cười thầm kìa 👀",
+ "Báo đội nhẹ một xíu thôi, không sao đâu 🙈",
+ "Trật lất! Nhưng mà dễ thương nên tha 🥺",
+ "Ủa alo? Đáp án đang ở bên kia vũ trụ 🛸"
+];
+
+/* ================== STATE ================== */
+let S = {names:[], teams:{A:[],B:[]}, time:20, rounds:2};
+let G = null;
+const $ = id => document.getElementById(id);
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+const pick = a => a[Math.floor(Math.random()*a.length)];
+
+/* ================== AUDIO ================== */
+let AC=null;
+function tone(f,d=.15,type='sine',v=.15,delay=0){
+  try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(), g=AC.createGain(); o.type=type; o.frequency.value=f;
+    const t=AC.currentTime+delay; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+d+.02);
+  }catch(e){}
+}
+const sfx = {
+  tick:()=>tone(880,.06,'square',.05),
+  win:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,.18,'triangle',.18,i*.09))},
+  lose:()=>{tone(300,.25,'sawtooth',.12);tone(200,.35,'sawtooth',.12,.2)},
+  buzz:()=>tone(150,.6,'square',.12),
+  spin:()=>tone(600+Math.random()*400,.04,'triangle',.06),
+  fanfare:()=>{[523,659,784,659,784,1046].forEach((f,i)=>tone(f,.22,'triangle',.2,i*.15))}
+};
+
+/* ================== SETUP ================== */
+$('names').value = DEFAULT_NAMES.join('\n');
+function readNames(){
+  const seen=new Set();
+  return $('names').value.split('\n').map(s=>s.replace(/[0-9.+]+/g,'').replace(/\s+/g,' ').trim()).filter(s=>s && !seen.has(s) && seen.add(s));
+}
+function updCount(){ $('cnt').textContent = readNames().length; }
+$('names').addEventListener('input',updCount); updCount();
+
+function seg(id,key){ $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{ $(id).querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); S[key]=+b.dataset.v; }); }
+seg('segTime','time'); seg('segRound','rounds');
+
+function split(){
+  S.names = readNames();
+  if(S.names.length<2){ toast('Cần ít nhất 2 học sinh nha cô!'); return; }
+  const sh = shuffle(S.names);
+  S.teams.A = sh.filter((_,i)=>i%2===0);
+  S.teams.B = sh.filter((_,i)=>i%2===1);
+  renderPreview(); $('preview').classList.remove('hidden');
+  sfx.win(); $('preview').scrollIntoView({behavior:'smooth'});
+}
+function teamHTML(k,list,status){
+  const c = k==='A'?'var(--A)':'var(--B)', cl = k==='A'?'var(--A-l)':'var(--B-l)';
+  const name = k==='A'?$('tA').value:$('tB').value;
+  return `<div class="team" style="--c:${c};--cl:${cl}"><h3>${esc(name)} <span class="chip" style="background:${cl};color:${c}">${list.length} bạn</span></h3>
+  <ul>${list.map((n,i)=>`<li style="animation-delay:${i*60}ms" class="${status?status(n):''}">${status&&G&&G.right[n]!=null?`${esc(n)} · ${G.right[n]}✔`:esc(n)}</li>`).join('')}</ul></div>`;
+}
+function renderPreview(){ $('teamsBox').innerHTML = teamHTML('A',S.teams.A)+teamHTML('B',S.teams.B); }
+$('btnSplit').onclick=split; $('btnReshuffle').onclick=split;
+$('btnStart').onclick=startGame;
+
+/* ================== GAME ================== */
+function buildSchedule(){
+  // mỗi vòng: mỗi đội xếp hàng ngẫu nhiên; đội ít người hơn có "lượt bù" để 2 đội bằng số lượt
+  const turns=[];
+  for(let r=1;r<=S.rounds;r++){
+    const qa=shuffle(S.teams.A), qb=shuffle(S.teams.B);
+    const n=Math.max(qa.length,qb.length);
+    const first = Math.random()<.5?'A':'B';
+    for(let i=0;i<n;i++){
+      const pa = i<qa.length?{name:qa[i],bonus:false}:{name:pick(S.teams.A),bonus:true};
+      const pb = i<qb.length?{name:qb[i],bonus:false}:{name:pick(S.teams.B),bonus:true};
+      const pair = first==='A'?[['A',pa],['B',pb]]:[['B',pb],['A',pa]];
+      pair.forEach(([team,p])=>turns.push({team,round:r,...p}));
+    }
+  }
+  return turns;
+}
+function buildQuestions(n){
+  // xoay vòng G, V, G, W để luôn trộn đều ngữ pháp - từ vựng - word form
+  const pools={G:shuffle(BANK.filter(q=>q.t==='G')),V:shuffle(BANK.filter(q=>q.t==='V')),W:shuffle(BANK.filter(q=>q.t==='W'))};
+  const pat=['G','V','W','G','W','V'], out=[]; let i=0;
+  while(out.length<BANK.length){ const k=pat[i++%pat.length]; if(pools[k].length) out.push(pools[k].pop()); }
+  return out;
+}
+function startGame(){
+  G = {turns:buildSchedule(), idx:0, score:{A:0,B:0}, qs:buildQuestions(), qi:0, right:{}, asked:{}, verdict:null, timer:null, left:0, paused:false};
+  S.names.forEach(n=>{G.right[n]=0;G.asked[n]=0});
+  $('nmA').textContent=$('tA').value; $('nmB').textContent=$('tB').value;
+  show('game'); nextTurn(true);
+}
+function show(id){ ['setup','game','end'].forEach(s=>$(s).classList.toggle('hidden',s!==id)); window.scrollTo({top:0,behavior:'smooth'}); }
+
+function nextQuestion(){
+  if(G.qi>=G.qs.length){ G.qs=buildQuestions(); G.qi=0; toast('Đã dùng hết ngân hàng câu hỏi – trộn lại từ đầu'); }
+  return G.qs[G.qi++];
+}
+function nextTurn(first){
+  stopTimer();
+  if(!first) G.idx++;
+  if(G.idx>=G.turns.length){ return endGame(); }
+  const T=G.turns[G.idx]; G.q=nextQuestion(); G.verdict=null;
+  updScore();
+  $('stage').classList.add('hidden'); $('spinCard').classList.remove('hidden');
+  const tName = T.team==='A'?$('tA').value:$('tB').value;
+  $('spinTeam').innerHTML = `Lượt của <b style="color:${T.team==='A'?'var(--A)':'var(--B)'}">${esc(tName)}</b> — đang bốc thăm…`;
+  const pool = S.teams[T.team]; let k=0; $('spinName').classList.add('slot');
+  $('spinName').style.color = T.team==='A'?'var(--A)':'var(--B)';
+  const iv=setInterval(()=>{ $('spinName').textContent=pick(pool); sfx.spin(); if(++k>16){ clearInterval(iv); $('spinName').textContent=T.name; $('spinName').classList.remove('slot'); sfx.win(); setTimeout(showQuestion,650);} },85);
+}
+function showQuestion(){
+  const T=G.turns[G.idx], q=G.q;
+  $('spinCard').classList.add('hidden'); $('stage').classList.remove('hidden');
+  const col=T.team==='A'?'var(--A)':'var(--B)';
+  $('av').style.background=col; $('av').textContent=T.name.split(' ').pop()[0];
+  $('pname').textContent=T.name;
+  $('pteam').innerHTML=`<span style="color:${col}">${esc(T.team==='A'?$('tA').value:$('tB').value)}</span>${T.bonus?' · <span class="chip">lượt bù</span>':''}`;
+  const tags={G:['tG','📘 Grammar'],V:['tV','🍱 Vocabulary'],W:['tW','🧩 Word Form']};
+  $('qtag').className='qtag '+tags[q.t][0]; $('qtag').textContent=tags[q.t][1];
+  $('qtext').innerHTML=q.q;
+  $('qhint').textContent=q.h||'';
+  $('opts').innerHTML=(q.o||[]).map((o,i)=>`<div class="opt" data-o="${esc(o)}"><b>${'ABCD'[i]}.</b>${esc(o)}</div>`).join('');
+  $('result').classList.add('hidden'); $('judge').classList.remove('hidden'); $('timesup').classList.add('hidden');
+  renderRoster(); startTimer();
+}
+function startTimer(){
+  stopTimer(); G.left=S.time; G.paused=false; $('btnPause').textContent='⏸ Tạm dừng'; drawTimer();
+  G.timer=setInterval(()=>{ if(G.paused) return; G.left--; drawTimer();
+    if(G.left<=5 && G.left>0) sfx.tick();
+    if(G.left<=0){ stopTimer(); sfx.buzz(); $('timesup').classList.remove('hidden'); }
+  },1000);
+}
+function stopTimer(){ if(G&&G.timer){clearInterval(G.timer);G.timer=null;} }
+function drawTimer(){
+  const L=490, f=Math.max(G.left,0)/S.time;
+  $('arc').style.strokeDashoffset = L*(1-f);
+  $('arc').style.stroke = G.left<=5?'#E2483D':'#F28C38';
+  $('tnum').textContent=Math.max(G.left,0);
+  $('ring').classList.toggle('warn',G.left<=5&&G.left>0);
+}
+function judge(ok){
+  if(G.verdict!==null || $('stage').classList.contains('hidden')) return;
+  stopTimer();
+  const T=G.turns[G.idx];
+  G.verdict=ok; G.asked[T.name]++; if(ok){G.score[T.team]++; G.right[T.name]++;}
+  showResult(); updScore();
+}
+function showResult(){
+  const ok=G.verdict, q=G.q;
+  $('judge').classList.add('hidden');
+  $('result').className='result '+(ok?'ok':'no');
+  $('hype').textContent= ok?pick(PRAISE):pick(ROAST);
+  $('ansText').textContent=q.a; $('exText').innerHTML=q.ex;
+  document.querySelectorAll('.opt').forEach(el=>{ if(q.a.replace(/^[A-D]\.\s*/,'')===el.dataset.o) el.classList.add('right'); });
+  ok?(sfx.win(),burst(70)):sfx.lose();
+  renderRoster();
+}
+$('btnFlip').onclick=()=>{ // chấm lại nếu GV bấm nhầm
+  const T=G.turns[G.idx];
+  if(G.verdict){G.score[T.team]--;G.right[T.name]--;} else {G.score[T.team]++;G.right[T.name]++;}
+  G.verdict=!G.verdict; showResult(); updScore();
+};
+$('btnOk').onclick=()=>judge(true);
+$('btnNo').onclick=()=>judge(false);
+$('btnNext').onclick=()=>nextTurn();
+$('btnPause').onclick=()=>{ G.paused=!G.paused; $('btnPause').textContent=G.paused?'▶️ Tiếp tục':'⏸ Tạm dừng'; };
+$('btnSwap').onclick=()=>{ G.q=nextQuestion(); showQuestion(); };
+$('btnEnd').onclick=()=>{ $('btnEnd').dataset.c = $('btnEnd').dataset.c==='1'?'':'1';
+  if($('btnEnd').dataset.c==='1'){ $('btnEnd').textContent='Bấm lần nữa để kết thúc'; setTimeout(()=>{$('btnEnd').dataset.c='';$('btnEnd').textContent='🏁 Kết thúc sớm'},3000); }
+  else endGame(); };
+
+function updScore(){
+  $('ptA').textContent=G.score.A; $('ptB').textContent=G.score.B;
+  const T=G.turns[Math.min(G.idx,G.turns.length-1)];
+  $('scA').classList.toggle('turn',T.team==='A'); $('scB').classList.toggle('turn',T.team==='B');
+  $('turnNo').textContent=`${G.idx+1}/${G.turns.length}`;
+  $('roundNo').textContent=`Vòng ${T.round}/${S.rounds}`;
+  $('prog').style.width=(G.idx/G.turns.length*100)+'%';
+}
+function renderRoster(){
+  const T=G.turns[G.idx];
+  const answeredThisRound = new Set(G.turns.slice(0,G.idx+(G.verdict!==null?1:0)).filter(t=>t.round===T.round&&!t.bonus).map(t=>t.name));
+  const st = n => n===T.name?'now':(answeredThisRound.has(n)?'done':'');
+  $('roster').innerHTML = teamHTML('A',S.teams.A,st)+teamHTML('B',S.teams.B,st);
+}
+
+/* ================== END ================== */
+function endGame(){
+  stopTimer();
+  const a=G.score.A,b=G.score.B, nA=$('tA').value, nB=$('tB').value;
+  $('fA').textContent=nA; $('fB').textContent=nB; $('fpA').textContent=a; $('fpB').textContent=b;
+  if(a===b){ $('crown').textContent='🤝'; $('winTitle').textContent='HÒA NHAU RỒI!'; $('winSub').textContent='Kèo này căng đét — cả 2 đội cùng được ăn kẹo 🍬🍬'; }
+  else { const w=a>b?nA:nB; $('crown').textContent='🏆'; $('winTitle').innerHTML=`${esc(w)}<br>VÔ ĐỊCH! 👑`;
+    $('winSub').textContent=`Đỉnh của chóp! Đội thắng lên nhận kẹo nào 🍬🍭 · Đội thua: chill thôi, trận sau gỡ nha!`; }
+  const tbl=(k,list)=>{ const c=k==='A'?'var(--A)':'var(--B)';
+    return `<div class="team" style="--c:${c}"><h3>${esc(k==='A'?nA:nB)}</h3><table class="tbl">${
+      [...list].sort((x,y)=>G.right[y]-G.right[x]).map(n=>`<tr><td>${esc(n)}</td><td>${G.right[n]} / ${G.asked[n]} ✔</td></tr>`).join('')}</table></div>`; };
+  $('finalRoster').innerHTML=tbl('A',S.teams.A)+tbl('B',S.teams.B);
+  show('end'); sfx.fanfare(); burst(260); setTimeout(()=>burst(200),900);
+}
+$('btnAgainSame').onclick=startGame;
+$('btnNew').onclick=()=>{ show('setup'); $('preview').classList.add('hidden'); };
+
+/* ================== UTIL ================== */
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function toast(m){ const d=document.createElement('div'); d.className='toast'; d.textContent=m; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
+document.addEventListener('keydown',e=>{
+  if(!G || $('game').classList.contains('hidden') || e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA') return;
+  if(e.key==='1') judge(true);
+  else if(e.key==='2') judge(false);
+  else if(e.key===' '){ e.preventDefault(); if(G.verdict!==null) nextTurn(); else if(!$('stage').classList.contains('hidden')) $('btnPause').click(); }
+});
+
+/* confetti */
+const cv=$('confetti'), cx=cv.getContext('2d'); let parts=[];
+function resize(){cv.width=innerWidth;cv.height=innerHeight} addEventListener('resize',resize); resize();
+function burst(n){ const cols=['#F28C38','#F2683A','#22A495','#FFC93C','#7B5CF0','#FF7EB6'];
+  for(let i=0;i<n;i++) parts.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.6,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*7+4,c:pick(cols),a:Math.random()*6,life:120+Math.random()*60});
+  if(parts.length===n) loop(); }
+function loop(){ cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.a+=.15;p.life--; cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore();});
+  parts=parts.filter(p=>p.life>0&&p.y<innerHeight+20); if(parts.length) requestAnimationFrame(loop); else cx.clearRect(0,0,cv.width,cv.height); }
+</script>
+</body>
+</html>

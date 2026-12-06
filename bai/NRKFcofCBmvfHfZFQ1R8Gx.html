@@ -1,0 +1,297 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Word Form Kitchen · GS7 Unit 5</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sticky toolbar over real A4 sheets. Sheets are printed black & white: structure comes from bold rules, outlined name tags and black round bars, never from colour. */
+:root{
+  --bg:#ecebe8; --ui:#ffffff; --ui-fg:#1d1d1b; --ui-mute:#6b6b66; --ui-line:#dcdbd6; --accent:#1d1d1b; --accent-fg:#ffffff;
+  --p-bg:#ffffff; --p-ink:#111111; --p-mute:#5c5c5c; --p-line:#bdbdbd; --p-soft:#f1f1f1; --p-softer:#f8f8f8;
+  --f-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#181816;--ui:#232320;--ui-fg:#f1f0ec;--ui-mute:#a8a7a0;--ui-line:#3a3935;--accent:#f1f0ec;--accent-fg:#181816;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#181816;--ui:#232320;--ui-fg:#f1f0ec;--ui-mute:#a8a7a0;--ui-line:#3a3935;--accent:#f1f0ec;--accent-fg:#181816;color-scheme:dark}
+body{background:var(--bg);color:var(--ui-fg);font-family:var(--f-body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ui)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ui);border-bottom:1px solid var(--ui-line);padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tabs{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:10px}
+.tab{font:600 14px var(--f-body);border:0;background:transparent;color:var(--ui-mute);padding:8px 14px;border-radius:7px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ui);color:var(--ui-fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 14px var(--f-body);border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.status{font-size:13px;color:var(--ui-mute);min-height:1em;max-width:900px;margin:4px auto 0}
+.wrap{padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
+.sheets{width:794px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.sheets>div{display:flex;flex-direction:column;gap:20px}
+
+/* ---------- PAPER (B&W) ---------- */
+.page{width:794px;height:1123px;background:var(--p-bg);color:var(--p-ink);box-shadow:0 2px 14px rgba(0,0,0,.18);padding:32px 44px 26px;display:flex;flex-direction:column;font-family:var(--f-body);font-size:15px;line-height:1.4;position:relative;overflow:hidden}
+.pg-head{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--p-mute);border-bottom:2px solid var(--p-ink);padding-bottom:6px;margin-bottom:10px;letter-spacing:.04em}
+.pg-head b{color:var(--p-ink);font-family:var(--f-display);font-size:13px;letter-spacing:.02em}
+.pg-body{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:5px}
+.pg-body>*{flex:none}
+.pg-foot{display:flex;justify-content:space-between;font-size:11.5px;color:var(--p-mute);border-top:1px solid var(--p-line);padding-top:6px;margin-top:8px}
+
+.hero{border:3px solid var(--p-ink);border-radius:18px;padding:16px 20px 14px;position:relative;display:grid;grid-template-columns:1fr 210px;gap:12px;align-items:center;
+  background-image:radial-gradient(var(--p-line) 1px,transparent 1.2px);background-size:12px 12px}
+.hero .ttl{background:#fff;padding:6px 10px 8px;border-radius:12px;justify-self:start}
+.hero .eb{font:700 11.5px var(--f-body);letter-spacing:.22em;text-transform:uppercase}
+.hero h1{margin:2px 0 0;font:800 48px/0.92 var(--f-display);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;display:inline-block;border:3px solid var(--p-ink);border-radius:12px;padding:0 10px;margin-left:2px;transform:rotate(-2deg);background:#fff}
+.hero p{margin:8px 0 0;font-size:13.5px;max-width:420px}
+.hero svg{width:210px;height:150px;background:#fff;border-radius:14px}
+.info{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;border:2px solid var(--p-ink);border-radius:12px;overflow:hidden}
+.info div{padding:6px 12px;border-right:1.5px solid var(--p-ink);font-size:14px}
+.info div:last-child{border-right:0;background:var(--p-soft)}
+.info span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--p-mute)}
+.info b{font-size:15px}
+.cast{border:2px dashed var(--p-ink);border-radius:12px;padding:8px 12px 10px}
+.cast h3{margin:0 0 6px;font:800 16px var(--f-display);display:flex;gap:8px;align-items:baseline}
+.cast h3 small{font:500 12.5px var(--f-body);color:var(--p-mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.nm{display:inline-block;border:1.8px solid var(--p-ink);border-radius:20px;padding:0 9px 1px;font-weight:700;white-space:nowrap;background:#fff;line-height:1.35}
+.nm::before{content:"★ ";font-size:.8em}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.how div{border:1.5px solid var(--p-ink);border-radius:10px;padding:6px 10px;font-size:12.5px;display:flex;gap:8px;align-items:flex-start}
+.how b.n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--p-ink);color:#fff;display:grid;place-items:center;font:800 13px var(--f-display)}
+
+.round{display:flex;align-items:center;gap:12px;background:var(--p-ink);color:#fff;border-radius:12px;padding:6px 14px 6px 8px;margin-top:10px}
+.round .ic{width:40px;height:40px;background:#fff;border-radius:9px;display:grid;place-items:center;flex:none}
+.round .k{font:700 10.5px var(--f-body);letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.round h2{margin:0;font:800 21px/1.05 var(--f-display)}
+.round .t{flex:1}
+.round .sc{flex:none;border:1.5px solid #fff;border-radius:8px;padding:3px 10px;font:700 14px var(--f-body)}
+
+.q{display:grid;grid-template-columns:34px 1fr;column-gap:8px;padding:6px 0 4px;border-bottom:1px solid var(--p-line)}
+.q .no{grid-row:1/3;width:30px;height:30px;border:2px solid var(--p-ink);border-radius:8px;display:grid;place-items:center;font:800 15px var(--f-display);align-self:start;margin-top:1px}
+.q .s{display:flex;align-items:flex-end;gap:12px;font-size:15.5px;line-height:1.55}
+.q .s .txt{flex:1}
+.q .bl{display:inline-block;min-width:150px;border-bottom:2px solid var(--p-ink);height:18px;vertical-align:-3px;margin:0 2px}
+.q .w{flex:none;border:2px solid var(--p-ink);background:var(--p-soft);border-radius:8px;padding:0 10px 1px;font:800 15px var(--f-display);white-space:nowrap}
+.q .wf{margin-top:5px;border:1.5px dashed var(--p-mute);border-radius:8px;height:28px;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:11px;color:var(--p-mute);font-weight:600;letter-spacing:.06em}
+.q .wf i{font-style:normal;border-right:1.5px dashed var(--p-mute);padding-right:8px;white-space:nowrap}
+
+.end{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.end>div{border:2px solid var(--p-ink);border-radius:12px;padding:8px 12px}
+.end h3{margin:0 0 4px;font:800 16px var(--f-display)}
+.end .lv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px}
+.end .lv b{font-family:var(--f-display)}
+.sig{height:22px;border-bottom:1.5px dotted var(--p-ink);margin-top:10px}
+
+/* key */
+.kt{display:grid;grid-template-columns:34px 1.7fr 130px 1.6fr;align-items:center;font-size:13.5px;border-bottom:1px solid var(--p-line)}
+.kt>div{padding:4px 6px}
+.kt.h{background:var(--p-ink);color:#fff;font-weight:700;font-size:12px;letter-spacing:.06em;border:0;border-radius:6px}
+.kt .no{font:800 14px var(--f-display);text-align:center}
+.kt .a{font:800 15px var(--f-display)}
+.kt .a small{display:block;font:600 11px var(--f-body);color:var(--p-mute)}
+.kt:nth-child(even):not(.h){background:var(--p-softer)}
+.note{border:2px solid var(--p-ink);border-radius:12px;padding:8px 14px;font-size:13px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-ws" aria-selected="true">Đề bài</button>
+      <button class="tab" role="tab" id="tab-ak" aria-selected="false">Đáp án</button>
+    </div>
+    <div class="acts">
+      <button class="btn" id="btn-pdf">Tải PDF</button>
+      <button class="btn ghost" id="btn-img">Tải ảnh PNG (.zip)</button>
+    </div>
+  </div>
+  <div class="status" id="status" aria-live="polite"></div>
+</div>
+<div class="wrap"><div class="sheets" id="sheets"><div id="ws"></div><div id="ak" hidden></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const CAST=['Quỳnh Anh','Minh Khoa','Bảo Ngọc','Linh Phương','Quốc Thịnh','Thiên Ân','Hiểu Đông','Quang Anh','Thiệu Nghi','Thúy Vy','Cao Minh','Tiến Thịnh','Thảo Ngân','Đăng Quang'];
+// [sentence with ___ for the blank and {Name} for a student, word in brackets, answer, word type, Vietnamese note]
+const Q=[
+ ['“My parents ___ me to cook dinner by myself,” says {Quỳnh Anh}.','allowance','allow','v','Sau chủ ngữ “My parents”, trước tân ngữ “me” → cần động từ: allow sb to V.'],
+ ['{Minh Khoa} writes a food ___ every week.','blogger','blog','n','Sau “a food” cần danh từ chỉ vật (bài viết) → blog; blogger là người viết.'],
+ ['“Please ___ the eggs for ten minutes, {Bảo Ngọc}!”','boiled','boil','v','Câu mệnh lệnh “Please + V nguyên mẫu” → boil.'],
+ ['{Linh Phương} prefers ___ fish because it is easier to eat.','bone','boneless','adj','Trước danh từ “fish” cần tính từ; “dễ ăn hơn” → không xương: boneless.'],
+ ['{Quốc Thịnh}’s mother is always ___ in the kitchen before dinner.','business','busy','adj','Sau “is always” cần tính từ → busy (bận rộn).'],
+ ['{Thiên Ân} says rice is a ___ food in many Asian countries.','commonly','common','adj','“a ___ food” → tính từ đứng trước danh từ: common (phổ biến).'],
+ ['Who ___ this beautiful menu? Was it {Hiểu Đông}?','designer','designed','v','Câu hỏi “Who + V”: cần động từ; “Was it…?” → quá khứ: designed.'],
+ ['{Quang Anh} found many ___ between Vietnamese and Japanese food.','different','differences','n','Sau “many” cần danh từ đếm được số nhiều → differences.'],
+ ['{Thiệu Nghi} and {Thúy Vy} will ___ healthy eating in class tomorrow.','discussion','discuss','v','Sau “will” cần động từ nguyên mẫu → discuss.'],
+ ['{Cao Minh}, you should ___ plenty of water every day.','drinking','drink','v','Sau “should” cần động từ nguyên mẫu → drink.'],
+ ['{Tiến Thịnh} and {Thảo Ngân} stayed indoors ___ the heavy rain.','duration','during','prep','Trước cụm danh từ “the heavy rain” cần giới từ → during (trong suốt).'],
+ ['Healthy ___ habits are important for children like {Đăng Quang}.','eat','eating','n','“eating habits” = thói quen ăn uống (V-ing dùng như danh từ bổ nghĩa cho habits).'],
+ ['“I really ___ cooking with my grandmother,” says {Quỳnh Anh}.','enjoyable','enjoy','v','Sau chủ ngữ “I really” cần động từ: enjoy + V-ing.'],
+ ['{Minh Khoa} and {Bảo Ngọc} visited a food ___ at the weekend.','exhibit','exhibition','n','Sau “a food” cần danh từ → exhibition (triển lãm).'],
+ ['“Pho is my ___ dish,” says {Linh Phương}.','favor','favourite','adj','Sau “my”, trước danh từ “dish” cần tính từ → favourite (yêu thích).'],
+ ['{Quốc Thịnh} is very ___ of spicy food.','fondness','fond','adj','Cấu trúc be fond of = thích → fond.'],
+ ['{Thiên Ân} thinks many ___ enjoy Vietnamese cuisine.','foreigner','foreigners','n','Sau “many” cần danh từ số nhiều → foreigners.'],
+ ['{Hiểu Đông} and {Quang Anh} bought some ___ vegetables this morning.','freshness','fresh','adj','Trước danh từ “vegetables” cần tính từ → fresh (tươi).'],
+ ['{Thiệu Nghi}’s grandmother cooked ___ vegetables for lunch.','fry','fried','adj','Trước danh từ cần tính từ (V3) → fried vegetables (rau xào).'],
+ ['For {Thúy Vy}, reading every day is a good ___.','habitual','habit','n','Sau “a good” cần danh từ → habit (thói quen).'],
+ ['{Cao Minh} has finished all the ___ for today.','home','homework','n','“finish homework” = làm xong bài tập về nhà → homework.'],
+ ['“Don’t ___, {Tiến Thịnh}! We still have plenty of time.”','hurried','hurry','v','“Don’t + V nguyên mẫu” → hurry (vội vàng).'],
+ ['{Thảo Ngân}’s book ___ how to make healthy meals.','illustration','illustrates','v','Chủ ngữ số ít “book”, hiện tại đơn → illustrates (minh hoạ).'],
+ ['The price of {Đăng Quang}’s meal ___ drinks and dessert.','inclusive','includes','v','Chủ ngữ số ít “The price”, cần động từ hiện tại đơn → includes (bao gồm).'],
+ ['Could you give {Quỳnh Anh} more ___ about the recipe?','inform','information','n','Sau “more” cần danh từ không đếm được → information.'],
+ ['Would you like a glass of orange ___, {Minh Khoa}?','juicy','juice','n','“a glass of orange ___” → danh từ: juice (nước ép).'],
+ ['{Bảo Ngọc} prefers homemade ___ in summer.','lemon','lemonade','n','Đồ uống tự làm mùa hè → lemonade (nước chanh).'],
+ ['Vietnamese people like {Linh Phương} ___ eat rice every day.','main','mainly','adv','Trước động từ “eat” cần trạng từ → mainly (chủ yếu).'],
+ ['{Quốc Thịnh}’s mother goes to the ___ every morning.','marketing','market','n','“go to the market” = đi chợ → market.'],
+ ['Accurate ___ are important when {Thiên Ân} cooks.','measure','measurements','n','Sau tính từ “Accurate”, động từ “are” → danh từ số nhiều: measurements.'],
+ ['{Hiểu Đông}’s ___ is quiet and clean.','neighbour','neighbourhood','n','“quiet and clean” mô tả nơi chốn → neighbourhood (khu phố).'],
+ ['{Quang Anh} and {Thiệu Nghi} will ___ a cooking competition next month.','organization','organise','v','Sau “will” cần động từ nguyên mẫu → organise / organize.'],
+ ['{Thúy Vy} says bun cha is very ___ with tourists.','popularity','popular','adj','“very + tính từ”; be popular with = được ưa chuộng.'],
+ ['{Cao Minh} and {Tiến Thịnh} need to ___ the ingredients first.','preparation','prepare','v','“need to + V nguyên mẫu” → prepare.'],
+ ['{Thảo Ngân} gave an excellent ___ about healthy food.','present','presentation','n','“an excellent + danh từ”, give a presentation = thuyết trình.'],
+ ['{Đăng Quang} notices that the ___ of vegetables has increased recently.','pricey','price','n','“The ___ of”, động từ “has” → danh từ số ít: price (giá).'],
+ ['{Quỳnh Anh} needs a larger ___ of rice for the party.','quantify','quantity','n','“a larger + danh từ + of” → quantity (số lượng).'],
+ ['“Add a little ___ to the soup, {Minh Khoa}.”','salty','salt','n','“a little + danh từ không đếm được” → salt (muối).'],
+ ['{Bảo Ngọc}’s pencil is too ___ to use.','shorten','short','adj','“too + tính từ + to V” → short (ngắn).'],
+ ['Today’s speciality at {Linh Phương}’s restaurant is ___ fish.','grill','grilled','adj','Trước danh từ “fish” cần tính từ (V3) → grilled (nướng).'],
+ ['“___ beef makes it very tender,” {Quốc Thịnh} explains.','stew','Stewing','n','Đứng đầu câu làm chủ ngữ → V-ing: Stewing (việc hầm).'],
+ ['{Thiên Ân} enjoyed eating ___ rice at the festival.','stick','sticky','adj','Trước danh từ “rice” cần tính từ → sticky rice (xôi, gạo nếp).'],
+ ['Don’t add too much ___ to your coffee, {Hiểu Đông}!','sugary','sugar','n','“too much + danh từ không đếm được” → sugar (đường).'],
+ ['{Quang Anh}’s soup has a wonderful ___.','tasty','taste','n','“a wonderful + danh từ” → taste (hương vị).'],
+ ['{Thiệu Nghi} cuts the meat into ___ slices.','thinness','thin','adj','Trước danh từ “slices” cần tính từ → thin (mỏng).'],
+ ['Banh chung is a ___ Vietnamese dish that {Thúy Vy} loves.','tradition','traditional','adj','Trước cụm danh từ “Vietnamese dish” cần tính từ → traditional.'],
+ ['{Cao Minh} says pho is a ___ breakfast in Vietnam.','type','typical','adj','“a + tính từ + breakfast” → typical (điển hình).'],
+ ['The restaurant near {Tiến Thịnh}’s house offers a wide ___ of desserts.','various','variety','n','Cụm “a wide variety of” = nhiều loại → variety.'],
+ ['{Thảo Ngân} and {Đăng Quang} should eat more ___ every day.','vegetarian','vegetables','n','“eat more + danh từ” → vegetables (rau củ); vegetarian là người ăn chay.'],
+ ['{Đăng Quang}’s grandparents live in a small ___.','villager','village','n','“live in a small + nơi chốn” → village (ngôi làng); villager là dân làng.'],
+];
+const ROUNDS=[['Round 1','Kitchen Warm-up','hat'],['Round 2','Market Run','basket'],['Round 3','Cooking Time','pot'],['Round 4','Taste Test','bowl'],['Round 5','Grand Feast','cup']];
+const ICON={
+ hat:'<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"><path d="M8 19c-3.5 0-5-3-4-5.5 1-2.6 4-3 5.5-2 .5-3 3-5 5.5-5s5 2 5.5 5c1.5-1 4.5-.6 5.5 2 1 2.5-.5 5.5-4 5.5z"/><path d="M8 19v6h14v-6M8 22h14"/></svg>',
+ basket:'<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h22l-3 13H7z"/><path d="M10 12l4-7M20 12l-4-7M11 16v5M15 16v5M19 16v5"/></svg>',
+ pot:'<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 13h18v8a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M3 13h24M12 10h6M10 4c0 2 2 2 2 4M15 3c0 2 2 2 2 4M20 4c0 2 2 2 2 4"/></svg>',
+ bowl:'<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 14h24c0 6-5 10-12 10S3 20 3 14z"/><path d="M11 24h8M18 3l-4 11M24 4l-8 10"/></svg>',
+ cup:'<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 9h13l-1.5 17h-10z"/><path d="M8 13h13M16 9l3-6h4"/></svg>'
+};
+const heroArt=`<svg viewBox="0 0 210 150" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M30 92h150c0 26-34 44-75 44S30 118 30 92z" fill="#f1f1f1"/><path d="M78 136h54"/>
+ <path d="M44 92c6-10 16-12 24-8M70 92c4-8 14-10 22-6M96 92c4-9 16-11 24-6M124 92c5-8 15-10 24-6M150 92c4-6 12-7 18-4"/>
+ <path d="M150 18l-30 70M168 22l-38 66"/>
+ <path d="M80 70c-4-10 6-14 2-26M100 66c-4-10 6-14 2-26M120 70c-4-10 6-14 2-26" stroke-width="2"/>
+ <circle cx="40" cy="30" r="3" fill="#111"/><circle cx="58" cy="18" r="2" fill="#111"/><path d="M28 50l6 0M31 47l0 6M186 70l6 0M189 67l0 6"/>
+</svg>`;
+
+const B=(html,kn=false)=>({html,kn});
+const fill=(s,ans)=>s.replace(/\{([^}]+)\}(’s)?/g,(m,a,b)=>`<span class="nm">${a}${b||''}</span>`).replace('___',ans?`<b style="text-decoration:underline;text-underline-offset:3px">${ans}</b>`:'<span class="bl"></span>');
+function heroBlocks(key){
+  const b=[];
+  b.push(B(`<div class="hero"><div class="ttl"><div class="eb">Global Success 7 · Unit 5 · Food and Drink</div><h1>Word Form <em>Kitchen</em></h1><p>${key?'Answer key — đáp án, loại từ và giải thích ngắn cho cả 50 câu.':'Hôm nay cả lớp vào bếp! Tìm tên mình trong các câu, đổi từ trong ngoặc sang dạng đúng và điền vào chỗ trống.'}</p></div>${heroArt}</div>`));
+  b.push(B(`<div class="info"><div><span>Name</span><b>${key?'Answer key':'______________________'}</b></div><div><span>Class</span><b>${key?'—':'__________'}</b></div><div><span>Teacher</span><b>Phương Uyên</b></div><div><span>Score</span><b>${key?'50 câu':'______ / 50'}</b></div></div>`));
+  return b;
+}
+function worksheet(){
+  const b=heroBlocks(false);
+  b.push(B(`<div class="cast"><h3>Today’s chefs <small>Ai có tên trong bài? Tìm và đánh dấu ✓ khi gặp tên mình.</small></h3><div class="chips">${CAST.map(n=>`<span class="nm">${n}</span>`).join('')}</div></div>`));
+  b.push(B(`<div class="how"><div><b class="n">1</b><span>Đọc cả câu, xem chỗ trống cần <b>danh từ, động từ, tính từ</b> hay <b>trạng từ</b>.</span></div><div><b class="n">2</b><span>Đổi từ trong khung <b>( )</b> sang dạng đúng. Nhớ chia số nhiều, thì của động từ.</span></div><div><b class="n">3</b><span>Ô <b>Word family</b> dưới mỗi câu để ghi thêm từ cùng họ khi cô sửa bài.</span></div></div>`));
+  Q.forEach((q,i)=>{
+    if(i%10===0){const R=ROUNDS[i/10];b.push(B(`<div class="round"><span class="ic">${ICON[R[2]]}</span><div class="t"><div class="k">${R[0]} · Câu ${i+1}–${i+10}</div><h2>${R[1]}</h2></div><span class="sc">____ / 10</span></div>`,true));}
+    b.push(B(`<div class="q"><span class="no">${i+1}</span><div class="s"><span class="txt">${fill(q[0])}</span><span class="w">( ${q[1]} )</span></div><div class="wf"><i>✎ WORD FAMILY</i></div></div>`));
+  });
+  b.push(B(`<div class="end"><div><h3>Chef rank</h3><div class="lv"><b>45–50</b><span>★★★ Master Chef</span><b>35–44</b><span>★★ Head Cook</span><b>25–34</b><span>★ Kitchen Helper</span><b>0–24</b><span>Ôn lại word family và làm lại câu sai</span></div></div><div><h3>Teacher’s comment</h3><div class="sig"></div><div class="sig"></div></div></div>`));
+  return b;
+}
+function answerKey(){
+  const b=heroBlocks(true);
+  b.push(B(`<div class="note"><b>Cách chấm:</b> mỗi câu đúng 1 điểm, tổng 50. Câu 32 chấp nhận cả <b>organise</b> và <b>organize</b>; câu 15 chấp nhận <b>favourite / favorite</b>. Câu 41 viết hoa <b>Stewing</b> vì đứng đầu câu. Loại từ: n = danh từ · v = động từ · adj = tính từ · adv = trạng từ · prep = giới từ.</div>`));
+  Q.forEach((q,i)=>{
+    if(i%10===0){const R=ROUNDS[i/10];b.push(B(`<div class="round"><span class="ic">${ICON[R[2]]}</span><div class="t"><div class="k">${R[0]} · Câu ${i+1}–${i+10}</div><h2>${R[1]}</h2></div><span class="sc">10 câu</span></div>`,true));
+      b.push(B(`<div class="kt h"><div>No.</div><div>Câu</div><div>Đáp án</div><div>Giải thích</div></div>`,true));}
+    b.push(B(`<div class="kt"><div class="no">${i+1}</div><div>${fill(q[0],q[2])}</div><div class="a">${q[2]}<small>${q[1]} → ${q[3]}</small></div><div>${q[4]}</div></div>`));
+  });
+  return b;
+}
+/* ================= PAGINATION ================= */
+function newPage(host,first,label){
+  const p=document.createElement('div');p.className='page';
+  p.innerHTML=`${first?'':`<div class="pg-head"><span><b>WORD FORM KITCHEN</b> · ${label}</span><span>GS7 · Unit 5 · Food and Drink</span></div>`}<div class="pg-body"></div><div class="pg-foot"><span>Giáo viên Phương Uyên · Tiếng Anh 7</span><span class="pn"></span></div>`;
+  host.appendChild(p);return p.querySelector('.pg-body');
+}
+function paginate(host,blocks,label){
+  host.innerHTML='';
+  let body=newPage(host,true,label);
+  const over=()=>body.scrollHeight>body.clientHeight+1;
+  for(const bl of blocks){
+    const t=document.createElement('template');t.innerHTML=bl.html.trim();const el=t.content.firstElementChild;el.dataset.kn=bl.kn?'1':'';
+    body.appendChild(el);
+    if(over()&&body.children.length>1){
+      el.remove();
+      const carry=[];
+      while(body.lastElementChild&&body.lastElementChild.dataset.kn==='1'&&body.children.length>1){carry.unshift(body.lastElementChild);body.lastElementChild.remove();}
+      body=newPage(host,false,label);
+      carry.forEach(c=>body.appendChild(c));body.appendChild(el);
+    }
+  }
+  const pages=host.querySelectorAll('.page');
+  pages.forEach((p,i)=>p.querySelector('.pn').textContent=`Trang ${i+1} / ${pages.length}`);
+}
+
+/* ================= VIEW ================= */
+const sheets=document.getElementById('sheets'),ws=document.getElementById('ws'),ak=document.getElementById('ak'),statusEl=document.getElementById('status');
+let view='ws';
+function fit(){const avail=Math.min(document.documentElement.clientWidth-32,900);sheets.style.zoom=Math.min(1,avail/794);}
+function setView(v){view=v;ws.hidden=v!=='ws';ak.hidden=v!=='ak';
+  document.getElementById('tab-ws').setAttribute('aria-selected',v==='ws');document.getElementById('tab-ak').setAttribute('aria-selected',v==='ak');
+  try{localStorage.setItem('wfview',v)}catch(e){}
+  statusEl.textContent='';}
+document.getElementById('tab-ws').onclick=()=>setView('ws');
+document.getElementById('tab-ak').onclick=()=>setView('ak');
+window.addEventListener('resize',fit);
+function build(){
+  sheets.style.zoom=1;ak.hidden=false;ws.hidden=false;
+  paginate(ws,worksheet(),'Đề bài');
+  paginate(ak,answerKey(),'Đáp án');
+  let v='ws';try{v=localStorage.getItem('wfview')||'ws'}catch(e){}
+  setView(v);fit();
+}
+build();
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(build);
+
+/* ================= EXPORT ================= */
+let dl=null;
+(async()=>{try{dl=window.claude?.use?await window.claude.use('downloads'):null}catch(e){dl=null}})();
+const names={ws:'GS7_Unit5_WordForm_DeBai',ak:'GS7_Unit5_WordForm_DapAn'};
+async function capture(){
+  const host=view==='ws'?ws:ak;const pages=[...host.querySelectorAll('.page')];
+  const z=sheets.style.zoom;sheets.style.zoom=1;const y=window.scrollY;const out=[];
+  try{for(let i=0;i<pages.length;i++){statusEl.textContent=`Đang dựng trang ${i+1} / ${pages.length}…`;
+      out.push(await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',scrollX:-window.scrollX,scrollY:-window.scrollY,logging:false}));}}
+  finally{sheets.style.zoom=z;window.scrollTo(0,y);}
+  return out;
+}
+async function save(filename,data){
+  if(!dl){statusEl.textContent='Không tải được file ở chế độ xem này. Hãy mở trang trên claude.ai rồi bấm lại.';return;}
+  try{await dl.save({filename,data});statusEl.textContent='Đã tải xong: '+filename;}
+  catch(e){statusEl.textContent=e&&e.code==='declined'?'Đã huỷ tải file.':'Không tải được file ('+(e&&e.code||'lỗi')+'). Vui lòng thử lại.';}
+}
+function busy(on){document.getElementById('btn-pdf').disabled=on;document.getElementById('btn-img').disabled=on;}
+document.getElementById('btn-pdf').onclick=async()=>{
+  if(!window.html2canvas||!window.jspdf){statusEl.textContent='Thư viện xuất file chưa tải xong, đợi vài giây rồi bấm lại.';return;}
+  busy(true);try{const cs=await capture();const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+    cs.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.93),'JPEG',0,0,210,297);});
+    statusEl.textContent='Đang tạo PDF…';await save(names[view]+'.pdf',pdf.output('blob'));}
+  catch(e){statusEl.textContent='Có lỗi khi tạo PDF. Vui lòng thử lại.';}finally{busy(false);}
+};
+document.getElementById('btn-img').onclick=async()=>{
+  if(!window.html2canvas||!window.JSZip){statusEl.textContent='Thư viện xuất file chưa tải xong, đợi vài giây rồi bấm lại.';return;}
+  busy(true);try{const cs=await capture();const zip=new JSZip();
+    for(let i=0;i<cs.length;i++){const blob=await new Promise(r=>cs[i].toBlob(r,'image/png'));zip.file(`${names[view]}_trang${String(i+1).padStart(2,'0')}.png`,blob);}
+    statusEl.textContent='Đang nén ảnh…';await save(names[view]+'_PNG.zip',await zip.generateAsync({type:'blob'}));}
+  catch(e){statusEl.textContent='Có lỗi khi tạo ảnh. Vui lòng thử lại.';}finally{busy(false);}
+};
+</script>
+
+</body></html>

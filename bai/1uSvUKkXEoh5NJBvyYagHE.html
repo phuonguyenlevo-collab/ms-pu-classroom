@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G8 End of Term 1 Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap&subset=vietnamese,latin-ext" rel="stylesheet">
+<style>
+/* VOICE: lively classroom game show, warm and clear for a projector
+   IDEA: a sunny Barcelona sketchbook – orange tiles, teal sea, big readable cards
+   PICTURE: Sagrada-style tower skyline on the start screen; elsewhere the questions themselves
+   COLOUR and TYPE: light-orange signature, teal support, green/red feedback; Be Vietnam Pro headings + Noto Sans body (Vietnamese + IPA safe)
+   LAYOUT: sticky top bar with section tabs + zoom; split screen for reading; 2×2 answer grids */
+:root{color-scheme:light dark;--z:1.3;
+--bg:light-dark(#fff4e8,#1b1612);--paper:light-dark(#ffffff,#271f19);--ink:light-dark(#2b1f16,#fbefe2);--mute:light-dark(#7a6252,#c8b4a2);
+--or:#f07a24;--or-d:light-dark(#c75a0d,#ffa25c);--or2:light-dark(#ffe3c8,#47301c);--teal:light-dark(#0e7c7b,#5ad4c8);--teal2:light-dark(#d9f3f1,#173a38);
+--ok:light-dark(#178a4c,#5fe39a);--okbg:light-dark(#dcf7e7,#163626);--bad:light-dark(#d32f2f,#ff8a80);--badbg:light-dark(#ffe1e1,#47201d);
+--line:light-dark(#f0d6bd,#3d3128);--sel:light-dark(#fff1c2,#4a3d12);--selb:light-dark(#e5a400,#ffd257)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(16px * var(--z));scroll-padding-top:7rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans','Segoe UI',Arial,sans-serif;line-height:1.5;overflow-x:clip}
+button,input,textarea,select{font-family:inherit;font-size:1rem;color:inherit}
+h1,h2,h3,.hf{font-family:'Be Vietnam Pro','Noto Sans',Arial,sans-serif;line-height:1.15;margin:0}
+.ipa{font-family:'Noto Sans','Segoe UI',Arial,sans-serif;color:var(--teal);font-weight:500}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:3px solid var(--or);box-shadow:0 4px 14px #0000000f}
+.bar{display:flex;align-items:center;gap:.6rem;padding:.45rem 1rem;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1rem;color:var(--or-d);white-space:nowrap}
+.brand small{color:var(--mute);font-weight:600;margin-left:.3rem}
+.tools{margin-left:auto;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.zoom{display:flex;align-items:center;gap:.25rem;background:var(--or2);border-radius:999px;padding:.15rem .3rem}
+.zoom b{min-width:3.2em;text-align:center;font-size:.8rem}
+.ib{border:0;background:var(--paper);border-radius:999px;min-width:2rem;height:2rem;font-weight:800;cursor:pointer;font-size:.85rem}
+.nav{display:flex;gap:.35rem;overflow-x:auto;padding:.1rem 1rem .5rem;scrollbar-width:thin}
+.nav button{flex:none;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:.3rem .8rem;font-weight:600;font-size:.82rem;cursor:pointer;white-space:nowrap}
+.nav button.on{background:var(--or);border-color:var(--or);color:#fff}
+.nav .grp{flex:none;align-self:center;font-size:.7rem;font-weight:800;color:var(--teal);padding:0 .2rem 0 .5rem}
+.btn{border:0;border-radius:.8rem;padding:.5rem 1rem;font-weight:700;cursor:pointer;background:var(--or);color:#fff;min-height:2.4rem}
+.btn.t{background:var(--teal);color:light-dark(#fff,#0c2321)}
+.btn.g{background:var(--or2);color:var(--ink)}
+.btn.sm{padding:.3rem .7rem;font-size:.85rem;min-height:2rem}
+.btn:focus-visible,.opt:focus-visible,.nav button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+main{max-width:1500px;margin:0 auto;padding:1rem clamp(.8rem,2.5vw,2rem) 6rem}
+.sech{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.sech h2{font-size:1.7rem}
+.sech p{margin:.3rem 0 0;color:var(--mute)}
+.scorebar{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.pill{background:var(--teal2);color:var(--teal);font-weight:700;border-radius:999px;padding:.25rem .8rem;font-size:.85rem}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:1.1rem;padding:1rem 1.2rem}
+.sub{font-size:1.25rem;color:var(--or-d);margin:1.6rem 0 .7rem;display:flex;gap:.6rem;align-items:center}
+.sub:before{content:"";width:.6rem;height:1.4rem;border-radius:.3rem;background:var(--or)}
+/* questions */
+.q{background:var(--paper);border:2px solid var(--line);border-radius:1.1rem;padding:1rem 1.2rem;margin-bottom:1rem}
+.qh{display:flex;gap:.7rem;align-items:flex-start}
+.qn{flex:none;background:var(--or);color:#fff;border-radius:.7rem;min-width:2.2rem;height:2.2rem;display:grid;place-items:center;font-weight:800;font-family:'Be Vietnam Pro',sans-serif}
+.qt{flex:1;font-size:1.1rem;font-weight:600}
+.quote{margin:.7rem 0 .2rem;padding:.6rem .9rem;border-left:5px solid var(--teal);background:var(--teal2);border-radius:.5rem;font-style:italic;font-size:1.08rem;display:flex;gap:.5rem;align-items:flex-start}
+.quote span.tx{flex:1}
+.opts{display:grid;gap:.6rem;margin-top:.8rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.opt{display:flex;gap:.6rem;align-items:center;text-align:left;border:3px solid var(--line);background:var(--paper);border-radius:.9rem;padding:.6rem .8rem;cursor:pointer;font-size:1.05rem;min-height:3rem;transition:transform .12s}
+.opt:hover{transform:translateY(-2px);border-color:var(--or)}
+.opt>b{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:var(--or2);font-family:'Be Vietnam Pro',sans-serif}
+.opt.sel{border-color:var(--selb);background:var(--sel)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok>b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg);animation:shake .4s}
+.opt.bad>b{background:var(--bad);color:#fff}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.qa{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap;align-items:center}
+.ex{margin-top:.8rem;padding:.7rem 1rem;border-radius:.8rem;background:var(--or2);font-size:1rem;animation:pop .3s}
+.ex b.k{color:var(--ok)}
+.ex .en{color:var(--mute);font-style:italic}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:.8rem;align-items:center;padding:.6rem 0;border-top:1px dashed var(--line)}
+.row:first-of-type{border-top:0}
+.row .opts{margin:0}
+.row .it{font-size:1.05rem}
+.row .mex{grid-column:1/-1;font-size:.95rem;padding:.4rem .8rem;border-radius:.6rem;background:var(--or2)}
+.inp{width:100%;border:3px solid var(--line);border-radius:.8rem;padding:.6rem .8rem;background:var(--paper);margin-top:.8rem;font-size:1.05rem;resize:vertical}
+.inp:focus{outline:none;border-color:var(--or)}
+.inp.ok{border-color:var(--ok);background:var(--okbg)}.inp.bad{border-color:var(--bad)}
+.pick{margin-top:.8rem;font-size:1.15rem;line-height:2.1;padding:.5rem .8rem;background:var(--teal2);border-radius:.8rem}
+.w{cursor:pointer;border-radius:.4rem;padding:.1rem .15rem;border-bottom:3px solid transparent}
+.w:hover{background:var(--sel)}
+.w.sel{background:var(--sel);border-bottom-color:var(--selb);text-decoration:underline}
+.w.ok{background:var(--okbg);border-bottom-color:var(--ok);font-weight:700;text-decoration:underline}
+.w.bad{background:var(--badbg);border-bottom-color:var(--bad);text-decoration:line-through}
+.spk{flex:none;border:0;background:var(--teal);color:#fff;border-radius:50%;width:2.1rem;height:2.1rem;display:inline-grid;place-items:center;cursor:pointer;vertical-align:middle}
+.spk svg{width:1.1rem;height:1.1rem}
+.spk:active{transform:scale(.92)}
+/* split reading */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.pane{height:calc(100vh - 9.5rem);overflow-y:auto;padding-right:.3rem}
+.passage{background:var(--paper);border:2px solid var(--line);border-radius:1.1rem;padding:1rem 1.3rem}
+.passage h3{font-size:1.4rem;color:var(--or-d);text-align:center;margin-bottom:.6rem}
+.passage h4{font-family:'Be Vietnam Pro',sans-serif;margin:.8rem 0 .3rem;color:var(--teal)}
+.para{display:flex;gap:.6rem;margin:.5rem 0;font-size:1.08rem}
+.para .pn{flex:none;font-weight:800;color:var(--or-d);width:1.4rem}
+.para p{margin:0;flex:1}
+.para ul{margin:.3rem 0;padding-left:1.2rem}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:.9rem}
+.vc{background:var(--paper);border:2px solid var(--line);border-radius:1.1rem;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.4rem}
+.vc .wd{display:flex;align-items:center;gap:.6rem}
+.vc .wd h3{font-size:1.45rem;flex:1}
+.vc .ty{font-weight:700;color:var(--or-d);font-size:.9rem}
+.vc .def{font-size:1rem}
+.vc .vn{font-weight:700;color:var(--teal)}
+.vc .eg{font-style:italic;display:flex;gap:.4rem;align-items:flex-start}
+.vc .tr{color:var(--mute);font-size:.92rem}
+.vc .hid{border:2px dashed var(--line);border-radius:.8rem;padding:.7rem;text-align:center;color:var(--mute)}
+.lab{font-size:.75rem;font-weight:800;color:var(--mute);background:var(--or2);border-radius:999px;padding:.1rem .6rem;align-self:flex-start}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:.3rem .9rem;font-weight:700;cursor:pointer}
+.chip.on{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#0c2321)}
+/* knowledge */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));gap:.9rem}
+.kc{background:var(--paper);border:2px solid var(--line);border-radius:1.1rem;padding:.9rem 1.1rem}
+.kc h3{font-size:1.15rem;color:var(--or-d);margin-bottom:.3rem}
+.kc .vi{color:var(--teal);font-weight:700}
+.kc p{margin:.35rem 0}
+.eg2{display:flex;gap:.5rem;align-items:flex-start;background:var(--teal2);border-radius:.6rem;padding:.45rem .7rem;margin:.4rem 0;font-style:italic}
+.eg2 span{flex:1}
+.tip{font-size:.93rem;color:var(--mute)}
+.tip b{color:var(--ink)}
+details.rev{margin-top:.4rem}
+details.rev summary{cursor:pointer;font-weight:700;color:var(--teal)}
+table.t{width:100%;border-collapse:collapse;font-size:1rem}
+table.t th,table.t td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+table.t th{background:var(--or2)}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.2rem;align-items:stretch}
+.hero h1{font-size:clamp(2rem,4vw,2.9rem);color:var(--or-d)}
+.hero .lead{font-size:1.1rem;margin:.6rem 0 1rem}
+.art{background:linear-gradient(180deg,#ffd59e,#ffb36b 55%,#ff9a52);border-radius:1.3rem;overflow:hidden;min-height:16rem;position:relative}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:1rem}
+.fact{background:var(--paper);border:2px solid var(--line);border-radius:1rem;padding:.7rem .9rem}
+.fact b{display:block;font-family:'Be Vietnam Pro',sans-serif;font-size:1.5rem;color:var(--or-d)}
+.fact span{font-size:.9rem;color:var(--mute)}
+.route{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.6rem}
+.route button{text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:1rem;padding:.7rem .9rem;cursor:pointer}
+.route button b{display:block;font-family:'Be Vietnam Pro',sans-serif;color:var(--or-d)}
+.route button.f b{color:var(--teal)}
+.route button span{font-size:.88rem;color:var(--mute)}
+/* floating */
+.fab{position:fixed;right:1rem;bottom:1rem;z-index:25;display:flex;gap:.5rem}
+.fab .btn{box-shadow:0 6px 18px #0003;font-size:1rem}
+.modal{position:fixed;inset:0;background:#0008;z-index:50;display:none;place-items:center;padding:1rem}
+.modal.on{display:grid}
+.mbox{background:var(--paper);border-radius:1.4rem;padding:1.5rem;width:min(94vw,40rem);max-height:90vh;overflow:auto;text-align:center;border:4px solid var(--or)}
+.spinname{font-family:'Be Vietnam Pro',sans-serif;font-size:clamp(2.2rem,6vw,4rem);font-weight:800;color:var(--or-d);min-height:1.3em;margin:1rem 0}
+.spinname.fin{animation:bounce .6s}
+@keyframes bounce{30%{transform:scale(1.25)}60%{transform:scale(.95)}}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(96vw,27rem);background:var(--paper);z-index:45;transform:translateX(105%);transition:transform .25s;box-shadow:-8px 0 30px #0004;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{padding:1rem;border-bottom:2px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.db{padding:1rem;overflow:auto;flex:1}
+.st{display:flex;align-items:center;gap:.5rem;padding:.4rem 0;border-bottom:1px dashed var(--line)}
+.st .nm{flex:1;font-weight:600}
+.st .pt{min-width:2.4rem;text-align:center;font-weight:800;font-size:1.2rem;color:var(--or-d)}
+.st .cl{font-size:.75rem;color:var(--mute)}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);z-index:60;background:var(--paper);border:5px solid var(--ok);border-radius:1.5rem;padding:1.2rem 2rem;text-align:center;opacity:0;pointer-events:none;transition:all .25s;box-shadow:0 20px 50px #0005}
+.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.toast.bad{border-color:var(--bad)}
+.toast .big{font-family:'Be Vietnam Pro',sans-serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:800;color:var(--ok)}
+.toast.bad .big{color:var(--bad)}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:55;width:100%;height:100%}
+.hl-s{background:#ffe08a55;border-bottom:3px solid #e5a400}.hl-m{background:#8fd3ff55;border-bottom:3px solid #2b8fd6}.hl-p{background:#c7a6ff55;border-bottom:3px solid #8a4fff}.hl-o{background:#ff9fb055;border-bottom:3px solid #e0436b}.hl-r{background:#9fe3b555;border-bottom:3px solid #1fa35b}.hl-x{background:#ffc39a66;border-bottom:3px solid #f07a24}
+.legend{display:flex;gap:.5rem;flex-wrap:wrap;font-size:.85rem;margin:.5rem 0}
+.legend span{padding:.1rem .5rem;border-radius:.4rem}
+.plan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem}
+.plan label{font-weight:700;font-size:.9rem;color:var(--teal)}
+.plan textarea{width:100%;min-height:4.5rem;border:2px solid var(--line);border-radius:.6rem;padding:.4rem;background:var(--paper);resize:vertical}
+.chk label{display:flex;gap:.6rem;align-items:center;padding:.35rem 0;font-size:1.02rem;cursor:pointer}
+.chk input{width:1.3rem;height:1.3rem;accent-color:var(--or)}
+.sumt td:nth-child(n+2),.sumt th:nth-child(n+2){text-align:right}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.pane{height:auto;overflow:visible}.hero{grid-template-columns:minmax(0,1fr)}.opts.c4,.opts.c5{grid-template-columns:repeat(2,minmax(0,1fr))}.plan{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}.opts.c4,.opts.c5{grid-template-columns:minmax(0,1fr)}.brand small{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand">G8 · End of Term 1 Review <small id="clsLbl"></small></div>
+    <div class="tools">
+      <div class="zoom" title="Cỡ chữ">
+        <button class="ib" data-act="zoom" data-v="-1" aria-label="Giảm cỡ chữ">A−</button>
+        <b id="zv">130%</b>
+        <button class="ib" data-act="zoom" data-v="1" aria-label="Tăng cỡ chữ">A+</button>
+      </div>
+      <div class="zoom" title="Tốc độ đọc">
+        <button class="ib" data-act="rate" aria-label="Đổi tốc độ đọc" id="rateBtn">🐢</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</header>
+<main id="main"></main>
+
+<div class="fab">
+  <button class="btn t" data-act="board">Bảng điểm</button>
+  <button class="btn" data-act="spin">Gọi tên</button>
+</div>
+
+<div class="modal" id="pick"><div class="mbox">
+  <div class="hf" style="color:var(--teal);font-weight:800">Ai sẽ trả lời đây?</div>
+  <div class="spinname" id="spinName">…</div>
+  <div id="spinInfo" style="color:var(--mute)"></div>
+  <div class="qa" style="justify-content:center;margin-top:1rem">
+    <button class="btn" data-act="ptlast" data-v="1">+1 điểm</button>
+    <button class="btn" data-act="ptlast" data-v="2">+2 điểm</button>
+    <button class="btn t" data-act="spin">Gọi bạn khác</button>
+    <button class="btn g" data-act="close">Đóng</button>
+  </div>
+</div></div>
+
+<aside class="drawer" id="board">
+  <div class="dh"><h3>Bảng điểm · <span id="bCls"></span></h3><button class="btn g sm" data-act="close">Đóng</button></div>
+  <div class="db" id="boardBody"></div>
+</aside>
+
+<div class="toast" id="toast"><div class="big" id="tBig"></div><div id="tSub" style="margin-top:.4rem"></div></div>
+<canvas id="cf"></canvas>
+
+<script>
+{
+const ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const spk=t=>`<button class="spk" data-act="say" data-t="${esc(strip(t))}" aria-label="Nghe">${ICON}</button>`;
+const L='ABCDEFGH';
+const RIGHT=['dữ vậy chòi','số một luôn','quá là vuýp','dữ z shaoooo'];
+const WRONG=['ê ê ê','rồi xong :)))','huhuhu','nào nào nào'];
+const ROSTER=['Nguyễn Mỹ Phụng','Trương Thiên Di','Hoàng Nguyên','Hoàng Kim','Kiến Huy','Đỗ Phương Nhi','Khánh Ngọc','Hải My','Hai Chi','Trâm Anh','Thu Thảo','Khả Lam','Gia Bảo','Trường Huy','Đăng Khoa'];
+const KEY='g8_et1_review_2026';
+let S={zoom:1.3,rate:.9,cls:'8 Anh 3',classes:{'8 Anh 3':ROSTER.slice()},pts:{},calls:{},bag:{},ans:{},res:{},sec:'home',vf:'all',vshow:{},last:'',plan:{},chk:{}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------------- DATA: vocabulary ---------------- */
+const VOC=[
+['U1 L7','barren','adj','/ˈbærən/','having no, or very few, plants or trees','cằn cỗi, trơ trụi','After the fire, the hill was barren and grey.','Sau vụ cháy, ngọn đồi trơ trụi và xám xịt.'],
+['U1 L7','devastating','adj','/ˈdevəsteɪtɪŋ/','causing great damage or harm','tàn khốc, gây thiệt hại nặng nề','The storm was devastating for the small village.','Cơn bão gây thiệt hại nặng nề cho ngôi làng nhỏ.'],
+['U1 L7','gloomy','adj','/ˈɡluːmi/','unhappy and without hope','u sầu, buồn bã, ảm đạm','He felt gloomy after losing the match.','Cậu ấy thấy buồn bã sau khi thua trận.'],
+['U1 L7','imagination','n','/ɪˌmædʒɪˈneɪʃn/','the pictures and thoughts that form in one’s mind','trí tưởng tượng','Use your imagination to describe the city.','Hãy dùng trí tưởng tượng để miêu tả thành phố.'],
+['U1 L7','impressive','adj','/ɪmˈpresɪv/','being special and worthy of respect','ấn tượng, đáng nể','The Sagrada Família is an impressive church.','Sagrada Família là một nhà thờ rất ấn tượng.'],
+['U1 L7','peak','n','/piːk/','the top of a mountain','đỉnh núi','We reached the peak at sunrise.','Chúng tôi lên tới đỉnh núi lúc bình minh.'],
+['U1 L7','plain','n','/pleɪn/','large, flat area of land with no trees','đồng bằng','Horses ran across the wide plain.','Những chú ngựa chạy băng qua đồng bằng rộng lớn.'],
+['U1 L7','plateau','n','/ˈplætəʊ/','a high, flat area of land','cao nguyên','Đà Lạt is a cool city on a plateau.','Đà Lạt là một thành phố mát mẻ trên cao nguyên.'],
+['U1 L7','to grieve','v','/ɡriːv/','to feel and express great sadness, especially after someone dies','đau buồn, thương tiếc','The whole town grieved for the old teacher.','Cả thị trấn thương tiếc người thầy già.'],
+['U1 L7','to succeed','v','/səkˈsiːd/','to achieve something you were trying to do','thành công','If you keep trying, you will succeed.','Nếu cứ cố gắng, bạn sẽ thành công.'],
+['U1 L8','altarpiece','n','/ˈɔːltəpiːs/','work of art of a religious scene made to be put at the front of a church','tranh thờ (đặt phía trước bàn thờ trong nhà thờ)','The old church has a beautiful golden altarpiece.','Nhà thờ cổ có một bức tranh thờ dát vàng tuyệt đẹp.'],
+['U1 L8','authentic','adj','/ɔːˈθentɪk/','real, true and honest','chính gốc, chân thực','We ate authentic Spanish food in Madrid.','Chúng tôi ăn món Tây Ban Nha chính gốc ở Madrid.'],
+['U1 L8','boutique','n','/buːˈtiːk/','small shop that sells expensive, high-quality items','cửa hàng nhỏ bán đồ cao cấp','My aunt bought a dress from a boutique.','Dì tôi mua một chiếc váy ở một cửa hàng cao cấp nhỏ.'],
+['U1 L8','capital','n','/ˈkæpɪtl/','city that is the centre of a country’s government','thủ đô','Madrid is the capital of Spain.','Madrid là thủ đô của Tây Ban Nha.'],
+['U1 L8','fancy','adj','/ˈfænsi/','expensive and of high quality','sang trọng, đắt tiền','They had dinner at a fancy restaurant.','Họ ăn tối ở một nhà hàng sang trọng.'],
+['U1 L8','monastery','n','/ˈmɒnəstri/','building in which monks live and work','tu viện','The monks pray every morning in the monastery.','Các thầy tu cầu nguyện mỗi sáng trong tu viện.'],
+['U1 L8','souvenir','n','/ˌsuːvəˈnɪə(r)/','something you buy or keep to help you remember a place you went','quà lưu niệm','I bought a small fan as a souvenir.','Tôi mua một chiếc quạt nhỏ làm quà lưu niệm.'],
+['U1 L8','to pose','v','/pəʊz/','to move into a position and stay there in order to take a picture','tạo dáng (để chụp ảnh)','We posed in front of the statue.','Chúng tôi tạo dáng trước bức tượng.'],
+['U1 L8','tapas','n','/ˈtæpəs/','small Spanish dishes','tapas – các món ăn nhỏ kiểu Tây Ban Nha','We shared some tapas in a busy café.','Chúng tôi cùng ăn vài món tapas trong một quán đông khách.'],
+['U1 L8','waterfront','n','/ˈwɔːtəfrʌnt/','area that is next to water and has many small shops and restaurants','khu ven sông, ven biển','We walked along the waterfront at night.','Chúng tôi dạo bộ dọc khu ven biển vào buổi tối.'],
+['U2 L1','appreciation','n','/əˌpriːʃiˈeɪʃn/','recognition and enjoyment of the good qualities of someone or something','sự trân trọng, sự thưởng thức','She has a deep appreciation of art.','Cô ấy rất biết thưởng thức nghệ thuật.'],
+['U2 L1','carriageway','n','/ˈkærɪdʒweɪ/','a road, usually divided by a small stretch of land','làn đường xe chạy (có dải phân cách)','Cars drive fast on the carriageway.','Ô tô chạy nhanh trên làn đường xe chạy.'],
+['U2 L1','confined','adj','/kənˈfaɪnd/','restricted in size and volume, a small space','chật hẹp, tù túng','The cat hated being in a confined box.','Con mèo ghét bị nhốt trong chiếc hộp chật hẹp.'],
+['U2 L1','institution','n','/ˌɪnstɪˈtjuːʃn/','someone that is very well known in a particular place','người (hoặc nơi) nổi tiếng, quen thuộc ở một vùng','The old bread seller is an institution in our street.','Bác bán bánh mì già là người ai cũng biết ở con phố của tôi.'],
+['U2 L1','hoard','v','/hɔːd/','to collect and hide items','tích trữ, cất giấu','Squirrels hoard nuts for the winter.','Sóc tích trữ hạt cho mùa đông.'],
+['U2 L1','memorial','n','/məˈmɔːriəl/','something, especially a structure, established to remind people of a person or event','đài tưởng niệm','We laid flowers at the war memorial.','Chúng tôi đặt hoa tại đài tưởng niệm chiến tranh.'],
+['U2 L1','squatter','n','/ˈskwɒtə(r)/','someone who illegally lives on a piece of unused land','người chiếm đất ở trái phép','Squatters built small huts on the empty land.','Những người chiếm đất trái phép dựng lều nhỏ trên khu đất trống.'],
+['U2 L1','reservation','n','/ˌrezəˈveɪʃn/','a protected piece of land','khu đất được bảo tồn','Wild animals live safely on the reservation.','Động vật hoang dã sống an toàn trong khu bảo tồn.'],
+['U2 L1','wander','v','/ˈwɒndə(r)/','to walk around, often without any purpose','đi lang thang, dạo quanh','We wandered around the old town all afternoon.','Chúng tôi lang thang quanh phố cổ cả buổi chiều.'],
+['U2 L1','veteran','n','/ˈvetərən/','someone who fought in a war in the past','cựu chiến binh','My grandfather is a war veteran.','Ông tôi là một cựu chiến binh.']];
+
+/* ---------------- DATA: passages ---------------- */
+const P1={title:'Where Art Meets the Sun',paras:[
+{t:'Imagine waking up in a sun-lit room in a cozy villa in Barcelona, Spain. Here, the air smells of fresh coffee and salty sea wind. Along the famous street of Las Ramblas, the city is never quiet. You can hear the happy music of Spanish guitars and the lively clatter of cups in busy cafés. Above the people, colourful mosaic balconies shine like bright jewels under the sunny sky, and small streets open into pretty flower stalls and painted walls.'},
+{t:'Away from the busy squares, you can find quiet corners full of gentle beauty. In the old part of the city, narrow stone courtyards stay cool and still under shady green trees. You can sit on a bench, listen to soft water flowing in an old fountain, and watch white birds rest on the rooftops. At sunset, the soft evening light is a warm golden blanket over the quiet streets. Here, time seems to slow down, and tired travellers can breathe deeply and rest.'},
+{h:'Building a big dream',t:'The architecture in Barcelona is one of its most magnificent features: old collides with modern in a symphony of colours and shapes. And the man who created the majestic combination? Well, that would be Antoni Gaudí who in 1883 decided to mix his unique vision of patterns, shapes and colours with the traditional architecture of Spain. He was laughed at and teased for his vision when he took on one of his most challenging jobs yet: to design the Sagrada Família, a church shaped like trees and nature instead of straight walls.'},
+{t:'For more than forty years, Gaudí gave his whole life to this project. Other architects and builders laughed at his curved walls and bright tiles. However, Gaudí did not stop. He kept working even when he had very little money and had to sleep in a small room near the church, and slowly, the people of Barcelona started to see his vision too. Today, his colourful towers steal the show in the city’s skyline: visitors from all over the world look up in amazement. Although Gaudí did not live to see the final tower finished, his bold art changed Barcelona forever.'},
+{h:'How to live as a young artist in Barcelona',t:'So, what if you want to follow in Gaudí’s footsteps? Moving to Barcelona to become an artist is exciting, but it is not always easy. Living as a young artist in a big city takes patience and smart habits. If you ever want to make art in Spain, here are four helpful tips to follow:',ul:['<b>Share a work space:</b> Rent in the centre of Barcelona can be very expensive. Share a small studio with other artists to save money and learn new skills together.','<b>Carry a sketchbook everywhere:</b> Good ideas can come at any time. Draw the sunny squares, busy markets, and old buildings when you sit in a café or ride the train.','<b>Show your art in local cafés:</b> Big, famous museums do not often show art by beginners. Ask small local cafés and bookshops to put your paintings on their walls so people can see your work.','<b>Keep trying when people say no:</b> Every famous artist hears “no” before they hear “yes.” Practise your art every day, because hard work turns small ideas into great art.']},
+{t:'Becoming an artist in Barcelona takes time and hard work, and success does not happen in one day. Still, for young artists who plan carefully and keep trying, this sunny Spanish city gives them a wonderful gift: bright colours, new ideas, and the chance to share their art with the world.'}]};
+const P2={title:'Lost at the Old Monastery',paras:[
+{t:'Last summer, my family and I travelled to Đà Lạt, a cool city on a high plateau in Vietnam. On our first evening, we wandered along the waterfront of Xuân Hương Lake. Little shops sold colourful souvenirs, and the smell of grilled corn and sweet soy milk filled the air. Everyone was laughing, and the lights on the water danced like tiny fireflies.'},
+{t:'The next afternoon, we visited an old monastery on top of a hill. Its stone walls were tall and grey, and the garden was quiet and still. My parents stopped to pose for photos, but I wanted to explore. I followed a narrow path behind the main building, sure that I would come back in five minutes.'},
+{t:'Soon, thick fog rolled down the hill and swallowed the path. The trees became dark shadows, and the air was a cold, wet blanket on my skin. Somewhere behind me, a branch went snap! My heart hammered. I called my mum’s name again and again, but only the wind whispered back. I was completely alone.'},
+{t:'Just as tears filled my eyes, I heard the soft ding-dong of a bell. I followed the sound and found a kind old monk ringing it near the gate. He smiled, gave me a cup of warm tea and walked me back to my worried parents. Now, whenever I hear a bell, I remember that gloomy afternoon – and I never wander away alone again.'}]};
+
+/* ---------------- DATA: questions ---------------- */
+const PUR=['To inform','To inspire','To guide','To share','To persuade','To entertain','To evaluate'];
+const Q={};
+Q.pack=[
+{h:'Part 1 · Text Purposes – Mục đích của văn bản'},
+{id:'p1',type:'mc',cols:4,q:'What is the purpose of this sentence?',quote:'“Let me tell you about the unforgettable day I painted my very first street mural.”',opts:PUR,ans:3,ex:'<b class="k">To share.</b> “Let me tell you about…” + “I / my” → người viết sắp <b>kể lại trải nghiệm cá nhân</b>.<div class="en">This sentence tells us that the writer is going to tell us a personal story.</div>'},
+{id:'p2',type:'mc',cols:4,q:'What is the purpose of this sentence?',quote:'“Which is better for young artists: watercolour or acrylic paint? Let’s find out!”',opts:PUR,ans:6,ex:'<b class="k">To evaluate.</b> “Which is better…?” → <b>so sánh và đưa ra đánh giá</b> cái nào tốt hơn.<div class="en">The writer is going to make a judgement about which one is the best.</div>'},
+{id:'p3',type:'mc',cols:4,q:'What is the purpose of this sentence?',quote:'“If I learned to sketch at fourteen, you can too! All you need is a pencil and belief in yourself.”',opts:PUR,ans:1,ex:'<b class="k">To inspire.</b> “you can too!”, “belief in yourself” → <b>truyền cảm hứng</b>, làm người đọc tin rằng mình cũng làm được.<div class="en">This sentence wants the reader to feel like they can do something special.</div>'},
+{id:'p4',type:'mc',cols:4,q:'What is the purpose of this sentence?',quote:'“The Prado Museum in Madrid opened in 1819 and holds thousands of famous Spanish paintings.”',opts:PUR,ans:0,ex:'<b class="k">To inform.</b> Có năm (1819), con số (thousands), tên địa điểm → <b>cung cấp thông tin, sự thật</b>.<div class="en">This sentence gives us factual information so we can learn something new.</div>'},
+{id:'p5',type:'mc',cols:4,q:'What is the purpose of this sentence?',quote:'“Whether you love drawings or sculptures, make sure you visit the city art festival this weekend!”',opts:PUR,ans:4,ex:'<b class="k">To persuade.</b> “make sure you visit…!” → <b>thuyết phục</b> người đọc làm điều người viết muốn.<div class="en">The writer is trying to make us do something that they believe in.</div>'},
+{id:'p6',type:'mc',cols:4,q:'What is the purpose of this sentence?',quote:'“Turn left at the bronze statue and walk straight ahead — the gallery entrance is on your right.”',opts:PUR,ans:2,ex:'<b class="k">To guide.</b> Động từ mệnh lệnh “Turn left… walk straight…” → <b>chỉ đường, hướng dẫn</b>.<div class="en">The writer is giving us directions to a place we want to find.</div>'},
+{id:'p7',type:'mc',cols:4,q:'What is the purpose of this sentence?',quote:'“At midnight, the painted knight stepped out of his golden frame and crept down the empty hall.”',opts:PUR,ans:5,ex:'<b class="k">To entertain.</b> Hiệp sĩ trong tranh bước ra khỏi khung → <b>câu chuyện hư cấu</b> để người đọc thích thú.<div class="en">This is fictional. It tells a story for the enjoyment of the reader.</div>'},
+{h:'Part 2 · Organisational & Stylistic Features'},
+{id:'p8',type:'multi',cols:5,q:'Match each example (1–5) to the correct feature name (A–E).',opts:['A · Numbering','B · Italics','C · Bold','D · Bullet Points','E · Underline'],items:[
+ {t:'1. &nbsp;• Sketchbook and charcoal',ans:3,ex:'Có dấu chấm tròn “•” ở đầu dòng → <b>Bullet Points</b> (organisational).'},
+ {t:'2. &nbsp;<i>The Starry Night</i>',ans:1,ex:'Chữ nghiêng → <b>Italics</b> (stylistic) – thường dùng cho tên tác phẩm.'},
+ {t:'3. &nbsp;<u>Modern Art Gallery</u>',ans:4,ex:'Có gạch chân → <b>Underline</b> (stylistic).'},
+ {t:'4. &nbsp;1. Mix your primary colours.',ans:0,ex:'Đánh số “1.” → <b>Numbering</b> (organisational) – hay gặp trong các bước hướng dẫn.'},
+ {t:'5. &nbsp;<b>Masterpiece</b>',ans:2,ex:'Chữ in đậm → <b>Bold</b> (stylistic) – để nhấn mạnh.'}],ex:'Key: <b>1–D, 2–B, 3–E, 4–A, 5–C</b>'},
+{h:'Part 3 · Descriptive Writing Techniques'},
+{id:'p9',type:'pick',q:'Sensory language: click ONE adjective for <b>SIGHT</b> (thị giác).',text:'The young painter dipped her brush into bright paint and pressed it onto the rough canvas.',ans:['bright'],ex:'<b class="k">bright</b> – “sáng, rực rỡ” là thứ ta <b>nhìn thấy</b>. Sensory language = từ gợi 5 giác quan: sight, smell, taste, touch, hearing.'},
+{id:'p10',type:'pick',q:'Sensory language: click ONE adjective for <b>TOUCH</b> (xúc giác).',text:'The young painter dipped her brush into bright paint and pressed it onto the rough canvas.',ans:['rough'],ex:'<b class="k">rough</b> – “thô ráp” là cảm giác khi <b>chạm tay</b> vào tấm canvas.'},
+{id:'p11',type:'input',q:'Simile: What is the effect of this simile? (Write 1–2 sentences.)',quote:'“The painter’s hand glided across the canvas like a ballerina.”',accept:[],models:['It makes the reader imagine how the painter’s hands are moving. Ballerinas move very gracefully, so I think he moves his hands very elegantly.','It makes me think that the painter is very talented. Ballerinas are very well-trained, so I think this painter is skilful and gifted.'],ex:'Câu hỏi “What is the effect?” = <b>em cảm nhận/hiểu được gì</b> từ hình ảnh đó. Câu trả lời phải có <b>2 ý: nó có nghĩa là gì + VÌ SAO em nghĩ vậy</b>.<br>✗ “The painter paints like a ballerina dances.” → chưa giải thích nghĩa.<br>✗ “His hands move up and down quickly.” → chưa nói vì sao.'},
+{id:'p12',type:'pick',q:'Personification: click ONE word that creates personification.',text:'The giant marble statue watched silently over the quiet gallery.',ans:['watched'],ex:'<b class="k">watched</b> – bức tượng không thể “nhìn” như người → gán hành động của con người cho đồ vật = <b>personification (nhân hoá)</b>.'},
+{id:'p13',type:'pick',q:'Onomatopoeia: click the sound word.',text:'With a sudden splash, an ocean of blue paint covered the white studio floor.',ans:['splash'],ex:'<b class="k">splash</b> – từ mô phỏng tiếng nước/sơn bắn tung toé = <b>onomatopoeia (từ tượng thanh)</b>.'},
+{id:'p14',type:'mc',q:'Metaphor: which phrase is the metaphor?',quote:'“With a sudden splash, an ocean of blue paint covered the white studio floor.”',opts:['a sudden splash','an ocean of blue paint','the white studio floor','covered'],ans:1,ex:'<b class="k">“an ocean of blue paint”</b> – nói sơn LÀ một đại dương (không dùng like/as) → <b>metaphor (ẩn dụ)</b>: lượng sơn xanh đổ ra rất nhiều, phủ kín sàn.'},
+{h:'Section A practice · Vocabulary (U1 L5 & L6)'},
+{id:'a1',type:'mc',q:'easily broken or damaged',opts:['bleached','brittle'],ans:1,ex:'<b class="k">brittle</b> = dễ gãy, giòn. (bleached = bị tẩy trắng/bạc màu)'},
+{id:'a2',type:'mc',q:'to take and hold something tightly',opts:['to grasp','to lurk'],ans:0,ex:'<b class="k">to grasp</b> = nắm chặt. (to lurk = ẩn nấp, rình rập)'},
+{id:'a3',type:'mc',q:'(of a liquid) dark or unclear',opts:['murky','shady'],ans:0,ex:'<b class="k">murky</b> = (nước) đục, tối. (shady = có bóng râm)'},
+{id:'a4',type:'mc',q:'general idea or notion',opts:['concerns','concept'],ans:1,ex:'<b class="k">concept</b> = khái niệm, ý tưởng chung. (concerns = mối lo ngại)'},
+{id:'a5',type:'mc',q:'to bring separate things together',opts:['to unite','to rustle'],ans:0,ex:'<b class="k">to unite</b> = hợp nhất, đoàn kết. (to rustle = kêu sột soạt)'}];
+
+Q.read1=[
+{id:'r1',type:'pick',q:'Paragraph 1 – Click ONE word that is an example of <b>onomatopoeia</b>.',text:'Along the famous street of Las Ramblas, the city is never quiet. You can hear the happy music of Spanish guitars and the lively clatter of cups in busy cafés.',ans:['clatter'],ex:'<b class="k">clatter</b> – tiếng lách cách của cốc chén va vào nhau → từ mô phỏng âm thanh = onomatopoeia.'},
+{id:'r2',type:'mc',q:'Paragraph 1 – Which technique is used in ‘shine like bright jewels’?',quote:'‘Above the people, colourful mosaic balconies shine like bright jewels under the sunny sky…’',opts:['metaphor','simile','onomatopoeia','personification'],ans:1,ex:'<b class="k">Simile</b> – so sánh ban công với đồ trang sức bằng từ <b>“like”</b>. Có like/as → simile; không có → metaphor.'},
+{id:'r3',type:'input',q:'Paragraph 2 – Write <b>ONE adjective</b> to describe the atmosphere created by ‘cool and still’, ‘soft water flowing’ and ‘breathe deeply and rest’.',accept:['peaceful','calm','relaxing','relaxed','tranquil','serene','quiet','restful','calming','soothing'],models:['peaceful','calm','relaxing'],ex:'Atmosphere luôn là <b>một cảm giác</b> – thường là 1 tính từ. Các cụm từ gợi sự yên tĩnh, mát mẻ, nghỉ ngơi → <b>peaceful / calm / relaxing</b>.<br>⚠ Đề bảo ONE word → chỉ viết 1 từ!'},
+{id:'r4a',type:'input',q:'Paragraph 2 – <b>4a</b> Identify and copy the metaphor.',quote:'‘At sunset, the soft evening light is a warm golden blanket over the quiet streets.’',accept:['the soft evening light is a warm golden blanket','soft evening light is a warm golden blanket','evening light is a warm golden blanket','light is a warm golden blanket','is a warm golden blanket','a warm golden blanket','warm golden blanket'],models:['“…the soft evening light is a warm golden blanket…”'],ex:'Chỉ chép <b>đúng phần chứa kỹ thuật</b>, không chép cả câu. Ánh sáng LÀ một tấm chăn → metaphor.'},
+{id:'r4b',type:'input',q:'<b>4b</b> Explain in your own words what the metaphor means.',accept:[],models:['A blanket is soft and comforting, so I think the evening light is also soft, warm and comforting – it covers the streets and makes people feel safe and relaxed.'],ex:'Giải thích <b>bằng lời của mình</b>: tấm chăn → mềm, ấm, bao phủ, dễ chịu ⇒ ánh hoàng hôn cũng ấm áp, phủ khắp con phố và khiến người ta thấy dễ chịu. Không chép lại nguyên câu!'},
+{id:'r5',type:'multi',q:'Paragraphs 3 & 4 – TRUE or FALSE?',opts:['TRUE','FALSE'],items:[
+ {t:'a. Antoni Gaudí started designing the Sagrada Família in 1883.',ans:0,ex:'TRUE – “Antoni Gaudí who in <b>1883</b> decided to mix his unique vision…” (para 3).'},
+ {t:'b. Other builders immediately liked Gaudí’s curved walls.',ans:1,ex:'FALSE – “Other architects and builders <b>laughed at</b> his curved walls” (para 4).'},
+ {t:'c. Gaudí lived to see the final tower of the Sagrada Família finished.',ans:1,ex:'FALSE – “Gaudí <b>did not live to see</b> the final tower finished” (para 4).'}]},
+{id:'r6',type:'mc',q:'Paragraph 4 – What does the idiom ‘steal the show’ mean?',quote:'‘Today, his colourful towers steal the show in the city’s skyline: visitors from all over the world look up in amazement.’',opts:['To take something from a museum without paying.','To get the most attention and admiration from everyone.','To stop other builders from finishing their work.','To put on a music concert in the city centre.'],ans:1,ex:'<b class="k">B</b> – manh mối: “visitors… look up in amazement” → các tòa tháp <b>nổi bật nhất, thu hút mọi ánh nhìn</b>. Idiom không hiểu theo nghĩa đen (steal = ăn trộm).'},
+{id:'r7',type:'mc',q:'Paragraph 5 – Which of the following can be inferred?',opts:['The writer thinks it’s easy to become a famous artist in Barcelona.','The writer thinks it’s impossible to become a famous artist in Barcelona.','The writer thinks you can only become a famous artist if you go to cafés every day.','The writer thinks it’s possible to become a famous artist in Barcelona if you make sacrifices.'],ans:3,ex:'<b class="k">D</b> – “exciting, but it is <b>not always easy</b>”, “takes patience”, share a studio, keep trying… → có thể thành công nếu <b>chịu hy sinh, cố gắng</b>. A sai (not easy), B sai (có lời khuyên → vẫn làm được), C quá tuyệt đối (“only”).'},
+{id:'r8',type:'input',q:'Paragraph 6 – Write <b>ONE synonym</b> for the word “wonderful”.',quote:'‘…this sunny Spanish city gives them a wonderful gift…’',accept:['amazing','incredible','fantastic','marvellous','marvelous','great','magnificent','excellent','brilliant','superb','awesome','fabulous','terrific','mind-blowing','extraordinary','splendid','lovely','beautiful','special'],models:['amazing','incredible','fantastic','marvellous','mind-blowing'],ex:'Synonym phải <b>cùng loại từ</b> (adjective) và cùng nghĩa tích cực. ✗ “shocking” không phải synonym của wonderful → 0 điểm.'}];
+
+Q.fv=[
+['a high, flat area of land','plain','plateau',1,'plateau = cao nguyên (cao + bằng phẳng). plain = đồng bằng (thấp, rộng, không cây).'],
+['causing great damage or harm','devastating','impressive',0,'devastating = tàn khốc. impressive = ấn tượng (nghĩa tích cực).'],
+['something you buy or keep to help you remember a place you went','boutique','souvenir',1,'souvenir = quà lưu niệm. boutique = cửa hàng nhỏ bán đồ cao cấp.'],
+['real, true and honest','authentic','fancy',0,'authentic = chính gốc, chân thực. fancy = sang trọng, đắt tiền.'],
+['to collect and hide items','to wander','to hoard',1,'hoard = tích trữ, cất giấu. wander = đi lang thang.'],
+['someone who fought in a war in the past','veteran','squatter',0,'veteran = cựu chiến binh. squatter = người chiếm đất ở trái phép.'],
+['restricted in size and volume, a small space','barren','confined',1,'confined = chật hẹp. barren = cằn cỗi, không có cây.'],
+['building in which monks live and work','monastery','memorial',0,'monastery = tu viện. memorial = đài tưởng niệm.'],
+['to feel and express great sadness, especially after someone dies','to pose','to grieve',1,'to grieve = đau buồn, thương tiếc. to pose = tạo dáng chụp ảnh.'],
+['area that is next to water and has many small shops and restaurants','waterfront','carriageway',0,'waterfront = khu ven sông/biển. carriageway = làn đường xe chạy.'],
+['recognition and enjoyment of the good qualities of someone or something','imagination','appreciation',1,'appreciation = sự trân trọng, thưởng thức. imagination = trí tưởng tượng.'],
+['someone that is very well known in a particular place','institution','reservation',0,'institution = người/nơi nổi tiếng quen thuộc ở một vùng. reservation = khu đất bảo tồn.']
+].map((v,i)=>({id:'v'+(i+1),type:'mc',q:v[0],say:v[0],opts:[v[1],v[2]],ans:v[3],ex:'<b class="k">'+v[v[3]+1]+'</b> — '+v[4]}));
+
+Q.ft=[
+{h:'Descriptive writing techniques'},
+{id:'t1',type:'mc',q:'Which technique is used?',quote:'“The wind whispered secrets to the old trees.”',opts:['simile','personification','onomatopoeia','repetition'],ans:1,ex:'<b class="k">Personification</b> – gió không thể “thì thầm bí mật” như con người.'},
+{id:'t2',type:'mc',q:'Which technique is used?',quote:'“Her smile was as bright as the morning sun.”',opts:['metaphor','idiom','simile','sensory language'],ans:2,ex:'<b class="k">Simile</b> – so sánh có từ <b>“as … as”</b>. Nhớ: like / as → simile.'},
+{id:'t3',type:'mc',q:'Which technique is used?',quote:'“After the bell rang, the classroom was a zoo.”',opts:['metaphor','simile','onomatopoeia','personification'],ans:0,ex:'<b class="k">Metaphor</b> – nói lớp học LÀ sở thú (không dùng like/as) → lớp học rất ồn ào, hỗn loạn.'},
+{id:'t4',type:'mc',q:'Which technique is used in the word “Bang”?',quote:'“Bang! The heavy door slammed shut behind us.”',opts:['idiom','repetition','onomatopoeia','metaphor'],ans:2,ex:'<b class="k">Onomatopoeia</b> – “Bang” mô phỏng tiếng cửa đóng sầm.'},
+{id:'t5',type:'mc',q:'Which technique is used?',quote:'“I waited, and waited, and waited, but nobody came.”',opts:['repetition','simile','personification','sensory language'],ans:0,ex:'<b class="k">Repetition</b> – lặp “waited” 3 lần để nhấn mạnh việc chờ rất lâu, rất mệt mỏi.'},
+{id:'t6',type:'mc',q:'Which technique is used?',quote:'“The soup tasted salty, and the air smelled of smoky wood.”',opts:['idiom','sensory language','metaphor','onomatopoeia'],ans:1,ex:'<b class="k">Sensory language</b> – “tasted salty” (vị giác), “smelled of smoky wood” (khứu giác).'},
+{id:'t7',type:'mc',q:'Which technique is used?',quote:'“Linh really stole the show at the school concert.”',opts:['simile','personification','idiom','repetition'],ans:2,ex:'<b class="k">Idiom</b> – “steal the show” = thu hút mọi sự chú ý, nổi bật nhất. Không phải ăn trộm thật!'},
+{id:'t8',type:'mc',q:'Which technique makes this sentence vivid?',quote:'“The hungry tiger crept silently through the tall golden grass.”',opts:['strong verbs & adjectives','onomatopoeia','idiom','metaphor'],ans:0,ex:'<b class="k">Strong verbs & adjectives</b> – “crept” (bò rón rén) mạnh hơn “walked”; “hungry, tall, golden” giúp người đọc hình dung rõ.'},
+{id:'t9',type:'pick',q:'Click ONE word that creates <b>personification</b>.',text:'The angry sea swallowed the little fishing boat.',ans:['swallowed','angry'],ex:'<b class="k">swallowed</b> (nuốt chửng) hoặc <b class="k">angry</b> (giận dữ) – biển được miêu tả như một sinh vật/con người.'},
+{h:'Text purposes & features'},
+{id:'t10',type:'mc',q:'What is the purpose?',quote:'“Buy our new paint set today – it’s the best in town!”',opts:['To inform','To persuade','To guide','To entertain'],ans:1,ex:'<b class="k">To persuade</b> – “Buy… today”, “the best” → muốn người đọc mua hàng.'},
+{id:'t11',type:'mc',q:'What is the purpose?',quote:'“Mix the flour and water, then bake the bread for 20 minutes.”',opts:['To share','To evaluate','To guide','To inspire'],ans:2,ex:'<b class="k">To guide</b> – các bước hướng dẫn bằng động từ mệnh lệnh: Mix…, bake….'},
+{id:'t12',type:'mc',q:'What is the purpose?',quote:'“The Eiffel Tower is 330 metres tall and was finished in 1889.”',opts:['To inform','To persuade','To share','To entertain'],ans:0,ex:'<b class="k">To inform</b> – toàn số liệu, sự thật.'},
+{id:'t13',type:'mc',q:'A short title above one part of a text that tells you what that part is about is a…',opts:['heading','bullet point','subheading','numbering'],ans:2,ex:'<b class="k">Subheading</b> – tiêu đề phụ cho từng phần. Heading là tiêu đề chính của cả bài. Ví dụ: “Building a big dream” trong bài đọc Barcelona.'},
+{id:'t14',type:'mc',q:'Which one is a <b>STYLISTIC</b> feature (not organisational)?',opts:['bullet points','numbering','italics','paragraphs'],ans:2,ex:'<b class="k">Italics</b> – stylistic = kiểu chữ (italics, bold, underline, font size, pictures, colours). Còn bullet points, numbering, paragraphs là organisational.'},
+{h:'Atmosphere · Explicit & Implicit'},
+{id:'t15',type:'mc',q:'What atmosphere does this create?',quote:'“Dark clouds hung over the empty, silent house. A cold wind howled through the broken windows.”',opts:['peaceful','vibrant','creepy','inspiring'],ans:2,ex:'<b class="k">creepy</b> – dark, empty, silent, cold, howled, broken → rùng rợn, đáng sợ.'},
+{id:'t16',type:'mc',q:'What atmosphere does this create?',quote:'“Children laughed, music played and colourful lights sparkled everywhere in the night market.”',opts:['gloomy','vibrant','creepy','mysterious'],ans:1,ex:'<b class="k">vibrant</b> – laughed, music, colourful, sparkled → sôi động, rực rỡ, đầy sức sống.'},
+{id:'t17',type:'mc',q:'What can be <b>inferred</b> (implicit) about Nam?',quote:'“Nam slammed his bag on the table and didn’t say a word to anyone.”',opts:['Nam was very happy.','Nam was angry or upset.','Nam was hungry.','Nam was sleepy.'],ans:1,ex:'<b class="k">Implicit</b> – câu không nói thẳng “Nam was angry”, nhưng hành động “slammed” + im lặng cho ta <b>suy ra</b> Nam đang tức giận/buồn bực.'},
+{id:'t18',type:'mc',q:'Which sentence tells us <b>EXPLICITLY</b> that Lan was tired?',opts:['Lan yawned and rubbed her eyes.','Lan said, “I am so tired.”','Lan’s head kept falling onto her desk.','Lan dragged her feet slowly home.'],ans:1,ex:'<b class="k">B</b> – explicit = <b>nói thẳng, rõ ràng</b> (“I am so tired”). A, C, D chỉ gợi ý → implicit (phải suy luận).'}];
+
+Q.fr=[
+{id:'f1',type:'pick',q:'Paragraph 3 – Click ONE word that is <b>onomatopoeia</b>.',text:'Somewhere behind me, a branch went snap! My heart hammered.',ans:['snap'],ex:'<b class="k">snap</b> – tiếng cành cây gãy “rắc”. (Ở đoạn 4 còn có “ding-dong” cũng là onomatopoeia.)'},
+{id:'f2',type:'mc',q:'Paragraph 1 – Which technique is used in ‘danced like tiny fireflies’?',quote:'‘…the lights on the water danced like tiny fireflies.’',opts:['metaphor','simile','onomatopoeia','idiom'],ans:1,ex:'<b class="k">Simile</b> – có từ “like”: ánh đèn lấp lánh trên mặt hồ như những con đom đóm nhỏ.'},
+{id:'f3',type:'input',q:'Paragraph 1 – Write <b>ONE adjective</b> to describe the atmosphere created by ‘colourful souvenirs’, ‘Everyone was laughing’ and ‘the lights… danced’.',accept:['lively','cheerful','happy','joyful','vibrant','exciting','fun','festive','bright','warm','pleasant','joyous','busy'],models:['lively','cheerful','vibrant','joyful'],ex:'Từ gợi cảm giác vui tươi, nhiều màu sắc, tiếng cười → <b>lively / cheerful / vibrant</b>. Chỉ viết 1 tính từ!'},
+{id:'f4a',type:'input',q:'Paragraph 3 – <b>4a</b> Identify and copy the metaphor.',quote:'‘The trees became dark shadows, and the air was a cold, wet blanket on my skin.’',accept:['the air was a cold, wet blanket','the air was a cold wet blanket','the air was a cold, wet blanket on my skin','the air was a cold wet blanket on my skin','a cold, wet blanket','a cold wet blanket','air was a cold, wet blanket','air was a cold wet blanket','the trees became dark shadows','trees became dark shadows'],models:['“the air was a cold, wet blanket” (also accepted: “the trees became dark shadows”)'],ex:'Không khí LÀ một tấm chăn ướt lạnh → metaphor (không có like/as). Chỉ chép phần kỹ thuật.'},
+{id:'f4b',type:'input',q:'<b>4b</b> Explain in your own words what the metaphor means.',accept:[],models:['A blanket covers your whole body, so the cold, wet air was all around the writer. It made him feel cold, uncomfortable and trapped, which makes the moment feel scary.'],ex:'Tấm chăn phủ kín người → sương lạnh ẩm <b>bao trùm</b> lấy người viết; “cold, wet” → khó chịu, lạnh lẽo ⇒ cảm giác <b>sợ hãi, cô độc</b>. Phải có: nghĩa + vì sao.'},
+{id:'f5',type:'multi',q:'Paragraphs 1–4 – TRUE or FALSE?',opts:['TRUE','FALSE'],items:[
+ {t:'a. The family visited the monastery on their first evening.',ans:1,ex:'FALSE – first evening: waterfront; monastery: “<b>The next afternoon</b>”.'},
+ {t:'b. The writer’s parents took photos at the monastery.',ans:0,ex:'TRUE – “My parents stopped to <b>pose for photos</b>”.'},
+ {t:'c. The writer planned to be away for a long time.',ans:1,ex:'FALSE – “sure that I would come back in <b>five minutes</b>”.'},
+ {t:'d. The writer found the way back alone.',ans:1,ex:'FALSE – a kind old monk “<b>walked me back</b>” to my parents.'}]},
+{id:'f6',type:'mc',q:'Paragraph 3 – What does ‘the fog swallowed the path’ mean?',opts:['The fog ate the path.','The fog covered the path so it could not be seen.','The path broke into pieces.','The fog made the path wet and dirty.'],ans:1,ex:'<b class="k">B</b> – personification: sương mù “nuốt” con đường = che phủ hết, không còn nhìn thấy đường.'},
+{id:'f7',type:'mc',q:'Paragraph 3 – ‘My heart hammered.’ What does this show? (implicit)',opts:['The writer’s heart was broken.','The writer was very scared.','The writer was building something.','The writer was running a race.'],ans:1,ex:'<b class="k">B</b> – tim đập thình thịch như búa nện → người viết rất <b>sợ hãi</b>. Câu không nói thẳng “I was scared” → implicit.'},
+{id:'f8',type:'mc',q:'Paragraph 4 – Which of the following can be inferred?',opts:['The writer was angry with the monk.','The writer learned to stay close to family when travelling.','The writer never visited Đà Lạt again.','The monk lived with the writer’s family.'],ans:1,ex:'<b class="k">B</b> – “I never wander away alone again” → bài học: luôn ở gần gia đình khi đi chơi. Đây là phần kết của một recount: điều em học được.'},
+{id:'f9',type:'input',q:'Paragraph 4 – Write <b>ONE synonym</b> for “worried”.',quote:'‘…walked me back to my worried parents.’',accept:['anxious','nervous','concerned','scared','afraid','frightened','upset','stressed','uneasy','frantic','panicked','terrified','troubled','fearful'],models:['anxious','nervous','concerned'],ex:'“worried” là adjective → synonym cũng phải là adjective: <b>anxious / nervous / concerned</b>.'}];
+
+Q.fw=[
+{id:'w1',type:'mc',q:'What is the purpose of a recount story?',opts:['To guide the reader','To share an experience and entertain','To persuade the reader','To evaluate two things'],ans:1,ex:'<b class="k">B</b> – recount: chia sẻ trải nghiệm của người viết + kể chuyện thú vị (to share & to entertain).'},
+{id:'w2',type:'mc',q:'Which narrator and tense must you use?',opts:['First person, past tense','Third person, present tense','Second person, past tense','First person, future tense'],ans:0,ex:'<b class="k">A</b> – ngôi thứ nhất (I, we, my) + thì quá khứ (went, saw, felt).'},
+{id:'w3',type:'mc',q:'The orientation (introductory paragraph) should include…',opts:['only the ending of the story','who, when, where, what & why','a list of instructions','what you learned'],ans:1,ex:'<b class="k">B</b> – orientation = who, when, where, what & why. Phải “grab the reader’s attention”.'},
+{id:'w4',type:'mc',q:'What does “plausible” mean?',opts:['funny','believable','very long','frightening'],ans:1,ex:'<b class="k">believable</b> – sự kiện có thể bịa thêm cho kịch tính nhưng phải <b>hợp lý, tin được</b>.'},
+{id:'w5',type:'mc',q:'Which paragraph is the LONGEST and has the scary event with the most tension?',opts:['Introductory paragraph','Paragraph 2','Paragraph 3','The last paragraph'],ans:2,ex:'<b class="k">Paragraph 3</b> – đoạn dài nhất, chứa sự kiện bất ngờ/đáng sợ, nhiều căng thẳng nhất.'},
+{id:'w6',type:'mc',q:'Which sentence is best for the LAST paragraph?',opts:['Last July, my cousin and I flew to Hà Nội.','Suddenly, all the lights went out.','Now I always check the map before I go out alone.','We were eating phở at a small stall.'],ans:2,ex:'<b class="k">C</b> – đoạn cuối: điều em học được / cảm xúc bây giờ. A = orientation, B = sự kiện chính, D = đoạn 2.'}];
+
+const SECS=[
+{id:'home',t:'Bắt đầu'},
+{g:'ÔN TẬP'},
+{id:'vocab',t:'1 · Vocabulary'},
+{id:'know',t:'2 · Kiến thức'},
+{id:'pack',t:'3 · Đề cương'},
+{id:'read1',t:'4 · Reading ôn'},
+{g:'FINAL'},
+{id:'fv',t:'5 · Vocab check'},
+{id:'ft',t:'6 · Techniques'},
+{id:'fr',t:'7 · Final reading'},
+{id:'fw',t:'8 · Writing'},
+{g:''},
+{id:'sum',t:'Tổng kết'}];
+const QSEC={pack:'Đề cương',read1:'Reading ôn',fv:'Vocab check',ft:'Techniques',fr:'Final reading',fw:'Writing'};
+const QM={};
+for(const k in Q)Q[k].forEach(q=>{if(q.id){q.sec=k;QM[q.id]=q}});
+const units=k=>Q[k].filter(q=>q.id).flatMap(q=>q.type==='multi'?q.items.map((_,j)=>q.id+'_'+j):[q.id]);
+const tally=k=>{const u=units(k);let d=0,c=0;u.forEach(x=>{if(x in S.res){d++;c+=S.res[x]}});return{u:u.length,d,c}};
+
+/* ---------------- AUDIO ---------------- */
+let AC=null;
+const ac=()=>{if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC};
+function tone(f,t0,d,type='sine',g=.15,f2){const a=ac();if(!a)return;const o=a.createOscillator(),v=a.createGain(),t=a.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.01);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function noise(t0,d,g=.2){const a=ac();if(!a)return;const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);const s=a.createBufferSource(),v=a.createGain(),f=a.createBiquadFilter();f.type='highpass';f.frequency.value=1200;s.buffer=b;v.gain.value=g;s.connect(f).connect(v).connect(a.destination);s.start(a.currentTime+t0)}
+const SFX={
+ click(){tone(880,0,.05,'square',.06);tone(1320,.04,.05,'square',.04)},
+ sel(){tone(520,0,.07,'triangle',.12);tone(780,.06,.09,'triangle',.12)},
+ win(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.25,'triangle',.18));[1047,1319,1568].forEach(f=>tone(f,.4,.6,'sine',.09));[2093,2637,3136,2637].forEach((f,i)=>tone(f,.5+i*.07,.15,'sine',.05));noise(.38,.35,.12)},
+ lose(){tone(392,0,.32,'sawtooth',.11,330);tone(330,.33,.32,'sawtooth',.11,262);tone(262,.66,.6,'sawtooth',.12,180)},
+ reveal(){tone(660,0,.15,'sine',.12);tone(990,.12,.3,'sine',.1)},
+ tick(){tone(1200+Math.random()*300,0,.03,'square',.05)},
+ tada(){noise(0,.25,.15);[392,523,659,784].forEach((f,i)=>tone(f,.05+i*.06,.5,'triangle',.15));tone(1047,.35,.7,'triangle',.15)},
+ coin(){tone(988,0,.08,'square',.1);tone(1319,.08,.3,'square',.1)}};
+let VOICES=[];
+const loadV=()=>{try{VOICES=speechSynthesis.getVoices()}catch(e){}};
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+function say(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=VOICES.find(v=>v.lang==='en-GB'&&/Google|Natural|Libby|Sonia|Ryan/i.test(v.name))||VOICES.find(v=>v.lang==='en-GB')||VOICES.find(v=>/^en/.test(v.lang));if(v)u.voice=v;u.lang=v?v.lang:'en-GB';u.rate=S.rate;speechSynthesis.speak(u)}
+
+/* ---------------- confetti + toast ---------------- */
+const cv=document.getElementById('cf'),cx=cv.getContext('2d');let parts=[],raf=0;
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;const cols=['#f07a24','#0e7c7b','#ffd257','#ff5c8a','#5ad4c8','#8a4fff'];for(let i=0;i<140;i++)parts.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*16,vy:Math.random()*-15-4,s:Math.random()*8+5,c:cols[i%6],r:Math.random()*6,life:90+Math.random()*40});if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;p.life--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});parts=parts.filter(p=>p.life>0&&p.y<cv.height+40);raf=parts.length?requestAnimationFrame(loop):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+let tT=0;
+function toast(ok){const el=document.getElementById('toast');el.classList.toggle('bad',!ok);document.getElementById('tBig').textContent=(ok?RIGHT:WRONG)[Math.floor(Math.random()*4)];document.getElementById('tSub').innerHTML=ok&&S.last?`<button class="btn sm" data-act="ptlast" data-v="1">+1 cho ${esc(S.last)}</button>`:'';el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),ok&&S.last?2600:1500)}
+const win=()=>{SFX.win();confetti();toast(true)},lose=()=>{SFX.lose();toast(false)};
+
+/* ---------------- class tools ---------------- */
+const roster=()=>S.classes[S.cls]||[];
+const ptsOf=n=>((S.pts[S.cls]||{})[n]||0);
+function addPt(n,v){if(!n)return;S.pts[S.cls]=S.pts[S.cls]||{};S.pts[S.cls][n]=Math.max(0,(S.pts[S.cls][n]||0)+v);save();if(v>0)SFX.coin();else SFX.click();renderBoard()}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let spinning=false;
+function spin(){const names=roster();if(!names.length){openBoard();return}if(spinning)return;spinning=true;document.getElementById('pick').classList.add('on');
+ let bag=(S.bag[S.cls]||[]).filter(n=>names.includes(n));if(!bag.length){bag=shuffle(names.slice());if(bag.length>1&&bag[bag.length-1]===S.last){[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]]}}
+ const fin=bag.pop();S.bag[S.cls]=bag;const el=document.getElementById('spinName');el.classList.remove('fin');const t0=performance.now();
+ const step=()=>{const p=(performance.now()-t0)/2000;if(p>=1){el.textContent=fin;el.classList.add('fin');SFX.tada();confetti();S.last=fin;S.calls[S.cls]=S.calls[S.cls]||{};S.calls[S.cls][fin]=(S.calls[S.cls][fin]||0)+1;document.getElementById('spinInfo').textContent=`Còn ${bag.length} bạn chưa được gọi trong vòng này · Điểm hiện tại: ${ptsOf(fin)}`;save();spinning=false;renderBoard();return}
+  el.textContent=names[Math.floor(Math.random()*names.length)];SFX.tick();setTimeout(step,40+300*p*p)};step()}
+function renderBoard(){document.getElementById('bCls').textContent=S.cls;document.getElementById('clsLbl').textContent='· '+S.cls;const c=S.calls[S.cls]||{};
+ document.getElementById('boardBody').innerHTML=roster().map(n=>`<div class="st"><div class="nm">${esc(n)}<div class="cl">đã gọi ${c[n]||0} lần</div></div><button class="ib" style="background:var(--or2)" data-act="pt" data-n="${esc(n)}" data-v="-1" aria-label="Trừ điểm">−</button><div class="pt">${ptsOf(n)}</div><button class="ib" style="background:var(--or);color:#fff" data-act="pt" data-n="${esc(n)}" data-v="1" aria-label="Cộng điểm">+</button></div>`).join('')+
+ `<h3 style="margin:1.2rem 0 .5rem">Lớp & danh sách</h3>
+ <select id="clsSel" class="inp" style="margin-top:0">${Object.keys(S.classes).map(k=>`<option ${k===S.cls?'selected':''}>${esc(k)}</option>`).join('')}</select>
+ <label style="display:block;margin-top:.6rem;font-weight:700">Danh sách (mỗi dòng 1 tên)</label>
+ <textarea id="rosterTa" class="inp" rows="8">${esc(roster().join('\n'))}</textarea>
+ <div class="qa"><button class="btn sm" data-act="saveRoster">Lưu danh sách</button><button class="btn g sm" data-act="resetPts" id="rpBtn">Xoá điểm lớp này</button></div>
+ <label style="display:block;margin-top:1rem;font-weight:700">Thêm lớp mới</label>
+ <div class="qa" style="margin-top:.3rem"><input id="newCls" class="inp" style="margin:0;flex:1" placeholder="VD: 8 Anh 5"><button class="btn t sm" data-act="addCls">Thêm</button></div>`}
+const openBoard=()=>{renderBoard();document.getElementById('board').classList.add('on')};
+
+/* ---------------- renderers ---------------- */
+const st=id=>S.ans[id]||(S.ans[id]={});
+function optBtns(q,id,sel,rev,ans){return q.opts.map((o,i)=>{let c='';if(rev){if(i===ans)c='ok';else if(sel===i)c='bad'}else if(sel===i)c='sel';return `<button class="opt ${c}" data-act="sel" data-q="${id}" data-i="${i}"><b>${L[i]}</b><span>${o}</span></button>`}).join('')}
+function qHTML(q,n){const a=st(q.id),rev=!!a.rev;let body='',ex='';
+ const cols=q.cols===4?'c4':q.cols===5?'c5':'';
+ const quote=q.quote?`<div class="quote"><span class="tx">${q.quote}</span>${spk(q.quote)}</div>`:'';
+ if(q.type==='mc'){body=quote+`<div class="opts ${cols}">${optBtns(q,q.id,a.sel,rev,q.ans)}</div>`;if(rev)ex=`<div class="ex">${q.ex}</div>`}
+ if(q.type==='multi'){body=q.items.map((it,j)=>{const b=st(q.id+'_'+j),r=rev;return `<div class="row"><div class="it">${it.t} ${spk(it.t)}</div><div class="opts ${cols}">${q.opts.map((o,i)=>{let c='';if(r){if(i===it.ans)c='ok';else if(b.sel===i)c='bad'}else if(b.sel===i)c='sel';return `<button class="opt ${c}" data-act="msel" data-q="${q.id}" data-k="${j}" data-i="${i}"><b>${o.split(' ')[0].slice(0,1)}</b><span>${q.opts.length===2?o:o.split('· ')[1]||o}</span></button>`}).join('')}</div>${r?`<div class="mex">${it.ex}</div>`:''}</div>`}).join('');if(rev&&q.ex)ex=`<div class="ex">${q.ex}</div>`}
+ if(q.type==='input'){const okc=rev&&a.judge===1?'ok':rev&&a.judge===0?'bad':'';body=quote+`<textarea class="inp ${okc}" rows="${q.accept.length?1:3}" data-inp="${q.id}" placeholder="Nhập câu trả lời…">${esc(a.txt||'')}</textarea>`;if(rev)ex=`<div class="ex"><b>Gợi ý đáp án:</b><ul style="margin:.3rem 0">${q.models.map(m=>`<li>${m} ${spk(m)}</li>`).join('')}</ul>${q.ex}${a.judge===undefined?`<div class="qa"><span>Cô chấm:</span><button class="btn sm" style="background:var(--ok)" data-act="judge" data-q="${q.id}" data-v="1">Đúng ✓</button><button class="btn sm" style="background:var(--bad)" data-act="judge" data-q="${q.id}" data-v="0">Chưa đúng ✗</button></div>`:''}</div>`}
+ if(q.type==='pick'){const tk=q.text.split(/(\s+)/);body=`<div class="pick">${tk.map((w,i)=>{if(/^\s+$/.test(w)||!w)return w;const cl=clean(w);let c='';if(rev&&q.ans.includes(cl))c='ok';else if(a.sel===i)c=rev?'bad':'sel';return `<span class="w ${c}" data-act="pick" data-q="${q.id}" data-i="${i}">${esc(w)}</span>`}).join('')} ${spk(q.text)}</div>`;if(rev)ex=`<div class="ex">${q.ex}</div>`}
+ const sayQ=q.say||strip(q.q);
+ return `<div class="q" id="q-${q.id}"><div class="qh"><span class="qn">${n}</span><div class="qt">${q.q}</div>${spk(sayQ)}</div>${body}<div class="qa"><button class="btn t sm" data-act="rev" data-q="${q.id}">${rev?'Đã show đáp án':'Show đáp án'}</button><button class="btn g sm" data-act="redo" data-q="${q.id}">Làm lại</button></div>${ex}</div>`}
+const clean=w=>w.toLowerCase().replace(/[^a-z’'\-]/g,'');
+const norm=s=>String(s||'').toLowerCase().replace(/[“”"‘’'.…!?]/g,'').replace(/\s+/g,' ').trim();
+function qList(k){let n=0;return Q[k].map(q=>q.h?`<h3 class="sub">${q.h}</h3>`:qHTML(q,++n)).join('')}
+function head(k,title,sub){const t=tally(k);return `<div class="sech"><div><h2>${title}</h2><p>${sub}</p></div><div class="scorebar"><span class="pill" id="tal-${k}">Đã chữa ${t.d}/${t.u} · Đúng ${t.c}</span><button class="btn t sm" data-act="revAll" data-s="${k}">Show tất cả đáp án</button><button class="btn g sm" data-act="redoAll" data-s="${k}">Làm lại phần này</button></div></div>`}
+const upTal=k=>{const e=document.getElementById('tal-'+k);if(e){const t=tally(k);e.textContent=`Đã chữa ${t.d}/${t.u} · Đúng ${t.c}`}};
+const rerQ=id=>{const q=QM[id],el=document.getElementById('q-'+id);if(!el)return;const n=el.querySelector('.qn').textContent;el.outerHTML=qHTML(q,n);upTal(q.sec)};
+
+function passageHTML(P,note){return `<div class="passage"><div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem"><span class="lab">${note}</span><button class="btn t sm" data-act="say" data-t="${esc(P.paras.map(p=>(p.h?p.h+'. ':'')+strip(p.t+' '+(p.ul||[]).join(' '))).join(' '))}">Nghe cả bài</button></div><h3>${P.title}</h3>${P.paras.map((p,i)=>`${p.h?`<h4>${p.h}</h4>`:''}<div class="para"><span class="pn">${i+1}</span><p>${p.t}${p.ul?`<ul>${p.ul.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</p>${spk(p.t+' '+(p.ul||[]).join(' '))}</div>`).join('')}</div>`}
+
+function vHTML(){const f=S.vf;const list=VOC.map((v,i)=>[v,i]).filter(([v])=>f==='all'||v[0]===f);
+ return `<div class="sech"><div><h2>Vocabulary · 30 từ thi End Term 1</h2><p>Unit 1 Lesson 7 & 8 · Unit 2 Lesson 1 — Section A có 10 câu nối nghĩa (10 điểm). Bấm loa để nghe, bấm <b>Show nghĩa</b> để hiện nghĩa + nghe định nghĩa.</p></div>
+ <div class="scorebar"><div class="chips">${[['all','Tất cả'],['U1 L7','U1 L7'],['U1 L8','U1 L8'],['U2 L1','U2 L1']].map(([k,t])=>`<button class="chip ${f===k?'on':''}" data-act="vf" data-v="${k}">${t}</button>`).join('')}</div><button class="btn t sm" data-act="vall" data-v="1">Hiện hết nghĩa</button><button class="btn g sm" data-act="vall" data-v="0">Ẩn hết</button></div></div>
+ <div class="vgrid">${list.map(([v,i])=>{const sh=S.vshow[i];return `<div class="vc"><span class="lab">${v[0]} · ${i+1}</span><div class="wd"><h3>${v[1]}</h3>${spk(v[1])}</div><div><span class="ty">(${v[2]})</span> <span class="ipa">${v[3]}</span></div>${sh?`<div class="def">${v[4]} ${spk(v[4])}</div><div class="vn">${v[5]}</div><div class="eg">${spk(v[6])}<span>${v[6]}<div class="tr">${v[7]}</div></span></div><button class="btn g sm" data-act="vshow" data-k="${i}">Ẩn nghĩa</button>`:`<button class="hid" data-act="vshow" data-k="${i}" style="cursor:pointer;background:none;font-weight:700">Show nghĩa & nghe</button>`}</div>`}).join('')}</div>
+ <div class="card" style="margin-top:1rem"><b>Mẹo học từ:</b> che từ, đọc định nghĩa to lên để tự kiểm tra · chú ý loại từ (n / v / adj) · so sánh nhóm từ dễ nhầm: <b>peak – plain – plateau</b>, <b>boutique – waterfront</b>, <b>monastery – memorial</b>, <b>veteran – squatter</b>.</div>`}
+
+const eg=t=>`<div class="eg2"><span>${t}</span>${spk(t)}</div>`;
+function knowHTML(){return `<div class="sech"><div><h2>Kiến thức trọng tâm</h2><p>Text purposes · Features · Descriptive techniques · Atmosphere · Explicit & Implicit · Recount writing · Mẹo làm bài</p></div></div>
+<h3 class="sub">Text purposes – 7 mục đích của văn bản</h3>
+<div class="kgrid">${[
+['To inform','Cung cấp thông tin, sự thật','Có số liệu, ngày tháng, tên riêng.','The Prado Museum in Madrid opened in 1819.'],
+['To inspire','Truyền cảm hứng','“you can too!”, khích lệ người đọc tin vào bản thân.','If I learned to sketch at fourteen, you can too!'],
+['To guide','Hướng dẫn, chỉ đường','Động từ mệnh lệnh: Turn, Mix, Walk…','Turn left at the bronze statue.'],
+['To share','Chia sẻ trải nghiệm cá nhân','“Let me tell you…”, dùng I / my.','Let me tell you about the day I painted my first mural.'],
+['To persuade','Thuyết phục','“make sure you…”, “the best”, kêu gọi hành động.','Make sure you visit the art festival this weekend!'],
+['To entertain','Giải trí (truyện hư cấu)','Có nhân vật, tình huống tưởng tượng.','At midnight, the painted knight stepped out of his frame.'],
+['To evaluate','Đánh giá, so sánh','“Which is better…?”, ưu – nhược điểm.','Which is better for young artists: watercolour or acrylic paint?']
+].map(p=>`<div class="kc"><h3>${p[0]}</h3><div class="vi">${p[1]}</div><p class="tip"><b>Dấu hiệu:</b> ${p[2]}</p>${eg(p[3])}</div>`).join('')}</div>
+<h3 class="sub">Organisational & Stylistic features</h3>
+<div class="kgrid"><div class="kc"><h3>Organisational – bố cục</h3><div class="vi">Cách sắp xếp, chia phần văn bản</div><p>Headings · Subheadings · Introductory paragraph(s) · Paragraphs · Bullet points · Numbering</p><p class="tip"><b>Heading</b> = tiêu đề chính · <b>Subheading</b> = tiêu đề từng phần (VD: “Building a big dream”).</p></div>
+<div class="kc"><h3>Stylistic – hình thức chữ</h3><div class="vi">Kiểu chữ, hình ảnh, màu sắc</div><p><i>Italics</i> · <b>Bold</b> · <u>Underline</u> · font size & style · pictures · colours</p><p class="tip"><b>Mẹo:</b> thấy chữ “đổi kiểu” → stylistic; thấy “chia phần, xếp ý” → organisational.</p></div></div>
+<h3 class="sub">Descriptive writing techniques – 8 kỹ thuật miêu tả</h3>
+<div class="kgrid">${[
+['Strong verbs & adjectives','Động từ & tính từ mạnh','Thay từ thường bằng từ cụ thể, sinh động: walk → crept, nice → colourful.','He jiggled the paint tin and looked at the colourful mosaic.'],
+['Sensory language','Ngôn ngữ giác quan','Gợi 5 giác quan: sight, smell, taste, touch, hearing.','The air smells of fresh coffee and salty sea wind.'],
+['Simile','So sánh','Có <b>like</b> hoặc <b>as … as</b>.','Balconies shine like bright jewels.'],
+['Metaphor','Ẩn dụ','Nói A <b>LÀ</b> B, không có like/as.','The evening light is a warm golden blanket.'],
+['Personification','Nhân hoá','Đồ vật/thiên nhiên làm việc của con người.','The statue watched silently over the gallery.'],
+['Onomatopoeia','Từ tượng thanh','Từ mô phỏng âm thanh: clatter, splash, bang, snap.','You can hear the lively clatter of cups.'],
+['Repetition','Lặp từ / lặp ý','Lặp lại từ hoặc cụm từ để nhấn mạnh.','I waited, and waited, and waited.'],
+['Idiom','Thành ngữ','Cụm từ mang nghĩa bóng, không hiểu theo nghĩa đen.','His colourful towers steal the show.']
+].map(p=>`<div class="kc"><h3>${p[0]}</h3><div class="vi">${p[1]}</div><p class="tip">${p[2]}</p>${eg(p[3])}</div>`).join('')}</div>
+<div class="card" style="margin-top:.9rem"><b>Câu hỏi “What is the effect…?”</b> = em cảm nhận / suy ra điều gì từ hình ảnh đó. Trả lời đủ <b>2 ý: nó có nghĩa là gì + VÌ SAO</b>.
+${eg('The painter’s hand glided across the canvas like a ballerina.')}
+<p>✔ <i>It makes the reader imagine how the painter’s hands are moving. Ballerinas move very gracefully, so I think he moves his hands very elegantly.</i></p></div>
+<h3 class="sub">Atmosphere – Không khí / cảm xúc của đoạn văn</h3>
+<div class="kgrid"><div class="kc"><h3>Atmosphere là gì?</h3><p>The feeling created by the writer – cảm giác mà người viết tạo ra qua cách miêu tả nơi chốn, trải nghiệm. Luôn là <b>một cảm giác</b>, thường là <b>1 tính từ</b>.</p><p><b>Từ hay dùng:</b> creepy, peaceful, mysterious, dramatic, inspiring, gloomy, vibrant, calm, lively, tense.</p><p class="tip"><b>3 bước:</b> đọc đoạn chứa các từ → đọc riêng các từ đề cho, gộp lại → hỏi “mình thấy thế nào?”</p></div>
+<div class="kc"><h3>Thử đoán atmosphere</h3>${eg('Narrow stone courtyards stay cool and still under shady green trees.')}<details class="rev"><summary>Đáp án</summary>peaceful / calm / relaxing</details>${eg('Dark clouds hung over the empty house and the wind howled.')}<details class="rev"><summary>Đáp án</summary>creepy / gloomy / scary</details>${eg('Music, laughter and colourful lights filled the busy street.')}<details class="rev"><summary>Đáp án</summary>vibrant / lively / cheerful</details></div></div>
+<h3 class="sub">Explicit & Implicit statements</h3>
+<div class="kgrid"><div class="kc"><h3>Explicit – nói thẳng</h3><div class="vi">Thông tin ghi rõ ràng trong bài</div>${eg('Gaudí did not live to see the final tower finished.')}<p class="tip">→ Tìm được đúng câu chứa thông tin. Hay gặp ở câu <b>TRUE / FALSE</b> (không có “not given”).</p></div>
+<div class="kc"><h3>Implicit – ngụ ý</h3><div class="vi">Không nói thẳng, phải suy luận từ manh mối</div>${eg('He kept working even when he had very little money.')}<p class="tip">→ Suy ra: Gaudí rất <b>kiên trì, đam mê</b>. Câu hỏi thường có chữ <b>“inferred”</b>. Loại đáp án quá tuyệt đối (only, impossible, always).</p></div></div>
+<h3 class="sub">Recount writing – Section C (20 điểm, 25 phút)</h3>
+<div class="kgrid"><div class="kc"><h3>Yêu cầu bắt buộc</h3><p>✔ Purpose: <b>to share</b> an experience & <b>to entertain</b><br>✔ <b>First-person</b> narrator (I, we) + <b>past tense</b><br>✔ <b>Chronological order</b> (theo trình tự thời gian)<br>✔ Một sự kiện <b>bất ngờ / đáng sợ / hài hước</b> là điểm nhấn<br>✔ Sự kiện phải <b>plausible</b> = believable (có thể bịa nhưng phải hợp lý)<br>✔ Dùng simile, metaphor, personification…</p></div>
+<div class="kc"><h3>Bố cục 4 đoạn</h3><table class="t"><tr><th>Đoạn</th><th>Nội dung</th></tr><tr><td>1 · Intro</td><td><b>Orientation</b>: who, when, where, what & why – phải gây tò mò</td></tr><tr><td>2</td><td>Mở đầu câu chuyện: em đang làm gì trước sự kiện</td></tr><tr><td>3</td><td><b>Dài nhất</b>: sự kiện đáng sợ, nhiều căng thẳng nhất</td></tr><tr><td>4 · End</td><td>Điều em học được / cảm xúc bây giờ</td></tr></table></div></div>
+<h3 class="sub">Super tips – Mẹo làm bài thi</h3>
+<div class="kgrid">${[
+['Section A – sửa lỗi','Gạch 1 nét thẳng qua vòng tròn sai, rồi khoanh lại đáp án đúng thật rõ. Chỉ chấm đáp án được khoanh.'],
+['TRUE / FALSE','Gạch chân từ khoá trong câu, scan đúng đoạn văn tìm bằng chứng. Không có đáp án “not given”.'],
+['Write ONE word','Chỉ viết đúng 1 từ – viết cụm hay cả câu là mất điểm.'],
+['Explain in your own words','Không chép lại câu trích. Dùng từ đồng nghĩa, giải thích nghĩa ẩn và cảm giác người đọc.'],
+['Multiple choice','Gạch các đáp án sai rõ ràng trước, sau đó tìm từ đồng nghĩa trong bài.'],
+['Copy the technique','Chỉ chép phần chứa kỹ thuật, không chép cả câu.'],
+['Synonym','Cùng loại từ với từ gốc. Không biết nghĩa → đọc câu trước và sau để đoán.'],
+['Never leave a blank','Trả lời tất cả câu hỏi. Không chắc thì đoán thông minh nhất có thể!']
+].map(p=>`<div class="kc"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')}</div>`}
+
+function homeHTML(){return `<div class="hero"><div><span class="lab">Grade 8 · End of Term 1 · 7–11/12/2026</span><h1 style="margin-top:.5rem">Tổng ôn trước giờ G</h1><p class="lead">Ôn lại 30 từ vựng, các kỹ thuật viết, cách làm Reading & Recount – rồi vào <b>FINAL</b> để kiểm tra lại xem cả lớp đã nắm chắc chưa.</p>
+<div class="card"><b>Chọn lớp trước khi học</b><div class="qa" style="margin-top:.4rem"><select id="homeCls" class="inp" style="margin:0;flex:1">${Object.keys(S.classes).map(k=>`<option ${k===S.cls?'selected':''}>${esc(k)}</option>`).join('')}</select><button class="btn t" data-act="board">Sửa danh sách</button><button class="btn" data-act="go" data-s="vocab">Bắt đầu ôn tập</button></div><div class="tip" style="margin-top:.4rem">${roster().length} học sinh · Gọi tên ngẫu nhiên chia đều cả lớp · Bấm A+ để chữ to tới 210%.</div></div>
+<div class="facts"><div class="fact"><b>45 điểm</b><span>60 phút · bút mực đen</span></div><div class="fact"><b>A · B · C</b><span>Vocab 10 · Reading 15 · Writing 20</span></div><div class="fact"><b>5 · 30 · 25</b><span>phút cho từng phần</span></div></div></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice"><circle cx="300" cy="90" r="46" fill="#fff3c4"/><circle cx="300" cy="90" r="64" fill="#fff3c4" opacity=".35"/>
+<g fill="#c85a1e"><path d="M60 300V150q0-30 12-55 12 25 12 55v150z"/><path d="M100 300V120q0-36 14-70 14 34 14 70v180z"/><path d="M142 300V105q0-42 16-80 16 38 16 80v195z"/><path d="M186 300V125q0-36 14-68 14 32 14 68v175z"/></g>
+<g fill="#ffd257"><circle cx="72" cy="92" r="5"/><circle cx="114" cy="48" r="6"/><circle cx="158" cy="23" r="7"/><circle cx="200" cy="55" r="6"/></g>
+<g fill="#ffe3c8" opacity=".9"><rect x="68" y="170" width="8" height="14" rx="4"/><rect x="110" y="150" width="8" height="16" rx="4"/><rect x="154" y="140" width="8" height="18" rx="4"/><rect x="196" y="160" width="8" height="16" rx="4"/></g>
+<path d="M0 300V240q40-14 80-4t90-6 110 8 120-10v72z" fill="#0e7c7b"/><path d="M0 300v-36q60-12 130 0t140-6 130 4v38z" fill="#0a5e5d"/>
+<g fill="#fff" opacity=".75"><path d="M250 250h40l-6 8h-28z"/><path d="M268 250v-26l14 22z"/></g></svg></div></div>
+<h3 class="sub">Lộ trình buổi ôn</h3>
+<div class="route">${[['vocab','1 · Vocabulary','30 từ + nghe phát âm'],['know','2 · Kiến thức','Purposes, features, techniques, atmosphere, recount'],['pack','3 · Đề cương','Bài tập trang 3–4 + key'],['read1','4 · Reading ôn','Where Art Meets the Sun (chia đôi màn hình)']].map(r=>`<button data-act="go" data-s="${r[0]}"><b>${r[1]}</b><span>${r[2]}</span></button>`).join('')}
+${[['fv','5 · Vocab check','12 câu kiểu Section A'],['ft','6 · Techniques','18 câu nhận diện kỹ thuật'],['fr','7 · Final reading','Bài đọc mới: Lost at the Old Monastery'],['fw','8 · Writing','Câu hỏi recount + dàn ý + bài mẫu']].map(r=>`<button class="f" data-act="go" data-s="${r[0]}"><b>${r[1]}</b><span>${r[2]}</span></button>`).join('')}</div>`}
+
+function fwHTML(){const pl=S.plan;const CH=['Introductory paragraph with orientation (who, when, where, what, why)','Past tense & first-person narrator (I / we)','Chronological order','A scary, unexpected event in paragraph 3 (the longest)','The event is plausible (believable)','At least 3 techniques: simile, metaphor, personification, onomatopoeia…','Last paragraph: what I learned / how I feel now'];
+ return head('fw','FINAL 8 · Recount Writing','Section C – 20 điểm, 25 phút. Đề luyện: <b>Write a recount story of a time you travelled to a different city and experienced something scary.</b>')+qList('fw')+
+ `<h3 class="sub">Lên dàn ý (5 phút)</h3><div class="card"><div class="plan">${['Who?','When?','Where (city & place)?','Why did you go?','What scary event happened?'].map((t,i)=>`<div><label>${t}</label><textarea data-plan="${i}">${esc(pl[i]||'')}</textarea></div>`).join('')}</div></div>
+ <h3 class="sub">Checklist trước khi nộp</h3><div class="card chk">${CH.map((c,i)=>`<label><input type="checkbox" data-chk="${i}" ${S.chk[i]?'checked':''}> ${c}</label>`).join('')}</div>
+ <h3 class="sub">Bài mẫu tham khảo</h3><div class="card"><div class="legend"><span class="hl-s">simile</span><span class="hl-m">metaphor</span><span class="hl-p">personification</span><span class="hl-o">onomatopoeia</span><span class="hl-r">repetition</span><span class="hl-x">sensory language</span></div>
+ <details class="rev"><summary>Bấm để xem bài mẫu “A Night I Will Never Forget”</summary>
+ ${[
+ 'Last December, my older brother and I travelled to Hà Nội to visit our aunt. It was my first winter in the north, and the air was <span class="hl-s">as cold as ice</span>. I had no idea that our second night would be the scariest night of my life.',
+ 'That evening, we wandered around the Old Quarter. The streets were bright and noisy: motorbikes <span class="hl-o">beep-beeped</span>, street sellers shouted, and <span class="hl-x">the smell of grilled pork</span> floated through the air. We bought souvenirs and laughed at everything.',
+ 'Then, my brother went into a shop to buy a hat. When I turned around, he was gone. <span class="hl-m">The crowd was a huge, moving wall</span> around me, and every street looked the same. My phone battery was dead. <span class="hl-p">The dark alleys watched me silently</span>, and my heart went <span class="hl-o">thump, thump, thump</span>. I <span class="hl-r">walked and walked and walked</span>, but I could not find the shop again. Finally, I stopped next to Hoàn Kiếm Lake, shaking and crying.',
+ 'Twenty minutes later, I heard someone call my name. It was my brother, holding a new hat and looking <span class="hl-s">as white as a ghost</span>. We hugged for a long time. Now, I always stay close to my family in a new city, and I never let my phone battery die.'
+ ].map((p,i)=>`<div class="para"><span class="pn">${i+1}</span><p>${p}</p>${spk(p)}</div>`).join('')}
+ <p class="tip">Đoạn 1: orientation · Đoạn 2: trước sự kiện · Đoạn 3: sự kiện đáng sợ (dài nhất) · Đoạn 4: bài học.</p></details></div>`}
+
+function sumHTML(){const rows=Object.keys(QSEC).map(k=>{const t=tally(k);return `<tr><td>${QSEC[k]}</td><td>${t.u}</td><td>${t.d}</td><td>${t.c}</td><td>${t.d?Math.round(t.c/t.d*100)+'%':'–'}</td></tr>`}).join('');
+ const lb=roster().map(n=>[n,ptsOf(n)]).sort((a,b)=>b[1]-a[1]);
+ return `<div class="sech"><div><h2>Tổng kết buổi ôn</h2><p>Kết quả các câu đã chữa và bảng xếp hạng điểm cộng của lớp ${esc(S.cls)}.</p></div></div>
+ <div class="kgrid"><div class="kc"><h3>Kết quả từng phần</h3><table class="t sumt"><tr><th>Phần</th><th>Số câu</th><th>Đã chữa</th><th>Đúng</th><th>Tỉ lệ</th></tr>${rows}</table></div>
+ <div class="kc"><h3>Bảng xếp hạng</h3>${lb.slice(0,15).map((x,i)=>`<div class="st"><div class="nm">${i<3?['🥇','🥈','🥉'][i]+' ':''}${esc(x[0])}</div><div class="pt">${x[1]}</div></div>`).join('')}</div>
+ <div class="kc"><h3>Nhắc lại trước khi thi</h3><p>✔ Học 30 từ U1 L7–8 & U2 L1<br>✔ Atmosphere & Explicit/Implicit (U1 L6)<br>✔ Descriptive techniques (U1 L5)<br>✔ Recount writing (U1 L4)<br>✔ Dùng bút mực đen · không để trống câu nào</p></div></div>`}
+
+/* ---------------- main render ---------------- */
+const M=document.getElementById('main');
+function render(){document.documentElement.style.setProperty('--z',S.zoom);document.getElementById('zv').textContent=Math.round(S.zoom*100)+'%';document.getElementById('rateBtn').textContent=S.rate<.85?'Chậm':'Thường';
+ document.getElementById('nav').innerHTML=SECS.map(s=>s.g!==undefined?`<span class="grp">${s.g}</span>`:`<button class="${S.sec===s.id?'on':''}" data-act="go" data-s="${s.id}">${s.t}</button>`).join('');
+ const k=S.sec;let h='';
+ if(k==='home')h=homeHTML();
+ else if(k==='vocab')h=vHTML();
+ else if(k==='know')h=knowHTML();
+ else if(k==='pack')h=head('pack','Đề cương · General Revision','Worksheet trang 3–4: Text purposes, Features, Descriptive techniques & Section A practice. Học sinh chọn → cô bấm <b>Show đáp án</b>.')+qList('pack');
+ else if(k==='read1')h=head('read1','Reading ôn · Section B practice','Bài đọc trong đề cương – passage bên trái, câu hỏi bên phải.')+`<div class="split"><div class="pane">${passageHTML(P1,'Section B · Worksheet p.5')}</div><div class="pane">${qList('read1')}</div></div>`;
+ else if(k==='fv')h=head('fv','FINAL 5 · Vocab check','Giống Section A: đọc định nghĩa, chọn từ đúng (A hoặc B). Bấm loa để nghe định nghĩa.')+qList('fv');
+ else if(k==='ft')h=head('ft','FINAL 6 · Techniques check','Nhận diện kỹ thuật, mục đích, features, atmosphere, explicit/implicit.')+qList('ft');
+ else if(k==='fr')h=head('fr','FINAL 7 · Reading check','Bài đọc mới cùng dạng đề thi – passage bên trái, câu hỏi bên phải.')+`<div class="split"><div class="pane">${passageHTML(P2,'Final reading · new text')}</div><div class="pane">${qList('fr')}</div></div>`;
+ else if(k==='fw')h=fwHTML();
+ else if(k==='sum')h=sumHTML();
+ M.innerHTML=h;renderBoard()}
+
+function reveal(id,quiet){const q=QM[id],a=st(id);if(a.rev)return null;a.rev=true;let ok=null;
+ if(q.type==='mc'){if(a.sel!==undefined){ok=a.sel===q.ans;S.res[id]=ok?1:0}}
+ else if(q.type==='pick'){if(a.sel!==undefined){const tk=q.text.split(/(\s+)/);ok=q.ans.includes(clean(tk[a.sel]||''));S.res[id]=ok?1:0}}
+ else if(q.type==='multi'){let any=false,all=true;q.items.forEach((it,j)=>{const b=st(id+'_'+j);if(b.sel!==undefined){any=true;const r=b.sel===it.ans;S.res[id+'_'+j]=r?1:0;if(!r)all=false}else all=false});ok=any?all:null}
+ else if(q.type==='input'){const t=norm(a.txt);if(t){if(q.accept.some(x=>norm(x)===t)){ok=true;a.judge=1;S.res[id]=1}}}
+ save();if(!quiet){if(ok===true)win();else if(ok===false)lose();else SFX.reveal()}return ok}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;ac();const d=b.dataset,act=d.act;
+ if(act==='go'){S.sec=d.s;save();render();scrollTo(0,0);SFX.click();return}
+ if(act==='zoom'){S.zoom=Math.min(2.1,Math.max(1,Math.round((S.zoom+(+d.v)*.1)*10)/10));save();render();return}
+ if(act==='rate'){S.rate=S.rate<.85?.95:.75;save();render();return}
+ if(act==='say'){say(d.t);return}
+ if(act==='sel'){const a=st(d.q);if(a.rev)return;a.sel=+d.i;SFX.sel();save();rerQ(d.q);return}
+ if(act==='msel'){if(st(d.q).rev)return;st(d.q+'_'+d.k).sel=+d.i;SFX.sel();save();rerQ(d.q);return}
+ if(act==='pick'){const a=st(d.q);if(a.rev)return;a.sel=+d.i;SFX.sel();save();rerQ(d.q);return}
+ if(act==='rev'){const ok=reveal(d.q);if(ok===null&&QM[d.q].type!=='input'){}rerQ(d.q);return}
+ if(act==='judge'){const a=st(d.q);a.judge=+d.v;S.res[d.q]=+d.v;save();d.v==='1'?win():lose();rerQ(d.q);return}
+ if(act==='redo'){const q=QM[d.q];delete S.ans[d.q];delete S.res[d.q];if(q.type==='multi')q.items.forEach((_,j)=>{delete S.ans[d.q+'_'+j];delete S.res[d.q+'_'+j]});save();SFX.click();rerQ(d.q);return}
+ if(act==='revAll'){let w=0,l=0;Q[d.s].filter(q=>q.id).forEach(q=>{const r=reveal(q.id,true);if(r===true)w++;if(r===false)l++});save();render();if(w>=l&&w>0)win();else if(l>0)lose();else SFX.reveal();return}
+ if(act==='redoAll'){Q[d.s].filter(q=>q.id).forEach(q=>{delete S.ans[q.id];delete S.res[q.id];if(q.type==='multi')q.items.forEach((_,j)=>{delete S.ans[q.id+'_'+j];delete S.res[q.id+'_'+j]})});save();render();SFX.click();return}
+ if(act==='vf'){S.vf=d.v;save();render();return}
+ if(act==='vshow'){const i=+d.k;S.vshow[i]=!S.vshow[i];save();render();if(S.vshow[i]){SFX.reveal();setTimeout(()=>say(VOC[i][1]+'. '+VOC[i][4]),250)}return}
+ if(act==='vall'){VOC.forEach((_,i)=>S.vshow[i]=d.v==='1');save();render();SFX.reveal();return}
+ if(act==='spin'){spin();return}
+ if(act==='board'){openBoard();SFX.click();return}
+ if(act==='close'){document.getElementById('pick').classList.remove('on');document.getElementById('board').classList.remove('on');if(S.sec==='sum'||S.sec==='home')render();return}
+ if(act==='pt'){addPt(d.n,+d.v);return}
+ if(act==='ptlast'){addPt(S.last,+d.v);document.getElementById('spinInfo').textContent=`${S.last}: ${ptsOf(S.last)} điểm`;document.getElementById('toast').classList.remove('on');return}
+ if(act==='saveRoster'){const v=document.getElementById('rosterTa').value.split('\n').map(x=>x.trim()).filter(Boolean);S.classes[S.cls]=v;S.bag[S.cls]=[];save();renderBoard();if(S.sec==='home')render();SFX.coin();return}
+ if(act==='addCls'){const n=document.getElementById('newCls').value.trim();if(!n)return;if(!S.classes[n])S.classes[n]=[];S.cls=n;save();renderBoard();render();return}
+ if(act==='resetPts'){if(b.dataset.armed){S.pts[S.cls]={};S.calls[S.cls]={};S.bag[S.cls]=[];save();renderBoard();return}b.dataset.armed='1';b.textContent='Bấm lần nữa để xoá';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Xoá điểm lớp này'}},3000);return}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.inp){st(t.dataset.inp).txt=t.value;save()}if(t.dataset.plan!==undefined){S.plan[t.dataset.plan]=t.value;save()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='clsSel'||t.id==='homeCls'){S.cls=t.value;save();renderBoard();if(t.id==='homeCls')render()}if(t.dataset.chk!==undefined){S.chk[t.dataset.chk]=t.checked;save();if(t.checked)SFX.coin()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('pick').classList.remove('on');document.getElementById('board').classList.remove('on')}});
+render();
+}
+</script>
+</body>
+</html>

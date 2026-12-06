@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science 7 – Acids and Alkalis · Mỹ Hương & Gia Hân</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bar:#C55A11; --head:#ED7D31; --band:#FDF0E6; --bank:#FCE4D0; --htext:#9C4A0E;
+  --ink:#2b2420; --muted:#7a6a5e; --line:#f0d9c6; --bg:#fffaf5;
+  --ok:#2f9e57; --okbg:#e7f6ec; --bad:#d64541; --badbg:#fdeceb;
+  --acid:#d2382f; --alk:#5a3c9e; --neu:#3fa64a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:var(--bg)}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px 80px}
+
+/* header */
+.hero{background:linear-gradient(135deg,#C55A11 0%,#ED7D31 60%,#f6a15a 100%);color:#fff;padding:26px 0 70px;position:relative;overflow:hidden}
+.hero .wrap{padding-bottom:0}
+.hero h1{margin:0;font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.5px}
+.hero .sub{opacity:.95;font-size:17px;margin-top:6px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px}
+.hero .meta span{background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px}
+.hero .bubbles{position:absolute;right:-30px;top:-20px;display:flex;gap:6px;opacity:.25;transform:rotate(-12deg)}
+.hero .bubbles i{display:block;width:34px;height:120px;border-radius:8px}
+
+/* student bar */
+.sbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 14px rgba(197,90,17,.08)}
+.sbar .wrap{display:flex;align-items:center;gap:12px;padding:10px 18px}
+.who{display:flex;align-items:center;gap:10px;font-weight:700}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#fff;flex:none}
+.score-pill{margin-left:auto;background:var(--band);color:var(--htext);font-weight:800;padding:6px 14px;border-radius:999px;font-size:16px;white-space:nowrap}
+.switch{background:none;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--muted)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 18px 10px;max-width:940px;margin:0 auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
+.tab.on{background:var(--bar);border-color:var(--bar);color:#fff}
+.tab .dot{width:8px;height:8px;border-radius:50%;background:#e8d3c2}
+.tab.full .dot{background:#3fb56a}
+.tab.on .dot{background:#fff}
+
+/* section */
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;margin-top:-44px;position:relative;box-shadow:0 10px 30px rgba(156,74,14,.08);overflow:hidden}
+.sec-head{background:var(--bar);color:#fff;padding:14px 24px;font-weight:800;font-size:20px;letter-spacing:.2px}
+.sec-head small{display:block;font-weight:500;opacity:.9;font-size:14px}
+.sec-body{padding:22px 24px 28px}
+.theory{background:var(--band);border-left:6px solid var(--head);border-radius:12px;padding:16px 20px;margin-bottom:22px}
+.theory h3{margin:0 0 8px;color:var(--htext);font-size:15px;letter-spacing:1px;text-transform:uppercase}
+.theory p{margin:8px 0 2px}
+.theory .en{display:block;color:var(--muted);font-style:italic;font-size:16px;margin:0 0 6px 14px}
+.done-note{background:#eef8f1;border:1.5px dashed #9fd6b2;color:#22673d;border-radius:12px;padding:12px 16px;font-weight:600;font-size:16px}
+.fig{display:block;width:100%;height:auto;border-radius:12px;margin:6px 0 20px;border:1px solid var(--line);background:#fff}
+
+/* vocab flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:24px}
+.flip{perspective:800px;height:150px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.open .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.flip .f{background:linear-gradient(160deg,#fff 0%,var(--band) 100%);border:2px solid var(--bank)}
+.flip .f b{font-size:21px;color:var(--htext)}
+.flip .f span{font-size:13px;color:var(--muted);margin-top:4px}
+.flip .b{background:var(--head);color:#fff;transform:rotateY(180deg);font-size:14px;line-height:1.4}
+.flip .b b{font-size:17px;margin-bottom:4px}
+
+/* exercise */
+.ex{border:1.5px solid var(--line);border-radius:16px;margin:22px 0 0;overflow:hidden}
+.ex-h{background:var(--band);padding:12px 18px;display:flex;gap:12px;align-items:flex-start}
+.ex-n{background:var(--head);color:#fff;font-weight:800;border-radius:10px;padding:2px 10px;font-size:15px;flex:none;margin-top:3px}
+.ex-t{flex:1;font-weight:700}
+.ex-t .en{display:block;font-weight:500;font-style:italic;color:var(--muted);font-size:15px}
+.ex-t .new{display:inline-block;background:#7a4fb0;color:#fff;font-size:11px;font-style:normal;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:3px;letter-spacing:.5px}
+.ex-m{font-size:14px;color:var(--htext);font-weight:700;white-space:nowrap;margin-top:3px}
+.ex-b{padding:16px 18px 18px}
+.item{padding:10px 0;border-bottom:1px dashed #f1e2d5}
+.item:last-of-type{border-bottom:none}
+.item .q{margin-bottom:6px}
+.lbl{font-weight:800;color:var(--htext);margin-right:6px}
+input.blank{font-family:inherit;font-size:17px;border:none;border-bottom:2.5px solid #e2b994;background:#fffaf5;padding:2px 8px;min-width:120px;width:150px;border-radius:6px 6px 0 0;color:#1f4fa0;font-weight:600;outline:none;transition:.15s}
+input.blank:focus{border-color:var(--bar);background:#fff3e8}
+input.blank.w{width:240px}
+input.blank.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+input.blank.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:12px;padding:7px 14px;font-size:16px;color:var(--ink);transition:.12s;text-align:left}
+.chip:hover{border-color:#f0b98d}
+.chip.sel{border-color:var(--bar);background:#fff1e4;font-weight:700}
+.chip.ok{border-color:var(--ok);background:var(--okbg);color:#1e6a3a;font-weight:700}
+.chip.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad);text-decoration:line-through}
+.chip:disabled{cursor:default}
+.fb{font-size:15px;margin-top:6px;border-radius:8px;padding:6px 10px;display:none}
+.fb.show{display:block}
+.fb.bad{background:var(--badbg);color:#8f2b28}
+.fb.ok{background:var(--okbg);color:#1e6a3a}
+.ex-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1.5px solid var(--line)}
+.btn{border:none;border-radius:12px;padding:10px 20px;font-weight:700;font-size:16px}
+.btn.main{background:var(--bar);color:#fff;box-shadow:0 4px 0 #8f3f0b}
+.btn.main:active{transform:translateY(2px);box-shadow:0 2px 0 #8f3f0b}
+.btn.ghost{background:#fff;border:2px solid var(--line);color:var(--muted)}
+.res{font-weight:800;font-size:18px}
+.warn{color:var(--bad);font-size:15px;font-weight:600}
+
+/* match */
+.match{display:grid;grid-template-columns:minmax(150px,.7fr) 1.3fr;gap:10px 18px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mitem{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font-size:16px;text-align:left;display:flex;gap:8px;align-items:center;min-height:52px}
+.mitem.term{font-weight:700;color:var(--htext)}
+.mitem.act{border-color:var(--bar);background:#fff1e4;box-shadow:0 0 0 3px #fbd9bd}
+.mitem .tag{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;background:#ddd}
+.mitem.ok{border-color:var(--ok);background:var(--okbg)}
+.mitem.bad{border-color:var(--bad);background:var(--badbg)}
+.hint{font-size:14px;color:var(--muted);margin-bottom:10px}
+
+/* order */
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0 14px}
+.slot{min-height:78px;border:2px dashed #e6c4a6;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;text-align:center;padding:4px;background:#fffaf5;cursor:pointer}
+.slot .no{font-size:12px;color:var(--muted);font-weight:700}
+.slot.fill{border-style:solid;border-color:var(--head);background:#fff1e4;font-weight:700}
+.slot.ok{border-color:var(--ok);background:var(--okbg)}
+.slot.bad{border-color:var(--bad);background:var(--badbg)}
+.arrowline{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-top:-6px}
+.arrowline .a{color:var(--acid)}.arrowline .k{color:var(--alk)}
+
+/* pH bar */
+.phbar{display:grid;grid-template-columns:repeat(15,1fr);border:3px solid #2b2420;border-radius:8px;overflow:hidden;margin:6px 0}
+.phbar div{color:#fff;font-weight:800;text-align:center;padding:10px 0;font-size:16px}
+.marks{display:grid;grid-template-columns:repeat(15,1fr);text-align:center;font-weight:800;color:#5a3c9e}
+.marks span{font-size:20px}
+.swatch{display:inline-block;width:64px;height:40px;border-radius:10px;border:2px solid #2b2420;vertical-align:middle;margin-right:10px}
+
+.bank{background:var(--bank);border:2px solid #f3c9a6;border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.bank span{background:#fff;border-radius:8px;padding:3px 12px;font-weight:700;color:var(--htext);transition:.2s}
+.bank span.used{opacity:.35;text-decoration:line-through}
+
+textarea.open{width:100%;min-height:86px;font-family:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;outline:none;background:#fffaf5}
+textarea.open:focus{border-color:var(--bar)}
+.model{background:#f4effa;border-left:5px solid #7a4fb0;border-radius:10px;padding:10px 14px;font-size:15px;margin-top:8px;display:none}
+.model.show{display:block}
+
+.navbtns{display:flex;justify-content:space-between;margin-top:26px;gap:10px}
+
+/* picker */
+.pick{position:fixed;inset:0;background:rgba(43,36,32,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.pick.show{display:flex}
+.pick .box{background:#fff;border-radius:22px;padding:28px 26px;max-width:520px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.pick h2{margin:0 0 4px;color:var(--htext)}
+.pick p{margin:0 0 20px;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pbtn{border:2.5px solid var(--line);background:var(--band);border-radius:18px;padding:20px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--ink);transition:.15s}
+.pbtn:hover{transform:translateY(-3px);border-color:var(--head)}
+.pbtn .avatar{width:68px;height:68px;font-size:34px}
+.pbtn small{font-weight:600;font-size:14px;color:var(--muted)}
+
+/* results */
+table.rt{width:100%;border-collapse:collapse;font-size:16px}
+table.rt th{background:var(--head);color:#fff;text-align:left;padding:8px 12px}
+table.rt td{padding:8px 12px;border-bottom:1px solid var(--line)}
+table.rt tr:nth-child(even) td{background:var(--band)}
+.big{font-size:44px;font-weight:800;color:var(--bar);line-height:1}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 24px}
+.duo .p{border:2px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.prog{height:12px;background:#f3e3d6;border-radius:999px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#ED7D31,#C55A11);border-radius:999px}
+.stars{font-size:26px;letter-spacing:4px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
+
+@media (max-width:640px){
+  body{font-size:17px}
+  .hero h1{font-size:26px}
+  .sec-body{padding:18px 14px 22px}
+  .match{grid-template-columns:1fr}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  .phbar div{font-size:12px;padding:8px 0}
+  .duo,.pgrid{grid-template-columns:1fr}
+  input.blank{width:120px;min-width:100px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="bubbles"><i style="background:#e02424"></i><i style="background:#f7a823"></i><i style="background:#3fa64a"></i><i style="background:#2e6fb8"></i><i style="background:#7a3394"></i></div>
+  <div class="wrap">
+    <div style="font-size:14px;font-weight:700;letter-spacing:2px;opacity:.9">SCIENCE 7 · INTERACTIVE PRACTICE</div>
+    <h1>Acids and Alkalis · Axit và Kiềm</h1>
+    <div class="sub">Tóm tắt lý thuyết song ngữ + bài tập tương tác · trang 28 – 29</div>
+    <div class="meta"><span>🏫 THCS Huỳnh Khương Ninh</span><span>👩‍🏫 Giáo viên Phương Uyên</span><span id="totalMeta"></span></div>
+  </div>
+</header>
+
+<div class="sbar">
+  <div class="wrap">
+    <div class="who"><div class="avatar" id="sAv">?</div><div><div id="sName">Chọn học sinh</div></div></div>
+    <button class="switch" id="switchBtn">Đổi bạn ⇄</button>
+    <div class="score-pill" id="sScore">0 / 0</div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</div>
+
+<main class="wrap"><div class="card" id="sec"></div></main>
+
+<div class="pick" id="pick"><div class="box">
+  <h2>Chào em! 👋</h2>
+  <p>Em là ai? Chọn tên để bắt đầu làm bài nhé.</p>
+  <div class="pgrid" id="pgrid"></div>
+</div></div>
+
+<script>
+/* ================= DATA ================= */
+const STUDENTS=[
+  {id:'myhuong',name:'Mỹ Hương',emoji:'🌸',color:'#E8743B'},
+  {id:'giahan', name:'Gia Hân', emoji:'🌼',color:'#7A4FB0'}
+];
+const PH=['#e02424','#e84a2f','#ef6b25','#f58a26','#f7a823','#f2c81f','#c7d21f','#3fa64a','#2fa98a','#2e95b8','#2e6fb8','#3c4fa8','#5a3c9e','#7a3394','#8e2a88'];
+const phbar=(marks)=>`<div class="phbar">${PH.map((c,i)=>`<div style="background:${c}">${i}</div>`).join('')}</div>`+
+  (marks?`<div class="marks">${PH.map((c,i)=>`<span>${marks[i]||''}</span>`).join('')}</div>`:'');
+
+const VOCAB=[
+ ['Acid','axit','a solution with a pH less than 7'],
+ ['Alkali','kiềm','a solution with a pH greater than 7, also called a base'],
+ ['Neutral','trung tính','a solution with a pH of 7'],
+ ['pH','độ pH','a scale that tells how acidic or alkaline a substance is'],
+ ['Litmus','giấy quỳ','a paper used to test to see if a solution is acidic or alkaline'],
+ ['Universal indicator','chất chỉ thị vạn năng','a solution used to show the acidity or alkalinity of solutions'],
+ ['Corrosive','ăn mòn','a substance that causes damage to metal or other materials through a chemical process'],
+ ['Irritant','gây kích ứng','a substance that causes slight inflammation or other discomfort to the body']
+];
+const T=(vi,en)=>`<p>${vi}</p><span class="en">${en}</span>`;
+
+const EX={};
+/* E1 – vocab matching (new) */
+EX.e1={n:1,title:'Nối từ với nghĩa tiếng Anh đúng.',en:'Match each term to its meaning.',isNew:true,type:'match',
+  terms:VOCAB.map(v=>v[0]), defs:VOCAB.map(v=>v[2]), order:[3,6,0,7,2,5,1,4]};
+/* E2 – pH scale */
+EX.e2={n:2,title:'Thang pH.',en:'The pH scale.',
+  pre:`<div class="hint">Viết tên ba vùng của thang pH vào ba ô bên dưới. <i>Label the three regions of the pH scale.</i></div>`+phbar({3:'①',7:'②',11:'③'}),
+  items:[
+   {t:'<span class="lbl">①</span> Vùng bên trái (0 – 6): ___',a:[['acidic','acid','acids']],why:'Bên trái thang (pH < 7) là vùng <b>axit · acidic</b>.'},
+   {t:'<span class="lbl">②</span> Ở giữa (7): ___',a:[['neutral']],why:'pH = 7 là <b>trung tính · neutral</b>.'},
+   {t:'<span class="lbl">③</span> Vùng bên phải (8 – 14): ___',a:[['alkaline','alkali','alkalis','basic','base']],why:'Bên phải thang (pH > 7) là vùng <b>kiềm · alkaline</b>.'},
+   {t:'<span class="lbl">a.</span> The pH scale runs from ___ to ___ .',a:[['0','zero'],['14','fourteen']],why:'Thang pH chạy từ <b>0 đến 14</b>.'},
+   {t:'<span class="lbl">b.</span> Acids have a pH ___ than 7.',a:[['less','lower','smaller']],why:'Axit có pH <b>nhỏ hơn</b> 7 → <b>less</b>.'},
+   {t:'<span class="lbl">c.</span> Alkalis have a pH ___ than 7.',a:[['greater','more','higher','bigger','larger']],why:'Kiềm có pH <b>lớn hơn</b> 7 → <b>greater</b>.'},
+   {t:'<span class="lbl">d.</span> A neutral solution has a pH of ___ .',a:[['7','seven']],why:'Trung tính: pH đúng bằng <b>7</b>.'}
+  ]};
+/* E3 – circle */
+EX.e3={n:3,title:'Chọn đáp án đúng.',en:'Choose the correct answer.',
+  items:[
+   {k:'c',t:'<span class="lbl">(a)</span> Stronger acid:',o:['battery acid (pH 1)','tomato (pH 4)'],a:[0],why:'pH càng THẤP → axit càng MẠNH. 1 < 4.'},
+   {k:'c',t:'<span class="lbl">(b)</span> Weaker acid:',o:['lemon (pH 2.5)','coffee (pH 5)'],a:[1],why:'Axit yếu hơn có pH cao hơn (gần 7 hơn): coffee pH 5.'},
+   {k:'c',t:'<span class="lbl">(c)</span> Stronger alkali:',o:['bleach (pH 12)','ammonia (pH 11)'],a:[0],why:'pH càng CAO → kiềm càng MẠNH. 12 > 11.'},
+   {k:'c',t:'<span class="lbl">(d)</span> Weaker alkali:',o:['baking soda (pH 8.5)','drain cleaner (pH 13.5)'],a:[0],why:'Kiềm yếu hơn có pH gần 7 hơn: baking soda pH 8.5.'},
+   {k:'c',t:'<span class="lbl">(e)</span> More acidic:',o:['pH 3','pH 6'],a:[0],why:'pH thấp hơn → tính axit mạnh hơn.'},
+   {k:'c',t:'<span class="lbl">(f)</span> More alkaline:',o:['pH 9','pH 13'],a:[1],why:'pH cao hơn → tính kiềm mạnh hơn.'}
+  ]};
+/* E4 – order (new) */
+EX.e4={n:4,title:'Sắp xếp từ AXIT MẠNH NHẤT đến KIỀM MẠNH NHẤT.',en:'Put the substances in order: most acidic → most alkaline.',isNew:true,type:'order',
+  things:['soap','lemon','water','drain cleaner','coffee','baking soda'],
+  correct:['lemon','coffee','water','baking soda','soap','drain cleaner'],
+  ph:{'lemon':'pH 2.5','coffee':'pH 5','water':'pH 7','baking soda':'pH 8.5','soap':'pH 10','drain cleaner':'pH 13.5'}};
+/* E5 – acid fact file */
+const ACID_HOME=['lemon','lime','orange','citrus','grapefruit','tea','coffee','vinegar','milk','soda','cola','soft drink','tomato','fizzy','juice','apple','yogurt','yoghurt'];
+const ALK_HOME=['toothpaste','baking powder','baking soda','bleach','soap','indigestion','antacid','drain cleaner','ammonia','shampoo','detergent','washing powder','washing-up','oven cleaner'];
+EX.e5={n:5,title:'Hoàn thành hồ sơ về AXIT.',en:'Complete the acid fact file.',
+  items:[
+   {t:'<span class="lbl">1.</span> Acids have a pH ___ than 7.',a:[['less','lower','smaller']],why:'Axit: pH <b>nhỏ hơn</b> 7.'},
+   {t:'<span class="lbl">2.</span> The ___ the pH, the stronger the acid.',a:[['lower','smaller','less']],why:'pH càng <b>THẤP</b> thì axit càng mạnh.'},
+   {t:'<span class="lbl">3.</span> Acids turn ___ litmus paper ___ .',a:[['blue'],['red']],why:'Axit làm quỳ <b>XANH → ĐỎ</b> (blue → red).'},
+   {t:'<span class="lbl">4.</span> Acids taste ___ .',a:[['sour']],why:'Axit có vị <b>chua · sour</b>.'},
+   {t:'<span class="lbl">5.</span> Strong acids are labelled ___ .',a:[['corrosive']],why:'Axit mạnh → <b>corrosive</b> (ăn mòn).'},
+   {t:'<span class="lbl">6.</span> Weaker acids are labelled ___ .',a:[['irritant','irritants','irritating']],why:'Axit yếu hơn → <b>irritant</b> (gây kích ứng).'},
+   {t:'<span class="lbl">7.</span> Name one acid you can find at home: ___ .',a:[{any:ACID_HOME}],wide:true,why:'Ví dụ: <b>lemon juice, vinegar, coffee, tea, milk, soda</b>…'}
+  ]};
+EX.e6={n:6,title:'Hoàn thành hồ sơ về KIỀM.',en:'Complete the alkali fact file.',
+  items:[
+   {t:'<span class="lbl">1.</span> Alkalis have a pH ___ than 7.',a:[['greater','more','higher','bigger','larger']],why:'Kiềm: pH <b>lớn hơn</b> 7.'},
+   {t:'<span class="lbl">2.</span> The ___ the pH, the stronger the alkali.',a:[['higher','greater','bigger','larger','more']],why:'pH càng <b>CAO</b> thì kiềm càng mạnh.'},
+   {t:'<span class="lbl">3.</span> Alkalis turn ___ litmus paper ___ .',a:[['red'],['blue']],why:'Kiềm làm quỳ <b>ĐỎ → XANH</b> (red → blue) — ngược với axit.'},
+   {t:'<span class="lbl">4.</span> Alkalis taste ___ .',a:[['bitter']],why:'Kiềm có vị <b>đắng · bitter</b>.'},
+   {t:'<span class="lbl">5.</span> Strong alkalis are labelled ___ .',a:[['corrosive']],why:'Kiềm mạnh → <b>corrosive</b>.'},
+   {t:'<span class="lbl">6.</span> Weaker alkalis are labelled ___ .',a:[['irritant','irritants','irritating']],why:'Kiềm yếu hơn → <b>irritant</b>.'},
+   {t:'<span class="lbl">7.</span> Name one alkali you can find at home: ___ .',a:[{any:ALK_HOME}],wide:true,why:'Ví dụ: <b>toothpaste, soap, bleach, baking powder, indigestion medicine</b>…'}
+  ]};
+/* E7 – litmus table */
+const LIT=['đỏ · red','xanh · blue','không đổi · no change'];
+EX.e7={n:7,title:'Hoàn thành bảng đổi màu giấy quỳ.',en:'Complete the litmus table.',
+  items:[
+   {k:'c',t:'<b>Hydrochloric acid (HCl)</b> — <span style="color:#2e6fb8;font-weight:700">blue</span> litmus becomes…',o:LIT,a:[0],why:'HCl là axit → quỳ xanh hoá <b>đỏ</b>.'},
+   {k:'c',t:'<b>Hydrochloric acid (HCl)</b> — <span style="color:#d2382f;font-weight:700">red</span> litmus becomes…',o:LIT,a:[0,2],why:'Quỳ đỏ trong axit vẫn <b>đỏ</b> (không đổi).'},
+   {k:'c',t:'<b>Sodium hydroxide (NaOH)</b> — <span style="color:#2e6fb8;font-weight:700">blue</span> litmus becomes…',o:LIT,a:[1,2],why:'NaOH là kiềm → quỳ xanh vẫn <b>xanh</b> (không đổi).'},
+   {k:'c',t:'<b>Sodium hydroxide (NaOH)</b> — <span style="color:#d2382f;font-weight:700">red</span> litmus becomes…',o:LIT,a:[1],why:'Kiềm làm quỳ đỏ hoá <b>xanh</b>.'},
+   {k:'c',t:'<b>Pure water</b> — <span style="color:#2e6fb8;font-weight:700">blue</span> litmus becomes…',o:LIT,a:[1,2],why:'Nước tinh khiết trung tính → quỳ <b>không đổi màu</b>.'},
+   {k:'c',t:'<b>Pure water</b> — <span style="color:#d2382f;font-weight:700">red</span> litmus becomes…',o:LIT,a:[0,2],why:'Nước tinh khiết trung tính → quỳ <b>không đổi màu</b>.'},
+   {k:'c',t:'<b>Vinegar</b> — <span style="color:#2e6fb8;font-weight:700">blue</span> litmus becomes…',o:LIT,a:[0],why:'Giấm là axit → quỳ xanh hoá <b>đỏ</b>.'},
+   {k:'c',t:'<b>Vinegar</b> — <span style="color:#d2382f;font-weight:700">red</span> litmus becomes…',o:LIT,a:[0,2],why:'Quỳ đỏ trong axit vẫn <b>đỏ</b>.'}
+  ]};
+const IND=['litmus','universal indicator'];
+EX.e8={n:8,title:'Dùng chất chỉ thị nào?',en:'Litmus or universal indicator?',
+  items:[
+   {k:'c',t:'<span class="lbl">1.</span> You only need to know IF the solution is an acid or an alkali.',o:IND,a:[0],why:'Chỉ cần biết axit hay kiềm → <b>litmus</b> là đủ.'},
+   {k:'c',t:'<span class="lbl">2.</span> You need to know HOW STRONG the acid is.',o:IND,a:[1],why:'Muốn biết mạnh/yếu → cần <b>universal indicator</b> (có dải màu theo pH).'},
+   {k:'c',t:'<span class="lbl">3.</span> It changes to only two colours: red and blue.',o:IND,a:[0],why:'Quỳ chỉ có 2 màu đỏ / xanh → <b>litmus</b>.'},
+   {k:'c',t:'<span class="lbl">4.</span> It gives a whole range of colours matched to a pH number.',o:IND,a:[1],why:'Cả dải màu ứng với số pH → <b>universal indicator</b>.'}
+  ]};
+/* E9 – universal indicator colours (new) */
+const UI=['strong acid','weak acid','neutral','weak alkali','strong alkali'];
+const sw=(p)=>`<span class="swatch" style="background:${PH[p]}"></span>`;
+EX.e9={n:9,title:'Đọc màu chất chỉ thị vạn năng.',en:'Use the universal indicator colours to name each solution.',isNew:true,
+  pre:`<div class="hint">So màu của mỗi mẫu với thang màu bên dưới, rồi chọn loại dung dịch. <i>Compare each colour with the scale.</i></div>`+phbar(),
+  items:[
+   {k:'c',t:sw(8)+'<b>Sample A</b>',o:UI,a:[3],why:'Màu xanh ngọc ≈ <b>pH 8</b> → kiềm yếu (weak alkali).'},
+   {k:'c',t:sw(1)+'<b>Sample B</b>',o:UI,a:[0],why:'Màu đỏ ≈ <b>pH 1</b> → axit mạnh (strong acid).'},
+   {k:'c',t:sw(7)+'<b>Sample C</b>',o:UI,a:[2],why:'Màu xanh lá ≈ <b>pH 7</b> → trung tính (neutral).'},
+   {k:'c',t:sw(14)+'<b>Sample D</b>',o:UI,a:[4],why:'Màu tím đậm ≈ <b>pH 14</b> → kiềm mạnh (strong alkali).'},
+   {k:'c',t:sw(6)+'<b>Sample E</b>',o:UI,a:[1],why:'Màu vàng chanh ≈ <b>pH 6</b> → axit yếu (weak acid).'},
+   {k:'c',t:sw(2)+'<b>Sample F</b>',o:UI,a:[0],why:'Màu cam đỏ ≈ <b>pH 2</b> → axit mạnh (strong acid).'}
+  ]};
+/* E10 – laboratory */
+const CI=['corrosive','irritant'];
+EX.e10={n:10,title:'Hoá chất trong phòng thí nghiệm và mức độ nguy hiểm.',en:'Laboratory chemicals and hazard levels.',
+  items:[
+   {t:'<span class="lbl">(a)</span> Hydrochloric acid = ___',a:[['HCl']],why:'Hydrochloric acid = <b>HCl</b>.'},
+   {t:'<span class="lbl">(b)</span> Sulfuric acid = ___',a:[['H2SO4']],why:'Sulfuric acid = <b>H₂SO₄</b>.'},
+   {t:'<span class="lbl">(c)</span> Nitric acid = ___',a:[['HNO3']],why:'Nitric acid = <b>HNO₃</b>.'},
+   {t:'<span class="lbl">(d)</span> Sodium hydroxide = ___',a:[['NaOH']],why:'Sodium hydroxide = <b>NaOH</b>.'},
+   {k:'c',t:'<span class="lbl">(e)</span> An acid with pH 1 – 2 is labelled…',o:CI,a:[0],why:'Axit pH 1–2 rất mạnh → <b>corrosive</b>.'},
+   {k:'c',t:'<span class="lbl">(f)</span> An acid with pH 3 – 4 is labelled…',o:CI,a:[1],why:'Axit pH 3–4 → <b>irritant</b>.'},
+   {k:'c',t:'<span class="lbl">(g)</span> An alkali with pH 13 – 14 is labelled…',o:CI,a:[0],why:'Kiềm pH 13–14 → <b>corrosive</b>.'},
+   {k:'c',t:'<span class="lbl">(h)</span> An alkali with pH 10 – 12 is labelled…',o:CI,a:[1],why:'Kiềm pH 10–12 → <b>irritant</b>.'}
+  ], note:'Mẹo: gõ số bình thường, ví dụ <b>H2SO4</b>.'};
+/* E11 – red cabbage */
+const N5=['1','2','3','4','5'], AN=['acidic','neutral','alkaline'];
+EX.e11={n:11,title:'Thí nghiệm bắp cải tím.',en:'The red cabbage experiment.',
+  pre:`<div class="hint"><b>Phần 1:</b> Chọn số thứ tự 1 – 5 cho các bước. <i>Number the steps 1 – 5.</i></div>`,
+  items:[
+   {k:'c',t:'<span class="lbl">(A)</span> Grind the red cabbage with the pestle until a purple solution pools.',o:N5,a:[1],why:'Bước <b>2</b>: nghiền bắp cải (sau khi đã cho nước vào).'},
+   {k:'c',t:'<span class="lbl">(B)</span> Add about 50 mL of water into the mortar with the slices of red cabbage.',o:N5,a:[0],why:'Bước <b>1</b>: cho bắp cải + 50 mL nước vào cối.'},
+   {k:'c',t:'<span class="lbl">(C)</span> Pipette the indicator into the mystery solutions.',o:N5,a:[3],why:'Bước <b>4</b>: nhỏ chất chỉ thị vào các dung dịch bí ẩn.'},
+   {k:'c',t:'<span class="lbl">(D)</span> Filter the mixture into the beaker using filter paper and a funnel.',o:N5,a:[2],why:'Bước <b>3</b>: lọc lấy nước tím.'},
+   {k:'c',t:'<span class="lbl">(E)</span> Decide from the colour change whether the solution is acidic, alkaline or neutral.',o:N5,a:[4],why:'Bước <b>5</b>: đọc màu và kết luận.'},
+   {k:'c',head:'<div class="hint" style="margin-top:12px"><b>Phần 2:</b> Đọc màu rồi kết luận (dùng bảng màu bắp cải tím). <i>Read the colour and decide.</i></div>',t:'<span class="lbl">f.</span> The solution turns <b style="color:#c62828">RED</b>.',o:AN,a:[0],why:'Đỏ ≈ pH 2 → <b>acidic</b>.'},
+   {k:'c',t:'<span class="lbl">g.</span> The solution turns <b style="color:#2f5fb8">BLUE</b>.',o:AN,a:[2],why:'Xanh dương ≈ pH 8 → <b>alkaline</b>.'},
+   {k:'c',t:'<span class="lbl">h.</span> The solution turns <b style="color:#9aa61c">GREENISH YELLOW</b>.',o:AN,a:[2],why:'Vàng lục ≈ pH 12 → <b>alkaline</b> (kiềm khá mạnh). Nhớ: màu bắp cải KHÁC universal indicator!'}
+  ]};
+/* E12 – MCQ */
+const mc=(n,t,o,a,why)=>({k:'c',t:`<span class="lbl">${n}.</span> ${t}`,o:o.map((x,i)=>'ABCD'[i]+'. '+x),a:[a],why});
+EX.e12={n:12,title:'Chọn đáp án đúng A, B, C hoặc D.',en:'Choose A, B, C or D.',
+  items:[
+   mc(1,'The pH scale runs from …',['0 to 10','1 to 14','0 to 14','7 to 14'],2,'Thang pH: <b>0 → 14</b>.'),
+   mc(2,'A solution with pH 3 is …',['neutral','an acid','an alkali','a base'],1,'pH 3 < 7 → <b>axit</b>.'),
+   mc(3,'A solution with pH 11 is …',['an acid','neutral','an alkali','water'],2,'pH 11 > 7 → <b>kiềm</b>.'),
+   mc(4,'Which solution is neutral?',['vinegar','pure water','soap','lemon juice'],1,'<b>Nước tinh khiết</b> pH = 7.'),
+   mc(5,'Blue litmus paper in an acid turns …',['blue','green','red','purple'],2,'Axit: quỳ xanh → <b>đỏ</b>.'),
+   mc(6,'Red litmus paper in an alkali turns …',['red','blue','yellow','colourless'],1,'Kiềm: quỳ đỏ → <b>xanh</b>.'),
+   mc(7,'Which indicator tells you HOW STRONG an acid is?',['litmus paper','universal indicator','filter paper','a thermometer'],1,'<b>Universal indicator</b> có dải màu theo pH.'),
+   mc(8,'Alkalis are bases that …',['react with metals','dissolve in water','cannot dissolve in water','have a pH of 7'],1,'Alkali = base <b>tan được</b> trong nước.'),
+   mc(9,'Which of these is an acid used in the laboratory?',['NaOH','KOH','NH₃','H₂SO₄'],3,'NaOH, KOH, NH₃ đều là kiềm; <b>H₂SO₄</b> là axit.'),
+   mc(10,'A bottle labelled pH 13 and CORROSIVE contains …',['a weak acid','a strong acid','a weak alkali','a strong alkali'],3,'pH 13 > 7 và corrosive → <b>kiềm mạnh</b>.')
+  ]};
+const TF=['T · True','F · False'];
+EX.e13={n:13,title:'Đúng (T) hay sai (F)?',en:'True or false?',
+  items:[
+   {k:'c',t:'<span class="lbl">1.</span> The lower the pH, the weaker the acid.',o:TF,a:[1],why:'Sai: pH càng thấp thì axit càng <b>MẠNH</b>.'},
+   {k:'c',t:'<span class="lbl">2.</span> Alkalis taste bitter and feel slippery.',o:TF,a:[0],why:'Đúng: kiềm vị đắng, sờ trơn (như xà phòng).'},
+   {k:'c',t:'<span class="lbl">3.</span> Litmus paper tells you the exact pH number.',o:TF,a:[1],why:'Sai: quỳ chỉ cho biết axit hay kiềm, <b>không</b> cho số pH.'},
+   {k:'c',t:'<span class="lbl">4.</span> All bases can dissolve in water.',o:TF,a:[1],why:'Sai: phần lớn base <b>không tan</b>; chỉ alkali tan được.'},
+   {k:'c',t:'<span class="lbl">5.</span> Pure water does not change the colour of either litmus paper.',o:TF,a:[0],why:'Đúng: nước tinh khiết trung tính.'},
+   {k:'c',t:'<span class="lbl">6.</span> Ammonia (NH₃) is an acid.',o:TF,a:[1],why:'Sai: ammonia là <b>kiềm</b>.'},
+   {k:'c',t:'<span class="lbl">7.</span> An alkali of pH 11 is labelled "irritant", not "corrosive".',o:TF,a:[0],why:'Đúng: kiềm pH 10–12 → irritant.'},
+   {k:'c',t:'<span class="lbl">8.</span> Red cabbage juice can be used as a home-made indicator.',o:TF,a:[0],why:'Đúng: nước bắp cải tím là chất chỉ thị tự làm.'}
+  ]};
+const BANK=['blue','corrosive','neutral','alkali','sour','red','Universal','irritant'];
+EX.e14={n:14,title:'Điền từ trong khung. Mỗi từ dùng MỘT lần.',en:'Use each word in the box once.',bank:BANK,
+  pre:`<div class="bank" data-bank>${BANK.map(w=>`<span data-w="${w.toLowerCase()}">${w}</span>`).join('')}</div>`,
+  items:[
+   {t:'<span class="lbl">1.</span> A substance with a pH of exactly 7 is ___ .',a:[['neutral']],why:'pH = 7 → <b>neutral</b>.'},
+   {t:'<span class="lbl">2.</span> Acids turn blue litmus paper ___ .',a:[['red']],why:'Axit: xanh → <b>red</b>.'},
+   {t:'<span class="lbl">3.</span> Alkalis turn red litmus paper ___ .',a:[['blue']],why:'Kiềm: đỏ → <b>blue</b>.'},
+   {t:'<span class="lbl">4.</span> A ___ substance damages metal through a chemical process.',a:[['corrosive']],why:'Phá huỷ kim loại → <b>corrosive</b>.'},
+   {t:'<span class="lbl">5.</span> An ___ only causes slight inflammation or discomfort.',a:[['irritant']],why:'Chỉ gây kích ứng nhẹ → <b>irritant</b>.'},
+   {t:'<span class="lbl">6.</span> A base that dissolves in water is called an ___ .',a:[['alkali']],why:'Base tan được trong nước → <b>alkali</b>.'},
+   {t:'<span class="lbl">7.</span> ___ indicator shows a wide range of colours for different pH values.',a:[['universal']],why:'<b>Universal</b> indicator.'},
+   {t:'<span class="lbl">8.</span> Acids taste ___ and alkalis taste bitter.',a:[['sour']],why:'Axit vị <b>sour</b> (chua).'}
+  ]};
+EX.e15={n:15,title:'Vận dụng. Trả lời đầy đủ câu.',en:'Apply what you know. Answer in full sentences.',type:'open',
+  items:[
+   {t:'<span class="lbl">(a)</span> A gardener tests her soil with universal indicator. It turns <b>orange (pH 4)</b>. Is the soil acidic or alkaline, and how do you know?',
+    k:[s=>/acid/.test(s)&&!/alkal/.test(s.replace(/not alkal\w*/g,'')), s=>/\b4\b|less than 7|lower than 7|below 7|under 7|smaller than 7|< ?7|nhỏ hơn 7/.test(s)],
+    model:'The soil is <b>acidic</b>, because its pH is 4, which is <b>less than 7</b>.<br><i>Đất có tính axit vì pH = 4 &lt; 7.</i>'},
+   {t:'<span class="lbl">(b)</span> Minh finds a bottle labelled <b>pH 13</b> and <b>CORROSIVE</b>. Is it an acid or an alkali? Why is it labelled corrosive and not irritant?',
+    k:[s=>/alkal|\bbase\b|basic/.test(s), s=>/strong|13|high|very/.test(s)],
+    model:'It is an <b>alkali</b>, because pH 13 is greater than 7. It is labelled corrosive because it is a <b>strong alkali</b> (pH 13 – 14 = corrosive; only pH 10 – 12 is irritant).<br><i>Là kiềm vì pH 13 &gt; 7; ghi corrosive vì là kiềm mạnh.</i>'},
+   {t:'<span class="lbl">(c)</span> Lan tests lemon juice with <b>blue litmus</b> and also with <b>universal indicator</b>. What will each one tell her?',
+    k:[s=>/red|acid/.test(s), s=>/strong|\bph\b|how/.test(s)],
+    model:'Blue litmus will turn <b>red</b>, so it only tells her lemon juice is an <b>acid</b>. Universal indicator shows a colour matched to a pH number (about pH 2.5), so it tells her <b>how strong</b> the acid is.<br><i>Quỳ chỉ cho biết là axit; chỉ thị vạn năng cho biết axit mạnh đến mức nào.</i>'}
+  ]};
+
+/* ---------- BÀI BỔ SUNG ---------- */
+const sp=(vi,first,len)=>`<b>${vi}</b> → <span style="color:var(--muted);letter-spacing:2px">${first}${' _'.repeat(len-1)}</span> &nbsp; ___`;
+EX.v2={title:'Viết từ tiếng Anh theo nghĩa tiếng Việt.',en:'Write the English word. The first letter is given.',isNew:true,
+  items:[
+   {t:'<span class="lbl">1.</span> '+sp('giấy quỳ','l',6),a:[['litmus','litmus paper']],why:'giấy quỳ = <b>litmus</b>.'},
+   {t:'<span class="lbl">2.</span> '+sp('ăn mòn','c',9),a:[['corrosive']],why:'ăn mòn = <b>corrosive</b>.'},
+   {t:'<span class="lbl">3.</span> '+sp('trung tính','n',7),a:[['neutral']],why:'trung tính = <b>neutral</b>.'},
+   {t:'<span class="lbl">4.</span> '+sp('axit','a',4),a:[['acid']],why:'axit = <b>acid</b>.'},
+   {t:'<span class="lbl">5.</span> '+sp('gây kích ứng','i',8),a:[['irritant']],why:'gây kích ứng = <b>irritant</b>.'},
+   {t:'<span class="lbl">6.</span> '+sp('tan được (trong nước)','s',7),a:[['soluble']],why:'tan được = <b>soluble</b> (không tan = insoluble).'},
+   {t:'<span class="lbl">7.</span> '+sp('kiềm','a',6),a:[['alkali']],why:'kiềm = <b>alkali</b>.'},
+   {t:'<span class="lbl">8.</span> <b>chất chỉ thị vạn năng</b> → <span style="color:var(--muted)">u _ _ _ _ _ _ _ _ &nbsp; i _ _ _ _ _ _ _ _</span> &nbsp; ___',a:[['universal indicator']],wide:true,why:'= <b>universal indicator</b>.'}
+  ]};
+EX.v3={title:'Chọn từ đúng để hoàn thành câu.',en:'Choose the correct word.',isNew:true,
+  items:[
+   {k:'c',t:'<span class="lbl">1.</span> Wear goggles! Sulfuric acid is very ______ .',o:['corrosive','neutral','soluble'],a:[0],why:'Axit mạnh phá huỷ vật liệu → <b>corrosive</b>.'},
+   {k:'c',t:'<span class="lbl">2.</span> Pure water is ______ , so it has a pH of 7.',o:['acidic','neutral','alkaline'],a:[1],why:'pH 7 → <b>neutral</b>.'},
+   {k:'c',t:'<span class="lbl">3.</span> We dip ______ paper into the solution to see if it is an acid.',o:['filter','litmus','universal'],a:[1],why:'Giấy để thử axit/kiềm là <b>litmus</b> paper.'},
+   {k:'c',t:'<span class="lbl">4.</span> Soap is an ______ , so it has a pH greater than 7.',o:['acid','alkali','indicator'],a:[1],why:'pH > 7 → <b>alkali</b>.'},
+   {k:'c',t:'<span class="lbl">5.</span> A weak alkali can be an ______ : it makes your skin itchy.',o:['indicator','irritant','acid'],a:[1],why:'Gây khó chịu nhẹ cho da → <b>irritant</b>.'},
+   {k:'c',t:'<span class="lbl">6.</span> The ______ scale goes from 0 to 14.',o:['litmus','pH','colour'],a:[1],why:'Thang <b>pH</b> từ 0 đến 14.'}
+  ]};
+EX.p2a={title:'Base hay alkali? Đúng (T) hay sai (F)?',en:'Bases and alkalis – true or false?',isNew:true,
+  items:[
+   {k:'c',t:'<span class="lbl">1.</span> All alkalis are bases.',o:TF,a:[0],why:'Đúng: alkali là base tan được trong nước.'},
+   {k:'c',t:'<span class="lbl">2.</span> All bases are alkalis.',o:TF,a:[1],why:'Sai: chỉ base <b>tan được</b> mới là alkali; phần lớn base không tan.'},
+   {k:'c',t:'<span class="lbl">3.</span> Bases are substances that react with acids.',o:TF,a:[0],why:'Đúng: base phản ứng được với axit.'},
+   {k:'c',t:'<span class="lbl">4.</span> An alkali cannot dissolve in water.',o:TF,a:[1],why:'Sai: alkali <b>tan được</b> trong nước.'},
+   {k:'c',t:'<span class="lbl">5.</span> A solution in water can only be acidic, alkaline or neutral.',o:TF,a:[0],why:'Đúng: mọi dung dịch trong nước thuộc 1 trong 3 loại.'}
+  ]};
+EX.p3b={title:'Đọc hình thang pH ở trên và viết số pH.',en:'Look at the pH scale picture. Write the pH.',isNew:true,
+  items:[
+   {t:'<span class="lbl">1.</span> tomato → pH ___',a:[['4']],why:'tomato: <b>pH 4</b>.'},
+   {t:'<span class="lbl">2.</span> soap → pH ___',a:[['10']],why:'soap: <b>pH 10</b>.'},
+   {t:'<span class="lbl">3.</span> milk → pH ___',a:[['6.5','6,5']],why:'milk: <b>pH 6.5</b> (axit rất yếu).'},
+   {t:'<span class="lbl">4.</span> bleach → pH ___',a:[['12']],why:'bleach: <b>pH 12</b>.'},
+   {t:'<span class="lbl">5.</span> coffee → pH ___',a:[['5']],why:'coffee: <b>pH 5</b>.'},
+   {t:'<span class="lbl">6.</span> baking soda → pH ___',a:[['8.5','8,5']],why:'baking soda: <b>pH 8.5</b> (kiềm yếu).'}
+  ]};
+EX.p4b={title:'Tìm từ KHÁC LOẠI.',en:'Odd one out – choose the one that does NOT belong.',isNew:true,
+  items:[
+   {k:'c',t:'<span class="lbl">1.</span> Which is NOT an acid?',o:['lemon','vinegar','soap','coffee'],a:[2],why:'<b>Soap</b> là kiềm; còn lại là axit.'},
+   {k:'c',t:'<span class="lbl">2.</span> Which is NOT an acid?',o:['tea','toothpaste','milk','soda'],a:[1],why:'<b>Toothpaste</b> là kiềm.'},
+   {k:'c',t:'<span class="lbl">3.</span> Which is NOT an acid?',o:['battery acid','orange','bleach','tomato'],a:[2],why:'<b>Bleach</b> là kiềm (pH 12).'},
+   {k:'c',t:'<span class="lbl">4.</span> Which is NOT true for acids?',o:['taste sour','turn blue litmus red','pH less than 7','taste bitter'],a:[3],why:'Vị đắng (<b>bitter</b>) là của kiềm.'},
+   {k:'c',t:'<span class="lbl">5.</span> Which pH is NOT acidic?',o:['pH 2','pH 4','pH 6','pH 9'],a:[3],why:'<b>pH 9</b> > 7 → kiềm.'}
+  ]};
+const AA=['acid','alkali'];
+EX.p5b={title:'Axit hay kiềm? Phân loại đồ dùng trong nhà.',en:'Acid or alkali? Sort the things at home.',isNew:true,
+  items:[
+   {k:'c',t:'<span class="lbl">1.</span> 🍋 lemon juice',o:AA,a:[0],why:'Quả có múi → <b>acid</b>.'},
+   {k:'c',t:'<span class="lbl">2.</span> 🪥 toothpaste',o:AA,a:[1],why:'Kem đánh răng → <b>alkali</b>.'},
+   {k:'c',t:'<span class="lbl">3.</span> 🫙 vinegar',o:AA,a:[0],why:'Giấm → <b>acid</b>.'},
+   {k:'c',t:'<span class="lbl">4.</span> 🧴 bleach',o:AA,a:[1],why:'Thuốc tẩy → <b>alkali</b> (mạnh).'},
+   {k:'c',t:'<span class="lbl">5.</span> 🍵 tea',o:AA,a:[0],why:'Trà → <b>acid</b> (yếu).'},
+   {k:'c',t:'<span class="lbl">6.</span> 🧁 baking powder',o:AA,a:[1],why:'Bột nở → <b>alkali</b>.'},
+   {k:'c',t:'<span class="lbl">7.</span> 🥤 soda (fizzy drink)',o:AA,a:[0],why:'Nước ngọt có ga → <b>acid</b>.'},
+   {k:'c',t:'<span class="lbl">8.</span> 💊 indigestion medicine',o:AA,a:[1],why:'Thuốc đau dạ dày → <b>alkali</b> (trung hoà axit dạ dày).'}
+  ]};
+EX.p6b={title:'Đọc kết quả thí nghiệm rồi kết luận.',en:'Read the test results. Is the solution acidic, neutral or alkaline?',isNew:true,
+  items:[
+   {k:'c',t:'<span class="lbl">1.</span> Blue litmus turns <b style="color:#d2382f">red</b>; red litmus stays red.',o:AN,a:[0],why:'Quỳ xanh hoá đỏ → <b>acidic</b>.'},
+   {k:'c',t:'<span class="lbl">2.</span> Red litmus turns <b style="color:#2e6fb8">blue</b>; blue litmus stays blue.',o:AN,a:[2],why:'Quỳ đỏ hoá xanh → <b>alkaline</b>.'},
+   {k:'c',t:'<span class="lbl">3.</span> Neither litmus paper changes colour.',o:AN,a:[1],why:'Không đổi màu → <b>neutral</b>.'},
+   {k:'c',t:'<span class="lbl">4.</span> Universal indicator turns '+sw(12)+'',o:AN,a:[2],why:'Màu tím ≈ pH 12 → <b>alkaline</b>.'},
+   {k:'c',t:'<span class="lbl">5.</span> Universal indicator turns '+sw(3)+'',o:AN,a:[0],why:'Màu cam ≈ pH 3 → <b>acidic</b>.'}
+  ]};
+EX.p7b={title:'Hoá chất nào là axit, hoá chất nào là kiềm?',en:'Acid or alkali?',isNew:true,
+  items:[
+   {k:'c',t:'<span class="lbl">1.</span> KOH',o:AA,a:[1],why:'Potassium hydroxide → <b>alkali</b>.'},
+   {k:'c',t:'<span class="lbl">2.</span> HNO₃',o:AA,a:[0],why:'Nitric acid → <b>acid</b>.'},
+   {k:'c',t:'<span class="lbl">3.</span> NH₃',o:AA,a:[1],why:'Ammonia → <b>alkali</b>.'},
+   {k:'c',t:'<span class="lbl">4.</span> HCl',o:AA,a:[0],why:'Hydrochloric acid → <b>acid</b>.'},
+   {k:'c',t:'<span class="lbl">5.</span> NaOH',o:AA,a:[1],why:'Sodium hydroxide → <b>alkali</b>.'},
+   {k:'c',t:'<span class="lbl">6.</span> H₂SO₄',o:AA,a:[0],why:'Sulfuric acid → <b>acid</b>.'}
+  ], note:'Mẹo: công thức bắt đầu bằng <b>H</b> thường là axit; có <b>OH</b> ở cuối thường là kiềm.'};
+const EQ=['mortar and pestle','funnel','filter paper','pipette','beaker'];
+EX.p8b={title:'Gọi tên dụng cụ thí nghiệm.',en:'Name the equipment.',isNew:true,
+  items:[
+   {k:'c',t:'<span class="lbl">1.</span> We use it to grind (crush) the red cabbage.',o:EQ,a:[0],why:'Nghiền → <b>mortar and pestle</b> (cối và chày).'},
+   {k:'c',t:'<span class="lbl">2.</span> It lets the liquid pass through but keeps the bits of cabbage.',o:EQ,a:[2],why:'Lọc bã → <b>filter paper</b> (giấy lọc).'},
+   {k:'c',t:'<span class="lbl">3.</span> It has a cone shape and holds the filter paper.',o:EQ,a:[1],why:'Hình nón giữ giấy lọc → <b>funnel</b> (phễu).'},
+   {k:'c',t:'<span class="lbl">4.</span> A glass container that collects the purple solution.',o:EQ,a:[4],why:'Cốc thuỷ tinh → <b>beaker</b>.'},
+   {k:'c',t:'<span class="lbl">5.</span> A small tube used to drop the indicator into the solutions.',o:EQ,a:[3],why:'Ống nhỏ giọt → <b>pipette</b>.'}
+  ]};
+const wr=w=>`<u style="text-decoration-color:#d64541;text-decoration-thickness:3px;font-weight:700">${w}</u>`;
+EX.p9b={title:'Tìm lỗi sai và chọn từ sửa đúng.',en:'The underlined word is wrong. Choose the correction.',isNew:true,
+  items:[
+   {k:'c',t:`<span class="lbl">1.</span> Acids turn ${wr('red')} litmus paper red.`,o:['blue','green','purple'],a:[0],why:'Axit làm quỳ <b>xanh</b> → đỏ.'},
+   {k:'c',t:`<span class="lbl">2.</span> The ${wr('higher')} the pH, the stronger the acid.`,o:['lower','bigger','wider'],a:[0],why:'pH càng <b>thấp</b> axit càng mạnh.'},
+   {k:'c',t:`<span class="lbl">3.</span> Alkalis taste ${wr('sour')}.`,o:['sweet','bitter','salty'],a:[1],why:'Kiềm vị <b>đắng · bitter</b>.'},
+   {k:'c',t:`<span class="lbl">4.</span> A neutral solution has a pH of ${wr('0')}.`,o:['1','7','14'],a:[1],why:'Trung tính: pH <b>7</b>.'},
+   {k:'c',t:`<span class="lbl">5.</span> Litmus tells you ${wr('how strong')} an acid is.`,o:['if a solution is acidic or alkaline','the exact pH number','the temperature'],a:[0],why:'Quỳ chỉ cho biết <b>axit hay kiềm</b>, không cho biết mạnh/yếu.'}
+  ]};
+
+/* ================= SECTIONS ================= */
+const SECTIONS=[
+ {id:'p1',tab:'1 · Từ vựng',title:'PHẦN 1 – TỪ VỰNG',en:'Part 1 – Key vocabulary',
+  theory:`<div class="hint">👆 Chạm vào thẻ để lật xem nghĩa. <i>Tap a card to flip it.</i></div><div class="flips">${VOCAB.map(v=>`<div class="flip" onclick="this.classList.toggle('open')"><div class="in"><div class="f"><b>${v[0]}</b><span>${v[1]}</span></div><div class="b"><b>${v[1]}</b>${v[2]}</div></div></div>`).join('')}</div>`,
+  ex:['e1','v2','v3']},
+ {id:'p2',tab:'2 · Axit, kiềm, trung tính',title:'PHẦN 2 – AXIT, KIỀM VÀ TRUNG TÍNH',en:'Acids, alkalis and neutral',
+  theory:`<div class="theory"><h3>Lý thuyết · Theory</h3>
+   ${T('Axit và kiềm là các loại <b>dung dịch</b> (solution) gặp cả trong phòng thí nghiệm lẫn ở nhà.','Acids and alkalis are types of solutions found in the laboratory and at home.')}
+   ${T('Mọi dung dịch trong nước đều thuộc <b>một trong ba loại</b>: axit, kiềm, hoặc trung tính.','All solutions in water are either acidic, alkaline, or neutral.')}
+   ${T('<b>Base</b> là chất <b>phản ứng được với axit</b>. Phần lớn base <b>không tan</b> (insoluble) trong nước.','Bases are substances that react with acids. Most bases are insoluble — they cannot dissolve in water.')}
+   ${T('<b>Alkali</b> là những base <b>TAN được</b> trong nước. Vì vậy: mọi alkali đều là base, nhưng không phải base nào cũng là alkali.','Alkalis are bases that are soluble and can dissolve in water to make a solution.')}
+   ${T('Axit: pH <b>&lt; 7</b> · Trung tính: pH <b>= 7</b> · Kiềm: pH <b>&gt; 7</b>.','Acidic: pH less than 7 · Neutral: pH of 7 · Alkali: pH greater than 7 (basic).')}
+  </div><div class="done-note">✅ Bài tập cũ của phần này em đã làm trên lớp — dưới đây là bài <b>mới</b> để ôn thêm.</div>`,
+  ex:['p2a']},
+ {id:'p3',tab:'3 · Thang pH',title:'PHẦN 3 – THANG pH',en:'The pH scale',
+  theory:`<div class="theory"><h3>Lý thuyết · Theory</h3>
+   ${T('<b>pH</b> là thang dùng để đo độ axit hoặc độ kiềm của một dung dịch, chạy từ <b>0 đến 14</b>.','pH is a scale used to measure the acidity or alkalinity of a solution. The scale runs from 0 – 14.')}
+   ${T('Phía <b>bên trái</b> (0 → 6) là axit; <b>ở giữa</b> (7) là trung tính; phía <b>bên phải</b> (8 → 14) là kiềm.','The left side (0 – 6) is acidic, the middle (7) is neutral and the right side (8 – 14) is alkaline.')}
+  </div><img class="fig" src="img/ph-scale.png" alt="The pH scale with common substances">`,
+  ex:['e2','p3b','e3','e4']},
+ {id:'p4',tab:'4 · Axit',title:'PHẦN 4 – AXIT',en:'Acids',
+  theory:`<div class="theory"><h3>Lý thuyết · Theory</h3>
+   ${T('Axit là dung dịch có pH <b>nhỏ hơn 7</b>. <b>pH càng THẤP thì axit càng MẠNH.</b>','Acids are solutions with a pH less than 7. The lower the pH, the stronger the acid.')}
+   ${T('Axit làm giấy quỳ <b>XANH</b> chuyển thành <b>ĐỎ</b>.','Acids turn blue litmus paper red.')}
+   ${T('Axit mạnh thì <b>ăn mòn</b> (corrosive); axit yếu hơn thì <b>gây kích ứng</b> (irritant). Axit có vị <b>chua</b>.','Strong acids are corrosive and some weaker acids are irritants. Acids taste sour.')}
+   ${T('Axit thường gặp: quả có múi, trà / cà phê, giấm, axit trong ắc quy, sữa, nước ngọt có ga.','Common acids: citrus fruits, tea / coffee, vinegar, battery acid, milk, soda.')}
+  </div>`,ex:['e5','p4b']},
+ {id:'p5',tab:'5 · Kiềm',title:'PHẦN 5 – KIỀM',en:'Alkalis',
+  theory:`<div class="theory"><h3>Lý thuyết · Theory</h3>
+   ${T('Kiềm là dung dịch có pH <b>lớn hơn 7</b>. <b>pH càng CAO thì kiềm càng MẠNH.</b>','Alkalis are solutions with a pH greater than 7. The higher the pH, the stronger the alkali.')}
+   ${T('Kiềm làm giấy quỳ <b>ĐỎ</b> chuyển thành <b>XANH</b> — ngược hẳn với axit.','Alkalis turn red litmus paper blue.')}
+   ${T('Kiềm mạnh thì <b>ăn mòn</b>; kiềm yếu hơn thì <b>gây kích ứng</b>. Kiềm có vị <b>đắng</b>.','Strong alkalis are corrosive and some weaker alkalis are irritants. Alkalis taste bitter.')}
+   ${T('Kiềm thường gặp: kem đánh răng, bột nở, thuốc tẩy, xà phòng, thuốc đau dạ dày.','Common alkalis: toothpaste, baking powder, bleach, soap, indigestion medicine.')}
+  </div>`,ex:['e6','p5b']},
+ {id:'p6',tab:'6 · Chất chỉ thị',title:'PHẦN 6 – CHẤT CHỈ THỊ',en:'pH indicators',
+  theory:`<div class="theory"><h3>Lý thuyết · Theory</h3>
+   ${T('Chất chỉ thị <b>đổi màu</b> tuỳ theo dung dịch là axit hay kiềm. Có <b>hai</b> loại thường dùng.','Indicators change colour depending on whether the solution is acidic or alkaline. There are two common pH indicators.')}
+   ${T('<b>1. Litmus (giấy quỳ)</b> — hoá <b>đỏ</b> trong axit, hoá <b>xanh</b> trong kiềm. Chỉ cho biết axit hay kiềm, <b>KHÔNG cho biết mạnh hay yếu</b>.','Litmus turns red in acidic solutions and blue in alkaline solutions. It tells you if the solution is acidic or alkaline, but not how strong it is.')}
+   ${T('<b>2. Universal indicator (chất chỉ thị vạn năng)</b> — có <b>cả dải màu</b> ứng với từng số pH, nên cho biết axit hoặc kiềm <b>MẠNH đến mức nào</b>.','Universal indicator has a wide range of colours, so it tells you how strong an acid or alkali is.')}
+  </div><img class="fig" src="img/litmus.png" alt="Litmus colour changes">`,
+  ex:['e7','e8','e9','p6b']},
+ {id:'p7',tab:'7 · Phòng thí nghiệm',title:'PHẦN 7 – TRONG PHÒNG THÍ NGHIỆM',en:'In the laboratory',
+  theory:`<div class="theory"><h3>Lý thuyết · Theory</h3>
+   ${T('Nhiều axit và kiềm trong phòng thí nghiệm <b>có hại cho người</b>. <b>Luôn đọc nhãn</b> trước khi dùng.','Many acids and alkalis are used in the laboratory and some are harmful to humans. Always read the label.')}
+   ${T('Axit thường dùng: <b>hydrochloric acid (HCl)</b>, <b>sulfuric acid (H₂SO₄)</b>, <b>nitric acid (HNO₃)</b>.','Common laboratory acids: hydrochloric acid, sulfuric acid and nitric acid.')}
+   ${T('Kiềm thường dùng: <b>sodium hydroxide (NaOH)</b>, <b>potassium hydroxide (KOH)</b>, <b>ammonia (NH₃)</b>.','Common laboratory alkalis: sodium hydroxide, potassium hydroxide and ammonia.')}
+   ${T('Mức độ nguy hiểm — Axit: pH 3–4 <b>irritant</b>, pH 1–2 <b>corrosive</b>. Kiềm: pH 10–12 <b>irritant</b>, pH 13–14 <b>corrosive</b>.','Hazard levels — Acids: pH 3–4 irritant, pH 1–2 corrosive. Alkalis: pH 10–12 irritant, pH 13–14 corrosive.')}
+  </div>`,ex:['e10','p7b']},
+ {id:'p8',tab:'8 · Bắp cải tím',title:'PHẦN 8 – THÍ NGHIỆM BẮP CẢI TÍM',en:'Red cabbage indicator',
+  theory:`<div class="theory"><h3>Dụng cụ và cách làm · Equipment and method</h3>
+   ${T('Dụng cụ: bắp cải tím, cốc thuỷ tinh, cối và chày, phễu, giấy lọc, ống nhỏ giọt, cốc nhựa, các dung dịch bí ẩn.','Equipment: red cabbage, beaker, mortar and pestle, funnel, filter paper, pipette, plastic cups, mystery solutions.')}
+   ${T('Nước bắp cải tím sau khi nghiền chính là <b>chất chỉ thị tự làm</b> — dùng thay cho universal indicator.','The purple cabbage solution is your home-made indicator.')}
+   ${T('<i>Lưu ý: bảng màu của bắp cải tím KHÁC với bảng màu của universal indicator.</i>','Important: the red cabbage colours are different from the universal indicator colours.')}
+  </div><img class="fig" src="img/cabbage.png" alt="Red cabbage indicator colours">`,
+  ex:['e11','p8b']},
+ {id:'p9',tab:'9 · Tổng hợp',title:'PHẦN 9 – BÀI TẬP TỔNG HỢP',en:'Final worksheet',theory:'',ex:['e12','e13','p9b','e14','e15']},
+ {id:'res',tab:'🏆 Kết quả',title:'KẾT QUẢ · RESULTS',en:'Điểm của em',theory:'',ex:[],results:true}
+];
+
+/* marks */
+function marksOf(id){const e=EX[id];
+  if(e.type==='match')return e.terms.length;
+  if(e.type==='order')return e.correct.length;
+  if(e.type==='open')return e.items.length*2;
+  return e.items.reduce((s,it)=>s+(it.k==='c'?1:(it.t.match(/___/g)||[]).length),0);}
+let _c=0;SECTIONS.forEach(s=>s.ex.forEach(id=>EX[id].n=++_c));
+const ALL=SECTIONS.flatMap(s=>s.ex); const TOTAL=ALL.reduce((s,id)=>s+marksOf(id),0);
+document.getElementById('totalMeta').textContent='⭐ Total: '+TOTAL+' points';
+
+/* ================= STATE ================= */
+let cur=null, D=null, curSec='p1';
+const KEY=s=>'aa7_v1_'+s;
+function load(sid){try{const r=localStorage.getItem(KEY(sid));if(r)return JSON.parse(r);}catch(e){} return {ans:{},score:{},done:{}};}
+function save(){try{localStorage.setItem(KEY(cur.id),JSON.stringify(D));localStorage.setItem('aa7_last',cur.id);localStorage.setItem('aa7_sec_'+cur.id,curSec);}catch(e){}}
+const MEM={}; // fallback in-memory per student
+function getData(sid){ if(MEM[sid])return MEM[sid]; MEM[sid]=load(sid); return MEM[sid]; }
+
+/* ================= HELPERS ================= */
+const SUB='₀₁₂₃₄₅₆₇₈₉';
+function norm(s){return (s||'').toString().normalize('NFC').toLowerCase()
+  .replace(/[₀-₉]/g,c=>String(SUB.indexOf(c)))
+  .replace(/[.,!?;:"'“”‘’()]/g,' ').replace(/\s+/g,' ').trim()
+  .replace(/^(a|an|the) /,'');}
+function okBlank(v,acc){const n=norm(v); if(!n)return false;
+  if(acc.any)return acc.any.some(a=>n.includes(norm(a)));
+  return acc.some(a=>{const m=norm(a);return n===m||n.replace(/ /g,'')===m.replace(/ /g,'');});}
+const shuffleSeed=(arr,seed)=>{const a=arr.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const MCOL=['#ED7D31','#2e95b8','#7a3394','#3fa64a','#e02424','#c9a30a','#2e6fb8','#a0522d'];
+
+/* ================= RENDER ================= */
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=SECTIONS.map(s=>{
+    const full=s.ex.length&&s.ex.every(id=>D&&D.done[id]);
+    return `<button class="tab ${s.id===curSec?'on':''} ${full?'full':''}" data-s="${s.id}">${s.ex.length?'<span class="dot"></span>':''}${s.tab}</button>`;}).join('');
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.s));
+  const on=document.querySelector('.tab.on'); if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+}
+function go(id){curSec=id;save();renderTabs();renderSec();window.scrollTo({top:document.querySelector('.hero').offsetHeight-10,behavior:'smooth'});}
+
+function renderSec(){
+  const s=SECTIONS.find(x=>x.id===curSec), i=SECTIONS.indexOf(s);
+  let h=`<div class="sec-head">${s.title}<small>${s.en}</small></div><div class="sec-body">`;
+  if(s.results){h+=resultsHTML();}
+  else{h+=s.theory+s.ex.map(exHTML).join('');}
+  h+=`<div class="navbtns">${i>0?`<button class="btn ghost" data-go="${SECTIONS[i-1].id}">← ${SECTIONS[i-1].tab}</button>`:'<span></span>'}${i<SECTIONS.length-1?`<button class="btn main" data-go="${SECTIONS[i+1].id}">${SECTIONS[i+1].tab} →</button>`:''}</div></div>`;
+  const el=document.getElementById('sec'); el.innerHTML=h;
+  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  s.ex.forEach(id=>{wire(id); if(D.done[id])check(id,true);});
+  if(s.results)wireResults();
+}
+
+function exHTML(id){
+  const e=EX[id];
+  let h=`<div class="ex" id="ex-${id}"><div class="ex-h"><span class="ex-n">Ex ${e.n}</span><div class="ex-t">${e.title}${e.isNew?'<span class="new">MỚI</span>':''}<span class="en">${e.en}</span></div><span class="ex-m">[${marksOf(id)} marks]</span></div><div class="ex-b">`;
+  if(e.pre)h+=e.pre;
+  if(e.note)h+=`<div class="hint">${e.note}</div>`;
+  if(e.type==='match'){
+    h+=`<div class="hint">👆 Chạm 1 từ bên trái, rồi chạm nghĩa phù hợp bên phải. Chạm lại để huỷ.</div><div class="match"><div class="mcol">${e.terms.map((t,i)=>`<button class="mitem term" data-t="${i}"><span class="tag" data-tag></span>${t}</button>`).join('')}</div><div class="mcol">${e.order.map(d=>`<button class="mitem def" data-d="${d}"><span class="tag" data-tag></span><span>${e.defs[d]}</span></button>`).join('')}</div></div>`;
+  }else if(e.type==='order'){
+    const pool=e.things;
+    h+=`<div class="hint">👆 Chạm vào từng chất theo thứ tự; chạm vào ô đã điền để bỏ ra.</div>
+    <div class="slots">${e.correct.map((_,i)=>`<div class="slot" data-slot="${i}"><span class="no">${i+1}</span><span data-sv></span><span class="no" data-ph></span></div>`).join('')}</div>
+    <div class="arrowline"><span class="a">← most acidic · axit mạnh nhất</span><span class="k">kiềm mạnh nhất · most alkaline →</span></div>
+    <div class="chips" style="margin-top:14px">${pool.map(p=>`<button class="chip" data-pool="${p}">${p}</button>`).join('')}</div>`;
+  }else if(e.type==='open'){
+    h+=e.items.map((it,i)=>`<div class="item"><div class="q">${it.t} <b style="color:var(--htext)">[2]</b></div><textarea class="open" data-k="${id}.${i}" placeholder="Write your answer here…"></textarea><div class="fb" data-fb="${i}"></div><div class="model" data-model="${i}"><b>✍️ Model answer · Đáp án mẫu:</b><br>${it.model}</div></div>`).join('');
+  }else{
+    h+=e.items.map((it,i)=>{
+      let q=(it.head||'');
+      if(it.k==='c'){q+=`<div class="item" data-i="${i}"><div class="q">${it.t}</div><div class="chips">${it.o.map((o,j)=>`<button class="chip" data-k="${id}.${i}" data-v="${j}">${o}</button>`).join('')}</div><div class="fb"></div></div>`;}
+      else{let b=0;const t=it.t.replace(/___/g,()=>`<input class="blank ${it.wide?'w':''}" autocomplete="off" autocapitalize="off" spellcheck="false" data-k="${id}.${i}.${b++}">`);
+        q+=`<div class="item" data-i="${i}"><div class="q">${t}</div><div class="fb"></div></div>`;}
+      return q;}).join('');
+  }
+  h+=`<div class="ex-foot"><button class="btn main" data-check>Kiểm tra ✓</button><button class="btn ghost" data-retry style="display:none">↺ Làm lại</button><span class="res" data-res></span><span class="warn" data-warn></span></div></div></div>`;
+  return h;
+}
+
+function wire(id){
+  const e=EX[id], box=document.getElementById('ex-'+id); const A=D.ans;
+  box.querySelectorAll('input.blank').forEach(inp=>{inp.value=A[inp.dataset.k]||'';
+    inp.oninput=()=>{A[inp.dataset.k]=inp.value;save();if(e.bank)bankUpd(box);};
+    inp.onkeydown=ev=>{if(ev.key==='Enter'){const all=[...box.querySelectorAll('input.blank')];const n=all[all.indexOf(inp)+1];if(n)n.focus();else inp.blur();}};});
+  box.querySelectorAll('.chip[data-k]').forEach(c=>{if(String(A[c.dataset.k])===c.dataset.v)c.classList.add('sel');
+    c.onclick=()=>{if(D.done[id])return;A[c.dataset.k]=c.dataset.v;save();box.querySelectorAll(`.chip[data-k="${c.dataset.k}"]`).forEach(x=>x.classList.toggle('sel',x===c));};});
+  box.querySelectorAll('textarea.open').forEach(t=>{t.value=A[t.dataset.k]||'';t.oninput=()=>{A[t.dataset.k]=t.value;save();};});
+  if(e.type==='match')wireMatch(id,box);
+  if(e.type==='order')wireOrder(id,box);
+  if(e.bank)bankUpd(box);
+  box.querySelector('[data-check]').onclick=()=>{
+    const empty=countEmpty(id,box);
+    const w=box.querySelector('[data-warn]');
+    if(empty>0&&!box.dataset.confirm){box.dataset.confirm=1;w.textContent=`Còn ${empty} câu chưa làm · bấm Kiểm tra lần nữa để nộp`;return;}
+    w.textContent='';delete box.dataset.confirm;check(id,false);};
+  box.querySelector('[data-retry]').onclick=()=>{
+    Object.keys(A).forEach(k=>{if(k===id+'.m'||k===id+'.o'||k.startsWith(id+'.'))delete A[k];});
+    delete D.done[id];delete D.score[id];save();updScore();renderTabs();
+    const tmp=document.createElement('div');tmp.innerHTML=exHTML(id);box.replaceWith(tmp.firstChild);wire(id);};
+}
+function bankUpd(box){const vals=[...box.querySelectorAll('input.blank')].map(i=>norm(i.value));
+  box.querySelectorAll('[data-bank] span').forEach(s=>s.classList.toggle('used',vals.includes(s.dataset.w)));}
+function countEmpty(id,box){const e=EX[id],A=D.ans;
+  if(e.type==='match')return e.terms.length-Object.keys(A[id+'.m']||{}).length;
+  if(e.type==='order')return (A[id+'.o']||[]).filter(Boolean).length<e.correct.length?e.correct.length-(A[id+'.o']||[]).filter(Boolean).length:0;
+  let n=0;box.querySelectorAll('input.blank,textarea.open').forEach(i=>{if(!i.value.trim())n++;});
+  e.items.forEach((it,i)=>{if(it.k==='c'&&A[id+'.'+i]===undefined)n++;});return n;}
+
+/* match */
+function wireMatch(id,box){
+  const A=D.ans; A[id+'.m']=A[id+'.m']||{}; let act=null;
+  const paint=()=>{const m=A[id+'.m'];
+    box.querySelectorAll('.term').forEach(b=>{const t=+b.dataset.t, tag=b.querySelector('[data-tag]');
+      b.classList.toggle('act',act===t); if(m[t]!==undefined){tag.style.background=MCOL[t];tag.textContent=t+1;} else {tag.style.background='#e8d9cc';tag.textContent='';}});
+    box.querySelectorAll('.def').forEach(b=>{const d=+b.dataset.d, tag=b.querySelector('[data-tag]');
+      const t=Object.keys(m).find(k=>m[k]===d); if(t!==undefined){tag.style.background=MCOL[t];tag.textContent=+t+1;} else {tag.style.background='#e8d9cc';tag.textContent='';}});};
+  box.querySelectorAll('.term').forEach(b=>b.onclick=()=>{if(D.done[id])return;const t=+b.dataset.t;
+    if(A[id+'.m'][t]!==undefined&&act!==t){delete A[id+'.m'][t];act=t;}else act=(act===t?null:t);save();paint();});
+  box.querySelectorAll('.def').forEach(b=>b.onclick=()=>{if(D.done[id])return;const d=+b.dataset.d,m=A[id+'.m'];
+    const owner=Object.keys(m).find(k=>m[k]===d);
+    if(act===null){if(owner!==undefined){delete m[owner];save();paint();}return;}
+    if(owner!==undefined)delete m[owner]; m[act]=d; act=null; save(); paint();});
+  paint();
+}
+/* order */
+function wireOrder(id,box){
+  const e=EX[id],A=D.ans; A[id+'.o']=A[id+'.o']||Array(e.correct.length).fill(null);
+  const paint=()=>{const o=A[id+'.o'];
+    box.querySelectorAll('.slot').forEach(s=>{const v=o[+s.dataset.slot];s.querySelector('[data-sv]').textContent=v||'';s.classList.toggle('fill',!!v);});
+    box.querySelectorAll('[data-pool]').forEach(c=>{c.style.visibility=o.includes(c.dataset.pool)?'hidden':'visible';});};
+  box.querySelectorAll('[data-pool]').forEach(c=>c.onclick=()=>{if(D.done[id])return;const o=A[id+'.o'];const k=o.indexOf(null);if(k<0)return;o[k]=c.dataset.pool;save();paint();});
+  box.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{if(D.done[id])return;A[id+'.o'][+s.dataset.slot]=null;save();paint();});
+  paint();
+}
+
+/* ================= CHECK ================= */
+function check(id,silent){
+  const e=EX[id], box=document.getElementById('ex-'+id), A=D.ans; let sc=0;
+  if(e.type==='match'){const m=A[id+'.m']||{};
+    box.querySelectorAll('.term').forEach(b=>{const t=+b.dataset.t;const ok=m[t]===t;if(ok)sc++;b.classList.add(ok?'ok':'bad');});
+    const wrong=e.terms.map((t,i)=>m[i]===i?null:`<b>${t}</b> = ${e.defs[i]} <i>(${VOCAB[i][1]})</i>`).filter(Boolean);
+    let fb=box.querySelector('.match').nextElementSibling;
+    if(!fb||!fb.classList.contains('fb')){fb=document.createElement('div');fb.className='fb';box.querySelector('.match').after(fb);}
+    fb.className='fb show '+(wrong.length?'bad':'ok');fb.innerHTML=wrong.length?'<b>Đáp án đúng:</b><br>'+wrong.join('<br>'):'🎉 Tuyệt vời! Nối đúng hết.';
+  }else if(e.type==='order'){const o=A[id+'.o']||[];
+    box.querySelectorAll('.slot').forEach(s=>{const i=+s.dataset.slot,ok=o[i]===e.correct[i];if(ok)sc++;s.classList.add(ok?'ok':'bad');
+      s.querySelector('[data-ph]').textContent=ok?e.ph[o[i]]:'→ '+e.correct[i];});
+    let fb=box.querySelector('.arrowline').nextElementSibling;
+    const f=document.createElement('div');f.className='fb show '+(sc===e.correct.length?'ok':'bad');
+    f.innerHTML=sc===e.correct.length?'🎉 Chính xác! pH tăng dần từ trái sang phải.':'Thứ tự đúng: lemon (2.5) → coffee (5) → water (7) → baking soda (8.5) → soap (10) → drain cleaner (13.5). Nhìn lại hình thang pH ở trên nhé!';
+    box.querySelector('.arrowline').after(f); box.querySelectorAll('[data-pool]').forEach(c=>c.style.display='none');
+  }else if(e.type==='open'){
+    e.items.forEach((it,i)=>{const s=norm(A[id+'.'+i]);let p=0;if(s){it.k.forEach(fn=>{if(fn(s))p++;});}sc+=p;
+      const fb=box.querySelector(`[data-fb="${i}"]`);fb.className='fb show '+(p===2?'ok':'bad');
+      fb.innerHTML=`Tự chấm: <b>${p}/2</b> — so với đáp án mẫu bên dưới; cô Uyên sẽ xem lại câu này.`;
+      box.querySelector(`[data-model="${i}"]`).classList.add('show');});
+    box.querySelectorAll('textarea').forEach(t=>t.readOnly=true);
+  }else{
+    e.items.forEach((it,i)=>{const row=box.querySelector(`.item[data-i="${i}"]`);let allOk=true;
+      if(it.k==='c'){const v=A[id+'.'+i];const ok=v!==undefined&&it.a.includes(+v);if(ok)sc++;else allOk=false;
+        row.querySelectorAll('.chip').forEach(c=>{c.disabled=true;const j=+c.dataset.v;
+          if(it.a.includes(j)&&(ok?String(v)===c.dataset.v:j===it.a[0]))c.classList.add('ok');
+          if(String(v)===c.dataset.v&&!ok)c.classList.add('bad');});
+      }else{row.querySelectorAll('input.blank').forEach((inp,b)=>{const ok=okBlank(inp.value,it.a[b]);if(ok)sc++;else allOk=false;inp.classList.add(ok?'ok':'bad');inp.readOnly=true;});}
+      const fb=row.querySelector('.fb');
+      if(!allOk){fb.className='fb show bad';fb.innerHTML='💡 '+it.why;}});
+  }
+  D.score[id]=sc; D.done[id]=true; save();
+  const mk=marksOf(id);
+  box.querySelector('[data-res]').innerHTML=`${sc===mk?'🌟':sc>=mk*0.7?'👍':'💪'} ${sc} / ${mk}`;
+  box.querySelector('[data-check]').style.display='none';
+  box.querySelector('[data-retry]').style.display='';
+  updScore(); renderTabs();
+  if(!silent&&sc===mk)confetti(40);
+}
+
+/* ================= SCORE / RESULTS ================= */
+function sumScore(d){return ALL.reduce((s,id)=>s+(d.score[id]||0),0);}
+function updScore(){document.getElementById('sScore').textContent=`⭐ ${sumScore(D)} / ${TOTAL}`;}
+function msg(p){return p>=90?'Xuất sắc! Em nắm bài rất chắc 🏆':p>=75?'Rất tốt! Xem lại vài câu sai là hoàn hảo 🎉':p>=50?'Khá ổn! Đọc lại lý thuyết rồi làm lại các bài sai nhé 💪':'Cố lên! Đọc kỹ lại lý thuyết từng phần rồi bấm “Làm lại” nhé 🌱';}
+function stars(p){const n=p>=90?5:p>=75?4:p>=60?3:p>=40?2:1;return '★'.repeat(n)+'☆'.repeat(5-n);}
+function resultsHTML(){
+  const sc=sumScore(D), p=Math.round(sc/TOTAL*100), doneN=ALL.filter(id=>D.done[id]).length;
+  let h=`<div style="text-align:center;margin:6px 0 10px"><div class="avatar" style="width:72px;height:72px;font-size:36px;margin:0 auto 8px;background:${cur.color}">${cur.emoji}</div>
+   <div style="font-weight:800;font-size:22px">${cur.name}</div><div class="big" style="margin-top:8px">${sc}<span style="font-size:22px;color:var(--muted)"> / ${TOTAL}</span></div>
+   <div class="stars" style="color:#f2a20f">${stars(p)}</div><div style="font-weight:600">${msg(p)}</div>
+   <div style="color:var(--muted);font-size:15px">Đã làm ${doneN}/${ALL.length} bài · ${p}%</div></div>`;
+  h+=`<h3 style="color:var(--htext);margin:24px 0 6px">So kè hai bạn · Mỹ Hương vs Gia Hân</h3><div class="duo">${STUDENTS.map(s=>{const d=getData(s.id),v=sumScore(d),pp=Math.round(v/TOTAL*100),n=ALL.filter(id=>d.done[id]).length;
+    return `<div class="p" style="border-color:${s.id===cur.id?s.color:'var(--line)'}"><div style="font-size:28px">${s.emoji}</div><b>${s.name}</b><div style="font-weight:800;font-size:24px;color:${s.color}">${v} / ${TOTAL}</div><div style="font-size:14px;color:var(--muted)">${n}/${ALL.length} bài đã làm</div><div class="prog"><i style="width:${pp}%;background:${s.color}"></i></div></div>`;}).join('')}</div>`;
+  h+=`<table class="rt"><tr><th>Bài</th><th>Nội dung</th><th style="text-align:right">Điểm</th></tr>${ALL.map(id=>{const e=EX[id];const sec=SECTIONS.find(s=>s.ex.includes(id));
+    return `<tr><td><b>Ex ${e.n}</b></td><td><a href="#" data-jump="${sec.id}" style="color:var(--ink)">${e.title}</a></td><td style="text-align:right;font-weight:700">${D.done[id]?D.score[id]+' / '+marksOf(id):'<span style="color:#bbb">— / '+marksOf(id)+'</span>'}</td></tr>`;}).join('')}
+    <tr><td colspan="2" style="font-weight:800">TOTAL</td><td style="text-align:right;font-weight:800;color:var(--bar)">${sc} / ${TOTAL}</td></tr></table>
+    <div style="margin-top:16px;font-size:14px;color:var(--muted)">📸 Chụp màn hình trang này gửi cô Uyên nhé! · Bài làm được lưu trên máy này.</div>
+    <div style="margin-top:12px"><button class="btn ghost" data-reset>Xoá toàn bộ bài làm của ${cur.name}</button> <span class="warn" data-rw></span></div>`;
+  return h;
+}
+function wireResults(){
+  document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=ev=>{ev.preventDefault();go(a.dataset.jump);});
+  const r=document.querySelector('[data-reset]');
+  r.onclick=()=>{if(!r.dataset.c){r.dataset.c=1;document.querySelector('[data-rw]').textContent='Bấm lần nữa để xác nhận xoá';return;}
+    D.ans={};D.score={};D.done={};save();updScore();renderTabs();renderSec();};
+}
+
+/* ================= PICKER ================= */
+function openPick(){
+  document.getElementById('pgrid').innerHTML=STUDENTS.map(s=>{const d=getData(s.id);const n=ALL.filter(id=>d.done[id]).length;
+    return `<button class="pbtn" data-sid="${s.id}"><div class="avatar" style="background:${s.color}">${s.emoji}</div>${s.name}<small>${n?`Đã làm ${n}/${ALL.length} bài · ${sumScore(d)} điểm`:'Chưa bắt đầu'}</small></button>`;}).join('');
+  document.querySelectorAll('.pbtn').forEach(b=>b.onclick=()=>setStudent(b.dataset.sid));
+  document.getElementById('pick').classList.add('show');
+}
+function setStudent(sid){
+  cur=STUDENTS.find(s=>s.id===sid); D=getData(sid);
+  try{curSec=localStorage.getItem('aa7_sec_'+sid)||'p1';}catch(e){curSec='p1';}
+  if(!SECTIONS.find(s=>s.id===curSec))curSec='p1';
+  document.getElementById('pick').classList.remove('show');
+  const av=document.getElementById('sAv');av.textContent=cur.emoji;av.style.background=cur.color;
+  document.getElementById('sName').textContent=cur.name;
+  save(); updScore(); renderTabs(); renderSec();
+}
+document.getElementById('switchBtn').onclick=openPick;
+
+function confetti(n){const c=document.createElement('div');c.className='confetti';
+  for(let i=0;i<n;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=PH[Math.floor(Math.random()*15)];p.style.animationDelay=Math.random()*.6+'s';c.appendChild(p);}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3200);}
+
+/* start */
+openPick();
+</script>
+</body>
+</html>

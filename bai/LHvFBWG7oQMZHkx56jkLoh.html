@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Customs &amp; Traditions · Vocab Check</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sticky toolbar (student picker + exports) over real A4 sheets. Sheets print black & white: a passport-style "experience log" for grade 9 — heavy rules, stamped numbers, no colour. */
+:root{
+  --bg:#ecebe8; --ui:#ffffff; --ui-fg:#1d1d1b; --ui-mute:#6b6b66; --ui-line:#dcdbd6; --accent:#1d1d1b; --accent-fg:#ffffff;
+  --p-bg:#ffffff; --p-ink:#111111; --p-mute:#5a5a5a; --p-line:#bfbfbf; --p-soft:#efefef; --p-softer:#f7f7f7;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#181816;--ui:#232320;--ui-fg:#f1f0ec;--ui-mute:#a8a7a0;--ui-line:#3a3935;--accent:#f1f0ec;--accent-fg:#181816;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#181816;--ui:#232320;--ui-fg:#f1f0ec;--ui-mute:#a8a7a0;--ui-line:#3a3935;--accent:#f1f0ec;--accent-fg:#181816;color-scheme:dark}
+body{background:var(--bg);color:var(--ui-fg);font-family:var(--f-body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ui)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ui);border-bottom:1px solid var(--ui-line);padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.left{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:10px}
+.tab{font:600 14px var(--f-body);border:0;background:transparent;color:var(--ui-mute);padding:8px 14px;border-radius:7px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ui);color:var(--ui-fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pick{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ui-mute)}
+.pick select{font:500 14px var(--f-body);padding:7px 10px;border-radius:8px;border:1px solid var(--ui-line);background:var(--ui);color:var(--ui-fg);max-width:220px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 14px var(--f-body);border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn:focus-visible,.tab:focus-visible,.pick select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.status{font-size:13px;color:var(--ui-mute);min-height:1em;max-width:900px;margin:4px auto 0}
+.wrap{padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
+.sheets{width:794px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.sheets>div{display:flex;flex-direction:column;gap:20px}
+
+/* ---------- PAPER (B&W) ---------- */
+.page{width:794px;height:1123px;background:var(--p-bg);color:var(--p-ink);box-shadow:0 2px 14px rgba(0,0,0,.18);padding:34px 46px 26px;display:flex;flex-direction:column;font-family:var(--f-body);font-size:14.5px;line-height:1.4;position:relative;overflow:hidden}
+.pg-head{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--p-mute);border-bottom:2px solid var(--p-ink);padding-bottom:6px;margin-bottom:10px;letter-spacing:.04em}
+.pg-head b{color:var(--p-ink);font:800 13px var(--f-display);letter-spacing:.01em}
+.pg-body{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:5px}
+.pg-body>*{flex:none}
+.pg-foot{display:flex;justify-content:space-between;font-size:11.5px;color:var(--p-mute);border-top:1px solid var(--p-line);padding-top:6px;margin-top:8px}
+
+.mast{display:grid;grid-template-columns:1fr 190px;border:3px solid var(--p-ink);border-radius:4px}
+.mast .l{padding:14px 18px 12px;border-right:3px solid var(--p-ink)}
+.mast .eb{font:700 11px var(--f-body);letter-spacing:.24em;text-transform:uppercase}
+.mast h1{margin:4px 0 0;font:800 44px/0.95 var(--f-display);letter-spacing:-.01em}
+.mast h1 i{font-style:italic;font-weight:600}
+.mast p{margin:8px 0 0;font-size:13px;color:var(--p-mute);max-width:430px}
+.mast .r{display:grid;grid-template-rows:auto 1fr;background-image:repeating-linear-gradient(135deg,var(--p-soft) 0 6px,#fff 6px 12px)}
+.mast .r .lab{background:var(--p-ink);color:#fff;font:700 10.5px var(--f-body);letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:4px}
+.mast .r .score{display:grid;place-items:center;text-align:center}
+.mast .r .score div{background:#fff;border:2px solid var(--p-ink);border-radius:50%;width:118px;height:118px;display:grid;place-items:center;align-content:center;transform:rotate(-6deg)}
+.mast .r .score b{font:800 30px var(--f-display);line-height:1}
+.mast .r .score small{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.idrow{display:grid;grid-template-columns:2.2fr 1fr 1fr 1.1fr;border:2px solid var(--p-ink);border-top:0}
+.idrow div{padding:6px 12px;border-right:1.5px solid var(--p-ink)}
+.idrow div:last-child{border-right:0}
+.idrow span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.16em;font-weight:700;color:var(--p-mute)}
+.idrow b{font:800 18px var(--f-display)}
+.idrow .blank{display:block;height:22px;border-bottom:1.5px dotted var(--p-ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12.5px;border:1.5px dashed var(--p-ink);border-radius:6px;padding:6px 12px;margin-top:8px}
+.legend b{font-weight:700}
+.legend .tag{border:1.5px solid var(--p-ink);border-radius:4px;padding:0 6px;font:700 12px var(--f-body)}
+
+.sec{display:flex;align-items:stretch;margin-top:12px;border:2.5px solid var(--p-ink)}
+.sec .lt{background:var(--p-ink);color:#fff;font:800 30px var(--f-display);width:54px;display:grid;place-items:center}
+.sec .t{flex:1;padding:6px 14px}
+.sec h2{margin:0;font:800 22px/1.1 var(--f-display)}
+.sec p{margin:2px 0 0;font-size:12.5px;color:var(--p-mute)}
+.sec .sc{border-left:2.5px solid var(--p-ink);padding:6px 14px;display:grid;place-items:center;font:700 15px var(--f-body);white-space:nowrap}
+
+.vh,.vr{display:grid;grid-template-columns:40px 1.15fr 92px 2fr;align-items:center}
+.vh{font:700 10.5px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--p-mute);padding:4px 0 2px;border-bottom:2px solid var(--p-ink)}
+.vh div{padding:0 8px}
+.vr{min-height:35px;border-bottom:1px solid var(--p-line)}
+.vr .no{font:800 17px var(--f-display);text-align:center}
+.vr .w{font:700 17px var(--f-body);padding:0 8px}
+.vr .w small{display:block;font:500 11.5px var(--f-body);color:var(--p-mute)}
+.box{height:26px;margin:0 10px;border:2px solid var(--p-ink);border-radius:4px}
+.ln{height:24px;margin:0 6px;border-bottom:1.5px dotted var(--p-ink)}
+
+.fam{border:2px solid var(--p-ink);margin-top:6px}
+.fam-h{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--p-ink);padding:5px 12px 5px 0}
+.fam-h .n{background:var(--p-ink);color:#fff;font:800 18px var(--f-display);width:40px;align-self:stretch;display:grid;place-items:center;margin:-5px 0}
+.fam-h .root{font:800 21px var(--f-display)}
+.fam-h .pos{border:1.5px solid var(--p-ink);border-radius:4px;padding:0 6px;font:700 12px var(--f-body)}
+.fam-h .vn{font-size:14px}
+.fam-h .cnt{margin-left:auto;font:600 11px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--p-mute);white-space:nowrap}
+.fr{display:grid;grid-template-columns:40px 1.35fr 1.35fr 92px;align-items:center;min-height:34px;border-bottom:1px solid var(--p-line)}
+.fr:last-child{border-bottom:0}
+.fr:nth-child(even){background:var(--p-softer)}
+.fr .ar{text-align:center;font:700 14px var(--f-body)}
+.fr .m{font-size:13.5px;padding:3px 10px 3px 0;line-height:1.3}
+.fr .ln{margin:0 10px 0 0}
+.fr .box{height:24px;margin:0 10px}
+.fh{display:grid;grid-template-columns:40px 1.35fr 1.35fr 92px;font:700 10px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--p-mute);padding:3px 0;border-bottom:1px solid var(--p-ink);background:var(--p-soft)}
+
+.end{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;margin-top:12px}
+.end>div{border:2px solid var(--p-ink);padding:8px 12px}
+.end h3{margin:0 0 4px;font:800 16px var(--f-display)}
+.end table{border-collapse:collapse;font-size:12.5px;width:100%}
+.end td{padding:2px 4px;border-bottom:1px solid var(--p-line)}
+.sig{height:22px;border-bottom:1.5px dotted var(--p-ink);margin-top:8px}
+
+/* key */
+.ak .box,.ak .ln{border:0;height:auto}
+.ans{font:700 15px var(--f-body)}
+.ansp{text-align:center;font:700 13px var(--f-body)}
+.ansp span{border:1.5px solid var(--p-ink);border-radius:4px;padding:0 6px}
+.note{border:2px solid var(--p-ink);padding:8px 14px;font-size:13px;margin-top:8px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+</head><body>
+<div class="bar">
+  <div class="bar-in">
+    <div class="left">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-ws" aria-selected="true">Đề kiểm tra</button>
+        <button class="tab" role="tab" id="tab-ak" aria-selected="false">Đáp án</button>
+      </div>
+      <label class="pick" for="who">Bản của <select id="who"></select></label>
+    </div>
+    <div class="acts">
+      <button class="btn" id="btn-all">PDF cả lớp</button>
+      <button class="btn ghost" id="btn-pdf">PDF bản đang xem</button>
+      <button class="btn ghost" id="btn-img">Ảnh PNG (.zip)</button>
+    </div>
+  </div>
+  <div class="status" id="status" aria-live="polite"></div>
+</div>
+<div class="wrap"><div class="sheets" id="sheets"><div id="ws"></div><div id="ak" class="ak" hidden></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const CLASS=['Nguyễn Mỹ Phụng','Trương Thiên Di','Hoàng Nguyên','Hoàng Kim','Kiến Huy','Đỗ Phương Nhi','Khánh Ngọc','Hải My','Hai Chi','Trâm Anh','Thu Thảo','Ngọc Bửu','Khả Lam','Gia Bảo','Minh Anh','Trường Huy','Đăng Khoa'];
+// Part A — vocabulary table (word-family rows moved to Part B)
+const VOCAB=[['custom','/ˈkʌs.təm/','n','phong tục'],['family reunion','/ˌfæm.əl.i riːˈjuː.ni.ən/','n.p','cuộc sum họp gia đình'],['family bond','/ˌfæm.əl.i ˈbɒnd/','n.p','mối gắn kết gia đình'],['ceremony','/ˈser.ə.mə.ni/','n','nghi lễ, buổi lễ'],['festival','/ˈfes.tɪ.vəl/','n','lễ hội'],['festival-goer','/ˈfes.tɪ.vəl ˌɡəʊ.ər/','n','người tham gia lễ hội'],['Mid-Autumn Festival','/ˌmɪd ˈɔː.təm ˌfes.tɪ.vəl/','n.p','Tết Trung thu'],['lunar calendar','/ˌluː.nər ˈkæl.ən.dər/','n.p','lịch âm'],['flower village','/ˈflaʊ.ər ˌvɪl.ɪdʒ/','n.p','làng hoa'],['ornamental tree','/ˌɔː.nəˈmen.təl ˈtriː/','n.p','cây cảnh'],['kumquat tree','/ˈkʌm.kwɒt ˌtriː/','n.p','cây quất'],['peach blossom','/ˈpiːtʃ ˌblɒs.əm/','n.p','hoa đào'],['bamboo pole','/ˌbæmˈbuː ˈpəʊl/','n.p','cây nêu, cột tre'],['communal house','/ˈkɒm.jə.nəl ˌhaʊs/','n.p','đình làng, nhà sinh hoạt cộng đồng'],['lantern','/ˈlæn.tən/','n','đèn lồng'],['lucky money','/ˌlʌk.i ˈmʌn.i/','n.p','tiền lì xì'],['evil spirit','/ˌiː.vəl ˈspɪr.ɪt/','n.p','tà ma, ác linh'],['pagoda','/pəˈɡəʊ.də/','n','chùa'],['monk','/mʌŋk/','n','nhà sư'],['elder','/ˈel.dər/','n','người lớn tuổi, bậc cao niên'],['ancestor','/ˈæn.ses.tər/','n','tổ tiên'],['Kitchen Gods','/ˈkɪtʃ.ən ɡɒdz/','n.p','Táo quân'],['whale worship','/ˈweɪl ˌwɜː.ʃɪp/','n.p','tục thờ cá voi'],['offering','/ˈɒf.ər.ɪŋ/','n','lễ vật, đồ dâng cúng'],['paper clothes','/ˌpeɪ.pər ˈkləʊðz/','n.p','quần áo giấy'],['carp','/kɑːp/','n','cá chép'],['young green rice','/ˌjʌŋ ɡriːn ˈraɪs/','n.p','cốm'],['sticky rice','/ˌstɪk.i ˈraɪs/','n.p','xôi, gạo nếp'],['steamed chicken','/ˌstiːmd ˈtʃɪk.ɪn/','n.p','gà hấp'],['table manners','/ˈteɪ.bəl ˌmæn.əz/','n.p','phép tắc ăn uống'],['chopsticks','/ˈtʃɒp.stɪks/','n','đũa'],['host family','/ˈhəʊst ˌfæm.əl.i/','n.p','gia đình chủ nhà'],['martial arts','/ˌmɑː.ʃəl ˈɑːts/','n.p','võ thuật'],['acrobatics','/ˌæk.rəˈbæt.ɪks/','n','nghệ thuật nhào lộn, xiếc'],['lion dance','/ˈlaɪ.ən ˌdɑːns/','n.p','múa sư tử'],['shishi-mai','/ˌʃiː.ʃiː ˈmaɪ/','n','múa sư tử truyền thống Nhật Bản'],['Vietnamese unicorn dance','/ˌvjet.nəˈmiːz ˈjuː.nɪ.kɔːn ˌdɑːns/','n.p','múa lân Việt Nam'],['musical instrument','/ˌmjuː.zɪ.kəl ˈɪn.strə.mənt/','n.p','nhạc cụ'],['procession','/prəˈseʃ.ən/','n','đám rước, đoàn rước'],['statue','/ˈstætʃ.uː/','n','tượng'],['boat race','/ˈbəʊt reɪs/','n.p','cuộc đua thuyền'],['rice-cooking contest','/ˈraɪs ˌkʊk.ɪŋ ˈkɒn.test/','n.p','cuộc thi nấu cơm'],['contestant','/kənˈtes.tənt/','n','thí sinh, người dự thi'],['riverside','/ˈrɪv.ə.saɪd/','n','bờ sông'],['atmosphere','/ˈæt.mə.sfɪər/','n','bầu không khí'],['prize','/praɪz/','n','giải thưởng'],['dos and don’ts','/ˌduːz ən ˈdəʊnts/','n.p','những điều nên và không nên làm'],['preserve traditions','/prɪˌzɜːv trəˈdɪʃ.ənz/','collocation','gìn giữ truyền thống'],['observe customs','/əbˌzɜːv ˈkʌs.təmz/','collocation','thực hiện, tuân theo phong tục'],['practise martial arts','/ˌpræk.tɪs ˌmɑː.ʃəl ˈɑːts/','collocation','luyện võ']];
+// Part B — word families: head given; [word, type, meaning]. src: 'vocab' = bảng từ vựng, 'ex26' = Exercise 26
+const FAM=[
+ ['tradition','n','truyền thống',[['traditional','adj','thuộc truyền thống'],['traditionally','adv','theo truyền thống']],'vocab'],
+ ['decorate','v','trang trí',[['decoration','n','đồ trang trí, sự trang trí']],'vocab'],
+ ['luck','n','sự may mắn',[['lucky','adj','may mắn']],'vocab'],
+ ['worship','n','sự thờ cúng',[['worship','v','thờ cúng']],'vocab'],
+ ['respect','n / v','sự tôn trọng; tôn trọng',[['respectful','adj','kính trọng, lễ phép'],['respectfully','adv','một cách kính trọng']],'ex26'],
+ ['prepare','v','chuẩn bị',[['preparation','n','sự chuẩn bị, việc chuẩn bị']],'ex26'],
+ ['offer','v','dâng, mời, đưa',[['offering','n','lễ vật, đồ dâng cúng']],'ex26'],
+ ['excite','v','làm phấn khích',[['excited','adj','hào hứng, phấn khích (cảm xúc của người)'],['exciting','adj','thú vị, gây hào hứng (sự việc, hoạt động)']],'ex26'],
+ ['safe','adj','an toàn',[['unsafe','adj','không an toàn'],['safely','adv','một cách an toàn']],'ex26'],
+ ['contest','n','cuộc thi',[['contestant','n','thí sinh, người dự thi']],'ex26'],
+ ['beauty','n','vẻ đẹp',[['beautiful','adj','đẹp'],['beautifully','adv','một cách đẹp đẽ, đẹp mắt']],'ex26'],
+];
+const A_PTS=VOCAB.length*2, B_ITEMS=FAM.reduce((a,f)=>a+f[3].length,0), B_PTS=B_ITEMS*2, TOTAL=A_PTS+B_PTS;
+
+const B=(html,kn=false)=>({html,kn});
+function masthead(name,key){
+  const b=[];
+  b.push(B(`<div class="mast"><div class="l"><div class="eb">Global Success 8 · Unit 5</div><h1>Customs &amp; <i>Traditions</i><br>Vocab Check</h1><p>${key?'Đáp án: từ, loại từ và nghĩa đúng theo bảng từ vựng Unit 5 và Exercise 26.':'Trả bài toàn bộ bảng từ vựng Part A và các họ từ (word form). Không dùng tài liệu.'}</p></div><div class="r"><div class="lab">${key?'Answer key':'Score'}</div><div class="score"><div><b>${key?TOTAL:'&nbsp;&nbsp;&nbsp;&nbsp;/'+TOTAL}</b><small>${key?'points':'points'}</small></div></div></div></div>`));
+  b.push(B(`<div class="idrow"><div><span>Student</span>${name?`<b>${name}</b>`:'<span class="blank"></span>'}</div><div><span>Class</span><span class="blank"></span></div><div><span>Date</span><span class="blank"></span></div><div><span>Teacher</span><b style="font-size:15px">Phương Uyên</b></div></div>`));
+  b.push(B(`<div class="legend"><b>Loại từ:</b><span><span class="tag">n</span> danh từ</span><span><span class="tag">v</span> động từ</span><span><span class="tag">adj</span> tính từ</span><span><span class="tag">adv</span> trạng từ</span><span><span class="tag">n.p</span> cụm danh từ</span><span><span class="tag">colloc.</span> cụm từ cố định</span><span style="margin-left:auto">Mỗi ô đúng = 1 điểm</span></div>`));
+  return b;
+}
+function sheet(name){
+  const b=masthead(name,false);
+  b.push(B(`<div class="sec"><div class="lt">A</div><div class="t"><h2>Vocabulary</h2><p>Viết loại từ vào ô vuông và nghĩa tiếng Việt lên dòng chấm.</p></div><div class="sc">____ / ${A_PTS}</div></div>`,true));
+  b.push(B(`<div class="vh"><div>No.</div><div>Word</div><div style="text-align:center">Type</div><div>Nghĩa tiếng Việt</div></div>`,true));
+  VOCAB.forEach((v,i)=>b.push(B(`<div class="vr"><div class="no">${i+1}</div><div class="w">${v[0]}<small>${v[1]}</small></div><div class="box"></div><div class="ln"></div></div>`)));
+  b.push(B(`<div class="sec"><div class="lt">B</div><div class="t"><h2>Word Form</h2><p>Từ đầu tiên đã cho sẵn. Đọc nghĩa, viết từ cùng họ bằng tiếng Anh và loại từ của nó.</p></div><div class="sc">____ / ${B_PTS}</div></div>`,true));
+  FAM.forEach((f,i)=>b.push(B(`<div class="fam"><div class="fam-h"><span class="n">${i+1}</span><span class="root">${f[0]}</span><span class="pos">${f[1]}</span><span class="vn">${f[2]}</span><span class="cnt">${f[4]==='ex26'?'Exercise 26 · ':''}${f[3].length} từ cần viết</span></div><div class="fh"><div></div><div>Nghĩa</div><div>English word</div><div style="text-align:center">Type</div></div>${f[3].map(k=>`<div class="fr"><div class="ar">→</div><div class="m">${k[2]}</div><div class="ln"></div><div class="box"></div></div>`).join('')}</div>`)));
+  b.push(B(`<div class="end"><div><h3>Kết quả</h3><table><tr><td>Part A · Vocabulary</td><td style="text-align:right">____ / ${A_PTS}</td></tr><tr><td>Part B · Word Form</td><td style="text-align:right">____ / ${B_PTS}</td></tr><tr><td><b>Tổng</b></td><td style="text-align:right"><b>____ / ${TOTAL}</b></td></tr></table></div><div><h3>Teacher’s comment</h3><div class="sig"></div><div class="sig"></div></div></div>`));
+  return b;
+}
+function key(){
+  const b=masthead('',true);
+  b.push(B(`<div class="note"><b>Cách chấm:</b> Part A mỗi từ 2 điểm (loại từ 1, nghĩa 1; chấp nhận nghĩa tương đương). Part B mỗi dòng 2 điểm (đúng chính tả từ 1, loại từ 1). Part B gồm 4 họ từ trong bảng từ vựng và 7 họ từ lấy từ Exercise 26. <b>worship</b> vừa là danh từ vừa là động từ, cùng cách viết.</div>`));
+  b.push(B(`<div class="sec"><div class="lt">A</div><div class="t"><h2>Vocabulary</h2><p>Bảng từ vựng Part A (các dòng họ từ chuyển sang Part B).</p></div><div class="sc">${A_PTS} điểm</div></div>`,true));
+  b.push(B(`<div class="vh"><div>No.</div><div>Word</div><div style="text-align:center">Type</div><div>Nghĩa tiếng Việt</div></div>`,true));
+  VOCAB.forEach((v,i)=>b.push(B(`<div class="vr"><div class="no">${i+1}</div><div class="w">${v[0]}<small>${v[1]}</small></div><div class="ansp"><span>${v[2]==='collocation'?'colloc.':v[2]}</span></div><div class="ans" style="padding:0 6px">${v[3]}</div></div>`)));
+  b.push(B(`<div class="sec"><div class="lt">B</div><div class="t"><h2>Word Form</h2><p>${B_ITEMS} từ cần viết · 4 họ từ trong bảng từ vựng + 7 họ từ từ Exercise 26.</p></div><div class="sc">${B_PTS} điểm</div></div>`,true));
+  FAM.forEach((f,i)=>b.push(B(`<div class="fam"><div class="fam-h"><span class="n">${i+1}</span><span class="root">${f[0]}</span><span class="pos">${f[1]}</span><span class="vn">${f[2]}</span></div><div class="fh"><div></div><div>Nghĩa</div><div>English word</div><div style="text-align:center">Type</div></div>${f[3].map(k=>`<div class="fr"><div class="ar">→</div><div class="m">${k[2]}</div><div class="ans">${k[0]}</div><div class="ansp"><span>${k[1]}</span></div></div>`).join('')}</div>`)));
+  return b;
+}
+
+/* ================= PAGINATION ================= */
+function newPage(host,first,label){
+  const p=document.createElement('div');p.className='page';
+  p.innerHTML=`${first?'':`<div class="pg-head"><b>Customs &amp; Traditions · Vocab Check</b><span>${label}</span></div>`}<div class="pg-body"></div><div class="pg-foot"><span>Giáo viên Phương Uyên · Tiếng Anh 8 · Global Success Unit 5</span><span class="pn"></span></div>`;
+  host.appendChild(p);return p.querySelector('.pg-body');
+}
+function paginate(host,blocks,label){
+  host.innerHTML='';
+  let body=newPage(host,true,label);
+  const over=()=>body.scrollHeight>body.clientHeight+1;
+  for(const bl of blocks){
+    const t=document.createElement('template');t.innerHTML=bl.html.trim();const el=t.content.firstElementChild;el.dataset.kn=bl.kn?'1':'';
+    body.appendChild(el);
+    if(over()&&body.children.length>1){
+      el.remove();const carry=[];
+      while(body.lastElementChild&&body.lastElementChild.dataset.kn==='1'&&body.children.length>1){carry.unshift(body.lastElementChild);body.lastElementChild.remove();}
+      body=newPage(host,false,label);carry.forEach(c=>body.appendChild(c));body.appendChild(el);
+    }
+  }
+  const pages=host.querySelectorAll('.page');
+  pages.forEach((p,i)=>p.querySelector('.pn').textContent=`Trang ${i+1} / ${pages.length}`);
+}
+
+/* ================= VIEW ================= */
+const sheets=document.getElementById('sheets'),ws=document.getElementById('ws'),ak=document.getElementById('ak'),statusEl=document.getElementById('status'),who=document.getElementById('who');
+who.innerHTML=`<option value="">Bản trống (không tên)</option>`+CLASS.map((n,i)=>`<option value="${i}">${i+1}. ${n}</option>`).join('');
+let view='ws';
+const curName=()=>who.value===''?'':CLASS[+who.value];
+function fit(){const avail=Math.min(document.documentElement.clientWidth-32,900);sheets.style.zoom=Math.min(1,avail/794);}
+function renderWs(name){const z=sheets.style.zoom;sheets.style.zoom=1;const h=ws.hidden;ws.hidden=false;paginate(ws,sheet(name),name||'Bản trống');ws.hidden=h;sheets.style.zoom=z;}
+function setView(v){view=v;ws.hidden=v!=='ws';ak.hidden=v!=='ak';
+  document.getElementById('tab-ws').setAttribute('aria-selected',v==='ws');document.getElementById('tab-ak').setAttribute('aria-selected',v==='ak');
+  who.disabled=v!=='ws';try{localStorage.setItem('g8u5view',v)}catch(e){}statusEl.textContent='';}
+document.getElementById('tab-ws').onclick=()=>setView('ws');
+document.getElementById('tab-ak').onclick=()=>setView('ak');
+who.onchange=()=>{renderWs(curName());try{localStorage.setItem('g8u5who',who.value)}catch(e){}};
+window.addEventListener('resize',fit);
+function build(){
+  sheets.style.zoom=1;ak.hidden=false;ws.hidden=false;
+  try{const w=localStorage.getItem('g8u5who');if(w!==null)who.value=w;}catch(e){}
+  if(who.selectedIndex<0)who.value='0';
+  paginate(ws,sheet(curName()),curName()||'Bản trống');paginate(ak,key(),'Đáp án');
+  let v='ws';try{v=localStorage.getItem('g8u5view')||'ws'}catch(e){}
+  setView(v);fit();
+}
+who.value='0';build();
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(build);
+
+/* ================= EXPORT ================= */
+let dl=null;
+(async()=>{try{dl=window.claude?.use?await window.claude.use('downloads'):null}catch(e){dl=null}})();
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^A-Za-z0-9]+/g,'');
+async function shoot(host,scale,label){
+  const pages=[...host.querySelectorAll('.page')];const out=[];
+  for(let i=0;i<pages.length;i++){statusEl.textContent=`${label}trang ${i+1} / ${pages.length}…`;
+    out.push(await html2canvas(pages[i],{scale,backgroundColor:'#ffffff',scrollX:-window.scrollX,scrollY:-window.scrollY,logging:false}));}
+  return out;
+}
+async function withFlat(fn){const z=sheets.style.zoom;sheets.style.zoom=1;const y=window.scrollY;try{return await fn();}finally{sheets.style.zoom=z;window.scrollTo(0,y);}}
+async function save(filename,data){
+  if(!dl){statusEl.textContent='Không tải được file ở chế độ xem này. Hãy mở trang trên claude.ai rồi bấm lại.';return;}
+  try{await dl.save({filename,data});statusEl.textContent='Đã tải xong: '+filename;}
+  catch(e){statusEl.textContent=e&&e.code==='declined'?'Đã huỷ tải file.':'Không tải được file ('+(e&&e.code||'lỗi')+'). Vui lòng thử lại.';}
+}
+const btns=['btn-all','btn-pdf','btn-img'].map(id=>document.getElementById(id));
+function busy(on){btns.forEach(b=>b.disabled=on);who.disabled=on||view!=='ws';}
+const ready=()=>{if(!window.html2canvas||!window.jspdf||!window.JSZip){statusEl.textContent='Thư viện xuất file chưa tải xong, đợi vài giây rồi bấm lại.';return false;}return true;};
+const curFile=()=>view==='ak'?'G8_Unit5_VocabCheck_DapAn':'G8_Unit5_VocabCheck_'+(curName()?slug(curName()):'BanTrong');
+function addPages(pdf,cs,first){cs.forEach((c,i)=>{if(!(first&&i===0))pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',0,0,210,297);});}
+document.getElementById('btn-pdf').onclick=async()=>{
+  if(!ready())return;busy(true);
+  try{const cs=await withFlat(()=>shoot(view==='ws'?ws:ak,2,'Đang dựng '));const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});addPages(pdf,cs,true);
+    statusEl.textContent='Đang tạo PDF…';await save(curFile()+'.pdf',pdf.output('blob'));}
+  catch(e){statusEl.textContent='Có lỗi khi tạo PDF. Vui lòng thử lại.';}finally{busy(false);}
+};
+document.getElementById('btn-all').onclick=async()=>{
+  if(!ready())return;busy(true);const keep=who.value;const prevView=view;
+  try{setView('ws');const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+    await withFlat(async()=>{for(let s=0;s<CLASS.length;s++){paginate(ws,sheet(CLASS[s]),CLASS[s]);
+      const cs=await shoot(ws,1.6,`Bản ${s+1}/${CLASS.length} (${CLASS[s]}) · `);addPages(pdf,cs,s===0);}});
+    statusEl.textContent='Đang tạo PDF cả lớp…';await save('G8_Unit5_VocabCheck_CaLop.pdf',pdf.output('blob'));}
+  catch(e){statusEl.textContent='Có lỗi khi tạo PDF cả lớp. Vui lòng thử lại.';}
+  finally{who.value=keep;renderWs(curName());setView(prevView);busy(false);}
+};
+document.getElementById('btn-img').onclick=async()=>{
+  if(!ready())return;busy(true);
+  try{const cs=await withFlat(()=>shoot(view==='ws'?ws:ak,2,'Đang dựng '));const zip=new JSZip();
+    for(let i=0;i<cs.length;i++){const blob=await new Promise(r=>cs[i].toBlob(r,'image/png'));zip.file(`${curFile()}_trang${i+1}.png`,blob);}
+    statusEl.textContent='Đang nén ảnh…';await save(curFile()+'_PNG.zip',await zip.generateAsync({type:'blob'}));}
+  catch(e){statusEl.textContent='Có lỗi khi tạo ảnh. Vui lòng thử lại.';}finally{busy(false);}
+};
+</script>
+
+</body></html>

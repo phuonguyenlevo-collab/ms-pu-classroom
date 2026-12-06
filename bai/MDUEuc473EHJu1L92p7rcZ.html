@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh Quân · Thi thử Học kì 1 Tiếng Anh 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF6EC;--or:#EE7E2E;--or2:#BF521A;--cream:#FDE3CB;--ink:#35261B;--mut:#80634F;--ok:#1F9650;--okL:#DDF5E5;--bad:#D63B3B;--badL:#FDE3E3;--gold:#FFC531}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:20px}
+body{background:radial-gradient(circle at 0 0,#FFE2C4 0,transparent 40%),radial-gradient(circle at 100% 40%,#FFE9D3 0,transparent 35%),var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-weight:700;min-height:100vh;line-height:1.45}
+h1,h2,h3,.baloo{font-family:'Baloo 2','Nunito',sans-serif;line-height:1.2}
+button,input{font-family:inherit;font-size:1rem;color:inherit}
+button{cursor:pointer;border:none;background:none;font-weight:800}
+.wrap{max-width:1000px;margin:0 auto;padding:14px 14px 90px}
+.top{position:sticky;top:0;z-index:20;background:#FFF6ECf2;border-bottom:3px solid var(--cream)}
+.top .in{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 14px}
+.chip{background:#fff;border:2px solid var(--cream);border-radius:99px;padding:4px 13px;font-size:.85rem;font-weight:900;white-space:nowrap}
+.chip.warn{background:#FFF0C2;border-color:var(--gold)}
+.chip.over{background:var(--bad);border-color:var(--bad);color:#fff;animation:pulse 1s infinite}
+.sp{flex:1}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.btn{background:var(--or);color:#fff;border-radius:18px;padding:11px 24px;box-shadow:0 5px 0 var(--or2);font-size:1.05rem}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--or2)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.alt{background:#fff;color:var(--or2);border:2px solid var(--cream);box-shadow:0 5px 0 var(--cream)}
+.hero{background:linear-gradient(135deg,#F28A35,#BF521A);color:#fff;border-radius:28px;padding:22px 26px;box-shadow:0 8px 0 #9C3F10}
+.hero h1{font-size:1.9rem}
+.card{background:#fff;border:3px solid var(--cream);border-radius:26px;padding:20px;margin-top:16px;box-shadow:0 6px 0 var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.test{text-align:center}
+.test .big{font-size:3rem}
+ul{padding-left:24px}
+.hl{background:#FFE9A8;border-radius:6px;padding:0 5px}
+.prog{height:14px;background:var(--cream);border-radius:99px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--or));transition:width .4s}
+.sec{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.sec h2{font-size:1.35rem;color:var(--or2)}
+.instr{color:var(--mut);font-size:.92rem}
+.qn{display:inline-block;background:var(--or);color:#fff;border-radius:12px;padding:1px 12px;font-size:.85rem;margin-right:8px}
+.stem{font-size:1.4rem;font-weight:800;margin:6px 0 14px;line-height:1.7}
+.w{cursor:pointer;border-bottom:2px dotted #E9A66D;border-radius:4px}
+.w:hover{background:#FFEBD2}
+.opts{display:grid;gap:12px}
+.opts.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.opt{display:flex;gap:8px;align-items:stretch}
+.opt .a{flex:1;text-align:left;background:#fff;border:3px solid var(--cream);border-radius:18px;padding:12px 16px;font-size:1.2rem;box-shadow:0 4px 0 var(--cream)}
+.opt .a b{color:var(--or);margin-right:10px}
+.peek{background:#FFF1E2;border:2px solid var(--cream);border-radius:14px;min-width:52px;font-size:1.1rem}
+.a.sel{border-color:var(--or);background:#FFF1E2}
+.a.good{border-color:var(--ok)!important;background:var(--okL)!important}
+.a.no{border-color:var(--bad)!important;background:var(--badL)!important;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+u{text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:var(--or)}
+.part{border-bottom:4px solid var(--or);padding:0 2px;white-space:nowrap}
+.part sub{font-size:.65rem;color:var(--or2);font-weight:900;margin-left:2px}
+input.t{width:100%;border:3px solid var(--cream);border-radius:16px;padding:12px 16px;font-size:1.25rem;background:#fff;outline:none}
+input.t:focus{border-color:var(--or)}
+input.t.good{border-color:var(--ok);background:var(--okL)}
+input.t.no{border-color:var(--bad);background:var(--badL)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tile{background:#fff;border:3px solid var(--cream);border-radius:14px;padding:8px 16px;font-size:1.15rem;box-shadow:0 4px 0 var(--cream)}
+.tile:disabled{opacity:.25}
+.line{min-height:66px;border-bottom:4px dashed var(--or);padding:8px 0;margin-bottom:14px}
+.lockbar{display:flex;gap:10px;align-items:center;background:#FFF0C2;border-radius:14px;padding:8px 14px;margin-bottom:12px;font-size:.95rem}
+.ring{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:#fff;font-weight:900;flex:none}
+.locked .ans{opacity:.45;filter:grayscale(.6)}
+.fb{margin-top:16px;border-radius:18px;padding:14px 18px;display:flex;gap:12px}
+.fb.good{background:var(--okL)}.fb.no{background:var(--badL)}
+.fb .fox{font-size:2.4rem}
+.passage p{font-size:1.3rem;line-height:1.95;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:.8rem;margin-bottom:14px}
+td,th{border:2px solid var(--cream);padding:6px;text-align:left;vertical-align:top}
+th{background:#FFF1E2}
+td.now{background:#FFE9A8}
+.audio{background:#FFF1E2;border-radius:18px;padding:12px 14px;margin-top:10px;font-size:.85rem}
+audio{width:100%;margin-top:8px}
+.modal{position:fixed;inset:0;background:#3a2412aa;z-index:50;display:grid;place-items:center;padding:16px}
+.modal .card{max-width:520px;width:100%;margin:0;text-align:center;max-height:90vh;overflow:auto}
+.word{font-size:2.1rem;color:var(--or2)}
+.mean{font-size:1.6rem;margin:6px 0 10px}
+.dots span{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--cream);margin:0 4px}
+.dots span.on{background:var(--bad)}
+.copy{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:10px}
+.copy label{display:flex;gap:6px;align-items:center;font-size:.8rem;color:var(--mut)}
+.copy input{padding:6px 10px;font-size:1rem;border-radius:10px}
+.score{font-size:4rem;color:var(--or2);text-align:center}
+.wrongrow{border-bottom:2px solid var(--cream);padding:8px 0;font-size:.9rem}
+.confetti{position:fixed;top:-20px;font-size:26px;z-index:60;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(400deg)}}
+[hidden]{display:none!important}
+@media(max-width:600px){html{font-size:17px}.opts.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+ <button class="chip" id="bHome">🏠 Nhà</button>
+ <span class="chip" id="cTime" hidden></span>
+ <span class="chip" id="cStar">⭐ 0</span>
+ <button class="chip" id="bWords">📒 Từ phải chép: <span id="nPen">0</span></button>
+ <span class="sp"></span>
+ <button class="chip" id="bMinus">A−</button><button class="chip" id="bPlus">A+</button><button class="chip" id="bSound">🔔</button>
+</div></div>
+<div class="wrap" id="app"></div>
+<div id="modals"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const TESTS=[[{"name": "Phát âm", "icon": "🔊", "instr": "Chọn từ có phần gạch chân phát âm KHÁC các từ còn lại.", "qs": [{"t": "mc", "n": 1, "q": "", "o": ["tabl[es]", "wash[es]", "chang[es]", "torch[es]"], "a": 0, "ex": "tables đọc đuôi /z/; washes, changes, torches đọc đuôi /ɪz/ (sau âm /ʃ/, /dʒ/, /tʃ/)."}, {"t": "mc", "n": 2, "q": "", "o": ["w[ea]ther", "sp[ea]k", "b[ea]ch", "[ea]sy"], "a": 0, "ex": "weather /ˈweðə/ đọc /e/; speak, beach, easy đọc /iː/."}]}, {"name": "Trọng âm", "icon": "🥁", "instr": "Chọn từ có trọng âm KHÁC các từ còn lại.", "qs": [{"t": "mc", "n": 3, "q": "", "o": ["plaster", "pagoda", "neighbour", "mountain"], "a": 1, "ex": "pagoda /pəˈɡəʊdə/ nhấn âm 2; ba từ còn lại nhấn âm 1."}, {"t": "mc", "n": 4, "q": "", "o": ["confident", "curious", "excited", "active"], "a": 2, "ex": "excited /ɪkˈsaɪtɪd/ nhấn âm 2; ba từ còn lại nhấn âm 1."}]}, {"name": "Từ vựng – Ngữ pháp", "icon": "🧠", "instr": "Chọn đáp án đúng nhất.", "qs": [{"t": "mc", "n": 5, "q": "He always _____ books after dinner.", "o": ["reads", "read", "is reading", "will read"], "a": 0, "ex": "Có “always” → hiện tại đơn. Chủ ngữ He → động từ thêm s: reads."}, {"t": "mc", "n": 6, "q": "My older brother is very _____. He can play football, table tennis and volleyball very well.", "o": ["sporty", "shy", "lazy", "kind"], "a": 0, "ex": "Chơi giỏi nhiều môn thể thao → sporty (yêu thể thao). shy: nhút nhát; lazy: lười; kind: tốt bụng."}, {"t": "mc", "n": 7, "q": "My new school is _____ than my old school.", "o": ["more convenient", "the convenient", "convenient", "the most convenient"], "a": 0, "ex": "Có “than” → so sánh hơn. Tính từ dài: more + convenient."}, {"t": "mc", "n": 8, "q": "These streets aren’t wide. They are _____.", "o": ["big", "happy", "expensive", "narrow"], "a": 3, "ex": "Không rộng (wide) → hẹp (narrow)."}, {"t": "mc", "n": 9, "q": "We shouldn’t _____ fireworks.", "o": ["burn", "decorate", "eat", "gather"], "a": 0, "ex": "burn fireworks: đốt pháo. shouldn’t + động từ nguyên mẫu."}, {"t": "mc", "n": 10, "q": "He must _____ harder.", "o": ["studying", "studies", "to study", "study"], "a": 3, "ex": "must + động từ nguyên mẫu (không to, không s, không ing)."}]}, {"name": "Tìm và sửa lỗi sai", "icon": "🔧", "instr": "Bước 1: chọn phần SAI. Bước 2: gõ từ đúng để thay vào.", "qs": [{"t": "err", "n": 11, "s": "Vy [is] really excited [with] [her] first day [at] school.", "a": 1, "wrong": "with", "fix": ["about"], "ex": "be excited about something: hào hứng về điều gì → with sửa thành about."}, {"t": "err", "n": 12, "s": "There [are] a living room, three [bedrooms], a bathroom [and] two toilets [in] my house.", "a": 0, "wrong": "are", "fix": ["is"], "ex": "Danh từ ngay sau là số ít (a living room) → There is."}, {"t": "err", "n": 13, "s": "Tom [is] [a] talkative student. He [never] talks [in] class.", "a": 2, "wrong": "never", "fix": ["often", "always", "usually"], "ex": "talkative = nói nhiều → never (không bao giờ) sai nghĩa, sửa thành often (hoặc always, usually)."}, {"t": "err", "n": 14, "s": "I’m going [to] Hoan Kiem [Lake] [watching] fireworks [tonight].", "a": 2, "wrong": "watching", "fix": ["to watch"], "ex": "Chỉ mục đích (đi để làm gì) → to + động từ: to watch."}, {"t": "err", "n": 15, "s": "There [are] many good [restaurant] [and] amusement parks [in] our neighbourhood.", "a": 1, "wrong": "restaurant", "fix": ["restaurants"], "ex": "many + danh từ đếm được số nhiều → restaurants."}]}, {"name": "Nghe 1: Mai và Kevin", "icon": "🎧", "audio": "L1", "instr": "Nghe đoạn hội thoại rồi chọn đáp án đúng.", "qs": [{"t": "mc", "n": 16, "q": "What do Mai and Kevin talk about?", "o": ["Their favourite teachers", "Their favourite subjects", "Subjects they have at school"], "a": 1, "ex": "Hai bạn nói về môn học yêu thích."}, {"t": "mc", "n": 17, "q": "What subject does Mai have on Wednesday afternoon?", "o": ["English", "Maths", "Music"], "a": 2, "ex": "Chiều thứ Tư Mai có môn Âm nhạc (Music)."}, {"t": "mc", "n": 18, "q": "Why doesn’t Kevin like history?", "o": ["It’s boring.", "It’s on Wednesday.", "It’s difficult."], "a": 2, "ex": "Kevin thấy môn Sử khó (difficult)."}, {"t": "mc", "n": 19, "q": "Why does Kevin like science?", "o": ["It’s easier than history.", "It gives him knowledge about the world.", "The teacher is nice to him."], "a": 1, "ex": "Môn Khoa học cho bạn ấy kiến thức về thế giới."}, {"t": "mc", "n": 20, "q": "What does Kevin like most about Ms. Robinson?", "o": ["She is creative.", "She is humorous.", "She doesn’t give much homework."], "a": 2, "ex": "Điều Kevin thích nhất: cô không giao nhiều bài tập về nhà."}]}, {"name": "Nghe 2: Ngày Tết", "icon": "🧧", "audio": "L2", "instr": "Nghe và nối mỗi bạn với việc bạn ấy làm dịp Tết. Có 1 việc bị thừa.", "qs": [{"t": "mc", "n": 21, "q": "Nam", "o": ["buy and arrange flowers", "make banh chung", "clean the house and furniture", "go to visit grandparents", "visit relatives in the South", "buy sweets and cookies"], "a": 1, "ex": "Nam: gói bánh chưng."}, {"t": "mc", "n": 22, "q": "Trang", "o": ["buy and arrange flowers", "make banh chung", "clean the house and furniture", "go to visit grandparents", "visit relatives in the South", "buy sweets and cookies"], "a": 0, "ex": "Trang: mua và cắm hoa."}, {"t": "mc", "n": 23, "q": "Toan", "o": ["buy and arrange flowers", "make banh chung", "clean the house and furniture", "go to visit grandparents", "visit relatives in the South", "buy sweets and cookies"], "a": 3, "ex": "Toan: đi thăm ông bà."}, {"t": "mc", "n": 24, "q": "Hoa", "o": ["buy and arrange flowers", "make banh chung", "clean the house and furniture", "go to visit grandparents", "visit relatives in the South", "buy sweets and cookies"], "a": 5, "ex": "Hoa: mua kẹo và bánh quy."}, {"t": "mc", "n": 25, "q": "Minh", "o": ["buy and arrange flowers", "make banh chung", "clean the house and furniture", "go to visit grandparents", "visit relatives in the South", "buy sweets and cookies"], "a": 2, "ex": "Minh: lau dọn nhà cửa và đồ đạc."}]}, {"name": "Đọc 1: York City", "icon": "🏰", "instr": "Đọc kỹ bài ở màn hình 1, rồi trả lời ở màn hình 2.", "passage": {"title": "York City", "text": ["York is a small ancient city in the north of England. It is located on the river Ouse. The city has many historic attractions such as York Minster – a very large cathedral, Castle Museum, York Art Gallery and many churches.", "The old small streets in the centre of York are very small and attractive. These streets are only for walking. But it is very convenient to go to other cities from York by train. York is a very clean city. The air is fresh and the climate is so fantastic in summer months. It is an ideal place for visitors to come."]}, "qs": [{"t": "mc", "n": 26, "q": "What is the passage about?", "o": ["York City", "The history of York", "The attractions of York"], "a": 0, "ex": "Cả bài giới thiệu chung về thành phố York (vị trí, điểm tham quan, đường phố, khí hậu)."}, {"t": "mc", "n": 27, "q": "Where is York City?", "o": ["Near the river Ouse", "In the north of England", "Near Lead City"], "a": 1, "ex": "Câu đầu: “…a small ancient city in the north of England.”"}, {"t": "mc", "n": 28, "q": "York Minster is _____.", "o": ["a very large cathedral", "a castle", "an art gallery"], "a": 0, "ex": "“York Minster – a very large cathedral” = nhà thờ lớn."}, {"t": "mc", "n": 29, "q": "Why do people walk in the centre of York?", "o": ["The streets are very attractive.", "The city does not allow.", "The streets are very small."], "a": 2, "ex": "Đường ở trung tâm rất nhỏ và chỉ dành cho đi bộ."}, {"t": "mc", "n": 30, "q": "How can people get to other cities?", "o": ["By walking", "By air plane", "By train"], "a": 2, "ex": "“…convenient to go to other cities from York by train.”"}]}, {"name": "Đọc 2: Friendly Camp", "icon": "🏕️", "instr": "Đọc kỹ bài ở màn hình 1, rồi điền MỘT từ vào mỗi chỗ trống ở màn hình 2.", "passage": {"title": "Friends at Friendly Camp", "text": ["These are my friends at Friendly Camp. Sony is in the first picture. Doesn’t he look cool? He loves sports. I played basketball with him at the camp. He is a really good (31) _____. Sony is American. He (32) _____ in Minnesota with his mother.", "In the second picture is Betty. She (33) _____ long wavy hair. Betty is my best friend and we go to the same school. We went to Friendly Camp together. I like her a lot because she (34) _____ really funny and she helps me with my homework. She has many friends. Her best friend is Jenny, but I am her (35) _____ friend, too."]}, "qs": [{"t": "fill", "n": 31, "q": "I played basketball with him at the camp. He is a really good _____.", "acc": ["player", "basketball player"], "ex": "Sau “a really good” cần danh từ chỉ người: player.", "pre": "", "hint": "1 danh từ chỉ người"}, {"t": "fill", "n": 32, "q": "Sony is American. He _____ in Minnesota with his mother.", "acc": ["lives"], "ex": "He + động từ thêm s: lives.", "pre": "", "hint": "1 động từ"}, {"t": "fill", "n": 33, "q": "In the second picture is Betty. She _____ long wavy hair.", "acc": ["has"], "ex": "She + have → has.", "pre": "", "hint": "1 động từ"}, {"t": "fill", "n": 34, "q": "I like her a lot because she _____ really funny.", "acc": ["is"], "ex": "Trước tính từ funny cần động từ to be: she is.", "pre": "", "hint": "1 động từ"}, {"t": "fill", "n": 35, "q": "Her best friend is Jenny, but I am her _____ friend, too.", "acc": ["best", "good", "close"], "ex": "her best friend: bạn thân nhất (good, close cũng hợp nghĩa).", "pre": "", "hint": "1 tính từ"}]}, {"name": "Viết lại câu", "icon": "✍️", "instr": "Viết tiếp để câu mới có nghĩa giống câu gốc.", "qs": [{"t": "fill", "n": 36, "q": "It is not good to stay up late to play computer games.", "acc": ["stay up late to play computer games"], "ex": "It is not good to V = You shouldn’t + V.", "pre": "You shouldn’t"}, {"t": "fill", "n": 37, "q": "The motorbike is in front of the bus.", "acc": ["is behind the motorbike"], "ex": "in front of (phía trước) ↔ behind (phía sau).", "pre": "The bus"}, {"t": "fill", "n": 38, "q": "Tom’s typing isn’t as good as Jack’s.", "acc": ["is better than tom's", "is better than tom's typing"], "ex": "Không tốt bằng → bên kia tốt hơn: good → better than.", "pre": "Jack’s typing"}, {"t": "fill", "n": 39, "q": "My house doesn’t have any flowers.", "acc": ["aren't any flowers in my house", "are no flowers in my house", "are not any flowers in my house"], "ex": "There aren’t any + danh từ số nhiều + in + nơi chốn.", "pre": "There"}, {"t": "fill", "n": 40, "q": "It is wrong of us to throw rubbish around our school.", "acc": ["throw rubbish around our school"], "ex": "It is wrong to V = We mustn’t + V.", "pre": "We mustn’t"}]}], [{"name": "Phát âm", "icon": "🔊", "instr": "Chọn từ có phần gạch chân phát âm KHÁC các từ còn lại.", "qs": [{"t": "mc", "n": 1, "q": "", "o": ["st[u]dent", "m[u]sic", "[u]niform", "s[u]bject"], "a": 3, "ex": "subject /ˈsʌbdʒekt/ đọc /ʌ/; ba từ còn lại đọc /juː/."}, {"t": "mc", "n": 2, "q": "", "o": ["blo[ss]om", "che[ss]", "me[ss]y", "pa[ss]ion"], "a": 3, "ex": "passion /ˈpæʃn/ đọc /ʃ/; ba từ còn lại đọc /s/."}]}, {"name": "Trọng âm", "icon": "🥁", "instr": "Chọn từ có trọng âm KHÁC các từ còn lại.", "qs": [{"t": "mc", "n": 3, "q": "", "o": ["firework", "landscape", "decorate", "behave"], "a": 3, "ex": "behave /bɪˈheɪv/ nhấn âm 2; ba từ còn lại nhấn âm 1."}, {"t": "mc", "n": 4, "q": "", "o": ["important", "beautiful", "difficult", "excellent"], "a": 0, "ex": "important /ɪmˈpɔːtnt/ nhấn âm 2; ba từ còn lại nhấn âm 1."}]}, {"name": "Từ vựng – Ngữ pháp", "icon": "🧠", "instr": "Chọn đáp án đúng nhất.", "qs": [{"t": "mc", "n": 5, "q": "Our _____ has a sink, a fridge, a stove and a microwave.", "o": ["living room", "hall", "bedroom", "kitchen"], "a": 3, "ex": "Có bồn rửa, tủ lạnh, bếp, lò vi sóng → nhà bếp (kitchen)."}, {"t": "mc", "n": 6, "q": "Some of her paintings are displayed at the local _____.", "o": ["art gallery", "museum", "stadium", "hospital"], "a": 0, "ex": "Tranh vẽ được trưng bày ở phòng tranh (art gallery)."}, {"t": "mc", "n": 7, "q": "You _____ speak during the exam. It’s forbidden.", "o": ["must", "should", "mustn’t", "shouldn’t"], "a": 2, "ex": "forbidden = bị cấm → mustn’t."}, {"t": "mc", "n": 8, "q": "The Vietnamese _____ Tet at different time each year.", "o": ["decorate", "celebrate", "watch", "welcome"], "a": 1, "ex": "celebrate Tet: đón, ăn mừng Tết."}, {"t": "mc", "n": 9, "q": "Turn left at the first traffic lights, and you’ll see the supermarket straight _____.", "o": ["away", "aside", "ahead", "again"], "a": 2, "ex": "straight ahead: ngay phía trước."}, {"t": "mc", "n": 10, "q": "This is _____ notebook.", "o": ["Pat and Sam’s", "Pat’s and Sam’s", "Pat and Sam’", "Pat and Sam"], "a": 0, "ex": "Hai người sở hữu CHUNG một vật → chỉ thêm ’s vào người sau."}]}, {"name": "Nghe 1: Daisy", "icon": "🎧", "audio": "L3", "instr": "Nghe về một người bạn đặc biệt. Chọn True (đúng) hoặc False (sai).", "qs": [{"t": "mc", "n": 11, "q": "Daisy has one broken leg.", "o": ["True", "False"], "a": 1, "ex": "Theo bài nghe, Daisy không chỉ gãy một chân → False."}, {"t": "mc", "n": 12, "q": "Daisy uses her wheelchair to go to school.", "o": ["True", "False"], "a": 0, "ex": "Daisy đi học bằng xe lăn → True."}, {"t": "mc", "n": 13, "q": "Daisy is very hard-working.", "o": ["True", "False"], "a": 0, "ex": "Daisy rất chăm chỉ → True."}, {"t": "mc", "n": 14, "q": "Daisy is afraid of exams.", "o": ["True", "False"], "a": 1, "ex": "Daisy không sợ thi cử → False."}, {"t": "mc", "n": 15, "q": "Daisy is in the top 5 of the class.", "o": ["True", "False"], "a": 1, "ex": "Daisy không nằm trong top 5 → False."}]}, {"name": "Nghe 2: Khu phố", "icon": "🏘️", "audio": "L4", "instr": "Nghe Tom và Hà nói về khu phố, điền KHÔNG QUÁ 3 TỪ vào ô trống.", "table": true, "qs": [{"t": "fill", "n": 16, "q": "Ha’s neighbourhood – Type: _____", "acc": ["village", "a village"], "ex": "Hà sống ở một ngôi làng (village).", "pre": ""}, {"t": "fill", "n": 17, "q": "Tom’s neighbourhood – Historic buildings: The Castle, Theatre Royal, the _____", "acc": ["discovery museum"], "ex": "Discovery Museum: Bảo tàng Khám phá.", "pre": ""}, {"t": "fill", "n": 18, "q": "Tom’s neighbourhood – New buildings: Newcastle _____", "acc": ["city library"], "ex": "City Library: thư viện thành phố.", "pre": ""}, {"t": "fill", "n": 19, "q": "Ha’s neighbourhood – Historic buildings: an _____, an ancient well, a large communal house", "acc": ["old pagoda"], "ex": "an old pagoda: một ngôi chùa cổ.", "pre": ""}, {"t": "fill", "n": 20, "q": "Ha’s neighbourhood – New buildings: a _____", "acc": ["new school"], "ex": "a new school: một ngôi trường mới.", "pre": ""}]}, {"name": "Đọc 1: Mai’s School", "icon": "🏫", "instr": "Đọc kỹ bài ở màn hình 1, rồi trả lời ở màn hình 2.", "passage": {"title": "Mai’s School", "text": ["Hello, my name is Mai. I am 11 years old. I’m studying at a public school called Nguyen Du Secondary school. I am in grade 6. In our class, there are 27 students, 15 girls and 12 boys.", "My classroom is big and nice. Our teacher is Ms. Thuy. She likes decorating the walls with posters and maps. In our class, there is a computer and a blackboard.", "My desk and my chair are brown. My pencil case is on my desk. It’s colourful. I have lots of things in my pencil case: a red sharpener, two pencils, a rubber, three paper clips and a purple pen.", "I go to school by bicycle with my friends. We like our school because there are playgrounds, a big gym and a fantastic music room with many instruments."]}, "qs": [{"t": "mc", "n": 21, "q": "How many boys are there in Mai’s class?", "o": ["27", "15", "12", "11"], "a": 2, "ex": "“…27 students, 15 girls and 12 boys.”"}, {"t": "mc", "n": 22, "q": "What does Ms. Thuy decorate the walls with?", "o": ["posters and maps", "posters and balls", "pictures and balls", "posters and flowers"], "a": 0, "ex": "“…decorating the walls with posters and maps.”"}, {"t": "mc", "n": 23, "q": "How many things are there in Mai’s pencil case?", "o": ["6", "7", "8", "9"], "a": 2, "ex": "1 sharpener + 2 pencils + 1 rubber + 3 paper clips + 1 pen = 8."}, {"t": "mc", "n": 24, "q": "Which is NOT in her pencil case?", "o": ["a blue sharpener", "a pencil", "paper clips", "a purple pen"], "a": 0, "ex": "Trong hộp là gọt bút ĐỎ (red), không phải xanh (blue)."}, {"t": "mc", "n": 25, "q": "Which sentence is TRUE?", "o": ["Mai’s classroom is small and nice.", "There are two computers in her class.", "There is a music room with lots of posters.", "Mai cycles to school with her friends."], "a": 3, "ex": "“I go to school by bicycle with my friends.” = cycles to school."}]}, {"name": "Đọc 2: My bedroom", "icon": "🛏️", "instr": "Đọc email ở màn hình 1, rồi chọn đáp án cho từng chỗ trống ở màn hình 2.", "passage": {"title": "Subject: My bedroom", "text": ["To: tom@quickmail.com", "Hi Tom, How are you? Now I’ll tell you about my bedroom.", "My bedroom is small. I have a bed, a (26) _____, a desk, a chair and a lamp. I like music, so I put three posters of famous singers (27) _____ the wall. I usually do my homework on the desk (28) _____ of the big window. My room is my favourite room in the house. It’s (29) _____.", "What is your (30) _____ room, Tom? Write to me soon.", "Best, Vy"]}, "qs": [{"t": "mc", "n": 26, "q": "I have a bed, a _____, a desk, a chair and a lamp.", "o": ["sink", "wardrobe", "wardrobes", "fridges"], "a": 1, "ex": "Có “a” → danh từ số ít; đồ trong phòng ngủ → wardrobe."}, {"t": "mc", "n": 27, "q": "I put three posters of famous singers _____ the wall.", "o": ["opposite to", "front", "next", "on"], "a": 3, "ex": "on the wall: trên tường."}, {"t": "mc", "n": 28, "q": "I usually do my homework on the desk _____ of the big window.", "o": ["front", "in front", "opposite", "right"], "a": 1, "ex": "in front of: ở phía trước."}, {"t": "mc", "n": 29, "q": "My room is my favourite room in the house. It’s _____.", "o": ["messy", "comfortable", "dirty", "scary"], "a": 1, "ex": "Phòng yêu thích → thoải mái (comfortable)."}, {"t": "mc", "n": 30, "q": "What is your _____ room, Tom?", "o": ["favourite", "like", "favour", "liking"], "a": 0, "ex": "favourite room: căn phòng yêu thích."}]}, {"name": "Viết lại câu", "icon": "✍️", "instr": "Viết tiếp để câu mới có nghĩa giống câu gốc.", "qs": [{"t": "fill", "n": 31, "q": "Shanghai World Financial Centre is higher than Keangnam Tower.", "acc": ["is lower than shanghai world financial centre", "is shorter than shanghai world financial centre", "is not as high as shanghai world financial centre", "isn't as high as shanghai world financial centre"], "ex": "A higher than B = B lower than A.", "pre": "Keangnam Tower"}, {"t": "fill", "n": 32, "q": "It is wrong of us to throw rubbish onto the river.", "acc": ["throw rubbish onto the river"], "ex": "It is wrong to V = We mustn’t + V.", "pre": "We mustn’t"}, {"t": "fill", "n": 33, "q": "It’s good if children go to bed early.", "acc": ["go to bed early"], "ex": "It’s good if… = should + V.", "pre": "Children should"}, {"t": "fill", "n": 34, "q": "I like my bedroom best in the house.", "acc": ["favourite room in the house is my bedroom", "favorite room in the house is my bedroom", "favourite room is my bedroom"], "ex": "like … best = My favourite … is …", "pre": "My"}, {"t": "fill", "n": 35, "q": "My house has a living room, a kitchen, a bathroom and two bedrooms.", "acc": ["is a living room a kitchen a bathroom and two bedrooms in my house"], "ex": "Danh từ đầu tiên số ít (a living room) → There is.", "pre": "There"}]}, {"name": "Sắp xếp câu", "icon": "🧩", "instr": "Bấm các mảnh theo đúng thứ tự để tạo thành câu có nghĩa.", "qs": [{"t": "order", "n": 36, "tiles": ["My friend", "oval face", "has", "and", "straight nose", "a", "an", "."], "acc": ["My friend has an oval face and a straight nose .", "My friend has a straight nose and an oval face ."], "ex": "an + oval face (nguyên âm); a + straight nose."}, {"t": "order", "n": 37, "tiles": ["at", "the moment", "English", "My little brother", "learning", "isn’t", "."], "acc": ["My little brother isn’t learning English at the moment ."], "ex": "at the moment → hiện tại tiếp diễn: isn’t + V-ing."}, {"t": "order", "n": 38, "tiles": ["you", "get up", "on", "do", "usually", "What time", "Sunday", "?"], "acc": ["What time do you usually get up on Sunday ?"], "ex": "Từ để hỏi + do + S + trạng từ tần suất + V?"}, {"t": "order", "n": 39, "tiles": ["Sue", "going", "school", "is", "to", "by", "tomorrow", "bus", "."], "acc": ["Sue is going to school by bus tomorrow ."], "ex": "Hiện tại tiếp diễn nói về kế hoạch tương lai: is going."}, {"t": "order", "n": 40, "tiles": ["How", "bicycle", "about", "going", "to", "school", "by", "?"], "acc": ["How about going to school by bicycle ?"], "ex": "How about + V-ing …?"}]}]], SCRIPTS={"L1": [["N", "Listen to Mai and Kevin."], ["A", "Hi Kevin. Let's talk about our favourite subjects."], ["B", "Okay, Mai. What do you have on Wednesday afternoon?"], ["A", "I have music on Wednesday afternoon. I love it. Do you like history, Kevin?"], ["B", "No, I don't. History is very difficult for me."], ["A", "What is your favourite subject, then?"], ["B", "It's science. I like it because it gives me a lot of knowledge about the world."], ["A", "Who is your science teacher?"], ["B", "Ms. Robinson."], ["A", "What do you like most about her?"], ["B", "She doesn't give us much homework. That's what I like most."]], "L2": [["N", "Listen to some students talking about Tet."], ["B", "My name is Nam. At Tet, I usually make banh chung with my family."], ["A", "I'm Trang. I often buy flowers and arrange them in the living room."], ["B", "I'm Toan. At Tet, I go to visit my grandparents."], ["A", "My name is Hoa. I usually go to the market to buy sweets and cookies."], ["B", "I'm Minh. Before Tet, I clean the house and the furniture."]], "L3": [["N", "Listen to a talk about a very special friend."], ["A", "I want to tell you about my special friend, Daisy. Daisy has two broken legs, so she cannot walk. She uses her wheelchair to go to school every day. She is very hard-working and always does her homework. She is not afraid of exams at all. Last term, she was number eight in our class. I am very proud of her."]], "L4": [["N", "Listen to Tom and Ha talking about their neighbourhood."], ["A", "Tom, where do you live?"], ["B", "I live in a city, on the river Tyne. There are some historic buildings: the Castle, Theatre Royal and the Discovery Museum."], ["A", "Are there any new buildings?"], ["B", "Yes. There is the Newcastle City Library. What about your neighbourhood, Ha?"], ["A", "I live in a village. We have an old pagoda, an ancient well and a large communal house."], ["B", "Is there anything new?"], ["A", "Yes, there is a new school."]]}, VRAW="\npeople|mọi người|ˈpiːpl\nname|tên|neɪm\ntime|thời gian, lần|taɪm\nsee|nhìn thấy|siː\nmuch|nhiều|mʌtʃ\nnear|ở gần|nɪə\ngo|đi|ɡəʊ|going,went,goes\ncome|đến|kʌm\nget|đến được, lấy|ɡet\nby|bằng (phương tiện); bên cạnh|baɪ\nput|đặt, dán|pʊt\ntell|kể, nói|tel\nwrite|viết|raɪt|rewrite\nnow|bây giờ|naʊ\nlots|rất nhiều|lɒts\nuse|sử dụng|juːz|uses\ntable|cái bàn|ˈteɪbl|tables\nwash|rửa, giặt|wɒʃ|washes\nchange|thay đổi|tʃeɪndʒ|changes\ntorch|đèn pin|tɔːtʃ|torches\nweather|thời tiết|ˈweðə\nspeak|nói|spiːk\nbeach|bãi biển|biːtʃ\neasy|dễ|ˈiːzi|easier\nplaster|băng dán vết thương|ˈplɑːstə\npagoda|ngôi chùa|pəˈɡəʊdə\nneighbour|hàng xóm|ˈneɪbə\nmountain|núi|ˈmaʊntən\nconfident|tự tin|ˈkɒnfɪdənt\ncurious|tò mò|ˈkjʊəriəs\nexcited|hào hứng|ɪkˈsaɪtɪd\nactive|năng động|ˈæktɪv\nalways|luôn luôn|ˈɔːlweɪz\nread|đọc|riːd|reads,reading\nbook|quyển sách|bʊk|books\nafter|sau khi|ˈɑːftə\ndinner|bữa tối|ˈdɪnə\nolder|lớn tuổi hơn|ˈəʊldə\nbrother|anh/em trai|ˈbrʌðə\nfootball|bóng đá|ˈfʊtbɔːl\ntable tennis|bóng bàn|ˈteɪbl tenɪs\nvolleyball|bóng chuyền|ˈvɒlibɔːl\nsporty|yêu thể thao|ˈspɔːti\nshy|nhút nhát|ʃaɪ\nlazy|lười biếng|ˈleɪzi\nkind|tốt bụng|kaɪnd\nnew|mới|njuː\nschool|trường học|skuːl\nold|cũ, già|əʊld\nthan|hơn (so với)|ðən\nconvenient|thuận tiện|kənˈviːniənt\nmore|hơn|mɔː\nmost|nhất|məʊst\nstreet|đường phố|striːt|streets\nwide|rộng|waɪd\nbig|to, lớn|bɪɡ\nhappy|vui vẻ|ˈhæpi\nexpensive|đắt tiền|ɪkˈspensɪv\nnarrow|hẹp|ˈnærəʊ\nshould|nên|ʃʊd|shouldn't\nmust|phải|mʌst|mustn't\nburn|đốt|bɜːn\ndecorate|trang trí|ˈdekəreɪt|decorating\neat|ăn|iːt\ngather|tụ họp, thu gom|ˈɡæðə\nfirework|pháo hoa|ˈfaɪəwɜːk|fireworks\nstudy|học|ˈstʌdi|studies,studying\nhard|chăm chỉ; khó|hɑːd|harder\nreally|thật sự|ˈrɪəli\nfirst|đầu tiên|fɜːst\nday|ngày|deɪ\nliving room|phòng khách|ˈlɪvɪŋ ruːm\nbedroom|phòng ngủ|ˈbedruːm|bedrooms\nbathroom|phòng tắm|ˈbɑːθruːm\ntoilet|nhà vệ sinh|ˈtɔɪlət|toilets\nhouse|ngôi nhà|haʊs\ntalkative|nói nhiều|ˈtɔːkətɪv\nstudent|học sinh|ˈstjuːdnt|students\nnever|không bao giờ|ˈnevə\noften|thường|ˈɒfn\ntalk|nói chuyện|tɔːk|talks,talking\nclass|lớp học|klɑːs\nlake|hồ nước|leɪk\nwatch|xem|wɒtʃ|watching\ntonight|tối nay|təˈnaɪt\nmany|nhiều|ˈmeni\ngood|tốt, giỏi|ɡʊd\nrestaurant|nhà hàng|ˈrestrɒnt|restaurants\namusement park|công viên giải trí|əˈmjuːzmənt pɑːk|amusement parks\nneighbourhood|khu phố, khu dân cư|ˈneɪbəhʊd\nteacher|giáo viên|ˈtiːtʃə|teachers\nfavourite|yêu thích|ˈfeɪvərɪt\nsubject|môn học|ˈsʌbdʒɪkt|subjects\nafternoon|buổi chiều|ˌɑːftəˈnuːn\nEnglish|tiếng Anh|ˈɪŋɡlɪʃ\nMaths|môn Toán|mæθs\nmusic|âm nhạc|ˈmjuːzɪk\nhistory|môn Lịch sử|ˈhɪstri\nboring|nhàm chán|ˈbɔːrɪŋ\nWednesday|thứ Tư|ˈwenzdeɪ\ndifficult|khó|ˈdɪfɪkəlt\nscience|môn Khoa học|ˈsaɪəns\ngive|đưa, cho|ɡɪv|gives\nknowledge|kiến thức|ˈnɒlɪdʒ\nworld|thế giới|wɜːld\nnice|tốt, đẹp|naɪs\ncreative|sáng tạo|kriˈeɪtɪv\nhumorous|hài hước|ˈhjuːmərəs\nhomework|bài tập về nhà|ˈhəʊmwɜːk\nbuy|mua|baɪ\narrange|sắp xếp, cắm (hoa)|əˈreɪndʒ\nflower|bông hoa|ˈflaʊə|flowers\nmake|làm|meɪk\nclean|lau dọn; sạch|kliːn\nfurniture|đồ đạc nội thất|ˈfɜːnɪtʃə\nvisit|thăm|ˈvɪzɪt\ngrandparents|ông bà|ˈɡrænpeərənts\nrelative|họ hàng|ˈrelətɪv|relatives\nsouth|miền Nam|saʊθ\nsweet|kẹo|swiːt|sweets\ncookie|bánh quy|ˈkʊki|cookies\nsmall|nhỏ|smɔːl\nancient|cổ xưa|ˈeɪnʃənt\ncity|thành phố|ˈsɪti|cities\nnorth|phía Bắc|nɔːθ\nEngland|nước Anh|ˈɪŋɡlənd\nlocated|nằm ở|ləʊˈkeɪtɪd\nriver|dòng sông|ˈrɪvə\nhistoric|có tính lịch sử|hɪˈstɒrɪk\nattraction|điểm tham quan|əˈtrækʃn|attractions\nsuch as|chẳng hạn như|ˈsʌtʃ əz\nlarge|rộng lớn|lɑːdʒ\ncathedral|nhà thờ lớn|kəˈθiːdrəl\ncastle|lâu đài|ˈkɑːsl\nmuseum|viện bảo tàng|mjuˈziːəm\nart gallery|phòng trưng bày nghệ thuật|ˈɑːt ɡæləri\nchurch|nhà thờ|tʃɜːtʃ|churches\ncentre|trung tâm|ˈsentə\nattractive|hấp dẫn, đẹp|əˈtræktɪv\nonly|chỉ|ˈəʊnli\nwalk|đi bộ|wɔːk|walking\nother|khác|ˈʌðə\ntrain|tàu hỏa|treɪn\nair|không khí|eə\nfresh|trong lành|freʃ\nclimate|khí hậu|ˈklaɪmət\nfantastic|tuyệt vời|fænˈtæstɪk\nsummer|mùa hè|ˈsʌmə\nmonth|tháng|mʌnθ|months\nideal|lý tưởng|aɪˈdɪəl\nplace|nơi chốn|pleɪs\nvisitor|du khách|ˈvɪzɪtə|visitors\npassage|đoạn văn|ˈpæsɪdʒ\nallow|cho phép|əˈlaʊ\nair plane|máy bay|ˈeə pleɪn\nfriend|bạn bè|frend|friends\ncamp|trại hè|kæmp\npicture|bức ảnh|ˈpɪktʃə|pictures\nlook|trông, nhìn|lʊk\ncool|ngầu; mát|kuːl\nlove|yêu, rất thích|lʌv|loves\nsport|thể thao|spɔːt|sports\nplay|chơi|pleɪ|played\nbasketball|bóng rổ|ˈbɑːskɪtbɔːl\nAmerican|người Mỹ|əˈmerɪkən\nmother|mẹ|ˈmʌðə\nsecond|thứ hai|ˈsekənd\nlong|dài|lɒŋ\nwavy|gợn sóng|ˈweɪvi\nhair|tóc|heə\nbest|tốt nhất|best\nsame|giống nhau, cùng|seɪm\ntogether|cùng nhau|təˈɡeðə\nlike|thích|laɪk|likes\na lot|rất nhiều|ə ˈlɒt\nbecause|bởi vì|bɪˈkɒz\nfunny|vui tính|ˈfʌni\nhelp|giúp đỡ|help|helps\ntoo|cũng; quá|tuː\nstay up|thức (khuya)|ˌsteɪ ˈʌp\nlate|muộn, khuya|leɪt\ncomputer game|trò chơi điện tử|kəmˈpjuːtə ɡeɪm|computer games\nmotorbike|xe máy|ˈməʊtəbaɪk\nin front of|ở phía trước|ɪn ˈfrʌnt əv\nbus|xe buýt|bʌs\ntyping|việc đánh máy|ˈtaɪpɪŋ\nas|như, bằng|əz\nwrong|sai|rɒŋ\nthrow|ném, vứt|θrəʊ\nrubbish|rác|ˈrʌbɪʃ\naround|xung quanh|əˈraʊnd\nuniform|đồng phục|ˈjuːnɪfɔːm\nblossom|hoa (của cây)|ˈblɒsəm\nchess|cờ vua|tʃes\nmessy|bừa bộn|ˈmesi\npassion|niềm đam mê|ˈpæʃn\nlandscape|phong cảnh|ˈlændskeɪp\nbehave|cư xử|bɪˈheɪv\nimportant|quan trọng|ɪmˈpɔːtnt\nbeautiful|xinh đẹp|ˈbjuːtɪfl\nexcellent|xuất sắc|ˈeksələnt\nsink|bồn rửa|sɪŋk\nfridge|tủ lạnh|frɪdʒ|fridges\nstove|bếp nấu|stəʊv\nmicrowave|lò vi sóng|ˈmaɪkrəweɪv\nhall|sảnh, hành lang|hɔːl\nkitchen|nhà bếp|ˈkɪtʃɪn\npainting|bức tranh|ˈpeɪntɪŋ|paintings\ndisplay|trưng bày|dɪˈspleɪ|displayed\nlocal|ở địa phương|ˈləʊkl\nstadium|sân vận động|ˈsteɪdiəm\nhospital|bệnh viện|ˈhɒspɪtl\nduring|trong suốt|ˈdjʊərɪŋ\nexam|kỳ thi|ɪɡˈzæm|exams\nforbidden|bị cấm|fəˈbɪdn\nVietnamese|người Việt Nam|ˌvjetnəˈmiːz\ndifferent|khác nhau|ˈdɪfrənt\neach|mỗi|iːtʃ\nyear|năm|jɪə|years\ncelebrate|ăn mừng, đón (lễ)|ˈselɪbreɪt\nwelcome|chào đón|ˈwelkəm\nturn left|rẽ trái|ˌtɜːn ˈleft\ntraffic lights|đèn giao thông|ˈtræfɪk laɪts\nsupermarket|siêu thị|ˈsuːpəmɑːkɪt\nstraight|thẳng|streɪt\naway|đi xa|əˈweɪ\naside|sang một bên|əˈsaɪd\nahead|phía trước|əˈhed\nagain|lại, lần nữa|əˈɡen\nnotebook|quyển vở ghi|ˈnəʊtbʊk\nbroken|bị gãy, bị vỡ|ˈbrəʊkən\nleg|cái chân|leɡ\nwheelchair|xe lăn|ˈwiːltʃeə\nhard-working|chăm chỉ|ˌhɑːd ˈwɜːkɪŋ\nafraid|sợ|əˈfreɪd\ntop|đứng đầu|tɒp\ntype|loại|taɪp\nvillage|ngôi làng|ˈvɪlɪdʒ\nbuilding|tòa nhà|ˈbɪldɪŋ|buildings\ntheatre|nhà hát|ˈθɪətə\nroyal|hoàng gia|ˈrɔɪəl\nwell|cái giếng; giỏi|wel\ncommunal house|đình làng|ˈkɒmjənl haʊs\npublic school|trường công lập|ˌpʌblɪk ˈskuːl\nsecondary school|trường THCS|ˈsekəndri skuːl\ncalled|được gọi là, tên là|kɔːld\ngrade|khối lớp|ɡreɪd\ngirl|bạn nữ|ɡɜːl|girls\nboy|bạn nam|bɔɪ|boys\nclassroom|phòng học|ˈklɑːsruːm\nwall|bức tường|wɔːl|walls\nposter|áp phích|ˈpəʊstə|posters\nmap|bản đồ|mæp|maps\ncomputer|máy vi tính|kəmˈpjuːtə|computers\nblackboard|bảng đen|ˈblækbɔːd\ndesk|bàn học|desk\nchair|cái ghế|tʃeə\nbrown|màu nâu|braʊn\npencil case|hộp bút|ˈpensl keɪs\ncolourful|nhiều màu sắc|ˈkʌləfl\nthing|đồ vật|θɪŋ|things\nred|màu đỏ|red\nsharpener|gọt bút chì|ˈʃɑːpnə\npencil|bút chì|ˈpensl|pencils\nrubber|cục tẩy|ˈrʌbə\npaper clip|kẹp giấy|ˈpeɪpə klɪp|paper clips\npurple|màu tím|ˈpɜːpl\npen|bút mực|pen\nblue|màu xanh dương|bluː\nball|quả bóng|bɔːl|balls\nbicycle|xe đạp|ˈbaɪsɪkl\ncycle|đạp xe|ˈsaɪkl|cycles\nplayground|sân chơi|ˈpleɪɡraʊnd|playgrounds\ngym|phòng tập thể dục|dʒɪm\ninstrument|nhạc cụ|ˈɪnstrəmənt|instruments\nsentence|câu|ˈsentəns\ntrue|đúng|truː\nbed|cái giường|bed\nlamp|cái đèn|læmp\nwardrobe|tủ quần áo|ˈwɔːdrəʊb|wardrobes\nfamous|nổi tiếng|ˈfeɪməs\nsinger|ca sĩ|ˈsɪŋə|singers\nusually|thường xuyên|ˈjuːʒuəli\nwindow|cửa sổ|ˈwɪndəʊ\nroom|căn phòng|ruːm\nopposite|đối diện|ˈɒpəzɪt\nfront|phía trước|frʌnt\nnext|bên cạnh; tiếp theo|nekst\nright|bên phải; đúng|raɪt\ncomfortable|thoải mái|ˈkʌmftəbl\ndirty|bẩn|ˈdɜːti\nscary|đáng sợ|ˈskeəri\nfavour|sự giúp đỡ, ân huệ|ˈfeɪvə\nliking|sự ưa thích|ˈlaɪkɪŋ\nsoon|sớm|suːn\nhigh|cao|haɪ|higher\ntower|tòa tháp|ˈtaʊə\nonto|lên trên, xuống|ˈɒntə\nchildren|trẻ em|ˈtʃɪldrən\ngo to bed|đi ngủ|ˌɡəʊ tə ˈbed\nearly|sớm|ˈɜːli\noval|hình trái xoan|ˈəʊvl\nface|khuôn mặt|feɪs\nnose|cái mũi|nəʊz\nthe moment|lúc này|ðə ˈməʊmənt\nlittle|nhỏ, bé|ˈlɪtl\nlearn|học|lɜːn|learning\nget up|thức dậy|ˌɡet ˈʌp\nWhat time|mấy giờ|ˌwɒt ˈtaɪm\nSunday|Chủ nhật|ˈsʌndeɪ\ntomorrow|ngày mai|təˈmɒrəʊ\nHow about|Hay là…? (rủ rê)|ˌhaʊ əˈbaʊt\nbehind|phía sau|bɪˈhaɪnd\nTet holiday|kỳ nghỉ Tết|ˈtet ˌhɒlədeɪ\n";
+const LIMIT=45*60, KEY='mq_hk1_v1', VIEWMAX=2, COPIES=15;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const blank=()=>({ans:{},t:{},views:{},copy:{},stars:0,streak:0,pos:{},done:{},size:20,mute:false});
+let S=blank();
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ===== từ điển ===== */
+const DICT={}, FORM={};
+const nk=s=>s.toLowerCase().replace(/’/g,"'");
+VRAW.trim().split('\n').forEach(l=>{const [w,m,ipa,f]=l.split('|');DICT[w]={m,ipa};[w,...(f?f.split(','):[])].forEach(x=>FORM[nk(x)]=w)});
+const lookupKey=t=>{const k=nk(t);return FORM[k]||FORM[k.replace(/'s$/,'')]||null};
+function tokens(text){
+  const re=/[A-Za-z]+(?:[’'-][A-Za-z]+)*/g, m=[...text.matchAll(re)], out=[];
+  for(let i=0;i<m.length;i++){
+    let hit=null;
+    for(let n=3;n>=1&&!hit;n--){
+      if(i+n>m.length)continue;
+      const a=m[i].index, b=m[i+n-1].index+m[i+n-1][0].length, sub=text.slice(a,b);
+      const k=lookupKey(sub); if(k)hit={a,b,k,n};
+    }
+    if(hit){out.push(hit);i+=hit.n-1}
+  }
+  return out;
+}
+function wordify(text){
+  let r='',p=0;
+  for(const t of tokens(text)){r+=esc(text.slice(p,t.a))+`<span class="w" data-w="${esc(t.k)}">${esc(text.slice(t.a,t.b))}</span>`;p=t.b}
+  return r+esc(text.slice(p));
+}
+const keysOf=text=>[...new Set(tokens(text.replace(/[\[\]]/g,'')).map(t=>t.k))];
+const penWords=()=>Object.keys(S.views).filter(w=>S.views[w]>VIEWMAX);
+
+/* ===== âm thanh ===== */
+let AC;
+function tone(f,d=.15,when=0,type='sine',v=.18){
+  if(S.mute)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();
+  const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+when;
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}
+}
+const sfx={ok(){[660,880,1320].forEach((f,i)=>tone(f,.18,i*.09,'triangle'))},
+ bad(){tone(200,.25,0,'sawtooth',.12);tone(140,.35,.18,'sawtooth',.12)},
+ tap(){tone(520,.06)}, early(){tone(180,.18,0,'square',.1)},
+ alarm(){for(let i=0;i<6;i++)tone(i%2?740:988,.22,i*.25,'square',.12)},
+ pen(){[500,420,340,260].forEach((f,i)=>tone(f,.22,i*.16,'square',.1))},
+ win(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.2,i*.13,'triangle'))}};
+function party(){for(let i=0;i<40;i++){const e=document.createElement('div');e.className='confetti';e.textContent=['🎉','⭐','🧡','🎊','✨'][i%5];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3500)}}
+function say(text,rate=.85){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+function playScript(id){
+  try{speechSynthesis.cancel();
+  const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  SCRIPTS[id].forEach(([who,line])=>{const u=new SpeechSynthesisUtterance(line);u.lang='en-GB';u.rate=.8;
+    u.pitch=who==='A'?1.35:who==='B'?.75:1; if(vs.length)u.voice=vs[who==='B'&&vs[1]?1:0]; speechSynthesis.speak(u)})}catch(e){}
+}
+
+/* ===== modal ===== */
+function modal(html,cls=''){const d=document.createElement('div');d.className='modal '+cls;d.innerHTML=`<div class="card">${html}</div>`;$('#modals').appendChild(d);return d}
+function showWord(w){
+  if($('.modal.wm'))return;
+  const before=S.views[w]||0, n=before+1; S.views[w]=n; save(); header();
+  const d=DICT[w], pen=n>VIEWMAX;
+  if(n===VIEWMAX+1)sfx.pen(); else sfx.tap();
+  const m=modal(`<div class="word baloo">${esc(w)}</div><div>/${esc(d.ipa)}/ <button class="chip" id="mSay">🔊 Nghe</button></div>
+   <div class="mean">${esc(d.m)}</div>
+   <div class="dots">${[1,2,3].map(i=>`<span class="${i<=n?'on':''}"></span>`).join('')}</div>
+   <p style="margin:10px 0;color:${pen?'var(--bad)':'var(--mut)'}">${pen?`✍️ Quân xem từ này <b>${n} lần</b> rồi → <b>chép ${COPIES} lần</b> cuối giờ!`:n===VIEWMAX?`⚠️ Xem lần ${n}. Nhớ kỹ nha, <b>xem thêm 1 lần nữa là phải chép ${COPIES} lần</b>!`:'Xem lần 1. Đọc to 3 lần để nhớ nè!'}</p>
+   <button class="btn" id="mClose">Đã nhớ 👍</button>`,'wm');
+  m.querySelector('#mSay').onclick=()=>say(w);
+  m.querySelector('#mClose').onclick=()=>m.remove();
+}
+function pickWord(keys){
+  if(!keys.length)return;
+  if(keys.length===1)return showWord(keys[0]);
+  const m=modal(`<h3>Quân muốn xem nghĩa từ nào?</h3><div class="row" style="justify-content:center;margin:14px 0">${keys.map(k=>`<button class="tile" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div><button class="btn alt" id="x">Thôi, tự nhớ 💪</button>`);
+  m.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{m.remove();showWord(b.dataset.k)});
+  m.querySelector('#x').onclick=()=>m.remove();
+}
+document.addEventListener('click',e=>{const w=e.target.closest('.w');if(w){e.stopPropagation();showWord(w.dataset.w)}});
+
+/* ===== đồng hồ ===== */
+let cur=null, view='home', last=Date.now();
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+const T=i=>S.t[i]||(S.t[i]={e:0,flag:0});
+function timeAlert(title,msg){sfx.alarm();document.querySelectorAll('.modal.time').forEach(x=>x.remove());
+  const m=modal(`<div style="font-size:4rem">⏰</div><h2 style="color:var(--bad)">${title}</h2><p style="margin:12px 0">${msg}</p><button class="btn">Làm tiếp ngay!</button>`,'time');
+  m.querySelector('button').onclick=()=>m.remove();}
+function tick(){
+  const now=Date.now(), dt=(now-last)/1000; last=now;
+  const c=$('#cTime');
+  if(cur===null||view!=='test'||S.done[cur]){c.hidden=true;return}
+  const t=T(cur); t.e+=dt;
+  const left=LIMIT-t.e; c.hidden=false;
+  c.className='chip'+(left<=0?' over':left<=300?' warn':'');
+  c.textContent=left>0?'⏱ còn '+fmt(Math.ceil(left)):'⏰ LỐ GIỜ +'+fmt(-left);
+  if(left<=300&&left>0&&t.flag<1){t.flag=1;timeAlert('Còn 5 phút!','Quân tập trung, không lo ra nữa nha.')}
+  if(left<=0){const k=2+Math.floor(-left/300);
+    if(t.flag<k){t.flag=k;timeAlert(k===2?'HẾT 45 PHÚT RỒI!':'Quân đã lố '+((k-2)*5)+' phút!','Quân vẫn được làm tiếp, nhưng <b>thi thật sẽ bị thu bài</b>. Nhanh lên và đọc kỹ đề!')}}
+  if(Math.floor(t.e)%5===0)save();
+}
+setInterval(tick,500);
+
+/* ===== chung ===== */
+const flat=i=>TESTS[i].flatMap((s,si)=>s.qs.map((q,qi)=>({s,si,q,qi})));
+const FLAT=[flat(0),flat(1)];
+const qid=(i,q)=>i+'-'+q.n;
+function header(){$('#cStar').textContent='⭐ '+S.stars;$('#nPen').textContent=penWords().length;document.documentElement.style.fontSize=S.size+'px';$('#bSound').textContent=S.mute?'🔕':'🔔'}
+function go(v){view=v;last=Date.now();clearInterval(lockT);try{speechSynthesis.cancel()}catch(e){}window.scrollTo(0,0)}
+const nDone=i=>FLAT[i].filter(x=>S.ans[qid(i,x.q)]).length;
+const score=i=>FLAT[i].filter(x=>(S.ans[qid(i,x.q)]||{}).ok).length*.25;
+
+function home(){
+  go('home');cur=null;header();tick();
+  $('#app').innerHTML=`<div class="hero"><h1>🦊 Minh Quân ơi, thi thử thôi!</h1><p>Tiếng Anh 6 · Global Success · Học kì 1 · 2 đề, mỗi đề 45 phút</p></div>
+  <div class="card"><h3>📌 Luật chơi, đọc kỹ nha Quân</h3><ul>
+   <li>👀 Mỗi câu bị <span class="hl">khoá 5 giây</span> để đọc đề. Bấm sớm là đếm lại từ đầu.</li>
+   <li>📖 Từ có gạch chấm: bấm để xem nghĩa. <span class="hl">Xem 1 từ quá 2 lần → chép từ đó ${COPIES} lần</span>.</li>
+   <li>⏱ Mỗi đề 45 phút. Lố giờ vẫn làm được nhưng chuông sẽ báo.</li>
+   <li>1️⃣ Mỗi câu chỉ trả lời <b>1 lần</b>. Mỗi câu đúng 0,25 điểm, tổng 10.</li></ul></div>
+  <div class="grid">${[0,1].map(i=>{const n=nDone(i);return `<div class="card test"><div class="big">${i?'🚀':'🎯'}</div><h2>ĐỀ SỐ ${i+1}</h2>
+    <div class="prog"><i style="width:${n/40*100}%"></i></div><p style="margin:8px 0">${n}/40 câu${S.done[i]?` · <b>${score(i)} điểm</b>`:T(i).e?' · đã dùng '+fmt(T(i).e):''}</p>
+    <button class="btn" data-go="${i}">${S.done[i]?'Xem kết quả':n||T(i).e?'Làm tiếp':'Bắt đầu'}</button></div>`}).join('')}</div>
+  <div class="card row"><button class="btn alt" id="hw">📒 Cuối giờ: chép từ & xuất file</button><span class="sp"></span><button class="btn alt" id="hr">👩‍🏫 Cô giữ 3 giây để xoá bài làm</button></div>`;
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{sfx.tap();const i=+b.dataset.go;cur=i;S.done[i]?result(i):show(i,S.pos[i]||0)});
+  $('#hw').onclick=words;
+  hold($('#hr'),3000,()=>{S=Object.assign(blank(),{size:S.size,mute:S.mute});save();home()});
+}
+function hold(el,ms,fn){let t;const off=()=>clearTimeout(t);el.onpointerdown=()=>{t=setTimeout(fn,ms)};el.onpointerup=el.onpointerleave=el.onpointercancel=off;el.oncontextmenu=e=>e.preventDefault()}
+
+/* ===== màn hình làm bài ===== */
+let lockT=null, lockLeft=0, localAudio={}, readSeen={};
+function startLock(sec){
+  clearInterval(lockT);lockLeft=sec;
+  const box=$('#qbox'), bar=$('#lock'); if(!box||!bar)return;
+  box.classList.add('locked');bar.hidden=false;
+  const draw=()=>bar.innerHTML=`<span class="ring">${lockLeft}</span><span>👀 Đọc kỹ đề trước đã Quân…</span>`;
+  draw();
+  lockT=setInterval(()=>{lockLeft--;if(lockLeft<=0){clearInterval(lockT);lockLeft=0;box.classList.remove('locked');bar.hidden=true;tone(900,.1)}else draw()},1000);
+}
+function guard(){if(lockLeft>0){sfx.early();startLock(5);const b=$('#lock span:last-child');if(b)b.textContent='🦊 Đọc đề đã Quân! Đếm lại từ đầu.';return false}return true}
+
+function audioBox(sec){
+  return `<div class="audio">🎧 <b>Cô mở file nghe gốc</b> (nếu có): <input type="file" accept="audio/*" id="af"><div id="ap"></div>
+  <div class="row" style="margin-top:8px">Chưa có file? <button class="tile" id="tp">▶ Máy đọc (bản soạn lại)</button><button class="tile" id="ts">⏹ Dừng</button></div></div>`;
+}
+function wireAudio(sec){
+  const put=()=>{if(localAudio[sec.audio])$('#ap').innerHTML=`<audio controls src="${localAudio[sec.audio]}"></audio>`};
+  put();
+  $('#af').onchange=e=>{const f=e.target.files[0];if(f){localAudio[sec.audio]=URL.createObjectURL(f);put()}};
+  $('#tp').onclick=()=>playScript(sec.audio);
+  $('#ts').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}};
+}
+function secHead(i,x,idx){
+  return `<div class="row"><span class="chip">Đề ${i+1}</span><span class="chip">Câu ${idx+1}/40</span></div><div class="prog"><i style="width:${nDone(i)/40*100}%"></i></div>
+  <div class="sec"><h2>${x.s.icon} ${esc(x.s.name)}</h2></div><div class="instr">${esc(x.s.instr)}</div>`;
+}
+function passageScreen(i,idx,back){
+  go('test');cur=i;header();tick();
+  const x=FLAT[i][idx], p=x.s.passage, k=i+'-'+x.si;
+  $('#app').innerHTML=`${secHead(i,x,idx)}<div class="card passage"><div class="chip" style="margin-bottom:10px">📄 Màn hình 1/2 · BÀI ĐỌC</div><h2 style="text-align:center;margin-bottom:12px">${wordify(p.title)}</h2>${p.text.map(t=>`<p>${wordify(t)}</p>`).join('')}
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="toQ"></button></div></div>`;
+  const b=$('#toQ'); let left=(back||readSeen[k])?0:20;
+  const draw=()=>{b.disabled=left>0;b.textContent=left>0?`👀 Đọc bài đã… ${left}s`:back?'↩ Quay lại câu hỏi':'Sang màn hình câu hỏi ➜'};
+  draw();
+  if(left)lockT=setInterval(()=>{left--;draw();if(left<=0){clearInterval(lockT);tone(900,.1)}},1000);
+  b.onclick=()=>{readSeen[k]=1;sfx.tap();show(i,idx,true)};
+}
+function tableHTML(n){
+  const c=(k,t)=>`<td class="${n===k?'now':''}">${t}</td>`;
+  return `<div style="overflow-x:auto"><table><tr><th></th><th>Type</th><th>River</th><th>Historic buildings</th><th>New buildings</th></tr>
+  <tr><th>Tom’s</th><td>city</td><td>river Tyne</td>${c(17,'The Castle, Theatre Royal, (17) the ______')}${c(18,'Newcastle (18) ______')}</tr>
+  <tr><th>Ha’s</th>${c(16,'(16) ______')}<td></td>${c(19,'(19) an ______, an ancient well, a large communal house')}${c(20,'(20) a ______')}</tr></table></div>`;
+}
+const L='ABCDEF';
+const plain=s=>s.replace(/[\[\]]/g,'');
+const norm=s=>nk(s).replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim();
+const sentence=t=>t.join(' ').replace(/ ([.?])/g,'$1');
+function correctText(q){
+  if(q.t==='mc')return (q.o.length>2?L[q.a]+'. ':'')+plain(q.o[q.a]);
+  if(q.t==='err')return `${L[q.a]} (“${q.wrong}”) → ${q.fix.join(' / ')}`;
+  if(q.t==='order')return sentence(q.acc[0].split(' '));
+  return (q.pre?q.pre+' ':'')+(q.pre?q.acc[0]:q.acc.slice(0,3).join(' / '))+(q.pre?'.':'');
+}
+
+function show(i,idx,fromPassage){
+  const x=FLAT[i][idx], q=x.q, s=x.s, id=qid(i,q), done=S.ans[id];
+  S.pos[i]=idx;save();
+  if(s.passage&&!fromPassage&&!readSeen[i+'-'+x.si]&&!done)return passageScreen(i,idx,false);
+  go('test');cur=i;header();tick();lockLeft=0;
+  const stem=q.t==='mc'&&q.q?(s.table?'':wordify(q.q)):'';
+  let body='';
+  if(q.t==='mc'){
+    const pron=!q.q;
+    body=`<div class="stem"><span class="qn">Câu ${q.n}</span>${pron?'Chọn từ khác loại:':stem}</div><div class="opts ${q.o.length>3||pron?'two':''}">${q.o.map((o,j)=>`<div class="opt"><button class="a ans" data-j="${j}"><b>${L[j]}</b>${esc(o).replace(/\[(.*?)\]/g,'<u>$1</u>')}</button>${keysOf(o).length?`<button class="peek" data-peek="${j}" title="Xem nghĩa">📖</button>`:''}</div>`).join('')}</div>`;
+  }else if(q.t==='err'){
+    let k=0;
+    const html=q.s.split(/(\[.*?\])/).map(p=>p[0]==='['?`<span class="part">${wordify(p.slice(1,-1))}<sub>${L[k++]}</sub></span>`:wordify(p)).join('');
+    body=`<div class="stem"><span class="qn">Câu ${q.n}</span>${html}</div><p class="instr">Bước 1 · Phần nào sai?</p><div class="row" style="margin:8px 0 14px">${[0,1,2,3].map(j=>`<button class="tile ans a" data-p="${j}">${L[j]}</button>`).join('')}</div>
+    <p class="instr">Bước 2 · Sửa thành:</p><input class="t ans" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ đúng…">`;
+  }else if(q.t==='fill'){
+    body=(s.table?tableHTML(q.n):'')+`<div class="stem"><span class="qn">Câu ${q.n}</span>${wordify(q.q)}</div>${q.hint?`<p class="instr">💡 Cần ${q.hint}</p>`:''}
+    ${q.pre?`<p class="stem" style="margin:0 0 8px">➜ ${wordify(q.pre)} …</p>`:''}<input class="t ans" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${q.pre?'Gõ phần còn lại của câu…':'Gõ đáp án…'}">`;
+  }else{
+    body=`<div class="stem"><span class="qn">Câu ${q.n}</span>Sắp xếp thành câu đúng</div><p class="instr">📖 Tra từ: ${wordify(q.tiles.filter(t=>!'.?'.includes(t)).join(' / '))}</p><div class="line row" id="line"></div><div class="row" id="pool"></div>`;
+  }
+  $('#app').innerHTML=`${secHead(i,x,idx)}${s.audio?audioBox(s):''}
+  <div class="card" id="qbox">${s.passage?`<div class="row" style="margin-bottom:10px"><span class="chip">❓ Màn hình 2/2 · CÂU HỎI</span><span class="sp"></span><button class="btn alt" id="reread">📄 Xem lại bài đọc</button></div>`:''}
+  <div class="lockbar" id="lock" hidden></div>${body}<div id="fb"></div>
+  <div class="row" style="margin-top:18px"><button class="btn alt" id="prev" ${idx?'':'disabled'}>⬅</button><span class="sp"></span><button class="btn" id="check" hidden>Chốt đáp án ✔</button><button class="btn" id="next" hidden></button></div></div>`;
+  if(s.audio)wireAudio(s);
+  if(s.passage)$('#reread').onclick=()=>passageScreen(i,idx,true);
+  $('#prev').onclick=()=>show(i,idx-1);
+  document.querySelectorAll('[data-peek]').forEach(b=>b.onclick=()=>pickWord(keysOf(q.o[+b.dataset.peek])));
+
+  let pickP=null, seq=[];
+  const drawTiles=()=>{
+    $('#line').innerHTML=seq.map((t,k)=>`<button class="tile ans" data-r="${k}">${esc(q.tiles[t])}</button>`).join('');
+    $('#pool').innerHTML=q.tiles.map((t,k)=>`<button class="tile ans" data-a="${k}" ${seq.includes(k)?'disabled':''}>${esc(t)}</button>`).join('');
+    $('#check').disabled=seq.length<q.tiles.length;
+    if(done)return;
+    document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(!guard())return;sfx.tap();seq.push(+b.dataset.a);drawTiles()});
+    document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(!guard())return;seq.splice(+b.dataset.r,1);drawTiles()});
+  };
+
+  function feedback(a,fresh){
+    const fb=$('#fb'), good=a.ok;
+    const cheer=['Chuẩn luôn Quân ơi!','Đỉnh quá!','Đọc kỹ là đúng liền!','Giỏi nè!'][q.n%4];
+    fb.innerHTML=`<div class="fb ${good?'good':'no'}"><span class="fox">${good?'🦊🎉':'🦊💦'}</span><div>${good?`<b>${cheer}</b>`:`<b>Chưa đúng rồi.</b><br>Đáp án: <b style="color:var(--ok)">${esc(correctText(q))}</b>`}<div style="font-size:.9rem">${esc(q.ex)}</div></div></div>
+    ${!good&&(q.t==='fill'||q.t==='err')?'<div style="text-align:right"><button class="chip" id="ovr" style="margin-top:8px">👩‍🏫 Cô giữ 2 giây: chấm đúng</button></div>':''}`;
+    if($('#ovr'))hold($('#ovr'),2000,()=>{a.ok=true;a.teacher=true;S.stars++;save();header();sfx.ok();feedback(a,false)});
+    $('#check').hidden=true;
+    const nx=$('#next');nx.hidden=false;
+    nx.textContent=idx<39?'Câu tiếp ➜':'Nộp bài 🏁';
+    nx.onclick=()=>{
+      if(idx<39)return show(i,idx+1);
+      const miss=FLAT[i].findIndex(y=>!S.ans[qid(i,y.q)]);
+      if(miss>=0)return show(i,miss);
+      S.done[i]=true;save();sfx.win();party();result(i);
+    };
+    if(fresh&&!good){nx.disabled=true;let w=3;nx.textContent=`Đọc đáp án đúng… ${w}`;const iv=setInterval(()=>{w--;if(w<=0){clearInterval(iv);nx.disabled=false;nx.textContent=idx<39?'Câu tiếp ➜':'Nộp bài 🏁'}else nx.textContent=`Đọc đáp án đúng… ${w}`},1000)}
+  }
+  function mark(a){
+    if(q.t==='mc')document.querySelectorAll('[data-j]').forEach(b=>{const j=+b.dataset.j;if(j===q.a)b.classList.add('good');else if(j===a.v)b.classList.add('no')});
+    if(q.t==='err'){document.querySelectorAll('[data-p]').forEach(b=>{const j=+b.dataset.p;if(j===q.a)b.classList.add('good');else if(j===a.v[0])b.classList.add('no')});const n=$('#inp');n.value=a.v[1];n.disabled=true;n.classList.add(a.ok?'good':'no')}
+    if(q.t==='fill'){const n=$('#inp');n.value=a.v;n.disabled=true;n.classList.add(a.ok?'good':'no')}
+    if(q.t==='order'){seq=a.v.slice();drawTiles();document.querySelectorAll('#line .tile,#pool .tile').forEach(b=>b.disabled=true)}
+  }
+  function submit(v,ok){
+    clearInterval(lockT);
+    const a=S.ans[id]={v,ok};
+    if(ok){S.stars++;S.streak++;sfx.ok();if(S.streak%5===0)party()}else{S.streak=0;sfx.bad()}
+    save();header();mark(a);feedback(a,true);
+    show.answered=true;
+    $('.prog i').style.width=nDone(i)/40*100+'%';
+  }
+
+  if(q.t==='order')drawTiles();
+  if(done){mark(done);feedback(done,false);return}
+
+  if(q.t==='mc')document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{if(S.ans[id]||!guard())return;const j=+b.dataset.j;submit(j,j===q.a)});
+  else{
+    const c=$('#check');c.hidden=false;c.classList.add('ans');
+    if(q.t==='order'){c.disabled=true;c.onclick=()=>{if(!guard())return;const got=seq.map(k=>q.tiles[k]).join(' ');submit(seq.slice(),q.acc.includes(got))}}
+    else{
+      const inp=$('#inp');
+      const upd=()=>c.disabled=!inp.value.trim()||(q.t==='err'&&pickP===null);
+      upd();inp.oninput=upd;
+      inp.onpointerdown=e=>{if(lockLeft>0){e.preventDefault();guard()}};
+      inp.onkeydown=e=>{if(lockLeft>0){e.preventDefault();guard();return}if(e.key==='Enter'&&!c.disabled)c.click()};
+      if(q.t==='err')document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{if(S.ans[id]||!guard())return;sfx.tap();pickP=+b.dataset.p;document.querySelectorAll('[data-p]').forEach(z=>z.classList.toggle('sel',z===b));upd()});
+      c.onclick=()=>{if(S.ans[id]||!guard())return;const v=inp.value.trim();
+        if(q.t==='err')return submit([pickP,v],pickP===q.a&&q.fix.includes(norm(v)));
+        let g=norm(v);const p=q.pre?norm(q.pre):'';
+        if(p&&g.startsWith(p+' '))g=g.slice(p.length+1);
+        submit(v,q.acc.map(norm).includes(g));};
+    }
+  }
+  startLock(5);
+}
+
+/* ===== kết quả ===== */
+function myText(q,a){
+  if(!a)return '(chưa làm)';
+  if(q.t==='mc')return (q.o.length>2?L[a.v]+'. ':'')+plain(q.o[a.v]);
+  if(q.t==='err')return `${L[a.v[0]]} → ${a.v[1]}`;
+  if(q.t==='order')return sentence(a.v.map(k=>q.tiles[k]));
+  return a.v;
+}
+function result(i){
+  go('result');cur=i;header();tick();
+  const t=T(i), sc=score(i), over=t.e-LIMIT, wrong=FLAT[i].filter(x=>!(S.ans[qid(i,x.q)]||{}).ok);
+  $('#app').innerHTML=`<div class="hero"><h1>🏁 Kết quả Đề số ${i+1}</h1><p>${sc>=8?'Quân xuất sắc quá! 🏆':sc>=5?'Đạt rồi, cố thêm chút nữa nha! 💪':'Quân cần ôn lại và đọc đề kỹ hơn nha! 🦊'}</p></div>
+  <div class="card"><div class="score baloo">${sc} / 10</div><p style="text-align:center">Đúng ${40-wrong.length}/40 câu · Thời gian ${fmt(t.e)} ${over>0?`<span style="color:var(--bad)">· ⚠️ LỐ GIỜ ${fmt(over)}</span>`:'· ✅ Đúng giờ'}</p></div>
+  <div class="card"><h3>📊 Từng phần</h3>${TESTS[i].map(s=>{const k=s.qs.filter(q=>(S.ans[qid(i,q)]||{}).ok).length;return `<div class="wrongrow row">${s.icon} ${esc(s.name)}<span class="sp"></span>${k}/${s.qs.length}</div>`}).join('')}</div>
+  <div class="card"><h3>❌ Câu cần xem lại (${wrong.length})</h3>${wrong.map(x=>`<div class="wrongrow"><b>Câu ${x.q.n}</b> · Quân: <span style="color:var(--bad)">${esc(myText(x.q,S.ans[qid(i,x.q)]))}</span><br>Đúng: <span style="color:var(--ok)">${esc(correctText(x.q))}</span></div>`).join('')||'<p>Không sai câu nào!</p>'}</div>
+  <div class="card row"><button class="btn" id="rw">📒 Chép từ & xuất file ➜</button><button class="btn alt" id="rv">👀 Xem lại từng câu</button></div>`;
+  $('#rw').onclick=words;
+  $('#rv').onclick=()=>{TESTS[i].forEach((s,si)=>readSeen[i+'-'+si]=1);show(i,0)};
+}
+
+/* ===== chép từ ===== */
+const copied=w=>(S.copy[w]||[]).filter(v=>nk(v||'').trim()===nk(w)).length;
+function words(){
+  go('words');cur=null;header();tick();
+  const pen=penWords(), other=Object.keys(S.views).filter(w=>S.views[w]<=VIEWMAX);
+  $('#app').innerHTML=`<div class="hero"><h1>📒 Sổ từ chưa thuộc của Quân</h1><p>${pen.length?`${pen.length} từ phải chép ${COPIES} lần. Tự gõ, không dán được đâu nha!`:'Chưa có từ nào bị xem quá 2 lần. 🎉'}</p></div>
+  ${pen.map((w,k)=>`<div class="card"><div class="row"><span class="word baloo">${esc(w)}</span><span>/${esc(DICT[w].ipa)}/</span><button class="chip" data-say="${esc(w)}">🔊</button><span class="sp"></span><span class="chip" id="c${k}">${copied(w)}/${COPIES}</span></div><p>${esc(DICT[w].m)} · đã xem ${S.views[w]} lần</p>
+   <div class="copy">${Array.from({length:COPIES},(_,j)=>{const v=(S.copy[w]||[])[j]||'';return `<label>${j+1}<input class="t ${v?(nk(v).trim()===nk(w)?'good':'no'):''}" data-w="${esc(w)}" data-k="${k}" data-j="${j}" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`}).join('')}</div></div>`).join('')}
+  ${other.length?`<div class="card"><h3>🔁 Từ đã xem 1–2 lần (ôn thêm)</h3><p>${other.map(w=>`${esc(w)} <span class="instr">(${esc(DICT[w].m)})</span>`).join(' · ')}</p></div>`:''}
+  <div class="card" style="text-align:center"><button class="btn" id="ex">⬇️ Xuất file Word cuối giờ</button> <button class="btn alt" id="cp">📋 Sao chép nội dung</button><p id="msg" style="margin-top:10px"></p><textarea id="ta" hidden rows="10" style="width:100%;margin-top:8px"></textarea></div>`;
+  document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));
+  document.querySelectorAll('.copy input').forEach(n=>{
+    n.onpaste=n.ondrop=e=>{e.preventDefault();sfx.early()};
+    n.oninput=()=>{const w=n.dataset.w;(S.copy[w]||(S.copy[w]=[]))[+n.dataset.j]=n.value;save();n.classList.remove('good','no')};
+    n.onchange=()=>{const w=n.dataset.w;if(!n.value)return;const ok=nk(n.value).trim()===nk(w);n.classList.add(ok?'good':'no');ok?sfx.tap():sfx.bad();$('#c'+n.dataset.k).textContent=copied(w)+'/'+COPIES;if(ok&&copied(w)===COPIES){sfx.win();party()}};
+  });
+  $('#ex').onclick=exportDocx;
+  $('#cp').onclick=async()=>{const txt=exportText();try{await navigator.clipboard.writeText(txt);$('#msg').textContent='Đã sao chép ✔'}catch(e){const a=$('#ta');a.hidden=false;a.value=txt;a.select();$('#msg').textContent='Chị bôi đen và sao chép nội dung bên dưới.'}};
+}
+function summary(){return [0,1].map(i=>nDone(i)?`Đề ${i+1}: ${nDone(i)}/40 câu đã làm · ${score(i)} điểm · thời gian ${fmt(T(i).e)}${T(i).e>LIMIT?' (lố '+fmt(T(i).e-LIMIT)+')':''}`:`Đề ${i+1}: chưa làm`)}
+function exportText(){
+  const pen=penWords();
+  return ['MINH QUÂN – TỪ VỰNG CHƯA THUỘC',...summary(),'',`PHẢI CHÉP ${COPIES} LẦN:`,...(pen.length?pen.map(w=>`- ${w} /${DICT[w].ipa}/ : ${DICT[w].m} (xem ${S.views[w]} lần, đã gõ đúng ${copied(w)}/${COPIES})`):['- Không có']),'','ÔN THÊM:',...Object.keys(S.views).filter(w=>S.views[w]<=VIEWMAX).map(w=>`- ${w}: ${DICT[w].m}`)].join('\n');
+}
+async function buildDocx(){
+  const x=s=>esc(s);
+  const P=(t,o={})=>`<w:p><w:pPr>${o.brk?'<w:pageBreakBefore/>':''}<w:spacing w:after="${o.after??120}"/>${o.c?'<w:jc w:val="center"/>':''}</w:pPr><w:r><w:rPr>${o.b?'<w:b/>':''}${o.col?`<w:color w:val="${o.col}"/>`:''}<w:sz w:val="${o.sz||28}"/></w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r></w:p>`;
+  const cell=(t,w,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>`:''}</w:tcPr>${P(t,{b:o.b,sz:o.sz||26,after:0,col:o.col})}</w:tc>`;
+  const table=(widths,rows,head)=>{const bd=['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="8" w:color="F0A868"/>`).join('');
+    return `<w:tbl><w:tblPr><w:tblW w:w="${widths.reduce((a,b)=>a+b)}" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${widths.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows.map((r,i)=>`<w:tr>${r.map((c,j)=>cell(c,widths[j],head&&!i?{b:true,fill:'FDE3CB'}:{})).join('')}</w:tr>`).join('')}</w:tbl>`};
+  const pen=penWords(), other=Object.keys(S.views).filter(w=>S.views[w]<=VIEWMAX);
+  let b=P('MINH QUÂN – TỪ VỰNG CHƯA THUỘC',{b:true,c:true,sz:40,col:'BF521A'})+P('Tiếng Anh 6 · Thi thử Học kì 1 · Ngày '+new Date().toLocaleDateString('vi-VN'),{c:true})+summary().map(s=>P(s,{after:40})).join('');
+  b+=P(`Phải chép ${COPIES} lần (${pen.length} từ)`,{b:true,sz:32,col:'BF521A'});
+  b+=pen.length?table([2600,2300,3100,1600],[['Từ','Phiên âm','Nghĩa','Số lần xem'],...pen.map(w=>[w,'/'+DICT[w].ipa+'/',DICT[w].m,String(S.views[w])])],true):P('Không có từ nào. Giỏi lắm!');
+  if(other.length)b+=P('Ôn thêm (đã xem 1–2 lần)',{b:true,sz:32,col:'BF521A'})+table([3000,2600,4000],[['Từ','Phiên âm','Nghĩa'],...other.map(w=>[w,'/'+DICT[w].ipa+'/',DICT[w].m])],true);
+  pen.forEach((w,k)=>{b+=P(`${w}  /${DICT[w].ipa}/  –  ${DICT[w].m}`,{brk:k%2===0,b:true,sz:30,col:'BF521A'})+table([800,4400,800,3600],Array.from({length:8},(_,r)=>[String(r+1),'',r+9<=COPIES?String(r+9):'','']),false)+P(' ',{after:120})});
+  if(pen.length)b+=P('Chữ ký phụ huynh: ........................      Cô kiểm tra: ........................',{sz:26});
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const z=new JSZip();
+  z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file('word/document.xml',doc);
+  return z.generateAsync({type:'blob'});
+}
+let dl=null;
+try{window.claude&&claude.use('downloads').then(d=>dl=d)}catch(e){}
+async function exportDocx(){
+  const m=$('#msg');
+  try{
+    const blob=await buildDocx();
+    if(!dl){m.textContent='Chỗ này chưa tải file được. Chị mở trang trên claude.ai, hoặc bấm “Sao chép nội dung”.';return}
+    await dl.save({filename:'MinhQuan_TuCanChep.docx',data:blob});
+    m.textContent='Đã xuất file ✔';
+  }catch(e){m.textContent=e&&e.code==='declined'?'Đã huỷ tải file.':'Chưa xuất được file. Chị bấm “Sao chép nội dung” giúp em nha.'}
+}
+
+$('#bHome').onclick=home;
+$('#bWords').onclick=words;
+$('#bPlus').onclick=()=>{S.size=Math.min(30,S.size+2);save();header()};
+$('#bMinus').onclick=()=>{S.size=Math.max(14,S.size-2);save();header()};
+$('#bSound').onclick=()=>{S.mute=!S.mute;save();header()};
+home();
+</script>
+</body>
+</html>

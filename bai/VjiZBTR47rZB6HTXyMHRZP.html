@@ -1,0 +1,455 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Luỹ thừa và Căn</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap">
+
+<style>
+/* Layout: a sheet of squared maths paper as the worktop; each teaching tool is a card pinned onto it. */
+:root{
+  --paper:#F7F8FB; --grid:#DDE4F0; --card:#FFFFFF; --ink:#16233A; --muted:#5E6B82;
+  --blue:#2D5FA8; --blue-soft:#E7EFFA; --amber:#C97A10; --amber-soft:#FDF0DA;
+  --line:#D5DEEC; --good:#1F7A52; --bad:#B23A2E;
+  --f-display:'Archivo','Arial Narrow',system-ui,sans-serif;
+  --f-body:'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;
+  --f-mono:'JetBrains Mono','Consolas',monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F141D; --grid:#1B2433; --card:#161D29; --ink:#E6ECF6; --muted:#97A3B8;
+    --blue:#7FAEE6; --blue-soft:#17222F; --amber:#E8A94A; --amber-soft:#241C10;
+    --line:#26303F; --good:#5FC295; --bad:#E08478;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F141D; --grid:#1B2433; --card:#161D29; --ink:#E6ECF6; --muted:#97A3B8;
+  --blue:#7FAEE6; --blue-soft:#17222F; --amber:#E8A94A; --amber-soft:#241C10;
+  --line:#26303F; --good:#5FC295; --bad:#E08478;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  background-image:
+    repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(to bottom, var(--grid) 0 1px, transparent 1px 28px);
+}
+.wrap{max-width:1080px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.14;text-wrap:balance}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.vi-en{color:var(--muted);font-size:.9rem;font-style:italic}
+
+/* hero */
+header.hero{padding-block:40px 28px}
+.kicker{font-family:var(--f-display);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:600;color:var(--blue)}
+h1{font-size:clamp(2rem,5.6vw,3.2rem);font-weight:700;margin-top:10px;letter-spacing:-.015em}
+h1 .sup{font-size:.55em;vertical-align:super;color:var(--amber)}
+.hero p.lead{margin-top:12px;color:var(--muted);max-width:60ch}
+.aims{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:22px;
+  list-style:none;padding:0}
+.aims li{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:0 8px 8px 0;padding:10px 14px;font-size:.92rem;min-width:0}
+.aims b{font-family:var(--f-display);color:var(--blue)}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;
+  margin-block:18px;min-width:0}
+.chead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.tagnum{font-family:var(--f-display);font-size:.78rem;font-weight:700;letter-spacing:.1em;
+  color:var(--amber);background:var(--amber-soft);border-radius:5px;padding:3px 9px;flex:none}
+h2{font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700}
+.sub{color:var(--muted);font-size:.93rem;margin-top:6px;max-width:68ch}
+
+/* controls */
+.ctrls{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;margin-top:18px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+label{font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+select,input[type=number]{font:inherit;font-family:var(--f-mono);background:var(--paper);color:var(--ink);
+  border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;min-width:92px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
+
+/* expansion strip */
+.expr{font-family:var(--f-mono);font-size:clamp(1.05rem,2.6vw,1.5rem);font-weight:700;
+  margin-top:18px;word-break:break-word}
+.expr .b{color:var(--blue)}
+.chain{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.step{font-family:var(--f-mono);font-size:.95rem;background:var(--blue-soft);color:var(--blue);
+  border:1px solid color-mix(in srgb,var(--blue) 25%,transparent);border-radius:7px;padding:5px 10px;
+  font-variant-numeric:tabular-nums}
+.step.last{background:var(--amber-soft);color:var(--amber);
+  border-color:color-mix(in srgb,var(--amber) 35%,transparent);font-weight:700}
+.result{font-family:var(--f-mono);font-size:clamp(1.3rem,4vw,2rem);font-weight:700;color:var(--amber);
+  margin-top:14px}
+
+/* laws */
+.laws{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:20px}
+.law{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:0;text-align:left;
+  font:inherit;color:inherit;cursor:pointer;overflow:hidden;min-width:0}
+.law:hover{border-color:var(--blue)}
+.law .lw-top{display:flex;align-items:center;gap:10px;padding:13px 15px}
+.law .n{font-family:var(--f-display);font-weight:700;font-size:.8rem;color:var(--paper);
+  background:var(--blue);border-radius:5px;padding:2px 8px;flex:none}
+.law .f{font-family:var(--f-mono);font-weight:700;font-size:1rem;min-width:0;overflow-wrap:anywhere}
+.law .lw-body{padding:0 15px 14px;font-size:.9rem;color:var(--muted);border-top:1px dashed var(--line);
+  padding-top:12px}
+.law .eg{font-family:var(--f-mono);color:var(--amber);font-weight:700;display:block;margin-top:7px}
+
+/* square / cube visual */
+.vistabs{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.vistab{font:inherit;font-weight:600;font-size:.9rem;background:var(--paper);color:var(--muted);
+  border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer}
+.vistab[aria-pressed="true"]{background:var(--blue);color:var(--card);border-color:var(--blue)}
+.visrow{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.sqgrid{display:grid;gap:3px;flex:none}
+.sqgrid i{width:17px;height:17px;background:var(--blue);border-radius:3px;display:block}
+.layers{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.layer{display:grid;gap:3px}
+.layer i{width:13px;height:13px;background:var(--amber);border-radius:2px;display:block}
+.viscount{font-family:var(--f-mono);font-size:1.05rem;min-width:0}
+.viscount b{font-size:1.5rem;color:var(--amber);display:block}
+
+/* root estimator */
+.gauge{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:16px}
+.gaugerow{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.88rem;
+  color:var(--muted);margin-bottom:6px}
+.verdict{font-family:var(--f-mono);font-weight:700;margin-top:12px;font-size:1.02rem}
+.verdict.small{color:var(--blue)}.verdict.big{color:var(--bad)}.verdict.close{color:var(--good)}
+.between{font-family:var(--f-mono);margin-top:14px;font-size:1rem}
+.between b{color:var(--blue)}
+
+/* quiz */
+.qbox{margin-top:18px}
+.qtext{font-family:var(--f-mono);font-size:clamp(1.2rem,3.6vw,1.8rem);font-weight:700;
+  background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 22%,transparent);
+  border-radius:11px;padding:20px;text-align:center}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.opt{font:inherit;font-family:var(--f-mono);font-weight:700;font-size:1.05rem;background:var(--paper);
+  color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:13px 8px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.score{font-family:var(--f-mono);font-size:.95rem;color:var(--muted)}
+.score b{color:var(--good);font-size:1.15rem}
+.btn{font:inherit;font-weight:600;background:var(--blue);color:#fff;border:0;border-radius:9px;
+  padding:10px 22px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.fb{font-size:.93rem;margin-top:12px;min-height:1.5em}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+
+footer{padding-block:26px 44px;color:var(--muted);font-size:.85rem;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">Maths 7 · Bài 7 · trang 45–46</div>
+  <h1>Luỹ thừa<span class="sup">n</span> và Căn <span style="color:var(--amber)">√</span></h1>
+  <p class="lead">Powers and Roots — bảng giảng tương tác. Chiếu lên lớp, bấm trực tiếp để minh hoạ thay vì chỉ viết bảng.</p>
+  <ul class="aims">
+    <li><b>1.</b> Viết bình phương &amp; lập phương bằng luỹ thừa<br><span class="vi-en">Use index notation for squares and cubes</span></li>
+    <li><b>2.</b> Tính bình phương và căn bậc hai<br><span class="vi-en">Calculate squares and square roots</span></li>
+    <li><b>3.</b> Tính lập phương và căn bậc ba<br><span class="vi-en">Calculate cubes and cube roots</span></li>
+  </ul>
+</header>
+
+<!-- 1. INDEX BUILDER -->
+<section class="card">
+  <div class="chead"><span class="tagnum">CÔNG CỤ 1</span><h2>Máy bung luỹ thừa</h2></div>
+  <p class="sub">Chọn cơ số và số mũ, máy sẽ viết ra phép nhân đầy đủ rồi nhân từng bước một. Dùng để cho học sinh thấy số mũ <b>không phải</b> là phép nhân với chính số mũ.</p>
+  <div class="ctrls">
+    <div class="field"><label for="base">Cơ số (base)</label>
+      <select id="base"></select></div>
+    <div class="field"><label for="idx">Số mũ (index)</label>
+      <select id="idx"></select></div>
+  </div>
+  <div class="expr" id="expr"></div>
+  <div class="chain" id="chain"></div>
+  <div class="result" id="res"></div>
+  <p class="sub" id="note" style="margin-top:12px"></p>
+</section>
+
+<!-- 2. LAWS -->
+<section class="card">
+  <div class="chead"><span class="tagnum">CÔNG CỤ 2</span><h2>Sáu quy tắc luỹ thừa</h2></div>
+  <p class="sub">Bấm từng thẻ để mở lời giải thích và ví dụ. Che hết lại rồi gọi học sinh đoán luật nào đang dùng.</p>
+  <div class="laws" id="laws"></div>
+</section>
+
+<!-- 3. WHY SQUARED / CUBED -->
+<section class="card">
+  <div class="chead"><span class="tagnum">CÔNG CỤ 3</span><h2>Vì sao gọi là bình phương và lập phương?</h2></div>
+  <p class="sub">Số mũ 2 vẽ ra một hình <b>vuông</b>, số mũ 3 xếp thành một khối <b>lập phương</b>. Kéo thanh trượt để thấy hình lớn dần.</p>
+  <div class="vistabs">
+    <button class="vistab" id="tab-sq" aria-pressed="true">Bình phương  n²</button>
+    <button class="vistab" id="tab-cu" aria-pressed="false">Lập phương  n³</button>
+  </div>
+  <div class="ctrls" style="margin-top:14px">
+    <div class="field" style="flex:1;min-width:220px">
+      <label for="nsize">Chọn n</label>
+      <input type="range" id="nsize" min="1" max="12" value="7">
+    </div>
+  </div>
+  <div class="visrow">
+    <div id="visshape"></div>
+    <div class="viscount" id="viscount"></div>
+  </div>
+</section>
+
+<!-- 4. ROOT ESTIMATOR -->
+<section class="card">
+  <div class="chead"><span class="tagnum">CÔNG CỤ 4</span><h2>Dò căn bậc hai</h2></div>
+  <p class="sub">Đúng phương pháp trong sách: tìm hai số chính phương gần nhất, rồi thử dần số thập phân ở giữa. Kéo thanh trượt, máy bình phương lại ngay để học sinh thấy "quá nhỏ — quá lớn — vừa khít".</p>
+  <div class="ctrls">
+    <div class="field"><label for="target">Tìm căn của số</label>
+      <input type="number" id="target" value="40" min="2" max="400" step="1"></div>
+  </div>
+  <div class="between" id="between"></div>
+  <div class="gauge">
+    <div class="gaugerow"><span id="glo"></span><span id="ghi"></span></div>
+    <input type="range" id="guess" min="0" max="100" value="30">
+    <div class="verdict" id="verdict"></div>
+  </div>
+</section>
+
+<!-- 5. QUICK FIRE -->
+<section class="card">
+  <div class="chead"><span class="tagnum">CÔNG CỤ 5</span><h2>Bắn nhanh 30 giây</h2></div>
+  <p class="sub">Câu hỏi tự sinh ngẫu nhiên — dùng để khởi động đầu giờ hoặc chia lớp thành hai đội tính điểm.</p>
+  <div class="qbox">
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <div class="qfoot">
+      <span class="score">Đúng <b id="sc">0</b> / <span id="tot">0</span></span>
+      <span style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn ghost" id="reset">Đặt lại điểm</button>
+        <button class="btn" id="next">Câu tiếp theo</button>
+      </span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Giáo viên Phương Uyên · Maths 7 Integrated Programme</span>
+  <span>Powers and Roots · trang 45–46</span>
+</footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- 1. index builder ---------- */
+  var base = $('base'), idx = $('idx');
+  for (var b = 2; b <= 12; b++) base.insertAdjacentHTML('beforeend', '<option value="'+b+'"'+(b===3?' selected':'')+'>'+b+'</option>');
+  for (var e = 0; e <= 8; e++) idx.insertAdjacentHTML('beforeend', '<option value="'+e+'"'+(e===4?' selected':'')+'>'+e+'</option>');
+
+  function fmt(n){ return n.toLocaleString('en-US').replace(/,/g, ' '); }
+  function buildPower(){
+    var b = +base.value, n = +idx.value;
+    var sup = '<sup>' + n + '</sup>';
+    if (n === 0){
+      $('expr').innerHTML = '<span class="b">' + b + sup + '</span> = 1';
+      $('chain').innerHTML = '';
+      $('res').textContent = '= 1';
+      $('note').innerHTML = '<b>Luật 2:</b> bất kỳ số nào mũ 0 cũng bằng 1 — kể cả ' + b + '. Không nhân lần nào cả.';
+      return;
+    }
+    if (n === 1){
+      $('expr').innerHTML = '<span class="b">' + b + sup + '</span> = ' + b;
+      $('chain').innerHTML = '';
+      $('res').textContent = '= ' + b;
+      $('note').innerHTML = '<b>Luật 1:</b> số mũ bằng 1 thì kết quả chính là cơ số.';
+      return;
+    }
+    var parts = [], run = b, chain = [];
+    for (var k = 0; k < n; k++) parts.push(b);
+    for (var j = 1; j < n; j++){ run = run * b; chain.push(run); }
+    $('expr').innerHTML = '<span class="b">' + b + sup + '</span> = ' + parts.join(' × ');
+    $('chain').innerHTML = [b].concat(chain).map(function(v, i, a){
+      return '<span class="step' + (i === a.length - 1 ? ' last' : '') + '">' + fmt(v) + '</span>';
+    }).join('');
+    $('res').textContent = '= ' + fmt(run);
+    var wrong = b * n;
+    $('note').innerHTML = 'Nhân <b>' + b + '</b> với chính nó <b>' + n + '</b> lần. Học sinh hay nhầm thành ' +
+      b + ' × ' + n + ' = ' + wrong + ' — hãy chỉ vào chuỗi trên để các em thấy khác nhau thế nào.';
+  }
+  base.addEventListener('change', buildPower);
+  idx.addEventListener('change', buildPower);
+  buildPower();
+
+  /* ---------- 2. laws ---------- */
+  var LAWS = [
+    ['a¹ = a', 'Số mũ bằng 1 thì kết quả chính là cơ số.', '7¹ = 7'],
+    ['a⁰ = 1', 'Số mũ bằng 0 thì kết quả LUÔN bằng 1.', '15⁰ = 1'],
+    ['10ⁿ', 'Cơ số 10: số mũ là bao nhiêu thì thêm bấy nhiêu số 0.', '10⁴ = 10 000'],
+    ['aᵐ × aⁿ = aᵐ⁺ⁿ', 'NHÂN cùng cơ số thì CỘNG số mũ.', '6² × 6⁵ = 6⁷'],
+    ['aᵐ ÷ aⁿ = aᵐ⁻ⁿ', 'CHIA cùng cơ số thì TRỪ số mũ.', '8⁹ ÷ 8³ = 8⁶'],
+    ['(aᵐ)ⁿ = aᵐⁿ', 'Luỹ thừa của luỹ thừa thì NHÂN hai số mũ.', '(4³)² = 4⁶']
+  ];
+  $('laws').innerHTML = LAWS.map(function(l, i){
+    return '<button class="law" aria-expanded="true">'
+      + '<span class="lw-top"><span class="n">LUẬT ' + (i + 1) + '</span><span class="f">' + l[0] + '</span></span>'
+      + '<span class="lw-body">' + l[1] + '<span class="eg">' + l[2] + '</span></span></button>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('.law'), function(el){
+    el.addEventListener('click', function(){
+      var open = el.getAttribute('aria-expanded') === 'true';
+      el.setAttribute('aria-expanded', String(!open));
+      el.querySelector('.lw-body').hidden = open;
+    });
+  });
+
+  /* ---------- 3. square / cube visual ---------- */
+  var mode = 'sq';
+  function drawShape(){
+    var n = +$('nsize').value;
+    var host = $('visshape');
+    if (mode === 'sq'){
+      host.innerHTML = '<div class="sqgrid" style="grid-template-columns:repeat(' + n + ',17px)">'
+        + new Array(n * n + 1).join('<i></i>') + '</div>';
+      $('viscount').innerHTML = '<b>' + n + '² = ' + (n * n) + '</b>'
+        + n + ' hàng × ' + n + ' cột = ' + (n * n) + ' ô<br>'
+        + '<span class="vi-en">a square with side ' + n + '</span>';
+    } else {
+      var m = Math.min(n, 6), layers = '';
+      for (var k = 0; k < m; k++){
+        layers += '<div class="layer" style="grid-template-columns:repeat(' + m + ',13px)">'
+          + new Array(m * m + 1).join('<i></i>') + '</div>';
+      }
+      host.innerHTML = '<div class="layers">' + layers + '</div>';
+      $('viscount').innerHTML = '<b>' + m + '³ = ' + (m * m * m) + '</b>'
+        + m + ' lớp, mỗi lớp ' + m + ' × ' + m + ' = ' + (m * m) + ' ô<br>'
+        + '<span class="vi-en">a cube with edge ' + m + (n > 6 ? ' — giới hạn 6 cho vừa màn hình' : '') + '</span>';
+    }
+  }
+  $('nsize').addEventListener('input', drawShape);
+  $('tab-sq').addEventListener('click', function(){
+    mode = 'sq'; $('tab-sq').setAttribute('aria-pressed','true'); $('tab-cu').setAttribute('aria-pressed','false'); drawShape();
+  });
+  $('tab-cu').addEventListener('click', function(){
+    mode = 'cu'; $('tab-cu').setAttribute('aria-pressed','true'); $('tab-sq').setAttribute('aria-pressed','false'); drawShape();
+  });
+  drawShape();
+
+  /* ---------- 4. root estimator ---------- */
+  function setupRoot(){
+    var t = Math.max(2, Math.min(400, Math.round(+$('target').value || 40)));
+    var lo = Math.floor(Math.sqrt(t)), hi = lo + 1;
+    var exact = lo * lo === t;
+    $('between').innerHTML = exact
+      ? '<b>' + lo + '² = ' + t + '</b> — đây là số chính phương, √' + t + ' = <b>' + lo + '</b> đúng tròn.'
+      : '<b>' + lo + '² = ' + (lo * lo) + '</b> (nhỏ hơn ' + t + ')  ·  <b>' + hi + '² = ' + (hi * hi)
+        + '</b> (lớn hơn ' + t + ')  →  √' + t + ' nằm giữa <b>' + lo + '</b> và <b>' + hi + '</b>.';
+    $('glo').textContent = lo + '.0';
+    $('ghi').textContent = hi + '.0';
+    var g = $('guess');
+    g.min = 0; g.max = 100; g.step = 1;
+    g.value = exact ? 0 : 50;
+    g.dataset.lo = lo;
+    showGuess();
+  }
+  function showGuess(){
+    var g = $('guess'), lo = +g.dataset.lo;
+    var x = Math.round((lo + (+g.value) / 100) * 100) / 100;
+    var t = Math.max(2, Math.min(400, Math.round(+$('target').value || 40)));
+    var sq = Math.round(x * x * 100) / 100;
+    var diff = sq - t;
+    var cls = Math.abs(diff) < 0.5 ? 'close' : (diff < 0 ? 'small' : 'big');
+    var word = Math.abs(diff) < 0.5 ? 'vừa khít — rất sát rồi!' : (diff < 0 ? 'vẫn còn quá NHỎ' : 'đã quá LỚN');
+    $('verdict').className = 'verdict ' + cls;
+    $('verdict').textContent = x.toFixed(2) + ' × ' + x.toFixed(2) + ' = ' + sq.toFixed(2) + '   →   ' + word;
+  }
+  $('target').addEventListener('input', setupRoot);
+  $('guess').addEventListener('input', showGuess);
+  setupRoot();
+
+  /* ---------- 5. quick fire ---------- */
+  var SQ = [], CU = [];
+  for (var i = 2; i <= 15; i++) SQ.push(i);
+  for (var i2 = 2; i2 <= 10; i2++) CU.push(i2);
+  var score = 0, asked = 0, answer = null;
+
+  function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+  function uniqueOpts(correct, maker){
+    var set = [correct], guard = 0;
+    while (set.length < 4 && guard++ < 200){
+      var v = maker();
+      if (set.indexOf(v) === -1) set.push(v);
+    }
+    while (set.length < 4) set.push(correct + set.length);
+    return set.sort(function(){ return Math.random() - 0.5; });
+  }
+  function newQuestion(){
+    var type = Math.floor(Math.random() * 4), qt = '', opts, why = '';
+    if (type === 0){
+      var b = pick([2,3,4,5,6,7,10,12]), n = pick([2,3]);
+      answer = Math.pow(b, n);
+      qt = b + '<sup>' + n + '</sup> = ?';
+      why = b + (n === 2 ? ' × ' + b : ' × ' + b + ' × ' + b) + ' = ' + answer;
+      opts = uniqueOpts(answer, function(){ return pick([b * n, answer + b, answer - b, b + n, Math.pow(b, n + 1)]); });
+    } else if (type === 1){
+      var r = pick(SQ);
+      answer = r;
+      qt = '√' + (r * r) + ' = ?';
+      why = r + ' × ' + r + ' = ' + (r * r);
+      opts = uniqueOpts(answer, function(){ return pick([r * r / 2, r + 1, r - 1, r + 2]); });
+    } else if (type === 2){
+      var c = pick(CU);
+      answer = c;
+      qt = '<span style="font-size:.7em;vertical-align:super">3</span>√' + (c * c * c) + ' = ?';
+      why = c + ' × ' + c + ' × ' + c + ' = ' + (c * c * c);
+      opts = uniqueOpts(answer, function(){ return pick([c * c, c + 1, c - 1, c + 3]); });
+    } else {
+      var b2 = pick([2,3,5,7,9]), m = pick([2,3,4]), n2 = pick([2,3,5]);
+      answer = m + n2;
+      qt = b2 + '<sup>' + m + '</sup> × ' + b2 + '<sup>' + n2 + '</sup> = ' + b2 + '<sup>?</sup>';
+      why = 'Nhân cùng cơ số thì CỘNG số mũ: ' + m + ' + ' + n2 + ' = ' + answer;
+      opts = uniqueOpts(answer, function(){ return pick([m * n2, Math.abs(m - n2), m + n2 + 1, m + n2 - 1]); });
+    }
+    $('qtext').innerHTML = qt;
+    $('fb').textContent = '';
+    $('fb').className = 'fb';
+    $('opts').innerHTML = opts.map(function(o){
+      return '<button class="opt" data-v="' + o + '">' + o + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('.opt'), function(btn){
+      btn.addEventListener('click', function(){
+        if (btn.disabled) return;
+        asked++;
+        var ok = +btn.dataset.v === answer;
+        Array.prototype.forEach.call(document.querySelectorAll('.opt'), function(o){
+          o.disabled = true;
+          if (+o.dataset.v === answer) o.classList.add('right');
+        });
+        if (!ok) btn.classList.add('wrong');
+        if (ok) score++;
+        $('sc').textContent = score;
+        $('tot').textContent = asked;
+        $('fb').textContent = (ok ? 'Chính xác. ' : 'Chưa đúng. ') + why;
+        $('fb').className = 'fb ' + (ok ? 'ok' : 'no');
+      });
+    });
+  }
+  $('next').addEventListener('click', newQuestion);
+  $('reset').addEventListener('click', function(){
+    score = 0; asked = 0; $('sc').textContent = '0'; $('tot').textContent = '0'; newQuestion();
+  });
+  newQuestion();
+})();
+</script>
+
+</body></html>

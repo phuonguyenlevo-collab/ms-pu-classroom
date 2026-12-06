@@ -1,0 +1,16 @@
+HUONG DAN DUA WEB LEN GITHUB PAGES (khong can code)
+
+1. Vao github.com, dang nhap (hoac tao tai khoan mien phi).
+2. Bam dau "+" goc tren ben phai -> New repository.
+   Dat ten, vi du: ms-pu-classroom. Chon Public. Bam Create repository.
+3. Trong trang repo moi, bam "uploading an existing file".
+4. Giai nen file zip tren may, mo thu muc ra, KEO THA TAT CA ben trong
+   (index.html, thu muc bai, file .nojekyll) vao trang GitHub.
+   Bam Commit changes.
+5. Vao Settings -> Pages. Muc "Branch" chon main, thu muc / (root). Bam Save.
+6. Doi 1-2 phut, link web se hien o dau trang Pages, dang:
+   https://TEN-TAI-KHOAN.github.io/ms-pu-classroom/
+   Gui link nay cho hoc sinh. Them #khoi-8 vao cuoi link de mo thang Khoi 8.
+
+THEM BAI MOI SAU NAY: nho Claude cap nhat, roi upload lai file index.html
+va file bai moi vao thu muc bai.

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 7 · Lesson 4 Vocabulary – Mỹ Hương</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--o:#F28C28;--od:#B95A0B;--ol:#FFF1E2;--ol2:#FFE1C2;--bg:#FFF9F2;--ink:#2A2522;--mut:#7A6E66;--g:#2E9E5B;--gl:#E4F6EB;--r:#D9483B;--rl:#FDECEA;--y:#F5B700;--line:#EEDFD0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+h1,h2,h3,.word,.big,.pnum,.qn{font-family:'Baloo 2',cursive}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+/* HERO */
+.hero{background:linear-gradient(135deg,#F9AE5F 0%,#F28C28 55%,#E8772A 100%);color:#fff;padding:26px 0 30px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.13)}
+.hero:before{content:"";position:absolute;right:120px;bottom:-90px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.1)}
+.kicker{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:14px;opacity:.95}
+.hero h1{font-size:clamp(30px,5.4vw,48px);margin:2px 0 6px;line-height:1.05}
+.hero .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:relative;z-index:1}
+.chip{background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.5);padding:6px 14px;border-radius:999px;font-weight:800;font-size:16px}
+.chip.me{background:#fff;color:var(--od)}
+.acc{margin-left:auto;display:flex;gap:6px}
+.acc button{border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;padding:5px 12px;font-weight:800;font-size:15px}
+.acc button.on{background:#fff;color:var(--od)}
+/* NAV */
+.navbar{position:sticky;top:0;z-index:20;background:rgba(255,249,242,.94);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--line)}
+#steps{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;max-width:1080px;margin:auto;scrollbar-width:none}
+.stp{display:flex;align-items:center;gap:6px;border:2px solid var(--ol2);background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:15px;white-space:nowrap;color:var(--ink);transition:.15s}
+.stp:hover{transform:translateY(-1px)}
+.stp.on{background:var(--o);color:#fff;border-color:var(--o);box-shadow:0 4px 0 var(--od)}
+.stp.done:not(.on){border-color:var(--g);color:var(--g)}
+/* SECTIONS */
+main{padding-bottom:80px}
+.ph{display:flex;align-items:center;gap:14px;margin:26px 0 10px;flex-wrap:wrap}
+.pnum{background:var(--o);color:#fff;border-radius:14px;padding:4px 14px;font-weight:800;font-size:20px;box-shadow:0 4px 0 var(--od)}
+.ph h2{margin:0;font-size:clamp(24px,3.6vw,32px);line-height:1.1}
+.clock{margin-left:auto;font-weight:800;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px;color:var(--mut)}
+.clock.warn{border-color:var(--o);color:var(--od);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.inst{background:var(--ol);border-left:6px solid var(--o);padding:12px 16px;border-radius:12px;margin-bottom:18px}
+.inst b{color:var(--od)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tbtn{border:2px solid var(--o);background:#fff;color:var(--od);border-radius:12px;padding:8px 14px;font-weight:800;font-size:16px}
+.tbtn.on{background:var(--o);color:#fff}
+/* LEARN CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{background:#fff;border-radius:22px;padding:18px 18px 14px;box-shadow:0 6px 18px rgba(180,110,40,.10);border-top:7px solid var(--o);position:relative;transition:.2s}
+.card.got{border-top-color:var(--g)}
+.ctop{display:flex;justify-content:space-between;align-items:center}
+.num{background:var(--ol);color:var(--od);font-weight:900;border-radius:10px;padding:2px 10px;font-size:15px}
+.emo{font-size:34px;line-height:1}
+.word{font-size:34px;margin:4px 0 0;line-height:1.1;color:var(--ink)}
+.pos{font-family:'Nunito';font-size:17px;color:var(--mut);font-weight:700;font-style:italic}
+.pron{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.ipa{font-size:19px;color:var(--od);font-weight:700}
+.stress{background:#FFF7D6;border:1.5px dashed var(--y);border-radius:8px;padding:0 8px;font-size:15px;font-weight:800;letter-spacing:.03em}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.btns button{border:0;background:var(--ol);color:var(--od);border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px;transition:.1s}
+.btns button:first-child{background:var(--o);color:#fff;box-shadow:0 3px 0 var(--od)}
+.btns button:active{transform:translateY(2px)}
+.def,.vi{border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:17px}
+.def{background:#F4F7FF;border:1.5px solid #DCE5FB}
+.vi{background:#FFF8EE;border:1.5px solid var(--ol2)}
+.def b,.vi b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.vi .vitext{font-weight:800;color:var(--od);transition:.2s}
+body.hidevi .vitext{filter:blur(7px);cursor:pointer;user-select:none}
+body.hidevi .vitext.peek{filter:none}
+.ex{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.ex i{display:block;font-size:17px}
+.ex small{display:block;color:var(--mut);font-size:15px}
+mark{background:linear-gradient(transparent 55%,#FFD79E 55%);color:inherit;font-weight:800;font-style:normal}
+.mini{border:0;background:var(--ol);border-radius:10px;padding:4px 8px;font-size:16px}
+.got-l{display:flex;gap:10px;align-items:center;font-weight:800;font-size:16px;padding:10px 12px;border-radius:12px;background:#F7F3EF;cursor:pointer;user-select:none}
+.got-l input{width:22px;height:22px;accent-color:var(--g)}
+.card.got .got-l{background:var(--gl);color:var(--g)}
+/* CHECK & RESULT */
+.checkrow{display:flex;flex-direction:column;align-items:center;gap:14px;margin:28px 0 10px}
+.check{background:var(--g);color:#fff;font-size:21px;padding:14px 34px;border-radius:18px;border:0;font-weight:900;box-shadow:0 6px 0 #1E7A43;transition:.1s}
+.check:active{transform:translateY(4px);box-shadow:0 2px 0 #1E7A43}
+.check:disabled{background:#B9C9BF;box-shadow:0 6px 0 #98A89E;cursor:default}
+.result{width:100%;max-width:720px;border-radius:18px;padding:16px 20px;text-align:center;font-weight:700;display:none}
+.result.ok,.result.mid,.result.bad,.result.warn{display:block;animation:pop .35s}
+.result.ok{background:var(--gl);border:2.5px solid var(--g)}
+.result.mid{background:#FFF7D6;border:2.5px solid var(--y)}
+.result.bad{background:var(--rl);border:2.5px solid var(--r)}
+.result.warn{background:#FFF7D6;border:2.5px dashed var(--y)}
+.result .big{font-size:46px;line-height:1;color:var(--ink)}
+.result button{margin-top:10px;border:0;background:var(--o);color:#fff;font-weight:900;font-size:18px;border-radius:14px;padding:10px 22px;box-shadow:0 4px 0 var(--od)}
+.result a{color:var(--od);text-decoration:underline;cursor:pointer;font-weight:900}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+/* MATCH */
+.mwrap{display:grid;grid-template-columns:1fr 1.45fr;gap:16px}
+.colh{font-weight:900;color:var(--mut);font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.mi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:2.5px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:10px;font-size:17px;font-weight:700;color:var(--ink);transition:.15s;min-height:56px}
+.mi:hover{border-color:var(--o)}
+.mi.paired{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 9%,#fff)}
+.mi.sel{outline:4px solid var(--y);transform:scale(1.02)}
+.badge{flex:none;min-width:30px;height:30px;border-radius:50%;background:var(--pc,var(--o));color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px}
+.badge.empty{background:#E5DCD3;color:#fff}
+.mi .wd{font-size:20px;font-weight:900}
+.spk{margin-left:auto;font-size:16px;padding:2px 6px;border-radius:8px;background:var(--ol)}
+.mi .fix{display:block;color:var(--g);font-weight:900;font-size:14px}
+.right{border-color:var(--g)!important;background:var(--gl)!important}
+.wrongx{border-color:var(--r)!important;background:var(--rl)!important}
+/* MC */
+.q{background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:14px;box-shadow:0 4px 12px rgba(180,110,40,.08);border:2px solid transparent}
+.q.done{border-color:var(--ol2)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.qn{flex:none;width:36px;height:36px;border-radius:12px;background:var(--o);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px}
+.qh p{margin:4px 0 10px;font-size:19px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.opt{border:2.5px solid var(--line);background:#FFFDFB;border-radius:14px;padding:12px 8px;font-size:18px;font-weight:800;color:var(--ink);transition:.12s}
+.opt:hover{border-color:var(--o);transform:translateY(-2px)}
+.opt.picked{background:var(--ol2);border-color:var(--o)}
+.opt.right{background:var(--gl);border-color:var(--g);color:var(--g)}
+.opt.wrongx{background:var(--rl);border-color:var(--r);color:var(--r);text-decoration:line-through}
+/* FILL & LISTEN */
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:#fff;border:2.5px dashed var(--o);border-radius:16px;padding:12px;margin-bottom:16px;position:sticky;top:62px;z-index:5}
+.bank .bt{font-size:13px;font-weight:900;color:var(--mut);width:100%;letter-spacing:.1em;text-transform:uppercase}
+.wchip{border:2px solid var(--o);background:var(--ol);color:var(--od);border-radius:999px;padding:5px 14px;font-weight:800;font-size:17px}
+.wchip.used{opacity:.35;text-decoration:line-through}
+.sent{background:#fff;padding:14px 16px;border-radius:16px;margin-bottom:12px;font-size:19px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 3px 10px rgba(180,110,40,.07)}
+.sent .tx{line-height:2.1}
+input.blank{font:inherit;font-weight:800;border:none;border-bottom:3px dashed var(--o);width:180px;max-width:60vw;text-align:center;background:var(--ol);border-radius:8px 8px 0 0;padding:0 6px;color:var(--od);outline:none}
+input.blank:focus{background:#FFE6C9;border-bottom-style:solid}
+input.blank.right{background:var(--gl);border-bottom:3px solid var(--g);color:var(--g)}
+input.blank.wrongx{background:var(--rl);border-bottom:3px solid var(--r);color:var(--r);text-decoration:line-through}
+.fixw{display:inline-block;margin-left:6px;color:var(--g);font-weight:900}
+.lrow{display:grid;grid-template-columns:auto auto 1fr auto;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:12px;box-shadow:0 3px 10px rgba(180,110,40,.07)}
+.play{width:62px;height:62px;border-radius:50%;border:0;background:var(--o);color:#fff;font-size:28px;box-shadow:0 4px 0 var(--od);transition:.1s}
+.play:active{transform:translateY(3px);box-shadow:0 1px 0 var(--od)}
+.play.slow{width:44px;height:44px;font-size:20px;background:var(--ol2);color:var(--od);box-shadow:0 3px 0 #E8C49C}
+.lrow input.blank{width:100%;font-size:22px}
+.hint{border:2px solid var(--y);background:#FFF7D6;border-radius:12px;padding:6px 10px;font-weight:800;font-size:15px}
+.hinttx{grid-column:1/-1;color:var(--mut);font-size:16px;font-weight:700;display:none}
+.hinttx.on{display:block}
+/* FINAL */
+.final{background:#fff;border-radius:28px;padding:28px 20px;text-align:center;box-shadow:0 10px 30px rgba(180,110,40,.15);border:3px solid var(--ol2);position:relative;overflow:hidden}
+.ring{width:190px;height:190px;border-radius:50%;margin:6px auto 10px;display:grid;place-items:center;background:conic-gradient(var(--o) calc(var(--p)*1%),#F3E7DB 0)}
+.ring div{width:150px;height:150px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:56px;line-height:1}
+.ring small{display:block;font-size:18px;color:var(--mut)}
+.stars{font-size:46px;letter-spacing:6px}
+.stars span{display:inline-block;animation:starIn .6s backwards}
+@keyframes starIn{0%{transform:scale(0) rotate(-180deg)}80%{transform:scale(1.3)}100%{transform:scale(1)}}
+.fmsg{font-size:21px;font-weight:800;max-width:700px;margin:10px auto}
+.fmsg2{color:var(--mut);font-weight:700;max-width:680px;margin:0 auto 14px}
+.bars{max-width:560px;margin:18px auto;text-align:left}
+.bar{display:grid;grid-template-columns:150px 1fr 50px;gap:10px;align-items:center;margin-bottom:8px;font-weight:800;font-size:16px}
+.bar .tr{height:16px;border-radius:999px;background:#F3E7DB;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:linear-gradient(90deg,#F9AE5F,var(--o));border-radius:999px;width:0;transition:width 1.2s}
+.meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.meta span{background:var(--ol);border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+.review{text-align:left;max-width:700px;margin:16px auto 0}
+.review h3{margin:0 0 8px}
+.rv{display:flex;align-items:center;gap:10px;background:#FFF8EE;border:1.5px solid var(--ol2);border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.rv b{font-size:19px}
+.rv span{color:var(--mut);font-weight:700}
+.pend{background:#FFF7D6;border:2.5px dashed var(--y);border-radius:18px;padding:22px;text-align:center;font-weight:800;font-size:19px}
+.pend button{border:0;background:var(--o);color:#fff;font-weight:900;border-radius:12px;padding:8px 16px;margin:6px 4px;font-size:17px}
+.next{display:block;margin:6px auto 0;border:0;background:transparent;color:var(--od);font-weight:900;font-size:17px;text-decoration:underline}
+/* MODAL + TOAST */
+#remind{position:fixed;inset:0;background:rgba(42,37,34,.55);display:none;place-items:center;z-index:100;padding:20px}
+#remind.on{display:grid}
+.rcard{background:#fff;border-radius:28px;max-width:440px;width:100%;padding:26px 24px;text-align:center;border:4px solid var(--o);animation:wob .7s}
+.rcard .remo{font-size:84px;line-height:1;display:inline-block;animation:sway 1.2s infinite ease-in-out}
+.rcard p{font-size:20px;font-weight:800;margin:12px 0 18px}
+.rcard button{border:0;background:var(--o);color:#fff;font-weight:900;font-size:19px;border-radius:16px;padding:12px 24px;box-shadow:0 5px 0 var(--od)}
+@keyframes wob{0%{transform:scale(.3) rotate(-12deg)}60%{transform:scale(1.08) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes sway{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg) translateY(-6px)}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;z-index:90;transition:.3s;max-width:92vw;text-align:center}
+#toast.on{transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:95}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:20px}
+@media (max-width:640px){
+  body{font-size:17px}
+  .mwrap{grid-template-columns:1fr 1.25fr;gap:8px}
+  .mi{font-size:15px;padding:9px 8px;gap:6px}
+  .mi .wd{font-size:17px}
+  .opts{grid-template-columns:1fr 1fr}
+  .lrow{grid-template-columns:auto auto 1fr}
+  .lrow .hint{grid-column:1/-1}
+  .bar{grid-template-columns:110px 1fr 44px}
+  .acc{margin-left:0}
+  .bank{top:58px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">English · Grade 7 · Vocabulary Booster</div>
+    <h1>Lesson 4 – Advertising &amp; Marketing Words</h1>
+    <div class="row">
+      <span class="chip me">👩‍🎓 Mỹ Hương</span>
+      <span class="chip">10 words</span>
+      <span class="chip">5 parts</span>
+      <div class="acc"><button id="accGB" class="on" onclick="setAcc('en-GB')">🇬🇧 UK</button><button id="accUS" onclick="setAcc('en-US')">🇺🇸 US</button></div>
+    </div>
+  </div>
+</header>
+<div class="navbar"><nav id="steps"></nav></div>
+
+<main class="wrap">
+<!-- PART 1 LEARN -->
+<section id="s0">
+  <div class="ph"><span class="pnum">Part 1</span><h2>📖 Learn &amp; Listen</h2></div>
+  <div class="inst">Với mỗi từ: bấm <b>🔊 Nghe</b> → đọc to theo → bấm <b>🔁 ×3</b> để luyện nhắc lại 3 lần. Chú ý <b>âm nhấn</b> (chữ IN HOA). Khi đã đọc được, tích vào ô <b>“Em đã nghe &amp; đọc to được”</b>.</div>
+  <div class="tools">
+    <button class="tbtn" id="hideBtn" onclick="toggleVi()">🙈 Che nghĩa tiếng Việt (tự kiểm tra)</button>
+    <button class="tbtn" onclick="playAll()">▶️ Nghe cả 10 từ</button>
+  </div>
+  <div class="grid" id="learnGrid"></div>
+  <div class="checkrow"><button class="check" id="chk0" onclick="checkLearn()">✅ Check Part 1</button><div class="result" id="res0"></div></div>
+</section>
+
+<!-- PART 2 MATCH -->
+<section id="s1" hidden>
+  <div class="ph"><span class="pnum">Part 2</span><h2>🧩 Match the words</h2><span class="clock" id="clk1">⏱ 0:00</span></div>
+  <div class="inst">Bấm 1 từ ở <b>cột trái</b> (sẽ nghe phát âm) rồi bấm <b>nghĩa tiếng Việt</b> đúng ở cột phải. Muốn đổi thì bấm lại vào cặp đã nối để gỡ ra.</div>
+  <div class="mwrap"><div><div class="colh">English</div><div id="mL"></div></div><div><div class="colh">Tiếng Việt</div><div id="mR"></div></div></div>
+  <div class="checkrow"><button class="check" id="chk1" onclick="checkMatch()">✅ Check Part 2</button><div class="result" id="res1"></div></div>
+</section>
+
+<!-- PART 3 MC -->
+<section id="s2" hidden>
+  <div class="ph"><span class="pnum">Part 3</span><h2>🎯 Choose the right word</h2><span class="clock" id="clk2">⏱ 0:00</span></div>
+  <div class="inst">Đọc <b>definition</b> (định nghĩa tiếng Anh) và chọn từ đúng. Mỗi lần chọn, em sẽ nghe được cách đọc từ đó.</div>
+  <div id="mcList"></div>
+  <div class="checkrow"><button class="check" id="chk2" onclick="checkMC()">✅ Check Part 3</button><div class="result" id="res2"></div></div>
+</section>
+
+<!-- PART 4 FILL -->
+<section id="s3" hidden>
+  <div class="ph"><span class="pnum">Part 4</span><h2>✏️ Complete the sentences</h2><span class="clock" id="clk3">⏱ 0:00</span></div>
+  <div class="inst"><b>Gõ</b> từ còn thiếu vào chỗ trống (hoặc bấm vào ô trống rồi chạm vào từ trong khung). Mỗi từ dùng <b>1 lần</b>. Bấm 🔊 để nghe cả câu sau khi điền.</div>
+  <div class="bank" id="bank"></div>
+  <div id="fillList"></div>
+  <div class="checkrow"><button class="check" id="chk3" onclick="checkFill()">✅ Check Part 4</button><div class="result" id="res3"></div></div>
+</section>
+
+<!-- PART 5 LISTEN -->
+<section id="s4" hidden>
+  <div class="ph"><span class="pnum">Part 5</span><h2>🎧 Listen &amp; Write the word</h2><span class="clock" id="clk4">⏱ 0:00</span></div>
+  <div class="inst">Bấm <b>🔊</b> để nghe cô đọc <b>definition</b> (định nghĩa tiếng Anh), rồi <b>gõ đúng chính tả từ tiếng Anh</b> có nghĩa đó. Nghe chưa kịp thì bấm <b>🐢</b> để nghe chậm. Bí quá thì bấm <b>💡 Gợi ý</b> (không bị trừ điểm đâu!).</div>
+  <div id="lsList"></div>
+  <div class="checkrow"><button class="check" id="chk4" onclick="checkListen()">✅ Check Part 5</button><div class="result" id="res4"></div></div>
+</section>
+
+<!-- RESULT -->
+<section id="s5" hidden>
+  <div class="ph"><span class="pnum">🏆</span><h2>Your Result</h2></div>
+  <div id="resultBox"></div>
+</section>
+</main>
+<footer>Grade 7 · Lesson 4 Vocabulary · Made for Mỹ Hương 🧡</footer>
+
+<div id="remind"><div class="rcard"><div class="remo" id="remEmo">🐢</div><p id="remTx"></p><button onclick="closeRemind()">Em làm tiếp đây! 💪</button></div></div>
+<div id="toast"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+const STUDENT="Mỹ Hương", SEED=7;
+const V=[
+{w:'catchy',p:'adj',ipa:'/ˈkætʃi/',st:'CATCH·y',en:'likely to attract interest or attention',vi:'bắt tai, dễ nhớ, thu hút sự chú ý',ex:'The advert has a catchy song that everyone sings.',exvi:'Quảng cáo có một bài hát bắt tai mà ai cũng hát theo.',emo:'🎵'},
+{w:'billboard',p:'n',ipa:'/ˈbɪlbɔːd/',st:'BILL·board',en:'a large outdoor board for displaying advertisements',vi:'biển quảng cáo lớn ngoài trời',ex:'There is a huge billboard next to the main road.',exvi:'Có một biển quảng cáo khổng lồ cạnh con đường chính.',emo:'🪧'},
+{w:'appeal',p:'n',ipa:'/əˈpiːl/',st:'a·PPEAL',en:'way to grab the attention of someone and convince them to make a purchase',vi:'sức hút, sự hấp dẫn (khiến người ta muốn mua)',ex:'Bright colours give the product more appeal.',exvi:'Màu sắc tươi sáng làm sản phẩm hấp dẫn hơn.',emo:'✨'},
+{w:'social',p:'adj',ipa:'/ˈsəʊʃl/',st:'SO·cial',en:'wanting to spend time with groups of other people',vi:'thích giao du, hòa đồng',ex:'My cousin is very social – she loves meeting new people.',exvi:'Chị họ tôi rất hòa đồng – chị ấy thích gặp gỡ người mới.',emo:'🥳'},
+{w:'potential',p:'adj',ipa:'/pəˈtenʃl/',st:'po·TEN·tial',en:'possibility, rather than the reality of something',vi:'tiềm năng, có khả năng (chưa thành hiện thực)',ex:'Teenagers are potential customers for this new phone.',exvi:'Thanh thiếu niên là khách hàng tiềm năng của chiếc điện thoại mới này.',emo:'🌱'},
+{w:'sponsorship',p:'n',ipa:'/ˈspɒnsəʃɪp/',st:'SPON·sor·ship',en:'supporting a person, organisation, or activity by giving money or other help',vi:'sự tài trợ',ex:'Our football team got sponsorship from a sports brand.',exvi:'Đội bóng của chúng tôi nhận được tài trợ từ một hãng thể thao.',emo:'🤝'},
+{w:'groundbreaking',p:'adj',ipa:'/ˈɡraʊndbreɪkɪŋ/',st:'GROUND·break·ing',en:'original and important; showing a new way of doing or thinking about things',vi:'mang tính đột phá, tiên phong',ex:'The smartphone was a groundbreaking invention.',exvi:'Điện thoại thông minh là một phát minh mang tính đột phá.',emo:'🚀'},
+{w:'empower',p:'v',ipa:'/ɪmˈpaʊə(r)/',st:'em·POW·er',en:'to give someone the power and/or encouragement to achieve something',vi:'trao quyền, tiếp thêm sức mạnh / động lực',ex:'This club empowers girls to learn coding.',exvi:'Câu lạc bộ này tiếp thêm động lực cho các bạn nữ học lập trình.',emo:'💪'},
+{w:'register',p:'v',ipa:'/ˈredʒɪstə(r)/',st:'REG·is·ter',en:'to put your information on an official list or record; to sign up for something',vi:'đăng ký',ex:'You need to register online before the contest.',exvi:'Bạn cần đăng ký trực tuyến trước cuộc thi.',emo:'📝'},
+{w:'treasure',p:'v',ipa:'/ˈtreʒə(r)/',st:'TREA·sure',en:'to take great care of something because it is important to you',vi:'trân trọng, nâng niu (vì rất quý giá)',ex:'I treasure the letters from my grandmother.',exvi:'Tôi trân trọng những lá thư của bà tôi.',emo:'💎'}
+];
+const FILL=[
+'This song is so ___ that I can\'t stop singing it!',
+'Millions of drivers see that ___ on the highway every day.',
+'Cute animals in adverts have a strong ___ for young children.',
+'Tom is a very ___ boy; he enjoys hanging out with big groups of friends.',
+'The company is looking for ___ buyers in Asia.',
+'Thanks to the ___ from a bank, our school built a new library.',
+'Scientists have made a ___ discovery about the human brain.',
+'Good teachers ___ students to believe in themselves.',
+'Please ___ for the English Club before Friday.',
+'I will always ___ the memories of our summer trip together.'
+];
+const $=s=>document.querySelector(s);
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(SEED);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const IDX=V.map((v,i)=>i);
+const S={step:0,checked:[0,0,0,0,0],score:[0,0,0,0,0],missed:new Set(),warned:{},reminders:0,start:Date.now(),learned:new Set(),heard:new Set(),shown:false};
+
+/* ===== SOUND ===== */
+let AC;function ac(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)()}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type='sine',vol=.2,delay=0,to){try{const a=ac(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const SFX={
+ pop(){tone(520,.08,'triangle',.15,0,880)},
+ select(){tone(700,.07,'sine',.14);tone(1050,.08,'sine',.1,.05)},
+ snap(){tone(880,.06,'square',.06);tone(1320,.12,'sine',.14,.05)},
+ correct(){tone(660,.12,'sine',.2);tone(990,.22,'sine',.2,.1)},
+ wrong(){tone(240,.22,'sawtooth',.07,0,150);tone(180,.25,'sawtooth',.07,.18,110)},
+ level(){[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.18,i*.1));tone(1319,.4,'sine',.15,.42)},
+ sad(){[392,370,349,330].forEach((f,i)=>tone(f,.25,'triangle',.13,i*.22))},
+ boing(){tone(140,.35,'sine',.3,0,520);tone(520,.45,'sine',.22,.3,110)},
+ snore(){tone(95,.9,'sawtooth',.05,0,70);tone(320,.55,'sine',.12,1.0,1100);tone(90,.9,'sawtooth',.05,1.7,70);tone(320,.55,'sine',.12,2.7,1100)},
+ cuckoo(){tone(784,.18,'sine',.2);tone(622,.3,'sine',.2,.22);tone(784,.18,'sine',.2,.7);tone(622,.3,'sine',.2,.92)},
+ fanfare(){const n=[[523,0],[523,.15],[523,.3],[659,.45],[784,.75],[659,1.0],[784,1.15],[1047,1.45]];n.forEach(([f,t])=>{tone(f,.28,'triangle',.18,t);tone(f/2,.28,'sine',.08,t)})}
+};
+
+/* ===== SPEECH ===== */
+let ACC='en-GB',voices=[];
+function loadV(){try{voices=speechSynthesis.getVoices()}catch(e){}}
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+function pickVoice(){const L=voices.filter(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(ACC.toLowerCase()));return L.find(v=>/Google|Natural|Sonia|Libby|Daniel|Samantha|Aria|Jenny/i.test(v.name))||L[0]||voices.find(v=>/^en/i.test(v.lang))}
+function say(text,rate=.9){if(!('speechSynthesis' in window)){toast('Thiết bị này chưa hỗ trợ đọc âm thanh 😢');return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=pickVoice();if(v)u.voice=v;u.lang=v?v.lang:ACC;u.rate=rate;speechSynthesis.speak(u)}catch(e){}}
+function setAcc(a){ACC=a;$('#accGB').classList.toggle('on',a==='en-GB');$('#accUS').classList.toggle('on',a==='en-US');SFX.pop();say(a==='en-GB'?'British English':'American English')}
+
+/* ===== UI HELPERS ===== */
+let tT;function toast(m){const t=$('#toast');t.innerHTML=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2600)}
+const STEPS=[['📖','Learn'],['🧩','Match'],['🎯','Choose'],['✏️','Fill'],['🎧','Listen'],['🏆','Result']];
+function renderSteps(){$('#steps').innerHTML=STEPS.map((s,i)=>`<button class="stp ${i===S.step?'on':''} ${S.checked[i]?'done':''}" onclick="go(${i})"><span>${S.checked[i]?'✅':s[0]}</span>${i<5?'Part '+(i+1)+' · ':''}${s[1]}</button>`).join('')}
+function go(i){SFX.pop();S.step=i;document.querySelectorAll('main>section').forEach((el,k)=>el.hidden=k!==i);renderSteps();act();window.scrollTo({top:0,behavior:'smooth'});if(i===5)renderResult()}
+function hl(s,w){const stem=w.length>5?w.slice(0,-1):w;return s.replace(new RegExp('\\b('+stem+'\\w*)','i'),'<mark>$1</mark>')}
+function partMsg(p){return p>=1?'Hoàn hảo! 💯 Không sai câu nào luôn!':p>=.8?'Giỏi quá! 🌟 Gần như tuyệt đối rồi!':p>=.5?'Khá lắm! 👍 Xem lại các câu màu đỏ nhé 👀':'Cố lên nào! 💪 Đọc kỹ đáp án màu xanh rồi đi tiếp nhé!'}
+function tryCheck(part,answered,doCheck){const box=$('#res'+part);if(answered<10&&!S.warned[part]){S.warned[part]=1;SFX.wrong();box.className='result warn';box.innerHTML=`⚠️ Em còn <b>${10-answered}</b> câu chưa làm. Làm tiếp nhé — hoặc bấm <b>Check</b> lần nữa để nộp luôn.`;return}doCheck()}
+function finishPart(part,correct,missed){S.checked[part]=1;S.score[part]=correct;missed.forEach(i=>S.missed.add(i));const p=correct/10,box=$('#res'+part);box.className='result '+(p>=.8?'ok':p>=.5?'mid':'bad');box.innerHTML=`<div class="big">${correct}/10</div><div>${partMsg(p)}</div>${part<4?`<button onclick="go(${part+1})">Sang Part ${part+2} →</button>`:`<button onclick="go(5)">🏆 Xem kết quả tổng</button>`}`;p>=.8?SFX.level():p>=.5?SFX.correct():SFX.sad();if(p>=1)confetti(80);$('#chk'+part).disabled=true;renderSteps();setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'center'}),150)}
+
+/* ===== PART 1 LEARN ===== */
+function renderLearn(){$('#learnGrid').innerHTML=V.map((v,i)=>`
+<article class="card ${S.learned.has(i)?'got':''}" id="lc${i}">
+ <div class="ctop"><span class="num">${i+1} / 10</span><span class="emo">${v.emo}</span></div>
+ <h3 class="word">${v.w} <span class="pos">(${v.p})</span></h3>
+ <div class="pron"><span class="ipa">${v.ipa}</span><span class="stress" title="Âm nhấn">${v.st}</span></div>
+ <div class="btns"><button onclick="hear(${i},.85)">🔊 Nghe</button><button onclick="hear(${i},.5)">🐢 Chậm</button><button onclick="rep3(${i})">🔁 ×3</button></div>
+ <div class="def"><b>Definition</b>${v.en}</div>
+ <div class="vi"><b>Nghĩa tiếng Việt</b><span class="vitext" onclick="this.classList.toggle('peek')">${v.vi}</span></div>
+ <div class="ex"><button class="mini" onclick="SFX.pop();say(V[${i}].ex,.85)">🔊</button><div><i>${hl(v.ex,v.w)}</i><small>${v.exvi}</small></div></div>
+ <label class="got-l"><input type="checkbox" ${S.learned.has(i)?'checked':''} onchange="learnTick(${i},this)"> Em đã nghe &amp; đọc to được</label>
+</article>`).join('')}
+function hear(i,r){say(V[i].w,r);S.heard.add(i)}
+function rep3(i){S.heard.add(i);toast('🗣️ Nghe và đọc to theo 3 lần nhé!');[0,2200,4400].forEach(t=>setTimeout(()=>say(V[i].w,.85),t))}
+function learnTick(i,el){if(el.checked&&!S.heard.has(i)){el.checked=false;SFX.wrong();toast('Ơ, em chưa bấm 🔊 nghe từ này mà! 😜');return}if(el.checked){S.learned.add(i);SFX.correct()}else S.learned.delete(i);$('#lc'+i).classList.toggle('got',el.checked)}
+function toggleVi(){document.body.classList.toggle('hidevi');const on=document.body.classList.contains('hidevi');$('#hideBtn').classList.toggle('on',on);$('#hideBtn').textContent=on?'👀 Hiện lại nghĩa tiếng Việt':'🙈 Che nghĩa tiếng Việt (tự kiểm tra)';if(on)toast('Đoán nghĩa trong đầu, rồi chạm vào ô mờ để xem đáp án!');SFX.pop()}
+function playAll(){IDX.forEach((i,k)=>setTimeout(()=>{say(V[i].w,.85);S.heard.add(i);const c=$('#lc'+i);c.style.transform='scale(1.04)';setTimeout(()=>c.style.transform='',700)},k*1800))}
+function checkLearn(){const miss=IDX.filter(i=>!S.learned.has(i)),box=$('#res0');if(!miss.length){S.checked[0]=1;SFX.level();confetti(60);box.className='result ok';box.innerHTML='🎉 Tuyệt vời! Em đã luyện đủ 10 từ rồi. Bắt đầu thử thách nào!<br><button onclick="go(1)">Sang Part 2 →</button>';renderSteps()}else{SFX.wrong();box.className='result bad';box.innerHTML=`Còn <b>${miss.length}</b> từ chưa tích: ${miss.map(i=>`<a onclick="document.getElementById('lc${i}').scrollIntoView({behavior:'smooth',block:'center'})">${V[i].w}</a>`).join(', ')}`}}
+
+/* ===== PART 2 MATCH ===== */
+const COL=['#F28C28','#3B82F6','#10B981','#A855F7','#E11D48','#0EA5E9','#CA8A04','#EC4899','#14B8A6','#6366F1'];
+const M={L:shuffle(IDX),R:shuffle(IDX),sel:null,pairs:{}};
+function owner(mi){const k=Object.keys(M.pairs).find(k=>M.pairs[k]===mi);return k===undefined?-1:+k}
+function renderMatch(){const ck=S.checked[1];
+$('#mL').innerHTML=M.L.map((wi,k)=>{const p=M.pairs[wi]!==undefined;const st=ck?(M.pairs[wi]===wi?'right':'wrongx'):'';return `<button class="mi ${M.sel===wi?'sel':''} ${p?'paired':''} ${st}" style="--pc:${COL[k]}" onclick="mL(${wi})"><span class="badge">${k+1}</span><span class="wd">${V[wi].w}</span><span class="spk" onclick="event.stopPropagation();say('${V[wi].w}')">🔊</span></button>`}).join('');
+$('#mR').innerHTML=M.R.map(mi=>{const wi=owner(mi),p=wi>=0,k=p?M.L.indexOf(wi):-1;let st='',fx='';if(ck){const ok=wi===mi;st=ok?'right':'wrongx';if(!ok)fx=`<small class="fix">✔ ${V[mi].w}</small>`}return `<button class="mi ${p?'paired':''} ${st}" style="${p?'--pc:'+COL[k]:''}" onclick="mR(${mi})"><span class="badge ${p?'':'empty'}">${p?k+1:'?'}</span><span>${V[mi].vi}${fx}</span></button>`}).join('')}
+function mL(wi){if(S.checked[1])return;act();if(M.pairs[wi]!==undefined){delete M.pairs[wi];M.sel=null;SFX.pop()}else{M.sel=wi;SFX.select();say(V[wi].w)}renderMatch()}
+function mR(mi){if(S.checked[1])return;act();const o=owner(mi);if(M.sel===null){if(o>=0){delete M.pairs[o];SFX.pop();renderMatch()}else toast('👈 Chọn 1 từ tiếng Anh ở cột trái trước nhé!');return}if(o>=0)delete M.pairs[o];M.pairs[M.sel]=mi;M.sel=null;SFX.snap();renderMatch()}
+function checkMatch(){tryCheck(1,Object.keys(M.pairs).length,()=>{S.checked[1]=1;M.sel=null;renderMatch();const miss=IDX.filter(i=>M.pairs[i]!==i);finishPart(1,10-miss.length,miss)})}
+
+/* ===== PART 3 MC ===== */
+const MC=shuffle(IDX).map(a=>({a,o:shuffle([a,...shuffle(IDX.filter(j=>j!==a)).slice(0,3)])}));const mcA={};
+function renderMC(){const ck=S.checked[2];$('#mcList').innerHTML=MC.map((q,k)=>`<div class="q ${mcA[k]!==undefined?'done':''}"><div class="qh"><span class="qn">${k+1}</span><p>${V[q.a].en}</p></div><div class="opts">${q.o.map(o=>{let c=mcA[k]===o?'picked':'';if(ck){if(o===q.a)c='right';else if(mcA[k]===o)c='wrongx'}return `<button class="opt ${c}" onclick="mcPick(${k},${o})">${V[o].w}</button>`}).join('')}</div></div>`).join('')}
+function mcPick(k,o){if(S.checked[2])return;act();mcA[k]=o;SFX.select();say(V[o].w);renderMC()}
+function checkMC(){tryCheck(2,Object.keys(mcA).length,()=>{S.checked[2]=1;renderMC();const miss=MC.filter((q,k)=>mcA[k]!==q.a).map(q=>q.a);finishPart(2,10-miss.length,miss)})}
+
+/* ===== PART 4 FILL ===== */
+const FO=shuffle(IDX),BANK=shuffle(IDX);let lastIn=null;
+function renderFill(){$('#bank').innerHTML='<div class="bt">Word bank · chạm để điền</div>'+BANK.map(i=>`<button class="wchip" data-w="${V[i].w}" onclick="chip('${V[i].w}')">${V[i].w}</button>`).join('');
+$('#fillList').innerHTML=FO.map((i,k)=>`<div class="sent"><span class="qn">${k+1}</span><div class="tx">${FILL[i].replace('___',`<input class="blank" id="f${k}" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" onfocus="lastIn=this" oninput="act();updChips()">`)} <button class="mini" onclick="SFX.pop();sayFill(${k})">🔊</button><span id="fx${k}"></span></div></div>`).join('')}
+function sayFill(k){const v=$('#f'+k).value.trim()||'blank';say(FILL[FO[k]].replace('___',v),.85)}
+function chip(w){if(S.checked[3])return;let t=lastIn;if(!t||t.disabled){t=[...document.querySelectorAll('#fillList input')].find(x=>!x.value.trim());if(!t)return toast('Bấm vào 1 ô trống trước nhé ✏️')}t.value=w;SFX.snap();say(w);act();updChips();const nx=[...document.querySelectorAll('#fillList input')].find(x=>!x.value.trim());if(nx){nx.focus({preventScroll:true});lastIn=nx}}
+function updChips(){const used=[...document.querySelectorAll('#fillList input')].map(x=>x.value.trim().toLowerCase());document.querySelectorAll('.wchip').forEach(c=>c.classList.toggle('used',used.includes(c.dataset.w)))}
+function checkFill(){const ins=[...document.querySelectorAll('#fillList input')];tryCheck(3,ins.filter(x=>x.value.trim()).length,()=>{const miss=[];ins.forEach((x,k)=>{const a=V[FO[k]].w,ok=x.value.trim().toLowerCase()===a;x.disabled=true;x.classList.add(ok?'right':'wrongx');if(!ok){miss.push(FO[k]);$('#fx'+k).innerHTML=`<span class="fixw">✔ ${a}</span>`}});finishPart(3,10-miss.length,miss)})}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('blank')){const all=[...document.querySelectorAll('input.blank:not(:disabled)')];const n=all[all.indexOf(e.target)+1];if(n)n.focus()}});
+
+/* ===== PART 5 LISTEN ===== */
+const LO=shuffle(IDX);
+function renderListen(){$('#lsList').innerHTML=LO.map((i,k)=>`<div class="lrow"><button class="play" onclick="act();say(V[${i}].en,.85)">🔊</button><button class="play slow" onclick="act();say(V[${i}].en,.6)">🐢</button><input class="blank" id="l${k}" placeholder="type the English word…" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="act()"><button class="hint" onclick="hint(${k})">💡 Gợi ý</button><div class="hinttx" id="h${k}">Definition: <i>“${V[i].en}”</i><br>Bắt đầu bằng chữ <b>“${V[i].w[0]}”</b> · ${V[i].w.length} chữ cái · nghĩa: <i>${V[i].vi}</i></div><div class="hinttx" id="lx${k}"></div></div>`).join('')}
+function hint(k){$('#h'+k).classList.add('on');SFX.pop();act()}
+function checkListen(){const ins=LO.map((i,k)=>$('#l'+k));tryCheck(4,ins.filter(x=>x.value.trim()).length,()=>{const miss=[];ins.forEach((x,k)=>{const a=V[LO[k]].w,ok=x.value.trim().toLowerCase()===a;x.disabled=true;x.classList.add(ok?'right':'wrongx');const fx=$('#lx'+k);fx.classList.add('on');fx.innerHTML=ok?`✅ <b>${a}</b> ${V[LO[k]].ipa}`:`✔ Đáp án: <b style="color:var(--g)">${a}</b> ${V[LO[k]].ipa} – ${V[LO[k]].vi}`;if(!ok)miss.push(LO[k])});finishPart(4,10-miss.length,miss)})}
+
+/* ===== TIMER + FUNNY REMINDER ===== */
+let lastAct=Date.now();function act(){lastAct=Date.now()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)act()});
+const REM=[
+['🐢',n=>`Ơ kìa ${n}! Câu này em ngắm hơn 2 phút rồi đó. Con rùa nhà cô còn chạy nhanh hơn nè!`,'boing'],
+['😴',n=>`Khò… khò… Ủa ${n} còn thức không đó? Chọn một đáp án để đánh thức bộ não nha!`,'snore'],
+['🧋',n=>`Cô Uyên uống hết ly trà sữa rồi mà ${n} vẫn chưa chọn xong! Nhanh lên kẻo cô gọi thêm ly nữa á!`,'cuckoo'],
+['🦥',n=>`Bạn Lười (Sloth) nhắn: “Ê ${n}, đừng giành danh hiệu chậm nhất thế giới của tớ nha!”`,'boing'],
+['🔊',n=>`Mẹo nhỏ cho ${n}: bấm nghe lại phát âm, đọc to theo 1 lần — đáp án sẽ tự “nhảy” ra đó!`,'cuckoo'],
+['⏰',n=>`Tíc tắc tíc tắc… Đồng hồ cũng bắt đầu ngáp rồi nè! Làm tiếp thôi nào ${n} ơi!`,'snore']];
+let remI=0,remOpen=false;
+function showRemind(){const r=REM[remI++%REM.length];S.reminders++;remOpen=true;$('#remEmo').textContent=r[0];$('#remTx').textContent=r[1](STUDENT);$('#remind').classList.add('on');SFX[r[2]]()}
+function closeRemind(){remOpen=false;$('#remind').classList.remove('on');SFX.pop();act()}
+setInterval(()=>{const p=S.step;if(p<1||p>4||S.checked[p]||document.hidden){return}const el=Math.floor((Date.now()-lastAct)/1000);const c=$('#clk'+p);if(c){c.textContent=`⏱ ${Math.floor(el/60)}:${String(el%60).padStart(2,'0')}`;c.classList.toggle('warn',el>=90)}if(el>=120&&!remOpen)showRemind()},1000);
+
+/* ===== RESULT ===== */
+function renderResult(){const box=$('#resultBox');const pend=[0,1,2,3,4].filter(p=>!S.checked[p]);if(pend.length){box.innerHTML=`<div class="pend">⏳ ${STUDENT} ơi, em còn <b>${pend.length}</b> phần chưa bấm <b>Check</b>:<br>${pend.map(p=>`<button onclick="go(${p})">Part ${p+1} · ${STEPS[p][1]}</button>`).join('')}</div>`;return}
+const tot=S.score.slice(1).reduce((a,b)=>a+b,0),s10=Math.round(tot/40*100)/10,mins=Math.max(1,Math.round((Date.now()-S.start)/60000));
+let st,msg,msg2;
+if(s10>=9){st=3;msg=`🏆 XUẤT SẮC, ${STUDENT}! Em đúng là một học sinh <i>groundbreaking</i> 🚀`;msg2='Phát âm, nghĩa, chính tả — em nắm chắc hết rồi. Cô cực kỳ tự hào về em! Hãy “treasure” phong độ này nhé 💎'}
+else if(s10>=7){st=2;msg=`🌟 Rất tốt, ${STUDENT}! Em nhớ được hầu hết các từ rồi đó!`;msg2='Chỉ còn vài từ nhỏ cần ôn lại thôi. Nghe lại các từ bên dưới 2–3 lần là em sẽ đạt điểm tuyệt đối lần sau!'}
+else if(s10>=5){st=1;msg=`👍 Khá lắm, ${STUDENT}! Em đang tiến bộ từng bước đó!`;msg2='Mỗi lần sai là một lần não “register” thêm thông tin mới 😉 Ôn lại các từ bên dưới rồi làm lại bài nhé — chắc chắn sẽ cao hơn!'}
+else{st=0;msg=`🌱 Không sao đâu, ${STUDENT}! Hạt giống nào cũng cần thời gian để lớn.`;msg2='Em có <i>potential</i> rất lớn đó! Quay lại Part 1, nghe và đọc to từng từ thêm vài lần, rồi thử lại — cô tin em làm được! 💪'}
+const parts=[['🧩 Match',1],['🎯 Choose',2],['✏️ Fill',3],['🎧 Listen',4]];
+const rv=[...S.missed];
+box.innerHTML=`<div class="final">
+<div class="stars">${[0,1,2].map(i=>`<span style="animation-delay:${.3+i*.25}s;${i<st?'':'filter:grayscale(1);opacity:.3'}">⭐</span>`).join('')}</div>
+<div class="ring" style="--p:${s10*10}"><div>${s10}<small>/ 10 điểm</small></div></div>
+<div class="fmsg">${msg}</div><div class="fmsg2">${msg2}</div>
+<div class="meta"><span>✅ Đúng ${tot}/40 câu</span><span>⏱ ${mins} phút</span><span>${S.reminders?`😴 Bị nhắc “ngủ gật”: ${S.reminders} lần`:'⚡ Không bị nhắc lần nào!'}</span></div>
+<div class="bars">${parts.map(([n,p])=>`<div class="bar"><span>${n}</span><div class="tr"><i data-w="${S.score[p]*10}"></i></div><b>${S.score[p]}/10</b></div>`).join('')}</div>
+${rv.length?`<div class="review"><h3>📌 Từ cần ôn lại (${rv.length})</h3>${rv.map(i=>`<div class="rv"><button class="mini" onclick="say(V[${i}].w,.8)">🔊</button><b>${V[i].w}</b> <span>${V[i].ipa} · ${V[i].vi}</span></div>`).join('')}</div>`:'<div class="fmsg2">🎯 Không có từ nào cần ôn lại — hoàn hảo!</div>'}
+</div>`;
+setTimeout(()=>document.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'),200);
+if(!S.shown){S.shown=true;setTimeout(()=>{if(s10>=5){SFX.fanfare();confetti(s10>=9?220:120)}else SFX.correct()},300)}}
+
+/* ===== CONFETTI ===== */
+function confetti(n){const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#F28C28','#F5B700','#2E9E5B','#3B82F6','#EC4899','#A855F7'];const P=Array.from({length:n},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:4+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)],a:Math.random()*6,va:(Math.random()-.5)*.3}));let f=0;(function d(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<240)requestAnimationFrame(d);else x.clearRect(0,0,c.width,c.height)})()}
+
+/* ===== INIT ===== */
+renderSteps();renderLearn();renderMatch();renderMC();renderFill();renderListen();
+</script>
+</body>
+</html>

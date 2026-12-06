@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocab Check · Unit 6 – Lớp 9 (sửa bài)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Gloock&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--mute:#666;--line:#d4d4d4;--soft:#f2f2f2;--ok:#1d7a46;--okbg:#e7f5ec;--bad:#c0392b;--badbg:#fbe9e7}
+*{box-sizing:border-box}body{margin:0;background:#fafafa;color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:18px;line-height:1.55}
+button{font-family:inherit}.hidden{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px 90px}
+header.hero{background:#fff;border-bottom:4px solid var(--ink);padding:20px 0 14px}
+.hero .tag{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.16em;padding:4px 12px}
+.hero h1{font-family:Gloock,serif;font-weight:400;font-size:40px;margin:8px 0 0;line-height:1.1}
+.hero .meta{color:var(--mute);font-size:15.5px}.hero .meta b{color:var(--ink)}
+.bar{position:sticky;top:0;z-index:30;background:rgba(250,250,250,.97);border-bottom:1.5px solid var(--ink)}
+.bar .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 18px}
+.tabs{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.tab{border:2px solid var(--ink);background:#fff;font-weight:700;font-size:15px;padding:5px 12px;border-radius:0;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff}
+.btn{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:5px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover:not(:disabled){background:var(--soft)}.btn.pri{background:var(--ink);color:#fff}.btn.pri:hover{background:#333}
+.btn.sm{font-size:13.5px;padding:2px 9px}.btn:disabled{opacity:.35;cursor:not-allowed}
+.who{border:2px dashed var(--ink);padding:3px 12px;font-weight:700;font-size:15px}.who.empty{color:var(--mute);border-color:var(--line)}
+.view{display:none}.view.on{display:block}
+.part{background:#fff;border:2px solid var(--ink);margin:22px 0}
+.ph{border-bottom:2px solid var(--ink);padding:12px 20px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.ph .tx{flex:1;min-width:260px}.ph h2{margin:0;font-size:23px;letter-spacing:.02em}.ph p{margin:3px 0 0;color:var(--mute);font-size:15px;font-style:italic}
+.ph h2 .n{background:var(--ink);color:#fff;padding:0 8px;margin-right:6px}
+table.wf{width:100%;border-collapse:collapse}
+.wf th{background:var(--ink);color:#fff;font-size:14.5px;padding:6px;border:1px solid var(--ink)}
+.wf th small{font-weight:400;opacity:.8}
+.wf td{border:1px solid #bbb;padding:6px 8px;vertical-align:top;font-size:17px}
+.wf td.gw{font-weight:800;font-size:18px;white-space:nowrap;vertical-align:middle}
+.wf td.gw i{font-weight:400;color:var(--mute);font-size:14px}
+.wf td.no{font-weight:800;text-align:center;vertical-align:middle;width:40px}
+.wf td.x{background:repeating-linear-gradient(135deg,#e3e3e3 0 4px,#f4f4f4 4px 9px)}
+.wf tr.cur td{background:#fffbe6}.wf tr.cur td.x{background:repeating-linear-gradient(135deg,#e8e2c8 0 4px,#fffbe6 4px 9px)}
+.cell{cursor:pointer;border:2px dashed #888;padding:2px 8px;display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#555;min-width:60px}
+.cell:hover{border-color:var(--ink);color:var(--ink)}
+.wd{display:block;margin:1px 0}.wd b{font-family:Lora,serif;font-size:18px}.wd small{display:block;color:var(--mute);font-size:13.5px;line-height:1.25}
+.wd.g b{text-decoration:underline}
+.tyw{display:flex;flex-direction:column;gap:4px}.ty{font:inherit;font-size:16px;padding:3px 6px;border:2px solid #bbb;width:100%;min-width:110px;outline:none}.ty:focus{border-color:var(--ink)}.ty.right{border-color:var(--ok);background:var(--okbg)}.ty.wrong{border-color:var(--bad);background:var(--badbg)}
+.rowctl{display:flex;gap:4px;flex-wrap:wrap;width:150px}
+.spk{border:1.5px solid var(--ink);background:#fff;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:12px;vertical-align:middle;flex:none}
+.spk.s{width:24px;height:24px;font-size:11px}.spk:hover{background:var(--soft)}
+.call{border:1.5px solid var(--ink);background:#fff;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px}
+.traps{border:2px solid var(--ink);margin:14px 20px 20px;padding:10px 16px}
+.traps h3{margin:0 0 6px;font-size:18px}
+.trp{display:flex;gap:10px;align-items:center;padding:5px 0;border-top:1px dashed #bbb}
+.trp:first-of-type{border-top:none}
+.trp .q{flex:1}
+.list{padding:6px 20px 16px}
+.it{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid #ddd;align-items:start}
+.it .k{font-weight:800;font-size:16px;border:2px solid var(--ink);text-align:center;padding:2px 0}
+.it .vi{font-size:20px;font-weight:700}
+.it .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.inp{font:inherit;font-size:18px;padding:5px 10px;border:2px solid #bbb;outline:none;width:min(420px,100%)}
+.inp:focus{border-color:var(--ink)}.inp.right{border-color:var(--ok);background:var(--okbg)}.inp.wrong{border-color:var(--bad);background:var(--badbg)}
+.ansb{font-family:Lora,serif;font-weight:700;font-size:19px;border-left:5px solid var(--ink);padding:2px 10px;background:var(--soft)}
+.ansb small{font-family:"Be Vietnam Pro";font-weight:500;color:var(--mute);font-size:13.5px}
+.res{font-weight:700}.res.ok{color:var(--ok)}.res.bad{color:var(--bad)}
+.sent{font-family:Lora,serif;font-size:20px}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.opt{font:inherit;font-size:18px;font-weight:700;border:2px solid #bbb;background:#fff;padding:6px 16px;cursor:pointer}
+.opt:hover{border-color:var(--ink)}.opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ok)}.opt.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.note{color:var(--mute);font-size:15px}
+.blank{border-bottom:2px solid var(--ink);padding:0 18px}
+.blank.ok{border-color:var(--ok);color:var(--ok);font-weight:700;padding:0 4px}
+#toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:80;padding:16px 34px;font-size:32px;font-weight:800;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .2s;text-align:center;max-width:90vw;border:3px solid #fff}
+#toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#toast.ok{background:#111}#toast.bad{background:#555}#toast.info{background:#222}
+#toast .em{display:block;font-size:50px;line-height:1.1}#toast .sub{display:block;font-size:18px;font-weight:600;opacity:.9}
+.ov{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;border:3px solid var(--ink);max-width:640px;width:100%;padding:22px 24px;max-height:92vh;overflow:auto}
+.modal h2{margin:0 0 6px;font-family:Gloock,serif;font-weight:400;font-size:28px}
+.cls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.clsb{border:2px solid var(--ink);background:#fff;padding:16px;cursor:pointer;text-align:left;font:inherit}.clsb:hover{background:var(--soft)}
+.clsb .big{font-size:38px}.clsb b{display:block;font-size:19px;margin-top:4px}.clsb span{color:var(--mute);font-size:15px}
+.slot{font-size:46px;font-weight:800;text-align:center;padding:26px 8px;min-height:120px;border:3px dashed var(--ink);margin:14px 0}
+.slot.final{background:var(--ink);color:#fff;border-style:solid}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:16px 20px}
+.st{border:2px solid var(--ink);padding:8px 12px;display:flex;align-items:center;gap:8px}
+.st .nm{flex:1;font-weight:700;cursor:pointer}.st .pt{font-size:24px;font-weight:800}.st .cl{font-size:12.5px;color:var(--mute);font-weight:500}
+.st.top1{background:var(--ink);color:#fff}.st.top1 .cl{color:#ccc}
+.st .pm{border:1.5px solid currentColor;background:none;color:inherit;width:26px;height:26px;cursor:pointer;font-weight:800}
+.confetti{position:fixed;top:-10px;width:9px;height:13px;z-index:90;pointer-events:none;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.6}}
+.shake{animation:shk .45s}@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pad{padding:12px 20px}
+.prog{font-weight:700}
+@media(max-width:760px){.cls{grid-template-columns:1fr}.wf td{font-size:15px}}
+</style></head><body>
+<header class="hero"><div class="wrap"><span class="tag">VOCAB CHECK · ENGLISH 9 · UNIT 6</span>
+<h1>Vietnamese Lifestyles: Then and Now</h1>
+<div class="meta">GV: <b>Cô Phương Uyên</b> · Lớp: <b id="clsName">—</b> · Part A Word forms · Part B Key vocabulary · Part C Collocations</div></div></header>
+<div class="bar"><div class="wrap">
+<div class="tabs"><button class="tab on" data-v="A">A · Word forms</button><button class="tab" data-v="B">B · Key vocab</button><button class="tab" data-v="C">C · Collocations</button><button class="tab" data-v="board">🏆 Bảng điểm</button></div>
+<span class="who empty" id="who">🙋 Chưa gọi ai</span><button class="btn pri" id="callBtn">🎲 Gọi tên</button>
+<select id="zoomSel" class="btn sm" title="Cỡ chữ khi chiếu"><option value="1">🔠 100%</option><option value="1.25">🔠 125%</option><option value="1.5">🔠 150%</option><option value="1.75">🔠 175%</option><option value="2">🔠 200%</option></select>
+<button class="btn sm" id="rosBtn">✏️ DS lớp</button><button class="btn sm" id="clsBtn">🔄 Đổi lớp</button></div></div>
+<main class="wrap" id="app"></main><div id="toast"></div>
+<div class="ov hidden" id="ovStart"><div class="modal">
+<h2>Hôm nay sửa bài lớp nào?</h2><p class="note" style="margin:0">Điểm và lượt gọi tên lưu riêng cho từng lớp trên máy này.</p>
+<div class="cls"><button class="clsb" data-c="solo"><div class="big">👩‍🎓</div><b>Lớp 1 học sinh</b><span>Học sinh: Quỳnh Anh</span></button>
+<button class="clsb" data-c="group"><div class="big">👥</div><b>Lớp đông</b><span id="grpInfo">18 học sinh · 🎲 random gọi tên</span></button></div>
+<details><summary style="cursor:pointer;font-weight:700">✏️ Sửa danh sách lớp đông</summary><p class="note">Mỗi dòng 1 tên.</p>
+<textarea class="inp" id="rosterTa" style="min-height:220px;width:100%"></textarea>
+<div style="margin-top:8px;display:flex;gap:8px"><button class="btn" id="rosterSave">💾 Lưu danh sách</button><button class="btn" id="rosterReset">↺ Danh sách gốc</button></div></details>
+</div></div>
+<div class="ov hidden" id="ovRos"><div class="modal"><h2>✏️ Danh sách lớp đông</h2>
+<p class="note" style="margin:0 0 8px">Mỗi dòng 1 tên. Thêm, xoá hoặc sửa tên rồi bấm Lưu. Điểm của bạn nào giữ nguyên nếu tên không đổi.</p>
+<textarea class="inp" id="rosTa2" style="min-height:300px;width:100%"></textarea>
+<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="rosSave2">💾 Lưu danh sách</button><button class="btn" id="rosReset2">↺ Danh sách gốc</button><button class="btn" id="rosClose2">Đóng</button><span class="note" id="rosCount"></span></div></div></div>
+<div class="ov hidden" id="ovCall"><div class="modal" style="text-align:center"><h2>🎲 Ai sẽ trả lời?</h2><div class="slot" id="slot">…</div>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center"><button class="btn pri" id="spinAgain">🎲 Quay lại</button><button class="btn" id="callOk">✅ Bạn này trả lời!</button><label class="note"><input type="checkbox" id="noRepeat" checked> Không gọi lặp lại</label></div>
+<p class="note" id="callNote"></p><button class="btn sm" id="rosBtn2">✏️ Sửa danh sách lớp</button></div></div>
+<script>
+const DATA={"WF": [["tradition", "n", ["*tradition"], null, null, ["traditional"], ["traditionally"]], ["depend", "v", ["dependence", "independence"], null, ["*depend"], ["dependent", "independent", "dependable"], ["independently"]], ["privacy", "n", ["*privacy"], null, ["privatise"], ["private"], ["privately"]], ["personal", "adj", ["person", "personality"], null, ["personalise"], ["*personal"], ["personally"]], ["democratic", "adj", ["democracy"], ["democrat"], ["democratise"], ["*democratic"], ["democratically"]], ["relationship", "n", ["relation", "*relationship"], ["relative"], ["relate"], ["related"], ["relatively"]], ["extended", "adj", ["extension"], null, ["extend"], ["*extended", "extensive"], ["extensively"]], ["value", "n", ["*value"], null, ["value"], ["valuable", "invaluable"], null], ["comfort", "n", ["*comfort"], null, ["comfort"], ["comfortable", "uncomfortable"], ["comfortably"]], ["history", "n", ["*history"], ["historian"], null, ["historical", "historic"], ["historically"]], ["exhibition", "n", ["*exhibition", "exhibit"], ["exhibitor"], ["exhibit"], null, null], ["improve", "v", ["improvement"], null, ["*improve"], null, null], ["replace", "v", ["replacement"], null, ["*replace"], ["replaceable", "irreplaceable"], null], ["protect", "v", ["protection"], ["protector"], ["*protect"], ["protective"], null], ["confident", "adj", ["confidence"], null, null, ["*confident"], ["confidently"]], ["access", "n", ["*access"], null, ["access"], ["accessible", "inaccessible"], null], ["determined", "adj", ["determination"], null, ["determine"], ["*determined"], null], ["memorise", "v", ["memory"], null, ["*memorise"], ["memorable"], ["memorably"]], ["modern", "adj", ["modernisation"], null, ["modernise"], ["*modern"], null], ["freedom", "n", ["*freedom"], null, ["free"], ["free"], ["freely"]]], "VI": {"tradition": "truyền thống", "traditional": "(thuộc) truyền thống", "traditionally": "theo truyền thống", "dependence": "sự phụ thuộc", "independence": "sự độc lập", "depend": "phụ thuộc (on)", "dependent": "phụ thuộc (on)", "independent": "độc lập (of/from)", "dependable": "đáng tin cậy", "independently": "một cách độc lập", "privacy": "sự riêng tư", "privatise": "tư nhân hoá", "private": "riêng tư", "privately": "một cách riêng tư", "person": "người", "personality": "tính cách", "personalise": "cá nhân hoá", "personal": "cá nhân", "personally": "về phần cá nhân", "democracy": "nền dân chủ", "democrat": "người theo chủ nghĩa dân chủ", "democratise": "dân chủ hoá", "democratic": "dân chủ", "democratically": "một cách dân chủ", "relation": "mối liên hệ", "relationship": "mối quan hệ", "relative": "họ hàng", "relate": "liên quan (to)", "related": "có liên quan", "relatively": "tương đối", "extension": "sự mở rộng", "extend": "kéo dài, mở rộng", "extended": "mở rộng, nhiều thế hệ", "extensive": "rộng rãi, bao quát", "extensively": "một cách rộng rãi", "value": "giá trị; coi trọng", "valuable": "quý giá", "invaluable": "vô giá (rất quý)", "comfort": "sự thoải mái; an ủi", "comfortable": "thoải mái", "uncomfortable": "không thoải mái", "comfortably": "một cách thoải mái", "history": "lịch sử", "historian": "nhà sử học", "historical": "thuộc về lịch sử", "historic": "mang tính lịch sử", "historically": "về mặt lịch sử", "exhibition": "cuộc triển lãm", "exhibit": "hiện vật; trưng bày", "exhibitor": "người/đơn vị trưng bày", "improvement": "sự cải thiện", "improve": "cải thiện", "replacement": "sự thay thế", "replace": "thay thế", "replaceable": "có thể thay thế", "irreplaceable": "không thể thay thế", "protection": "sự bảo vệ", "protector": "người bảo vệ", "protect": "bảo vệ", "protective": "bảo vệ, che chở", "confidence": "sự tự tin", "confident": "tự tin", "confidently": "một cách tự tin", "access": "sự tiếp cận; truy cập", "accessible": "dễ tiếp cận", "inaccessible": "khó tiếp cận", "determination": "sự quyết tâm", "determine": "xác định; quyết tâm", "determined": "quyết tâm", "memory": "trí nhớ, kí ức", "memorise": "ghi nhớ", "memorable": "đáng nhớ", "memorably": "một cách đáng nhớ", "modernisation": "sự hiện đại hoá", "modernise": "hiện đại hoá", "modern": "hiện đại", "freedom": "sự tự do", "free": "tự do; giải phóng", "freely": "một cách tự do"}, "TRAPS": ["<b>respectful</b> (lễ phép) ≠ <b>respectable</b> (đáng kính)", "<b>invaluable</b> = vô giá, RẤT QUÝ (không phải “không có giá trị”)", "<b>historic</b> (có ý nghĩa lịch sử quan trọng) ≠ <b>historical</b> (thuộc về lịch sử)", "<b>dependent ON</b> nhưng <b>independent OF / FROM</b>", "<b>relatively</b> = tương đối (không phải “một cách liên quan”)", "<b>free</b> vừa là adj (tự do, miễn phí) vừa là verb (giải phóng)"], "PB": [["khoảng cách thế hệ", "generation gap", 6], ["mức sống", "living standard", 2], ["điều kiện sống", "living conditions", 3], ["gia đình nhiều thế hệ", "extended family", 32], ["giá trị gia đình", "family values", 33], ["theo đuổi sở thích của mình", "pursue one's interests", 9], ["phụ thuộc vào", "depend on", 12], ["bảo vệ sự riêng tư của mình", "protect one's privacy", 25], ["thông tin cá nhân", "personal information", 24], ["tôn trọng sự độc lập của ai", "respect one's independence", 27], ["mối quan hệ cha mẹ – con cái", "parent-child relationship", 34], ["lỗi thời, kiểu cũ", "old-fashioned", 21], ["thiết bị điện tử", "electronic device", 11], ["nghỉ học sớm", "leave school early", 17], ["phụ giúp / nuôi gia đình", "support one's family", 18], ["ghi chép", "take notes", 42], ["cơ sở / điều kiện học tập", "learning facilities", 37], ["trang phục truyền thống", "traditional costume", 51], ["phương tiện đi lại", "means of transportation", 56], ["đặt nhu cầu của ai lên trước điều gì", "put the needs of sb ahead of sth", 35]], "PBALT": {"living standard": ["standard of living", "living standards"], "living conditions": ["living condition"], "family values": ["family value"], "pursue one's interests": ["pursue one's interest", "pursue my interests", "pursue your interests", "pursue their interests"], "protect one's privacy": ["protect privacy", "protect my privacy", "protect your privacy"], "respect one's independence": ["respect sb's independence", "respect somebody's independence", "respect someone's independence"], "electronic device": ["electronic devices"], "leave school early": ["leave school"], "support one's family": ["support the family", "support my family", "support their family"], "learning facilities": ["learning facility"], "traditional costume": ["traditional costumes"], "means of transportation": ["means of transport"], "put the needs of sb ahead of sth": ["put the needs of somebody ahead of something", "put the needs of someone ahead of something"]}, "PC": [["Teenagers want more freedom to ______ their own interests.", ["pursue", "follow up", "chase"], 0, "pursue one's interests: theo đuổi sở thích"], ["We should not depend too much ______ technology.", ["in", "on", "at"], 1, "depend on: phụ thuộc vào"], ["Many children in the past had to ______ school early to help their parents.", ["quit out", "leave", "drop"], 1, "leave school early: nghỉ học sớm"], ["Parents should ______ their children's independence.", ["respect", "regard", "admire"], 0, "respect one's independence: tôn trọng sự độc lập"], ["The students ______ a promise to spend less time online.", ["did", "made", "took"], 1, "make a promise: hứa"], ["Please ______ notes during the exhibition.", ["write", "make", "take"], 2, "take notes: ghi chép"], ["Learn to ______ your privacy when you use social media.", ["protect", "defend", "cover"], 0, "protect one's privacy: bảo vệ sự riêng tư"], ["Grandparents often put the needs of others ______ their own.", ["ahead of", "in front", "before of"], 0, "put the needs of sb ahead of sth"], ["Honest talks can help families ______ the generation gap.", ["bridge", "build", "cross over"], 0, "bridge the generation gap: thu hẹp khoảng cách thế hệ"], ["Modern appliances have ______ many old tools.", ["replaced", "changed", "exchanged"], 0, "replace sth: thay thế"]], "nA": 64};
+const ROSTER0=["Nguyễn Hoàng Long","Phó Kim Ngân","Nguyễn Thị Thanh Hà","Phạm Quỳnh Anh","Trần Quân Bảo","Yến Thanh","Minh Thảo","Nguyễn Minh Trí","Nguyễn Phúc Vinh","Lê Ngọc Vân","Nguyễn Ng Mai Phương","Ngô Gia Bảo","Ngô Gia Kiệt","Yến Linh","Hồng Nguyên","Tiến Dũng","Phương Nhi","Thảo Trang"];
+const SOLO="Quỳnh Anh";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let roster=store.get('u6_roster',ROSTER0);let MODE=store.get('vc6_mode','group');let S=null;
+function loadS(){S=store.get('vc6_state_'+MODE,null)||{};S.pts=S.pts||{};S.calls=S.calls||{};S.called=S.called||[];S.done=S.done||{};S.combo=S.combo||0}
+function save(){store.set('vc6_state_'+MODE,S)}
+const names=()=>MODE==='solo'?[SOLO]:roster;const curName=()=>MODE==='solo'?SOLO:(S.cur||null);
+/* ---------------- speech ---------------- */
+let VOICE=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();VOICE=vs.find(v=>/en-GB/i.test(v.lang)&&/Google|Natural|Libby|Sonia|Serena|Daniel|Hazel/i.test(v.name))||vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function clean4speech(t){return String(t).replace(/<[^>]+>/g,'').replace(/\bsb\b/g,'somebody').replace(/\bsth\b/g,'something').replace(/[“”"]/g,'').replace(/_+/g,' blank ').replace(/\//g,' or ')}
+function speak(t,rate,onend){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(clean4speech(t));u.lang='en-GB';if(VOICE)u.voice=VOICE;u.rate=rate||.9;if(onend){u.onend=onend;u.onerror=onend}speechSynthesis.speak(u)}catch(e){if(onend)setTimeout(onend,800)}}
+const spk=(t,c)=>`<button class="spk${c?' s':''}" data-say="${esc(t)}" title="Nghe">🔊</button>`;
+
+/* ---------------- sfx / toast ---------------- */
+let AC=null;
+function tone(f,t0,d,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,AC.currentTime+t0);g.gain.setValueAtTime(0,AC.currentTime+t0);g.gain.linearRampToValueAtTime(vol,AC.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t0+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d+.05);return o}
+function sfx(k){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  if(k==='ok'){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.35,'triangle',.25));tone(1568,.36,.4,'sine',.12)}
+  else if(k==='bad'){const o=tone(220,0,.28,'sawtooth',.16);o.frequency.linearRampToValueAtTime(140,AC.currentTime+.28);const o2=tone(180,.3,.4,'sawtooth',.16);o2.frequency.linearRampToValueAtTime(100,AC.currentTime+.7)}
+  else if(k==='tick'){tone(880,0,.05,'square',.06)}
+  else if(k==='win'){[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.07,.3,'triangle',.22))}
+  else if(k==='pop'){tone(660,0,.12,'sine',.18);tone(990,.06,.14,'sine',.12)}}catch(e){}}
+
+const OKP=["Dữ vậy chòi!","Số một luôn!","Quá là vuýp!","Dữ z shaoooo!"],OKE=["🔥","🥇","😎","🤩"],BADP=["Ê ê ê!","Rồi xong :)))","Huhuhu…","Nào nào nào!"],BADE=["👀","🫠","😭","🙅"];
+let TT=null;
+function toast(type,msg,sub,em){const t=$('#toast');t.className=type;t.innerHTML=`<span class="em">${em||'✨'}</span>${esc(msg)}${sub?`<span class="sub">${esc(sub)}</span>`:''}`;void t.offsetWidth;t.classList.add('show');clearTimeout(TT);TT=setTimeout(()=>t.classList.remove('show'),1900)}
+function confetti(n){const cs=['#111','#555','#999','#ddd'];for(let i=0;i<(n||40);i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=pick(cs);c.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
+function feedback(ok,el,pts){const nm=curName();if(ok){S.combo++;if(nm)S.pts[nm]=(S.pts[nm]||0)+(pts||1)}else S.combo=0;const i=Math.floor(Math.random()*4);
+  let sub=ok?(nm?`+${pts||1} điểm cho ${nm}`:'Chính xác!'):(nm?`${nm} ơi, xem lại đáp án nhé`:'Xem lại đáp án nhé');if(ok&&S.combo>=3)sub=`Combo x${S.combo}! `+sub;
+  sfx(ok?'ok':'bad');toast(ok?'ok':'bad',ok?OKP[i]:BADP[i],sub,ok?OKE[i]:BADE[i]);if(ok&&S.combo>=3&&S.combo%3===0)confetti(50);
+  if(el&&!ok){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}updWho();save()}
+function openStart(){$('#rosterTa').value=roster.join('\n');$('#grpInfo').textContent=`${roster.length} học sinh · dùng 🎲 random gọi tên`;$('#ovStart').classList.remove('hidden')}
+function setMode(m){MODE=m;store.set('vc6_mode',m);loadS();$('#ovStart').classList.add('hidden');$('#clsName').textContent=m==='solo'?'Lớp 1 HS – Quỳnh Anh':`Lớp đông – ${roster.length} HS`;$('#callBtn').textContent=m==='solo'?'🙋 Quỳnh Anh':'🎲 Gọi tên';updWho();renderAll()}
+function updWho(){const w=$('#who');const n=curName();if(n){w.classList.remove('empty');w.innerHTML=`🙋 ${esc(n)} <span style="color:var(--mute);font-weight:600">· ${S.pts[n]||0}đ</span>`}else{w.classList.add('empty');w.textContent='🙋 Chưa gọi ai'}}
+let spinT=null;
+function openCall(){
+  if(MODE==='solo'){S.calls[SOLO]=(S.calls[SOLO]||0)+1;save();sfx('pop');toast('info','Quỳnh Anh ơi!','Đến lượt em trả lời nè 😄','🙋');return}
+  $('#ovCall').classList.remove('hidden');spin()}
+function spin(){
+  const noRep=$('#noRepeat').checked;let pool=roster.filter(n=>!noRep||!S.called.includes(n));
+  if(!pool.length){S.called=[];pool=roster.slice();$('#callNote').textContent='🔁 Cả lớp đã được gọi hết một lượt – bắt đầu vòng mới!'}else $('#callNote').textContent=`Còn ${pool.length}/${roster.length} bạn chưa được gọi`;
+  const final=pick(pool);const slot=$('#slot');slot.classList.remove('final');let i=0,steps=20;clearTimeout(spinT);
+  const go=()=>{i++;slot.textContent=i>=steps?final:pick(roster);sfx('tick');if(i<steps)spinT=setTimeout(go,30+i*6);else{slot.classList.add('final');sfx('win');confetti(30);S.cur=final;if(!S.called.includes(final))S.called.push(final);S.calls[final]=(S.calls[final]||0)+1;save();updWho()}};go()}
+
+
+const norm=s=>String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"]/g,' ').replace(/\bsomebody\b|\bsomeone\b/g,'sb').replace(/\bsomething\b/g,'sth').replace(/\s+/g,' ').trim();
+let VIEW='A';
+function renderAll(){$('#app').innerHTML=`<section class="view" id="v-A">${rA()}</section><section class="view" id="v-B">${rB()}</section><section class="view" id="v-C">${rC()}</section><section class="view" id="v-board"></section>`;showView(VIEW);restore()}
+function showView(v){VIEW=v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));if(v==='board')rBoard()}
+const COLS=['Noun<br><small>(vật / khái niệm)</small>','Noun<br><small>(người)</small>','Verb','Adjective','Adverb'];
+function rA(){let h=`<div class="part"><div class="ph"><div class="tx"><h2><span class="n">A</span>Word forms – ${DATA.nA} từ cần điền</h2><p>${MODE==='solo'?'Quỳnh Anh gõ các dạng từ vào ô (mỗi ô nhỏ = 1 từ, thứ tự nào cũng được), rồi bấm <b>✔ Check</b> từng hàng hoặc <b>Check tất cả</b>. Ô xanh = đúng, ô đỏ = sai/thiếu, đáp án hiện ngay bên dưới. Đúng đủ cả hàng: +1 điểm.':'Gọi 1 bạn đọc cả hàng mình đã điền. Bấm ô <b>?</b> để mở từng dạng từ (số trong ô = số từ cần điền). Bạn điền <b>đủ & đúng</b> cả hàng thì bấm ✅ (+1 điểm).'}</p></div><div style="display:flex;gap:6px">${MODE==='solo'?'<button class="btn sm pri" id="aChkAll">✔ Check tất cả</button><span class="prog" id="aScore"></span>':''}<button class="btn sm" id="aAll">🔓 Mở hết</button><button class="btn sm" id="aHide">🔒 Ẩn hết</button></div></div>
+  <div style="overflow:auto"><table class="wf"><thead><tr><th>#</th><th>Từ cho sẵn</th>${COLS.map(c=>`<th>${c}</th>`).join('')}<th>Chấm</th></tr></thead><tbody>`;
+  DATA.WF.forEach((r,i)=>{h+=`<tr data-r="${i}"><td class="no">${i+1}</td><td class="gw">${esc(r[0])} <i>(${r[1]})</i> ${spk(r[0],1)}</td>`;
+    r.slice(2).forEach((c,j)=>{if(!c){h+='<td class="x"></td>';return}
+      const g=c.filter(w=>w[0]==='*').map(w=>w.slice(1)),n=c.length-g.length;
+      h+=`<td>${g.map(w=>`<span class="wd g"><b>${esc(w)}</b></span>`).join('')}${n?(MODE==='solo'?`<div class="tyw" data-ty="${i}_${j}">${Array.from({length:n},(_,k)=>`<input class="ty" data-k="${k}" autocomplete="off" spellcheck="false" placeholder="${n>1?(k+1)+'/'+n:'…'}" value="${esc(((S.ty||{})[i+'_'+j]||[])[k]||'')}">`).join('')}</div><span class="cell hidden" data-c="${i}_${j}"></span>`:`<span class="cell" data-c="${i}_${j}">? <small>(${n})</small></span>`):''}</td>`});
+    h+=`<td><div class="rowctl"><button class="call" title="Gọi 1 bạn">🎲</button><button class="btn sm" data-rowall="${i}">Mở hàng</button>${MODE==='solo'?`<button class="btn sm pri" data-rowchk="${i}">✔ Check</button>`:`<button class="btn sm" data-rowok="${i}">✅</button><button class="btn sm" data-rowbad="${i}">❌</button>`}</div></td></tr>`});
+  h+=`</tbody></table></div><div class="traps"><h3>⚠ Bẫy hay gặp – hỏi cả lớp trước rồi mở</h3>${DATA.TRAPS.map((t,i)=>`<div class="trp"><span class="q">${i+1}. <span class="hidden" data-trap="${i}">${t}</span><span class="note" data-trapq="${i}">Bẫy số ${i+1} — bấm để mở</span></span><button class="btn sm" data-trapbtn="${i}">👁 Mở</button></div>`).join('')}</div></div>`;return h}
+function openCell(td,i,j){const c=DATA.WF[i][2+j];const sp=$(`.cell[data-c="${i}_${j}"]`);if(!sp)return;
+  sp.outerHTML=c.filter(w=>w[0]!=='*').map(w=>`<span class="wd"><b>${esc(w)}</b> ${spk(w,1)}<small>${esc(DATA.VI[w]||'')}</small></span>`).join('')}
+const nz=w=>norm(w).replace(/iz(e|es|ed|ing|ation|ations)\b/g,'is$1');
+function rowCheck(i,silent){const r=DATA.WF[i];let all=true,got=0,tot=0;S.ty=S.ty||{};
+  r.slice(2).forEach((c,j)=>{if(!c)return;const need=c.filter(w=>w[0]!=='*');if(!need.length)return;const box=$(`.tyw[data-ty="${i}_${j}"]`);if(!box)return;
+    const ins=$$('.ty',box);const left=need.map(nz);ins.forEach(inp=>{const v=nz(inp.value);const k=left.indexOf(v);if(v&&k>=0){left.splice(k,1);inp.className='ty right';got++}else{inp.className='ty wrong';all=false}});tot+=need.length;
+    S.ty[i+'_'+j]=ins.map(x=>x.value);openCell(null,i,j)});
+  const tr=$(`tr[data-r="${i}"]`);S.done['A'+i]={got,tot};
+  if(!silent){feedback(all,tr);updScoreA()}return {got,tot}}
+function updScoreA(){const el=$('#aScore');if(!el)return;let g=0;for(const [k,v] of Object.entries(S.done))if(k[0]==='A')g+=v.got;el.textContent=` ${g}/${DATA.nA} từ đúng · ≈ ${(g/DATA.nA*5).toFixed(1)}/5đ`}
+function rB(){return `<div class="part"><div class="ph"><div class="tx"><h2><span class="n">B</span>Key vocabulary – Việt → Anh</h2><p>Gọi 1 bạn đọc đáp án của mình. Gõ vào ô rồi bấm Check (máy chấp nhận cả biến thể như <i>standard of living</i>), hoặc bấm 👁 Đáp án để mở.</p></div></div><div class="list">${DATA.PB.map((p,i)=>`<div class="it" data-b="${i}"><span class="k">${i+1}</span><div><div class="vi">${esc(p[0])}</div><div class="ctl"><input class="inp" placeholder="English…" autocomplete="off" spellcheck="false"><button class="btn pri" data-bchk="${i}">✔ Check</button><button class="btn sm" data-bshow="${i}">👁 Đáp án</button><button class="call" title="Gọi 1 bạn">🎲</button><span class="res"></span></div><div class="out"></div></div></div>`).join('')}</div></div>`}
+function bAnswer(i){const p=DATA.PB[i];return `<div class="ansb" style="margin-top:6px">${esc(p[1])} ${spk(p[1].replace(/\bsb\b/,'somebody').replace(/\bsth\b/,'something'),1)} <small>· STT trong giấy: #${p[2]}</small></div>`}
+function bCheck(i){const el=$(`.it[data-b="${i}"]`),inp=$('.inp',el),v=inp.value.trim();if(!v){toast('info','Chưa điền đáp án nè!','','✋');return}
+  const p=DATA.PB[i];const acc=[p[1],...(DATA.PBALT[p[1]]||[])].map(norm);const ok=acc.includes(norm(v));
+  inp.classList.toggle('right',ok);inp.classList.toggle('wrong',!ok);const r=$('.res',el);r.className='res '+(ok?'ok':'bad');r.textContent=ok?'✓ Đúng':'✗ Chưa đúng';
+  $('.out',el).innerHTML=bAnswer(i)+(ok?'':`<div style="margin-top:4px"><button class="btn sm" data-bgv="${i}">✅ GV chấm đúng</button></div>`);
+  S.done['B'+i]=ok?1:0;feedback(ok,el);speak(p[1])}
+function rC(){return `<div class="part"><div class="ph"><div class="tx"><h2><span class="n">C</span>Collocations</h2><p>Gọi 1 bạn đọc đáp án đã khoanh, cô bấm lựa chọn của bạn đó để chấm.</p></div></div><div class="list">${DATA.PC.map((p,i)=>`<div class="it" data-cq="${i}"><span class="k">${i+1}</span><div><div class="sent">${esc(p[0]).replace('______','<span class="blank">&nbsp;</span>')}</div><div class="opts">${p[1].map((o,j)=>`<button class="opt" data-o="${j}">${esc(o)}</button>`).join('')}<button class="call" title="Gọi 1 bạn">🎲</button></div><div class="out"></div></div></div>`).join('')}</div></div>`}
+function cAns(i,j,silent){const el=$(`.it[data-cq="${i}"]`);if(el.dataset.done)return;el.dataset.done=1;const p=DATA.PC[i];const ok=j===p[2];
+  $$('.opt',el).forEach((b,k)=>{if(k===p[2])b.classList.add('right');else if(k===j)b.classList.add('wrong')});
+  const bl=$('.blank',el);bl.textContent=p[1][p[2]];bl.classList.add('ok');const full=p[0].replace('______',p[1][p[2]]);
+  $('.out',el).innerHTML=`<div class="ansb" style="margin-top:6px">${esc(p[3])} ${spk(full,1)}</div>`;
+  if(!silent){S.done['C'+i]=j;feedback(ok,el);speak(full)}}
+function restore(){for(const [k,v] of Object.entries(S.done)){if(k[0]==='C')cAns(+k.slice(1),v,true);if(k[0]==='A'&&MODE==='solo')rowCheck(+k.slice(1),true)}updScoreA()}
+function rBoard(){const ns=names();const mx=Math.max(0,...ns.map(n=>S.pts[n]||0));
+  $('#v-board').innerHTML=`<div class="part"><div class="ph"><div class="tx"><h2>🏆 Bảng điểm – ${MODE==='solo'?'Lớp Quỳnh Anh':'Lớp đông'}</h2><p>Mỗi câu / hàng đúng khi đang được gọi tên = +1 điểm. Chỉnh tay bằng + / −. Bấm tên để chọn bạn trả lời.</p></div><div style="display:flex;gap:6px">${MODE==='group'?'<button class="btn sm" id="rosBtn">✏️ Sửa DS lớp</button>':''}<button class="btn sm" id="bReset">🧹 Xoá điểm</button><button class="btn sm" id="allReset">↺ Làm lại cả bài</button></div></div>
+  <div class="board">${ns.slice().sort((a,b)=>(S.pts[b]||0)-(S.pts[a]||0)).map(n=>`<div class="st ${mx&&S.pts[n]===mx?'top1':''}"><span class="nm" data-pickname="${esc(n)}">${mx&&S.pts[n]===mx?'👑 ':''}${esc(n)}<br><span class="cl">được gọi ${S.calls[n]||0} lần</span></span><button class="pm" data-pm="-1" data-n="${esc(n)}">−</button><span class="pt">${S.pts[n]||0}</span><button class="pm" data-pm="1" data-n="${esc(n)}">+</button></div>`).join('')}</div></div>`}
+let ZOOM=store.get('u6_zoom',1.25);
+function setZoom(z){ZOOM=z;store.set('u6_zoom',z);['#app','#toast','#ovStart .modal','#ovCall .modal','#ovRos .modal'].forEach(s=>{const e=$(s);if(e)e.style.zoom=z});['header.hero','.bar'].forEach(s=>{const e=$(s);if(e)e.style.zoom=Math.min(z,1.1)});$('#zoomSel').value=String(z)}
+document.addEventListener('click',ev=>{const t=ev.target;
+  const sp=t.closest('.spk[data-say]');if(sp){speak(sp.dataset.say);return}
+  const tab=t.closest('.tab');if(tab){showView(tab.dataset.v);scrollTo({top:0});return}
+  const cb=t.closest('.clsb');if(cb){if(cb.dataset.c==='group'){const r=$('#rosterTa').value.split('\n').map(s=>s.replace(/\+/g,'').trim()).filter(Boolean);if(r.length){roster=r;store.set('u6_roster',roster)}}setMode(cb.dataset.c);return}
+  if(t.id==='rosterSave'){roster=$('#rosterTa').value.split('\n').map(s=>s.replace(/\+/g,'').trim()).filter(Boolean);store.set('u6_roster',roster);$('#grpInfo').textContent=`${roster.length} học sinh · 🎲 random gọi tên`;toast('info','Đã lưu danh sách!',roster.length+' học sinh','💾');return}
+  if(t.id==='rosterReset'){roster=ROSTER0.slice();store.set('u6_roster',roster);$('#rosterTa').value=roster.join('\n');return}
+  if(t.id==='clsBtn'){openStart();return}
+  if(t.id==='rosBtn'||t.id==='rosBtn2'){$('#ovCall').classList.add('hidden');$('#rosTa2').value=roster.join('\n');$('#rosCount').textContent=roster.length+' học sinh';$('#ovRos').classList.remove('hidden');return}
+  if(t.id==='rosClose2'||t.id==='ovRos'){$('#ovRos').classList.add('hidden');return}
+  if(t.id==='rosReset2'){$('#rosTa2').value=ROSTER0.join('\n');return}
+  if(t.id==='rosSave2'){const r=$('#rosTa2').value.split('\n').map(x=>x.replace(/\+/g,'').trim()).filter(Boolean);if(!r.length){toast('info','Danh sách đang trống!','','✋');return}roster=r;store.set('u6_roster',roster);S.called=(S.called||[]).filter(n=>roster.includes(n));if(S.cur&&!roster.includes(S.cur))S.cur=null;save();$('#ovRos').classList.add('hidden');if(MODE==='group')$('#clsName').textContent=`Lớp đông – ${roster.length} HS`;updWho();if(VIEW==='board')rBoard();toast('info','Đã lưu danh sách!',roster.length+' học sinh','💾');return}
+  if(t.id==='callBtn'||t.closest('.call')){const tr=t.closest('tr[data-r]');$$('tr.cur').forEach(x=>x.classList.remove('cur'));if(tr)tr.classList.add('cur');openCall();return}
+  if(t.id==='spinAgain'){spin();return}
+  if(t.id==='callOk'||t.id==='ovCall'){$('#ovCall').classList.add('hidden');clearTimeout(spinT);return}
+  const cell=t.closest('.cell');if(cell){const [i,j]=cell.dataset.c.split('_').map(Number);openCell(null,i,j);sfx('pop');return}
+  const ra=t.closest('[data-rowall]');if(ra){const i=+ra.dataset.rowall;for(let j=0;j<5;j++)openCell(null,i,j);sfx('pop');return}
+  if(t.id==='aAll'){DATA.WF.forEach((r,i)=>{for(let j=0;j<5;j++)openCell(null,i,j)});return}
+  if(t.id==='aHide'){$('#v-A').innerHTML=rA();return}
+  const rc=t.closest('[data-rowchk]');if(rc){rowCheck(+rc.dataset.rowchk);return}
+  if(t.id==='aChkAll'){let g=0;DATA.WF.forEach((r,i)=>{g+=rowCheck(i,true).got});updScoreA();save();const ok=g>=DATA.nA*0.8;sfx(ok?'ok':'bad');toast(ok?'ok':'bad',ok?pick(OKP):pick(BADP),`${g}/${DATA.nA} từ đúng`,ok?'🤩':'🫠');if(ok)confetti(60);return}
+  const rok=t.closest('[data-rowok]'),rbad=t.closest('[data-rowbad]');if(rok||rbad){const i=+(rok||rbad).dataset[rok?'rowok':'rowbad'];for(let j=0;j<5;j++)openCell(null,i,j);feedback(!!rok,t.closest('tr'));return}
+  const tb=t.closest('[data-trapbtn]');if(tb){const i=tb.dataset.trapbtn;$(`[data-trap="${i}"]`).classList.remove('hidden');$(`[data-trapq="${i}"]`).remove();tb.remove();sfx('pop');return}
+  const bc=t.closest('[data-bchk]');if(bc){bCheck(+bc.dataset.bchk);return}
+  const bs=t.closest('[data-bshow]');if(bs){const i=+bs.dataset.bshow;$(`.it[data-b="${i}"] .out`).innerHTML=bAnswer(i);speak(DATA.PB[i][1].replace(/\bsb\b/,'somebody').replace(/\bsth\b/,'something'));return}
+  const bg=t.closest('[data-bgv]');if(bg){const i=+bg.dataset.bgv;const el=$(`.it[data-b="${i}"]`);$('.inp',el).className='inp right';$('.res',el).className='res ok';$('.res',el).textContent='✓ GV chấm đúng';bg.remove();feedback(true,el);return}
+  const o=t.closest('.opt');if(o){cAns(+o.closest('[data-cq]').dataset.cq,+o.dataset.o);return}
+  const pm=t.closest('[data-pm]');if(pm){const n=pm.dataset.n;S.pts[n]=Math.max(0,(S.pts[n]||0)+ +pm.dataset.pm);save();rBoard();updWho();return}
+  const pn=t.closest('[data-pickname]');if(pn&&MODE!=='solo'){S.cur=pn.dataset.pickname;save();updWho();toast('info',S.cur+' ơi!','Đến lượt em trả lời','🙋');return}
+  if(t.id==='bReset'){if(t.dataset.c){S.pts={};S.calls={};S.called=[];S.combo=0;save();rBoard();updWho();return}t.dataset.c=1;t.textContent='Bấm lần nữa để xoá';setTimeout(()=>{t.dataset.c='';t.textContent='🧹 Xoá điểm'},3000);return}
+  if(t.id==='allReset'){if(t.dataset.c){S.done={};S.ty={};save();renderAll();showView('board');return}t.dataset.c=1;t.textContent='Bấm lần nữa để làm lại';setTimeout(()=>{t.dataset.c='';t.textContent='↺ Làm lại cả bài'},3000);return}
+});
+document.addEventListener('change',ev=>{if(ev.target.id==='zoomSel')setZoom(+ev.target.value)});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.classList.contains('ty')){const b=t.closest('.tyw');S.ty=S.ty||{};S.ty[b.dataset.ty]=$$('.ty',b).map(x=>x.value);save()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('ty')){rowCheck(+ev.target.closest('tr').dataset.r);return}if(ev.key==='Enter'&&ev.target.matches('.it .inp')){bCheck(+ev.target.closest('.it').dataset.b)}});
+setZoom(ZOOM);setMode(MODE);openStart();
+</script></body></html>

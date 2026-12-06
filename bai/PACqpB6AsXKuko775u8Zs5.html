@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMG Endterm 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a cosy, loud Christmas party in Ms.Pu's classroom - playful, warm, big and readable on a projector.
+   IDEA: an advent calendar of wrapped gift boxes; each lesson is a present to open.
+   PICTURE: a hand-drawn Christmas tree with two big gifts (Math / Science) under it, snow falling.
+   COLOUR and TYPE: pine green ground, cream paper cards, Santa red + gold accents; Baloo 2 body, Mountains of Christmas titles.
+   LAYOUT: sticky toolbar, gift-box lesson grid, cards stacked in one calm reading column. */
+:root{--pine:#0e3b2b;--pine2:#15503b;--pine3:#1f6b4f;--red:#c8102e;--red2:#e5383b;--gold:#f2b632;--gold2:#ffd772;--paper:#fffaf0;--ink:#2b1d14;--mute:#6b5a4c;--ok:#1f8f4e;--bad:#d62839;--line:#ead9c0;color-scheme:light}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(16px * var(--z,1.3))}
+body{margin:0;background:var(--pine);color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif;line-height:1.5;overflow-x:clip}
+h1,h2,h3,h4,h5{line-height:1.15;margin:0}
+.xm{font-family:'Mountains of Christmas','Baloo 2',cursive}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:50;background:#0a2c20;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px max(3vw,12px);font-size:15px}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:repeating-linear-gradient(45deg,var(--red) 0 12px,#fff 12px 24px)}
+.brand{display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:800;font-size:20px}
+.brand svg{width:30px;height:30px}
+#crumb{flex:1;font-size:15px;color:#cfe8da;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#crumb a{color:var(--gold2)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools button,.pill{font:600 14px 'Baloo 2',sans-serif;border:0;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;background:#1c5a43;color:#fff}
+.tools button:hover{background:#25735a}
+.stars{display:flex;align-items:center;gap:4px;background:#3b2a00;border-radius:999px;padding:3px 6px 3px 10px}
+.stars b{font-size:18px;color:var(--gold2);min-width:26px;text-align:center}
+.stars svg{width:22px;height:22px}
+.stars button{background:var(--gold);color:#3a2600;padding:2px 10px;min-height:30px}
+.zoom{display:flex;align-items:center;gap:4px}
+.zoom input{width:90px;accent-color:var(--gold)}
+.zoom b{min-width:44px;text-align:center;font-size:14px}
+#keyb.on{background:var(--gold);color:#3a2600}
+#sndb.off{background:#5b5b5b}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fl{position:absolute;top:-4vh;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),108vh)}}
+#app{position:relative;z-index:2}
+</style>
+<header class="top">
+  <a class="brand" href="#" aria-label="Trang chủ"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 23,9 30,9 24.5,13 27,20 20,16 13,20 15.5,13 10,9 17,9" fill="#f2b632"/><polygon points="20,12 31,26 9,26" fill="#2f9e6a"/><polygon points="20,18 34,34 6,34" fill="#1f7a50"/><rect x="17" y="34" width="6" height="5" fill="#8b5a2b"/><circle cx="15" cy="27" r="2" fill="#e5383b"/><circle cx="25" cy="30" r="2" fill="#f2b632"/></svg><span class="xm">Ms.Pu</span></a>
+  <nav id="crumb" aria-label="Vị trí"></nav>
+  <div class="tools">
+    <div class="stars" title="Sao của Cục Dàng"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.3 16.5,14 18.5,21.5 12,17.3 5.5,21.5 7.5,14 2,9.3 9,9" fill="#f2b632" stroke="#a86f00"/></svg><b id="sc">0</b><button data-act="star" data-d="1" aria-label="Cộng 1 sao">+1</button><button data-act="star" data-d="-1" aria-label="Trừ 1 sao">−1</button></div>
+    <div class="zoom"><button data-act="z" data-d="-1" aria-label="Chữ nhỏ hơn">A−</button><input type="range" id="zr" min="100" max="210" step="10" aria-label="Cỡ chữ"><b id="zv">130%</b><button data-act="z" data-d="1" aria-label="Chữ to hơn">A+</button></div>
+    <button id="sndb" data-act="snd">Âm thanh: bật</button>
+    <button id="keyb" data-act="key">Đáp án GV</button>
+  </div>
+</header>
+<div id="snow" aria-hidden="true"></div>
+<style>
+.wrap{max-width:1120px;margin:0 auto;padding:1.4rem max(4vw,14px) 7rem}
+.card{background:var(--paper);border-radius:18px;padding:1.1rem 1.3rem;box-shadow:0 5px 0 rgba(0,0,0,.22);margin-bottom:1.1rem}
+.card h4{font-size:1.35rem;color:var(--red);margin-bottom:.5rem}
+.card p,.card li{font-size:1.08rem}
+.card ul,.card ol{padding-left:1.3rem;margin:.4rem 0}
+.tip{background:#fff1c9;border-radius:12px;padding:.5rem .8rem;border-left:0;font-weight:600}
+.btn{font:700 1rem 'Baloo 2',sans-serif;border:0;border-radius:999px;padding:.45rem 1.15rem;min-height:44px;cursor:pointer;background:var(--pine3);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+.btn:hover{filter:brightness(1.1)}
+.btn.red{background:var(--red)}.btn.gold{background:var(--gold);color:#3a2600}.btn.ghost{background:#efe3cc;color:var(--pine2)}
+.vw{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px;cursor:pointer;font-weight:700;border-radius:4px}
+.vw:hover{background:#ffeeb8}
+.vp{position:absolute;z-index:80;background:#fff;border:4px solid var(--gold);border-radius:18px;padding:.8rem 1.1rem;box-shadow:0 12px 30px rgba(0,0,0,.35);width:min(22rem,90vw);display:none}
+.vp.on{display:block}
+.vp .w{font-size:1.6rem;font-weight:800;color:var(--red);display:flex;align-items:center;gap:.5rem}
+.vp .i{color:var(--mute);font-size:1.05rem}.vp .m{font-size:1.2rem;font-weight:700;color:var(--pine2)}
+.spk{border:0;background:var(--gold);color:#3a2600;border-radius:50%;width:2.4rem;height:2.4rem;display:inline-grid;place-items:center;cursor:pointer;flex:none;vertical-align:middle}
+.spk svg{width:60%;height:60%}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .1em;font-weight:700}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+table.tb{border-collapse:collapse;margin:.5rem 0;font-size:1.05rem}
+.tb th,.tb td{border:2px solid var(--line);padding:.3rem .8rem;text-align:center}
+.tb th{background:var(--pine3);color:#fff}
+#toast{position:fixed;left:50%;top:16%;z-index:90;color:#fff;font-weight:800;font-size:clamp(26px,4vw,46px);padding:.6em 1.2em;border-radius:26px;border:6px solid #fff;box-shadow:0 14px 0 rgba(0,0,0,.25);pointer-events:none;text-align:center;transform:translate(-50%,-160%);opacity:0;max-width:92vw}
+#toast.ok{background:var(--ok)}#toast.bad{background:var(--red)}
+#toast.show{animation:drop 1.9s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes drop{0%{transform:translate(-50%,-160%) rotate(-6deg);opacity:0}18%{transform:translate(-50%,0) rotate(3deg);opacity:1}26%{transform:translate(-50%,0) rotate(-2deg)}80%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,-30%);opacity:0}}
+.cf{position:fixed;z-index:95;top:-20px;width:11px;height:15px;border-radius:2px;animation:cf 1.8s ease-in forwards;pointer-events:none}
+@keyframes cf{to{transform:translate(var(--x),105vh) rotate(800deg)}}
+</style>
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="vp" id="vp" role="dialog" aria-label="Từ vựng"></div>
+<style>
+.hero{text-align:center;color:#fff;padding-top:.6rem}
+.hero h1{font-size:clamp(40px,6.5vw,78px);color:var(--gold2);text-shadow:0 4px 0 #7a1020}
+.hero .sub{font-size:1.2rem;color:#d7f0e2;margin:.2rem 0 .4rem}
+.scene{display:block;width:100%;max-width:980px;margin:0 auto;height:auto}
+.scene a:hover .gb{transform:translateY(-8px)}.gb{transition:transform .2s}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;margin-top:1rem}
+.sc{border-radius:22px;padding:1.2rem 1.4rem;color:#fff;text-decoration:none;display:block;box-shadow:0 6px 0 rgba(0,0,0,.25);border-top:14px solid var(--gold);position:relative}
+.sc.m{background:var(--red)}.sc.s{background:var(--pine3)}
+.sc h2{font-size:2rem}.sc p{margin:.2rem 0;font-size:1.05rem}
+.pb{height:10px;background:rgba(255,255,255,.28);border-radius:9px;overflow:hidden;margin-top:.5rem}.pb i{display:block;height:100%;background:var(--gold2)}
+.shead{color:#fff;margin-bottom:1rem}.shead h1{font-size:clamp(36px,5vw,60px);color:var(--gold2)}.shead p{color:#d7f0e2;font-size:1.1rem;margin:.2rem 0}
+.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:1rem}
+.gift{position:relative;display:block;border-radius:18px;padding:1.6rem 1rem 1rem;color:#fff;text-decoration:none;box-shadow:0 6px 0 rgba(0,0,0,.25);border-top:12px solid var(--gold);transition:transform .15s;min-height:9.5rem}
+.gift:hover{transform:translateY(-4px) rotate(-.6deg)}
+.gift.c0{background:var(--red)}.gift.c1{background:var(--pine3)}.gift.c2{background:#a3541b}
+.gift .bow{position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:54px;height:34px}
+.gift small{display:block;font-weight:700;color:var(--gold2);font-size:.95rem}
+.gift h3{font-size:1.3rem;margin:.1rem 0}.gift .vi{font-size:.95rem;opacity:.92}
+.gift .tg{display:inline-block;margin-top:.4rem;background:rgba(0,0,0,.25);border-radius:999px;padding:0 .6rem;font-size:.85rem;font-weight:700}
+.gift.fin{grid-column:1/-1;background:var(--gold);color:#3a2600;border-top-color:var(--red);display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.gift.fin h3{font-size:1.8rem}.gift.fin small{color:var(--red)}
+.gift.fin svg.st{width:4.5rem;height:4.5rem;flex:none}
+.lhead{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between}
+.lhead h2{font-size:1.8rem;color:var(--pine2)}.lhead h2 small{display:block;font-size:1rem;color:var(--red)}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap}
+.tabs button{font:700 1.05rem 'Baloo 2',sans-serif;border:3px solid var(--pine3);background:#fff;color:var(--pine2);border-radius:999px;padding:.3rem 1.1rem;min-height:44px;cursor:pointer}
+.tabs button.on{background:var(--pine3);color:#fff}
+.dlearn{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media(max-width:760px){.dlearn,.lab{grid-template-columns:minmax(0,1fr)!important}}
+.dg{width:100%;height:auto;background:#fbf1de;border-radius:16px;display:block}
+.leg{list-style:none;padding:0!important;margin:0;display:flex;flex-direction:column;gap:.35rem}
+.leg li{display:flex;gap:.5rem;align-items:center;background:#fff;border-radius:12px;padding:.25rem .6rem;border:2px solid var(--line)}
+.n{flex:none;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--gold);color:#3a2600;display:grid;place-items:center;font-weight:800;font-size:.95rem;border:2px solid #7a1020}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.8rem}
+.vcard{background:#fff;border-radius:16px;padding:.7rem .9rem;border:3px solid var(--line);display:flex;gap:.6rem;align-items:flex-start}
+.vcard .w{font-size:1.3rem;font-weight:800;color:var(--red);line-height:1.2}
+.vcard .i{color:var(--mute)}.vcard .m{font-weight:700;color:var(--pine2)}
+.hidevi .vcard .m{filter:blur(7px);cursor:pointer}
+</style>
+<style>
+.task .th{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.5rem}
+.tn{background:var(--red);color:#fff;font-weight:800;border-radius:999px;padding:.05rem .8rem}
+.tt{color:var(--mute);font-weight:600;flex:1}
+.gbtn{font:700 .9rem 'Baloo 2',sans-serif;border:2px solid var(--gold);background:#fff8e0;color:#7a4b00;border-radius:999px;padding:.15rem .8rem;cursor:pointer;min-height:36px}
+.tq{font-size:1.25rem;font-weight:600;margin-bottom:.7rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.opt{border:3px solid var(--line);background:#fff;border-radius:16px;padding:.55rem .9rem;font:500 1.12rem 'Baloo 2',sans-serif;text-align:left;cursor:pointer;display:flex;gap:.7rem;align-items:center;min-height:3.3rem;color:var(--ink)}
+.opt b{flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--pine3);color:#fff;display:grid;place-items:center}
+.opt:hover{border-color:var(--gold)}
+.opt.sel{border-color:var(--gold);background:#fff4d2}
+.opt.ok{border-color:var(--ok);background:#ddf5e6}.opt.ok b{background:var(--ok)}
+.opt.bad{border-color:var(--bad);background:#fde2e4;animation:shake .4s}.opt.bad b{background:var(--bad)}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.flds{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center}
+.fld{display:flex;align-items:center;gap:.4rem;font-size:1.15rem;font-weight:600}
+.fld input{font:600 1.15rem 'Baloo 2',sans-serif;width:9rem;padding:.3rem .6rem;border:3px solid var(--line);border-radius:12px;background:#fff;min-height:44px}
+.fld input:focus,textarea:focus,select:focus{outline:3px solid var(--gold);outline-offset:1px}
+.fld input.ok{border-color:var(--ok);background:#ddf5e6}.fld input.bad{border-color:var(--bad);background:#fde2e4}
+textarea{font:500 1.08rem 'Baloo 2',sans-serif;width:100%;min-height:7rem;border:3px solid var(--line);border-radius:14px;padding:.5rem .8rem;margin-top:.5rem;background:#fff}
+.lab{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:1rem;align-items:start}
+.slots{display:flex;flex-direction:column;gap:.4rem}
+.slot{display:flex;align-items:center;gap:.5rem;border:3px dashed #d8c3a0;border-radius:14px;padding:.3rem .6rem;min-height:2.9rem;background:#fff;cursor:pointer;font:600 1.08rem 'Baloo 2',sans-serif;text-align:left;width:100%;color:var(--ink);flex-wrap:wrap}
+.slot.fill{border-style:solid;border-color:#7fb8a0;background:#f0faf4}
+.slot.ok{border:3px solid var(--ok);background:#ddf5e6}.slot.bad{border:3px solid var(--bad);background:#fde2e4}
+.slot.pick{outline:4px solid var(--gold)}
+.slot em,.ca{font-style:normal;color:var(--ok);font-weight:800;background:#fff;border-radius:8px;padding:0 .4rem;border:2px solid var(--ok);font-size:.95rem}
+.bank{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;padding:.7rem;border-radius:16px;background:#f3e7cf;min-height:3.4rem}
+.bank:empty::before{content:"Hết thẻ rồi!";color:var(--mute);font-weight:600}
+.chip{border:0;border-radius:999px;padding:.35rem 1rem;background:var(--red);color:#fff;font:700 1.05rem 'Baloo 2',sans-serif;cursor:pointer;min-height:40px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.chip:nth-child(3n+2){background:var(--pine3)}.chip:nth-child(3n){background:#9a5b00}
+.chip.sel{outline:4px solid var(--gold2);transform:translateY(-3px) scale(1.06)}
+.chip.ok{background:var(--ok)!important}.chip.bad{background:var(--bad)!important;text-decoration:line-through}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.6rem;margin-top:.6rem}
+.cat{border:3px dashed #cdb894;border-radius:16px;padding:.5rem;min-height:6rem;background:#fff;cursor:pointer;display:flex;flex-wrap:wrap;gap:.4rem;align-content:flex-start}
+.cat h5{width:100%;font-size:1.1rem;color:var(--pine2)}
+.cat:hover{border-color:var(--gold)}
+.seq{display:flex;flex-direction:column;gap:.4rem;min-height:3rem;border:3px dashed #cdb894;border-radius:16px;padding:.5rem;background:#fff}
+.seq .chip{text-align:left;border-radius:14px;display:flex;gap:.5rem;align-items:center}
+.seq:empty::before{content:"Chạm vào thẻ bên dưới theo đúng thứ tự…";color:var(--mute)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.6rem;align-items:center;padding:.35rem 0;border-bottom:2px dotted var(--line)}
+.mrow select{font:600 1.02rem 'Baloo 2',sans-serif;padding:.35rem;border:3px solid var(--line);border-radius:12px;min-height:44px;width:100%;background:#fff}
+.mrow.ok select{border-color:var(--ok);background:#ddf5e6}.mrow.bad select{border-color:var(--bad);background:#fde2e4}
+.tf{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.fb{margin-top:.7rem;border-radius:14px;padding:.6rem .9rem;font-weight:600;font-size:1.08rem}
+.fb.ok{background:#ddf5e6;color:#145c33}.fb.bad{background:#fde2e4;color:#8d1622}.fb.info{background:#eef4ff;color:#20406e}
+.fb b{font-size:1.2rem}
+.key{display:none;margin-top:.6rem;padding:.5rem .8rem;border-radius:12px;background:#fff3c4;border:2px dashed #c99700;font-weight:600}
+body.keyon .key{display:block}
+.gl{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .7rem}
+.gl span{background:#fff4d2;border:2px solid var(--gold);border-radius:12px;padding:.15rem .6rem;display:inline-flex;align-items:center;gap:.4rem;font-weight:600}
+.gl .spk{width:1.9rem;height:1.9rem}
+.bigw{font-size:1.6rem;color:var(--red);font-weight:800;vertical-align:middle;margin-left:.4rem}
+.badge{margin-left:auto;font-weight:800;border-radius:999px;padding:.05rem .8rem}
+.badge.ok{background:var(--ok);color:#fff}.badge.bad{background:var(--bad);color:#fff}.badge.mid{background:var(--gold);color:#3a2600}
+.sol{margin-top:.6rem;background:#eef8f1;border-radius:12px;padding:.6rem .9rem;border:2px solid #9fd3b3}
+.sol mark{background:#ffe17a;border-radius:4px;padding:0 .15rem}
+.marks{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem;align-items:center}
+.marks button{font:700 1rem 'Baloo 2',sans-serif;border:3px solid var(--pine3);background:#fff;border-radius:999px;padding:.1rem .9rem;cursor:pointer;min-height:40px}
+.marks button.on{background:var(--pine3);color:#fff}
+.part{background:var(--red);color:#fff}.part h4{color:var(--gold2)!important;font-size:1.6rem!important}.part p{margin:.2rem 0}
+.fbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0a2c20;color:#fff;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:8px 12px;font-size:16px;border-top:6px solid var(--gold)}
+.timer{display:flex;align-items:center;gap:6px;background:var(--red);border-radius:999px;padding:4px 6px 4px 14px}
+.timer b{font-size:26px;font-variant-numeric:tabular-nums;min-width:4.2ch;text-align:center}
+.timer.low{animation:blink 1s infinite}@keyframes blink{50%{background:#7a1020}}
+.fbar button{font:700 15px 'Baloo 2',sans-serif;border:0;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;background:#1c5a43;color:#fff}
+.fbar button.go{background:var(--gold);color:#3a2600;font-size:17px}
+.fbar .prog{font-weight:700;color:var(--gold2)}
+.sum{text-align:center}.sum .big{font-size:clamp(48px,8vw,90px);font-weight:800;color:var(--red);line-height:1}
+.sum .msg{font-size:1.4rem;font-weight:700;color:var(--pine2)}
+.prow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.6rem;margin:.8rem 0;text-align:left}
+.prow div{background:#fff;border:3px solid var(--line);border-radius:14px;padding:.5rem .8rem;font-weight:600}
+.prow b{display:block;font-size:1.5rem;color:var(--pine2)}
+.navn{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+</style>
+<style>
+.game{background:#0f4a35;color:#fff;border-radius:20px;padding:1rem;border:4px solid var(--gold)}
+.trk{position:relative;height:96px;background:#dff1ff;border-radius:14px;overflow:hidden;margin-bottom:.8rem}
+.trk .road{position:absolute;left:0;right:0;bottom:0;height:26px;background:#fff;border-top:3px dashed #bcd8ea}
+.trk .house{position:absolute;right:10px;bottom:8px;width:74px;height:74px}
+.sleigh{position:absolute;bottom:10px;width:124px;height:58px;transition:left 1s cubic-bezier(.3,1.5,.5,1)}
+.sleigh svg{width:100%;height:100%}
+.gst{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}
+.gst span{background:rgba(255,255,255,.14);border-radius:999px;padding:.05rem .85rem;font-weight:700}
+.gst .hot{background:var(--red);animation:pop .6s}
+.gtm{height:12px;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden;margin-bottom:.6rem}
+.gtm i{display:block;height:100%;background:var(--gold2);transition:width .1s linear}
+.gp{text-align:center;margin:.3rem 0 1rem;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.gty{color:var(--gold2);font-weight:800;font-size:1.1rem}
+.gvi{font-size:2.1rem;font-weight:800;line-height:1.2}.gvi.sm{font-size:1.3rem;opacity:.9}
+.spk.xl{width:5.2rem;height:5.2rem;box-shadow:0 5px 0 #a86f00}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem .9rem;margin-top:1.4rem}
+.gopt{position:relative;border:0;border-top:12px solid var(--gold);border-radius:16px;min-height:5.4rem;padding:1.1rem .8rem .7rem;font:800 1.3rem 'Baloo 2',sans-serif;color:#fff;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .15s}
+.gopt.c0{background:var(--red)}.gopt.c1{background:#2b8a62}.gopt.c2{background:#a3541b}.gopt.c3{background:#3a5ba0}
+.gopt:hover:not(:disabled){transform:translateY(-4px) rotate(-1deg)}
+.gopt .bow{position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:48px;height:30px}
+.gopt.ok{background:var(--ok);animation:pop .6s;outline:5px solid var(--gold2)}.gopt.bad{background:#5b5b5b;animation:shake .4s}.gopt.dim{opacity:.45}
+@keyframes pop{40%{transform:scale(1.1) rotate(2deg)}}
+.gslots{display:flex;gap:.35rem;justify-content:center;flex-wrap:wrap;margin:.4rem 0 1rem}
+.gslots button{width:2.9rem;height:3.3rem;border-radius:12px;border:3px dashed #9fd3b3;background:rgba(255,255,255,.08);color:#fff;font:800 1.7rem 'Baloo 2',sans-serif;text-transform:uppercase;cursor:pointer}
+.gslots button.ok{background:var(--ok);border-style:solid}.gslots button.bad{background:var(--bad);border-style:solid}
+.gtiles{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+.gtile{width:3.1rem;height:3.4rem;border:0;border-radius:12px;background:var(--gold);color:#3a2600;font:800 1.7rem 'Baloo 2',sans-serif;text-transform:uppercase;box-shadow:0 5px 0 #a86f00;cursor:pointer}
+.gtile:hover:not(:disabled){transform:translateY(-3px)}.gtile:disabled{opacity:.2;box-shadow:none}
+.gfb{margin-top:1rem;border-radius:14px;padding:.7rem 1rem;font-size:1.15rem;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
+.gfb.ok{background:#1f8f4e}.gfb.bad{background:#8d1622}.gfb .btn{margin-left:auto}
+.gstart,.gend{text-align:center;padding:.5rem 0}
+.gstart h3{font-size:clamp(34px,5vw,56px);color:var(--gold2)}.gstart p{max-width:44rem;margin:.5rem auto 1rem;font-size:1.1rem}
+.gbig{font-size:1.3rem;padding:.6rem 2rem}
+.gbadge{display:inline-flex;align-items:center;gap:.8rem;background:var(--gold);color:#3a2600;border-radius:20px;padding:.5rem 1.4rem}
+.gbadge svg{width:3.4rem;height:3.4rem}.gbadge small{display:block;font-weight:700}.gbadge b{font-size:2rem}
+.gbigs{font-size:1.8rem;font-weight:800;margin:.6rem 0 0}
+.grev{display:flex;flex-direction:column;gap:.35rem;text-align:left;margin:1rem auto;max-width:46rem}
+.grev div{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;background:rgba(255,255,255,.1);border-radius:12px;padding:.3rem .7rem}
+.grev .gm{font-weight:800;border-radius:999px;padding:0 .6rem;font-size:.9rem}
+.grev .gy .gm{background:var(--ok)}.grev .gx .gm{background:var(--bad)}
+.grev .spk{width:2rem;height:2rem}
+</style>
+<script>
+{
+const AR=(x1,y1,x2,y2,c,w=5)=>{const a=Math.atan2(y2-y1,x2-x1),h=15,f=n=>n.toFixed(1);return `<line x1="${x1}" y1="${y1}" x2="${f(x2-9*Math.cos(a))}" y2="${f(y2-9*Math.sin(a))}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${x2},${y2} ${f(x2-h*Math.cos(a-.45))},${f(y2-h*Math.sin(a-.45))} ${f(x2-h*Math.cos(a+.45))},${f(y2-h*Math.sin(a+.45))}" fill="${c}"/>`};
+const HZ=(cx,cy,inner)=>`<g transform="translate(${cx} ${cy})"><polygon points="0,-62 62,0 0,62 -62,0" fill="#fff" stroke="#c8102e" stroke-width="8" stroke-linejoin="round"/><g fill="#1b1b1b" stroke="#1b1b1b">${inner}</g></g>`;
+const DG={
+ppe:{vb:'0 0 430 400',alt:'Scientist wearing PPE',items:['safety goggles','mask','ear protection','safety gloves','closed-toe shoes','hair net / helmet','lab coat'],
+b:`<rect x="168" y="300" width="26" height="50" fill="#3b4b7a"/><rect x="226" y="300" width="26" height="50" fill="#3b4b7a"/>
+<ellipse cx="176" cy="356" rx="27" ry="12" fill="#2b2b2b"/><ellipse cx="244" cy="356" rx="27" ry="12" fill="#2b2b2b"/>
+<path d="M150 152 L128 160 L100 250 L122 256 Z" fill="#fff" stroke="#8a9aa6" stroke-width="2"/><path d="M270 152 L292 160 L320 250 L298 256 Z" fill="#fff" stroke="#8a9aa6" stroke-width="2"/>
+<path d="M150 150 L270 150 L290 302 L130 302 Z" fill="#fff" stroke="#8a9aa6" stroke-width="2.5"/><path d="M190 150 L210 205 L230 150" fill="#d9eef7" stroke="#8a9aa6" stroke-width="2"/>
+<circle cx="210" cy="225" r="4" fill="#8a9aa6"/><circle cx="210" cy="250" r="4" fill="#8a9aa6"/><circle cx="210" cy="275" r="4" fill="#8a9aa6"/>
+<ellipse cx="111" cy="266" rx="16" ry="19" fill="#4ea4e8" stroke="#23649a" stroke-width="2"/><ellipse cx="309" cy="266" rx="16" ry="19" fill="#4ea4e8" stroke="#23649a" stroke-width="2"/>
+<rect x="200" y="132" width="20" height="20" fill="#f6d2b5"/><circle cx="210" cy="100" r="40" fill="#f6d2b5" stroke="#7a4b2a" stroke-width="2"/>
+<path d="M168 92 Q168 40 210 38 Q252 40 252 92 Z" fill="#e7f0ff" stroke="#6f93c9" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M162 100 Q210 20 258 100" fill="none" stroke="#e85d3f" stroke-width="5"/><circle cx="164" cy="106" r="12" fill="#e85d3f" stroke="#8c2e1a" stroke-width="2"/><circle cx="256" cy="106" r="12" fill="#e85d3f" stroke="#8c2e1a" stroke-width="2"/>
+<rect x="180" y="84" width="60" height="22" rx="9" fill="#bfe6ff" stroke="#2b6c9e" stroke-width="3"/><line x1="210" y1="84" x2="210" y2="106" stroke="#2b6c9e" stroke-width="3"/>
+<rect x="188" y="112" width="44" height="22" rx="7" fill="#fff" stroke="#8aa" stroke-width="2"/><line x1="192" y1="119" x2="228" y2="119" stroke="#cdd"/><line x1="192" y1="126" x2="228" y2="126" stroke="#cdd"/>`,
+p:[[340,70,240,94],[340,130,232,124],[70,115,152,106],[50,300,100,276],[350,375,270,358],[110,35,182,62],[370,220,282,232]]},
+haz:{vb:'0 0 480 340',alt:'Six lab hazard symbols',items:['flammable','corrosive','toxic','explosive','hazardous to the environment','oxidising'],
+b:HZ(80,80,`<path d="M0 -30 C17 -12 21 7 13 21 L-13 21 C-21 7 -15 -7 -5 -15 C-3 -4 2 -3 0 -30 Z"/><rect x="-22" y="24" width="44" height="5" stroke="none"/>`)+
+HZ(240,80,`<rect x="-30" y="-34" width="11" height="24" rx="3" transform="rotate(-35 -24 -22)"/><rect x="18" y="-34" width="11" height="24" rx="3" transform="rotate(35 24 -22)"/><circle cx="-16" cy="-4" r="3"/><circle cx="-16" cy="5" r="2.5"/><circle cx="16" cy="-4" r="3"/><circle cx="16" cy="5" r="2.5"/><path d="M-30 22 L-30 13 L-24 16 L-20 12 L-14 16 L-8 13 L-8 22 Z"/><path d="M4 24 L4 14 L8 14 L8 7 L11 7 L11 14 L14 5 L17 5 L17 14 L20 8 L23 8 L25 24 Z"/>`)+
+HZ(400,80,`<circle cx="0" cy="-12" r="15"/><rect x="-8" y="0" width="16" height="9"/><circle cx="-6" cy="-13" r="4.5" fill="#fff" stroke="none"/><circle cx="6" cy="-13" r="4.5" fill="#fff" stroke="none"/><line x1="-22" y1="10" x2="22" y2="28" stroke-width="6" stroke-linecap="round"/><line x1="22" y1="10" x2="-22" y2="28" stroke-width="6" stroke-linecap="round"/>`)+
+HZ(80,240,`<circle cx="0" cy="0" r="10"/>${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="${(14*Math.cos(r)).toFixed(1)}" y1="${(14*Math.sin(r)).toFixed(1)}" x2="${(27*Math.cos(r)).toFixed(1)}" y2="${(27*Math.sin(r)).toFixed(1)}" stroke-width="5" stroke-linecap="round"/>`}).join('')}<rect x="20" y="-26" width="6" height="6" transform="rotate(20 23 -23)"/><rect x="-27" y="18" width="6" height="6"/>`)+
+HZ(240,240,`<line x1="-14" y1="22" x2="-14" y2="-22" stroke-width="4"/><line x1="-14" y1="-8" x2="-26" y2="-20" stroke-width="3"/><line x1="-14" y1="0" x2="-2" y2="-14" stroke-width="3"/><line x1="-30" y1="22" x2="28" y2="22" stroke-width="3"/><ellipse cx="12" cy="12" rx="12" ry="6"/><polygon points="22,12 30,6 30,18"/><line x1="4" y1="9" x2="8" y2="13" stroke="#fff" stroke-width="2"/><line x1="8" y1="9" x2="4" y2="13" stroke="#fff" stroke-width="2"/>`)+
+HZ(400,240,`<circle cx="0" cy="10" r="13" fill="none" stroke-width="6"/><path d="M0 -32 C10 -22 12 -12 7 -5 L-7 -5 C-12 -12 -8 -20 -2 -24 C-1 -17 2 -17 0 -32 Z"/><rect x="-22" y="27" width="44" height="5" stroke="none"/>`),
+p:[[80,165],[240,165],[400,165],[80,322],[240,322],[400,322]]},
+atom:{vb:'0 0 430 320',alt:'Model of an atom',items:['proton','neutron','nucleus','electron','electron shell'],
+b:`<circle cx="190" cy="160" r="62" fill="none" stroke="#7d9cbc" stroke-width="3"/><circle cx="190" cy="160" r="112" fill="none" stroke="#7d9cbc" stroke-width="3"/>
+<circle cx="190" cy="158" r="34" fill="#fff6e3" stroke="#a07a4a" stroke-width="2" stroke-dasharray="5 4"/>
+${[[192,137,'n'],[178,153,'p'],[201,151,'n'],[184,172,'n'],[205,170,'p'],[191,162,'p']].map(([x,y,k])=>`<circle cx="${x}" cy="${y}" r="11" fill="${k=='p'?'#e63946':'#9aa3ad'}" stroke="#333" stroke-width="1.5"/>${k=='p'?`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">+</text>`:''}`).join('')}
+${[[252,160],[128,160],[269,81],[111,81],[111,239],[269,239]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#3a86ff" stroke="#123f8c" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">−</text>`).join('')}`,
+p:[[40,120,168,151],[370,120,212,149],[90,300,176,190],[370,40,276,76],[395,215,302,166]]},
+ptab:{vb:'0 0 540 300',alt:'Element box for helium and the periodic table',items:['atomic number','element symbol','element name','mass number','period (row)','group (column)'],
+b:`<rect x="30" y="50" width="160" height="200" rx="12" fill="#fff" stroke="#c8102e" stroke-width="5"/><text x="48" y="88" font-size="28" font-weight="800" fill="#2b1d14">2</text><text x="110" y="168" text-anchor="middle" font-size="66" font-weight="800" fill="#c8102e">He</text><text x="110" y="205" text-anchor="middle" font-size="21" fill="#2b1d14">Helium</text><text x="110" y="236" text-anchor="middle" font-size="19" fill="#2b1d14">4.0026</text>
+${(()=>{let s='';for(let r=0;r<7;r++)for(let c=0;c<18;c++){const on=r==0?(c==0||c==17):r<3?(c<2||c>11):true;if(!on)continue;const x=268+c*13,y=70+r*24;const hl=r==3?'#ffb4a2':c==1?'#9fd8db':'#ffe3a8';s+=`<rect x="${x}" y="${y}" width="12" height="22" fill="${hl}" stroke="#b9895b" stroke-width="1"/>`}return s})()}`,
+p:[[60,22,52,66],[232,150,150,150],[232,200,150,200],[14,236,72,236],[526,154,505,154],[287,30,287,95]]},
+resp:{vb:'0 0 440 420',alt:'The human respiratory system',items:['nasal cavity','pharynx','larynx','trachea','bronchi','bronchioles','alveoli','lungs','diaphragm'],
+b:`<path d="M100 150 Q180 135 260 150 L282 410 L78 410 Z" fill="#fff1e2" stroke="#d9b99b" stroke-width="2"/>
+<rect x="158" y="108" width="44" height="46" fill="#fde2cf"/><circle cx="180" cy="70" r="48" fill="#fde2cf" stroke="#b07a5a" stroke-width="2"/>
+<ellipse cx="180" cy="66" rx="20" ry="10" fill="#f49ca5" stroke="#b5525a" stroke-width="2"/><path d="M168 98 Q180 104 192 98" fill="none" stroke="#b5525a" stroke-width="3"/>
+<rect x="174" y="72" width="13" height="70" rx="5" fill="#f7b3b3" stroke="#b5525a" stroke-width="1.5"/>
+<path d="M168 205 Q118 198 106 262 Q98 330 120 350 Q150 362 171 340 Z" fill="#f7a1b5" stroke="#c0526a" stroke-width="2.5"/><path d="M192 205 Q242 198 254 262 Q262 330 240 350 Q210 362 189 340 Z" fill="#f7a1b5" stroke="#c0526a" stroke-width="2.5"/>
+<g stroke="#9c2f4a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M150 250 L130 276 L118 302"/><path d="M130 276 L140 305"/><path d="M150 250 L152 290 L146 318"/><path d="M152 290 L162 316"/><path d="M210 250 L230 276 L242 302"/><path d="M230 276 L220 305"/><path d="M210 250 L208 290 L214 318"/><path d="M208 290 L198 316"/></g>
+<rect x="168" y="140" width="24" height="18" rx="5" fill="#e07a7a" stroke="#9c2f4a" stroke-width="2"/>
+<rect x="172" y="158" width="16" height="64" fill="#f8d0d0" stroke="#b5525a" stroke-width="2"/>${[166,174,182,190,198,206,214].map(y=>`<line x1="172" y1="${y}" x2="188" y2="${y}" stroke="#b5525a" stroke-width="1.5"/>`).join('')}
+<path d="M180 220 L150 250 M180 220 L210 250" stroke="#b5525a" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M92 362 Q180 318 268 362" fill="none" stroke="#8c2f45" stroke-width="9" stroke-linecap="round"/>
+<line x1="140" y1="305" x2="312" y2="262" stroke="#777" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="360" cy="250" r="52" fill="#fff" stroke="#777" stroke-width="2" stroke-dasharray="5 4"/><line x1="360" y1="200" x2="360" y2="238" stroke="#9c2f4a" stroke-width="5"/>
+${[[352,248],[368,248],[344,262],[360,262],[376,262],[352,276],[368,276],[360,290]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#f7a1b5" stroke="#c0526a" stroke-width="2"/>`).join('')}`,
+p:[[60,30,162,64],[300,95,187,110],[60,150,167,149],[300,170,189,190],[60,225,152,247],[50,290,128,278],[425,175,372,244],[300,330,244,300],[50,385,104,356]]},
+alv:{vb:'0 0 440 330',alt:'Gas exchange between an alveolus and a capillary',items:['bronchiole','alveolus','capillary','oxygen','carbon dioxide','red blood cell'],
+b:`<rect x="200" y="8" width="40" height="70" fill="#fde3e3" stroke="#c0526a" stroke-width="3"/><circle cx="220" cy="142" r="82" fill="#fde3e3" stroke="#c0526a" stroke-width="4"/><rect x="203" y="55" width="34" height="12" fill="#fde3e3"/>
+<path d="M78 248 Q220 335 362 248" fill="none" stroke="#d62828" stroke-width="36" stroke-linecap="round"/>
+${[[140,276],[220,289],[300,276]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="7" fill="#7d0010"/>`).join('')}
+${AR(175,130,175,262,'#1f6fe0',6)}${AR(268,262,268,130,'#5b6670',6)}`,
+p:[[330,30,242,40],[392,120,300,132],[410,285,360,256],[60,165,173,185],[395,195,271,196],[60,305,136,280]]},
+seed:{vb:'0 0 400 280',alt:'Inside a bean seed',items:['seed coat','stored food','embryo'],
+b:`<ellipse cx="200" cy="140" rx="152" ry="96" fill="#8b5a2b"/><ellipse cx="200" cy="140" rx="138" ry="83" fill="#f3d9a4"/><path d="M200 60 Q215 140 200 220" fill="none" stroke="#d9b779" stroke-width="3"/>
+<path d="M78 118 Q66 142 84 164 Q102 152 96 134 Z" fill="#a7c957" stroke="#5c8a3a" stroke-width="2"/><path d="M95 128 Q110 112 122 124 Q108 134 95 128 Z" fill="#7fb03c" stroke="#5c8a3a" stroke-width="2"/>`,
+p:[[365,30,300,70],[345,255,255,175],[35,60,84,134]]},
+seedl:{vb:'0 0 400 340',alt:'A young seedling growing from a seed',items:['leaves','shoot','seed coat','root','root hairs','soil'],
+b:`<rect x="0" y="200" width="400" height="140" fill="#7f5539"/><circle cx="60" cy="260" r="4" fill="#9c6b4a"/><circle cx="320" cy="250" r="5" fill="#9c6b4a"/><circle cx="110" cy="310" r="4" fill="#9c6b4a"/>
+<path d="M200 205 Q194 260 202 322" fill="none" stroke="#f1e3c8" stroke-width="7" stroke-linecap="round"/>
+${[[198,240,-1],[197,252,1],[198,264,-1],[199,276,1],[200,288,-1],[201,300,1]].map(([x,y,d])=>`<line x1="${x}" y1="${y}" x2="${x+d*16}" y2="${y+6}" stroke="#f1e3c8" stroke-width="2"/>`).join('')}
+<path d="M200 205 L200 92" stroke="#6a994e" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="168" cy="84" rx="34" ry="14" transform="rotate(-25 168 84)" fill="#80b918" stroke="#4f7a12" stroke-width="2"/><ellipse cx="232" cy="84" rx="34" ry="14" transform="rotate(25 232 84)" fill="#80b918" stroke="#4f7a12" stroke-width="2"/>
+<path d="M206 206 Q226 196 236 214 Q224 226 208 218 Z" fill="#8b5a2b" stroke="#5a3a1a" stroke-width="2"/>`,
+p:[[330,40,256,82],[320,140,205,150],[330,180,232,212],[60,330,201,318],[60,235,184,248],[365,300,330,290]]},
+leaf:{vb:'0 0 460 340',alt:'Cross-section of a leaf',items:['waxy layer','chloroplast','air space','xylem','phloem','stoma','guard cell'],
+b:`<rect x="40" y="30" width="340" height="10" fill="#f2d74e"/>
+${[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="${40+i*34}" y="40" width="34" height="22" fill="#d8f3dc" stroke="#95d5b2" stroke-width="1.5"/>`).join('')}
+${[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="${42+i*34}" y="64" width="30" height="78" rx="8" fill="#b7e4c7" stroke="#52b788" stroke-width="2"/>${[0,1,2,3].map(k=>`<circle cx="${50+i*34+(k%2)*14}" cy="${78+k*16}" r="4.5" fill="#2d6a4f"/>`).join('')}`).join('')}
+${[[60,168],[100,166],[140,170],[282,168],[322,166],[360,170],[80,226],[122,228],[300,226],[342,228]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="17" fill="#d8f3dc" stroke="#74c69d" stroke-width="2"/><circle cx="${x-5}" cy="${y-3}" r="3" fill="#2d6a4f"/>`).join('')}
+<circle cx="210" cy="198" r="38" fill="#e9f5db" stroke="#74c69d" stroke-width="2"/><circle cx="210" cy="186" r="15" fill="#48cae4" stroke="#0077b6" stroke-width="2"/><circle cx="210" cy="218" r="12" fill="#f4a261" stroke="#c4572a" stroke-width="2"/>
+${[0,1,2,3,4,5,6,7,8,9].filter(i=>i!=7).map(i=>`<rect x="${40+i*34}" y="248" width="34" height="22" fill="#d8f3dc" stroke="#95d5b2" stroke-width="1.5"/>`).join('')}
+<ellipse cx="282" cy="259" rx="9" ry="12" fill="#95d5b2" stroke="#2d6a4f" stroke-width="2"/><ellipse cx="300" cy="259" rx="9" ry="12" fill="#95d5b2" stroke="#2d6a4f" stroke-width="2"/>
+<rect x="40" y="270" width="340" height="7" fill="#f2d74e"/>`,
+p:[[425,35,382,35],[425,100,374,94],[22,200,112,199],[425,165,226,184],[425,222,223,219],[300,320,291,262],[190,320,279,265]]},
+xp:{vb:'0 0 440 340',alt:'Xylem and phloem tubes',items:['xylem','phloem','sieve plate','water and minerals','glucose (sugar)'],
+b:`<rect x="80" y="30" width="72" height="285" rx="6" fill="#caf0f8" stroke="#0077b6" stroke-width="4"/>${[60,110,160,210,260].map(y=>`<path d="M80 ${y} l8 6 M152 ${y} l-8 6" stroke="#0077b6" stroke-width="3"/>`).join('')}
+${AR(116,285,116,60,'#1f6fe0',7)}
+<rect x="270" y="30" width="72" height="285" rx="6" fill="#ffe8d6" stroke="#e76f51" stroke-width="4"/>${[100,170,240].map(y=>`<line x1="272" y1="${y}" x2="340" y2="${y}" stroke="#9a3412" stroke-width="6" stroke-dasharray="6 5"/>`).join('')}
+${AR(294,290,294,52,'#e76f51',6)}${AR(320,52,320,290,'#e76f51',6)}`,
+p:[[30,45,80,62],[405,45,342,62],[405,170,342,170],[30,190,110,190],[405,280,324,272]]},
+trans:{vb:'0 0 440 380',alt:'How water moves through a plant',items:['osmosis','capillary action','transpiration','root hairs','xylem','water vapour'],
+b:`<circle cx="60" cy="52" r="30" fill="#ffd166"/><rect x="0" y="262" width="440" height="118" fill="#9c6644"/>
+<rect x="205" y="90" width="15" height="176" fill="#6a994e"/><line x1="212" y1="100" x2="212" y2="300" stroke="#48cae4" stroke-width="4" stroke-dasharray="7 5"/>
+<ellipse cx="162" cy="122" rx="46" ry="16" transform="rotate(-20 162 122)" fill="#80b918" stroke="#4f7a12" stroke-width="2"/><ellipse cx="262" cy="150" rx="46" ry="16" transform="rotate(20 262 150)" fill="#80b918" stroke="#4f7a12" stroke-width="2"/><ellipse cx="212" cy="78" rx="16" ry="30" fill="#80b918" stroke="#4f7a12" stroke-width="2"/>
+<g stroke="#ede0b8" stroke-width="5" fill="none" stroke-linecap="round"><path d="M212 265 Q200 300 178 342"/><path d="M212 265 Q226 305 248 345"/><path d="M212 265 L212 362"/></g>
+<g stroke="#ede0b8" stroke-width="2">${[[186,326,-12,4],[192,316,-12,-4],[244,336,12,0],[238,322,12,-4],[212,345,-10,4],[212,352,10,4]].map(([x,y,dx,dy])=>`<line x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+dy}"/>`).join('')}</g>
+${[[128,330],[112,348],[140,352]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#48cae4"/>`).join('')}${AR(140,336,172,336,'#1f6fe0',4)}
+${AR(238,250,238,130,'#1f6fe0',5)}
+<path d="M302 140 q10 -10 20 -2 t20 -10 t18 -8" fill="none" stroke="#9ad7f0" stroke-width="4" stroke-dasharray="6 4"/>${[[352,98],[366,88],[340,86]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#cdeffd" stroke="#48cae4"/>`).join('')}`,
+p:[[50,320,110,340],[330,235,241,200],[410,160,334,128],[340,362,252,344],[110,215,208,215],[410,55,360,86]]},
+ph:{vb:'0 0 520 300',alt:'The pH scale and litmus paper',items:['strong acid','weak acid','neutral','weak alkali','strong alkali','acid (turns blue litmus red)','alkali (turns red litmus blue)'],
+b:`${['#d62828','#e63946','#f3722c','#f8961e','#f9c74f','#f9e04f','#c5e063','#90be6d','#43aa8b','#4d908e','#277da1','#3a5ba0','#5e4fa2','#7b2d8b','#5a1b62'].map((c,i)=>`<rect x="${30+i*30}" y="110" width="30" height="52" fill="${c}"/><text x="${45+i*30}" y="143" text-anchor="middle" font-size="16" font-weight="800" fill="${i>3&&i<9?'#2b1d14':'#fff'}">${i}</text>`).join('')}
+<rect x="30" y="110" width="450" height="52" fill="none" stroke="#2b1d14" stroke-width="2"/>
+<rect x="110" y="200" width="24" height="42" fill="#3a86ff" stroke="#123f8c"/><rect x="110" y="242" width="24" height="34" fill="#e63946" stroke="#7a1020"/>
+<rect x="376" y="200" width="24" height="42" fill="#e63946" stroke="#7a1020"/><rect x="376" y="242" width="24" height="34" fill="#3a86ff" stroke="#123f8c"/>`,
+p:[[75,40,75,108],[165,40,165,108],[255,40,255,108],[345,40,345,108],[435,40,435,108],[60,250,108,258],[460,250,402,258]]},
+venn:{vb:'0 0 440 300',alt:'Venn diagram of the prime factors of 24 and 60',items:['2','2 × 2 × 3','5','12','120'],
+b:`<circle cx="165" cy="130" r="100" fill="#e6394622" stroke="#c8102e" stroke-width="4"/><circle cx="275" cy="130" r="100" fill="#2a9d8f22" stroke="#1f6b4f" stroke-width="4"/>
+<text x="95" y="28" font-size="26" font-weight="800" fill="#c8102e">24</text><text x="320" y="28" font-size="26" font-weight="800" fill="#1f6b4f">60</text>
+<text x="80" y="274" font-size="24" font-weight="800" fill="#2b1d14">HCF =</text><text x="250" y="274" font-size="24" font-weight="800" fill="#2b1d14">LCM =</text>`,
+p:[[110,130],[220,130],[330,130],[185,266],[355,266]]},
+vennS:{vb:'0 0 440 300',alt:'Venn diagram showing HCF and LCM of 24 and 60',
+b:`<circle cx="165" cy="130" r="100" fill="#e6394622" stroke="#c8102e" stroke-width="4"/><circle cx="275" cy="130" r="100" fill="#2a9d8f22" stroke="#1f6b4f" stroke-width="4"/>
+<text x="95" y="28" font-size="26" font-weight="800" fill="#c8102e">24</text><text x="320" y="28" font-size="26" font-weight="800" fill="#1f6b4f">60</text>
+<g font-size="30" font-weight="800" fill="#2b1d14" text-anchor="middle"><text x="110" y="140">2</text><text x="220" y="108">2</text><text x="220" y="142">2</text><text x="220" y="176">3</text><text x="330" y="140">5</text></g>
+<text x="220" y="262" text-anchor="middle" font-size="21" font-weight="800" fill="#c8102e">HCF = 2 × 2 × 3 = 12</text><text x="220" y="290" text-anchor="middle" font-size="21" font-weight="800" fill="#1f6b4f">LCM = 2 × 2 × 2 × 3 × 5 = 120</text>`},
+ftree:{vb:'0 0 380 270',alt:'Factor tree for 60',
+b:`<g stroke="#6a994e" stroke-width="4">${[[190,45,115,98],[190,45,265,98],[265,122,195,170],[265,122,330,170],[330,194,280,232],[330,194,355,232]].map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`).join('')}</g>
+<g font-size="28" font-weight="800" text-anchor="middle" fill="#2b1d14">${[[190,40,'60',0],[115,120,'2',1],[265,120,'30',0],[195,192,'2',1],[330,192,'15',0],[280,256,'3',1],[355,256,'5',1]].map(([x,y,t,c])=>`${c?`<circle cx="${x}" cy="${y-10}" r="21" fill="#fff" stroke="#c8102e" stroke-width="4"/>`:''}<text x="${x}" y="${y}">${t}</text>`).join('')}</g>
+<text x="20" y="250" font-size="20" font-weight="700" fill="#c8102e">60 = 2 × 2 × 3 × 5</text>`},
+nl:{vb:'0 0 460 80',alt:'Number line from minus 5 to 5',
+b:`<rect x="20" y="22" width="210" height="26" rx="6" fill="#fde2e4"/><rect x="230" y="22" width="210" height="26" rx="6" fill="#ddf5e6"/><line x1="15" y1="35" x2="445" y2="35" stroke="#2b1d14" stroke-width="3"/>
+${[-5,-4,-3,-2,-1,0,1,2,3,4,5].map((n,i)=>`<line x1="${30+i*40}" y1="27" x2="${30+i*40}" y2="43" stroke="#2b1d14" stroke-width="3"/><text x="${30+i*40}" y="70" text-anchor="middle" font-size="18" font-weight="800" fill="${n<0?'#c8102e':n>0?'#1f6b4f':'#2b1d14'}">${n<0?'−'+(-n):n}</text>`).join('')}
+<text x="110" y="16" text-anchor="middle" font-size="15" font-weight="700" fill="#c8102e">negatives</text><text x="350" y="16" text-anchor="middle" font-size="15" font-weight="700" fill="#1f6b4f">positives</text>`},
+mg:{vb:'0 0 300 270',alt:'Shell model of magnesium',
+b:`${[50,80,110].map(r=>`<circle cx="150" cy="132" r="${r}" fill="none" stroke="#7d9cbc" stroke-width="3"/>`).join('')}<circle cx="150" cy="132" r="26" fill="#e63946"/><text x="150" y="141" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">Mg</text>
+${[[150,82],[150,182]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="#3a86ff"/>`).join('')}
+${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<circle cx="${(150+80*Math.cos(r)).toFixed(1)}" cy="${(132+80*Math.sin(r)).toFixed(1)}" r="8" fill="#3a86ff"/>`}).join('')}
+<circle cx="40" cy="132" r="10" fill="#f2b632" stroke="#7a1020" stroke-width="2"/><circle cx="260" cy="132" r="10" fill="#f2b632" stroke="#7a1020" stroke-width="2"/>
+<text x="150" y="262" text-anchor="middle" font-size="17" font-weight="700" fill="#2b1d14">3 shells · 2 valence electrons (gold)</text>`}
+};
+const MATH={name:'Math',vi:'Toán',ls:[
+{t:'Integers',vi:'Số nguyên',
+v:[['integer','/ˈɪntɪdʒə/','số nguyên'],['positive','/ˈpɒzətɪv/','số dương'],['negative','/ˈneɡətɪv/','số âm'],['opposite','/ˈɒpəzɪt/','số đối'],['absolute value','/ˌæbsəluːt ˈvæljuː/','giá trị tuyệt đối'],['whole number','/ˌhəʊl ˈnʌmbə/','số không có phần lẻ'],['sign','/saɪn/','dấu (+ hoặc −)'],['subtract','/səbˈtrækt/','trừ'],['multiply','/ˈmʌltɪplaɪ/','nhân'],['divide','/dɪˈvaɪd/','chia']],
+L:`<div class="card"><h4>What is an integer?</h4><p>Integers are whole numbers and their opposites: positive numbers, negative numbers and zero.</p>{{d:nl}}<ul><li>Numbers below zero (left of 0) are negatives.</li><li>Numbers above zero (right of 0) are positives.</li><li>The opposite of 35 is −35. The opposite of 95 is −95.</li><li>The absolute value of −17 is 17 (its distance from 0).</li><li>Not integers: 35.86, 17.5, −35/3, −95.99</li></ul></div>
+<div class="card"><h4>Adding and subtracting</h4><ul><li>Same sign → add, keep the same sign: (−3) + (−5) = −8</li><li>Different signs → subtract, the answer takes the sign of the larger number: (−9) + 4 = −5</li><li>To subtract, change the subtraction to an addition and change the second number to its opposite: 6 − (−2) = 6 + 2 = 8</li></ul></div>
+<div class="card"><h4>Multiplying and dividing</h4><table class="tb"><tr><th>Signs</th><th>×</th><th>÷</th></tr><tr><td>+ and +</td><td>+</td><td>+</td></tr><tr><td>− and +</td><td>−</td><td>−</td></tr><tr><td>+ and −</td><td>−</td><td>−</td></tr><tr><td>− and −</td><td>+</td><td>+</td></tr></table><p class="tip">Same signs → positive. Different signs → negative.</p></div>`,
+q:[{t:'mc',q:'What is the opposite of 35?',o:['35','−35','0','1/35'],a:1,ex:'Same distance from 0, other sign → −35.'},
+{t:'mc',q:'What is the absolute value of −17?',o:['−17','0','17','1/17'],a:2,ex:'Absolute value = distance from 0 → 17.'},
+{t:'sort',q:'Which numbers are integers?',cats:['Integer','Not an integer'],items:[['17',0],['−95',0],['35',0],['17,000',0],['0',0],['35.86',1],['17.5',1],['−35/3',1],['−95.99',1]],ex:'Integers are whole numbers and their opposites – no decimals, no fractions.'},
+{t:'mc',q:'(−8) + (+3) = ?',o:['−11','−5','5','11'],a:1,ex:'Different signs: 8 − 3 = 5, sign of the larger number (−8) → −5.'},
+{t:'fill',q:'(−7) − (−12) = ?',f:[{a:['5']}],ex:'−7 + 12 = 5'},
+{t:'fill',q:'(−15) + 9 = ?',f:[{a:['-6']}],ex:'15 − 9 = 6, sign of −15 → −6'},
+{t:'fill',q:'(−6) × (−4) = ?',f:[{a:['24']}],ex:'Same signs → positive: 24'},
+{t:'fill',q:'36 ÷ (−9) = ?',f:[{a:['-4']}],ex:'Different signs → negative: −4'},
+{t:'mc',q:'If the signs are different, the answer to a multiplication is…',o:['always positive','always negative','always zero','the sign of the larger number'],a:1,ex:'× and ÷: different signs → negative.'},
+{t:'fill',q:'The temperature is −4 °C. It falls by 6 °C. What is the new temperature?',f:[{a:['-10'],s:'°C'}],ex:'−4 − 6 = −10 °C'}]},
+{t:'Factors, Multiples & Primes',vi:'Ước, bội và số nguyên tố',
+v:[['factor','/ˈfæktə/','ước số'],['multiple','/ˈmʌltɪpl/','bội số'],['lowest common multiple','/ˌləʊɪst ˌkɒmən ˈmʌltɪpl/','bội chung nhỏ nhất (BCNN)',['LCM']],['highest common factor','/ˌhaɪɪst ˌkɒmən ˈfæktə/','ước chung lớn nhất (ƯCLN)',['HCF']],['prime number','/ˌpraɪm ˈnʌmbə/','số nguyên tố'],['shared','/ʃeəd/','chung'],['smallest','/ˈsmɔːlɪst/','nhỏ nhất'],['largest','/ˈlɑːdʒɪst/','lớn nhất']],
+L:`<div class="card"><h4>Lowest common multiple (LCM)</h4><p>The LCM is the smallest multiple that is shared.</p><ul><li>Multiples of 3: 3, 6, 9, 12, 15…</li><li>Multiples of 4: 4, 8, 12, 16, 20…</li><li>LCM of 3 and 4 = 12</li></ul><p class="tip">Example: LCM of 8 and 12 → 8, 16, 24… and 12, 24, 36… → LCM = 24</p></div>
+<div class="card"><h4>Highest common factor (HCF)</h4><p>The HCF is the largest factor that is shared.</p><ul><li>Factors of 8: 1, 2, 4, 8</li><li>Factors of 12: 1, 2, 3, 4, 6, 12</li><li>HCF of 8 and 12 = 4</li></ul><p class="tip">Example: HCF of 24 and 36 → 1, 2, 3, 4, 6, 8, 12, 24 and 1, 2, 3, 4, 6, 9, 12, 18, 36 → HCF = 12</p></div>
+<div class="card"><h4>Prime numbers</h4><p>A prime number is greater than 1 and has only 2 factors: 1 and itself.</p><p><b>First 10 primes:</b> 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 – the next one is 31.</p><ul><li>1 is NOT a prime number (only 1 factor).</li><li>2 is the only even prime number.</li><li>15, 9, 14, 8 and 91 (= 7 × 13) are NOT prime.</li></ul></div>`,
+q:[{t:'mc',q:'What is the LCM of 3 and 4?',o:['1','7','12','24'],a:2,ex:'3, 6, 9, 12 and 4, 8, 12 → 12'},
+{t:'fill',q:'Find the LCM of 8 and 12.',f:[{a:['24']}],ex:'8, 16, 24 / 12, 24 → 24'},
+{t:'fill',q:'Find the HCF of 8 and 12.',f:[{a:['4']}],ex:'1, 2, 4, 8 / 1, 2, 3, 4, 6, 12 → 4'},
+{t:'fill',q:'Find the HCF of 24 and 36.',f:[{a:['12']}],ex:'Largest shared factor = 12'},
+{t:'sort',q:'Prime or NOT prime?',cats:['Prime number','Not prime'],items:[['13',0],['17',0],['23',0],['7',0],['2',0],['15',1],['9',1],['14',1],['8',1],['91',1],['1',1]],ex:'91 = 7 × 13, so 91 is not prime. 1 has only one factor.'},
+{t:'mc',q:'A prime number has exactly … factors.',o:['1','2','3','4'],a:1,ex:'1 and itself.'},
+{t:'mc',q:'Which list shows the first five prime numbers?',o:['1, 2, 3, 5, 7','2, 3, 5, 7, 9','2, 3, 5, 7, 11','3, 5, 7, 11, 13'],a:2,ex:'1 is not prime, 9 = 3 × 3.'},
+{t:'fill',q:'What is the next prime number after 29?',f:[{a:['31']}],ex:'30 = 2 × 15, 31 has only 2 factors.'},
+{t:'fill',q:'Find the LCM of 6 and 9.',f:[{a:['18']}],ex:'6, 12, 18 / 9, 18 → 18'},
+{t:'mc',q:'Which number is a factor of both 18 and 30?',o:['4','5','6','9'],a:2,ex:'18 ÷ 6 = 3 and 30 ÷ 6 = 5.'}]},
+{t:'Prime Factorisation & Venn Diagrams',vi:'Phân tích thừa số nguyên tố & biểu đồ Venn',
+v:[['prime factorisation','/ˌpraɪm ˌfæktəraɪˈzeɪʃn/','phân tích ra thừa số nguyên tố'],['prime factor','/ˌpraɪm ˈfæktə/','thừa số nguyên tố'],['factor tree','/ˈfæktə triː/','cây thừa số'],['Venn diagram','/ˌven ˈdaɪəɡræm/','biểu đồ Venn'],['branch','/brɑːntʃ/','nhánh'],['circle','/ˈsɜːkl/','khoanh tròn; hình tròn']],
+L:`<div class="card"><h4>Prime factorisation</h4><p>Prime factorisation breaks a number down into the prime numbers that multiply together to make it. Example: 24 = 2 × 2 × 2 × 3</p><div class="dlearn">{{svg:ftree}}<div><b>Factor tree steps</b><ol><li>Your number goes at the top of the tree.</li><li>Each branch below is 2 factors.</li><li>Start with the lowest prime number and keep splitting until every branch is a prime.</li><li>Circle each prime number.</li></ol></div></div></div>
+<div class="card"><h4>Venn diagram → HCF and LCM (24 and 60)</h4><div class="dlearn">{{svg:vennS}}<ol><li>Prime factorise: 24 = 2 × 2 × 2 × 3 and 60 = 2 × 2 × 3 × 5</li><li>Draw two overlapping circles.</li><li>Shared prime factors (2, 2, 3) go in the middle.</li><li>Leftover factors go on their own sides: 2 (24) and 5 (60).</li><li>HCF = multiply the middle = 12</li><li>LCM = multiply everything = 120</li></ol></div></div>`,
+q:[{t:'mc',q:'What is the prime factorisation of 24?',o:['2 × 12','2 × 2 × 6','4 × 6','2 × 2 × 2 × 3'],a:3,ex:'Every factor must be prime: 2 × 2 × 2 × 3'},
+{t:'fill',q:'60 = 2 × 2 × 3 × ___',f:[{a:['5']}],ex:'2 × 2 × 3 = 12, 12 × 5 = 60'},
+{t:'label',d:'venn',q:'Complete the Venn diagram for 24 and 60.',ex:'Middle = shared factors 2 × 2 × 3. HCF = 12, LCM = 2 × 2 × 2 × 3 × 5 = 120'},
+{t:'mc',q:'What is the prime factorisation of 125?',o:['5 × 25','5 × 5 × 5','1 × 125','25 × 5'],a:1,ex:'125 → 5 × 25 → 5 × 5 × 5'},
+{t:'fill',q:'Write 36 as a product of prime factors (use x).',f:[{a:['2x2x3x3']}],ex:'36 → 2 × 18 → 2 × 9 → 3 × 3: 36 = 2 × 2 × 3 × 3'},
+{t:'fill',q:'Use prime factors to find the HCF and LCM of 18 and 30.',f:[{l:'HCF =',a:['6']},{l:'LCM =',a:['90']}],ex:'18 = 2 × 3 × 3, 30 = 2 × 3 × 5. Middle: 2, 3 → HCF = 6. All: 2 × 3 × 3 × 5 = 90'},
+{t:'order',q:'Put the factor tree steps in order.',items:['Write the number at the top of the tree.','Split it into 2 factors on two branches.','Start with the lowest prime number.','Keep splitting until every branch ends in a prime.','Circle each prime number.']},
+{t:'fill',q:'Write 90 as a product of prime factors (use x).',f:[{a:['2x3x3x5']}],ex:'90 → 2 × 45 → 3 × 15 → 3 × 5'}]},
+{t:'Fractions',vi:'Phân số',
+v:[['fraction','/ˈfrækʃn/','phân số'],['numerator','/ˈnjuːməreɪtə/','tử số'],['denominator','/dɪˈnɒmɪneɪtə/','mẫu số'],['simplify','/ˈsɪmplɪfaɪ/','rút gọn'],['common denominator','/ˌkɒmən dɪˈnɒmɪneɪtə/','mẫu số chung'],['reciprocal','/rɪˈsɪprəkl/','số nghịch đảo'],['whole','/həʊl/','toàn bộ, cái tổng thể']],
+L:`<div class="card"><h4>What is a fraction?</h4><p>Fractions are numbers that represent a part of the whole. The number on the top is the numerator; the number on the bottom is the denominator.</p><p class="tip">A class has 30 students. 18 are girls → [[18/30]] = [[3/5]] (divide the numerator and denominator by the HCF, 6)</p></div>
+<div class="card"><h4>Adding and subtracting</h4><ul><li>Same denominators: add or subtract the numerators, keep the denominator: [[5/6]] − [[2/6]] = [[3/6]] = [[1/2]]</li><li>Different denominators: find a common denominator first: [[1/4]] + [[2/5]] = [[5/20]] + [[8/20]] = [[13/20]]</li></ul><p class="tip">Multiply the numerator and denominator by the same number!</p></div>
+<div class="card"><h4>Multiplying and dividing</h4><ul><li>Multiply: numerator × numerator, denominator × denominator: [[3/4]] × [[1/5]] = [[3/20]]</li><li>Divide: take the reciprocal of the second fraction and change ÷ to ×: [[2/3]] ÷ [[4/5]] = [[2/3]] × [[5/4]] = [[10/12]] = [[5/6]]</li></ul><p class="tip">Don't forget to simplify your answer!</p></div>`,
+q:[{t:'mc',q:'A class has 30 students. 18 are girls. What fraction are girls (simplest form)?',o:['[[18/30]]','[[3/5]]','[[2/5]]','[[3/4]]'],a:1,ex:'18 ÷ 6 = 3, 30 ÷ 6 = 5'},
+{t:'mc',q:'In [[7/9]], the number 9 is the…',o:['numerator','denominator','reciprocal','whole'],a:1,ex:'Bottom number = denominator.'},
+{t:'fill',q:'Simplify [[24/36]]',f:[{a:['2/3']}],ex:'HCF = 12 → [[2/3]]'},
+{t:'fill',q:'[[5/6]] − [[2/6]] = ? (simplest form)',f:[{a:['1/2']}],ex:'[[3/6]] = [[1/2]]'},
+{t:'fill',q:'[[1/4]] + [[2/5]] = ?',f:[{a:['13/20']}],ex:'[[5/20]] + [[8/20]] = [[13/20]]'},
+{t:'fill',q:'[[3/4]] × [[1/5]] = ?',f:[{a:['3/20']}],ex:'3 × 1 = 3, 4 × 5 = 20'},
+{t:'fill',q:'[[2/3]] ÷ [[4/5]] = ? (simplest form)',f:[{a:['5/6']}],ex:'[[2/3]] × [[5/4]] = [[10/12]] = [[5/6]]'},
+{t:'mc',q:'The reciprocal of [[4/5]] is…',o:['[[5/4]]','[[4/5]]','[[1/5]]','− [[4/5]]'],a:0,ex:'Flip the fraction.'},
+{t:'fill',q:'[[2/3]] + [[1/6]] = ? (simplest form)',f:[{a:['5/6']}],ex:'[[4/6]] + [[1/6]] = [[5/6]]'},
+{t:'mc',q:'To divide fractions, you…',o:['add the numerators','divide the denominators only','take the reciprocal of the second fraction and multiply','find a common denominator and stop'],a:2,ex:'Flip the second fraction, then multiply.'}]},
+{t:'Fractions, Decimals & Percentages',vi:'Phân số, số thập phân & phần trăm',
+v:[['decimal','/ˈdesɪml/','số thập phân'],['percentage','/pəˈsentɪdʒ/','phần trăm'],['convert','/kənˈvɜːt/','chuyển đổi'],['value','/ˈvæljuː/','giá trị']],
+L:`<div class="card"><h4>Three ways to write the same value</h4><p>[[1/2]] = 0.5 = 50% – we can convert between fractions, decimals and percentages without changing the value.</p><ul><li>Fraction → decimal: divide the numerator by the denominator ([[2/5]] = 2 ÷ 5 = 0.4)</li><li>Decimal → percentage: multiply by 100 (0.35 → 35%)</li><li>Percentage → decimal: divide by 100 (125% → 1.25)</li></ul></div>
+<div class="card"><h4>Learn these by heart</h4><table class="tb"><tr><th>Fraction</th><th>Decimal</th><th>Percentage</th></tr><tr><td>[[1/2]]</td><td>0.5</td><td>50%</td></tr><tr><td>[[1/4]]</td><td>0.25</td><td>25%</td></tr><tr><td>[[3/4]]</td><td>0.75</td><td>75%</td></tr><tr><td>[[1/5]]</td><td>0.2</td><td>20%</td></tr><tr><td>[[2/5]]</td><td>0.4</td><td>40%</td></tr><tr><td>[[1/10]]</td><td>0.1</td><td>10%</td></tr></table></div>`,
+q:[{t:'fill',q:'Write 0.35 as a percentage.',f:[{a:['35'],s:'%'}],ex:'0.35 × 100 = 35%'},
+{t:'fill',q:'Write 125% as a decimal.',f:[{a:['1.25']}],ex:'125 ÷ 100 = 1.25'},
+{t:'fill',q:'Write [[2/5]] as a decimal.',f:[{a:['0.4']}],ex:'2 ÷ 5 = 0.4'},
+{t:'mc',q:'Write [[3/4]] as a percentage.',o:['34%','43%','75%','0.75%'],a:2,ex:'3 ÷ 4 = 0.75 → 75%'},
+{t:'mc',q:'To convert a decimal to a percentage, you…',o:['divide by 100','multiply by 100','add 100','divide by 10'],a:1},
+{t:'match',q:'Match the equal values.',p:[['[[1/2]]','50%'],['[[3/4]]','0.75'],['[[2/5]]','40%'],['[[1/10]]','0.1'],['[[6/5]]','120%']]},
+{t:'fill',q:'Write 0.08 as a percentage.',f:[{a:['8'],s:'%'}],ex:'0.08 × 100 = 8%'},
+{t:'fill',q:'Write [[7/20]] as a decimal.',f:[{a:['0.35']}],ex:'7 ÷ 20 = 0.35'},
+{t:'mc',q:'Which is the largest?',o:['0.6','[[5/8]]','62%','[[3/5]]'],a:1,ex:'0.6, 0.625, 0.62, 0.6 → [[5/8]] is the largest.'}]},
+{t:'Ratios & Proportions',vi:'Tỉ số & tỉ lệ',
+v:[['ratio','/ˈreɪʃiəʊ/','tỉ số'],['proportion','/prəˈpɔːʃn/','tỉ lệ (một phần so với tổng thể)'],['compare','/kəmˈpeə/','so sánh'],['quantity','/ˈkwɒntəti/','số lượng'],['total','/ˈtəʊtl/','tổng'],['part','/pɑːt/','phần']],
+L:`<div class="card"><h4>Ratios</h4><p>A ratio compares the sizes of parts or quantities to each other.</p><p>red : yellow : blue = 12 : 4 : 8 → simplify using the HCF of all the numbers (4) → <b>3 : 1 : 2</b></p><ul><li>To find the total parts of a ratio, add all the parts together: 3 + 1 + 2 = 6</li><li>Sharing: share 30 sweets in the ratio 2 : 3 → 5 parts → 1 part = 6 → 12 and 18</li></ul></div>
+<div class="card"><h4>Proportions</h4><p>A proportion compares the size of a part to the whole: "What proportion of these counters are red?"</p><p class="tip">9 out of 12 = 3 in every 4 = [[3/4]] = 0.75 = 75%</p></div>`,
+q:[{t:'fill',q:'Simplify 12 : 4 : 8',f:[{a:['3:1:2']}],ex:'Divide by 4'},
+{t:'mc',q:'How many total parts are in the ratio 3 : 1 : 2?',o:['3','5','6','9'],a:2,ex:'3 + 1 + 2 = 6'},
+{t:'mc',q:'9 out of 12 counters are red. What proportion are red?',o:['9%','25%','75%','90%'],a:2,ex:'[[9/12]] = [[3/4]] = 75%'},
+{t:'fill',q:'Simplify 15 : 25',f:[{a:['3:5']}],ex:'Divide by 5'},
+{t:'fill',q:'Share 30 sweets in the ratio 2 : 3.',f:[{l:'Smaller share =',a:['12']},{l:'Larger share =',a:['18']}],ex:'5 parts, 1 part = 6 → 12 and 18'},
+{t:'mc',q:'"3 in every 4" is the same as…',o:['0.34','0.75','[[4/3]]','34%'],a:1},
+{t:'fill',q:'There are 8 boys and 12 girls. Write the ratio boys : girls in its simplest form.',f:[{a:['2:3']}],ex:'8 : 12 → ÷4 → 2 : 3'},
+{t:'fill',q:'There are 8 boys and 12 girls. What proportion of the class are boys?',f:[{a:['40'],s:'%'}],ex:'[[8/20]] = [[2/5]] = 40%'}]},
+{t:'Percentage Change',vi:'Phần trăm thay đổi',
+v:[['percentage change','/pəˌsentɪdʒ ˈtʃeɪndʒ/','phần trăm thay đổi'],['increase','/ɪnˈkriːs/','tăng'],['decrease','/dɪˈkriːs/','giảm'],['original','/əˈrɪdʒənl/','ban đầu'],['formula','/ˈfɔːmjələ/','công thức']],
+L:`<div class="card"><h4>Finding a percentage of an amount</h4><p>Divide by 100 to get 1%, then multiply by the percentage you want.</p><p class="tip">20% of 150 → 150 ÷ 100 = 1.5 → 1.5 × 20 = 30</p></div>
+<div class="card"><h4>Percentage change formula</h4><p style="font-size:1.3rem;font-weight:800;color:var(--red)">(new − original) ÷ original × 100</p><ul><li>$50 to $90: (90 − 50) ÷ 50 × 100 = 80% (increase)</li><li>12 to 9: (9 − 12) ÷ 12 × 100 = −25% (decrease)</li></ul><p class="tip">A negative answer means a decrease.</p></div>`,
+q:[{t:'fill',q:'Find the percentage change: $50 → $90',f:[{a:['80'],s:'%'}],ex:'40 ÷ 50 × 100 = 80%'},
+{t:'fill',q:'Find the percentage change: 12 → 9',f:[{a:['-25'],s:'%'}],ex:'−3 ÷ 12 × 100 = −25%'},
+{t:'fill',q:'Find 20% of 150.',f:[{a:['30']}],ex:'1.5 × 20 = 30'},
+{t:'mc',q:'Which formula gives the percentage change?',o:['(original − new) ÷ new × 100','(new − original) ÷ original × 100','new ÷ original','(new + original) × 100'],a:1},
+{t:'fill',q:'Find the percentage change: 40 → 50',f:[{a:['25'],s:'%'}],ex:'10 ÷ 40 × 100 = 25%'},
+{t:'fill',q:'Find 15% of 80.',f:[{a:['12']}],ex:'0.8 × 15 = 12'},
+{t:'mc',q:'A price goes from $200 to $150. This is…',o:['a 25% increase','a 25% decrease','a 50% decrease','a 33% increase'],a:1,ex:'−50 ÷ 200 × 100 = −25%'},
+{t:'fill',q:'A bike costs $120. The price increases by 10%. What is the new price?',f:[{l:'$',a:['132']}],ex:'10% of 120 = 12 → 120 + 12 = 132'}]},
+{t:'Unit Conversions',vi:'Đổi đơn vị',
+v:[['unit','/ˈjuːnɪt/','đơn vị'],['metric','/ˈmetrɪk/','hệ mét'],['decimal point','/ˌdesɪml ˈpɔɪnt/','dấu thập phân'],['length','/leŋθ/','chiều dài'],['mass','/mæs/','khối lượng'],['volume','/ˈvɒljuːm/','thể tích'],['area','/ˈeəriə/','diện tích']],
+L:`<div class="card"><h4>Metric units</h4><p>Units measure length, mass (weight), area and volume. Metric units are all multiples of 10.</p><table class="tb"><tr><th>Length</th><td>1 km = 1000 m</td><td>1 m = 100 cm</td><td>1 cm = 10 mm</td></tr><tr><th>Mass</th><td>1 kg = 1000 g</td><td colspan="2"></td></tr><tr><th>Volume</th><td>1 l = 1000 ml</td><td colspan="2"></td></tr></table></div>
+<div class="card"><h4>Moving the decimal point</h4><ul><li>To go UP a unit (to a bigger unit), move the decimal point to the LEFT: 300 g = 0.3 kg</li><li>To go DOWN a unit (to a smaller unit), move the decimal point to the RIGHT: 3.10 m = 310 cm, 5 l = 5000 ml</li></ul></div>`,
+q:[{t:'fill',q:'3.10 m = ___ cm',f:[{a:['310'],s:'cm'}],ex:'× 100'},
+{t:'fill',q:'5 l = ___ ml',f:[{a:['5000'],s:'ml'}],ex:'× 1000'},
+{t:'fill',q:'300 g = ___ kg',f:[{a:['0.3'],s:'kg'}],ex:'÷ 1000'},
+{t:'mc',q:'To change to a bigger unit (e.g. cm → m), move the decimal point to the…',o:['left','right','top','it does not move'],a:0},
+{t:'fill',q:'1.5 km = ___ m',f:[{a:['1500'],s:'m'}],ex:'× 1000'},
+{t:'fill',q:'45 mm = ___ cm',f:[{a:['4.5'],s:'cm'}],ex:'÷ 10'},
+{t:'fill',q:'2.75 kg = ___ g',f:[{a:['2750'],s:'g'}],ex:'× 1000'},
+{t:'mc',q:'Which is the longest?',o:['250 cm','2.6 m','2000 mm','0.002 km'],a:1,ex:'2.5 m, 2.6 m, 2 m, 2 m'},
+{t:'fill',q:'750 ml = ___ l',f:[{a:['0.75'],s:'l'}],ex:'÷ 1000'}]},
+{t:'Powers & Roots',vi:'Lũy thừa & căn',
+v:[['power','/ˈpaʊə/','lũy thừa'],['index notation','/ˈɪndeks nəʊˌteɪʃn/','kí hiệu lũy thừa'],['square','/skweə/','bình phương'],['cube','/kjuːb/','lập phương'],['square root','/ˌskweə ˈruːt/','căn bậc hai'],['cube root','/ˌkjuːb ˈruːt/','căn bậc ba'],['estimate','/ˈestɪmeɪt/','ước lượng'],['repeated multiplication','/rɪˌpiːtɪd ˌmʌltɪplɪˈkeɪʃn/','phép nhân lặp lại']],
+L:`<div class="card"><h4>Powers</h4><p>Index notation (powers) shows repeated multiplication. The small number at the top right tells you how many times.</p><ul><li>9 × 9 = 9² = 81</li><li>5 × 5 × 5 = 5³ = 125</li><li>2 × 2 × 2 × 2 = 2⁴ = 16</li></ul><p class="tip">#² is called a square, #³ is called a cube.</p></div>
+<div class="card"><h4>Roots</h4><p>Roots are the opposite of powers. Work backwards to find what number multiplied by itself makes the number.</p><ul><li>√ means square root: √36 = 6, √121 = 11</li><li>∛ means cube root: ∛8 = 2, ∛27 = 3</li><li>Imperfect roots: estimate! √50 is between √49 = 7 and √64 = 8 (about 7.1)</li></ul><table class="tb"><tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr><tr><th>n²</th><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td><td>49</td><td>64</td><td>81</td><td>100</td><td>121</td><td>144</td></tr></table></div>`,
+q:[{t:'fill',q:'9² = ?',f:[{a:['81']}]},{t:'fill',q:'5³ = ?',f:[{a:['125']}],ex:'5 × 5 × 5'},{t:'fill',q:'2⁴ = ?',f:[{a:['16']}],ex:'2 × 2 × 2 × 2'},
+{t:'mc',q:'Write 7 × 7 × 7 × 7 in index notation.',o:['7 × 4','4⁷','7⁴','28'],a:2},
+{t:'fill',q:'Calculate the roots.',f:[{l:'√36 =',a:['6']},{l:'√121 =',a:['11']},{l:'∛8 =',a:['2']},{l:'∛64 =',a:['4']}]},
+{t:'mc',q:'√50 is between…',o:['5 and 6','6 and 7','7 and 8','24 and 26'],a:2,ex:'√49 = 7, √64 = 8'},
+{t:'mc',q:'A number to the power 3 (#³) is called a…',o:['square','cube','square root','prime'],a:1},
+{t:'fill',q:'3² + 4² = ?',f:[{a:['25']}],ex:'9 + 16'},
+{t:'fill',q:'√(9 × 16) = ?',f:[{a:['12']}],ex:'√144 = 12'}]}],
+fin:[{n:'Part A · Multiple choice',vi:'Chọn đáp án đúng nhất.',it:[
+{t:'mc',l:1,q:'Which of these is an integer?',o:['−95.99','[[35/3]]','−95','17.5'],a:2},
+{t:'mc',l:1,q:'(−9) + (−6) = ?',o:['−15','−3','3','15'],a:0},
+{t:'mc',l:1,q:'(−4) × 7 = ?',o:['28','−28','−11','3'],a:1},
+{t:'mc',l:1,q:'(−48) ÷ (−6) = ?',o:['−8','8','−42','54'],a:1},
+{t:'mc',l:1,q:'10 − (−3) = ?',o:['7','−13','13','−7'],a:2},
+{t:'mc',l:2,q:'What is the LCM of 6 and 8?',o:['2','14','24','48'],a:2},
+{t:'mc',l:2,q:'What is the HCF of 18 and 27?',o:['3','6','9','54'],a:2},
+{t:'mc',l:2,q:'Which number is NOT a prime number?',o:['19','23','21','29'],a:2},
+{t:'mc',l:3,q:'What is the prime factorisation of 36?',o:['4 × 9','2 × 2 × 9','2 × 2 × 3 × 3','6 × 6'],a:2},
+{t:'mc',l:4,q:'Simplify [[4/10]]',o:['[[2/5]]','[[1/4]]','[[4/5]]','[[2/10]]'],a:0},
+{t:'mc',l:4,q:'[[2/3]] + [[1/6]] = ?',o:['[[3/9]]','[[5/6]]','[[3/6]]','[[1/2]]'],a:1},
+{t:'mc',l:5,q:'0.6 as a percentage is…',o:['0.6%','6%','60%','600%'],a:2},
+{t:'mc',l:5,q:'[[7/20]] as a decimal is…',o:['0.72','0.35','3.5','0.27'],a:1},
+{t:'mc',l:6,q:'Simplify 8 : 12',o:['4 : 6','2 : 3','3 : 2','1 : 4'],a:1},
+{t:'mc',l:6,q:'24 counters are red and 6 are blue. What proportion are red?',o:['24%','60%','75%','80%'],a:3},
+{t:'mc',l:7,q:'What is the percentage change from 80 to 100?',o:['20%','25%','−20%','80%'],a:1},
+{t:'mc',l:7,q:'What is 25% of 60?',o:['15','25','12','2.4'],a:0},
+{t:'mc',l:8,q:'2.5 kg = ?',o:['25 g','250 g','2500 g','0.0025 g'],a:2},
+{t:'mc',l:8,q:'450 cm = ?',o:['45 m','4.5 m','0.45 m','4500 m'],a:1},
+{t:'mc',l:9,q:'4³ = ?',o:['12','16','64','43'],a:2},
+{t:'mc',l:9,q:'√81 = ?',o:['9','40.5','8','18'],a:0},
+{t:'mc',l:9,q:'∛27 = ?',o:['9','3','13.5','81'],a:1}]},
+{n:'Part B · Short answer',vi:'Điền đáp án (chỉ ghi số).',it:[
+{t:'fill',l:1,q:'(−15) + 8 = ?',f:[{a:['-7']}]},
+{t:'fill',l:1,q:'(−3) × (−5) × (−2) = ?',f:[{a:['-30']}],ex:'15 × (−2) = −30'},
+{t:'fill',l:2,q:'Find the LCM of 9 and 12.',f:[{a:['36']}]},
+{t:'fill',l:2,q:'Find the HCF of 45 and 60.',f:[{a:['15']}]},
+{t:'fill',l:4,q:'[[3/5]] × [[10/9]] = ? (simplest form)',f:[{a:['2/3']}],ex:'[[30/45]] = [[2/3]]'},
+{t:'fill',l:4,q:'[[3/4]] ÷ [[3/8]] = ?',f:[{a:['2','2/1']}],ex:'[[3/4]] × [[8/3]] = [[24/12]] = 2'},
+{t:'fill',l:5,q:'Write 45% as a decimal.',f:[{a:['0.45']}]},
+{t:'fill',l:5,q:'Write [[3/8]] as a decimal.',f:[{a:['0.375']}]},
+{t:'fill',l:6,q:'Simplify 18 : 24 : 30',f:[{a:['3:4:5']}]},
+{t:'fill',l:7,q:'Find the percentage change from 60 to 45.',f:[{a:['-25'],s:'%'}]},
+{t:'fill',l:8,q:'7.2 l = ___ ml',f:[{a:['7200'],s:'ml'}]},
+{t:'fill',l:9,q:'6² + 2³ = ?',f:[{a:['44']}],ex:'36 + 8 = 44'}]},
+{n:'Part C · Tự luận (show your working)',vi:'Trình bày cách làm vào ô, sau đó ghi đáp án cuối cùng.',it:[
+{t:'fill',work:1,l:3,q:'Use prime factors and a Venn diagram to find the HCF and LCM of 36 and 48.',f:[{l:'HCF =',a:['12']},{l:'LCM =',a:['144']}],ex:'36 = 2 × 2 × 3 × 3, 48 = 2 × 2 × 2 × 2 × 3. Middle: 2, 2, 3 → HCF = 12. LCM = 2 × 2 × 3 × 3 × 2 × 2 = 144'},
+{t:'fill',work:1,l:7,q:'A game costs $240. The new price is $300. Find the percentage change.',f:[{a:['25'],s:'%'}],ex:'(300 − 240) ÷ 240 × 100 = 60 ÷ 240 × 100 = 25% increase'},
+{t:'fill',work:1,l:6,q:'Ann and Ben share 56 sweets in the ratio 3 : 4. How many sweets does each person get?',f:[{l:'Ann =',a:['24']},{l:'Ben =',a:['32']}],ex:'3 + 4 = 7 parts. 56 ÷ 7 = 8. Ann: 3 × 8 = 24, Ben: 4 × 8 = 32'},
+{t:'fill',work:1,l:4,q:'Calculate [[2/3]] + [[3/4]] − [[1/2]]. Give your answer in its simplest form.',f:[{a:['11/12']}],ex:'[[8/12]] + [[9/12]] − [[6/12]] = [[11/12]]'},
+{t:'fill',work:1,l:8,q:'A cake needs 0.75 kg of flour. You have 600 g. How many more grams do you need?',f:[{a:['150'],s:'g'}],ex:'0.75 kg = 750 g. 750 − 600 = 150 g'},
+{t:'fill',work:1,l:3,q:'Draw a factor tree for 90. Write 90 as a product of prime factors (use x).',f:[{a:['2x3x3x5']}],ex:'90 → 2 × 45 → 45 → 3 × 15 → 15 → 3 × 5. 90 = 2 × 3 × 3 × 5'},
+{t:'fill',work:1,l:1,q:'At night the temperature is −8 °C. In the day it rises by 13 °C. What is the day temperature?',f:[{a:['5'],s:'°C'}],ex:'−8 + 13 = 5 °C'},
+{t:'fill',work:1,l:9,q:'Estimate √40. It is between which two whole numbers?',f:[{l:'between',a:['6']},{l:'and',a:['7']}],ex:'√36 = 6 and √49 = 7, so √40 is between 6 and 7 (about 6.3).'}]},
+{n:'Part D · Vocabulary check',vi:'Nghe – chọn nghĩa đúng hoặc viết lại từ tiếng Anh.',vocab:12}]};
+const SCI={name:'Science',vi:'Khoa học',ls:[
+{t:'Scientific Method & Fair Testing',vi:'Phương pháp khoa học & thí nghiệm công bằng',
+v:[['PPE','/ˌpiː piː ˈiː/','đồ bảo hộ cá nhân'],['safety goggles','/ˈseɪfti ˌɡɒɡlz/','kính bảo hộ'],['mask','/mɑːsk/','khẩu trang'],['ear protection','/ˈɪə prəˌtekʃn/','đồ bảo vệ tai'],['gloves','/ɡlʌvz/','găng tay'],['closed-toe shoes','/ˌkləʊzd ˈtəʊ ʃuːz/','giày kín mũi'],['hair net','/ˈheə net/','lưới trùm tóc'],['lab coat','/ˈlæb kəʊt/','áo choàng thí nghiệm'],['flammable','/ˈflæməbl/','dễ cháy'],['corrosive','/kəˈrəʊsɪv/','ăn mòn'],['toxic','/ˈtɒksɪk/','độc'],['explosive','/ɪkˈspləʊsɪv/','dễ nổ'],['oxidising','/ˈɒksɪdaɪzɪŋ/','có tính oxi hóa (giúp cháy mạnh hơn)'],['hazardous','/ˈhæzədəs/','nguy hại'],['fair test','/ˌfeə ˈtest/','thí nghiệm công bằng'],['variable','/ˈveəriəbl/','biến số'],['independent variable','/ˌɪndɪˌpendənt ˈveəriəbl/','biến độc lập (biến được thay đổi)'],['dependent variable','/dɪˌpendənt ˈveəriəbl/','biến phụ thuộc (biến được đo)'],['control variable','/kənˌtrəʊl ˈveəriəbl/','biến kiểm soát (giữ nguyên)']],
+L:`<div class="card"><h4>PPE – personal protective equipment</h4>{{d:ppe}}</div>
+<div class="card"><h4>Lab safety symbols</h4>{{d:haz}}<ul><li><b>Highly flammable:</b> substances that easily catch fire.</li><li><b>Corrosive:</b> substances that attack and destroy living tissues, including the eyes and skin.</li><li><b>Toxic:</b> can cause death when swallowed, breathed in or absorbed through the skin.</li><li><b>Explosive:</b> the substance may explode if exposed to an ignition source.</li><li><b>Hazardous to the environment:</b> can have acute or long-term impacts on aquatic life.</li><li><b>Oxidising:</b> substances that provide oxygen, which allows materials to burn faster.</li></ul></div>
+<div class="card"><h4>Fair test</h4><p>A fair test is an experiment where only one variable is changed, and all other variables are kept the same.</p><table class="tb"><tr><th>Independent variable</th><th>Dependent variable</th><th>Control variables</th></tr><tr><td>the ONE thing you change</td><td>the thing you measure – it depends on the independent variable</td><td>everything you keep the same</td></tr></table><p class="tip">Example: Does water temperature affect how fast sugar dissolves? → change: temperature · measure: time to dissolve · keep the same: amount of sugar, volume of water, stirring</p></div>`,
+q:[{t:'label',d:'ppe',q:'Label the PPE the scientist is wearing.'},
+{t:'label',d:'haz',q:'Name each lab safety symbol.'},
+{t:'match',q:'Match each hazard symbol with its meaning.',p:[['flammable','easily catches fire'],['corrosive','attacks and destroys skin and eyes'],['toxic','can cause death if swallowed or breathed in'],['explosive','may explode near an ignition source'],['oxidising','provides oxygen so materials burn faster'],['hazardous to the environment','harms aquatic life']]},
+{t:'mc',q:'What is a fair test?',o:['An experiment where all variables are changed','An experiment where only one variable is changed and the others are kept the same','An experiment with no variables','An experiment that is never repeated'],a:1},
+{t:'sort',q:'"Does water temperature affect how fast sugar dissolves?" Sort the variables.',cats:['Independent variable','Dependent variable','Control variable'],items:[['water temperature',0],['time for sugar to dissolve',1],['amount of sugar',2],['volume of water',2],['type of sugar',2],['how fast you stir',2]]},
+{t:'mc',q:'The dependent variable is the variable you…',o:['change','measure','keep the same','ignore'],a:1},
+{t:'mc',q:'Which PPE protects your eyes from splashes?',o:['lab coat','safety goggles','ear protection','hair net'],a:1},
+{t:'mc',q:'"Does the amount of light affect how tall a plant grows?" Which is a control variable?',o:['amount of light','height of the plant','amount of water given','the result'],a:2,ex:'Light = independent, height = dependent, water = keep the same.'}]},
+{t:'Atoms and Elements',vi:'Nguyên tử và nguyên tố',
+v:[['atom','/ˈætəm/','nguyên tử'],['element','/ˈelɪmənt/','nguyên tố'],['proton','/ˈprəʊtɒn/','hạt proton (mang điện +)'],['neutron','/ˈnjuːtrɒn/','hạt neutron (không mang điện)'],['electron','/ɪˈlektrɒn/','hạt electron (mang điện −)'],['nucleus','/ˈnjuːkliəs/','hạt nhân'],['atomic number','/əˌtɒmɪk ˈnʌmbə/','số hiệu nguyên tử'],['mass number','/ˈmæs ˌnʌmbə/','số khối'],['subatomic particle','/ˌsʌbəˌtɒmɪk ˈpɑːtɪkl/','hạt cấu tạo nên nguyên tử'],['periodic table','/ˌpɪəriɒdɪk ˈteɪbl/','bảng tuần hoàn'],['period','/ˈpɪəriəd/','chu kì (hàng ngang)'],['group','/ɡruːp/','nhóm (cột dọc)'],['electron shell','/ɪˈlektrɒn ʃel/','lớp electron'],['valence electron','/ˈveɪləns ɪˌlektrɒn/','electron lớp ngoài cùng'],['element symbol','/ˈelɪmənt ˌsɪmbl/','kí hiệu nguyên tố'],['properties','/ˈprɒpətiz/','tính chất']],
+L:`<div class="card"><h4>Inside an atom</h4>{{d:atom}}</div>
+<div class="card"><h4>Atomic number and mass number</h4>{{d:ptab}}<ul><li>The atomic number = the number of protons in the nucleus. Most atoms have the same number of electrons as protons. Helium: atomic number 2 → 2 protons, 2 electrons.</li><li>The mass number is the mass of all the subatomic particles in an atom. Use it to find the neutrons.</li></ul><p class="tip">Neutrons: Step 1 – round the mass number (4.0026 → 4). Step 2 – subtract the atomic number: 4 − 2 = 2 neutrons.</p></div>
+<div class="card"><h4>The periodic table</h4><ul><li>Horizontal rows are called periods. There are 7 periods. Elements in the same period have the same number of electron shells (e.g. period 4 → 4 shells).</li><li>Vertical columns are called groups (families). There are 18 groups. Elements in the same group have the same number of valence electrons (outer electrons), so they share similar chemical and physical properties.</li></ul></div>
+<div class="card"><h4>Shell models</h4><div class="dlearn">{{svg:mg}}<div><p>If we know the number of shells and valence electrons, we can find the period and group.</p><p><b>Magnesium:</b> 3 electron shells → period 3. 2 valence electrons → group 2.</p><p class="tip">Valence electrons are the electrons in the outermost shell.</p></div></div></div>`,
+q:[{t:'label',d:'atom',q:'Label the parts of the atom.'},
+{t:'label',d:'ptab',q:'Label the element box and the periodic table.'},
+{t:'fill',q:'Helium: atomic number 2, mass number 4.0026. How many neutrons?',f:[{a:['2']}],ex:'4 − 2 = 2'},
+{t:'fill',q:'Sodium: atomic number 11, mass number 22.99. How many neutrons?',f:[{a:['12']}],ex:'Round 22.99 → 23. 23 − 11 = 12'},
+{t:'fill',q:'Carbon has atomic number 6. How many protons and electrons does it have?',f:[{l:'protons =',a:['6']},{l:'electrons =',a:['6']}]},
+{t:'mc',q:'How many periods and groups are in the periodic table?',o:['7 periods, 18 groups','18 periods, 7 groups','8 periods, 8 groups','7 periods, 7 groups'],a:0},
+{t:'mc',q:'Elements in the same group have the same number of…',o:['electron shells','neutrons','valence electrons','mass number'],a:2},
+{t:'fill',q:'Magnesium has 3 electron shells and 2 valence electrons.',f:[{l:'period',a:['3']},{l:'group',a:['2']}]},
+{t:'mc',q:'An element has 2 electron shells and 7 valence electrons. Where is it?',o:['period 7, group 2','period 2, group 7','period 2, group 2','period 9, group 7'],a:1,ex:'Shells → period, valence electrons → group.'}]},
+{t:'Introduction to Respiration',vi:'Hệ hô hấp & hô hấp tế bào',
+v:[['respiration','/ˌrespəˈreɪʃn/','sự hô hấp'],['nasal cavity','/ˌneɪzl ˈkævəti/','khoang mũi'],['pharynx','/ˈfærɪŋks/','hầu'],['larynx','/ˈlærɪŋks/','thanh quản'],['trachea','/trəˈkiːə/','khí quản'],['bronchi','/ˈbrɒŋkaɪ/','phế quản'],['bronchiole','/ˈbrɒŋkiəʊl/','tiểu phế quản'],['alveoli','/ælˈviːəlaɪ/','các phế nang'],['alveolus','/ælˈviːələs/','phế nang (số ít)'],['lung','/lʌŋ/','phổi'],['diaphragm','/ˈdaɪəfræm/','cơ hoành'],['gas exchange','/ˈɡæs ɪksˌtʃeɪndʒ/','trao đổi khí'],['diffusion','/dɪˈfjuːʒn/','sự khuếch tán'],['concentration','/ˌkɒnsnˈtreɪʃn/','nồng độ'],['capillary','/kəˈpɪləri/','mao mạch',['capillaries']],['red blood cell','/ˌred ˈblʌd sel/','hồng cầu'],['mitochondria','/ˌmaɪtəˈkɒndriə/','ti thể'],['glucose','/ˈɡluːkəʊs/','đường glucozơ'],['aerobic respiration','/eəˌrəʊbɪk ˌrespəˈreɪʃn/','hô hấp hiếu khí'],['oxygen','/ˈɒksɪdʒən/','khí oxi'],['carbon dioxide','/ˌkɑːbən daɪˈɒksaɪd/','khí cacbonic (CO₂)'],['inhale','/ɪnˈheɪl/','hít vào',['inhaled']],['exhale','/eksˈheɪl/','thở ra',['exhaled']]],
+L:`<div class="card"><h4>The respiratory system</h4>{{d:resp}}<p class="tip">Air path: nasal cavity → pharynx → larynx → trachea → bronchi → bronchioles → alveoli</p></div>
+<div class="card"><h4>Gas exchange</h4>{{d:alv}}<ul><li>Gas exchange is the diffusion of oxygen from the lungs into the bloodstream, and of carbon dioxide from the bloodstream into the lungs.</li><li>Diffusion is the natural movement of a substance from an area of higher concentration to an area of lower concentration. It does not need energy.</li><li>Alveoli and capillaries have very thin walls. Oxygen diffuses from the alveoli into the blood; carbon dioxide (cell waste) diffuses from the blood into the alveoli to be exhaled.</li></ul></div>
+<div class="card"><h4>Aerobic respiration</h4><p>Cellular respiration happens in the mitochondria of plant and animal cells. Mitochondria use glucose and oxygen to make an energy molecule called ATP. Water and carbon dioxide are waste products.</p><p style="font-size:1.25rem;font-weight:800;color:var(--red)">glucose + oxygen → carbon dioxide + water (+ energy)</p><p style="font-weight:700">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O</p></div>
+<div class="card"><h4>Inhaled vs exhaled air</h4><table class="tb"><tr><th>Gas</th><th>Inhaled air</th><th>Exhaled air</th></tr><tr><td>oxygen</td><td>21%</td><td>16%</td></tr><tr><td>carbon dioxide</td><td>0.04%</td><td>4%</td></tr><tr><td>nitrogen</td><td>78%</td><td>78%</td></tr><tr><td>water vapour</td><td colspan="2">variable</td></tr></table></div>`,
+q:[{t:'label',d:'resp',q:'Label the respiratory system.'},
+{t:'label',d:'alv',q:'Label the gas exchange diagram.'},
+{t:'order',q:'Put the path of air in order, from the nose to the alveoli.',items:['nasal cavity','pharynx','larynx','trachea','bronchi','bronchioles','alveoli']},
+{t:'mc',q:'Diffusion is the movement of a substance from…',o:['low concentration to high concentration','high concentration to low concentration','the lungs to the stomach','cold areas to hot areas'],a:1},
+{t:'mc',q:'Does diffusion need energy?',o:['Yes, a lot','Yes, from ATP','No – it happens because molecules naturally vibrate','Only in plants'],a:2},
+{t:'fill',q:'Complete the word equation for aerobic respiration: glucose + ___ → ___ + ___',f:[{l:'glucose +',a:['oxygen']},{l:'→',a:['carbon dioxide','co2']},{l:'+',a:['water']}],ex:'glucose + oxygen → carbon dioxide + water'},
+{t:'mc',q:'Where does cellular respiration happen?',o:['in the nucleus','in the mitochondria','in the alveoli','in the diaphragm'],a:1},
+{t:'fill',q:'Complete the table: percentage of each gas in inhaled and exhaled air.',f:[{l:'oxygen in inhaled air',a:['21'],s:'%'},{l:'oxygen in exhaled air',a:['16'],s:'%'},{l:'carbon dioxide in exhaled air',a:['4'],s:'%'}]},
+{t:'mc',q:'Which gas is found in a much higher amount in exhaled air than in inhaled air?',o:['oxygen','nitrogen','carbon dioxide','helium'],a:2,ex:'0.04% → 4%'}]},
+{t:'Plants: Germination and Growth',vi:'Thực vật: nảy mầm và phát triển',
+v:[['germination','/ˌdʒɜːmɪˈneɪʃn/','sự nảy mầm'],['seed coat','/ˈsiːd kəʊt/','vỏ hạt'],['embryo','/ˈembriəʊ/','phôi'],['stored food','/ˌstɔːd ˈfuːd/','chất dinh dưỡng dự trữ'],['enzyme','/ˈenzaɪm/','en-zim'],['seedling','/ˈsiːdlɪŋ/','cây con'],['shoot','/ʃuːt/','chồi'],['root','/ruːt/','rễ'],['soil','/sɔɪl/','đất'],['leaves','/liːvz/','lá (số nhiều)'],['photosynthesis','/ˌfəʊtəʊˈsɪnθəsɪs/','quang hợp',['photosynthesise','photosynthesize']],['waxy layer','/ˌwæksi ˈleɪə/','lớp sáp'],['stomata','/ˈstəʊmətə/','các khí khổng'],['stoma','/ˈstəʊmə/','khí khổng (số ít)'],['guard cell','/ˈɡɑːd sel/','tế bào bảo vệ (khí khổng)'],['air space','/ˈeə speɪs/','khoảng gian bào chứa khí'],['chloroplast','/ˈklɒrəplɑːst/','lục lạp'],['surface area','/ˈsɜːfɪs ˌeəriə/','diện tích bề mặt'],['xylem','/ˈzaɪləm/','mạch gỗ'],['phloem','/ˈfləʊem/','mạch rây'],['sieve plate','/ˈsɪv pleɪt/','tấm rây'],['mature','/məˈtʃʊə/','trưởng thành']],
+L:`<div class="card"><h4>Germination</h4><p>Germination is when a seed starts to grow.</p>{{d:seed}}<ul><li><b>Seed coat:</b> the protective outer coating.</li><li><b>Embryo:</b> the start of a baby plant.</li><li><b>Stored food:</b> used for respiration until the plant has leaves and can photosynthesise.</li></ul></div>
+<div class="card"><h4>3 germination factors</h4><table class="tb"><tr><th>Water</th><th>Oxygen</th><th>Temperature</th></tr><tr><td>activates enzymes that use oxygen and stored food (sugar/starch) to make energy</td><td>after water wakes up the seed, it needs oxygen to make energy in cellular respiration</td><td>the optimal temperature varies, but all seeds need some soil warmth</td></tr></table></div>
+<div class="card"><h4>6 steps of germination and growth</h4>{{d:seedl}}<ol><li>The seed absorbs water from the soil.</li><li>The embryo breaks through the seed coat.</li><li>The embryo sends a root down into the soil.</li><li>The shoot grows up above the soil.</li><li>The seedling starts to grow leaves.</li><li>The seedling grows into a mature plant.</li></ol></div>
+<div class="card"><h4>Parts of a leaf</h4>{{d:leaf}}<ul><li><b>Waxy layer:</b> a waterproof layer that stops water loss.</li><li><b>Large surface area:</b> maximises light exposure.</li><li><b>Chloroplasts:</b> cells are long and have lots of chloroplasts to maximise photosynthesis.</li><li><b>Stomata:</b> pores that open and close to let carbon dioxide in, and water and oxygen out.</li></ul></div>
+<div class="card"><h4>Xylem and phloem</h4>{{d:xp}}<table class="tb"><tr><th>Xylem</th><th>Phloem</th></tr><tr><td>one-way flow (up)</td><td>two-way flow</td></tr><tr><td>transports water and minerals</td><td>transports glucose</td></tr><tr><td>no end walls between cells</td><td>end walls (sieve plates)</td></tr><tr><td>cells are not living</td><td>cells are living but need support</td></tr></table></div>`,
+q:[{t:'label',d:'seed',q:'Label the parts of the seed.'},
+{t:'label',d:'seedl',q:'Label the seedling.'},
+{t:'order',q:'Put the 6 steps of germination and growth in order.',items:['The seed absorbs water from the soil.','The embryo breaks through the seed coat.','The embryo sends a root down into the soil.','The shoot grows up above the soil.','The seedling starts to grow leaves.','The seedling grows into a mature plant.']},
+{t:'match',q:'Why does a seed need each factor?',p:[['water','activates enzymes to use the stored food'],['oxygen','to make energy in cellular respiration'],['temperature','seeds need some soil warmth']]},
+{t:'label',d:'leaf',q:'Label the cross-section of the leaf.'},
+{t:'match',q:'Match each part of the leaf with its function.',p:[['waxy layer','stops water loss'],['stomata','let carbon dioxide in, water and oxygen out'],['chloroplasts','maximise photosynthesis'],['large surface area','maximises light exposure']]},
+{t:'label',d:'xp',q:'Label the xylem and phloem.'},
+{t:'sort',q:'Xylem or phloem?',cats:['Xylem','Phloem'],items:[['one-way flow',0],['transports water and minerals',0],['no end walls',0],['cells are not living',0],['two-way flow',1],['transports glucose',1],['has sieve plates',1],['cells are living',1]]},
+{t:'mc',q:'What is the stored food in a seed used for?',o:['to make the seed coat hard','for respiration until the plant has leaves','to attract insects','to absorb water'],a:1}]},
+{t:'Plants: Transpiration & Nutrients',vi:'Thực vật: thoát hơi nước & dinh dưỡng',
+v:[['nutrient','/ˈnjuːtriənt/','chất dinh dưỡng'],['mineral','/ˈmɪnərəl/','khoáng chất'],['nitrogen','/ˈnaɪtrədʒən/','ni-tơ (N)'],['phosphorus','/ˈfɒsfərəs/','phốt-pho (P)',['phosphorous']],['potassium','/pəˈtæsiəm/','ka-li (K)'],['magnesium','/mæɡˈniːziəm/','ma-giê (Mg)'],['chlorophyll','/ˈklɒrəfɪl/','chất diệp lục'],['protein','/ˈprəʊtiːn/','chất đạm'],['fertiliser','/ˈfɜːtəlaɪzə/','phân bón',['fertilizer']],['crop yield','/ˈkrɒp jiːld/','năng suất cây trồng',['yield']],['osmosis','/ɒzˈməʊsɪs/','sự thẩm thấu'],['capillary action','/kəˌpɪləri ˈækʃn/','hiện tượng mao dẫn'],['adhesion','/ədˈhiːʒn/','lực bám dính (nước bám vào chất khác)'],['cohesion','/kəʊˈhiːʒn/','lực liên kết (nước bám vào nước)'],['transpiration','/ˌtrænspɪˈreɪʃn/','sự thoát hơi nước'],['root hair','/ˈruːt heə/','lông hút'],['water vapour','/ˈwɔːtə ˌveɪpə/','hơi nước']],
+L:`<div class="card"><h4>Plant nutrients</h4><p>Nutrients are the minerals that plants need to complete chemical reactions to live. There are at least 17 essential minerals.</p><table class="tb"><tr><th>Mineral</th><th>Needed for</th></tr><tr><td>nitrogen (N)</td><td>making proteins and healthy growth</td></tr><tr><td>phosphorus (P)</td><td>healthy roots, flowers and fruit</td></tr><tr><td>potassium (K)</td><td>healthy flowers, fruit and water regulation</td></tr><tr><td>magnesium (Mg)</td><td>making chlorophyll</td></tr></table><p class="tip">Fertilisers contain nutrients that help crops grow faster and bigger, so they increase the farmer's crop yield (how much food farmers get from their land).</p></div>
+<div class="card"><h4>Water and mineral transport – 3 steps</h4>{{d:trans}}<ol><li><b>Osmosis:</b> water and nutrients are absorbed into the root hairs from the soil. Osmosis is the movement of water from an area of more water to an area of less water.</li><li><b>Capillary action:</b> water moves up through the narrow xylem vessels because of adhesion and cohesion.<br>Cohesion = water molecules stick to other water molecules. Adhesion = water molecules stick to other substances, like the xylem walls.</li><li><b>Transpiration:</b> water moves out of the leaves as water vapour. This pulls water up the plant – like sucking on a straw.</li></ol></div>`,
+q:[{t:'label',d:'trans',q:'Label how water moves through the plant.'},
+{t:'match',q:'Match each mineral with what it does.',p:[['nitrogen (N)','making proteins and healthy growth'],['phosphorus (P)','healthy roots, flowers and fruit'],['potassium (K)','flowers, fruit and water regulation'],['magnesium (Mg)','making chlorophyll']]},
+{t:'mc',q:'Osmosis is the movement of water from…',o:['an area of less water to an area of more water','an area of more water to an area of less water','the leaves to the roots','the air to the soil'],a:1},
+{t:'mc',q:'Water molecules sticking to OTHER water molecules is called…',o:['adhesion','cohesion','osmosis','transpiration'],a:1},
+{t:'mc',q:'Water molecules sticking to the walls of the xylem is called…',o:['adhesion','cohesion','diffusion','germination'],a:0},
+{t:'order',q:'Put the 3 steps of water transport in order.',items:['osmosis','capillary action','transpiration']},
+{t:'mc',q:'Why do farmers use fertilisers?',o:['to kill insects','to add nutrients so crops grow bigger and the crop yield increases','to make the soil dry','to stop transpiration'],a:1},
+{t:'fill',q:'Plants need at least ___ essential minerals.',f:[{a:['17']}]},
+{t:'mc',q:'Transpiration helps the plant by…',o:['pulling water up the plant like a straw','making glucose','absorbing minerals from the air','making the roots grow'],a:0}]},
+{t:'Acids and Alkalis',vi:'Axit và kiềm',
+v:[['acid','/ˈæsɪd/','axit'],['alkali','/ˈælkəlaɪ/','kiềm (bazơ tan)'],['acidic','/əˈsɪdɪk/','có tính axit'],['alkaline','/ˈælkəlaɪn/','có tính kiềm'],['neutral','/ˈnjuːtrəl/','trung tính'],['pH scale','/ˌpiː ˈeɪtʃ skeɪl/','thang pH'],['acidity','/əˈsɪdəti/','độ axit'],['alkalinity','/ˌælkəˈlɪnəti/','độ kiềm'],['litmus paper','/ˈlɪtməs ˌpeɪpə/','giấy quỳ',['litmus']],['universal indicator','/ˌjuːnɪˌvɜːsl ˈɪndɪkeɪtə/','chất chỉ thị vạn năng'],['indicator','/ˈɪndɪkeɪtə/','chất chỉ thị'],['irritant','/ˈɪrɪtənt/','chất gây kích ứng'],['sour','/ˈsaʊə/','chua'],['bitter','/ˈbɪtə/','đắng'],['solution','/səˈluːʃn/','dung dịch']],
+L:`<div class="card"><h4>The pH scale</h4>{{d:ph}}<p>pH measures the acidity or alkalinity of a solution. The scale runs from 0 to 14.</p><ul><li>Acidic solutions: pH less than 7</li><li>Neutral solutions: pH 7</li><li>Alkali (basic) solutions: pH greater than 7</li></ul></div>
+<div class="card"><h4>Acids vs alkalis</h4><table class="tb"><tr><th></th><th>Acids</th><th>Alkalis</th></tr><tr><td>pH</td><td>less than 7 (lower = stronger)</td><td>greater than 7 (higher = stronger)</td></tr><tr><td>litmus</td><td>turn blue litmus red</td><td>turn red litmus blue</td></tr><tr><td>taste</td><td>sour</td><td>bitter</td></tr><tr><td>danger</td><td colspan="2">strong ones are corrosive, weaker ones are irritants</td></tr><tr><td>examples</td><td>citrus fruits, tea, coffee, vinegar, battery acid, milk, soda</td><td>toothpaste, baking powder, bleach, soap, indigestion medicine</td></tr></table></div>
+<div class="card"><h4>Indicators</h4><ul><li><b>Litmus paper</b> turns red in acids and blue in alkalis. It tells you IF a solution is an acid or an alkali, but NOT how strong it is.</li><li><b>Universal indicator</b> has a wide range of colours, so it tells you how strong an acid or alkali is.</li></ul></div>`,
+q:[{t:'label',d:'ph',q:'Label the pH scale and the litmus papers.'},
+{t:'sort',q:'Acid, alkali or neutral?',cats:['Acid','Alkali','Neutral'],items:[['lemon juice',0],['vinegar',0],['coffee',0],['battery acid',0],['soda',0],['toothpaste',1],['baking powder',1],['bleach',1],['soap',1],['indigestion medicine',1],['pure water',2]]},
+{t:'mc',q:'Acids turn blue litmus paper…',o:['blue','green','red','purple'],a:2},
+{t:'mc',q:'Alkalis taste…',o:['sour','sweet','salty','bitter'],a:3},
+{t:'mc',q:'Which is the stronger acid?',o:['pH 3','pH 5','pH 7','pH 9'],a:0,ex:'The lower the pH, the stronger the acid.'},
+{t:'mc',q:'Which indicator tells you HOW STRONG an acid is?',o:['litmus paper','universal indicator','water','a thermometer'],a:1},
+{t:'fill',q:'A neutral solution has a pH of ___.',f:[{a:['7']}]},
+{t:'mc',q:'A solution has pH 12. It is…',o:['a strong acid','a weak acid','neutral','a strong alkali'],a:3},
+{t:'mc',q:'Strong acids and strong alkalis are…',o:['irritants','corrosive','neutral','sweet'],a:1}]}],
+fin:[{n:'Part A · Multiple choice',vi:'Chọn đáp án đúng nhất.',it:[
+{t:'mc',l:1,q:'Which PPE protects your eyes?',o:['lab coat','safety goggles','gloves','closed-toe shoes'],a:1},
+{t:'mc',l:1,q:'A substance that easily catches fire is…',o:['toxic','corrosive','flammable','oxidising'],a:2},
+{t:'mc',l:1,q:'"How does the amount of light affect plant growth?" The independent variable is…',o:['the height of the plant','the amount of light','the type of soil','the amount of water'],a:1},
+{t:'mc',l:1,q:'In the same experiment, the dependent variable is…',o:['the height of the plant','the amount of light','the size of the pot','the room'],a:0},
+{t:'mc',l:2,q:'The atomic number tells you the number of…',o:['neutrons','protons','shells','groups'],a:1},
+{t:'mc',l:2,q:'Oxygen has atomic number 8. How many electrons does it have?',o:['6','8','16','2'],a:1},
+{t:'mc',l:2,q:'The horizontal rows of the periodic table are called…',o:['groups','families','periods','shells'],a:2},
+{t:'mc',l:2,q:'Elements in the same group have similar properties because they have the same number of…',o:['neutrons','valence electrons','electron shells','mass number'],a:1},
+{t:'mc',l:3,q:'Gas exchange happens in the…',o:['trachea','larynx','alveoli','diaphragm'],a:2},
+{t:'mc',l:3,q:'The muscle under the lungs that helps us breathe is the…',o:['diaphragm','bronchi','pharynx','heart'],a:0},
+{t:'mc',l:3,q:'Exhaled air contains about ___ carbon dioxide.',o:['0.04%','4%','16%','78%'],a:1},
+{t:'mc',l:3,q:'The waste products of aerobic respiration are…',o:['glucose and oxygen','carbon dioxide and water','nitrogen and oxygen','ATP and glucose'],a:1},
+{t:'mc',l:4,q:'Which part of a seed becomes the baby plant?',o:['seed coat','stored food','embryo','root hair'],a:2},
+{t:'mc',l:4,q:'What is the FIRST step of germination?',o:['The shoot grows above the soil.','The seed absorbs water from the soil.','The seedling grows leaves.','The root grows into the soil.'],a:1},
+{t:'mc',l:4,q:'Pores on a leaf that open and close are called…',o:['chloroplasts','stomata','xylem','sieve plates'],a:1},
+{t:'mc',l:4,q:'Phloem transports…',o:['water and minerals','glucose','oxygen only','soil'],a:1},
+{t:'mc',l:5,q:'Which mineral is needed for making chlorophyll?',o:['nitrogen','phosphorus','potassium','magnesium'],a:3},
+{t:'mc',l:5,q:'Water molecules sticking to the xylem walls is called…',o:['cohesion','adhesion','osmosis','diffusion'],a:1},
+{t:'mc',l:5,q:'Water moving out of the leaves is called…',o:['transpiration','respiration','germination','osmosis'],a:0},
+{t:'mc',l:6,q:'A solution with pH 2 is…',o:['a strong alkali','neutral','a weak acid','a strong acid'],a:3},
+{t:'mc',l:6,q:'Alkalis turn red litmus paper…',o:['blue','red','yellow','black'],a:0},
+{t:'mc',l:6,q:'Which of these is an alkali?',o:['vinegar','lemon juice','soap','coffee'],a:2}]},
+{n:'Part B · Labelling',vi:'Ghi tên các bộ phận: chạm vào thẻ từ rồi chạm vào số.',it:[
+{t:'label',l:3,d:'resp',q:'Label the respiratory system.'},
+{t:'label',l:2,d:'atom',q:'Label the atom.'},
+{t:'label',l:4,d:'leaf',q:'Label the leaf cross-section.'},
+{t:'label',l:5,d:'trans',q:'Label how water moves through the plant.'},
+{t:'label',l:6,d:'ph',q:'Label the pH scale and litmus papers.'},
+{t:'label',l:1,d:'haz',q:'Name the lab safety symbols.'},
+{t:'label',l:4,d:'seedl',q:'Label the seedling.'},
+{t:'label',l:3,d:'alv',q:'Label the gas exchange diagram.'}]},
+{n:'Part C · Short answer',vi:'Điền từ hoặc số vào chỗ trống.',it:[
+{t:'fill',l:2,q:'Sodium: atomic number 11, mass number 22.99. How many neutrons?',f:[{a:['12']}],ex:'23 − 11 = 12'},
+{t:'fill',l:2,q:'Lithium: atomic number 3, mass number 6.94. How many neutrons?',f:[{a:['4']}],ex:'7 − 3 = 4'},
+{t:'fill',l:2,q:'An element has 3 electron shells and 1 valence electron.',f:[{l:'period',a:['3']},{l:'group',a:['1']}]},
+{t:'fill',l:3,q:'Word equation: glucose + ___ → ___ + water',f:[{l:'glucose +',a:['oxygen']},{l:'→',a:['carbon dioxide','co2']}]},
+{t:'fill',l:3,q:'What percentage of inhaled air is oxygen?',f:[{a:['21'],s:'%'}]},
+{t:'fill',l:4,q:'Name the 3 factors a seed needs to germinate.',any:1,f:[{a:['water']},{a:['oxygen']},{a:['temperature','warmth','heat']}]},
+{t:'fill',l:6,q:'A neutral solution has a pH of ___.',f:[{a:['7']}]},
+{t:'fill',l:5,q:'Which mineral is needed for healthy roots, flowers and fruit?',f:[{a:['phosphorus','phosphorous','p']}]}]},
+{n:'Part D · Tự luận (written answers)',vi:'Viết câu trả lời đầy đủ bằng tiếng Anh. GV chấm 2 / 1 / 0 điểm sau khi nộp.',it:[
+{t:'write',l:1,q:'What is a fair test? Give one example of a control variable in an experiment.',model:'A fair test is an experiment where only one variable is changed and all the other variables are kept the same (controlled). Example: when testing how temperature affects dissolving, the amount of sugar is kept the same.',keys:['one variable','changed','kept the same','control']},
+{t:'write',l:3,q:'Explain how oxygen moves from the alveoli into the blood.',model:'Oxygen moves by diffusion, from an area of high concentration in the alveoli to an area of low concentration in the blood. The alveoli and capillaries have very thin walls, so oxygen can pass through easily.',keys:['diffusion','high concentration','low concentration','thin walls','capillar']},
+{t:'write',l:5,q:'Describe the 3 steps that move water from the soil to the leaves.',model:'1. Osmosis: water moves from the soil into the root hairs. 2. Capillary action: water moves up the xylem because of cohesion and adhesion. 3. Transpiration: water leaves the leaves as water vapour, which pulls more water up the plant.',keys:['osmosis','root hair','capillary action','xylem','transpiration']},
+{t:'write',l:5,q:'Why do farmers use fertilisers?',model:'Fertilisers contain nutrients (minerals) such as nitrogen, phosphorus and potassium. They help crops grow faster and bigger, so the farmer gets a bigger crop yield.',keys:['nutrient','mineral','grow','bigger','yield']},
+{t:'write',l:6,q:'Give 3 differences between acids and alkalis.',model:'Acids have a pH less than 7 but alkalis have a pH greater than 7. Acids turn blue litmus red but alkalis turn red litmus blue. Acids taste sour but alkalis taste bitter.',keys:['less than 7','greater than 7','red','blue','sour','bitter']},
+{t:'write',l:4,q:'Why does a seed need stored food?',model:'The stored food gives the seed energy through respiration until the plant has leaves and can make its own food by photosynthesis.',keys:['respiration','energy','leaves','photosynthes']},
+{t:'write',l:2,q:'Magnesium has 3 electron shells and 2 valence electrons. Which period and group is it in? Explain.',model:'Magnesium is in period 3 because it has 3 electron shells, and in group 2 because it has 2 valence electrons in its outer shell.',keys:['period 3','group 2','shell','valence']}]},
+{n:'Part E · Vocabulary check',vi:'Nghe – chọn nghĩa đúng hoặc viết lại từ tiếng Anh.',vocab:16}]};
+const SUB={m:Object.assign(MATH,{k:'m',r:'math'}),s:Object.assign(SCI,{k:'s',r:'science'})};
+const KEY='mspu-xmas-g7-v1';
+const def=()=>({stars:0,z:130,snd:true,ans:{},fin:{}});
+let st;try{st=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){st=def()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr=s=>s.replace(/\[\[([^\]\/]+)\/([^\]]+)\]\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+const fmt=s=>fr(esc(s));
+const plain=s=>String(s??'').replace(/\[\[(.+?)\]\]/g,'$1');
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const hsh=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+function sshuf(a,seed){a=a.slice();let x=hsh(seed)||7;const r=()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296};for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const BOW='<svg class="bow" viewBox="0 0 54 34" aria-hidden="true"><ellipse cx="15" cy="17" rx="14" ry="10" fill="#f2b632" stroke="#a86f00" stroke-width="2"/><ellipse cx="39" cy="17" rx="14" ry="10" fill="#f2b632" stroke="#a86f00" stroke-width="2"/><circle cx="27" cy="19" r="7" fill="#ffd772" stroke="#a86f00" stroke-width="2"/></svg>';
+const STAR='<svg class="st" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1.5 15,8.6 22.6,9.1 16.8,14 18.7,21.5 12,17.4 5.3,21.5 7.2,14 1.4,9.1 9,8.6" fill="#c8102e" stroke="#7a1020"/></svg>';
+
+/* glossary */
+const GL={},GM={},RX={};
+for(const k in SUB){GL[k]=[];GM[k]={};const terms=[];SUB[k].ls.forEach((L,li)=>L.v.forEach(([w,ipa,vi,alts])=>{if(GM[k][w.toLowerCase()])return;const e={w,ipa,vi,l:li};GL[k].push(e);[w,...(alts||[])].forEach(x=>{GM[k][x.toLowerCase()]=e;terms.push(x)})}));
+terms.sort((a,b)=>b.length-a.length);RX[k]=new RegExp('(^|[^A-Za-z])('+terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:es|s)?').join('|')+')(?![A-Za-z])','gi')}
+const look=(k,t)=>{const m=GM[k],x=String(t).toLowerCase();return m[x]||m[x.replace(/es$/,'')]||m[x.replace(/s$/,'')]};
+const EXC='.opt,.chip,.slot,button,input,textarea,select,.vp,.gl,svg,.key,.noV,.cat h5,.vcard,.lhead,.tn,.bigw,a,.part,.game';
+function vocabify(root,k){if(!k||!root)return;const cards=root.matches&&root.matches('.card')?[root]:root.querySelectorAll('.card');cards.forEach(card=>{const used=new Set();const w=document.createTreeWalker(card,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.trim()&&!n.parentElement.closest(EXC)?1:2});const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ns.forEach(n=>{const t=n.nodeValue,rx=RX[k];rx.lastIndex=0;let m,last=0,frag=null;while((m=rx.exec(t))){const word=m[2],e=look(k,word);if(!e||used.has(e.w))continue;used.add(e.w);frag=frag||document.createDocumentFragment();const s0=m.index+m[1].length;frag.append(t.slice(last,s0));const sp=document.createElement('span');sp.className='vw';sp.dataset.w=e.w;sp.dataset.k=k;sp.tabIndex=0;sp.textContent=word;frag.append(sp);last=s0+word.length}if(frag){frag.append(t.slice(last));n.replaceWith(frag)}})})}
+
+/* speech + sound */
+let VO=null;const pickV=()=>{try{const vs=speechSynthesis.getVoices();VO=vs.find(v=>/en-GB/i.test(v.lang)&&/female|libby|sonia|serena|kate|hazel/i.test(v.name))||vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}};
+try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
+const clean=w=>plain(w).replace(/\(.*?\)/g,'').replace(/\//g,' or ');
+function utt(w){const u=new SpeechSynthesisUtterance(clean(w));u.lang='en-GB';u.rate=.82;if(VO)u.voice=VO;return u}
+function say(w){try{speechSynthesis.cancel();speechSynthesis.speak(utt(w))}catch(e){}}
+function sayAll(ws){try{speechSynthesis.cancel();ws.forEach(w=>speechSynthesis.speak(utt(w)))}catch(e){}}
+let AC=null;const ac=()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume();return AC};
+function tone(f,t,d,v=.2,type='sine'){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),T=c.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,T);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+.012);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g);g.connect(c.destination);o.start(T);o.stop(T+d+.05)}
+const bell=(f,t,d=.6,v=.18)=>{tone(f,t,d,v);tone(f*2.76,t,d*.5,v*.22);tone(f*5.4,t,d*.25,v*.08)};
+function jingle(t,d){const c=ac();if(!c)return;const len=Math.floor(c.sampleRate*.05),buf=c.createBuffer(1,len,c.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);for(let x=0;x<d;x+=.085){const s=c.createBufferSource(),hp=c.createBiquadFilter(),g=c.createGain();s.buffer=buf;hp.type='highpass';hp.frequency.value=6500;g.gain.value=.22;s.connect(hp);hp.connect(g);g.connect(c.destination);s.start(c.currentTime+t+x)}}
+const SFX={tap(){bell(1568,0,.3,.13);bell(2093,.05,.28,.08)},
+ok(){const E=659,G=784,C=523,D=587;[[E,0],[E,.12],[E,.24],[E,.42],[E,.54],[E,.66],[E,.84],[G,.96],[C,1.08],[D,1.2],[E,1.32]].forEach(([f,t])=>bell(f,t,.45,.19));jingle(0,1.6)},
+no(){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),l=c.createOscillator(),lg=c.createGain(),T=c.currentTime;o.type='triangle';o.frequency.setValueAtTime(440,T);o.frequency.exponentialRampToValueAtTime(110,T+.55);l.frequency.value=13;lg.gain.value=22;l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(.32,T);g.gain.exponentialRampToValueAtTime(.001,T+.6);o.connect(g);g.connect(c.destination);o.start(T);l.start(T);o.stop(T+.65);l.stop(T+.65);tone(147,.6,.25,.12,'square');tone(110,.85,.45,.12,'square')},
+star(){[1047,1319,1568,2093].forEach((f,i)=>bell(f,i*.07,.5,.15))},
+fan(){[523,659,784,1047,784,1047].forEach((f,i)=>bell(f,i*.13,.55,.2));jingle(0,1.1)}};
+const sfx=n=>{if(st.snd)try{SFX[n]()}catch(e){}};
+const OKP=['Quá đỉnh Cục Dàng ơi!','Dữ vậy chòi Cục Dàng!','Số một luôn Cục Dàng!','Quá là vuýp nha Cục Dàng!','Dữ z shaoooo Cục Dàng!','Ông già Noel tặng sao cho Cục Dàng nè!','Đỉnh nóc kịch trần luôn Cục Dàng!'];
+const NOP=['Ê ê ê Cục Dàng ơi!','Rồi xong :))) thử lại nha Cục Dàng','Huhuhu… sai mất rồi Cục Dàng','Nào nào nào, bình tĩnh nha Cục Dàng!','Ê ê nha Cục Dàng, nhìn kỹ lại nè!'];
+function toast(ok,msg){const t=$('#toast');t.className='';void t.offsetWidth;t.textContent=msg;t.className=(ok?'ok':'bad')+' show'}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['#c8102e','#f2b632','#2f9e6a','#fff','#ffd772'];for(let i=0;i<46;i++){const d=document.createElement('div');d.className='cf';d.style.left=(Math.random()*100)+'vw';d.style.background=cs[i%5];d.style.setProperty('--x',(Math.random()*200-100)+'px');d.style.animationDelay=(Math.random()*.4)+'s';document.body.append(d);setTimeout(()=>d.remove(),2400)}}
+function setStars(d){st.stars=Math.max(0,(st.stars||0)+d);$('#sc').textContent=st.stars;save()}
+function applyZ(){document.documentElement.style.setProperty('--z',st.z/100);$('#zr').value=st.z;$('#zv').textContent=st.z+'%'}
+function applySnd(){const b=$('#sndb');b.textContent='Âm thanh: '+(st.snd?'bật':'tắt');b.classList.toggle('off',!st.snd)}
+
+/* answers */
+const A=id=>st.ans[id]||(st.ans[id]={});
+const REG={},SEL={},GLO={};
+const finSub=k=>!!(st.fin[k]&&st.fin[k].sub);
+const locked=R=>R.mode==='test'&&finSub(R.k);
+function nrm(s){s=String(s??'').toLowerCase().trim().replace(/[−–—]/g,'-').replace(/[×✕*]/g,'x').replace(/₂/g,'2').replace(/\s+/g,'').replace(/[$%]/g,'').replace(/°c$/,'').replace(/^\+/,'');if(/^-?\d+,\d+$/.test(s))s=s.replace(',','.');return s.replace(/^(-?\d*\.?\d+)[a-z]+$/,'$1')}
+function same(u,a){const x=nrm(u),y=nrm(a);if(!x)return false;if(x===y)return true;const num=/^-?\d*\.?\d+$/;if(num.test(x)&&num.test(y))return Math.abs(parseFloat(x)-parseFloat(y))<1e-9;const fx=/^\d+(x\d+)+$/;if(fx.test(x)&&fx.test(y))return x.split('x').sort().join()===y.split('x').sort().join();return false}
+const fOK=(t,v,i)=>t.any?t.f.some(f=>f.a.some(q=>same(v,q))):t.f[i].a.some(q=>same(v,q));
+function autoM(t,v){const tx=String(v||'').toLowerCase();if(!tx.trim())return 0;const h=t.keys.filter(k=>tx.includes(k.toLowerCase())).length/t.keys.length;return h>=.6?2:h>=.3?1:0}
+function grade(t,a){const v=a.v;switch(t.t){
+case'mc':case'vmc':return{s:v===t.a?1:0,m:1};
+case'fill':case'vfill':{const vs=v||[];let s=0;if(t.any){const used=[];vs.forEach(x=>{const i=t.f.findIndex((f,j)=>!used.includes(j)&&f.a.some(q=>same(x,q)));if(i>=0){used.push(i);s++}})}else t.f.forEach((f,i)=>{if(f.a.some(q=>same(vs[i],q)))s++});return{s,m:t.f.length}}
+case'label':{const it=DG[t.d].items,vs=v||[];return{s:it.filter((x,i)=>vs[i]===x).length,m:it.length}}
+case'order':{const vs=v||[];return{s:vs.length===t.items.length&&t.items.every((x,i)=>vs[i]===x)?1:0,m:1}}
+case'sort':{const vs=v||{};return{s:t.items.filter(([x,c])=>vs[x]===c).length,m:t.items.length}}
+case'match':{const vs=v||[];return{s:t.p.filter((p,i)=>vs[i]===plain(p[1])).length,m:t.p.length}}
+case'write':return{s:a.mark??autoM(t,v),m:2};case'game':{const G=gGet(t.gid);return{s:G.res.filter(Boolean).length,m:G.qs.length}}}return{s:0,m:1}}
+function answered(t,a){const v=a.v;switch(t.t){case'mc':case'vmc':return v!=null;case'fill':case'vfill':case'label':case'match':return (v||[]).some(x=>String(x??'').trim());case'order':return (v||[]).length>0;case'sort':return !!v&&Object.keys(v).length>0;case'write':return !!String(v||'').trim();case'game':return gGet(t.gid).stage==='end'}return false}
+function keyText(t){switch(t.t){case'mc':case'vmc':return `${'ABCD'[t.a]}. ${plain(t.o[t.a])}`;case'fill':case'vfill':return t.f.map(f=>(f.l?plain(f.l)+' ':'')+f.a[0]+(f.s?' '+f.s:'')).join(' · ');case'label':return DG[t.d].items.map((x,i)=>`${i+1}. ${x}`).join(' · ');case'order':return t.items.join(' → ');case'sort':return t.cats.map((c,ci)=>`${c}: ${t.items.filter(x=>x[1]===ci).map(x=>x[0]).join(', ')}`).join(' | ');case'match':return t.p.map(p=>`${plain(p[0])} → ${p[1]}`).join(' · ');case'write':return t.model}return''}
+const INS={mc:'Choose the correct answer.',vmc:'Listen and choose the correct meaning.',fill:'Write your answer.',vfill:'Listen and write the English word.',label:'Label the diagram: tap a word, then tap a number.',order:'Tap the cards in the correct order.',sort:'Tap a card, then tap the correct group.',match:'Choose the matching answer for each item.',write:'Write your answer in full sentences.'};
+function svgD(id){const d=DG[id];let L='',C='';(d.p||[]).forEach(([x,y,tx,ty],i)=>{if(tx!=null)L+=`<line x1="${x}" y1="${y}" x2="${tx}" y2="${ty}" stroke="#2b1d14" stroke-width="2.4"/><circle cx="${tx}" cy="${ty}" r="4" fill="#2b1d14"/>`;C+=`<circle cx="${x}" cy="${y}" r="15" fill="#f2b632" stroke="#7a1020" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#3a2600">${i+1}</text>`});return `<svg class="dg" viewBox="${d.vb}" role="img" aria-label="${esc(d.alt)}">${d.b}${L}${C}</svg>`}
+function hiKeys(t){let h=esc(t.model);t.keys.forEach(k=>{h=h.replace(new RegExp('('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[a-z]*)','gi'),'<mark>$1</mark>')});return h}
+function glossFor(R){const t=R.t,k=R.k;const txt=[t.q,...(t.o||[]),...(t.items||[]).map(x=>Array.isArray(x)?x[0]:x),...(t.p||[]).flat(),...(t.d?DG[t.d].items:[])].map(plain).join(' | ');const out=[];const rx=new RegExp(RX[k].source,'gi');let m;while((m=rx.exec(txt))){const e=look(k,m[2]);if(e&&!out.includes(e))out.push(e)}return out.length?out.map(e=>`<span><b>${esc(e.w)}</b> ${esc(e.ipa)} = ${esc(e.vi)} <button class="spk" data-act="say" data-w="${esc(e.w)}" aria-label="Nghe ${esc(e.w)}">${SPK}</button></span>`).join(''):'<span>Câu này không có từ vựng mới.</span>'}
+function taskHTML(id){if(REG[id].t.t==='game'){const t=REG[id].t,sub=finSub(REG[id].k),g=grade(t,{});return `<div class="card task" id="T-${id}" data-id="${id}"><div class="th"><span class="tn">Vocab game</span><span class="tt">Santa's Sleigh Race – ${g.m} từ vựng của cả học kì</span>${sub?`<span class="badge ${g.s===g.m?'ok':g.s>0?'mid':'bad'}">${g.s}/${g.m}</span>`:''}</div>${gHTML(t.gid,sub)}</div>`}const R=REG[id],t=R.t,a=A(id),test=R.mode==='test',sub=test&&finSub(R.k),gr=test?sub:!!a.chk,rev=sub||!!a.rev,dis=sub?'disabled':'';let q=t.q?fmt(t.q):'',body='';const sel=SEL[id]||{};
+if(t.t==='vmc')q=`<button class="spk" data-act="say" data-w="${esc(t.w)}" aria-label="Nghe">${SPK}</button><span class="bigw">${esc(t.w)}</span>`;
+if(t.t==='vfill')q=`<button class="spk" data-act="say" data-w="${esc(t.w)}" aria-label="Nghe">${SPK}</button> Nghĩa: <b>${esc(t.vi)}</b>`;
+switch(t.t){
+case'mc':case'vmc':body=`<div class="opts">${t.o.map((o,i)=>{let c='';if(a.v===i)c='sel';if(gr){if(i===t.a&&(a.v===i||rev))c='ok';else if(a.v===i)c='bad'}return `<button class="opt ${c}" data-act="mc" data-i="${i}" ${dis}><b>${'ABCD'[i]}</b><span>${fmt(o)}</span></button>`}).join('')}</div>`;break;
+case'fill':case'vfill':{const vs=a.v||[];body=`<div class="flds">${t.f.map((f,i)=>`<label class="fld">${f.l?fmt(f.l):''}<input data-i="${i}" value="${esc(vs[i]??'')}" class="${gr?(fOK(t,vs[i],i)?'ok':'bad'):''}" autocomplete="off" autocapitalize="off" spellcheck="false" ${dis} aria-label="${esc(plain(f.l||'answer'))}">${f.s?`<span>${esc(f.s)}</span>`:''}</label>`).join('')}</div>${t.work?`<textarea data-wk placeholder="Trình bày cách làm ở đây…" ${dis}>${esc(a.wk||'')}</textarea>`:''}`;break}
+case'label':{const it=DG[t.d].items,vs=a.v||it.map(()=>null),bank=sshuf(it,id).filter(x=>!vs.includes(x));body=`<div class="lab"><div>${svgD(t.d)}</div><div class="slots">${it.map((x,i)=>{let c=vs[i]?'fill':'';if(gr)c=vs[i]===x?'ok':'bad';if(sel.slot===i)c+=' pick';return `<button class="slot ${c}" data-act="slot" data-i="${i}" ${dis}><span class="n">${i+1}</span><span>${vs[i]?esc(vs[i]):'…'}</span>${gr&&rev&&vs[i]!==x?`<em>${esc(x)}</em>`:''}</button>`}).join('')}</div></div>${sub&&!bank.length?'':`<div class="bank">${bank.map(x=>`<button class="chip ${sel.chip===x?'sel':''}" data-act="chip" data-v="${esc(x)}" ${dis}>${esc(x)}</button>`).join('')}</div>`}`;break}
+case'order':{const vs=a.v||[],bank=sshuf(t.items,id).filter(x=>!vs.includes(x));body=`<div class="seq">${vs.map((x,i)=>`<button class="chip ${gr?(t.items[i]===x?'ok':'bad'):''}" data-act="unseq" data-i="${i}" ${dis}><span class="n">${i+1}</span>${fmt(x)}</button>`).join('')}</div><div class="bank">${bank.map(x=>`<button class="chip" data-act="seq" data-v="${esc(x)}" ${dis}>${fmt(x)}</button>`).join('')}</div>${gr&&rev?`<div class="sol"><b>Correct order:</b> ${t.items.map((x,i)=>`${i+1}. ${fmt(x)}`).join(' → ')}</div>`:''}`;break}
+case'sort':{const vs=a.v||{},bank=sshuf(t.items.map(x=>x[0]),id).filter(x=>vs[x]==null);body=`<div class="bank">${bank.map(x=>`<button class="chip ${sel.chip===x?'sel':''}" data-act="chip" data-v="${esc(x)}" ${dis}>${fmt(x)}</button>`).join('')}</div><div class="cats">${t.cats.map((c,ci)=>`<div class="cat" data-act="cat" data-i="${ci}" role="button" tabindex="0"><h5>${esc(c)}</h5>${t.items.filter(x=>vs[x[0]]===ci).map(x=>`<button class="chip ${gr?(x[1]===ci?'ok':'bad'):''}" data-act="unsort" data-v="${esc(x[0])}" ${dis}>${fmt(x[0])}</button>`).join('')}</div>`).join('')}</div>${gr&&rev?`<div class="sol"><b>Answer:</b> ${esc(keyText(t))}</div>`:''}`;break}
+case'match':{const vs=a.v||[],opts=sshuf(t.p.map(p=>plain(p[1])),id);body=t.p.map((p,i)=>`<div class="mrow ${gr?(vs[i]===plain(p[1])?'ok':'bad'):''}"><div>${fmt(p[0])}</div><div><select data-mi="${i}" ${dis} aria-label="${esc(plain(p[0]))}"><option value="">— chọn —</option>${opts.map(o=>`<option ${vs[i]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>${gr&&rev&&vs[i]!==plain(p[1])?`<div style="margin-top:.2rem"><span class="ca">${fmt(p[1])}</span></div>`:''}</div></div>`).join('');break}
+case'write':body=`<textarea data-wr placeholder="Write your answer here…" ${dis}>${esc(a.v||'')}</textarea>${rev?`<div class="sol"><b>Model answer:</b> ${hiKeys(t)}</div>`:''}${sub?`<div class="marks"><span>GV chấm:</span>${[2,1,0].map(m=>`<button class="${(a.mark??autoM(t,a.v))===m?'on':''}" data-act="mark" data-m="${m}">${m} điểm</button>`).join('')}<small>(gợi ý tự động: ${autoM(t,a.v)} điểm)</small></div>`:''}`;break}
+let foot='',fb='',badge='';
+if(!test){foot=`<div class="tf">${t.t!=='mc'?`<button class="btn red" data-act="check">Kiểm tra</button>`:''}<button class="btn ghost" data-act="rev">Xem đáp án</button><button class="btn ghost" data-act="reset">Làm lại</button></div>`;
+if(a.chk){const g=grade(t,a),ok=g.s===g.m;fb=`<div class="fb ${ok?'ok':'bad'}"><b>${esc(a.ph||'')}</b>${!ok&&g.m>1?` Đúng ${g.s}/${g.m}.`:''}${(ok||a.rev)&&t.ex?'<br>'+fmt(t.ex):''}${a.rev&&!ok&&(t.t==='fill')?`<br>Đáp án: ${esc(keyText(t))}`:''}</div>`}}
+else if(sub){const g=grade(t,a);badge=`<span class="badge ${g.s===g.m?'ok':g.s>0?'mid':'bad'}">${g.s}/${g.m}</span>`;const showAns=(t.t==='fill'||t.t==='vfill')&&g.s<g.m;if(t.ex||showAns)fb=`<div class="fb info">${showAns?`<b>Đáp án:</b> ${esc(keyText(t))}`:''}${t.ex&&t.t!=='write'?(showAns?'<br>':'')+fmt(t.ex):''}</div>`}
+const gb=(t.t==='vmc'||t.t==='vfill')?'':`<button class="gbtn" data-act="gloss">${GLO[id]?'Ẩn nghĩa':'Nghĩa + nghe'}</button>`;
+return `<div class="card task" id="T-${id}" data-id="${id}"><div class="th"><span class="tn">${R.n}</span><span class="tt">${INS[t.t]}</span>${gb}${badge}</div>${GLO[id]?`<div class="gl">${glossFor(R)}</div>`:''}${q?`<div class="tq">${q}</div>`:''}${body}${foot}${fb}<div class="key"><b>Đáp án:</b> ${esc(keyText(t))}</div></div>`}
+function rerender(id){const el=document.getElementById('T-'+id);if(!el)return;const y=window.scrollY;el.outerHTML=taskHTML(id);const n=document.getElementById('T-'+id);vocabify(n,REG[id].k);window.scrollTo(0,y);updProg()}
+function win(a){sfx('ok');toast(true,a.ph);confetti();if(!a.got){a.got=1;setStars(1)}}
+
+/* views */
+const SCENE=`<svg class="scene" viewBox="0 0 900 370" role="img" aria-label="Cây thông Noel với hai hộp quà Math và Science">
+${[[80,40],[200,90],[320,30],[600,50],[720,100],[840,40],[520,20],[150,160],[780,170]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff" opacity=".8"/>`).join('')}
+<path d="M0 300 Q225 268 450 292 T900 286 L900 370 L0 370 Z" fill="#f2faff"/>
+<rect x="432" y="268" width="36" height="40" fill="#7a4a24"/>
+<polygon points="450,70 556,178 344,178" fill="#2f9e6a"/><polygon points="450,118 590,238 310,238" fill="#228654"/><polygon points="450,168 622,292 278,292" fill="#196f45"/>
+<path d="M378 160 Q450 190 522 158 M346 222 Q450 258 556 220 M318 280 Q450 312 584 276" fill="none" stroke="#f2b632" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/>
+${[[420,140,'#e5383b'],[485,150,'#f2b632'],[392,200,'#f2b632'],[452,210,'#e5383b'],[515,196,'#fff'],[360,262,'#e5383b'],[430,268,'#fff'],[500,262,'#f2b632'],[560,256,'#e5383b']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="9" fill="${c}" stroke="#0e3b2b" stroke-width="2"/>`).join('')}
+<polygon points="450,32 459,55 484,56 464,71 471,95 450,81 429,95 436,71 416,56 441,55" fill="#f2b632" stroke="#a86f00" stroke-width="3"/>
+<a href="#math" aria-label="Mở hộp quà Math"><g class="gb"><rect x="105" y="208" width="200" height="118" rx="8" fill="#c8102e"/><rect x="95" y="186" width="220" height="32" rx="6" fill="#e5383b"/><rect x="192" y="186" width="26" height="140" fill="#f2b632"/><ellipse cx="180" cy="176" rx="26" ry="15" fill="#f2b632" stroke="#a86f00" stroke-width="3"/><ellipse cx="230" cy="176" rx="26" ry="15" fill="#f2b632" stroke="#a86f00" stroke-width="3"/><circle cx="205" cy="181" r="10" fill="#ffd772" stroke="#a86f00" stroke-width="3"/><text x="205" y="290" text-anchor="middle" font-family="Mountains of Christmas,cursive" font-size="54" font-weight="700" fill="#fff" stroke="#7a1020" stroke-width="2" paint-order="stroke">Math</text></g></a>
+<a href="#science" aria-label="Mở hộp quà Science"><g class="gb"><rect x="595" y="208" width="210" height="118" rx="8" fill="#1f6b4f"/><rect x="585" y="186" width="230" height="32" rx="6" fill="#2f9e6a"/><rect x="687" y="186" width="26" height="140" fill="#e5383b"/><ellipse cx="675" cy="176" rx="26" ry="15" fill="#e5383b" stroke="#7a1020" stroke-width="3"/><ellipse cx="725" cy="176" rx="26" ry="15" fill="#e5383b" stroke="#7a1020" stroke-width="3"/><circle cx="700" cy="181" r="10" fill="#ff8a8a" stroke="#7a1020" stroke-width="3"/><text x="700" y="290" text-anchor="middle" font-family="Mountains of Christmas,cursive" font-size="50" font-weight="700" fill="#fff" stroke="#0e3b2b" stroke-width="2" paint-order="stroke">Science</text></g></a>
+<text x="450" y="352" text-anchor="middle" font-size="20" font-weight="700" fill="#0e3b2b" font-family="Baloo 2,sans-serif">Chạm vào hộp quà để mở bài ôn</text></svg>`;
+const tid=(k,i,j)=>`${k}${i+1}-${j+1}`;
+function prog(k){let d=0,t=0;SUB[k].ls.forEach((L,i)=>L.q.forEach((q,j)=>{t++;if(st.ans[tid(k,i,j)]?.got)d++}));return Math.round(d/t*100)}
+function home(){return `<section class="wrap"><div class="hero"><h1 class="xm">Ms.Pu's Christmas Review</h1><p class="sub">Grade 7 · Math &amp; Science · End-Term 1 — Cục Dàng ơi, ôn bài vui như Giáng sinh nè!</p>${SCENE}</div><div class="subjects">${['m','s'].map(k=>{const S=SUB[k],p=prog(k);return `<a class="sc ${k}" href="#${S.r}"><h2 class="xm">${S.name}</h2><p>${S.vi} · ${S.ls.length} hộp quà bài học + Final test</p><p>${k==='s'?'Rất nhiều bài label hình – dạng chắc chắn có trong đề!':'Integers · Primes · Fractions · Ratios · % · Units · Powers'}</p><div class="pb"><i style="width:${p}%"></i></div><p style="font-size:.95rem">Đã hoàn thành ${p}% bài luyện tập</p></a>`}).join('')}</div>
+<div class="card" style="margin-top:1rem"><h4>Cách dùng</h4><ul><li>Chữ được gạch chân đỏ là từ vựng: chạm vào để xem nghĩa, phiên âm và nghe đọc.</li><li>Nút "Nghĩa + nghe" ở mỗi câu hỏi hiện nghĩa các từ khó trong câu.</li><li>Nút "Đáp án GV" (trên cùng) hiện đáp án cho giáo viên. Kéo thanh cỡ chữ lên đến 210% khi chiếu máy chiếu.</li><li>Kết quả được lưu lại trên máy này, chuyển bài không bị mất.</li></ul></div></section>`}
+function subj(k){const S=SUB[k];const nfin=S.fin.reduce((n,p)=>n+(p.it?p.it.length:p.vocab),0);return `<section class="wrap"><div class="shead"><h1 class="xm">${S.name} ${k==='m'?'workshop':'lab'}</h1><p>${S.vi} lớp 7 · Mở từng hộp quà: học bài → học từ vựng → luyện tập. Cuối cùng là Final test tổng hợp!</p></div><div class="gifts">${S.ls.map((L,i)=>{const tot=L.q.length,dn=L.q.filter((q,j)=>st.ans[tid(k,i,j)]?.got).length,nl=L.q.filter(q=>q.t==='label').length;return `<a class="gift c${i%3}" href="#${S.r}-${i+1}">${BOW}<small>Lesson ${i+1}</small><h3>${esc(L.t)}</h3><div class="vi">${esc(L.vi)}</div>${nl?`<span class="tg">${nl} bài label</span> `:''}<span class="tg">${dn}/${tot} bài</span><div class="pb"><i style="width:${Math.round(dn/tot*100)}%"></i></div></a>`}).join('')}<a class="gift fin" href="#${S.r}-final">${BOW}${STAR}<div><small>Final test · xáo trộn tất cả các bài</small><h3>${S.name} Final Test</h3><div>${nfin} câu · ${S.fin.map(p=>esc(p.n.split('·')[1].trim())).join(' · ')}</div></div></a></div></section>`}
+function learnHTML(h){return fr(h.replace(/\{\{d:(\w+)\}\}/g,(_,x)=>DG[x].items?`<div class="dlearn">${svgD(x)}<ol class="leg">${DG[x].items.map((n,i)=>`<li><span class="n">${i+1}</span><span>${esc(n)}</span></li>`).join('')}</ol></div>`:svgD(x)).replace(/\{\{svg:(\w+)\}\}/g,(_,x)=>svgD(x)))}
+let TAB='learn',HIDEVI=false;
+function les(k,i){const S=SUB[k],L=S.ls[i];let h=`<section class="wrap"><div class="card lhead"><h2><small>${S.name} · Lesson ${i+1} · ${esc(L.vi)}</small>${esc(L.t)}</h2><div class="tabs">${[['learn','Học bài'],['vocab','Từ vựng'],['prac','Luyện tập']].map(([x,n])=>`<button class="${TAB===x?'on':''}" data-act="tab" data-tab="${x}">${n}</button>`).join('')}</div></div>`;
+if(TAB==='learn')h+=learnHTML(L.L)+`<div class="navn"><span></span><button class="btn red" data-act="tab" data-tab="vocab">Học từ vựng →</button></div>`;
+else if(TAB==='vocab')h+=`<div class="card"><div class="lhead" style="margin-bottom:.7rem"><h4>Vocabulary · ${L.v.length} từ</h4><div class="tabs"><button class="btn ghost" data-act="hidevi">${HIDEVI?'Hiện nghĩa':'Che nghĩa để tự kiểm tra'}</button><button class="btn gold" data-act="sayall">Nghe tất cả</button></div></div><div class="vgrid ${HIDEVI?'hidevi':''}">${L.v.map(([w,ipa,vi])=>`<div class="vcard"><button class="spk" data-act="say" data-w="${esc(w)}" aria-label="Nghe ${esc(w)}">${SPK}</button><div><div class="w">${esc(w)}</div><div class="i">${esc(ipa)}</div><div class="m" data-act="peek">${esc(vi)}</div></div></div>`).join('')}</div></div><div class="card"><h4>Vocab game · Santa's Sleigh Race</h4>${gHTML('L'+k+i,false)}</div><div class="navn"><button class="btn ghost" data-act="tab" data-tab="learn">← Học bài</button><button class="btn red" data-act="tab" data-tab="prac">Luyện tập →</button></div>`;
+else{h+=L.q.map((t,j)=>{const id=tid(k,i,j);REG[id]={t,mode:'p',k,n:'Task '+(j+1)};return taskHTML(id)}).join('');h+=`<div class="navn">${i>0?`<a class="btn ghost" href="#${S.r}-${i}">← Lesson ${i}</a>`:'<span></span>'}${i<S.ls.length-1?`<a class="btn red" href="#${S.r}-${i+2}">Lesson ${i+2} →</a>`:`<a class="btn gold" href="#${S.r}-final">Final test →</a>`}</div>`}
+return h+'</section>'}
+function mkVoc(k,n){return shuf(GL[k]).slice(0,n).map((e,j)=>{if(j%2===0){const o=shuf([e.vi,...shuf(GL[k].filter(x=>x.vi!==e.vi)).slice(0,3).map(x=>x.vi)]);return{t:'vmc',w:e.w,o,a:o.indexOf(e.vi),l:e.l+1,ex:`${e.w} ${e.ipa} = ${e.vi}`}}return{t:'vfill',w:e.w,vi:e.vi,f:[{a:[e.w]}],l:e.l+1,ex:`${e.w} ${e.ipa}`}})}
+function finState(k){const S=SUB[k];if(!st.fin[k]||st.fin[k].v!==2){delete st.games['F'+k];st.fin[k]={v:2,ord:S.fin.map(p=>p.it?shuf(p.it.map((_,i)=>i)):[]),sub:false};save()}return st.fin[k]}
+function finList(k){const S=SUB[k],f=finState(k),out=[];let n=0;S.fin.forEach((p,pi)=>{const ids=p.vocab?[(()=>{const id=`F${k}-G`;REG[id]={t:{t:'game',gid:'F'+k},mode:'test',k};return id})()]:f.ord[pi].map(ii=>{const id=`F${k}-${pi}-${ii}`;REG[id]={t:p.it[ii],mode:'test',k};return id});ids.forEach(id=>{if(REG[id].t.t!=='game')REG[id].n='Câu '+(++n)});out.push({p,ids})});return out}
+function sumHTML(k){const S=SUB[k],list=finList(k);let TS=0,TM=0;const weak=new Set();const rows=list.map(({p,ids})=>{let s=0,m=0;ids.forEach(id=>{const g=grade(REG[id].t,A(id));s+=g.s;m+=g.m;if(REG[id].t.t==='game'){const G=gGet(REG[id].t.gid);G.qs.forEach((q,j)=>{if(G.stage==='end'&&!G.res[j])weak.add(q.l)})}else if(g.s<g.m&&REG[id].t.l)weak.add(REG[id].t.l)});TS+=s;TM+=m;return `<div>${esc(p.n.split('·')[1].trim())}<b>${s}/${m}</b></div>`}).join('');const pct=Math.round(TS/TM*100);
+const msg=pct>=90?'Quá đỉnh Cục Dàng! Ông già Noel phải xin chữ kí luôn!':pct>=75?'Dữ vậy chòi! Cục Dàng giỏi quá trời!':pct>=50?'Ổn áp nha Cục Dàng, ôn thêm chút là số một luôn!':'Huhuhu… Cục Dàng mở lại các hộp quà ôn bài rồi làm lại nha!';
+return `<div class="card sum"><div class="big">${pct}%</div><div class="msg">${msg}</div><div class="prow">${rows}<div>Tổng điểm<b>${TS}/${TM}</b></div></div>${weak.size?`<p><b>Cần ôn lại:</b> ${[...weak].sort((a,b)=>a-b).map(l=>`<a href="#${S.r}-${l}" style="color:var(--red);font-weight:700">Lesson ${l} · ${esc(S.ls[l-1].t)}</a>`).join(' · ')}</p>`:''}${S.fin.some(p=>p.it&&p.it[0].t==='write')?'<p style="color:var(--mute)">Phần tự luận đang tính theo điểm gợi ý tự động – cô chấm lại bằng nút 2 / 1 / 0 ở từng câu.</p>':''}</div>`}
+let TM={left:45*60,run:false,iv:null,set:45};
+const mmss=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+function tmPaint(){const v=$('#tmv');if(!v)return;v.textContent=mmss(TM.left);$('#tm').classList.toggle('low',TM.left<=60&&TM.left>0&&TM.run);const b=$('#tgo');if(b)b.textContent=TM.run?'Tạm dừng':'Bắt đầu'}
+function tmTick(){if(TM.left>0){TM.left--;tmPaint()}if(TM.left<=0){clearInterval(TM.iv);TM.run=false;tmPaint();toast(false,'Hết giờ rồi Cục Dàng ơi!');sfx('fan')}}
+function fin(k){const S=SUB[k],f=finState(k),list=finList(k);let h=`<section class="wrap"><div class="card lhead"><h2><small>${S.name} · Final test</small>Tổng ôn – Cục Dàng tự làm nha!</h2><a class="btn ghost" href="#${S.r}">← Các hộp quà</a></div><div id="sum">${f.sub?sumHTML(k):''}</div>`;
+if(!f.sub)h+=`<div class="card"><h4>Hướng dẫn</h4><ul><li>Đề gồm ${list.map(x=>esc(x.p.n.split('·')[1].trim())).join(', ')} – đã xáo trộn từ tất cả các bài.</li><li>Làm hết rồi bấm <b>Nộp bài</b> ở thanh dưới cùng để xem điểm và đáp án.</li><li>Bấm đồng hồ để bắt đầu tính giờ (30 / 45 / 60 phút).</li></ul></div>`;
+list.forEach(({p,ids})=>{h+=`<div class="card part"><h4>${esc(p.n)}</h4><p>${esc(p.vi)}</p></div>`+ids.map(taskHTML).join('')});
+h+=`</section><div class="fbar"><div class="timer" id="tm"><b id="tmv">${mmss(TM.left)}</b><button id="tgo" data-act="tgo">${TM.run?'Tạm dừng':'Bắt đầu'}</button>${[30,45,60].map(m=>`<button data-act="tset" data-m="${m}">${m}'</button>`).join('')}</div><span class="prog" id="prog"></span>${f.sub?`<button class="go" data-act="redo" id="redo">Làm lại đề mới</button>`:`<button class="go" data-act="submit" id="subm">Nộp bài</button>`}</div>`;return h}
+let ROUTE={v:'home'};
+function parse(){const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^(math|science)(?:-(final|\d+))?$/);if(!m)return{v:'home'};const k=m[1]==='math'?'m':'s';if(!m[2])return{v:'sub',k};if(m[2]==='final')return{v:'fin',k};const i=+m[2]-1;return SUB[k].ls[i]?{v:'les',k,i}:{v:'sub',k}}
+function updProg(){const p=$('#prog');if(!p||ROUTE.v!=='fin')return;const ids=Object.keys(REG).filter(id=>id.startsWith('F'+ROUTE.k+'-'));p.textContent=`Đã làm ${ids.filter(id=>answered(REG[id].t,A(id))).length}/${ids.length} câu`}
+function render(){ROUTE=parse();const r=ROUTE,app=$('#app');for(const k in REG)delete REG[k];const S=r.k&&SUB[r.k];
+app.innerHTML=r.v==='home'?home():r.v==='sub'?subj(r.k):r.v==='les'?les(r.k,r.i):fin(r.k);
+$('#crumb').innerHTML=r.v==='home'?'Trang chủ':`<a href="#">Trang chủ</a> › ${r.v==='sub'?S.name:`<a href="#${S.r}">${S.name}</a> › ${r.v==='les'?'Lesson '+(r.i+1):'Final test'}`}`;
+vocabify(app,r.k);updProg();closeVP();gStop();const gq=$('.game[data-st="q"]');if(gq)gTimer(gq.dataset.g)}
+
+/* popover */
+const vp=$('#vp');let vpEl=null;
+function openVP(el){const e=look(el.dataset.k,el.dataset.w);if(!e)return;vpEl=el;vp.innerHTML=`<div class="w">${esc(e.w)}<button class="spk" data-act="say" data-w="${esc(e.w)}" aria-label="Nghe">${SPK}</button></div><div class="i">${esc(e.ipa)}</div><div class="m">${esc(e.vi)}</div>`;vp.classList.add('on');const r=el.getBoundingClientRect();vp.style.top=(r.bottom+window.scrollY+8)+'px';vp.style.left=Math.max(8,Math.min(r.left+window.scrollX,window.scrollX+document.documentElement.clientWidth-vp.offsetWidth-8))+'px';say(e.w)}
+function closeVP(){vp.classList.remove('on');vpEl=null}
+
+/* events */
+let CONF={};const QUIET=new Set(['mc','check','star','snd','submit','chip','slot','cat','seq','rev','tgo','say','gopt','gtile','gstart','greplay']);
+document.addEventListener('click',e=>{const vw=e.target.closest('.vw');if(vw){e.preventDefault();sfx('pop');openVP(vw);return}
+if(!e.target.closest('#vp'))closeVP();
+const b=e.target.closest('[data-act]'),ln=e.target.closest('a[href^="#"]');if(ln&&!b){sfx('open');return}if(!b)return;if(!QUIET.has(b.dataset.act))sfx('tap');if(b.dataset.act[0]==='g'&&b.dataset.g){gAct(b.dataset.act,b);return}const act=b.dataset.act,card=b.closest('.task'),id=card&&card.dataset.id,R=id&&REG[id];
+switch(act){
+case'say':say(b.dataset.w);break;
+case'star':setStars(+b.dataset.d);if(+b.dataset.d>0)sfx('star');break;
+case'z':st.z=Math.min(210,Math.max(100,st.z+10*b.dataset.d));applyZ();save();break;
+case'snd':st.snd=!st.snd;applySnd();save();sfx('tap');break;
+case'key':document.body.classList.toggle('keyon');b.classList.toggle('on');break;
+case'tab':TAB=b.dataset.tab;render();window.scrollTo(0,0);break;
+case'hidevi':HIDEVI=!HIDEVI;render();break;
+case'peek':b.style.filter='none';break;
+case'sayall':{const r=ROUTE;sayAll(SUB[r.k].ls[r.i].v.map(x=>x[0]));break}
+case'gloss':GLO[id]=!GLO[id];rerender(id);break;
+case'mc':{if(locked(R))break;const a=A(id),i=+b.dataset.i;a.v=i;if(R.mode==='test'){sfx('tap');save();rerender(id);break}a.chk=true;const ok=i===R.t.a;a.ph=rnd(ok?OKP:NOP);if(ok)win(a);else{sfx('no');toast(false,a.ph)}save();rerender(id);break}
+case'check':{const a=A(id);if(!answered(R.t,a)){sfx('no');toast(false,'Cục Dàng chưa làm gì nè!');break}a.chk=true;const g=grade(R.t,a),ok=g.s===g.m;a.ph=rnd(ok?OKP:NOP);if(ok)win(a);else{sfx('no');toast(false,a.ph)}save();rerender(id);break}
+case'rev':{const a=A(id);a.rev=true;a.chk=true;if(!a.ph)a.ph='Đáp án nè Cục Dàng!';sfx('tap');save();rerender(id);break}
+case'reset':delete st.ans[id];SEL[id]=null;save();rerender(id);break;
+case'chip':{if(locked(R))break;const v=b.dataset.v,a=A(id),s=SEL[id]||(SEL[id]={});sfx('tap');if(R.t.t==='label'&&s.slot!=null){const vs=a.v||DG[R.t.d].items.map(()=>null);vs[s.slot]=v;a.v=vs;s.slot=null;s.chip=null;a.chk=false;a.rev=false;save()}else s.chip=s.chip===v?null:v;rerender(id);break}
+case'slot':{if(locked(R))break;const i=+b.dataset.i,a=A(id),s=SEL[id]||(SEL[id]={}),vs=a.v||DG[R.t.d].items.map(()=>null);sfx('tap');if(s.chip){const j=vs.indexOf(s.chip);if(j>=0)vs[j]=null;vs[i]=s.chip;s.chip=null}else if(vs[i])vs[i]=null;else s.slot=s.slot===i?null:i;a.v=vs;a.chk=false;a.rev=false;save();rerender(id);break}
+case'cat':{if(locked(R))break;const s=SEL[id]||{};if(!s.chip){toast(false,'Chọn thẻ trước nha Cục Dàng!');break}const a=A(id);a.v=a.v||{};a.v[s.chip]=+b.dataset.i;s.chip=null;a.chk=false;a.rev=false;sfx('tap');save();rerender(id);break}
+case'unsort':{if(locked(R))break;const a=A(id);delete a.v[b.dataset.v];a.chk=false;save();rerender(id);break}
+case'seq':{if(locked(R))break;const a=A(id);a.v=(a.v||[]).concat(b.dataset.v);a.chk=false;a.rev=false;sfx('tap');save();rerender(id);break}
+case'unseq':{if(locked(R))break;const a=A(id);a.v.splice(+b.dataset.i,1);a.chk=false;save();rerender(id);break}
+case'mark':{const a=A(id);a.mark=+b.dataset.m;save();rerender(id);$('#sum').innerHTML=sumHTML(ROUTE.k);break}
+case'tgo':if(TM.run){clearInterval(TM.iv);TM.run=false}else if(TM.left>0){TM.run=true;TM.iv=setInterval(tmTick,1000);sfx('tap')}tmPaint();break;
+case'tset':clearInterval(TM.iv);TM.run=false;TM.left=+b.dataset.m*60;tmPaint();break;
+case'submit':{const k=ROUTE.k,ids=Object.keys(REG).filter(x=>x.startsWith('F'+k+'-')),left=ids.filter(x=>!answered(REG[x].t,A(x))).length;if(left&&!CONF.sub){CONF.sub=1;b.textContent=`Còn ${left} câu chưa làm – bấm lần nữa để nộp`;setTimeout(()=>{CONF.sub=0;const s=$('#subm');if(s)s.textContent='Nộp bài'},4000);sfx('no');break}CONF.sub=0;st.fin[k].sub=true;clearInterval(TM.iv);TM.run=false;save();sfx('fan');confetti();render();window.scrollTo(0,0);break}
+case'redo':{const k=ROUTE.k;if(!CONF.redo){CONF.redo=1;b.textContent='Bấm lần nữa để làm đề mới';setTimeout(()=>{CONF.redo=0;const s=$('#redo');if(s)s.textContent='Làm lại đề mới'},3500);break}CONF.redo=0;Object.keys(st.ans).forEach(x=>{if(x.startsWith('F'+k+'-'))delete st.ans[x]});delete st.fin[k];delete st.games['F'+k];gStop();TM.left=TM.set*60;save();render();window.scrollTo(0,0);break}}});
+document.addEventListener('input',e=>{const el=e.target;if(el.id==='zr'){st.z=+el.value;applyZ();save();return}const card=el.closest('.task');if(!card)return;const id=card.dataset.id,a=A(id);
+if(el.matches('.fld input')){a.v=a.v||[];a.v[+el.dataset.i]=el.value;if(a.chk&&REG[id].mode!=='test'){a.chk=false;a.rev=false;card.querySelectorAll('.fld input').forEach(x=>x.classList.remove('ok','bad'));const f=card.querySelector('.fb');if(f)f.remove()}}
+else if(el.matches('[data-wk]'))a.wk=el.value;else if(el.matches('[data-wr]'))a.v=el.value;save();updProg()});
+document.addEventListener('change',e=>{const el=e.target;if(!el.matches('select[data-mi]'))return;const id=el.closest('.task').dataset.id,a=A(id);a.v=a.v||[];a.v[+el.dataset.mi]=el.value;a.chk=false;a.rev=false;save();sfx('tap');rerender(id)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVP();if(e.key==='Enter'){const t=e.target;if(t.classList&&t.classList.contains('vw')){openVP(t);e.preventDefault()}else if(t.matches&&t.matches('.cat')){t.click();e.preventDefault()}else if(t.matches&&t.matches('.fld input')){const c=t.closest('.task');const b=c&&c.querySelector('[data-act="check"]');if(b){b.click();e.preventDefault()}}}});
+window.addEventListener('hashchange',()=>{TAB='learn';render();window.scrollTo(0,0)});
+(()=>{const sn=$('#snow');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<34;i++){const f=document.createElement('div');f.className='fl';const s=3+Math.random()*6;f.style.cssText=`left:${Math.random()*100}vw;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s;--dx:${Math.random()*80-40}px`;sn.append(f)}})();
+/* extra sounds */
+const glide=(f1,f2,t,d,v=.2,type='sine')=>{const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),T=c.currentTime+t;o.type=type;o.frequency.setValueAtTime(f1,T);o.frequency.exponentialRampToValueAtTime(f2,T+d);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+.02);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g);g.connect(c.destination);o.start(T);o.stop(T+d+.05)};
+function horn(f,t,d,v=.12,vib=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter(),T=c.currentTime+t;o.type='sawtooth';o.frequency.setValueAtTime(f,T);lp.type='lowpass';lp.frequency.value=1600;if(vib){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=6;lg.gain.value=vib;l.connect(lg);lg.connect(o.frequency);l.start(T);l.stop(T+d+.05)}g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+.04);g.gain.setValueAtTime(v,T+d*.75);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(lp);lp.connect(g);g.connect(c.destination);o.start(T);o.stop(T+d+.05)}
+function talk(txt,pitch,rate){try{const u=new SpeechSynthesisUtterance(txt);u.lang='en-GB';u.pitch=pitch;u.rate=rate;if(VO)u.voice=VO;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const mel=(ns,step,v=.2)=>ns.forEach((f,i)=>f&&bell(f,i*step,.45,v));
+const okJ=SFX.ok,noB=SFX.no;
+const OKS=[okJ,
+()=>{mel([587,784,784,880,784,740,659,659],.15);jingle(.2,1.2)},
+()=>{mel([784,698,659,587,523,587,659,523],.13);jingle(0,1)},
+()=>{mel([1047,1319,1568,2093,2637,3136,4186],.05,.14);glide(800,3200,.35,.5,.08);jingle(.2,.9)},
+()=>{talk('Ho ho ho!',.1,.8);[523,659,784].forEach(f=>bell(f,0,.9,.12));bell(1047,.45,.8,.16);jingle(0,1.3)},
+()=>{horn(523,0,.13);horn(523,.15,.13);horn(523,.3,.13);horn(784,.46,.7,.14);bell(1568,.46,.8,.12);jingle(.46,.8)}];
+const NOS=[noB,
+()=>{horn(392,0,.38,.13);horn(370,.4,.38,.13);horn(349,.8,.38,.13);horn(330,1.2,1,.14,9)},
+()=>{glide(1500,240,0,.85,.18);tone(90,.85,.25,.2,'triangle')},
+()=>{tone(140,0,.22,.12,'square');tone(140,.3,.4,.12,'square')},
+()=>{talk('Uh oh!',1.8,1);tone(220,.45,.3,.12,'triangle')},
+()=>{tone(180,0,.12,.25,'triangle');glide(520,160,.12,.55,.16,'triangle');glide(300,600,.7,.15,.1)}];
+const LAST={};const pick=(a,k)=>{let i;do{i=Math.floor(Math.random()*a.length)}while(a.length>1&&i===LAST[k]);LAST[k]=i;return a[i]};
+SFX.ok=()=>pick(OKS,'ok')();SFX.no=()=>pick(NOS,'no')();
+SFX.open=()=>{glide(420,1300,0,.25,.12,'triangle');bell(1568,.15,.5,.12);bell(2093,.22,.5,.09)};
+SFX.pop=()=>glide(500,1100,0,.09,.16,'triangle');
+SFX.tick=()=>tone(1400,0,.05,.08,'square');
+SFX.win=()=>{SFX.fan();setTimeout(()=>{try{OKS[1]()}catch(e){}},900)};
+
+/* Santa's Sleigh Race */
+const GT=20;
+const SLEIGH='<svg viewBox="0 0 124 58" aria-hidden="true"><g stroke="#5a3a1a" stroke-width="2.5" stroke-linecap="round"><line x1="90" y1="36" x2="86" y2="50"/><line x1="96" y1="36" x2="94" y2="50"/><line x1="104" y1="36" x2="106" y2="50"/><line x1="108" y1="34" x2="112" y2="48"/><path d="M110 15 l-4 -9 M110 12 l-8 -2 M114 14 l3 -9 M115 11 l6 -3" fill="none"/></g><ellipse cx="99" cy="31" rx="14" ry="8" fill="#8b5a2b"/><circle cx="112" cy="20" r="6.5" fill="#8b5a2b"/><circle cx="118.5" cy="20" r="3" fill="#e5383b"/><line x1="62" y1="34" x2="86" y2="30" stroke="#f2b632" stroke-width="2"/><circle cx="30" cy="24" r="10" fill="#c8102e"/><circle cx="30" cy="12" r="5.5" fill="#fde2cf"/><ellipse cx="30" cy="16.5" rx="5.5" ry="3.5" fill="#fff"/><polygon points="24.5,9 35.5,9 33,0" fill="#c8102e"/><circle cx="33" cy="0.5" r="2" fill="#fff"/><path d="M6 28 L60 28 L56 42 Q32 47 12 42 Z" fill="#c8102e" stroke="#7a1020" stroke-width="2"/><rect x="12" y="31" width="40" height="4" fill="#f2b632"/><path d="M2 49 Q30 54 64 47" fill="none" stroke="#f2b632" stroke-width="3.5" stroke-linecap="round"/></svg>';
+const HOUSE='<svg class="house" viewBox="0 0 70 70" aria-hidden="true"><rect x="46" y="10" width="9" height="18" fill="#7a1020"/><rect x="44" y="7" width="13" height="5" fill="#fff"/><rect x="11" y="32" width="48" height="36" fill="#a3541b"/><polygon points="4,34 35,8 66,34" fill="#fff" stroke="#cfe3f0" stroke-width="2"/><rect x="30" y="48" width="11" height="20" fill="#f2b632"/><rect x="15" y="40" width="10" height="10" fill="#ffd772" stroke="#7a1020"/><rect x="46" y="40" width="10" height="10" fill="#ffd772" stroke="#7a1020"/></svg>';
+st.games=st.games||{};
+function gQs(words,pool,n){return shuf(words).slice(0,n).map((e,j)=>{let ty=['au','vi','sp'][j%3];if(ty==='sp'&&!/^[a-z]{3,12}$/i.test(e.w))ty='au';const q={w:e.w,vi:e.vi,ipa:e.ipa,l:e.l+1,ty};if(ty==='sp')q.tiles=shuf(e.w.toLowerCase().split(''));else{const ds=shuf(pool.filter(x=>x.w!==e.w&&x.vi!==e.vi)).slice(0,3),o=shuf([e,...ds]);q.o=o.map(x=>ty==='au'?x.vi:x.w);q.a=o.indexOf(e)}return q})}
+function gNew(gid,words,pool,n){st.games[gid]={qs:gQs(words,pool,n),i:0,res:[],pts:0,combo:0,best:0,stage:'start',pick:[],ans:null};save();return st.games[gid]}
+function gGet(gid){if(st.games[gid])return st.games[gid];const m=gid.match(/^([FL])([ms])(\d*)$/),k=m[2];if(m[1]==='F'){const p=SUB[k].fin.find(x=>x.vocab);return gNew(gid,GL[k],GL[k],p?p.vocab:12)}const i=+m[3],w=GL[k].filter(e=>e.l===i);return gNew(gid,w,GL[k],Math.min(12,w.length))}
+const RANK=r=>r>=.9?["Santa's Top Elf",'Xuất sắc! Ông già Noel muốn tuyển Cục Dàng làm trợ lý luôn!']:r>=.7?['Reindeer Racer','Dữ vậy chòi! Tuần lộc chạy không kịp Cục Dàng!']:r>=.5?['Snowman Helper','Ổn áp nha Cục Dàng, chơi lại để lên hạng nè!']:['Little Snowflake','Huhuhu… học lại từ vựng rồi chơi lại nha Cục Dàng!'];
+function gHTML(gid,lock){const G=gGet(gid),N=G.qs.length,ok=G.res.filter(Boolean).length,pos=N?ok/N:0;const stage=lock&&G.stage!=='end'?'end':G.stage;
+let h=`<div class="game" id="G-${gid}" data-g="${gid}" data-st="${stage}"><div class="trk"><div class="road"></div>${HOUSE}<div class="sleigh" style="left:calc((100% - 210px) * ${pos.toFixed(3)} + 6px)">${SLEIGH}</div></div><div class="gst"><span>Câu ${Math.min(G.i+1,N)}/${N}</span><span>Đúng ${ok}</span><span>Điểm <b>${G.pts}</b></span><span class="${G.combo>=2?'hot':''}">Combo x${G.combo}</span></div>`;
+if(stage==='start')return h+`<div class="gstart"><h3 class="xm">Santa's Sleigh Race</h3><p>Trả lời đúng để kéo xe tuần lộc về tới nhà! ${N} câu xen kẽ 3 kiểu: <b>nghe – chọn nghĩa</b>, <b>nhìn nghĩa – chọn từ</b>, <b>xếp chữ</b>. Mỗi câu ${GT} giây. Trả lời nhanh và đúng liên tiếp được thưởng điểm combo!</p><button class="btn gold gbig" data-act="gstart" data-g="${gid}">Bắt đầu!</button></div></div>`;
+if(stage==='end'){const [t,m]=RANK(N?ok/N:0);return h+`<div class="gend"><div class="gbadge">${STAR}<div><small>Danh hiệu</small><b class="xm">${t}</b></div></div><div class="gbigs">${G.pts} điểm · đúng ${ok}/${N}</div><p>${m}</p><div class="grev">${G.qs.map((q,j)=>`<div class="${G.res[j]?'gy':'gx'}"><span class="gm">${G.res[j]?'Đúng':'Sai'}</span><button class="spk" data-act="say" data-w="${esc(q.w)}" aria-label="Nghe">${SPK}</button><b>${esc(q.w)}</b><span>${esc(q.ipa)}</span><span>${esc(q.vi)}</span></div>`).join('')}</div>${lock?'':`<button class="btn gold gbig" data-act="greplay" data-g="${gid}">Chơi lại với từ mới</button>`}</div></div>`}
+const q=G.qs[G.i],fb=stage==='fb',right=fb&&G.res[G.i];let p='',body='';
+if(q.ty==='au')p=`<span class="gty">Listen and choose the meaning</span><button class="spk xl" data-act="say" data-w="${esc(q.w)}" aria-label="Nghe lại">${SPK}</button>`;
+else if(q.ty==='vi')p=`<span class="gty">Choose the English word</span><div class="gvi">${esc(q.vi)}</div>`;
+else p=`<span class="gty">Listen and spell the word</span><button class="spk xl" data-act="say" data-w="${esc(q.w)}" aria-label="Nghe lại">${SPK}</button><div class="gvi sm">${esc(q.vi)}</div>`;
+if(q.ty==='sp'){const pk=G.pick;body=`<div class="gslots">${q.w.split('').map((_,j)=>`<button data-act="gslot" data-g="${gid}" data-j="${j}" ${fb?'disabled':''} class="${fb?(right?'ok':'bad'):''}">${pk[j]!=null?esc(q.tiles[pk[j]]):''}</button>`).join('')}</div>${fb?'':`<div class="gtiles">${q.tiles.map((c,ti)=>`<button class="gtile" data-act="gtile" data-g="${gid}" data-ti="${ti}" ${pk.includes(ti)?'disabled':''}>${esc(c)}</button>`).join('')}</div><div style="text-align:center;margin-top:.6rem"><button class="btn ghost" data-act="gclr" data-g="${gid}">Xóa hết</button></div>`}`}
+else body=`<div class="gopts">${q.o.map((o,oi)=>`<button class="gopt c${oi} ${fb?(oi===q.a?'ok':oi===G.ans?'bad':'dim'):''}" data-act="gopt" data-g="${gid}" data-i="${oi}" ${fb?'disabled':''}>${BOW}<span>${esc(o)}</span></button>`).join('')}</div>`;
+return h+`<div class="gtm"><i id="gtb" style="width:${fb?0:100}%"></i></div><div class="gp">${p}</div>${body}${fb?`<div class="gfb ${right?'ok':'bad'}"><b>${esc(G.ph)}</b>${right?` +${G.gain} điểm`:''}<span><button class="spk" data-act="say" data-w="${esc(q.w)}" aria-label="Nghe">${SPK}</button> <b>${esc(q.w)}</b> ${esc(q.ipa)} = ${esc(q.vi)}</span><button class="btn gold" data-act="gnext" data-g="${gid}">${G.i+1<N?'Câu tiếp →':'Xem kết quả'}</button></div>`:''}</div>`}
+const GTM={iv:null,left:0,gid:null};
+function gStop(){clearInterval(GTM.iv);GTM.iv=null}
+function gLock(gid){return gid[0]==='F'&&finSub(gid[1])}
+function gRender(gid){const el=document.getElementById('G-'+gid);if(!el)return;el.outerHTML=gHTML(gid,gLock(gid));updProg()}
+function gTimer(gid){gStop();GTM.gid=gid;GTM.left=GT*10;GTM.iv=setInterval(()=>{GTM.left--;const b=document.getElementById('gtb');if(!b){gStop();return}b.style.width=(GTM.left/(GT*10)*100)+'%';b.style.background=GTM.left<=50?'#ff5a5f':GTM.left<=100?'#ffb347':'';if(GTM.left<=50&&GTM.left%10===0&&GTM.left>0)sfx('tick');if(GTM.left<=0){gStop();gAns(gid,false,true)}},100)}
+function gAsk(gid){const G=st.games[gid],q=G.qs[G.i];G.stage='q';G.pick=[];G.ans=null;save();gRender(gid);gTimer(gid);if(q.ty!=='vi')setTimeout(()=>say(q.w),350)}
+function gAns(gid,ok,timeout){gStop();const G=st.games[gid];G.res[G.i]=ok;if(ok){G.combo++;G.best=Math.max(G.best,G.combo);G.gain=100+Math.ceil(Math.max(0,GTM.left)/10)*5+(G.combo-1)*25;G.pts+=G.gain;G.ph=rnd(OKP);sfx('ok');confetti()}else{G.combo=0;G.gain=0;G.ph=timeout?'Hết giờ rồi Cục Dàng ơi!':rnd(NOP);sfx('no')}G.stage='fb';save();gRender(gid)}
+function gAct(act,b){const gid=b.dataset.g,G=st.games[gid];if(!G||gLock(gid))return;const q=G.qs[G.i];
+if(act==='gstart'){G.i=0;G.res=[];G.pts=0;G.combo=0;sfx('open');gAsk(gid)}
+else if(act==='gopt'){if(G.stage!=='q')return;G.ans=+b.dataset.i;gAns(gid,G.ans===q.a)}
+else if(act==='gtile'){if(G.stage!=='q')return;G.pick.push(+b.dataset.ti);sfx('pop');if(G.pick.length===q.w.length){gAns(gid,G.pick.map(t=>q.tiles[t]).join('')===q.w.toLowerCase())}else{save();gRender(gid)}}
+else if(act==='gslot'){if(G.stage!=='q')return;const j=+b.dataset.j;if(G.pick[j]!=null){G.pick.splice(j,1);save();gRender(gid)}}
+else if(act==='gclr'){G.pick=[];save();gRender(gid)}
+else if(act==='gnext'){G.i++;if(G.i>=G.qs.length){G.stage='end';G.i=G.qs.length-1;save();gRender(gid);sfx('win');confetti();const s=$('#sum');if(s&&s.innerHTML)s.innerHTML=sumHTML(gid[1])}else gAsk(gid)}
+else if(act==='greplay'){delete st.games[gid];gGet(gid);sfx('open');gRender(gid)}}
+$('#sc').textContent=st.stars||0;applyZ();applySnd();render();
+}
+</script>
+</body></html>
