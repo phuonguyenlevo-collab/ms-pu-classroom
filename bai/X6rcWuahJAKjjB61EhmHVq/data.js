@@ -1,7 +1,8 @@
 /* ===== GS9 – Cuối kì 1 – Test 02 · dữ liệu ===== */
+const _PG=window.PU_MODE==='group';const _PN=(!_PG&&window.PU_STUDENT)?window.PU_STUDENT:((window.PU_CONFIG||{}).defaultName||'Cục Dàng');
 const CLASSES={
- big:{name:"Lớp 9 · lớp đông",short:"lớp 9",icon:"👨‍👩‍👧‍👦",list:["Hoàng Long","Kim Ngân","Thanh Hà","Quỳnh Anh","Quân Bảo","Yến Thanh","Minh Trí","Phúc Vinh","Ngọc Vân","Mai Phương","Gia Bảo","Gia Kiệt","Yến Linh","Hồng Nguyên","Tiến Dũng","Phương Nhi","Thảo Trang","Thanh Tâm"]},
- qa:{name:"Quỳnh Anh · học 1-1",short:"Quỳnh Anh",icon:"🌟",list:["Quỳnh Anh"]}
+ big:{name:"Lớp đông",short:"cả lớp",icon:"👨‍👩‍👧‍👦",list:_PG?(window.PU_ROSTER||[]).slice():[]},
+ qa:{name:_PN+" · học 1-1",short:_PN,icon:"🌟",list:[_PN]}
 };
 const TEST_MIN=45;
 

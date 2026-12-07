@@ -1,6 +1,6 @@
 /* ===== GS9 – Cuối kì 1 – Test 03 · dữ liệu ===== */
-const CLASS_DEFAULT=["Nguyễn Hoàng Long","Phó Kim Ngân","Nguyễn Thị Thanh Hà","Phạm Quỳnh Anh","Trần Quân Bảo","Yến Thanh","Minh Thảo","Nguyễn Minh Trí","Nguyễn Phúc Vinh","Lê Ngọc Vân","Nguyễn Ng Mai Phương","Ngô Gia Bảo","Ngô Gia Kiệt","Yến Linh","Hồng Nguyên","Tiến Dũng","Phương Nhi","Thảo Trang"];
-const SOLO_NAME="Quỳnh Anh";
+const CLASS_DEFAULT=(window.PU_MODE==='group'&&window.PU_ROSTER)?window.PU_ROSTER.slice():[];
+const SOLO_NAME=(window.PU_MODE==='solo'&&window.PU_STUDENT)?window.PU_STUDENT:((window.PU_CONFIG&&window.PU_CONFIG.defaultName)||'Cục Dàng');
 
 const VOC={
 /* I */

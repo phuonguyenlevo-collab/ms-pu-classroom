@@ -12,17 +12,17 @@ const BASE='pu-g9-gs9-chk1-t2';
 const ROSTERS={group:CLASS_DEFAULT,solo:[SOLO_NAME]};
 const DEF={fs:1.5,view:'timer',sec:'s1',ans:{},res:{},ov:{},by:{},cls:[],pts:{},calls:{},round:[],absent:{},cur:null,combo:0,snd:true,ul:true,tm:{dur:2100,left:2100,end:null,warned:false},upd:0};
 const clone=o=>JSON.parse(JSON.stringify(o));
-let MODE=null;try{MODE=localStorage.getItem(BASE+'-mode')}catch(e){}
-const FIRST=MODE!=='solo'&&MODE!=='group';if(FIRST)MODE='group';
+let MODE=window.PU_MODE==='group'?'group':'solo';
+const FIRST=false;
 let KEY,S;
 const mkDef=m=>{const d=clone(DEF);d.cls=ROSTERS[m].slice();if(m==='solo')d.cur=SOLO_NAME;return d};
 function fixSolo(){if(MODE==='solo'){if(!S.cls.includes(SOLO_NAME))S.cls.unshift(SOLO_NAME);if(!S.cur)S.cur=SOLO_NAME}}
-function loadMode(m){MODE=m;KEY=BASE+'-'+m;S=mkDef(m);try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S=Object.assign(S,r)}catch(e){}fixSolo()}
-loadMode(MODE);
-const clsName=()=>MODE==='solo'?SOLO_NAME:'lớp 9';
+function loadMode(m){MODE=m;KEY=BASE+'-'+m+(m==='solo'?'-'+SOLO_NAME:'');S=mkDef(m);try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S=Object.assign(S,r)}catch(e){}fixSolo()}
+loadMode(MODE);if(MODE==='group'&&window.PU_ROSTER&&window.PU_ROSTER.length){S.cls=window.PU_ROSTER.slice()}
+const clsName=()=>MODE==='solo'?SOLO_NAME:'cả lớp';
 let DBROOT=null,DB=null,writing=false,again=false,tmr=null;
 const setSync=t=>{const el=$('#sync');el.textContent=t.slice(0,2).trim();el.title=t.slice(2).trim()};
-function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(tmr);tmr=setTimeout(push,1200)}
+function save(){S.upd=Date.now();if(MODE==='group'&&window.PU&&PU.saveRoster)PU.saveRoster(S.cls);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(tmr);tmr=setTimeout(push,1200)}
 async function push(){if(!DB){setSync('💾 Đã lưu trên máy này');return}if(writing){again=true;return}writing=true;setSync('☁ Đang lưu…');
   try{await DB.set({s:JSON.stringify(S),upd:S.upd});setSync('☁ Đã lưu vào link')}catch(e){setSync('💾 Đã lưu trên máy · chưa đồng bộ')}
   writing=false;if(again){again=false;push()}}
@@ -304,10 +304,8 @@ $('#nb').addEventListener('click',e=>{const t=e.target.closest('[data-pen],[data
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#nb').classList.contains('hidden'))noteClose()});
 
 /* ================= CHỌN LỚP ================= */
-function updMode(){const b=$('#modeBtn');if(b)b.textContent=MODE==='solo'?'👩‍🎓 Quỳnh Anh':'👥 Lớp 9'}
-function openMode(){$('#ov').innerHTML=`<div class="box"><h2>🎄 Hôm nay sửa bài lớp nào?</h2><p style="margin:4px 0 0;color:var(--mute)">Điểm, lượt gọi tên và bài làm được lưu riêng cho từng lớp.</p>
-<div class="modes"><button class="mode${MODE==='solo'?' on':''}" data-mode="solo"><span>👩‍🎓</span><b>Quỳnh Anh</b><small>Học 1 mình · câu nào cũng gọi thẳng tên em</small></button>
-<button class="mode${MODE==='group'?' on':''}" data-mode="group"><span>👥</span><b>Lớp 9 (đông)</b><small>${ROSTERS.group.length} học sinh · 🎲 random chia đều cả lớp</small></button></div></div>`;$('#ov').classList.remove('hidden');sfx('pick')}
+function updMode(){const b=$('#modeBtn');if(b)b.textContent=MODE==='solo'?'👩‍🎓 '+SOLO_NAME:'👥 Cả lớp'}
+function openMode(){try{localStorage.removeItem('pu-name')}catch(e){}location.reload()}
 function setMode(m){clearTimeout(tmr);if(DB)push();try{localStorage.setItem(BASE+'-mode',m)}catch(e){}if(m===MODE){$('#ov').classList.add('hidden');return}
   if(!$('#nb').classList.contains('hidden')){noteSave();$('#nb').classList.add('hidden')}DB=null;loadMode(m);applyFS();updWho();updMode();renderAll();scrollTo(0,0);setSync('⏳ Đang mở…');if(DBROOT)connectDB();else setSync('💾 Lưu trên máy này')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b){$('#ov').classList.add('hidden');setMode(b.dataset.mode);sfx('whoosh')}});
@@ -315,7 +313,7 @@ $('#modeBtn').onclick=openMode;updMode();
 
 /* ================= ĐIỂM & DANH SÁCH LỚP ================= */
 function rBoard(){const list=S.cls.map(n=>({n,p:S.pts[n]||0,c:S.calls[n]||0})).sort((x,y)=>y.p-x.p||x.n.localeCompare(y.n,'vi'));const top=list.length&&list[0].p>0?list[0].p:-1;
-  return `<div class="card sech"><span class="tg">🏆</span><h1>Điểm & danh sách ${MODE==='solo'?'lớp 1 bạn':'lớp 9'}</h1><span class="sc">${present().length}/${S.cls.length} bạn có mặt</span>
+  return `<div class="card sech"><span class="tg">🏆</span><h1>Điểm & danh sách ${MODE==='solo'?'lớp 1 bạn':'cả lớp'}</h1><span class="sc">${present().length}/${S.cls.length} bạn có mặt</span>
 <p class="ins">Check đúng tự cộng +1 cho bạn đang được gọi. Bấm tên để gọi thẳng bạn đó · 🙅 đánh dấu vắng (không bị random) · 🗑 xóa khỏi lớp.</p>
 <div class="addrow" style="flex-basis:100%;margin:0"><input class="inp" id="newName" placeholder="Tên học sinh mới…" style="width:16rem"><button class="btn pri gr" data-pt="add">➕ Thêm HS</button><span style="flex:1"></span><button class="btn" data-pt="allpresent">✅ Cả lớp có mặt</button><button class="btn" data-pt="clear">↺ Xóa điểm</button><button class="btn" data-pt="default">↺ DS gốc</button></div></div>
 <div class="board">${list.map((x,i)=>`<div class="card st${x.p===top?' top1':''}${S.absent[x.n]?' ab':''}${x.n===S.cur?' cur':''}"><span class="rk">${x.p===top?'👑':i+1}</span>
@@ -343,4 +341,8 @@ document.addEventListener('click',e=>{if(e.target.closest('#pop .x'))$('#pop').c
 
 /* ================= khởi động ================= */
 S.round=S.round||[];S.by=S.by||{};applyFS();updWho();renderAll();if(FIRST)setTimeout(openMode,300);
+
+/* ===== nối với Ms.Uyên (Pu) Classroom: cho nút Nộp bài biết điểm ===== */
+window.PU_GETSCORE=()=>{let dung=0,lam=0,tong=0;SECS.forEach(s=>s.items.forEach(it=>{tong++;if(S.res[it.id]!=null){lam++;if(S.res[it.id])dung++}}));
+  return{dung,tong,chua:tong-lam,lop:MODE==='group'?Object.assign({},S.pts):null}};
 }

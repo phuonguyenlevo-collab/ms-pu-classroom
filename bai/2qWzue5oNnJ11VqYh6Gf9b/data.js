@@ -1,7 +1,7 @@
 /* ===== GS8 – Cuối kì 1 – Test 03 · dữ liệu (8 Anh 2) ===== */
 const TEST={no:"03",cls:"8 Anh 2",grade:"8",min:60,db:"g8t3",key:"pu-g8a2-gs8-chk1-t3"};
-const CLASS_DEFAULT=["Nguyễn Mỹ Phụng","Trương Thiên Di","Hoàng Nguyên","Hoàng Kim","Kiến Huy","Đỗ Phương Nhi","Khánh Ngọc","Hải My","Hai Chi","Trâm Anh","Thu Thảo","Khả Lam","Gia Bảo","Trường Huy","Đăng Khoa","Quỳnh Giang"];
-const SOLO_NAME="";
+const CLASS_DEFAULT=(window.PU_MODE==='group'&&window.PU_ROSTER)?window.PU_ROSTER.slice():[];
+const SOLO_NAME=(window.PU_MODE==='solo'&&window.PU_STUDENT)?window.PU_STUDENT:((window.PU_CONFIG&&window.PU_CONFIG.defaultName)||'Cục Dàng');
 
 /* từ vựng: key -> [IPA, loại từ, nghĩa] */
 const VOC={

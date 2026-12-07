@@ -8,14 +8,14 @@ const L4='ABCD';
 const ITEMS={};SECS.forEach(s=>s.items.forEach(it=>{it.id='q'+it.n;ITEMS[it.id]={s,it}}));
 
 /* ================= trạng thái + lưu ================= */
-const KEY='pu-7a2-gs7-chk1-t1';
+const MODE=window.PU_MODE==='group'?'group':'solo';const KEY='pu-7a2-gs7-chk1-t1-'+MODE+(MODE==='solo'?'-'+CLASS_DEFAULT[0]:'');
 const DEF={fs:1.5,view:'timer',sec:'s1',ans:{},res:{},ov:{},by:{},cls:CLASS_DEFAULT.slice(),pts:{},calls:{},round:[],absent:{},cur:null,combo:0,snd:true,ul:true,tm:{dur:2100,left:2100,end:null,warned:false},upd:0};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let S=clone(DEF);
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S=Object.assign(S,r)}catch(e){}
 let DB=null,writing=false,again=false,tmr=null;
 const setSync=t=>{const el=$('#sync');el.textContent=t.slice(0,2).trim();el.title=t.slice(2).trim()};
-function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(tmr);tmr=setTimeout(push,1200)}
+function save(){S.upd=Date.now();if(MODE==='group'&&window.PU&&PU.saveRoster)PU.saveRoster(S.cls);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(tmr);tmr=setTimeout(push,1200)}
 async function push(){if(!DB){setSync('💾 Đã lưu trên máy này');return}if(writing){again=true;return}writing=true;setSync('☁ Đang lưu…');
   try{await DB.set({s:JSON.stringify(S),upd:S.upd});setSync('☁ Đã lưu vào link')}catch(e){setSync('💾 Đã lưu trên máy · chưa đồng bộ')}
   writing=false;if(again){again=false;push()}}
@@ -114,7 +114,7 @@ ${LIGHTS.map((l,i)=>`<circle class="lt" data-l="${i}" cx="${l[0].toFixed(1)}" cy
 <g id="star"><circle cx="200" cy="52" r="46" fill="url(#gl)" opacity="0" id="glow"/><polygon points="200,18 210,44 238,44 216,60 224,86 200,70 176,86 184,60 162,44 190,44" fill="#F2B33D" stroke="#fff" stroke-width="3"/></g>
 <g font-size="34"><text x="40" y="478">🎁</text><text x="318" y="482">🎁</text><text x="250" y="492">⛄</text></g></svg>`}
 function rTimer(){return `<section class="card clock"><div class="snow">${Array.from({length:34},(_,i)=>`<i style="left:${(i*37)%100}%;font-size:${10+(i*7)%18}px;animation-duration:${6+(i*13)%9}s;animation-delay:-${(i*11)%9}s">❄</i>`).join('')}</div>
-<div style="position:relative"><h1 class="xmas">Merry Test-mas, 7 Anh 2! 🎅</h1><div class="sub">Bài kiểm tra cuối kì 1 · Test 01 · 40 câu · mỗi phút trôi qua là cây thông sáng thêm 1 bóng đèn ✨</div>
+<div style="position:relative"><h1 class="xmas">Merry Test-mas, ${MODE==='solo'?esc(CLASS_DEFAULT[0]):'cả lớp'}! 🎅</h1><div class="sub">Bài kiểm tra cuối kì 1 · Test 01 · 40 câu · mỗi phút trôi qua là cây thông sáng thêm 1 bóng đèn ✨</div>
 <div class="digits" id="dg">35:00</div><div class="cane"><i id="cn" style="width:0"></i></div><div class="sleigh"><span id="sl" style="left:0%">🛷🎅</span></div>
 <div class="cbtns"><button class="cb main" data-cb="go" id="goBtn">▶ Bắt đầu</button><button class="cb" data-cb="reset">↺ Đặt lại 35'</button><button class="cb" data-cb="minus">− 1 phút</button><button class="cb" data-cb="plus">+ 1 phút</button><button class="cb" data-cb="fix">📝 Hết giờ → Sửa bài</button></div>
 <div class="cmsg" id="cm"></div></div><div style="position:relative;text-align:center">${treeSVG()}</div></section>`}
@@ -261,4 +261,9 @@ document.addEventListener('click',e=>{if(e.target.closest('#pop .x'))$('#pop').c
 
 /* ================= khởi động ================= */
 S.round=S.round||[];S.by=S.by||{};applyFS();updWho();renderAll();
+
+/* ===== nối với Ms.Uyên (Pu) Classroom ===== */
+if(MODE==='group'&&window.PU_ROSTER&&window.PU_ROSTER.length){S.cls=window.PU_ROSTER.slice();try{updWho();renderAll()}catch(e){}}
+window.PU_GETSCORE=()=>{let dung=0,lam=0,tong=0;SECS.forEach(s=>s.items.forEach(it=>{tong++;if(S.res[it.id]!=null){lam++;if(S.res[it.id])dung++}}));
+  return{dung,tong,chua:tong-lam,lop:MODE==='group'?Object.assign({},S.pts):null}};
 }

@@ -11,18 +11,18 @@ const ITEMS={};SECS.forEach(s=>s.items.forEach(it=>{it.id='q'+it.n;ITEMS[it.id]=
 const KEYB='pu-g9-gs9-chk1-t2';const TD=TEST_MIN*60;
 const DEF={fs:1.5,view:'timer',sec:'s1',ans:{},res:{},ov:{},by:{},cls:[],pts:{},calls:{},round:[],absent:{},cur:null,combo:0,snd:true,ul:true,tm:{dur:TD,left:TD,end:null,warned:false},upd:0};
 const clone=o=>JSON.parse(JSON.stringify(o));
-let MODE=null;try{MODE=localStorage.getItem(KEYB+'-mode')}catch(e){}if(!CLASSES[MODE])MODE=null;
+let MODE=window.PU_MODE==='group'?'big':'qa';const KM=m=>KEYB+'-'+m+(m==='qa'?'-'+CLASSES.qa.short:'');
 function defFor(m){const d=clone(DEF);d.cls=CLASSES[m].list.slice();if(m==='qa')d.cur=CLASSES[m].list[0];return d}
-function loadLocal(m){let s=defFor(m);try{const r=JSON.parse(localStorage.getItem(KEYB+'-'+m)||'null');if(r)s=Object.assign(s,r)}catch(e){}return s}
-let S=loadLocal(MODE||'big');
+function loadLocal(m){let s=defFor(m);try{const r=JSON.parse(localStorage.getItem(KM(m))||'null');if(r)s=Object.assign(s,r)}catch(e){}return s}
+let S=loadLocal(MODE||'big');if(MODE==='big'&&window.PU_ROSTER&&window.PU_ROSTER.length)S.cls=window.PU_ROSTER.slice();if(MODE==='qa'){S.cls=[CLASSES.qa.short];S.cur=CLASSES.qa.short}
 let DBH=null,writing=false,again=false,tmr=null;
 const setSync=t=>{const el=$('#sync');el.textContent=t.slice(0,2).trim();el.title=t.slice(2).trim()};
-function save(){if(!MODE)return;S.upd=Date.now();try{localStorage.setItem(KEYB+'-'+MODE,JSON.stringify(S))}catch(e){}clearTimeout(tmr);const m=MODE,snap=JSON.stringify(S),u=S.upd;tmr=setTimeout(()=>push(m,snap,u),1200)}
+function save(){if(!MODE)return;S.upd=Date.now();if(MODE==='big'&&window.PU&&PU.saveRoster)PU.saveRoster(S.cls);try{localStorage.setItem(KM(MODE),JSON.stringify(S))}catch(e){}clearTimeout(tmr);const m=MODE,snap=JSON.stringify(S),u=S.upd;tmr=setTimeout(()=>push(m,snap,u),1200)}
 async function push(m,snap,u){if(!DBH){setSync('💾 Đã lưu trên máy này');return}if(writing){again=[m,snap,u];return}writing=true;setSync('☁ Đang lưu…');
-  try{await DBH.doc('progress/t2-'+m).set({s:snap,upd:u});setSync('☁ Đã lưu vào link')}catch(e){setSync('💾 Đã lưu trên máy · chưa đồng bộ')}
+  try{await DBH.doc('progress/t2-'+m+'-x').set({s:snap,upd:u});setSync('☁ Đã lưu vào link')}catch(e){setSync('💾 Đã lưu trên máy · chưa đồng bộ')}
   writing=false;if(again){const a=again;again=false;push(...a)}}
-async function pull(m){if(!DBH)return;try{const snap=await DBH.doc('progress/t2-'+m).get();if(snap.exists){const d=snap.data();
-  if(d&&d.s&&(d.upd||0)>(S.upd||0)&&MODE===m){S=Object.assign(defFor(m),JSON.parse(d.s));try{localStorage.setItem(KEYB+'-'+m,JSON.stringify(S))}catch(e){}applyFS();updWho();renderAll()}}}catch(e){}}
+async function pull(m){if(!DBH)return;try{const snap=await DBH.doc('progress/t2-'+m+'-x').get();if(snap.exists){const d=snap.data();
+  if(d&&d.s&&(d.upd||0)>(S.upd||0)&&MODE===m){S=Object.assign(defFor(m),JSON.parse(d.s));try{localStorage.setItem(KM(m),JSON.stringify(S))}catch(e){}applyFS();updWho();renderAll()}}}catch(e){}}
 (async()=>{try{if(!window.claude||!claude.use){setSync('💾 Lưu trên máy này');return}
   const t=setTimeout(()=>setSync('💾 Chưa kết nối được – vẫn lưu trên máy'),10000);
   const db=await claude.use('db');clearTimeout(t);if(!db){setSync('💾 Lưu trên máy này');return}DBH=db;
@@ -35,7 +35,7 @@ function openClass(first){$('#ov').innerHTML=`<div class="box"><h2>🎄 ${first?
 <p style="margin:0 0 14px;color:var(--mute)">Mỗi lớp lưu riêng đáp án, điểm, đồng hồ và danh sách.</p>
 <div class="clsch">${Object.entries(CLASSES).map(([k,c])=>`<button data-mode="${k}" class="${k===MODE?'cur':''}"><span>${c.icon}</span>${esc(c.name)}<small>${c.list.length} học sinh</small></button>`).join('')}</div>
 ${first?'':'<p style="margin:14px 0 0"><button class="btn" data-closeov="1">Đóng</button></p>'}</div>`;$('#ov').classList.remove('hidden')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b){setMode(b.dataset.mode);return}if(e.target.closest('#clsBtn'))openClass(false)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b){setMode(b.dataset.mode);return}if(e.target.closest('#clsBtn')){try{sessionStorage.removeItem('pu-session')}catch(_){}location.reload()}});
 
 /* ================= giọng đọc ================= */
 let VOICE=null,TTS=null;
@@ -272,4 +272,8 @@ document.addEventListener('click',e=>{if(e.target.closest('#pop .x'))$('#pop').c
 
 /* ================= khởi động ================= */
 S.round=S.round||[];S.by=S.by||{};applyFS();updWho();if(MODE){updMode();renderAll()}else{updMode();renderAll();openClass(true)}
+
+/* ===== nối với Ms.Uyên (Pu) Classroom ===== */
+window.PU_GETSCORE=()=>{let dung=0,lam=0,tong=0;SECS.forEach(s=>s.items.forEach(it=>{tong++;if(S.res[it.id]!=null){lam++;if(S.res[it.id])dung++}}));
+  return{dung,tong,chua:tong-lam,lop:MODE==='big'?Object.assign({},S.pts):null}};
 }

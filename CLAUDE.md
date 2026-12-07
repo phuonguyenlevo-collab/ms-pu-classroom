@@ -14,16 +14,17 @@ Cô không biết code: trả lời bằng tiếng Việt, xưng "em", gọi "ch
 - `bai/` — 60 bài (chép từ artifact Claude). Bài một file: `bai/<id>.html`. 13 bài nhiều file: `bai/<id>/index.html` + ảnh/âm thanh/data.
 - `google-sheet/Code.gs` — Apps Script nhận dữ liệu (tab "Kết quả", "Danh sách bài"); mật khẩu giáo viên `MAT_KHAU` (mặc định 2026). Sửa file này thì cô phải dán lại vào Apps Script và **Triển khai → Quản lý triển khai → Chỉnh sửa → Phiên bản mới**.
 
-## Trạng thái (06/12/2026)
+## Trạng thái (07/12/2026)
 - Đã nối Google Sheet, Web App chạy được.
-- **Bài thử đã tích hợp đầy đủ**: `bai/C8x4mbBggZeGzxF5L8aWGb/` (Lớp 9 · Test 01 Cuối kì 1) — bỏ tên cài sẵn, dùng tên HS nhập, báo điểm khi Nộp bài. Cách làm nằm trong `/home/claude/patch_test.py` của phiên trước (đã chép vào `tools/patch_test.py`).
-- 59 bài còn lại: đã có pu-kit (hỏi tên, ghi lượt vào, đồng hồ, gọi tên, bảng, nộp bài) nhưng vẫn giữ theme và danh sách tên cài sẵn riêng của từng bài.
+- Cổng vào bài (pu-kit) có 2 lựa chọn: **Lớp đông** (cô nhập danh sách HS hôm nay — một danh sách chung `pu-roster`, không chia lớp nữa) hoặc **Lớp 1 học sinh** (nhập tên em đó). Lựa chọn được nhớ trong phiên (sessionStorage `pu-session`), sang bài khác có nút "Tiếp tục như bài trước".
+- Lớp đông: nút **Thi đua · Random** — random chia đều, bấm tên để cô tự gọi, nút −/+ điểm, vắng/có mặt, thêm/sửa danh sách; Nộp bài gửi điểm từng em ("Điểm thi đua") về Sheet.
+- **8 bài Test đã tích hợp đầy đủ** (bỏ danh sách/tên cài sẵn, dùng lựa chọn ở cổng, báo điểm): C8x4mbBggZeGzxF5L8aWGb, X6rcWuahJAKjjB61EhmHVq (GS9, mẫu CLASSES big/qa), E1KQeRrvrxJH5SkMxZssEu + 1sfh6472oBu6K66apymDFV (7 Anh 2, mẫu KEY cố định), HeUEFHq63s18Hrg3xse8zw, 2qWzue5oNnJ11VqYh6Gf9b, 8eS4txBf5ut2Vdp58oesi9, 3HfNPT6k54byxh2ZME7xxn. Lưu ý: app.js các bài này bọc trong `{ ... }` — code nối phải đặt TRƯỚC dấu `}` cuối. Các bài này dùng `data-tools="board"` (đã có random/điểm riêng).
+- Các bài khác: có pu-kit nhưng nhiều bài vẫn còn ô chọn lớp/tên cài sẵn riêng (vd G8 End of Term 1 Review "8 Anh 3", KT Cuối HK1 TA9, Vocab Check U6 lớp 8/9, Unit 5 test lớp 8, Đề cương HK1 TA8, G7 Review, Team Battle…).
 
 ## Việc tiếp theo cô muốn
-1. Áp cách tích hợp của bài thử cho 7 bài Test cùng mẫu data.js+app.js: E1KQeRrvrxJH5SkMxZssEu, 1sfh6472oBu6K66apymDFV (7 Anh 2), HeUEFHq63s18Hrg3xse8zw, 2qWzue5oNnJ11VqYh6Gf9b (8 Anh 2), 8eS4txBf5ut2Vdp58oesi9, 3HfNPT6k54byxh2ZME7xxn (Lớp 9), X6rcWuahJAKjjB61EhmHVq (GS9).
-2. Đồng bộ theme Noel + âm thanh đúng/sai Noel cho mọi bài; gọi HS bằng tên đã nhập hoặc "Cục Dàng"; bỏ danh sách tên HS cài sẵn trong từng bài.
-3. Mỗi bài: random tên linh hoạt (lớp đông/lớp 1 em), đồng hồ khi cô chủ động đặt, bảng ghi chú giảng bài.
-4. Thiếu file: `bai/UCpeHpGpyc49Q5QoSNo7Xv/audio/u6-quiz.mp3` (4,5 MB, cần cô gửi); Science 9 Review (`6A95jGUL8qj5Zm2Ab4Bi11`) thiếu ~300 file audio/q, audio/w → đang dùng giọng máy đọc thay thế.
+1. Bỏ ô chọn lớp/tên cài sẵn ở các bài còn lại, dùng chung cổng vào bài của pu-kit (danh sách lớp + random + cộng/trừ điểm + cô tự chọn HS).
+2. Đồng bộ theme Noel + âm thanh đúng/sai Noel cho mọi bài; gọi HS bằng tên đã nhập hoặc "Cục Dàng".
+3. Thiếu file: `bai/UCpeHpGpyc49Q5QoSNo7Xv/audio/u6-quiz.mp3` (4,5 MB, cần cô gửi); Science 9 Review (`6A95jGUL8qj5Zm2Ab4Bi11`) thiếu ~300 file audio/q, audio/w → đang dùng giọng máy đọc thay thế.
 
 ## Chuẩn artifact/bài của cô (giữ khi làm bài mới)
 Luôn kèm key đáp án chi tiết; vocab có audio; đáp án ABCD ẩn đến khi GV bấm hiện, xếp 2 trên 2 dưới; reading chia 2 cột song song; âm thanh đúng/sai sôi nổi; ô cộng điểm cho HS và sửa danh sách lớp; random gọi tên chia đều; cỡ chữ chỉnh tới 210%.

@@ -1,6 +1,6 @@
 /* ===== GS7 – Cuối kì 1 – Test 02 · dữ liệu ===== */
 const TEST_NO="02";
-const CLASS_DEFAULT=["Quỳnh Anh","Minh Khoa","Bảo Ngọc","Linh Phương","Quốc Thịnh","Thiên Ân","Hiểu Đông","Quang Anh","Thiệu Nghi","Thúy Vy","Cao Minh","Tiến Thịnh","Thảo Ngân","Đăng Quang"];
+const CLASS_DEFAULT=(window.PU_MODE==='group'&&window.PU_ROSTER)?window.PU_ROSTER.slice():[(window.PU_STUDENT||(window.PU_CONFIG||{}).defaultName||'Cục Dàng')];
 
 const VOC={
 "arrived":["/əˈraɪvd/","v","đã đến"],"agreed":["/əˈɡriːd/","v","đã đồng ý"],"composed":["/kəmˈpəʊzd/","v","đã sáng tác"],"discussed":["/dɪˈskʌst/","v","đã thảo luận"],

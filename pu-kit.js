@@ -44,7 +44,7 @@ function row(type,extra){const m=lessonMeta();return Object.assign({t:new Date()
 /* ---------- trạng thái ---------- */
 const P=window.PU={name:'',mode:'solo',roster:[],start:Date.now(),sfx:k=>{try{SFX[k]&&SFX[k]()}catch(e){}},
   report(score){return post(row('Nộp bài',score))},call:n=>n||(P.mode==='group'?'cả lớp':P.name)||DEFNAME(),
-  saveRoster(r){P.roster=r.slice();LS.set(rosterKey(),P.roster)}};
+  saveRoster(r){P.roster.splice(0,P.roster.length,...r);LS.set('pu-roster',P.roster.slice());try{sessionStorage.setItem('pu-session',JSON.stringify({name:P.name,mode:P.mode,roster:P.roster.slice()}))}catch(e){}}};
 
 /* ---------- giao diện ---------- */
 const CSS=`
@@ -60,6 +60,14 @@ const CSS=`
 .pu-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
 .pu-btn.main{background:#0f3d2a;color:#fff}.pu-btn.lime{background:#c9f56b}.pu-btn.red{background:#e63946;color:#fff}
 .pu-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.pu-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.pu-pick{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 10px;border:3px solid #111;border-radius:18px;background:#fff;cursor:pointer;box-shadow:4px 4px 0 #111;text-align:center;width:100%}
+.pu-pick:hover{background:#e9fbc0;transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
+.pu-pick b{font:900 italic 21px/1.15 "Be Vietnam Pro"}.pu-pick small{font-size:13px;color:#4d5a4f;font-weight:600}
+.pu-ic{font-size:40px;line-height:1}
+.pu-cont{flex-direction:row;justify-content:space-between;background:#c9f56b;padding:12px 16px;margin-top:6px}.pu-cont b{font-size:17px}
+.pu-cnt{font-weight:800;color:#4d5a4f;font-size:14px}
+@media(max-width:480px){.pu-two{grid-template-columns:1fr}}
 .pu-link{background:none;border:0;color:#0f3d2a;font-weight:800;text-decoration:underline;cursor:pointer;font-size:14px;padding:6px 0}
 .pu-dock{position:fixed;left:12px;bottom:12px;z-index:2147482000;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 24px)}
 .pu-dock button{min-height:42px;padding:6px 12px;border:2.5px solid #111;border-radius:999px;background:#fff;color:#111;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:2px 2px 0 #111}
@@ -74,6 +82,21 @@ const CSS=`
 .pu-names{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .pu-names span{border:2px solid #111;border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px;cursor:pointer}
 .pu-names span.done{background:#e9fbc0}.pu-names span.off{opacity:.35;text-decoration:line-through}
+.pu-panel.wide{width:min(560px,calc(100vw - 24px));max-height:78vh}
+.pu-lb{display:grid;gap:6px;margin:6px 0}
+.pu-li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(40px,1fr) 38px 40px 38px auto;align-items:center;gap:6px;padding:4px 6px;border:2px solid #111;border-radius:12px;background:#fff}
+.pu-li.cur{background:#fff3c4;outline:3px solid #e63946}.pu-li.off{opacity:.4}
+.pu-nm{border:0;background:none;text-align:left;font-weight:800;font-size:15px;cursor:pointer;padding:6px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pu-bar{height:10px;border-radius:99px;background:#eef3e6;overflow:hidden}.pu-bar i{display:block;height:100%;background:#1f9a5a;border-radius:99px}
+.pu-pm{width:38px;height:38px;border:2.5px solid #111;border-radius:10px;background:#ffd6d9;font:900 20px/1 "Be Vietnam Pro";cursor:pointer}.pu-pm.plus{background:#c9f56b}
+.pu-pt{text-align:center;font:900 italic 20px/1 "Be Vietnam Pro"}
+.pu-off{border:0;background:none;color:#4d5a4f;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline}
+.pu-dock .pu-hot{background:#e63946;color:#fff}
+.pu-call{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483050;background:#fff;border:4px solid #111;border-radius:26px;box-shadow:10px 10px 0 #111;padding:20px 40px;text-align:center;cursor:pointer}
+.pu-call small{display:block;font:700 22px/1 "Mountains of Christmas",cursive;color:#1f9a5a}
+.pu-call b{display:block;font:900 italic clamp(44px,8vw,96px)/1.05 "Be Vietnam Pro";color:#e63946}
+.pu-call.pop{animation:pu-pop .35s ease-out}@keyframes pu-pop{from{transform:translate(-50%,-50%) scale(.6)}}
+@media(max-width:480px){.pu-li{grid-template-columns:minmax(0,1fr) 34px 34px 34px;}.pu-bar,.pu-off{display:none}}
 .pu-board{position:fixed;inset:0;z-index:2147482800;display:flex;flex-direction:column}
 .pu-board.white{background:#fff}
 .pu-bbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;background:#0f3d2a;border-bottom:3px solid #111}
@@ -93,47 +116,57 @@ const el=(h)=>{const d=document.createElement('div');d.className='pu';d.innerHTM
 let toastT;function toast(t){let d=document.querySelector('.pu-toast');if(!d){d=document.createElement('div');d.className='pu pu-toast';document.body.appendChild(d)}d.textContent=t;d.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>d.style.display='none',2600)}
 P.toast=toast;
 
-/* ---------- cổng hỏi tên ---------- */
-const rosterKey=()=>'pu-roster-g'+(lessonMeta().g||'x');
+/* ---------- cổng vào bài: Lớp đông / Lớp 1 học sinh ---------- */
+const rosterKey=()=>'pu-roster';
+const SS={get(k,d){try{const v=sessionStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function gate(){return new Promise(done=>{
-  const m=lessonMeta();const last=LS.get('pu-name','');
+  const m=lessonMeta();const last=LS.get('pu-name','');const sess=SS.get('pu-session',null);
+  const fin=(name,mode,roster)=>{P.name=name;P.mode=mode;P.roster=roster;window.PU_STUDENT=name;window.PU_MODE=mode;window.PU_ROSTER=roster;SS.set('pu-session',{name,mode,roster});box.remove();SFX.pick();done()};
   const box=el(`<div class="pu-ov"><div class="pu-card">
    <p class="pu-x">Merry Christmas!</p><h2>${esc(m.ten||document.title)}</h2>
-   <p>Nhập tên của em để cô biết ai đã vào làm bài nhé.</p>
-   <input class="pu-in" id="puName" maxlength="40" placeholder="Tên của em…" value="${esc(last)}" autocomplete="off">
-   <div class="pu-row"><button class="pu-btn main" id="puGo">Vào làm bài →</button><button class="pu-link" id="puAnon">Không nhập tên (gọi là ${esc(DEFNAME())})</button></div>
-   <hr style="border:0;border-top:2px dashed #cfd8c4;margin:16px 0 6px">
-   <button class="pu-link" id="puGroup">Giáo viên: cả lớp cùng làm trên máy chiếu</button>
-   <div id="puG" style="display:none"><p>Danh sách lớp (mỗi dòng một tên, thêm bớt thoải mái). Lớp chỉ có 1 em thì ghi 1 tên.</p>
-   <textarea class="pu-ta" id="puRoster" placeholder="Nguyễn Văn A&#10;Trần Thị B"></textarea>
-   <div class="pu-row"><button class="pu-btn lime" id="puGroupGo">Bắt đầu cả lớp →</button></div></div>
+   <div id="puS1"><p>Hôm nay cô dạy lớp nào?</p>
+    ${sess?`<button class="pu-pick pu-cont" data-k="cont"><b>Tiếp tục như bài trước</b><small>${sess.mode==='group'?'Lớp đông · '+sess.roster.length+' học sinh':'Lớp 1 học sinh · '+esc(sess.name)}</small></button>`:''}
+    <div class="pu-two"><button class="pu-pick" data-k="group"><span class="pu-ic">👨‍👩‍👧‍👦</span><b>Lớp đông</b><small>Cô nhập tên HS hôm nay · random · thi đua</small></button>
+    <button class="pu-pick" data-k="solo"><span class="pu-ic">⭐</span><b>Lớp 1 học sinh</b><small>Nhập tên em đó · nộp bài cho cô</small></button></div></div>
+   <div id="puS2" style="display:none"><p>Tên của em là gì?</p>
+    <input class="pu-in" id="puName" maxlength="40" placeholder="Tên học sinh…" value="${esc(last)}" autocomplete="off">
+    <div class="pu-row"><button class="pu-btn main" id="puGo">Vào làm bài →</button><button class="pu-link" data-k="back">← Quay lại</button></div>
+    <button class="pu-link" id="puAnon">Không nhập tên (gọi là ${esc(DEFNAME())})</button></div>
+   <div id="puS3" style="display:none"><p>Danh sách học sinh hôm nay: mỗi dòng một tên, thêm bớt thoải mái.</p>
+    <textarea class="pu-ta" id="puRoster" placeholder="Nguyễn Văn An&#10;Trần Bảo Ngọc&#10;…"></textarea>
+    <div class="pu-row"><button class="pu-btn lime" id="puGroupGo">Bắt đầu cả lớp →</button><button class="pu-link" data-k="back">← Quay lại</button><span id="puCnt" class="pu-cnt"></span></div></div>
   </div></div>`);
-  const inp=box.querySelector('#puName');setTimeout(()=>inp.focus(),50);
-  const fin=(name,mode,roster)=>{P.name=name;P.mode=mode;P.roster=roster;window.PU_STUDENT=name;window.PU_MODE=mode;window.PU_ROSTER=roster;box.remove();SFX.pick();done()};
-  box.querySelector('#puGo').onclick=()=>{const n=inp.value.trim().replace(/\s+/g,' ');if(!n){inp.focus();inp.style.borderColor='#e63946';return}LS.set('pu-name',n);fin(n,'solo',[n])};
-  inp.onkeydown=e=>{if(e.key==='Enter')box.querySelector('#puGo').click()};
-  box.querySelector('#puAnon').onclick=()=>fin(DEFNAME(),'solo',[DEFNAME()]);
-  box.querySelector('#puGroup').onclick=()=>{const g=box.querySelector('#puG');g.style.display='block';box.querySelector('#puRoster').value=(LS.get(rosterKey(),[])).join('\n');box.querySelector('#puRoster').focus()};
-  box.querySelector('#puGroupGo').onclick=()=>{const r=box.querySelector('#puRoster').value.split('\n').map(s=>s.trim()).filter(Boolean);LS.set(rosterKey(),r);fin('Cả lớp · Khối '+(lessonMeta().g||''),'group',r)};
+  const $b=s=>box.querySelector(s),show=n=>['puS1','puS2','puS3'].forEach((id,i)=>$b('#'+id).style.display=i===n?'block':'none');
+  const inp=$b('#puName'),ta=$b('#puRoster');
+  const cnt=()=>{$b('#puCnt').textContent=ta.value.split('\n').filter(x=>x.trim()).length+' học sinh'};ta.oninput=cnt;
+  box.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(!k)return;SFX.tap();const v=k.dataset.k;
+    if(v==='cont')fin(sess.name,sess.mode,sess.roster);
+    else if(v==='solo'){show(1);setTimeout(()=>inp.focus(),30)}
+    else if(v==='group'){show(2);ta.value=LS.get(rosterKey(),[]).join('\n');cnt();setTimeout(()=>ta.focus(),30)}
+    else if(v==='back')show(0)});
+  $b('#puGo').onclick=()=>{const n=inp.value.trim().replace(/\s+/g,' ');if(!n){inp.focus();inp.style.borderColor='#e63946';return}LS.set('pu-name',n);fin(n,'solo',[n])};
+  inp.onkeydown=e=>{if(e.key==='Enter')$b('#puGo').click()};
+  $b('#puAnon').onclick=()=>fin(DEFNAME(),'solo',[DEFNAME()]);
+  $b('#puGroupGo').onclick=()=>{const r=[...new Set(ta.value.split('\n').map(s=>s.trim().replace(/\s+/g,' ')).filter(Boolean))];if(!r.length){ta.focus();return}LS.set(rosterKey(),r);fin('Lớp đông','group',r)};
 })}
 
 /* ---------- thanh công cụ ---------- */
 let panel=null;const closePanel=()=>{if(panel){(panel.parentNode||panel).remove();panel=null}};
 function openPanel(h){closePanel();panel=el(`<div class="pu-panel">${h}</div>`).firstElementChild;return panel}
 function dock(){
-  const b=[`<button class="pu-tg" data-a="min" title="Thu gọn">≡</button>`,`<button class="pu-me" data-a="me">${esc(P.mode==='group'?'Cả lớp':P.name)}</button>`];
+  const b=[`<button class="pu-tg" data-a="min" title="Thu gọn">≡</button>`,`<button class="pu-me" data-a="me">${esc(P.mode==='group'?'Lớp đông · '+P.roster.length+' HS':P.name)}</button>`];
   if(TOOLS.includes('timer'))b.push('<button data-a="timer">Đồng hồ</button>');
-  if(TOOLS.includes('random')&&P.mode==='group')b.push('<button data-a="random">Gọi tên</button>');
+  if(TOOLS.includes('random')&&P.mode==='group')b.push('<button data-a="random" class="pu-hot">Thi đua · Random</button>');
   if(TOOLS.includes('board'))b.push('<button data-a="board">Bảng ghi chú</button>');
   b.push('<button data-a="submit">Nộp bài</button>',`<button data-a="home">Trang chủ</button>`);
   const d=el(`<div class="pu-dock">${b.join('')}</div>`).firstElementChild;
   d.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;SFX.tap();const k=a.dataset.a;
     if(k==='min'){d.classList.toggle('min');closePanel()}
-    else if(k==='me')meP();else if(k==='timer')timerP();else if(k==='random')randomP();else if(k==='board')board();else if(k==='submit')submit();
+    else if(k==='me')meP();else if(k==='timer')timerP();else if(k==='random')classP();else if(k==='board')board();else if(k==='submit')submit();
     else if(k==='home')location.href=ROOT+'index.html'});
 }
 function meP(){const p=openPanel(`<h3>${P.mode==='group'?'Cả lớp đang làm':'Xin chào '+esc(P.name)+'!'}</h3><p>Bài: ${esc(lessonMeta().ten||'')}</p><div class="pu-row"><button class="pu-btn" data-x="change">Đổi tên / chế độ</button><button class="pu-btn" data-x="close">Đóng</button></div>`);
-  p.onclick=e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='change'){LS.set('pu-name','');location.reload()}else closePanel()}}
+  p.onclick=e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='change'){try{sessionStorage.removeItem('pu-session')}catch(e){}location.reload()}else closePanel()}}
 
 /* đồng hồ */
 const TM=LS.get('pu-timer-'+LID,{dur:600,left:600,end:null});let tmI=null,clockEl=null;
@@ -157,21 +190,39 @@ function timerP(){const p=openPanel(`<h3>Đồng hồ đếm ngược</h3><div c
   else closePanel()}}
 if(TM.end)setTimeout(runT,0);
 
-/* gọi tên ngẫu nhiên – chia đều */
-const RK=()=>'pu-callbag-'+rosterKey();
-function randomP(){const st=LS.get(RK(),{done:[],off:[]});const R=P.roster;
- const p=openPanel(`<h3>Gọi tên ngẫu nhiên</h3><div class="pu-big" id="puPick">${R.length?'Ai đây nhỉ?':'Chưa có tên'}</div>
- <div class="pu-row"><button class="pu-btn red" data-x="pick">Quay tên</button><button class="pu-btn" data-x="new">Lượt mới</button><button class="pu-btn" data-x="close">Đóng</button></div>
- <p>Bấm vào tên để đánh dấu vắng/có mặt. Đã gọi: ${st.done.length}/${R.length-st.off.length}</p>
- <div class="pu-names">${R.map(n=>`<span class="${st.off.includes(n)?'off':st.done.includes(n)?'done':''}" data-n="${esc(n)}">${esc(n)}</span>`).join('')}</div>
- <div class="pu-row"><input class="pu-in" id="puAdd" placeholder="Thêm tên…" style="flex:1;margin:0;font-size:16px;min-height:44px"><button class="pu-btn" data-x="add">Thêm</button></div>`);
- p.onclick=e=>{const n=e.target.closest('[data-n]'),x=e.target.closest('[data-x]');
-  if(n){const v=n.dataset.n;st.off=st.off.includes(v)?st.off.filter(z=>z!==v):st.off.concat(v);LS.set(RK(),st);return randomP()}
-  if(!x)return;const k=x.dataset.x;
-  if(k==='pick'){let pool=R.filter(z=>!st.off.includes(z)&&!st.done.includes(z));if(!pool.length){st.done=[];pool=R.filter(z=>!st.off.includes(z))}if(!pool.length)return;
-    const big=p.querySelector('#puPick');let i=0;const spin=setInterval(()=>{big.textContent=pool[Math.floor(Math.random()*pool.length)];SFX.tap();if(++i>12){clearInterval(spin);const w=pool[Math.floor(Math.random()*pool.length)];st.done.push(w);LS.set(RK(),st);big.textContent=w;SFX.pick();setTimeout(()=>{randomP();p.isConnected||0;const b2=document.getElementById('puPick');if(b2)b2.textContent=w},900)}},90)}
-  else if(k==='new'){st.done=[];LS.set(RK(),st);randomP()}
-  else if(k==='add'){const v=p.querySelector('#puAdd').value.trim();if(v&&!R.includes(v)){R.push(v);LS.set(rosterKey(),R);randomP()}}
+/* lớp đông: thi đua · random chia đều · cô tự chọn · cộng/trừ điểm */
+const TK='pu-thidua-'+LID;
+const TD=()=>{const d=LS.get(TK,null);const st=d&&d.day===new Date().toDateString()?d:{day:new Date().toDateString(),pts:{},done:[],off:[],cur:''};P.roster.forEach(n=>{if(st.pts[n]==null)st.pts[n]=0});return st};
+const saveTD=st=>LS.set(TK,st);
+P.points=()=>TD().pts;
+let callEl=null;
+function callBanner(n){if(!callEl){callEl=el('<div class="pu-call"></div>').firstElementChild}callEl.innerHTML=`<small>Mời bạn</small><b>${esc(n)}</b>`;callEl.classList.remove('pop');void callEl.offsetWidth;callEl.classList.add('pop');callEl.onclick=()=>{callEl.remove();callEl=null};clearTimeout(callEl._t);const ce=callEl;callEl._t=setTimeout(()=>{if(ce.isConnected)ce.remove();if(callEl===ce)callEl=null},4500)}
+function classP(){const st=TD();const R=P.roster;const live=R.filter(n=>!st.off.includes(n));
+ const max=Math.max(1,...live.map(n=>st.pts[n]||0));
+ const p=openPanel(`<h3>Thi đua cả lớp</h3>
+ <div class="pu-row" style="margin-top:0"><button class="pu-btn red" data-x="rand">🎲 Random tên</button><button class="pu-btn" data-x="new">Lượt gọi mới</button><button class="pu-btn" data-x="close">Đóng</button></div>
+ <p style="margin:8px 0 4px">Đã gọi ${st.done.filter(n=>live.includes(n)).length}/${live.length} · bấm tên để gọi em đó · bấm "vắng" để bỏ qua</p>
+ <div class="pu-lb">${R.map(n=>{const v=st.pts[n]||0,off=st.off.includes(n);return `<div class="pu-li${off?' off':''}${st.cur===n?' cur':''}">
+   <button class="pu-nm" data-call="${esc(n)}" title="Gọi em này">${st.done.includes(n)?'✓ ':''}${esc(n)}</button>
+   <span class="pu-bar"><i style="width:${Math.max(0,v)/max*100}%"></i></span>
+   <button class="pu-pm" data-d="-1" data-n="${esc(n)}">−</button><b class="pu-pt">${v}</b><button class="pu-pm plus" data-d="1" data-n="${esc(n)}">+</button>
+   <button class="pu-off" data-off="${esc(n)}">${off?'có mặt':'vắng'}</button></div>`}).join('')}</div>
+ <div class="pu-row"><input class="pu-in" id="puAdd" placeholder="Thêm tên…" style="flex:1;margin:0;font-size:16px;min-height:44px"><button class="pu-btn" data-x="add">Thêm</button></div>
+ <div class="pu-row"><button class="pu-link" data-x="zero">Đặt lại điểm về 0</button><button class="pu-link" data-x="edit">Sửa cả danh sách</button></div>`);
+ p.classList.add('wide');
+ const call=w=>{st.cur=w;if(!st.done.includes(w))st.done.push(w);saveTD(st);SFX.pick();callBanner(w);classP()};
+ p.onclick=e=>{const t=e.target;
+  const pm=t.closest('[data-d]');if(pm){const n=pm.dataset.n,d=+pm.dataset.d;st.pts[n]=(st.pts[n]||0)+d;saveTD(st);d>0?SFX.ok():SFX.no();if(d>0)toast('+1 cho '+n+'!');return classP()}
+  const c=t.closest('[data-call]');if(c)return call(c.dataset.call);
+  const o=t.closest('[data-off]');if(o){const n=o.dataset.off;st.off=st.off.includes(n)?st.off.filter(z=>z!==n):st.off.concat(n);saveTD(st);return classP()}
+  const x=t.closest('[data-x]');if(!x)return;const k=x.dataset.x;
+  if(k==='rand'){let pool=live.filter(z=>!st.done.includes(z));if(!pool.length){st.done=[];pool=live.slice()}if(!pool.length)return;
+    let i=0;const spin=setInterval(()=>{callBanner(pool[Math.floor(Math.random()*pool.length)]);SFX.tap();if(++i>12){clearInterval(spin);call(pool[Math.floor(Math.random()*pool.length)])}},85)}
+  else if(k==='new'){st.done=[];st.cur='';saveTD(st);classP()}
+  else if(k==='zero'){Object.keys(st.pts).forEach(n=>st.pts[n]=0);saveTD(st);classP()}
+  else if(k==='add'){const v=p.querySelector('#puAdd').value.trim().replace(/\s+/g,' ');if(v&&!R.includes(v)){R.push(v);P.saveRoster(R);st.pts[v]=0;saveTD(st);classP()}}
+  else if(k==='edit'){const q=openPanel(`<h3>Sửa danh sách lớp</h3><p>Mỗi dòng một tên.</p><textarea class="pu-ta" id="puEd">${esc(R.join('\n'))}</textarea><div class="pu-row"><button class="pu-btn lime" data-y="ok">Lưu</button><button class="pu-btn" data-y="no">Huỷ</button></div>`);
+    q.onclick=ev=>{const y=ev.target.closest('[data-y]');if(!y)return;if(y.dataset.y==='ok'){const r=[...new Set(q.querySelector('#puEd').value.split('\n').map(z=>z.trim()).filter(Boolean))];if(r.length){P.saveRoster(r);SS.set('pu-session',{name:P.name,mode:P.mode,roster:r})}}classP()}}
   else closePanel()}}
 
 /* bảng ghi chú giảng bài */
@@ -212,10 +263,11 @@ function board(){closePanel();const BK='pu-board-'+LID;const saved=LS.get(BK,{im
 async function submit(){let sc=null;try{sc=window.PU_GETSCORE?window.PU_GETSCORE():null}catch(e){}
  const mins=Math.round((Date.now()-P.start)/60000);
  const txt=sc?`${sc.dung}/${sc.tong} câu đúng`+(sc.chua?` · còn ${sc.chua} câu chưa làm`:''):'Bài này chưa tự chấm điểm, cô sẽ ghi nhận em đã làm xong.';
- const p=openPanel(`<h3>Nộp bài nha ${esc(P.call())}?</h3><p>${esc(txt)}</p><p>Thời gian: khoảng ${mins} phút.</p><div class="pu-row"><button class="pu-btn main" data-x="ok">Nộp cho cô</button><button class="pu-btn" data-x="close">Làm tiếp</button></div>`);
+ const p=openPanel(`<h3>${P.mode==='group'?'Gửi điểm thi đua cho cô?':'Nộp bài nha '+esc(P.call())+'?'}</h3><p>${esc(txt)}</p><p>Thời gian: khoảng ${mins} phút.</p><div class="pu-row"><button class="pu-btn main" data-x="ok">Nộp cho cô</button><button class="pu-btn" data-x="close">Làm tiếp</button></div>`);
  p.onclick=async e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x!=='ok')return closePanel();
   const base={diem:sc?sc.dung:'',tong:sc?sc.tong:'',phut:mins};
-  if(sc&&sc.lop&&P.mode==='group'){for(const [n,pt] of Object.entries(sc.lop)){await post(Object.assign(row('Điểm cả lớp',{diem:pt,tong:'',phut:mins}),{ten:n}))}}
+  const lop=(sc&&sc.lop)||(P.mode==='group'?P.points():null);
+  if(lop&&P.mode==='group'){for(const [n,pt] of Object.entries(lop)){await post(Object.assign(row('Điểm thi đua',{diem:pt,tong:'',phut:mins}),{ten:n}))}}
   const ok=await post(row('Nộp bài',base));closePanel();SFX.ok();
   toast(ok?'Cô đã nhận bài của '+P.call()+' rồi nha!':'Đã lưu, máy sẽ gửi cho cô khi có mạng/khi cô nối Sheet.')}}
 

@@ -1,7 +1,7 @@
 """Nối các bài Test (mẫu data.js + app.js) vào pu-kit."""
 import re, sys, os
 def patch(folder, lid, label):
-    d = os.path.join('/home/claude/site/bai', folder)
+    d = os.path.join('/home/claude/ms-pu-classroom/bai', folder)
     # data.js: bỏ tên cài sẵn
     p = os.path.join(d, 'data.js'); s = open(p, encoding='utf-8').read()
     s = re.sub(r'const CLASS_DEFAULT=\[[^\]]*\];', "const CLASS_DEFAULT=(window.PU_MODE==='group'&&window.PU_ROSTER)?window.PU_ROSTER.slice():[];", s, count=1)
