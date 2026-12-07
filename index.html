@@ -321,7 +321,7 @@ const fmtT=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleDateString('vi-V
 function renderRes(){if(!RES)return teachBar()+'<div class="empty">Đang tải kết quả…</div>';if(RES.error)return teachBar()+`<div class="empty">${esc(RES.error)}</div>`;
   const rows=RES.filter(r=>String(r.khoi)===String(grade)&&(!q||(r.ten+' '+r.bai).toLowerCase().includes(q.trim().toLowerCase())));
   const M={};rows.forEach(r=>{const k=r.ten+'|'+r.id;const m=M[k]||(M[k]={ten:r.ten,bai:r.bai,vao:0,nop:0,best:null,tong:'',last:''});
-    if(r.loai==='Vào bài')m.vao++;if(r.loai==='Nộp bài'||r.loai==='Điểm cả lớp'){m.nop++;const d=Number(r.diem);if(r.diem!==''&&!isNaN(d)&&(m.best==null||d>m.best)){m.best=d;m.tong=r.tong}}if(!m.last||r.t>m.last)m.last=r.t});
+    if(r.loai==='Vào bài')m.vao++;if(r.loai==='Nộp bài'||r.loai==='Điểm cả lớp'||r.loai==='Điểm thi đua'){m.nop++;const d=Number(r.diem);if(r.diem!==''&&!isNaN(d)&&(m.best==null||d>m.best)){m.best=d;m.tong=r.tong}}if(!m.last||r.t>m.last)m.last=r.t});
   const list=Object.values(M).sort((a,b)=>String(b.last).localeCompare(String(a.last)));
   const names=new Set(list.map(x=>x.ten));
   return teachBar()+`<div class="kpis"><span class="stat"><b>${names.size}</b>học sinh đã vào</span><span class="stat"><b>${rows.filter(r=>r.loai==='Vào bài').length}</b>lượt vào bài</span><span class="stat"><b>${rows.filter(r=>r.loai==='Nộp bài').length}</b>lượt nộp bài</span><button class="btn alt" id="tReload">Tải lại</button></div>
