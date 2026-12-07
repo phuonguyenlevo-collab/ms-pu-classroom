@@ -358,7 +358,7 @@ textarea.inp{width:100%;min-height:62px;resize:vertical}
 <div class="ov hidden" id="ovGame"><div class="modal gmodal" id="gmBox"></div></div>
 <script src="grammar.js"></script>
 <script>
-const ROSTER0=["Nguyễn Mỹ Phụng","Trương Thiên Di","Hoàng Nguyên","Hoàng Kim","Kiến Huy","Đỗ Phương Nhi","Khánh Ngọc","Hải My","Hai Chi","Trâm Anh","Thu Thảo","Ngọc Bửu","Khả Lam","Gia Bảo","Minh Anh","Trường Huy","Đăng Khoa","Quỳnh Giang"];const _OLD=["Nguyễn Hoàng Long","Phó Kim Ngân","Nguyễn Thị Thanh Hà","Phạm Quỳnh Anh","Trần Quân Bảo","Yến Thanh","Minh Thảo","Nguyễn Minh Trí","Nguyễn Phúc Vinh","Lê Ngọc Vân","Nguyễn Ng Mai Phương","Ngô Gia Bảo","Ngô Gia Kiệt","Yến Linh","Hồng Nguyên","Tiến Dũng","Phương Nhi","Thảo Trang"];
+const ROSTER0=["Nguyễn Mỹ Phụng","Trương Thiên Di","Hoàng Nguyên","Hoàng Kim","Kiến Huy","Đỗ Phương Nhi","Khánh Ngọc","Hải My","Hai Chi","Trâm Anh","Thu Thảo","Ngọc Bửu","Khả Lam","Gia Bảo","Minh Anh","Trường Huy","Đăng Khoa","Quỳnh Giang"];const _OLD=(function(){try{var r=JSON.parse(localStorage.getItem('pu-roster')||'[]');if(r&&r.length)return r.slice()}catch(e){}return ['Cục Dàng']})();
 let SOLO=(window.PU_CONFIG&&PU_CONFIG.defaultName)||"Cục Dàng";
 let D=null,V={},WF={},EXS=[];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];

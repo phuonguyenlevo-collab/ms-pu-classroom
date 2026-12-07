@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Science 7 – Acids and Alkalis · Mỹ Hương & Gia Hân</title>
+<title>Science 7 – Acids and Alkalis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 <style>
@@ -743,7 +743,7 @@ function resultsHTML(){
    <div style="font-weight:800;font-size:22px">${cur.name}</div><div class="big" style="margin-top:8px">${sc}<span style="font-size:22px;color:var(--muted)"> / ${TOTAL}</span></div>
    <div class="stars" style="color:#f2a20f">${stars(p)}</div><div style="font-weight:600">${msg(p)}</div>
    <div style="color:var(--muted);font-size:15px">Đã làm ${doneN}/${ALL.length} bài · ${p}%</div></div>`;
-  h+=`<h3 style="color:var(--htext);margin:24px 0 6px">So kè hai bạn · Mỹ Hương vs Gia Hân</h3><div class="duo">${STUDENTS.map(s=>{const d=getData(s.id),v=sumScore(d),pp=Math.round(v/TOTAL*100),n=ALL.filter(id=>d.done[id]).length;
+  h+=`<h3 style="color:var(--htext);margin:24px 0 6px">So kè kết quả</h3><div class="duo">${STUDENTS.map(s=>{const d=getData(s.id),v=sumScore(d),pp=Math.round(v/TOTAL*100),n=ALL.filter(id=>d.done[id]).length;
     return `<div class="p" style="border-color:${s.id===cur.id?s.color:'var(--line)'}"><div style="font-size:28px">${s.emoji}</div><b>${s.name}</b><div style="font-weight:800;font-size:24px;color:${s.color}">${v} / ${TOTAL}</div><div style="font-size:14px;color:var(--muted)">${n}/${ALL.length} bài đã làm</div><div class="prog"><i style="width:${pp}%;background:${s.color}"></i></div></div>`;}).join('')}</div>`;
   h+=`<table class="rt"><tr><th>Bài</th><th>Nội dung</th><th style="text-align:right">Điểm</th></tr>${ALL.map(id=>{const e=EX[id];const sec=SECTIONS.find(s=>s.ex.includes(id));
     return `<tr><td><b>Ex ${e.n}</b></td><td><a href="#" data-jump="${sec.id}" style="color:var(--ink)">${e.title}</a></td><td style="text-align:right;font-weight:700">${D.done[id]?D.score[id]+' / '+marksOf(id):'<span style="color:#bbb">— / '+marksOf(id)+'</span>'}</td></tr>`;}).join('')}
@@ -783,6 +783,10 @@ function confetti(n){const c=document.createElement('div');c.className='confetti
 
 /* start */
 openPick();
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail,K=d.mode==='group'?'Cả lớp':d.name,L=d.mode==='group'&&d.roster.length?d.roster.slice():[d.name];try{STUDENTS.length=0;STUDENTS.push({id:'pu_'+K.replace(/\W+/g,'_'),name:K,emoji:'🎄',color:'#D7263D'});setStudent(STUDENTS[0].id);document.getElementById('pick').classList.remove('show');const w=document.getElementById('switchBtn');if(w)w.style.display='none'}catch(x){console.warn('cầu nối',x)}});
+/* ===== hết cầu nối ===== */
 </script>
 <script src="../../pu-kit.js" data-id="VL7gFfi4eBpBmGWSKLcVZo"></script>
 </body>

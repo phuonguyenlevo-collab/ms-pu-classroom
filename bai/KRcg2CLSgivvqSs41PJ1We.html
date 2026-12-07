@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minh Quân · Unit 4 My Neighbourhood · Ôn tập & Trả bài</title>
+<title>Unit 4 My Neighbourhood · Ôn tập & Trả bài</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -335,7 +335,7 @@ const ST=[
   intro:`<div class="rule"><h3>Phủ định & Câu hỏi</h3><div class="grid2">
    <div class="ex"><b>(–)</b> I / You / We / They + <span class="hl">don't</span> + V<br>He / She / It + <span class="hl">doesn't</span> + V<br>She doesn't <b>like</b> noisy streets. <i>(KHÔNG thêm s)</i></div>
    <div class="ex"><b>(?)</b> <span class="hl">Do</span> + I / you / we / they + V?<br><span class="hl">Does</span> + he / she / it + V?<br>Does he <b>live</b> near here? <i>(KHÔNG thêm s)</i></div></div></div>`,
-  build(){const neg=[['I ___ like noisy streets.',"don't"],['My brother ___ go to the cinema on Mondays.',"doesn't"],['We ___ live in a big city.',"don't"],['The park ___ open at night.',"doesn't"],['Minh Quân ___ play games in class.',"doesn't"],['They ___ eat at expensive restaurants.',"don't"]]
+  build(){const neg=[['I ___ like noisy streets.',"don't"],['My brother ___ go to the cinema on Mondays.',"doesn't"],['We ___ live in a big city.',"don't"],['The park ___ open at night.',"doesn't"],['Nam ___ play games in class.',"doesn't"],['They ___ eat at expensive restaurants.',"don't"]]
     .map(([q,a])=>({k:'mc',q:q.replace('___','<span class="hl">_____</span>'),opts:["don't","doesn't"],a,opt1:true,ex:q.replace('___',`<b>${a}</b>`)}));
    const qs=[['___ you live near a park?','Do'],['___ your mum work in a bank?','Does'],['___ the cinema open at 9 a.m.?','Does'],['___ they go to the temple on Sundays?','Do'],['___ Quân like his neighbourhood?','Does'],['___ we have a test today?','Do']]
     .map(([q,a])=>({k:'mc',q:q.replace('___','<span class="hl">_____</span>'),opts:['Do','Does'],a,opt1:true,ex:q.replace('___',`<b>${a}</b>`)}));

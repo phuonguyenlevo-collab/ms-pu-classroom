@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>An Tường · Maths End-Term 1</title>
+<title>Maths End-Term 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
@@ -248,7 +248,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=s=>String(s).replace(/\{(\d)\}/g,'<span class="rd">$1</span>');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const KEY='at8-maths-et1-v1';
-let S={fs:1.3,score:0,names:['An Tường'],absent:[],cur:'An Tường',bag:[],p:{},g:{},labDone:{},hl:{},miss:{},spOk:{},spI:0,t:{mc:{},w:{},sub:false,mark:{},end:0},slow:true};
+let S={fs:1.3,score:0,names:['Cục Dàng'],absent:[],cur:'Cục Dàng',bag:[],p:{},g:{},labDone:{},hl:{},miss:{},spOk:{},spI:0,t:{mc:{},w:{},sub:false,mark:{},end:0},slow:true};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S=Object.assign(S,o)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
@@ -272,7 +272,7 @@ function say(txt,lang='en-GB',rate=.85){return new Promise(res=>{try{const u=new
 /* ---------- feedback ---------- */
 const GOOD=n=>[`${n} số 1! 🥇`,`Quá đỉnh ${n}!`,`Dữ vậy chòi ${n}! 🔥`,`Quá là vuýp! 😎`,`Số một luôn ${n}!`,`Dữ z shaoooo ${n}!`];
 const BAD=n=>[`Ê ê ê ${n}! Đọc kỹ đề lại nha 👀`,`Rồi xong :))) ${n} hấp tấp rồi!`,`Huhuhu ${n} ơi, chậm lại 1 nhịp!`,`Nào nào nào ${n}, gạch chân từ khóa đi!`,`Ê ê nha ${n}, bẫy đó! 🪤`];
-function toast(ok,extra,silent){const n=esc(S.cur||'An Tường'),arr=ok?GOOD(n):BAD(n),el=$('#toast');el.className='toast '+(ok?'ok':'no');el.innerHTML=`${arr[Math.random()*arr.length|0]}${extra?`<small>${extra}</small>`:''}`;void el.offsetWidth;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1900);if(!silent)ok?SND.ok():SND.bad();if(ok)confetti()}
+function toast(ok,extra,silent){const n=esc(S.cur||'Cục Dàng'),arr=ok?GOOD(n):BAD(n),el=$('#toast');el.className='toast '+(ok?'ok':'no');el.innerHTML=`${arr[Math.random()*arr.length|0]}${extra?`<small>${extra}</small>`:''}`;void el.offsetWidth;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1900);if(!silent)ok?SND.ok():SND.bad();if(ok)confetti()}
 function confetti(){const C=['#ff7a1a','#ffd23f','#16a34a','#2f6ff0','#8b5cf6','#e5484d'];for(let i=0;i<26;i++){const d=document.createElement('i');d.className='cf';d.style.left=(40+Math.random()*20)+'vw';d.style.top='28vh';d.style.background=C[i%6];d.style.setProperty('--dx',(Math.random()*60-30)+'vw');d.style.setProperty('--dy',(Math.random()*50-5)+'vh');document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}}
 function addScore(n){S.score=Math.max(0,S.score+n);save();const b=$('#score');b.textContent=S.score;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
 function award(cat,n){S.g[cat]=(S.g[cat]||0)+n;addScore(n)}
@@ -625,7 +625,7 @@ function wAuto(i){const w=WR[i],ok=w.parts.filter((p,j)=>chk(p,S.t.w[i+'_'+j])).
 const wScore=i=>S.t.mark[i]!=null?S.t.mark[i]:wAuto(i);
 const mcScore=()=>MC.filter((_,i)=>S.t.mc['m'+i]===QMAP['m'+i].a).length;
 const testScore=()=>Math.round((mcScore()*.25+WR.reduce((s,_,i)=>s+wScore(i),0))*100)/100;
-function renderTRes(){const b=$('#tres');if(!S.t.sub){b.innerHTML='';return}const sc=testScore(),c=sc>=9?'Quá đỉnh! Số 1 luôn 🥇':sc>=7?'Tốt lắm! Cẩn thận hơn chút là 9+ 💪':sc>=5?'Ổn rồi – ôn lại phần sai nha 📚':'Huhuhu… ôn lại từng topic nha 🫶';b.innerHTML=`<div class="res" style="margin-top:1rem"><div style="font-weight:900">Kết quả của ${esc(S.cur||'An Tường')}</div><div class="big">${sc} / 10</div><div style="font-weight:800">Trắc nghiệm ${mcScore()}/20 (${mcScore()*.25}đ) · Tự luận ${WR.reduce((s,_,i)=>s+wScore(i),0)}/5đ</div><div style="font-weight:900;font-size:1.2rem">${c}</div><button class="btn w" id="tredo" style="margin-top:.6rem">↺ Cho làm lại bài test</button></div>`;$('#tredo').onclick=()=>ask('<h2>Xóa bài làm & làm lại test?</h2>','Làm lại','Thôi',()=>{S.t={mc:{},w:{},sub:false,mark:{},end:0};save();$$('.win').forEach(x=>x.value='');$$('#sec-test .ex').forEach(x=>x.hidden=true);paintTest();tick()})}
+function renderTRes(){const b=$('#tres');if(!S.t.sub){b.innerHTML='';return}const sc=testScore(),c=sc>=9?'Quá đỉnh! Số 1 luôn 🥇':sc>=7?'Tốt lắm! Cẩn thận hơn chút là 9+ 💪':sc>=5?'Ổn rồi – ôn lại phần sai nha 📚':'Huhuhu… ôn lại từng topic nha 🫶';b.innerHTML=`<div class="res" style="margin-top:1rem"><div style="font-weight:900">Kết quả của ${esc(S.cur||'Cục Dàng')}</div><div class="big">${sc} / 10</div><div style="font-weight:800">Trắc nghiệm ${mcScore()}/20 (${mcScore()*.25}đ) · Tự luận ${WR.reduce((s,_,i)=>s+wScore(i),0)}/5đ</div><div style="font-weight:900;font-size:1.2rem">${c}</div><button class="btn w" id="tredo" style="margin-top:.6rem">↺ Cho làm lại bài test</button></div>`;$('#tredo').onclick=()=>ask('<h2>Xóa bài làm & làm lại test?</h2>','Làm lại','Thôi',()=>{S.t={mc:{},w:{},sub:false,mark:{},end:0};save();$$('.win').forEach(x=>x.value='');$$('#sec-test .ex').forEach(x=>x.hidden=true);paintTest();tick()})}
 function submit(){if(S.t.sub)return;const un=MC.filter((_,i)=>S.t.mc['m'+i]==null).length,ue=Object.keys(WR.flatMap((w,i)=>w.parts.map((p,j)=>i+'_'+j)).reduce((o,k)=>(String(S.t.w[k]||'').trim()?o:(o[k]=1,o)),{})).length;
  openModal(`<h2>🛑 Khoan đã ${esc(S.cur||'')}!</h2><p style="font-weight:800">Còn <b style="color:var(--rd)">${un}</b> câu trắc nghiệm và <b style="color:var(--rd)">${ue}</b> ô tự luận chưa làm.</p><div class="chk"><label><input type="checkbox" class="cc"> Em đã đọc lại HCF / LCM, NOT, at least…</label><label><input type="checkbox" class="cc"> Em đã check đơn vị (cm/m, %, tháng→năm, ₫)</label><label><input type="checkbox" class="cc"> Em đã check dấu ≤ &lt; và đổi chiều khi chia số âm</label></div><div class="mbtns"><button class="btn w" data-close>Để em xem lại</button><button class="btn g" id="dosub" disabled>📤 Nộp luôn</button></div>`);
  $$('.cc').forEach(c=>c.onchange=()=>{$('#dosub').disabled=!$$('.cc').every(x=>x.checked);SND.click()});$('#dosub').onclick=()=>{closeModal();S.t.sub=true;save();paintTest();SND.win();confetti();window.scrollTo({top:$('#tres').offsetTop-120,behavior:'smooth'})}}
@@ -676,7 +676,7 @@ function renderPen(){const L=SP.filter(([w])=>(S.miss[w]||0)>2);$('#penbox').inn
 
 /* ---------- results ---------- */
 function renderResult(){const rows=VOC.map((t,ti)=>{const ids=PR[ti].map((q,qi)=>`p${ti}_${qi}`),ok=ids.filter(id=>S.p[id]&&S.p[id].ok).length;return[t.t,ok,ids.length]});const tot=rows.reduce((s,r)=>s+r[1],0);const pen=SP.filter(([w])=>(S.miss[w]||0)>2).map(([w])=>w);
- $('#sec-result').innerHTML=`<div class="hero" style="--hc:#ff7a1a"><div><span class="tnum">Báo cáo buổi học</span><h2>${esc(S.cur||'An Tường')} · ⭐ ${S.score}</h2><div class="vi">Practice ${tot}/48 đúng lần 1 · Final test ${S.t.sub?testScore()+'/10':'chưa nộp'}</div></div><div class="pic"><div style="font-size:4rem">${tot>=40?'🏆':tot>=28?'🥈':'📚'}</div></div></div>
+ $('#sec-result').innerHTML=`<div class="hero" style="--hc:#ff7a1a"><div><span class="tnum">Báo cáo buổi học</span><h2>${esc(S.cur||'Cục Dàng')} · ⭐ ${S.score}</h2><div class="vi">Practice ${tot}/48 đúng lần 1 · Final test ${S.t.sub?testScore()+'/10':'chưa nộp'}</div></div><div class="pic"><div style="font-size:4rem">${tot>=40?'🏆':tot>=28?'🥈':'📚'}</div></div></div>
  <h3 class="st">📈 Practice theo topic (đúng ngay lần 1)</h3><div class="card bars">${rows.map(([t,ok,n])=>`<div class="r"><span>${t}</span><div class="tr"><i style="width:${ok/n*100}%;background:${ok/n>=.8?'var(--gr)':ok/n>=.5?'var(--or)':'var(--rd)'}"></i></div><span class="n">${ok}/${n}</span></div>`).join('')}</div>
  <h3 class="st">🎮 Game & ✍️ Spelling</h3><div class="card"><ul><li>Label it: ${S.g.lab||0} ⭐ · HCF/LCM: ${S.g.hl||0} ⭐ · Prime hunter kỷ lục: ${S.g.primeBest||0}/17 · Vocab match kỷ lục: ${S.g.matchBest?S.g.matchBest+'s':'—'}</li><li>Spelling đúng lần 1: ${Object.values(S.spOk).filter(Boolean).length}/${SP.length} (${S.g.spell||0} ⭐)</li><li>Điểm GV cộng thêm: ${S.g.bonus||0}</li><li>Chép phạt 20 lần: <b style="color:var(--rd)">${pen.length?pen.join(', '):'không có 🎉'}</b></li></ul></div>
  <h3 class="st">🔎 Topic cần ôn lại</h3><div class="card">${rows.filter(r=>r[1]/r[2]<.67).map(r=>`<span class="chip" style="background:#ffd6d6">${r[0]}</span>`).join(' ')||'Không có – quá đỉnh! 🥇'}</div>`}
@@ -708,6 +708,10 @@ document.addEventListener('change',e=>{if(e.target.id==='slowT'){S.slow=e.target
 setFs(S.fs);setCur(S.cur||S.names[0]||'');$('#score').textContent=S.score;
 $$('.q[data-id^="p"]').forEach(el=>{paintP(el);if(S.p[el.dataset.id]&&S.p[el.dataset.id].done)el.querySelector('.ex').hidden=false});
 updProg();paintTest();tick();show(location.hash.slice(1)||'home');
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail,K=d.mode==='group'?'Cả lớp':d.name,L=d.mode==='group'&&d.roster.length?d.roster.slice():[d.name];try{S.names=L;S.absent=[];setCur(L[0])}catch(x){console.warn('cầu nối',x)}});
+/* ===== hết cầu nối ===== */
 }
 </script>
 <script src="../pu-kit.js" data-id="BbQjqVZDEgwNUyQEqa5CN7"></script>

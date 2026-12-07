@@ -324,7 +324,7 @@ const PARTS=[
 {id:'MG',label:'⚙️ Quản lý',qs:[],type:'manage'}
 ];
 
-const ROSTER0=["Nguyễn Hoàng Long","Phó Kim Ngân","Nguyễn Thị Thanh Hà","Phạm Quỳnh Anh","Trần Quân Bảo","Yến Thanh","Minh Thảo","Nguyễn Minh Trí","Nguyễn Phúc Vinh","Lê Ngọc Vân","Nguyễn Ng Mai Phương","Ngô Gia Bảo","Ngô Gia Kiệt","Yến Linh","Hồng Nguyên","Tiến Dũng","Phương Nhi","Thảo Trang"];
+const ROSTER0=(function(){try{var r=JSON.parse(localStorage.getItem('pu-roster')||'[]');if(r&&r.length)return r.slice()}catch(e){}return ['Cục Dàng']})();
 let SOLO=(window.PU_CONFIG&&PU_CONFIG.defaultName)||"Cục Dàng";
 const FEEDBACK_OK=["Dữ vậy chòi! 🔥","Số một luôn! 🏆","Quá là vuýp! 💪","Dữ z shaoooo! 🎉","Xuất sắc quá trời! ⭐","Đỉnh của chóp! 🏔️","Giỏi ghê luôn á! 👏","Ê pro vậy ta! 😎","Chất lượng cao nha! 💎","Slay quá đi! 💅","Chuẩn không cần chỉnh! ✨","Nổi bần bật luôn! 🌟","Trùm cuối đây rồi! 👑","Xinh đẹp lại giỏi! 🌸"];
 const FEEDBACK_BAD=["Ê ê ê! 😬","Rồi xong :))) 😅","Huhuhu… 😢","Nào nào nào! 🤔","Ối dồi ôi! 🙈","Trật rồi nè! 💔","Gần đúng rồi mà! 😩","Tiếc quá đi á! 😤","Thôi xong phim! 🎬","Coi lại nha bạn ơi! 📖","Xịt rồi nè! 💨","Ủa sao vậy ta! 🫠","Hổng phải nha! 🙅","Lần sau cố lên! 💪"];

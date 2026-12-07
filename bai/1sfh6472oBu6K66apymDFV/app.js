@@ -233,7 +233,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#ov').classList.
 
 /* ================= ĐIỂM & DANH SÁCH LỚP ================= */
 function rBoard(){const list=S.cls.map(n=>({n,p:S.pts[n]||0,c:S.calls[n]||0})).sort((x,y)=>y.p-x.p||x.n.localeCompare(y.n,'vi'));const top=list.length&&list[0].p>0?list[0].p:-1;
-  return `<div class="card sech"><span class="tg">🏆</span><h1>Điểm & danh sách lớp 7 Anh 2</h1><span class="sc">${present().length}/${S.cls.length} bạn có mặt</span>
+  return `<div class="card sech"><span class="tg">🏆</span><h1>Điểm & danh sách lớp</h1><span class="sc">${present().length}/${S.cls.length} bạn có mặt</span>
 <p class="ins">Check đúng tự cộng +1 cho bạn đang được gọi. Bấm tên để gọi thẳng bạn đó · 🙅 đánh dấu vắng (không bị random) · 🗑 xóa khỏi lớp.</p>
 <div class="addrow" style="flex-basis:100%;margin:0"><input class="inp" id="newName" placeholder="Tên học sinh mới…" style="width:16rem"><button class="btn pri gr" data-pt="add">➕ Thêm HS</button><span style="flex:1"></span><button class="btn" data-pt="allpresent">✅ Cả lớp có mặt</button><button class="btn" data-pt="clear">↺ Xóa điểm</button><button class="btn" data-pt="default">↺ DS gốc</button></div></div>
 <div class="board">${list.map((x,i)=>`<div class="card st${x.p===top?' top1':''}${S.absent[x.n]?' ab':''}${x.n===S.cur?' cur':''}"><span class="rk">${x.p===top?'👑':i+1}</span>

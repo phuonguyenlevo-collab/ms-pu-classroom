@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simple Interest – An Tường</title>
+<title>Simple Interest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800;900&display=swap">
 <style>
@@ -508,7 +508,7 @@ function setZ(v){Z=Math.max(100,Math.min(210,v));document.documentElement.style.
 $('#zm').onclick=()=>setZ(Z-10);$('#zp').onclick=()=>setZ(Z+10);setZ(Z);
 
 /* ---------- STUDENTS ---------- */
-let STU=LS.get('stu',[{n:'An Tường',p:0,c:0}]),ACT=LS.get('act',0);if(!STU.length)STU=[{n:'An Tường',p:0,c:0}];if(ACT>=STU.length)ACT=0;
+let STU=LS.get('stu',[{n:'Cục Dàng',p:0,c:0}]),ACT=LS.get('act',0);if(!STU.length)STU=[{n:'Cục Dàng',p:0,c:0}];if(ACT>=STU.length)ACT=0;
 function saveStu(){LS.set('stu',STU);LS.set('act',ACT)}
 function renderStu(){
  $('#stuList').innerHTML=STU.map((s,i)=>`<div class="stu ${i===ACT?'act':''}" data-i="${i}"><b></b><button data-d="-1" aria-label="trừ">−</button><span class="p">${s.p}</span><button data-d="1" aria-label="cộng">+</button></div>`).join('');
@@ -530,7 +530,7 @@ $('#spin').onclick=async()=>{
  const out=$('#spinOut');const t0=performance.now();let k=0;
  while(performance.now()-t0<2000){out.textContent=STU[k++%STU.length].n;SFX.tick();await wait(60+ (performance.now()-t0)/25)}
  out.textContent='🎯 '+STU[pick].n;STU[pick].c=(STU[pick].c||0)+1;ACT=pick;saveStu();renderStu();SFX.win()};
-$('#cls1').onclick=()=>{STU=[STU.find(s=>s.n==='An Tường')||{n:'An Tường',p:0,c:0}];ACT=0;saveStu();renderStu();SFX.pick()};
+$('#cls1').onclick=()=>{STU=[STU.find(s=>s.n==='An Tường')||{n:'Cục Dàng',p:0,c:0}];ACT=0;saveStu();renderStu();SFX.pick()};
 $('#cls2').onclick=()=>{$('#board').classList.add('on');$('#board details').open=true};
 renderStu();
 
@@ -872,6 +872,10 @@ $('#tC').addEventListener('input',e=>{if(e.target.matches('input[data-g]')&&subm
 $('#tReset').onclick=()=>{submitted=false;$$('#tA .opt').forEach(b=>{b.className='opt';b.disabled=false});$$('#tB input,#tC input,#tC textarea').forEach(i=>{i.value='';i.style.borderColor='';i.style.background=''});$$('.cm').forEach(c=>c.innerHTML='');$('#tRes').classList.remove('on');$('#testWrap').classList.remove('showKey','showVi')};
 
 go('home');
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail,K=d.mode==='group'?'Cả lớp':d.name,L=d.mode==='group'&&d.roster.length?d.roster.slice():[d.name];try{STU=L.map(n=>({n,p:0,c:0}));ACT=0;saveStu();renderStu();const c=document.getElementById('cls1');const cd=c&&c.closest('.card');if(cd)cd.style.display='none'}catch(x){console.warn('cầu nối',x)}});
+/* ===== hết cầu nối ===== */
 }
 </script>
 <script src="../pu-kit.js" data-id="M82gMd46tuQVgLeHXprFi5"></script>

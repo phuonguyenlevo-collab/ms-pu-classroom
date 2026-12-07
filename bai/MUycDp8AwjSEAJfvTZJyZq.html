@@ -135,7 +135,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
-const CLASS=['Nguyễn Hoàng Long','Phó Kim Ngân','Nguyễn Thị Thanh Hà','Phạm Quỳnh Anh','Trần Quân Bảo','Yến Thanh','Minh Thảo','Nguyễn Minh Trí','Nguyễn Phúc Vinh','Lê Ngọc Vân','Nguyễn Ng. Mai Phương','Ngô Gia Bảo','Ngô Gia Kiệt','Yến Linh','Hồng Nguyên','Tiến Dũng','Phương Nhi','Thảo Trang'];
+const CLASS=(function(){try{var r=JSON.parse(localStorage.getItem('pu-roster')||'[]');if(r&&r.length)return r.slice()}catch(e){}return ['Cục Dàng']})();
 // Part A — highlighted words only (source numbers kept for reference)
 const VOCAB=[['exhilarating','/ɪɡˈzɪləreɪtɪŋ/','adj','làm phấn khởi, làm vui vẻ'],['fauna','/ˈfɔːnə/','n','hệ động vật'],['flora','/ˈflɔːrə/','n','hệ thực vật'],['helpless','/ˈhelpləs/','adj','bất lực, không thể tự giúp mình'],['outskirt','/ˈaʊtskɜːt/','n','vùng ngoại ô'],['prehistoric','/ˌpriːhɪˈstɒrɪk/','adj','tiền sử'],['speciality','/ˌspeʃiˈæləti/','n','đặc sản, chuyên môn']];
 // Part B — word families: head given; [word, type, meaning] for students to recall
@@ -273,6 +273,10 @@ document.getElementById('btn-img').onclick=async()=>{
     statusEl.textContent='Đang nén ảnh…';await save(curFile()+'_PNG.zip',await zip.generateAsync({type:'blob'}));}
   catch(e){statusEl.textContent='Có lỗi khi tạo ảnh. Vui lòng thử lại.';}finally{busy(false);}
 };
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail,K=d.mode==='group'?'Cả lớp':d.name,L=d.mode==='group'&&d.roster.length?d.roster.slice():[d.name];try{CLASS.length=0;L.forEach(n=>CLASS.push(n));who.innerHTML=`<option value="">Bản trống (không tên)</option>`+CLASS.map((n,i)=>`<option value="${i}">${i+1}. ${n}</option>`).join('');try{setView(view)}catch(x){}}catch(x){console.warn('cầu nối',x)}});
+/* ===== hết cầu nối ===== */
 </script>
 
 <script src="../pu-kit.js" data-id="MUycDp8AwjSEAJfvTZJyZq"></script>

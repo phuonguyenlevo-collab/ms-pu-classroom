@@ -259,7 +259,7 @@ const QS = [
 ["My grandparents live in a small ___.","villager","village","Sau <b>a small</b> cần <b>danh từ chỉ nơi chốn</b> (sống <i>ở</i> làng) → village.",[["village","n","ngôi làng"],["villager","n","dân làng"]]]
 ];
 
-const DEFAULT_NAMES=["Quỳnh Anh","Minh Khoa","Bảo Ngọc","Linh Phương","Quốc Thịnh","Thiên Ân","Quang Anh","Thiệu Nghi","Thúy Vy","Cao Minh","Tiến Thịnh","Thảo Ngân","Đăng Quang"];
+const DEFAULT_NAMES=(function(){try{var r=JSON.parse(localStorage.getItem('pu-roster')||'[]');if(r&&r.length)return r.slice()}catch(e){}return ['Cục Dàng']})();
 const PRAISE=["Đỉnh nóc kịch trần bay phấp phới! 🔥","Slay quá trời slay luôn! 💅","Khét lẹt! Out trình cả lớp rồi 🧠","Xịn xò con bò! Word form là chuyện nhỏ 😎","Chuẩn không cần chỉnh, 10 điểm không có nhưng! 💯","Real không fake, cao thủ ẩn danh đây rồi 🌟","Ủa giỏi vậy ai chơi lại?! 🤯","Ngon như phở bò, +1 điểm nha! 🍜","Main character của tiết học là đây 👑","Bá cháy bọ chét! 🔥🔥"];
 const ROAST=["Toang rồi ông giáo ạ! 😵","Ét ô ét! Cứu với 🚨","Hơi non nha bạn ơi 🐣","Sai nhưng tự tin, respect! 🫡","Flop nhẹ thôi, câu sau gỡ nha 😅","Khum sao, làm lại cuộc đời! 🔄","Nhạt như canh không muối — tasteless luôn 🧂","Trật lất mà dễ thương nên tha 🥺","Ủa alo? Đáp án ở bên kia vũ trụ 🛸","Gà quá… à nhầm, gà QUAY mới đúng bài 🍗"];
 const $=id=>document.getElementById(id);
@@ -397,6 +397,10 @@ const cv=$('confetti'),cx=cv.getContext('2d');let parts=[],running=false;
 function rs(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',rs);rs();
 function burst(n){const c=['#F28C38','#6B43D6','#1E9E57','#FFC93C','#FF7EB6','#22A495'];for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.6,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*7+4,c:pick(c),a:Math.random()*6,l:120+Math.random()*60});if(!running){running=true;loop()}}
 function loop(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.15;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});parts=parts.filter(p=>p.l>0&&p.y<innerHeight+20);if(parts.length)requestAnimationFrame(loop);else{running=false;cx.clearRect(0,0,cv.width,cv.height)}}
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail,K=d.mode==='group'?'Cả lớp':d.name,L=d.mode==='group'&&d.roster.length?d.roster.slice():[d.name];try{const t=document.getElementById('names');t.value=L.join('\n');t.dispatchEvent(new Event('input',{bubbles:true}));try{buildN()}catch(x){}}catch(x){console.warn('cầu nối',x)}});
+/* ===== hết cầu nối ===== */
 </script>
 <script src="../pu-kit.js" data-id="DTZMFMM9ar47pa9AAWW28q"></script>
 </body>

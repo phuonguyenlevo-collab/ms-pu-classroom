@@ -1,5 +1,5 @@
 /* ===== GS8 – Cuối kì 1 – Test 03 · dữ liệu (8 Anh 2) ===== */
-const TEST={no:"03",cls:"8 Anh 2",grade:"8",min:60,db:"g8t3",key:"pu-g8a2-gs8-chk1-t3"};
+const TEST={no:"03",cls:"Lớp 8",grade:"8",min:60,db:"g8t3",key:"pu-g8a2-gs8-chk1-t3"};
 const CLASS_DEFAULT=(window.PU_MODE==='group'&&window.PU_ROSTER)?window.PU_ROSTER.slice():[];
 const SOLO_NAME=(window.PU_MODE==='solo'&&window.PU_STUDENT)?window.PU_STUDENT:((window.PU_CONFIG&&window.PU_CONFIG.defaultName)||'Cục Dàng');
 

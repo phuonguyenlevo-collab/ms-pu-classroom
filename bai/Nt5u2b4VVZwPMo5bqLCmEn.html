@@ -159,7 +159,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <div class="top">
   <div class="brand">
     <div class="logo">5</div>
-    <div><small>Global Success 9 · Unit 5 · Lớp 9 Anh 5</small><h1>Our <i>Experiences</i> · Vocab Challenge</h1></div>
+    <div><small>Global Success 9 · Unit 5 · Lớp 9</small><h1>Our <i>Experiences</i> · Vocab Challenge</h1></div>
   </div>
   <div class="ctrls">
     <label class="ctrl">Câu hỏi
@@ -199,7 +199,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <div class="foot">Giáo viên Phương Uyên · Tiếng Anh 9 · Global Success Unit 5</div>
 
 <script>
-const CLASS=['Nguyễn Hoàng Long','Phó Kim Ngân','Nguyễn Thị Thanh Hà','Phạm Quỳnh Anh','Trần Quân Bảo','Yến Thanh','Minh Thảo','Nguyễn Minh Trí','Nguyễn Phúc Vinh','Lê Ngọc Vân','Nguyễn Ng. Mai Phương','Ngô Gia Bảo','Ngô Gia Kiệt','Yến Linh','Hồng Nguyên','Tiến Dũng','Phương Nhi','Thảo Trang'];
+const CLASS=(function(){try{var r=JSON.parse(localStorage.getItem('pu-roster')||'[]');if(r&&r.length)return r.slice()}catch(e){}return ['Cục Dàng']})();
 const VOCAB=[['exhilarating','/ɪɡˈzɪləreɪtɪŋ/','adj','làm phấn khởi, làm vui vẻ'],['fauna','/ˈfɔːnə/','n','hệ động vật'],['flora','/ˈflɔːrə/','n','hệ thực vật'],['helpless','/ˈhelpləs/','adj','bất lực, không thể tự giúp mình'],['outskirt','/ˈaʊtskɜːt/','n','vùng ngoại ô'],['prehistoric','/ˌpriːhɪˈstɒrɪk/','adj','tiền sử'],['speciality','/ˌspeʃiˈæləti/','n','đặc sản, chuyên môn']];
 const FAM=[
  ['forget','v','quên',[['forgetfulness','n','tính hay quên, sự lãng quên'],['unforgettable','adj','không thể quên, đáng nhớ'],['forgotten','adj','bị lãng quên'],['unforgettably','adv','một cách không thể quên']]],
@@ -477,6 +477,10 @@ document.addEventListener('keydown',e=>{
   }
 });
 showIdle();renderList();
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail,K=d.mode==='group'?'Cả lớp':d.name,L=d.mode==='group'&&d.roster.length?d.roster.slice():[d.name];try{CLASS.length=0;L.forEach(n=>CLASS.push(n));CLASS.forEach(n=>{if(!S.scores[n])S.scores[n]={pts:0,ok:0,bad:0,calls:0}});S.sBag=[];S.absent=S.absent.filter(n=>CLASS.includes(n));save();renderList()}catch(x){console.warn('cầu nối',x)}});
+/* ===== hết cầu nối ===== */
 </script>
 <script src="../pu-kit.js" data-id="Nt5u2b4VVZwPMo5bqLCmEn"></script>
 </body>

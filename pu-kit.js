@@ -140,6 +140,21 @@ function noelDeco(){
   P.snow=v=>{on=v==null?!on:v;LS.set('pu-snow-lesson',on);return on};P.snowOn=()=>on;
 }
 
+
+/* ---------- bỏ tên HS cũ: thay bằng tên HS đang học (hoặc "các em" khi lớp đông) ---------- */
+const OLDN=['Phạm Quỳnh Anh','Mỹ Hương & Gia Hân','Gia Hân & Mỹ Hương','Mỹ Hương và Gia Hân','Quỳnh Anh','Minh Quân','An Tường','Mỹ Hương','Gia Hân','Kỳ Phương','Minh Khôi'];
+function nameSwap(){ if(document.documentElement.dataset.noswap)return;
+  const keep=[P.name,...P.roster].filter(Boolean);
+  const list=OLDN.filter(n=>!keep.some(k=>k.includes(n)||n.includes(k)));if(!list.length)return;
+  const to=P.mode==='group'?'các em':P.name;
+  const rx=new RegExp(list.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+  const skip=el=>!el||el.closest('.pu,script,style,textarea,input,select,[contenteditable]');
+  const fixT=t=>{if(rx.test(t.data)&&!skip(t.parentElement)){rx.lastIndex=0;t.data=t.data.replace(rx,to)}rx.lastIndex=0};
+  const fix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const a=[];while(n=w.nextNode())a.push(n);a.forEach(fixT)};
+  fix(document.body);document.title=document.title.replace(rx,to);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fixT(m.target);else m.addedNodes.forEach(n=>{if(n.nodeType===3)fixT(n);else if(n.nodeType===1&&!n.closest('.pu'))fix(n)})}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+
 /* ---------- cổng vào bài: Lớp đông / Lớp 1 học sinh ---------- */
 const rosterKey=()=>'pu-roster';
 const SS={get(k,d){try{const v=sessionStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -301,6 +316,7 @@ async function boot(){
   if(!window.PU_LESSONS)await loadScript(ROOT+'lessons.js');
   mount();noelDeco();await gate();
   post(row('Vào bài'));
+  try{nameSwap()}catch(e){}
   try{document.dispatchEvent(new CustomEvent('pu:ready',{detail:{mode:P.mode,name:P.name,roster:P.roster.slice()}}))}catch(e){}
   for(const s of LOAD)await loadScript(new URL(s,location.href).href);
   dock();

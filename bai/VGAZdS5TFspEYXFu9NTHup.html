@@ -368,6 +368,10 @@ $('zoom').value=z;zoom(z);
 document.addEventListener('click',e=>{const w=e.target.closest('.v');if(w)openWord(w.dataset.w)});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('v')){e.preventDefault();openWord(e.target.dataset.w)}});
 $('say').onclick=()=>say(word,.9);$('slow').onclick=()=>say(word,.55);$('close').onclick=()=>$('pop').hidden=true;
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail,K=d.mode==='group'?'Cả lớp':d.name,L=d.mode==='group'&&d.roster.length?d.roster.slice():[d.name];try{const s=document.getElementById('stu');s.innerHTML='<option value="">— Chọn tên —</option>';const o=document.createElement('option');o.value=o.textContent=K;s.append(o);s.value=K;const g=document.getElementById('go');g.disabled=false;g.click();const w=document.getElementById('swap');if(w)w.style.display='none'}catch(x){console.warn('cầu nối',x)}});
+/* ===== hết cầu nối ===== */
 </script>
 <script src="../pu-kit.js" data-id="VGAZdS5TFspEYXFu9NTHup"></script>
 </body>

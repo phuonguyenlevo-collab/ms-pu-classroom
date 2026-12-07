@@ -531,6 +531,10 @@ $("#resetBtn").onclick=()=>ask("Làm lại bài?","Xoá toàn bộ câu trả l�
 $("#keyBtn").onclick=()=>{showKey=!showKey;paint();};
 
 render(); paint(); showResult();
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail,K=d.mode==='group'?'Cả lớp':d.name,L=d.mode==='group'&&d.roster.length?d.roster.slice():[d.name];try{store.students=[K];store.cur=K;save();try{paint()}catch(x){}try{showResult()}catch(x){}}catch(x){console.warn('cầu nối',x)}});
+/* ===== hết cầu nối ===== */
 </script>
 <script src="../pu-kit.js" data-id="BfCg35fBmoDjkXyd1fNB2t"></script>
 </body>

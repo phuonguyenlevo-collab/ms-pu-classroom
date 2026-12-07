@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html data-noswap="1"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Word Form Kitchen · GS7 Unit 5</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,7 +115,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
-const CAST=['Quỳnh Anh','Minh Khoa','Bảo Ngọc','Linh Phương','Quốc Thịnh','Thiên Ân','Hiểu Đông','Quang Anh','Thiệu Nghi','Thúy Vy','Cao Minh','Tiến Thịnh','Thảo Ngân','Đăng Quang'];
+const CAST0=['Quỳnh Anh','Minh Khoa','Bảo Ngọc','Linh Phương','Quốc Thịnh','Thiên Ân','Hiểu Đông','Quang Anh','Thiệu Nghi','Thúy Vy','Cao Minh','Tiến Thịnh','Thảo Ngân','Đăng Quang'];const CAST=(function(){try{var r=JSON.parse(localStorage.getItem('pu-roster')||'[]');if(r&&r.length)return r.slice()}catch(e){}return ['Nam','Lan','Minh','Hoa','Tú','Mai','Bình','An','Linh','Huy','Vy','Khoa','Ngọc','Đức']})();const NM=a=>{const i=CAST0.indexOf(a);return i<0||!CAST.length?a:CAST[i%CAST.length]};
 // [sentence with ___ for the blank and {Name} for a student, word in brackets, answer, word type, Vietnamese note]
 const Q=[
  ['“My parents ___ me to cook dinner by myself,” says {Quỳnh Anh}.','allowance','allow','v','Sau chủ ngữ “My parents”, trước tân ngữ “me” → cần động từ: allow sb to V.'],
@@ -186,7 +186,7 @@ const heroArt=`<svg viewBox="0 0 210 150" fill="none" stroke="#111" stroke-width
 </svg>`;
 
 const B=(html,kn=false)=>({html,kn});
-const fill=(s,ans)=>s.replace(/\{([^}]+)\}(’s)?/g,(m,a,b)=>`<span class="nm">${a}${b||''}</span>`).replace('___',ans?`<b style="text-decoration:underline;text-underline-offset:3px">${ans}</b>`:'<span class="bl"></span>');
+const fill=(s,ans)=>s.replace(/\{([^}]+)\}(’s)?/g,(m,a,b)=>`<span class="nm">${NM(a)}${b||''}</span>`).replace('___',ans?`<b style="text-decoration:underline;text-underline-offset:3px">${ans}</b>`:'<span class="bl"></span>');
 function heroBlocks(key){
   const b=[];
   b.push(B(`<div class="hero"><div class="ttl"><div class="eb">Global Success 7 · Unit 5 · Food and Drink</div><h1>Word Form <em>Kitchen</em></h1><p>${key?'Answer key — đáp án, loại từ và giải thích ngắn cho cả 50 câu.':'Hôm nay cả lớp vào bếp! Tìm tên mình trong các câu, đổi từ trong ngoặc sang dạng đúng và điền vào chỗ trống.'}</p></div>${heroArt}</div>`));
@@ -292,6 +292,10 @@ document.getElementById('btn-img').onclick=async()=>{
     statusEl.textContent='Đang nén ảnh…';await save(names[view]+'_PNG.zip',await zip.generateAsync({type:'blob'}));}
   catch(e){statusEl.textContent='Có lỗi khi tạo ảnh. Vui lòng thử lại.';}finally{busy(false);}
 };
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail,K=d.mode==='group'?'Cả lớp':d.name,L=d.mode==='group'&&d.roster.length?d.roster.slice():[d.name];try{if(d.mode==='group'&&d.roster.length){CAST.length=0;d.roster.forEach(n=>CAST.push(n));try{build()}catch(x){}try{setView(view)}catch(x){}}}catch(x){console.warn('cầu nối',x)}});
+/* ===== hết cầu nối ===== */
 </script>
 
 <script src="../pu-kit.js" data-id="NRKFcofCBmvfHfZFQ1R8Gx"></script>

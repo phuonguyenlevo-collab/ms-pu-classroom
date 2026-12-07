@@ -241,7 +241,7 @@ const RIGHT=['dữ vậy chòi','số một luôn','quá là vuýp','dữ z shao
 const WRONG=['ê ê ê','rồi xong :)))','huhuhu','nào nào nào'];
 const ROSTER=['Nguyễn Mỹ Phụng','Trương Thiên Di','Hoàng Nguyên','Hoàng Kim','Kiến Huy','Đỗ Phương Nhi','Khánh Ngọc','Hải My','Hai Chi','Trâm Anh','Thu Thảo','Khả Lam','Gia Bảo','Trường Huy','Đăng Khoa'];
 const KEY='g8_et1_review_2026';
-let S={zoom:1.3,rate:.9,cls:'8 Anh 3',classes:{'8 Anh 3':ROSTER.slice()},pts:{},calls:{},bag:{},ans:{},res:{},sec:'home',vf:'all',vshow:{},last:'',plan:{},chk:{}};
+let S={zoom:1.3,rate:.9,cls:'Cả lớp',classes:{'Cả lớp':ROSTER.slice()},pts:{},calls:{},bag:{},ans:{},res:{},sec:'home',vf:'all',vshow:{},last:'',plan:{},chk:{}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)Object.assign(S,o)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 

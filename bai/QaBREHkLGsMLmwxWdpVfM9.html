@@ -285,7 +285,7 @@ input[type=text],select{width:100%;border:2px solid #F1DCC4;border-radius:14px;p
 
 <script>
 /* ================== DỮ LIỆU ================== */
-const DEFAULT_NAMES = ["Quỳnh Anh","Minh Khoa","Bảo Ngọc","Linh Phương","Quốc Thịnh","Thiên Ân","Hiếu Đông","Quang Anh","Thiệu Nghi","Thúy Vy","Cao Minh","Tiến Thịnh","Thảo Ngân","Đăng Quang"];
+const DEFAULT_NAMES = (function(){try{var r=JSON.parse(localStorage.getItem('pu-roster')||'[]');if(r&&r.length)return r.slice()}catch(e){}return ['Cục Dàng']})();
 
 const B = '<span class="blank"></span>';
 // t: G = Grammar, V = Vocabulary, W = Word form

@@ -851,6 +851,10 @@ function begin(name){
   window.scrollTo(0,0);
   if(restored||pos){setTimeout(()=>window.scrollTo(0,pos),60);toast("💾 Đã mở lại bài làm dở của "+name);}
 }
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail,K=d.mode==='group'?'Cả lớp':d.name,L=d.mode==='group'&&d.roster.length?d.roster.slice():[d.name];try{LESSON.students=[K];renderStart();const b=document.querySelector('#stubtns button');if(b)b.click()}catch(x){console.warn('cầu nối',x)}});
+/* ===== hết cầu nối ===== */
 })();
 
 </script>

@@ -689,6 +689,10 @@ document.getElementById('resetFinal').onclick=()=>{['fA','fB','fC','fD'].forEach
   document.getElementById('final-test').scrollIntoView()};
 
 openModal();renderAll();
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail,K=d.mode==='group'?'Cả lớp':d.name,L=d.mode==='group'&&d.roster.length?d.roster.slice():[d.name];try{const bs=[...document.querySelectorAll('.stu button')];bs.slice(1).forEach(b=>b.remove());const b=bs[0];if(b){b.dataset.name=K;b.querySelector('.nm').textContent=K;const l=b.querySelector('.ls');if(l)l.dataset.last=K;b.click()}}catch(x){console.warn('cầu nối',x)}});
+/* ===== hết cầu nối ===== */
 </script>
 <script src="../pu-kit.js" data-id="QYVvTJDHKeisPLV9CfBRzP"></script>
 </body>
