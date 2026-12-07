@@ -551,6 +551,17 @@ window.PU_LESSONS=[
 "path": "bai/3HfNPT6k54byxh2ZME7xxn/"
 },
 {
+"id": "97NaQ2gRHXd6vJH1cdRC9V",
+"g": 9,
+"mon": "English",
+"loai": "Kiểm tra",
+"ten": "Test 04 Cuối kì 1",
+"mota": "Đề luyện số 4",
+"an": false,
+"tt": 50.2,
+"path": "bai/97NaQ2gRHXd6vJH1cdRC9V/"
+},
+{
 "id": "X6rcWuahJAKjjB61EhmHVq",
 "g": 9,
 "mon": "English",
