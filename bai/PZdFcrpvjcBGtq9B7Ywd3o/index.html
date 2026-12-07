@@ -333,7 +333,7 @@ textarea.inp{width:100%;min-height:62px;resize:vertical}
   <h2>👋 Chào cô Uyên! Hôm nay dạy lớp nào?</h2>
   <p class="note" style="margin:0">Chọn lớp trước khi dạy – điểm và lượt gọi tên được lưu riêng cho từng lớp trên máy này.</p>
   <div class="cls">
-    <button class="clsb" data-c="solo"><div class="big">👩‍🎓</div><b>Lớp 1 học sinh</b><span>Học sinh: <b style="display:inline;font-size:15px">Quỳnh Anh</b> · mọi câu hỏi gọi thẳng tên em</span></button>
+    <button class="clsb" data-c="solo"><div class="big">👩‍🎓</div><b>Lớp 1 học sinh</b><span>Mọi câu hỏi gọi thẳng tên em</span></button>
     <button class="clsb" data-c="group"><div class="big">👥</div><b>Lớp đông</b><span id="grpInfo">18 học sinh · dùng 🎲 random gọi tên</span></button>
   </div>
   <details><summary style="cursor:pointer;font-weight:700;color:var(--deep)">✏️ Sửa danh sách lớp đông</summary>
@@ -356,7 +356,7 @@ textarea.inp{width:100%;min-height:62px;resize:vertical}
 <script src="grammar.js"></script>
 <script>
 const ROSTER0=["Nguyễn Hoàng Long","Phó Kim Ngân","Nguyễn Thị Thanh Hà","Phạm Quỳnh Anh","Trần Quân Bảo","Yến Thanh","Minh Thảo","Nguyễn Minh Trí","Nguyễn Phúc Vinh","Lê Ngọc Vân","Nguyễn Ng Mai Phương","Ngô Gia Bảo","Ngô Gia Kiệt","Yến Linh","Hồng Nguyên","Tiến Dũng","Phương Nhi","Thảo Trang"];
-const SOLO="Quỳnh Anh";
+let SOLO=(window.PU_CONFIG&&PU_CONFIG.defaultName)||"Cục Dàng";
 let D=null,V={},WF={},EXS=[];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -365,8 +365,8 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 let roster=store.get('u6_roster',ROSTER0);
 let MODE=store.get('u6_mode',null);
 let S=null; // per-class state
-function loadS(){S=store.get('u6_state_'+MODE,null)||{ans:{},chk:{},pts:{},calls:{},called:[],cur:null,wf:{},combo:0};S.ans=S.ans||{};S.chk=S.chk||{};S.pts=S.pts||{};S.calls=S.calls||{};S.called=S.called||[];}
-function save(){store.set('u6_state_'+MODE,S)}
+function loadS(){S=store.get('u6_state_'+MODE+(MODE==='solo'?'_'+SOLO:''),null)||{ans:{},chk:{},pts:{},calls:{},called:[],cur:null,wf:{},combo:0};S.ans=S.ans||{};S.chk=S.chk||{};S.pts=S.pts||{};S.calls=S.calls||{};S.called=S.called||[];}
+function save(){store.set('u6_state_'+MODE+(MODE==='solo'?'_'+SOLO:''),S)}
 const names=()=>MODE==='solo'?[SOLO]:roster;
 const curName=()=>MODE==='solo'?SOLO:(S.cur||null);
 
@@ -381,7 +381,7 @@ const spk=(t,c)=>`<button class="spk${c?' s':''}" data-say="${esc(t)}" title="Ng
 /* ---------------- sfx / toast ---------------- */
 let AC=null;
 function tone(f,t0,d,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,AC.currentTime+t0);g.gain.setValueAtTime(0,AC.currentTime+t0);g.gain.linearRampToValueAtTime(vol,AC.currentTime+t0+.02);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t0+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d+.05);return o}
-function sfx(k){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+function sfx(k){if(window.PU&&PU.sfx&&(k==='ok'||k==='bad')){PU.sfx(k==='ok'?'ok':'no');return}try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
   if(k==='ok'){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.35,'triangle',.25));tone(1568,.36,.4,'sine',.12)}
   else if(k==='bad'){const o=tone(220,0,.28,'sawtooth',.16);o.frequency.linearRampToValueAtTime(140,AC.currentTime+.28);const o2=tone(180,.3,.4,'sawtooth',.16);o2.frequency.linearRampToValueAtTime(100,AC.currentTime+.7)}
   else if(k==='tick'){tone(880,0,.05,'square',.06)}
@@ -422,11 +422,11 @@ function pop(k,el){const e=V[k];if(!e)return;const p=$('#pop');
 
 /* ---------------- class mode ---------------- */
 function openStart(){$('#rosterTa').value=roster.join('\n');$('#grpInfo').textContent=`${roster.length} học sinh · dùng 🎲 random gọi tên`;$('#ovStart').classList.remove('hidden')}
-function setMode(m){MODE=m;store.set('u6_mode',m);loadS();$('#ovStart').classList.add('hidden');$('#clsName').textContent=m==='solo'?'Lớp 1 HS – Quỳnh Anh':`Lớp đông – ${roster.length} HS`;$('#callBtn').textContent=m==='solo'?'🙋 Quỳnh Anh':'🎲 Gọi tên';updWho();if(D)renderAll()}
+function setMode(m){MODE=m;store.set('u6_mode',m);loadS();$('#ovStart').classList.add('hidden');$('#clsName').textContent=m==='solo'?'Lớp 1 HS – '+SOLO:`Lớp đông – ${roster.length} HS`;$('#callBtn').textContent=m==='solo'?'🙋 '+SOLO:'🎲 Gọi tên';updWho();if(D)renderAll()}
 function updWho(){const w=$('#who');const n=curName();if(n){w.classList.remove('empty');w.innerHTML=`🙋 ${esc(n)} <span style="color:var(--mute);font-weight:600">· ${S.pts[n]||0}đ</span>`}else{w.classList.add('empty');w.textContent='🙋 Chưa gọi ai'}}
 let spinT=null;
 function openCall(){
-  if(MODE==='solo'){S.calls[SOLO]=(S.calls[SOLO]||0)+1;save();sfx('pop');toast('info','Quỳnh Anh ơi!','Đến lượt em trả lời nè 😄','🙋');return}
+  if(MODE==='solo'){S.calls[SOLO]=(S.calls[SOLO]||0)+1;save();sfx('pop');toast('info',SOLO+' ơi!','Đến lượt em trả lời nè 😄','🙋');return}
   $('#ovCall').classList.remove('hidden');spin()}
 function spin(){
   const noRep=$('#noRepeat').checked;let pool=roster.filter(n=>!noRep||!S.called.includes(n));
@@ -644,7 +644,7 @@ function wcount(){const t=$('#wrTa');if(!t)return;const n=(t.value.trim().match(
 /* board */
 function renderBoard(){const v=$('#v-board');const ns=names();const mx=Math.max(0,...ns.map(n=>S.pts[n]||0));
   const done=Object.keys(S.chk).length,ok=Object.values(S.chk).filter(c=>c.ok).length;
-  v.innerHTML=`<div class="part"><div class="ph"><div class="tx"><h2>🏆 Bảng điểm – ${MODE==='solo'?'Lớp Quỳnh Anh':'Lớp đông'}</h2><p>Mỗi câu đúng khi đang được gọi tên = +1 điểm. Cô có thể chỉnh tay bằng nút + / −. Bấm vào tên để chọn bạn đó trả lời.</p></div>
+  v.innerHTML=`<div class="part"><div class="ph"><div class="tx"><h2>🏆 Bảng điểm – ${MODE==='solo'?'Lớp '+SOLO:'Lớp đông'}</h2><p>Mỗi câu đúng khi đang được gọi tên = +1 điểm. Cô có thể chỉnh tay bằng nút + / −. Bấm vào tên để chọn bạn đó trả lời.</p></div>
   <div class="ctl"><button class="btn sm" id="bReset">🧹 Xoá điểm</button><button class="btn sm" id="allReset">↺ Làm lại toàn bộ bài</button></div></div>
   <div class="pad" style="padding-bottom:0"><b>Tiến độ bài tập:</b> đã check ${done} câu · đúng ${ok} câu ${done?`(${Math.round(ok/done*100)}%)`:''}</div>
   <div class="board">${ns.slice().sort((a,b)=>(S.pts[b]||0)-(S.pts[a]||0)).map(n=>`<div class="st ${mx&&S.pts[n]===mx?'top1':''}"><span class="nm" data-pickname="${esc(n)}" style="cursor:pointer">${mx&&S.pts[n]===mx?'👑 ':''}${esc(n)}<br><span class="cl">được gọi ${S.calls[n]||0} lần</span></span><button class="pm" data-pm="-1" data-n="${esc(n)}">−</button><span class="pt">${S.pts[n]||0}</span><button class="pm" data-pm="1" data-n="${esc(n)}">+</button></div>`).join('')}</div></div>`}
@@ -855,7 +855,13 @@ setZoom(ZOOM);
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;V=d.V;WF=d.WF;EXS=d.EX;buildRE();
   if(!MODE)MODE='group';setMode(MODE);openStart()
 }).catch(e=>{$('#app').innerHTML='<p style="padding:40px;color:var(--bad)">Không tải được dữ liệu bài học: '+esc(e.message)+'</p>'});
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail;if(d.mode==='solo')SOLO=d.name;else{roster=d.roster.slice();store.set('u6_roster',roster)}
+  setMode(d.mode==='group'?'group':'solo');try{$('#ovStart').classList.add('hidden')}catch(_){}});
+window.PU_GETSCORE=()=>MODE==='group'&&S?{dung:'',tong:'',chua:0,lop:Object.assign({},S.pts||{})}:null;
+/* ===== hết cầu nối ===== */
 </script>
-<script src="../../pu-kit.js" data-id="PZdFcrpvjcBGtq9B7Ywd3o"></script>
+<script src="../../pu-kit.js" data-id="PZdFcrpvjcBGtq9B7Ywd3o" data-tools="board"></script>
 </body>
 </html>

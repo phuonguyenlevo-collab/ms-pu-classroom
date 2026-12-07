@@ -8,13 +8,13 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ================= trạng thái + lưu ================= */
-const KEY='pu-unit6-g7-v1';
+const PUM=window.PU_MODE==='group'?'group':'solo';const KEY='pu-unit6-g7-v1-'+PUM+(PUM==='solo'?'-'+CLASS_DEFAULT[0]:'');
 const DEF={fs:1.5,sec:'vocab',ex:1,ans:{},res:{},ov:{},cls:CLASS_DEFAULT.slice(),pts:{},calls:{},cur:null,combo:0,called:[],absent:{},noRep:true,wrong:{},g1:null,vc:null,lc:{},snd:true,ul:true,upd:0};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S=Object.assign(S,r)}catch(e){}
 let DB=null,writing=false,again=false,tmr=null;
 const setSync=t=>{const el=$('#sync');el.textContent=t.slice(0,2).trim();el.title=t.slice(2).trim()};
-function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(tmr);tmr=setTimeout(push,1200)}
+function save(){S.upd=Date.now();if(PUM==='group'&&window.PU&&PU.saveRoster)PU.saveRoster(S.cls);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(tmr);tmr=setTimeout(push,1200)}
 async function push(){if(!DB){setSync('💾 Đã lưu trên máy này');return}if(writing){again=true;return}writing=true;setSync('☁ Đang lưu…');
   try{await DB.set({s:JSON.stringify(S),upd:S.upd});setSync('☁ Đã lưu vào link')}catch(e){setSync(e&&e.code==='invalid_argument'?'💾 Chỉ lưu trên máy (chế độ xem)':'💾 Đã lưu trên máy · chưa đồng bộ')}
   writing=false;if(again){again=false;push()}}
@@ -53,7 +53,7 @@ function tone(f,t0,d,type,vol,f2){const o=AC.createOscillator(),g=AC.createGain(
 function noise(t0,d,vol,from,to){const n=AC.sampleRate*d,b=AC.createBuffer(1,n,AC.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;
   const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),t=AC.currentTime+t0;s.buffer=b;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+d);
   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(g).connect(AC.destination);s.start(t)}
-function sfx(k){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+function sfx(k){if(!S.snd)return;if(window.PU&&PU.sfx&&(k==='ok'||k==='bad')){PU.sfx(k==='ok'?'ok':'no');return}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
   if(k==='ok'){[523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.32,'triangle',.22));tone(1568,.32,.45,'sine',.12)}
   else if(k==='bad'){tone(233,0,.3,'sawtooth',.13,190);tone(220,.32,.3,'sawtooth',.13,175);tone(207,.64,.6,'sawtooth',.14,120)}
   else if(k==='tick')tone(1100,0,.04,'square',.05);
@@ -389,4 +389,9 @@ document.addEventListener('click',e=>{if(e.target.closest('#pop .x'))$('#pop').c
 
 /* ================= khởi động ================= */
 S.pts=S.pts||{};S.calls=S.calls||{};applyFS();updWho();renderAll();
+
+/* ===== nối với Ms.Uyên (Pu) Classroom ===== */
+if(PUM==='group'&&window.PU_ROSTER&&window.PU_ROSTER.length){S.cls=window.PU_ROSTER.slice();updWho();renderAll()}
+if(PUM==='solo'){S.cls=CLASS_DEFAULT.slice();S.cur=S.cls[0];updWho();renderAll()}
+window.PU_GETSCORE=()=>{const v=Object.values(S.res||{});return{dung:v.filter(x=>x===true||x===1).length,tong:v.length||'',chua:0,lop:PUM==='group'?Object.assign({},S.pts):null}};
 }

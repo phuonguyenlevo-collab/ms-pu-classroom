@@ -26,8 +26,9 @@ function jingle(t,d){const c=ac();if(!c)return;const n=Math.floor(c.sampleRate*.
 const SFX={
  tap(){bell(1568,0,.3,.1)},
  pick(){[784,988,1175,1568].forEach((f,i)=>bell(f,i*.08,.5,.13));jingle(0,.5)},
- ok(){[[659,0],[659,.14],[659,.28],[659,.5],[659,.64],[659,.78],[659,1],[784,1.14],[523,1.28],[587,1.42],[659,1.56]].forEach(([f,t])=>bell(f,t,.45,.15));jingle(0,1.8)},
- no(){tone(392,0,.25,.16,'triangle');tone(311,.22,.45,.16,'triangle')},
+ ok(){[1047,1319,1568,2093].forEach((f,i)=>bell(f,i*.07,.55,.13));jingle(0,.35)},
+ win(){[[659,0],[659,.14],[659,.28],[659,.5],[659,.64],[659,.78],[659,1],[784,1.14],[523,1.28],[587,1.42],[659,1.56]].forEach(([f,t])=>bell(f,t,.45,.15));jingle(0,1.8)},
+ no(){bell(523,0,.35,.12);bell(415,.16,.5,.12);tone(196,.05,.4,.08,'triangle')},
  end(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>bell(f,i*.16,.7,.18));jingle(0,1.4)}
 };
 
@@ -285,13 +286,13 @@ function board(){closePanel();const BK='pu-board-'+LID;const saved=LS.get(BK,{im
 /* nộp bài */
 async function submit(){let sc=null;try{sc=window.PU_GETSCORE?window.PU_GETSCORE():null}catch(e){}
  const mins=Math.round((Date.now()-P.start)/60000);
- const txt=sc?`${sc.dung}/${sc.tong} câu đúng`+(sc.chua?` · còn ${sc.chua} câu chưa làm`:''):'Bài này chưa tự chấm điểm, cô sẽ ghi nhận em đã làm xong.';
+ const has=sc&&sc.tong!==''&&sc.tong!=null;const txt=has?`${sc.dung}/${sc.tong} câu đúng`+(sc.chua?` · còn ${sc.chua} câu chưa làm`:''):(P.mode==='group'?'Điểm thi đua của từng bạn sẽ được gửi cho cô.':'Bài này chưa tự chấm điểm, cô sẽ ghi nhận em đã làm xong.');
  const p=openPanel(`<h3>${P.mode==='group'?'Gửi điểm thi đua cho cô?':'Nộp bài nha '+esc(P.call())+'?'}</h3><p>${esc(txt)}</p><p>Thời gian: khoảng ${mins} phút.</p><div class="pu-row"><button class="pu-btn main" data-x="ok">Nộp cho cô</button><button class="pu-btn" data-x="close">Làm tiếp</button></div>`);
  p.onclick=async e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x!=='ok')return closePanel();
-  const base={diem:sc?sc.dung:'',tong:sc?sc.tong:'',phut:mins};
+  const base={diem:has?sc.dung:'',tong:has?sc.tong:'',phut:mins};
   const lop=(sc&&sc.lop)||(P.mode==='group'?P.points():null);
   if(lop&&P.mode==='group'){for(const [n,pt] of Object.entries(lop)){await post(Object.assign(row('Điểm thi đua',{diem:pt,tong:'',phut:mins}),{ten:n}))}}
-  const ok=await post(row('Nộp bài',base));closePanel();SFX.ok();
+  const ok=await post(row('Nộp bài',base));closePanel();SFX.win();
   toast(ok?'Cô đã nhận bài của '+P.call()+' rồi nha!':'Đã lưu, máy sẽ gửi cho cô khi có mạng/khi cô nối Sheet.')}}
 
 /* ---------- khởi động ---------- */
@@ -300,6 +301,7 @@ async function boot(){
   if(!window.PU_LESSONS)await loadScript(ROOT+'lessons.js');
   mount();noelDeco();await gate();
   post(row('Vào bài'));
+  try{document.dispatchEvent(new CustomEvent('pu:ready',{detail:{mode:P.mode,name:P.name,roster:P.roster.slice()}}))}catch(e){}
   for(const s of LOAD)await loadScript(new URL(s,location.href).href);
   dock();
 }

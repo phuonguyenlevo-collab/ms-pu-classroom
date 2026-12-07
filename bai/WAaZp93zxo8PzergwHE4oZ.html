@@ -153,7 +153,7 @@ button{cursor:pointer;border:none;border-radius:10px;padding:10px 22px;font-size
   <h1>📝 ĐỀ KIỂM TRA CUỐI HỌC KỲ 1</h1>
   <h2>Tiếng Anh Lớp 8 – Global Success – Test 01</h2>
   <div class="card">
-    <h2 style="color:var(--pri)">👩‍🏫 Danh sách lớp 8 Anh 3</h2>
+    <h2 style="color:var(--pri)">👩‍🏫 Danh sách học sinh hôm nay</h2>
     <p style="color:var(--txt2);margin-bottom:10px">Chỉnh sửa tên nếu cần:</p>
     <div class="rg" id="rg"></div>
     <button class="bs" style="margin-top:8px;padding:8px 16px;font-size:calc(var(--fs)*11px)" onclick="addSt()">+ Thêm HS</button>
@@ -197,8 +197,8 @@ button{cursor:pointer;border:none;border-radius:10px;padding:10px 22px;font-size
 // ===== AUDIO =====
 const X=new(window.AudioContext||window.webkitAudioContext)();
 function tone(f,d,t='sine',v=.25){const o=X.createOscillator(),g=X.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(X.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,X.currentTime+d);o.stop(X.currentTime+d)}
-function sOk(){tone(523,.1);setTimeout(()=>tone(659,.12),100);setTimeout(()=>tone(784,.2),200)}
-function sErr(){tone(300,.12,'square',.18);setTimeout(()=>tone(230,.2,'square',.18),130)}
+function sOk(){if(window.PU&&PU.sfx){PU.sfx('ok');return}tone(523,.1);setTimeout(()=>tone(659,.12),100);setTimeout(()=>tone(784,.2),200)}
+function sErr(){if(window.PU&&PU.sfx){PU.sfx('no');return}tone(300,.12,'square',.18);setTimeout(()=>tone(230,.2,'square',.18),130)}
 function sTk(){tone(800,.03,'triangle',.1)}
 function sAl(){for(let i=0;i<6;i++)setTimeout(()=>tone(880,.12,'square',.2),i*280)}
 function sLd(){tone(523,.08);setTimeout(()=>tone(784,.15),100);setTimeout(()=>tone(1047,.25),220)}
@@ -597,7 +597,12 @@ function closeSc(){document.getElementById('smov').classList.remove('show')}
 
 // ===== INIT =====
 rr();
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail;sts=d.mode==='group'?d.roster.slice():[d.name];rr()});
+window.PU_GETSCORE=()=>({dung:'',tong:'',chua:0,lop:Object.assign({},sc)});
+/* ===== hết cầu nối ===== */
 </script>
-<script src="../pu-kit.js" data-id="WAaZp93zxo8PzergwHE4oZ"></script>
+<script src="../pu-kit.js" data-id="WAaZp93zxo8PzergwHE4oZ" data-tools="timer,board"></script>
 </body>
 </html>

@@ -551,7 +551,7 @@ let AC=null,sfxOn=true;
 function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
 function tone(c,f,t0,dur,type,vol,f2){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+dur+0.05)}
 function sfx(ok){
-  if(!sfxOn)return;const c=ac();if(!c)return;const t=c.currentTime+0.02;
+  if(!sfxOn)return;if(window.PU&&PU.sfx){PU.sfx(ok?'ok':'no');return}const c=ac();if(!c)return;const t=c.currentTime+0.02;
   if(ok){ // ting ting: vui tươi đi lên
     [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(c,f,t+i*0.09,0.28,'triangle',0.35));
     tone(c,2093,t+0.36,0.35,'sine',0.15);
@@ -808,7 +808,15 @@ $('#rSave').onclick=()=>{
 $('#rDef').onclick=()=>{$('#rTa').value=ROSTER0.map(x=>x.join(' ')).join('\n')};
 drawRoster();
 render();buildV();updScore();
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail;const list=d.mode==='group'?d.roster:[d.name];
+  ROS=list.map(n=>({id:n,name:n}));ls.set('pu-roster-8',ROS);CALLED=CALLED.filter(x=>list.includes(x));
+  const sn=document.getElementById('sname');if(sn){sn.value=d.mode==='solo'?d.name:'Cả lớp';sn.dispatchEvent(new Event('input'))}
+  setAct(d.mode==='solo'?ROS[0].id:null);try{updScore()}catch(_){}});
+window.PU_GETSCORE=()=>{const ok=Q.filter(q=>st[q.n].ok===true).length,done=Q.filter(q=>st[q.n].checked).length;const lop={};ROS.forEach(r=>lop[r.name]=score(r.id));return{dung:ok,tong:Q.length,chua:Q.length-done,lop}};
+/* ===== hết cầu nối ===== */
 </script>
-<script src="../pu-kit.js" data-id="7QbxFg3WB954wB8UQcBCoQ"></script>
+<script src="../pu-kit.js" data-id="7QbxFg3WB954wB8UQcBCoQ" data-tools="timer,board"></script>
 </body>
 </html>

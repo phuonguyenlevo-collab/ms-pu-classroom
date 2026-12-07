@@ -612,7 +612,11 @@ function burst(n){ const cols=['#F28C38','#F2683A','#22A495','#FFC93C','#7B5CF0'
 function loop(){ cx.clearRect(0,0,cv.width,cv.height);
   parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.a+=.15;p.life--; cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore();});
   parts=parts.filter(p=>p.life>0&&p.y<innerHeight+20); if(parts.length) requestAnimationFrame(loop); else cx.clearRect(0,0,cv.width,cv.height); }
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail;const t=document.getElementById('names');if(t){t.value=(d.mode==='group'?d.roster:[d.name]).join('\n');t.dispatchEvent(new Event('input',{bubbles:true}))}});
+/* ===== hết cầu nối ===== */
 </script>
-<script src="../pu-kit.js" data-id="QaBREHkLGsMLmwxWdpVfM9"></script>
+<script src="../pu-kit.js" data-id="QaBREHkLGsMLmwxWdpVfM9" data-tools="timer,board"></script>
 </body>
 </html>

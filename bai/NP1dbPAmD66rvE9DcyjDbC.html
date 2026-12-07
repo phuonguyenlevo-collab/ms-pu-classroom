@@ -161,8 +161,8 @@ Khi hết giờ, chuyển sang chế độ sửa bài
 <h2>Hôm nay sửa bài lớp nào?</h2>
 <p class="note">Điểm và lượt gọi tên lưu riêng cho từng lớp trên máy này.</p>
 <div class="cls">
-<button class="clsb" data-c="solo"><div class="big">👩‍🎓</div><b>Lớp 1 học sinh</b><span>Học sinh: <b>Quỳnh Anh</b></span></button>
-<button class="clsb" data-c="group"><div class="big">👥</div><b>Lớp 9 (đông)</b><span id="grpInfo">18 học sinh · 🎲 random gọi tên</span></button>
+<button class="clsb" data-c="solo"><div class="big">👩‍🎓</div><b>Lớp 1 học sinh</b><span>Nhập tên ở cổng vào bài</span></button>
+<button class="clsb" data-c="group"><div class="big">👥</div><b>Lớp đông</b><span id="grpInfo">18 học sinh · 🎲 random gọi tên</span></button>
 </div>
 <details>
 <summary>✏️ Sửa danh sách lớp đông</summary>
@@ -325,14 +325,14 @@ const PARTS=[
 ];
 
 const ROSTER0=["Nguyễn Hoàng Long","Phó Kim Ngân","Nguyễn Thị Thanh Hà","Phạm Quỳnh Anh","Trần Quân Bảo","Yến Thanh","Minh Thảo","Nguyễn Minh Trí","Nguyễn Phúc Vinh","Lê Ngọc Vân","Nguyễn Ng Mai Phương","Ngô Gia Bảo","Ngô Gia Kiệt","Yến Linh","Hồng Nguyên","Tiến Dũng","Phương Nhi","Thảo Trang"];
-const SOLO="Quỳnh Anh";
+let SOLO=(window.PU_CONFIG&&PU_CONFIG.defaultName)||"Cục Dàng";
 const FEEDBACK_OK=["Dữ vậy chòi! 🔥","Số một luôn! 🏆","Quá là vuýp! 💪","Dữ z shaoooo! 🎉","Xuất sắc quá trời! ⭐","Đỉnh của chóp! 🏔️","Giỏi ghê luôn á! 👏","Ê pro vậy ta! 😎","Chất lượng cao nha! 💎","Slay quá đi! 💅","Chuẩn không cần chỉnh! ✨","Nổi bần bật luôn! 🌟","Trùm cuối đây rồi! 👑","Xinh đẹp lại giỏi! 🌸"];
 const FEEDBACK_BAD=["Ê ê ê! 😬","Rồi xong :))) 😅","Huhuhu… 😢","Nào nào nào! 🤔","Ối dồi ôi! 🙈","Trật rồi nè! 💔","Gần đúng rồi mà! 😩","Tiếc quá đi á! 😤","Thôi xong phim! 🎬","Coi lại nha bạn ơi! 📖","Xịt rồi nè! 💨","Ủa sao vậy ta! 🫠","Hổng phải nha! 🙅","Lần sau cố lên! 💪"];
 
 // ===== SOUND EFFECTS =====
 let audioCtx=null;
 function getAudioCtx(){if(!audioCtx)try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}return audioCtx}
-function sfxOk(){
+function sfxOk(){if(window.PU&&PU.sfx){PU.sfx('ok');return}
   const ctx=getAudioCtx();if(!ctx)return;
   // Cheerful rising fanfare: C5-E5-G5-C6 with harmonics
   const notes=[523,659,784,1047];
@@ -352,7 +352,7 @@ function sfxOk(){
   g2.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.5);
   o2.start(ctx.currentTime+0.35);o2.stop(ctx.currentTime+0.55);
 }
-function sfxBad(){
+function sfxBad(){if(window.PU&&PU.sfx){PU.sfx('no');return}
   const ctx=getAudioCtx();if(!ctx)return;
   // Dramatic "wah wah wah" descending trombone
   const freqs=[392,349,311,277];
@@ -511,8 +511,8 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 let roster=store.get('hk1g9_roster',ROSTER0);
 let MODE=null,S=null,VIEW='P1',spinT=null;
 
-function loadS(){S=store.get('hk1g9_st_'+MODE,null)||{};S.ans=S.ans||{};S.chk=S.chk||{};S.pts=S.pts||{};S.calls=S.calls||{};S.called=S.called||[];S.combo=S.combo||0}
-function save(){store.set('hk1g9_st_'+MODE,S)}
+function loadS(){S=store.get('hk1g9_st_'+MODE+(MODE==='solo'?'_'+SOLO:''),null)||{};S.ans=S.ans||{};S.chk=S.chk||{};S.pts=S.pts||{};S.calls=S.calls||{};S.called=S.called||[];S.combo=S.combo||0}
+function save(){store.set('hk1g9_st_'+MODE+(MODE==='solo'?'_'+SOLO:''),S)}
 const names=()=>MODE==='solo'?[SOLO]:roster;
 
 // ===== TIMER =====
@@ -565,7 +565,7 @@ function setMode(m){
   MODE=m;store.set('hk1g9_mode',m);
   loadS();
   $('#ovStart').classList.add('hidden');
-  $('#who').textContent=MODE==='solo'?'👩‍🎓 Quỳnh Anh':'👥 Lớp đông';
+  $('#who').textContent=MODE==='solo'?'👩‍🎓 '+SOLO:'👥 Lớp đông';
   $('#callBtn')&&($('#callBtn').style.display=MODE==='solo'?'none':'');
   renderTabs();showView(VIEW);
 }
@@ -785,7 +785,7 @@ function renderContext(q){
 function renderScore(){
   const ns=names();
   const mx=Math.max(0,...ns.map(n=>S.pts[n]||0));
-  let h=`<div class="card"><h2>🏆 Bảng điểm – ${MODE==='solo'?'Quỳnh Anh':'Lớp đông'}</h2>`;
+  let h=`<div class="card"><h2>🏆 Bảng điểm – ${MODE==='solo'?SOLO:'Lớp đông'}</h2>`;
   h+=`<p>Mỗi câu đúng khi được gọi tên = +1 điểm. Chỉnh tay bằng + / −.</p>`;
   h+=`<div style="display:flex;gap:8px;margin:12px 0"><button class="btn sm" id="bReset">🧹 Xoá điểm</button><button class="btn sm" id="allReset">↺ Làm lại cả bài</button></div>`;
   h+=`<div class="board">`;
@@ -840,7 +840,7 @@ function renderManage(){
     h+=`</div>`;
   }else{
     h+=`<div style="background:#e8f4fd;padding:14px;border-radius:10px;margin-bottom:20px;border:1px solid #bee5eb">`;
-    h+=`<p>👩‍🎓 Đang ở lớp <b>Quỳnh Anh</b> (1 học sinh). Nhấn <b>🔄 Đổi lớp</b> để chuyển sang lớp đông.</p>`;
+    h+=`<p>👩‍🎓 Đang ở lớp <b>${esc(SOLO)}</b> (1 học sinh). Nhấn <b>🔄 Đổi lớp</b> để chuyển sang lớp đông.</p>`;
     h+=`</div>`;
   }
 
@@ -1126,7 +1126,14 @@ $('#zoomSel').value=String(ZOOM);
 
 // Init zoom
 setTimeout(()=>setZoom(ZOOM),100);
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+document.addEventListener('pu:ready',e=>{const d=e.detail;SOLO=d.mode==='solo'?d.name:SOLO;if(d.mode==='group'){roster=d.roster.slice();store.set('hk1g9_roster',roster)}
+  setMode(d.mode==='group'?'group':'solo');try{$('#ovStart').classList.add('hidden')}catch(_){}});
+window.PU_GETSCORE=()=>{const ks=Object.keys(ANSWERS);let dung=0,lam=0;ks.forEach(q=>{if(S&&S.chk[q]){lam++;const a=S.ans[q],c=ANSWERS[q];if(a!=null&&String(a).trim().toLowerCase()===String(c).trim().toLowerCase())dung++}});
+  return{dung,tong:ks.length,chua:ks.length-lam,lop:MODE==='group'?Object.assign({},S.pts):null}};
+/* ===== hết cầu nối ===== */
 </script>
-<script src="../pu-kit.js" data-id="NP1dbPAmD66rvE9DcyjDbC"></script>
+<script src="../pu-kit.js" data-id="NP1dbPAmD66rvE9DcyjDbC" data-tools="board"></script>
 </body>
 </html>

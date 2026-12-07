@@ -98,6 +98,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:2px solid var(--li
 .cf{position:fixed;top:-20px;width:12px;height:16px;z-index:60;pointer-events:none;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){.cf{display:none}.opt.bad,.fb{animation:none}}
+#classBtn{display:none!important}
 </style>
 </head>
 <body>
@@ -117,7 +118,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:2px solid var(--li
 <div class="ov" id="ovClass"><div class="box">
   <h2>Hôm nay cô dạy lớp nào?</h2>
   <p class="lead">Mỗi lớp có bài làm, điểm và danh sách riêng, tự lưu lại.</p>
-  <div class="pick"><button data-cls="huong">Mỹ Hương<small>Lớp 7 · End Term 1</small></button><button data-cls="han">Gia Hân<small>Lớp 7 · End Term 1</small></button></div>
+  <div class="pick"></div>
 </div></div>
 <div class="ov" id="ovSpin"><div class="box" style="text-align:center">
   <h2>Ai sẽ trả lời nào?</h2><div id="spinName">…</div>
@@ -438,8 +439,18 @@ $('#rosterSave').onclick=()=>{const c=C();const old=Object.fromEntries(c.roster.
 $('#ptReset').onclick=()=>{C().roster.forEach(s=>s.p=0);SND.click();save();drawScore();scoreHead()};
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o&&o.id!=='ovClass'||e.target===o&&S.cur)o.classList.remove('on')}));
 render();
+
+/* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
+{const o=SND.ok,b=SND.bad;SND.ok=function(){window.PU&&PU.sfx?PU.sfx('ok'):o()};SND.bad=function(){window.PU&&PU.sfx?PU.sfx('no'):b()}}
+document.addEventListener('pu:ready',e=>{const d=e.detail;const key=d.mode==='solo'?'hs_'+d.name:'lop';CLASSES[key]=d.mode==='solo'?d.name:'Cả lớp';S.cur=key;
+  const c=C();if(d.mode==='group'){const old={};(c.roster||[]).forEach(r=>old[r.n]=r.p);c.roster=d.roster.map(n=>({n,p:old[n]||0}));c.called=(c.called||[]).filter(n=>d.roster.includes(n))}
+  else c.roster=[{n:d.name,p:(c.roster&&c.roster[0]&&c.roster[0].p)||0}];
+  try{$('#ovClass').classList.remove('on')}catch(_){}save();render()});
+window.PU_GETSCORE=()=>{const c=C();const v=Object.values(c.ans||{});let tong=0;Object.values(PARTS).forEach(p=>{if(p&&p.qs)tong+=p.qs.length});const lop={};(c.roster||[]).forEach(r=>lop[r.n]=r.p);
+  return{dung:v.filter(x=>x===1).length,tong:tong||v.length,chua:Math.max(0,(tong||v.length)-v.length),lop}};
+/* ===== hết cầu nối ===== */
 }
 </script>
-<script src="../pu-kit.js" data-id="QF3qb7RzTkj67GrKQxQX7V"></script>
+<script src="../pu-kit.js" data-id="QF3qb7RzTkj67GrKQxQX7V" data-tools="timer,board"></script>
 </body>
 </html>

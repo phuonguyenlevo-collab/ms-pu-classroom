@@ -1,5 +1,5 @@
 /* ===== Unit 6 · A Visit to School — dữ liệu bài học (phần 1: từ vựng, word form, ngữ pháp) ===== */
-const CLASS_DEFAULT=["Quỳnh Anh","Minh Khoa","Bảo Ngọc","Linh Phương","Quốc Thịnh","Thiên Ân","Hiểu Đông","Quang Anh","Thiệu Nghi","Thúy Vy","Cao Minh","Tiến Thịnh","Thảo Ngân","Đăng Quang"];
+const CLASS_DEFAULT=(window.PU_MODE==='group'&&window.PU_ROSTER)?window.PU_ROSTER.slice():[(window.PU_STUDENT||(window.PU_CONFIG||{}).defaultName||'Cục Dàng')];
 
 /* [từ, loại, IPA, nghĩa, họ từ (word form) | null, cụm hay đi | null] */
 const VOCAB=[
