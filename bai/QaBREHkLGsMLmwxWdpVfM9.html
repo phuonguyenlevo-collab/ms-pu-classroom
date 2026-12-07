@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html data-noel="1" lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,16 +8,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FFF6EC; --card:#FFFFFF; --ink:#3B2414; --muted:#8A6A55;
-  --or:#F28C38; --or-d:#D9631A; --or-l:#FFE3C7; --or-xl:#FFF0E0;
-  --A:#F2683A; --A-l:#FFE1D4; --B:#22A495; --B-l:#D3F2EE;
-  --ok:#21A35B; --ok-l:#DDF6E7; --no:#E2483D; --no-l:#FDE1DE;
-  --shadow:0 6px 0 rgba(120,60,20,.12), 0 14px 30px rgba(120,60,20,.10);
+  --bg:#FFF8EE; --card:#FFFFFF; --ink:#3A2A1E; --muted:#D7263D;
+  --or:#D7263D; --or-d:#D7263D; --or-l:#F1DCC4; --or-xl:#FFEFE2;
+  --A:#D7263D; --A-l:#FFEFE2; --B:#1E7F4F; --B-l:#E4F6EB;
+  --ok:#1E7F4F; --ok-l:#E4F6EB; --no:#D7263D; --no-l:#FDE3E6;
+  --shadow:0 6px 0 rgba(58,42,30,.12), 0 14px 30px rgba(58,42,30,.10);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);
-  background-image:radial-gradient(circle at 10% 10%,#FFE6CC 0 120px,transparent 121px),radial-gradient(circle at 95% 85%,#FFE6CC 0 160px,transparent 161px);
+  background-image:radial-gradient(circle at 10% 10%,#FFEFE2 0 120px,transparent 121px),radial-gradient(circle at 95% 85%,#FFEFE2 0 160px,transparent 161px);
   background-attachment:fixed;min-height:100vh}
 h1,h2,h3,.baloo,button{font-family:'Baloo 2',system-ui,sans-serif}
 .wrap{max-width:1180px;margin:0 auto;padding:22px 22px 40px}
@@ -26,7 +26,7 @@ button{cursor:pointer;border:none;border-radius:16px;font-weight:700;font-size:2
 button:active{transform:translateY(3px)}
 .btn{background:var(--or);color:#fff;box-shadow:0 5px 0 var(--or-d)}
 .btn:hover{filter:brightness(1.05)}
-.btn.ghost{background:#fff;color:var(--or-d);box-shadow:0 5px 0 #F0CDAE;border:2px solid #F6D3B4}
+.btn.ghost{background:#fff;color:var(--or-d);box-shadow:0 5px 0 #F1DCC4;border:2px solid #F1DCC4}
 .btn.big{font-size:26px;padding:16px 34px;border-radius:20px}
 .card{background:var(--card);border-radius:26px;box-shadow:var(--shadow);padding:26px}
 
@@ -42,12 +42,12 @@ button:active{transform:translateY(3px)}
 .setup-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
 @media(max-width:860px){.setup-grid{grid-template-columns:1fr}}
 label.lb{display:block;font-weight:700;font-size:17px;margin:2px 0 8px}
-textarea{width:100%;min-height:330px;border:2px solid #F3D2B3;border-radius:18px;padding:14px 16px;font:500 18px/1.55 'Be Vietnam Pro';color:var(--ink);background:var(--or-xl);resize:vertical}
-textarea:focus,input:focus,select:focus{outline:3px solid #FFC58F;border-color:var(--or)}
+textarea{width:100%;min-height:330px;border:2px solid #F1DCC4;border-radius:18px;padding:14px 16px;font:500 18px/1.55 'Be Vietnam Pro';color:var(--ink);background:var(--or-xl);resize:vertical}
+textarea:focus,input:focus,select:focus{outline:3px solid #D7263D;border-color:var(--or)}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .field{margin-bottom:16px}
-input[type=text],select{width:100%;border:2px solid #F3D2B3;border-radius:14px;padding:10px 14px;font:600 18px 'Be Vietnam Pro';background:#fff;color:var(--ink)}
-.seg{display:flex;background:var(--or-xl);border-radius:14px;padding:4px;gap:4px;border:2px solid #F3D2B3}
+input[type=text],select{width:100%;border:2px solid #F1DCC4;border-radius:14px;padding:10px 14px;font:600 18px 'Be Vietnam Pro';background:#fff;color:var(--ink)}
+.seg{display:flex;background:var(--or-xl);border-radius:14px;padding:4px;gap:4px;border:2px solid #F1DCC4}
 .seg button{flex:1;background:transparent;color:var(--muted);box-shadow:none;font-size:18px;padding:8px 10px;border-radius:11px}
 .seg button.on{background:var(--or);color:#fff}
 .note{font-size:14.5px;color:var(--muted);line-height:1.55}
@@ -92,7 +92,7 @@ input[type=text],select{width:100%;border:2px solid #F3D2B3;border-radius:14px;p
 .qtext .blank{display:inline-block;min-width:110px;border-bottom:4px solid var(--or);margin:0 6px}
 .qhint{font-size:18px;color:var(--muted);font-weight:600;margin-bottom:10px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
-.opt{background:var(--or-xl);border:2px solid #F6D3B4;border-radius:16px;padding:12px 18px;font-size:24px;font-weight:600}
+.opt{background:var(--or-xl);border:2px solid #F1DCC4;border-radius:16px;padding:12px 18px;font-size:24px;font-weight:600}
 .opt b{font-family:'Baloo 2';color:var(--or-d);margin-right:8px}
 .opt.right{background:var(--ok-l);border-color:var(--ok)}
 
@@ -104,8 +104,8 @@ input[type=text],select{width:100%;border:2px solid #F3D2B3;border-radius:14px;p
 @keyframes beat{50%{transform:scale(1.12)}}
 .judge{display:flex;flex-direction:column;gap:12px;width:100%}
 .judge button{font-size:24px;padding:14px}
-.j-ok{background:var(--ok);color:#fff;box-shadow:0 5px 0 #16804A}
-.j-no{background:var(--no);color:#fff;box-shadow:0 5px 0 #B32F26}
+.j-ok{background:var(--ok);color:#fff;box-shadow:0 5px 0 #14603A}
+.j-no{background:var(--no);color:#fff;box-shadow:0 5px 0 #D7263D}
 .small{font-size:15px!important;padding:8px 12px!important}
 .timesup{font-family:'Baloo 2';font-weight:800;color:var(--no);font-size:22px;text-align:center}
 
@@ -113,10 +113,10 @@ input[type=text],select{width:100%;border:2px solid #F3D2B3;border-radius:14px;p
 .result.ok{background:var(--ok-l);border:3px solid var(--ok)}
 .result.no{background:var(--no-l);border:3px solid var(--no)}
 .hype{font-family:'Baloo 2';font-weight:800;font-size:34px;line-height:1.15}
-.result.ok .hype{color:#14814A} .result.no .hype{color:#C0322A}
+.result.ok .hype{color:#14603A} .result.no .hype{color:#D7263D}
 .ans{margin-top:12px;font-size:24px;font-weight:700}
 .ans .k{display:inline-block;background:#fff;border-radius:10px;padding:2px 12px;margin-right:6px;font-size:16px;color:var(--muted);vertical-align:middle}
-.ex{margin-top:8px;font-size:19px;line-height:1.6;color:#4C3526}
+.ex{margin-top:8px;font-size:19px;line-height:1.6;color:#3A2A1E}
 .ex b{color:var(--or-d)}
 .after{display:flex;gap:12px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
 
@@ -125,7 +125,7 @@ input[type=text],select{width:100%;border:2px solid #F3D2B3;border-radius:14px;p
 .roster .team h3{font-size:20px}
 .roster .team li{font-size:15px;padding:4px 11px}
 .kbd{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
-.kbd span{background:#fff;border:1px solid #F0CDAE;border-radius:6px;padding:1px 7px;font-weight:700}
+.kbd span{background:#fff;border:1px solid #F1DCC4;border-radius:6px;padding:1px 7px;font-weight:700}
 
 /* end */
 .end{text-align:center}
@@ -136,7 +136,7 @@ input[type=text],select{width:100%;border:2px solid #F3D2B3;border-radius:14px;p
 .final{display:flex;gap:20px;justify-content:center;margin:24px 0}
 .final .sc{min-width:260px}
 .tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}
-.tbl td{padding:6px 10px;border-bottom:1px dashed #F0CDAE;text-align:left}
+.tbl td{padding:6px 10px;border-bottom:1px dashed #F1DCC4;text-align:left}
 .tbl td:last-child{text-align:right;font-weight:700}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 .toast{position:fixed;left:50%;top:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:14px;font-weight:600;z-index:60;animation:pop .25s both}

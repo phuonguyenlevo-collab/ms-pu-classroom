@@ -23,7 +23,7 @@ Cô không biết code: trả lời bằng tiếng Việt, xưng "em", gọi "ch
 
 ## Việc tiếp theo cô muốn
 1. Bỏ ô chọn lớp/tên cài sẵn ở các bài còn lại, dùng chung cổng vào bài của pu-kit (danh sách lớp + random + cộng/trừ điểm + cô tự chọn HS).
-2. Đồng bộ theme Noel + âm thanh đúng/sai Noel cho mọi bài; gọi HS bằng tên đã nhập hoặc "Cục Dàng".
+2. Theme Noel: ĐÃ đổi bảng màu 47 bài sang đỏ Noel/xanh thông/vàng kim/nền kem bằng `tools/noel_theme.py` (bài đã đổi có `<html data-noel="1">`; bài màu-có-nghĩa như thang pH chỉ đổi :root; phiếu in đen trắng LHvF/MUyc/NRKF giữ nguyên). pu-kit thêm dây đèn nhấp nháy trên đầu + tuyết nhẹ (tắt ở nút tên góc dưới trái). Còn lại: âm thanh đúng/sai bên trong từng bài chưa đồng bộ; một số hình minh hoạ hero vẽ bằng CSS chỉ đổi màu, chưa có hình Noel.
 3. Thiếu file: `bai/UCpeHpGpyc49Q5QoSNo7Xv/audio/u6-quiz.mp3` (4,5 MB, cần cô gửi); Science 9 Review (`6A95jGUL8qj5Zm2Ab4Bi11`) thiếu ~300 file audio/q, audio/w → đang dùng giọng máy đọc thay thế.
 
 ## Chuẩn artifact/bài của cô (giữ khi làm bài mới)

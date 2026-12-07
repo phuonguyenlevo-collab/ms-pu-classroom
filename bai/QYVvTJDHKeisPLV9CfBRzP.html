@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html data-noel="1" lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --o:#F28C38; --o2:#FDBA74; --o3:#FFE8D1; --o4:#FFF6EC; --deep:#B4500F;
-  --ink:#2A2522; --mute:#6B625B; --line:#F3D9BF; --ok:#1F9D55; --okbg:#E6F6EC; --bad:#D9363E; --badbg:#FDECEC;
+  --o:#D7263D; --o2:#D7263D; --o3:#FFEFE2; --o4:#FFF8EE; --deep:#B51D31;
+  --ink:#2A2522; --mute:#6B625B; --line:#F1DCC4; --ok:#1E7F4F; --okbg:#E4F6EB; --bad:#D7263D; --badbg:#FFF8EE;
   --blue:#2F6FB3; --bluebg:#EAF2FB;
 }
 *{box-sizing:border-box}
@@ -20,7 +20,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit;font-size:18px}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:3px solid var(--o2);box-shadow:0 2px 10px rgba(180,80,15,.08)}
+.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:3px solid var(--o2);box-shadow:0 2px 10px rgba(181,29,49,.08)}
 .top-in{max-width:1000px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .logo{font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--deep);font-size:22px}
 .who{margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--o3);border-radius:999px;padding:5px 6px 5px 16px;font-weight:600}
@@ -33,7 +33,7 @@ input,select,textarea{font-family:inherit;font-size:18px}
 main{max-width:1000px;margin:0 auto;padding:24px 18px 80px}
 
 /* hero */
-.hero{background:linear-gradient(135deg,#FFB067,#F28C38);color:#fff;border-radius:26px;padding:34px 34px 30px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#D7263D,#D7263D);color:#fff;border-radius:26px;padding:34px 34px 30px;position:relative;overflow:hidden}
 .hero h1{font-size:46px}
 .hero .sub{font-size:20px;opacity:.95}
 .hero .tag{display:inline-block;background:rgba(255,255,255,.25);border-radius:999px;padding:3px 14px;font-size:15px;margin-bottom:10px;font-weight:600}
@@ -154,7 +154,7 @@ textarea.wr{width:calc(100% - 42px);margin:8px 0 0 42px;min-height:80px;border:2
 .hist{font-size:15px;color:var(--mute);margin-top:10px}
 
 /* modal */
-#modal{position:fixed;inset:0;z-index:100;background:rgba(60,30,10,.55);display:grid;place-items:center;padding:16px}
+#modal{position:fixed;inset:0;z-index:100;background:rgba(58,42,30,.55);display:grid;place-items:center;padding:16px}
 .mbox{background:#fff;border-radius:28px;padding:30px;max-width:560px;width:100%;text-align:center}
 .mbox h2{font-size:34px;color:var(--deep)}
 .stu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
