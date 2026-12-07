@@ -10,7 +10,7 @@ const MAT_KHAU = '2026';
 const SHEET_KQ = 'Kết quả';
 const SHEET_BAI = 'Danh sách bài';
 const COT_KQ = ['Thời gian', 'Tên học sinh', 'Mã bài', 'Tên bài', 'Khối', 'Hoạt động', 'Chế độ', 'Điểm đúng', 'Tổng câu', 'Số phút'];
-const COT_BAI = ['Mã bài', 'Khối', 'Môn', 'Loại', 'Tên bài', 'Mô tả', 'Ẩn', 'Thứ tự', 'Đường dẫn'];
+const COT_BAI = ['Mã bài', 'Khối', 'Môn', 'Loại', 'Tên bài', 'Mô tả', 'Ẩn', 'Thứ tự', 'Đường dẫn', 'Ôn tập/Dạy học'];
 
 function ss_() {
   // Mở từ Google Sheet thì dùng chính Sheet đó; nếu không, tự tạo 1 Sheet tên "Kết quả Ms.Pu Classroom" trong Drive.
@@ -32,6 +32,9 @@ function sheet_(name, header) {
     sh.getRange(1, 1, 1, header.length).setFontWeight('bold').setBackground('#c9f56b');
     sh.setFrozenRows(1);
   }
+  if (sh.getLastColumn() < header.length) {
+    sh.getRange(1, 1, 1, header.length).setValues([header]).setFontWeight('bold').setBackground('#c9f56b');
+  }
   return sh;
 }
 function out_(obj) {
@@ -43,7 +46,7 @@ function doGet(e) {
   if (p.action === 'lessons') {
     const sh = sheet_(SHEET_BAI, COT_BAI);
     const v = sh.getDataRange().getValues().slice(1).filter(r => r[0]);
-    return out_({ lessons: v.map(r => ({ id: String(r[0]), g: Number(r[1]), mon: r[2], loai: r[3], ten: r[4], mota: r[5], an: r[6] === true || r[6] === 'TRUE' || r[6] === 'x', tt: Number(r[7]) || 0, path: r[8] })) });
+    return out_({ lessons: v.map(r => ({ id: String(r[0]), g: Number(r[1]), mon: r[2], loai: r[3], ten: r[4], mota: r[5], an: r[6] === true || r[6] === 'TRUE' || r[6] === 'x', tt: Number(r[7]) || 0, path: r[8], kieu: r[9] || '' })) });
   }
   if (p.action === 'results') {
     if (p.pin !== MAT_KHAU) return out_({ error: 'Sai mật khẩu' });
@@ -72,9 +75,9 @@ function doPost(e) {
       if (d.pin !== MAT_KHAU) return out_({ error: 'Sai mật khẩu' });
       const sh = sheet_(SHEET_BAI, COT_BAI);
       sh.getRange(2, 1, Math.max(sh.getLastRow(), 2), COT_BAI.length).clearContent();
-      const rows = (d.lessons || []).map(l => [l.id, l.g, l.mon, l.loai, l.ten, l.mota, l.an ? 'x' : '', l.tt, l.path]);
+      const rows = (d.lessons || []).map(l => [l.id, l.g, l.mon, l.loai, l.ten, l.mota, l.an ? 'x' : '', l.tt, l.path, l.kieu || '']);
       if (rows.length) sh.getRange(2, 1, rows.length, COT_BAI.length).setValues(rows);
-      return out_({ ok: true, n: rows.length });
+      return out_({ ok: true, n: rows.length, v: 2 });
     }
     return out_({ error: 'Không hiểu yêu cầu' });
   } finally {

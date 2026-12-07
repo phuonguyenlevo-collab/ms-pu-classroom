@@ -137,6 +137,10 @@ main{padding-block:clamp(24px,3vw,40px) 56px}
 .go{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:2px dashed #cfd8c4;font-weight:900;font-size:14px}
 .go b{display:grid;place-items:center;width:34px;height:34px;border:2.5px solid var(--ink);border-radius:50%;background:var(--lime);transition:transform .15s}
 .card:hover .go b{transform:rotate(-45deg);background:var(--c);color:#fff}
+.sec{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:6px 0 -6px;font-weight:900;font-style:italic;font-size:22px}.sec small{font-style:normal;font-size:13px;font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 10px}.sec:after{content:"";flex:1;height:3px;background:var(--ink);border-radius:3px}
+.subs .sep{width:3px;align-self:stretch;background:var(--ink);border-radius:3px;margin:4px 4px}
+.mv{display:flex;gap:4px}.mv button{width:34px;height:34px;border:2px solid var(--ink);border-radius:9px;background:#fff;font-weight:900;cursor:pointer}.mv button:hover{background:var(--lime,#d7ff5a)}
+.tt tr.drag{opacity:.45}.tt tr.over td{border-top:3px solid var(--pine)}.tt td.h{cursor:grab;font-size:18px;user-select:none;text-align:center}
 .empty{grid-column:1/-1;padding:40px;text-align:center;border:3px dashed var(--ink);border-radius:16px;background:#fff;font-weight:700}
 footer{border-top:3px solid var(--ink);background:var(--lime);padding:22px 0;font-weight:700}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
@@ -153,6 +157,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .tt td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ti{width:100%;min-height:40px;border:2px solid #cfd8c4;border-radius:10px;padding:4px 8px;font-size:15px;background:#fff}
 .ti.n{width:64px}
+select.ti[data-f=kieu]{min-width:128px}
 .ti:focus{border-color:var(--ink);outline:0}
 .tl{font-weight:800;color:var(--pine)}
 .trow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
@@ -190,7 +195,9 @@ const CFG=window.PU_CONFIG||{};
 const LSx={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let LESSONS=(LSx.get('pu-lessons-cache',null)||window.PU_LESSONS||[]).slice();
 const DEF_PATH={};(window.PU_LESSONS||[]).forEach(l=>DEF_PATH[l.id]=l.path);
-const toA=l=>[l.g,l.mon,l.loai,l.ten,l.mota,l.id,l.path||DEF_PATH[l.id]||('bai/'+l.id+'.html'),!!l.an,l.tt||0];
+const DEF_KIEU={'Kiểm tra':'Ôn tập','Thi thử':'Ôn tập','Ôn tập':'Ôn tập','Luyện tập':'Ôn tập','Bài giảng':'Dạy học','Vocab':'Dạy học','Trò chơi':'Dạy học','Thí nghiệm':'Dạy học'};
+const kieuOf=l=>l.kieu==='Ôn tập'||l.kieu==='Dạy học'?l.kieu:(DEF_KIEU[l.loai]||'Dạy học');
+const toA=l=>[l.g,l.mon,l.loai,l.ten,l.mota,l.id,l.path||DEF_PATH[l.id]||('bai/'+l.id+'.html'),!!l.an,l.tt||0,kieuOf(l)];
 const A=[];
 function rebuild(){A.length=0;LESSONS.slice().sort((x,y)=>(x.tt||0)-(y.tt||0)).forEach(l=>{if(!l.an||TEACH)A.push(toA(l))})}
 let TEACH=false,PIN=LSx.get('pu-pin','');
@@ -258,24 +265,29 @@ const MQ='MERRY CHRISTMAS ✦ ÔN THI CUỐI KÌ 1 ✦ ENGLISH ✦ MATHS ✦ SCI
 $('mq').textContent=MQ.repeat(6);
 
 /* grades + lessons */
-let grade=6,sub='Tất cả',q='';
+let grade=6,sub='Tất cả',kieu='Tất cả',q='';
 const fromHash=()=>{const m=location.hash.match(/^#khoi-(\d+)$/);if(m&&G.some(x=>x.g==+m[1]))grade=+m[1]};
 const renderTabs=()=>{$('tabs').innerHTML=G.map(x=>`<button role="tab" style="--c:${x.c}" aria-selected="${x.g===grade}" data-g="${x.g}">Khối ${x.g}<small>${A.filter(a=>a[0]===x.g).length}</small></button>`).join('')};
-const renderSubs=()=>{const has=new Set(A.filter(a=>a[0]===grade).map(a=>a[1]));$('subs').innerHTML=SUBS.filter(s=>s==='Tất cả'||has.has(s)).map(s=>`<button class="chip" aria-pressed="${s===sub}" data-s="${s}">${s}</button>`).join('')};
+const KIEUS=[['Tất cả','Tất cả'],['Ôn tập','📝 Ôn tập & kiểm tra'],['Dạy học','📖 Dạy học']];
+const renderSubs=()=>{const inG=A.filter(a=>a[0]===grade),has=[...new Set(inG.map(a=>a[1]))],hk=new Set(inG.map(a=>a[9]));
+  const subs=['Tất cả',...SUBS.slice(1).filter(x=>has.includes(x)),...has.filter(x=>!SUBS.includes(x))];
+  $('subs').innerHTML=KIEUS.filter(k=>k[0]==='Tất cả'||hk.has(k[0])).map(k=>`<button class="chip" aria-pressed="${k[0]===kieu}" data-k="${k[0]}">${k[1]}</button>`).join('')+'<span class="sep"></span>'+subs.map(s=>`<button class="chip" aria-pressed="${s===sub}" data-s="${esc(s)}">${s==='Tất cả'?'Mọi môn':esc(s)}</button>`).join('')};
 const render=()=>{
   const gi=G.find(x=>x.g===grade);
   $('head').style.setProperty('--c',gi.c);
   $('ttl').innerHTML='Khối <span>'+grade+'</span>';
   const k=q.trim().toLowerCase();
-  const list=A.filter(a=>a[0]===grade&&(sub==='Tất cả'||a[1]===sub)&&(!k||(a[3]+' '+a[4]+' '+a[2]).toLowerCase().includes(k)));
+  const list=A.filter(a=>a[0]===grade&&(sub==='Tất cả'||a[1]===sub)&&(kieu==='Tất cả'||a[9]===kieu)&&(!k||(a[3]+' '+a[4]+' '+a[2]).toLowerCase().includes(k)));
   $('count').textContent=(TEACH?'Chế độ giáo viên · ':'')+list.length+' bài · '+gi.d;
   $('grid').classList.toggle('teach',TEACH);
   if(TEACH){if(TVIEW==='res'){$('grid').innerHTML=renderRes()}else{$('grid').innerHTML=renderEdit(A.filter(a=>a[0]===grade));bindEdit()}renderTabs();renderSubs();return}
-  $('grid').innerHTML=list.length?list.map(a=>`<a class="card" style="--c:${gi.c}" href="${esc(a[6])}"><div class="bar"><i></i><i></i><i></i><span>${esc(a[1].toLowerCase())}.exe</span></div><div class="body"><div class="tags"><span class="tag" style="--t:${TC[a[2]]||'#fff'}">${esc(a[2])}</span><span class="tag">${esc(a[1])}</span></div><h3>${esc(a[3])}</h3><p>${esc(a[4])}</p><div class="go">Vào làm bài<b>→</b></div></div></a>`).join(''):'<div class="empty">Chưa có bài phù hợp. Em thử chọn môn khác hoặc xoá ô tìm kiếm nhé.</div>';
+  const card=a=>`<a class="card" style="--c:${gi.c}" href="${esc(a[6])}"><div class="bar"><i></i><i></i><i></i><span>${esc(a[1].toLowerCase())}.exe</span></div><div class="body"><div class="tags"><span class="tag" style="--t:${TC[a[2]]||'#fff'}">${esc(a[2])}</span><span class="tag">${esc(a[1])}</span></div><h3>${esc(a[3])}</h3><p>${esc(a[4])}</p><div class="go">Vào làm bài<b>→</b></div></div></a>`;
+  const sec=(k,t)=>{const l=list.filter(a=>a[9]===k);return l.length?`<div class="sec">${t}<small>${l.length} bài</small></div>`+l.map(card).join(''):''};
+  $('grid').innerHTML=list.length?(kieu==='Tất cả'&&new Set(list.map(a=>a[9])).size>1?sec('Ôn tập','📝 Ôn tập & kiểm tra')+sec('Dạy học','📖 Dạy học'):list.map(card).join('')):'<div class="empty">Chưa có bài phù hợp. Em thử chọn môn khác hoặc xoá ô tìm kiếm nhé.</div>';
   renderTabs();renderSubs();
 };
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;grade=+b.dataset.g;sub='Tất cả';SFX.star();history.replaceState(null,'','#khoi-'+grade);render()});
-$('subs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sub=b.dataset.s;SFX.tap();render()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;grade=+b.dataset.g;sub='Tất cả';kieu='Tất cả';SFX.star();history.replaceState(null,'','#khoi-'+grade);render()});
+$('subs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.k)kieu=b.dataset.k;else sub=b.dataset.s;SFX.tap();render()});
 $('q').addEventListener('input',e=>{q=e.target.value;render()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}});
 $('grid').addEventListener('click',e=>{const a=e.target.closest('.card');if(!a||e.ctrlKey||e.metaKey||!on)return;e.preventDefault();SFX.open();setTimeout(()=>{location.href=a.getAttribute('href')},420)});
@@ -283,8 +295,9 @@ window.addEventListener('hashchange',()=>{fromHash();sub='Tất cả';render()})
 fromHash();render();
 
 /* ================= CHẾ ĐỘ GIÁO VIÊN ================= */
-const MONS=['English','Maths','Science','Khác'];
-const LOAIS=['Kiểm tra','Thi thử','Ôn tập','Vocab','Bài giảng','Luyện tập','Trò chơi','Thí nghiệm'];
+let MONS=['English','Maths','Science','Khác'];
+let LOAIS=['Kiểm tra','Thi thử','Ôn tập','Luyện tập','Bài giảng','Vocab','Trò chơi','Thí nghiệm'];
+const ADD='＋ Thêm mới…';
 let TVIEW='edit',RES=null;
 const modal=h=>{const d=document.createElement('div');d.className='tm';d.innerHTML=`<div class="tmc">${h}</div>`;document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)d.remove()});return d};
 async function checkPin(p){if(!CFG.scriptUrl)return true;try{const r=await fetch(CFG.scriptUrl+'?action=check&pin='+encodeURIComponent(p));const j=await r.json();return !!j.ok}catch(e){return null}}
@@ -297,22 +310,35 @@ $('tBtn').addEventListener('click',()=>{if(TEACH){TEACH=false;$('tBtn').setAttri
     PIN=p;LSx.set('pu-pin',p);TEACH=true;$('tBtn').setAttribute('aria-pressed','true');m.remove();rebuild();render();SFX.star()};
   m.querySelector('#tGo').onclick=go;m.querySelector('#tPin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>m.querySelector('#tPin').focus(),30)});
 
-const opt=(arr,v)=>arr.concat(arr.includes(v)||!v?[]:[v]).map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+const opt=(arr,v,add)=>{const all=[...new Set(arr.concat(LESSONS.map(l=>add==='mon'?l.mon:add==='loai'?l.loai:null).filter(Boolean)).concat(v?[v]:[]))];return all.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')+(add?`<option>${ADD}</option>`:'')};
 function teachBar(){return `<div class="tbar"><b>Chế độ giáo viên</b><button class="chip" aria-pressed="${TVIEW==='edit'}" data-tv="edit">Sửa tên & phân loại</button><button class="chip" aria-pressed="${TVIEW==='res'}" data-tv="res">Kết quả học sinh</button><span style="flex:1"></span><span class="tmsg">${CFG.scriptUrl?'Đã nối Google Sheet':'Chưa nối Google Sheet · lưu trên máy này'}</span></div>`}
-function renderEdit(list){return teachBar()+`<p class="thelp">Sửa trực tiếp trong ô. Đổi khối để chuyển bài sang khối khác. Tick "Ẩn" để học sinh không thấy bài. Số thứ tự nhỏ đứng trước.</p>
- <div class="scroll"><table class="tt"><thead><tr><th>TT</th><th>Tên bài</th><th>Mô tả</th><th>Khối</th><th>Môn</th><th>Loại</th><th>Ẩn</th><th></th></tr></thead><tbody>${list.map(a=>{const id=a[5];return `<tr data-id="${esc(id)}">
- <td><input class="ti n" data-f="tt" type="number" value="${a[8]}"></td><td><input class="ti" data-f="ten" value="${esc(a[3])}"></td><td><input class="ti" data-f="mota" value="${esc(a[4])}"></td>
+function renderEdit(list){return teachBar()+`<p class="thelp">Sửa trực tiếp trong ô. <b>Sắp xếp:</b> kéo biểu tượng ⠿ hoặc bấm ▲▼ để đổi chỗ bài. <b>Ôn tập / Dạy học</b> quyết định bài nằm ở mục nào trên trang chủ. Môn và Loại chọn "＋ Thêm mới…" để tự đặt tên mới. Đổi khối để chuyển bài sang khối khác. Tick "Ẩn" để học sinh không thấy bài. Xong bấm <b>Lưu thay đổi</b>.</p>
+ <div class="scroll"><table class="tt"><thead><tr><th></th><th>Thứ tự</th><th>Tên bài</th><th>Mô tả</th><th>Khối</th><th>Ôn tập / Dạy học</th><th>Môn</th><th>Loại</th><th>Ẩn</th><th></th></tr></thead><tbody>${list.map(a=>{const id=a[5];return `<tr data-id="${esc(id)}" draggable="true">
+ <td class="h" title="Kéo để đổi chỗ">⠿</td><td><div class="mv"><button data-mv="-1" title="Lên trên">▲</button><button data-mv="1" title="Xuống dưới">▼</button></div></td><td><input class="ti" data-f="ten" value="${esc(a[3])}"></td><td><input class="ti" data-f="mota" value="${esc(a[4])}"></td>
  <td><select class="ti" data-f="g">${G.map(x=>`<option value="${x.g}"${x.g===a[0]?' selected':''}>${x.g}</option>`).join('')}</select></td>
- <td><select class="ti" data-f="mon">${opt(MONS,a[1])}</select></td><td><select class="ti" data-f="loai">${opt(LOAIS,a[2])}</select></td>
+ <td><select class="ti" data-f="kieu"><option value="Ôn tập"${a[9]==='Ôn tập'?' selected':''}>📝 Ôn tập</option><option value="Dạy học"${a[9]==='Dạy học'?' selected':''}>📖 Dạy học</option></select></td>
+ <td><select class="ti" data-f="mon">${opt(MONS,a[1],'mon')}</select></td><td><select class="ti" data-f="loai">${opt(LOAIS,a[2],'loai')}</select></td>
  <td><input type="checkbox" data-f="an"${a[7]?' checked':''}></td><td><a class="tl" href="${esc(a[6])}" target="_blank">Mở</a></td></tr>`}).join('')}</tbody></table></div>
  <div class="trow tsave"><button class="btn" id="tSave">Lưu thay đổi</button><button class="btn alt" id="tReset">Khôi phục mặc định</button><span class="tmsg" id="tSaved"></span></div>`}
+function dirty(){LSx.set('pu-lessons-cache',LESSONS);const t=$('tSaved');if(t)t.textContent='Chưa lưu lên Sheet — nhớ bấm Lưu thay đổi'}
 function bindEdit(){
   $('grid').querySelectorAll('tr[data-id]').forEach(tr=>tr.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;const l=LESSONS.find(x=>x.id===tr.dataset.id);if(!l)return;
-    let v=e.target.type==='checkbox'?e.target.checked:e.target.value;if(f==='g'||f==='tt')v=+v;l[f]=v;LSx.set('pu-lessons-cache',LESSONS);$('tSaved').textContent='Chưa lưu lên Sheet';}));
+    let v=e.target.type==='checkbox'?e.target.checked:e.target.value;if(f==='g'||f==='tt')v=+v;
+    if(v===ADD){const n=(prompt(f==='mon'?'Tên môn mới (ví dụ: Phonics, IELTS…):':'Tên loại bài mới (ví dụ: Speaking, Phiếu in…):')||'').trim();if(!n){e.target.value=l[f];return}v=n;if(f==='mon'&&!MONS.includes(n))MONS.push(n);if(f==='loai'&&!LOAIS.includes(n))LOAIS.push(n)}
+    if(f==='loai'&&!l.kieu)l.kieu=kieuOf(l);l[f]=v;dirty();if(f==='g'||v===ADD||f==='mon'||f==='loai'){rebuild();render()}}));
+  const rows=()=>[...$('grid').querySelectorAll('tr[data-id]')].map(t=>t.dataset.id);
+  const reorder=ids=>{const base=Math.min(...ids.map(id=>(LESSONS.find(x=>x.id===id)||{}).tt||0));ids.forEach((id,i)=>{const l=LESSONS.find(x=>x.id===id);if(l)l.tt=base+i});dirty();rebuild();render()};
+  $('grid').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const id=b.closest('tr').dataset.id,ids=rows(),i=ids.indexOf(id),j=i+(+b.dataset.mv);if(j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];reorder(ids);SFX.tap();
+    const t=$('grid').querySelector(`tr[data-id="${CSS.escape(id)}"]`);if(t)t.scrollIntoView({block:'nearest'})});
+  let dragId=null;$('grid').querySelectorAll('tr[data-id]').forEach(tr=>{
+    tr.addEventListener('dragstart',e=>{if(!e.target.closest||e.target.closest('input,select'))return;dragId=tr.dataset.id;tr.classList.add('drag');e.dataTransfer.effectAllowed='move'});
+    tr.addEventListener('dragend',()=>{tr.classList.remove('drag');$('grid').querySelectorAll('tr.over').forEach(x=>x.classList.remove('over'))});
+    tr.addEventListener('dragover',e=>{if(!dragId)return;e.preventDefault();$('grid').querySelectorAll('tr.over').forEach(x=>x.classList.remove('over'));tr.classList.add('over')});
+    tr.addEventListener('drop',e=>{e.preventDefault();if(!dragId||dragId===tr.dataset.id){dragId=null;return}const ids=rows().filter(x=>x!==dragId);ids.splice(ids.indexOf(tr.dataset.id),0,dragId);dragId=null;reorder(ids);SFX.tap()})});
   $('tSave').onclick=async()=>{LSx.set('pu-lessons-cache',LESSONS);rebuild();const s=$('tSaved');
-    if(!CFG.scriptUrl){s.textContent='Đã lưu trên máy này';render();return}
-    s.textContent='Đang lưu…';try{const r=await fetch(CFG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'saveLessons',pin:PIN,lessons:LESSONS.map(l=>Object.assign({},l,{path:l.path||DEF_PATH[l.id]}))})});const j=await r.json();
-      s.textContent=j.ok?'Đã lưu lên Google Sheet, học sinh tải lại trang là thấy':'Lỗi: '+(j.error||'')}catch(e){s.textContent='Không lưu được, kiểm tra mạng'}render();SFX.star()};
+    if(!CFG.scriptUrl){render();$('tSaved').textContent='Đã lưu trên máy này';return}
+    s.textContent='Đang lưu…';try{const r=await fetch(CFG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'saveLessons',pin:PIN,lessons:LESSONS.map(l=>Object.assign({},l,{path:l.path||DEF_PATH[l.id],kieu:kieuOf(l)}))})});const j=await r.json();
+      s.textContent=j.ok?(j.v>=2?'Đã lưu lên Google Sheet, học sinh tải lại trang là thấy':'Đã lưu tên, môn, loại, thứ tự. Riêng cột Ôn tập/Dạy học cần cập nhật Apps Script (Code.gs) mới lưu được'):'Lỗi: '+(j.error||'')}catch(e){s.textContent='Không lưu được, kiểm tra mạng'}const msg=s.textContent;render();if($('tSaved'))$('tSaved').textContent=msg;SFX.star()};
   $('tReset').onclick=()=>{LESSONS=(window.PU_LESSONS||[]).map(l=>Object.assign({},l));LSx.set('pu-lessons-cache',null);rebuild();render();$('tSaved').textContent='Đã về mặc định, bấm Lưu để cập nhật Sheet'};
 }
 async function loadRes(){if(!CFG.scriptUrl){RES=LSx.get('pu-queue',[]);return}

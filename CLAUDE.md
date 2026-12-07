@@ -11,7 +11,7 @@ Cô không biết code: trả lời bằng tiếng Việt, xưng "em", gọi "ch
 - `pu-kit.js` — bộ công cụ chung gắn vào MỌI bài: hỏi tên học sinh trước khi vào (bỏ trống → "Cục Dàng"; hoặc "Giáo viên: cả lớp cùng làm" với danh sách lớp thêm/bớt được, lưu theo khối), ghi "Vào bài"/"Nộp bài" về Sheet, thanh công cụ góc dưới trái: Đồng hồ đếm ngược (chỉ chạy khi cô bấm), Gọi tên ngẫu nhiên chia đều (chế độ cả lớp), Bảng ghi chú giảng bài (vẽ đè/nền trắng + ô gõ chữ, lưu theo bài), Nộp bài, Trang chủ. Âm thanh Noel dùng chung `PU.sfx('ok'|'no'|'pick'|'end'|'tap')`.
   Gắn: `<script src="../pu-kit.js" data-id="MÃ_BÀI"></script>` trước `</body>` (bài trong thư mục con dùng `../../pu-kit.js`).
   Bài tự chấm điểm: đặt `window.PU_GETSCORE=()=>({dung,tong,chua,lop})`; nạp script của bài sau cổng hỏi tên bằng `data-load="data.js,app.js"`; đọc `window.PU_STUDENT`, `window.PU_MODE` ('solo'|'group'), `window.PU_ROSTER`.
-- `bai/` — 60 bài (chép từ artifact Claude). Bài một file: `bai/<id>.html`. 13 bài nhiều file: `bai/<id>/index.html` + ảnh/âm thanh/data.
+- `bai/` — 61 bài (chép từ artifact Claude). Bài một file: `bai/<id>.html`. 13 bài nhiều file: `bai/<id>/index.html` + ảnh/âm thanh/data.
 - `google-sheet/Code.gs` — Apps Script nhận dữ liệu (tab "Kết quả", "Danh sách bài"); mật khẩu giáo viên `MAT_KHAU` (mặc định 2026). Sửa file này thì cô phải dán lại vào Apps Script và **Triển khai → Quản lý triển khai → Chỉnh sửa → Phiên bản mới**.
 
 ## Trạng thái (07/12/2026)
@@ -21,6 +21,9 @@ Cô không biết code: trả lời bằng tiếng Việt, xưng "em", gọi "ch
 - **8 bài Test đã tích hợp đầy đủ** (bỏ danh sách/tên cài sẵn, dùng lựa chọn ở cổng, báo điểm): C8x4mbBggZeGzxF5L8aWGb, X6rcWuahJAKjjB61EhmHVq (GS9, mẫu CLASSES big/qa), E1KQeRrvrxJH5SkMxZssEu + 1sfh6472oBu6K66apymDFV (7 Anh 2, mẫu KEY cố định), HeUEFHq63s18Hrg3xse8zw, 2qWzue5oNnJ11VqYh6Gf9b, 8eS4txBf5ut2Vdp58oesi9, 3HfNPT6k54byxh2ZME7xxn. Lưu ý: app.js các bài này bọc trong `{ ... }` — code nối phải đặt TRƯỚC dấu `}` cuối. Các bài này dùng `data-tools="board"` (đã có random/điểm riêng).
 - **15 bài ôn thi lớp 7–8–9 đã nối bằng "cầu nối"** (pu-kit phát sự kiện `pu:ready` {mode,name,roster}; bài nghe sự kiện để thay danh sách lớp/tên, ẩn ô chọn lớp riêng, chuông đúng/sai gọi `PU.sfx('ok'|'no')`): 6pMQ…, 7Qbx…, BgWT…, 7bNK… (mẫu ROS/ACT lớp 8), NP1d… (KT HK1 TA9), 1uSv… (G8 Review, hình hero đã đổi cảnh Noel), QF3q… (G7 Review), FTdw…, C1BB…, U3bb…, UCpe…, PZdF… (mẫu roster/SOLO/setMode), 4oUF… (Unit 6 A Visit, nạp qua data-load), WAaZ… (GS8 sửa bài), QaBR… (Team Battle). Công cụ: `tools/bridge.py` (add_bridge tự chèn vào TRONG script bọc `{…}`), `tools/fam_*.py`.
 - **Đã bỏ hết tên HS / tên lớp cài sẵn** (07/12): tiêu đề bài & lessons.js không còn tên riêng; nhãn "7 Anh 2/8 Anh 2/9 Anh 5/8A2" → "Lớp 7/8/9". `tools/fam_names.py` nối thêm 11 bài có ô chọn tên riêng (QYVv, VGAZ, Bqtj, BfCg, VL7g, M82g, BbQj, DTZM, Nt5u, MUyc, NRKF); danh sách lớp cài sẵn → lấy `pu-roster`. pu-kit `nameSwap()` tự thay tên cũ còn sót trong chữ hiển thị (1 HS → tên em đó, lớp đông → "các em"); bài nào không muốn thay đặt `<html data-noswap>`. J2fA 2 đề đổi tên "Đề A/Đề B". Bài trùng 6p5y (Lesson 4 Vocabulary bản 2) đã ẩn.
+
+- 07/12: thêm bài 1YkcWx9ZvPUnadhXHh8RyV "Ôn tập Test 1-2-3 HK1" (G9, mẫu Test, nối bằng tools/patch_test.py).
+- Trang chủ có lọc **📝 Ôn tập & kiểm tra / 📖 Dạy học** (trường `kieu`; nếu trống thì suy từ Loại theo DEF_KIEU) + lọc môn (tự thêm môn mới); khi "Tất cả" thì chia 2 mục. Trang "Sửa tên & phân loại": kéo ⠿ / ▲▼ để sắp xếp (tự đánh lại tt), cột Ôn tập/Dạy học, Môn/Loại có "＋ Thêm mới…". Code.gs thêm cột 10 "Ôn tập/Dạy học" (trả v:2) — cô cần dán lại Code.gs + Phiên bản mới thì cột này mới lưu lên Sheet.
 
 ## Việc tiếp theo cô muốn
 1. ĐÃ XONG: mọi bài dùng chung cổng vào bài của pu-kit.
