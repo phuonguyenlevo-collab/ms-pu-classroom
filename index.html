@@ -194,6 +194,9 @@ const G=[
 const CFG=window.PU_CONFIG||{};
 const LSx={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let LESSONS=(LSx.get('pu-lessons-cache',null)||window.PU_LESSONS||[]).slice();
+/* bài mới thêm vào lessons.js luôn hiện ra, kể cả khi máy đã lưu bản cũ */
+const addNew=arr=>{const k=new Set(arr.map(l=>l.id));return arr.concat((window.PU_LESSONS||[]).filter(l=>!k.has(l.id)).map(l=>Object.assign({},l)))};
+LESSONS=addNew(LESSONS);
 const DEF_PATH={};(window.PU_LESSONS||[]).forEach(l=>DEF_PATH[l.id]=l.path);
 const DEF_KIEU={'Kiểm tra':'Ôn tập','Thi thử':'Ôn tập','Ôn tập':'Ôn tập','Luyện tập':'Ôn tập','Bài giảng':'Dạy học','Vocab':'Dạy học','Trò chơi':'Dạy học','Thí nghiệm':'Dạy học'};
 const kieuOf=l=>l.kieu==='Ôn tập'||l.kieu==='Dạy học'?l.kieu:(DEF_KIEU[l.loai]||'Dạy học');
