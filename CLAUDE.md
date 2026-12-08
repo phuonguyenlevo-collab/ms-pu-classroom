@@ -28,6 +28,8 @@ Cô không biết code: trả lời bằng tiếng Việt, xưng "em", gọi "ch
 - 07/12: thêm bài 97NaQ2gRHXd6vJH1cdRC9V "Test 04 Cuối kì 1" (G9, Kiểm tra, tt 50.2; mẫu Test: âm thanh Noel đa dạng + bảng ghi chú riêng, không tên cài sẵn, nối bằng tools/patch_test.py).
 - Trang chủ có lọc **📝 Ôn tập & kiểm tra / 📖 Dạy học** (trường `kieu`; nếu trống thì suy từ Loại theo DEF_KIEU) + lọc môn (tự thêm môn mới); khi "Tất cả" thì chia 2 mục. Trang "Sửa tên & phân loại": kéo ⠿ / ▲▼ để sắp xếp (tự đánh lại tt), cột Ôn tập/Dạy học, Môn/Loại có "＋ Thêm mới…". Code.gs thêm cột 10 "Ôn tập/Dạy học" (trả v:2) — cô cần dán lại Code.gs + Phiên bản mới thì cột này mới lưu lên Sheet.
 
+- 08/12: nhạc nền Silent Night có trong MỌI bài (pu-kit: nút "🎵 Nhạc: bật/tắt" ở thanh công cụ góc dưới trái, `PU.music(v)`). Bật/tắt dùng chung khoá localStorage `pu-music` với nút Nhạc ở trang chủ → bật ở đâu thì vào bài khác vẫn bật.
+
 ## Việc tiếp theo cô muốn
 1. ĐÃ XONG: mọi bài dùng chung cổng vào bài của pu-kit.
 2. Theme Noel: ĐÃ đổi bảng màu 47 bài sang đỏ Noel/xanh thông/vàng kim/nền kem bằng `tools/noel_theme.py` (bài đã đổi có `<html data-noel="1">`; bài màu-có-nghĩa như thang pH chỉ đổi :root; phiếu in đen trắng LHvF/MUyc/NRKF giữ nguyên). pu-kit thêm dây đèn nhấp nháy trên đầu + tuyết nhẹ (tắt ở nút tên góc dưới trái). Âm thanh đúng/sai đã đồng bộ ở 23 bài (8 Test + 15 bài ôn thi); các bài còn lại vẫn âm thanh riêng.

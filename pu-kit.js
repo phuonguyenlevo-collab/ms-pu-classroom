@@ -23,6 +23,18 @@ const ac=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();i
 function tone(f,t,d,v,type){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),T=c.currentTime+t;o.type=type||'sine';o.frequency.setValueAtTime(f,T);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+.015);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g);g.connect(c.destination);o.start(T);o.stop(T+d+.05)}
 const bell=(f,t,d=.6,v=.16)=>{tone(f,t,d,v);tone(f*2.76,t,d*.5,v*.22);tone(f*5.4,t,d*.25,v*.08)};
 function jingle(t,d){const c=ac();if(!c)return;const n=Math.floor(c.sampleRate*.05),b=c.createBuffer(1,n,c.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);for(let x=0;x<d;x+=.09){const s=c.createBufferSource(),hp=c.createBiquadFilter(),g=c.createGain();s.buffer=b;hp.type='highpass';hp.frequency.value=6500;g.gain.value=.18;s.connect(hp);hp.connect(g);g.connect(c.destination);s.start(c.currentTime+t+x)}}
+/* ---------- nhạc nền Silent Night (hộp nhạc), dùng chung trang chủ + mọi bài; nhớ bật/tắt qua localStorage 'pu-music' ---------- */
+const MU={on:false,mg:null,t:null};try{MU.on=localStorage.getItem('pu-music')==='on'}catch(e){}
+const MN={C4:262,D4:294,E4:330,F4:349,G4:392,A4:440,B4:494,C5:523,D5:587,E5:659,F5:698,G2:98,F2:87,C3:131};
+const MMEL=[['G4',1.5],['A4',.5],['G4',1],['E4',3],['G4',1.5],['A4',.5],['G4',1],['E4',3],['D5',2],['D5',1],['B4',3],['C5',2],['C5',1],['G4',3],['A4',2],['A4',1],['C5',1.5],['B4',.5],['A4',1],['G4',1.5],['A4',.5],['G4',1],['E4',3],['A4',2],['A4',1],['C5',1.5],['B4',.5],['A4',1],['G4',1.5],['A4',.5],['G4',1],['E4',3],['D5',2],['D5',1],['F5',1.5],['D5',.5],['B4',1],['C5',3],['E5',3],['C5',1],['G4',1],['E4',1],['G4',1.5],['F4',.5],['D4',1],['C4',6]];
+const MBASS=['C3','C3','G2','C3','F2','C3','F2','C3','G2','C3','C3','C3','C3','C3'],MBEAT=.62;
+function mTone(f,t,d,v,type){const c=ac();if(!c||!MU.mg)return;const o=c.createOscillator(),g=c.createGain(),T=c.currentTime+t;o.type=type||'sine';o.frequency.setValueAtTime(f,T);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+.03);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g);g.connect(MU.mg);o.start(T);o.stop(T+d+.05)}
+const mChime=(f,t,d,v)=>{mTone(f,t,d,v);mTone(f*2,t,d*.6,v*.18);mTone(f*3.01,t,d*.35,v*.06)};
+function musicPlay(){const c=ac();if(!c||!MU.on)return;clearTimeout(MU.t);if(!MU.mg){MU.mg=c.createGain();MU.mg.gain.value=.75;MU.mg.connect(c.destination)}
+  let t=.1;MMEL.forEach(([n,b])=>{mChime(MN[n],t,Math.max(1.2,b*MBEAT*1.6),.06);t+=b*MBEAT});MBASS.forEach((n,i)=>mTone(MN[n],.1+i*3*MBEAT,3*MBEAT*1.1,.03,'triangle'));MU.t=setTimeout(musicPlay,(t+2.5)*1000)}
+function musicStop(){clearTimeout(MU.t);const c=AC,m=MU.mg;MU.mg=null;if(!c||!m)return;const T=c.currentTime;m.gain.cancelScheduledValues(T);m.gain.setValueAtTime(m.gain.value,T);m.gain.linearRampToValueAtTime(.0001,T+.4);setTimeout(()=>{try{m.disconnect()}catch(e){}},450)}
+function musicSet(v){MU.on=v;try{localStorage.setItem('pu-music',v?'on':'off')}catch(e){}if(v)musicPlay();else musicStop();
+  document.querySelectorAll('.pu-mu').forEach(b=>{b.textContent=v?'🎵 Nhạc: bật':'🔇 Nhạc: tắt';b.setAttribute('aria-pressed',v)})}
 const SFX={
  tap(){bell(1568,0,.3,.1)},
  pick(){[784,988,1175,1568].forEach((f,i)=>bell(f,i*.08,.5,.13));jingle(0,.5)},
@@ -43,7 +55,7 @@ async function post(row){const url=CFG().scriptUrl;const q=LS.get('pu-queue',[])
 function row(type,extra){const m=lessonMeta();return Object.assign({t:new Date().toISOString(),ten:P.name,id:LID,bai:m.ten||document.title,khoi:m.g!=null?m.g:'',loai:type,che_do:P.mode==='group'?'Cả lớp':'Cá nhân'},extra||{})}
 
 /* ---------- trạng thái ---------- */
-const P=window.PU={name:'',mode:'solo',roster:[],start:Date.now(),sfx:k=>{try{SFX[k]&&SFX[k]()}catch(e){}},
+const P=window.PU={music:v=>musicSet(v===undefined?!MU.on:!!v),name:'',mode:'solo',roster:[],start:Date.now(),sfx:k=>{try{SFX[k]&&SFX[k]()}catch(e){}},
   report(score){return post(row('Nộp bài',score))},call:n=>n||(P.mode==='group'?'cả lớp':P.name)||DEFNAME(),
   saveRoster(r){P.roster.splice(0,P.roster.length,...r);LS.set('pu-roster',P.roster.slice());try{sessionStorage.setItem('pu-session',JSON.stringify({name:P.name,mode:P.mode,roster:P.roster.slice()}))}catch(e){}}};
 
@@ -72,7 +84,7 @@ const CSS=`
 .pu-link{background:none;border:0;color:#0f3d2a;font-weight:800;text-decoration:underline;cursor:pointer;font-size:14px;padding:6px 0}
 .pu-dock{position:fixed;left:12px;bottom:12px;z-index:2147482000;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 24px)}
 .pu-dock button{min-height:42px;padding:6px 12px;border:2.5px solid #111;border-radius:999px;background:#fff;color:#111;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:2px 2px 0 #111}
-.pu-dock .pu-me{background:#c9f56b}.pu-dock .pu-tg{background:#0f3d2a;color:#fff}
+.pu-dock .pu-me{background:#c9f56b}.pu-dock .pu-mu[aria-pressed="true"]{background:#fff3c4}.pu-dock .pu-tg{background:#0f3d2a;color:#fff}
 .pu-dock.min button:not(.pu-tg){display:none}
 .pu-panel{position:fixed;left:12px;bottom:66px;z-index:2147482500;width:min(380px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#fff;color:#111;border:3px solid #111;border-radius:18px;box-shadow:6px 6px 0 #111;padding:16px}
 .pu-panel h3{margin:0 0 8px;font:900 italic 20px/1.1 "Be Vietnam Pro"}
@@ -197,10 +209,12 @@ function dock(){
   if(TOOLS.includes('timer'))b.push('<button data-a="timer">Đồng hồ</button>');
   if(TOOLS.includes('random')&&P.mode==='group')b.push('<button data-a="random" class="pu-hot">Thi đua · Random</button>');
   if(TOOLS.includes('board'))b.push('<button data-a="board">Bảng ghi chú</button>');
+  b.push(`<button data-a="music" class="pu-mu" aria-pressed="${MU.on}" title="Bật/tắt nhạc nền">${MU.on?'🎵 Nhạc: bật':'🔇 Nhạc: tắt'}</button>`);
   b.push('<button data-a="submit">Nộp bài</button>',`<button data-a="home">Trang chủ</button>`);
   const d=el(`<div class="pu-dock">${b.join('')}</div>`).firstElementChild;
   d.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;SFX.tap();const k=a.dataset.a;
     if(k==='min'){d.classList.toggle('min');closePanel()}
+    else if(k==='music')musicSet(!MU.on)
     else if(k==='me')meP();else if(k==='timer')timerP();else if(k==='random')classP();else if(k==='board')board();else if(k==='submit')submit();
     else if(k==='home')location.href=ROOT+'index.html'});
 }
@@ -320,6 +334,7 @@ async function boot(){
   try{document.dispatchEvent(new CustomEvent('pu:ready',{detail:{mode:P.mode,name:P.name,roster:P.roster.slice()}}))}catch(e){}
   for(const s of LOAD)await loadScript(new URL(s,location.href).href);
   dock();
+  if(MU.on){musicPlay();const go=()=>{document.removeEventListener('pointerdown',go,true);if(MU.on&&AC&&AC.state!=='running'){AC.resume();musicPlay()}};document.addEventListener('pointerdown',go,true)}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
