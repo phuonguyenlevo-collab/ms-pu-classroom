@@ -14,7 +14,7 @@ Cô không biết code: trả lời bằng tiếng Việt, xưng "em", gọi "ch
 - `bai/` — 61 bài (chép từ artifact Claude). Bài một file: `bai/<id>.html`. 13 bài nhiều file: `bai/<id>/index.html` + ảnh/âm thanh/data.
 - `google-sheet/Code.gs` — Apps Script nhận dữ liệu (tab "Kết quả", "Danh sách bài"); mật khẩu giáo viên `MAT_KHAU` (mặc định 2026). Sửa file này thì cô phải dán lại vào Apps Script và **Triển khai → Quản lý triển khai → Chỉnh sửa → Phiên bản mới**.
 
-## Trạng thái (07/12/2026)
+## Trạng thái (08/12/2026)
 - Đã nối Google Sheet, Web App chạy được.
 - Cổng vào bài (pu-kit) có 2 lựa chọn: **Lớp đông** (cô nhập danh sách HS hôm nay — một danh sách chung `pu-roster`, không chia lớp nữa) hoặc **Lớp 1 học sinh** (nhập tên em đó). Lựa chọn được nhớ trong phiên (sessionStorage `pu-session`), sang bài khác có nút "Tiếp tục như bài trước".
 - Lớp đông: nút **Thi đua · Random** — random chia đều, bấm tên để cô tự gọi, nút −/+ điểm, vắng/có mặt, thêm/sửa danh sách; Nộp bài gửi điểm từng em ("Điểm thi đua") về Sheet.
@@ -23,6 +23,7 @@ Cô không biết code: trả lời bằng tiếng Việt, xưng "em", gọi "ch
 - **Đã bỏ hết tên HS / tên lớp cài sẵn** (07/12): tiêu đề bài & lessons.js không còn tên riêng; nhãn "7 Anh 2/8 Anh 2/9 Anh 5/8A2" → "Lớp 7/8/9". `tools/fam_names.py` nối thêm 11 bài có ô chọn tên riêng (QYVv, VGAZ, Bqtj, BfCg, VL7g, M82g, BbQj, DTZM, Nt5u, MUyc, NRKF); danh sách lớp cài sẵn → lấy `pu-roster`. pu-kit `nameSwap()` tự thay tên cũ còn sót trong chữ hiển thị (1 HS → tên em đó, lớp đông → "các em"); bài nào không muốn thay đặt `<html data-noswap>`. J2fA 2 đề đổi tên "Đề A/Đề B". Bài trùng 6p5y (Lesson 4 Vocabulary bản 2) đã ẩn.
 
 - 07/12: thêm bài 1YkcWx9ZvPUnadhXHh8RyV "Ôn tập Test 1-2-3 HK1" (G9, mẫu Test, nối bằng tools/patch_test.py).
+- 08/12: thêm bài K1bs1bL5dmdGB8aeLbFejv "G8 Science End-Term 1 Review" (G8, Science, Ôn tập, tt 46.5): vocab 32 từ + Radio, 3 phần ôn study pack (Forces & Motion, Chemistry, Body & Nutrition), Practice Test ETT1 13 câu tương tác + key chi tiết; theme Noel, bảng lớp/random/điểm riêng (data-tools="board"), cầu nối pu:ready, PU_GETSCORE.
 - 07/12: thêm bài 97NaQ2gRHXd6vJH1cdRC9V "Test 04 Cuối kì 1" (G9, Kiểm tra, tt 50.2; mẫu Test: âm thanh Noel đa dạng + bảng ghi chú riêng, không tên cài sẵn, nối bằng tools/patch_test.py).
 - Trang chủ có lọc **📝 Ôn tập & kiểm tra / 📖 Dạy học** (trường `kieu`; nếu trống thì suy từ Loại theo DEF_KIEU) + lọc môn (tự thêm môn mới); khi "Tất cả" thì chia 2 mục. Trang "Sửa tên & phân loại": kéo ⠿ / ▲▼ để sắp xếp (tự đánh lại tt), cột Ôn tập/Dạy học, Môn/Loại có "＋ Thêm mới…". Code.gs thêm cột 10 "Ôn tập/Dạy học" (trả v:2) — cô cần dán lại Code.gs + Phiên bản mới thì cột này mới lưu lên Sheet.
 

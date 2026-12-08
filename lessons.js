@@ -1,6 +1,17 @@
 /* Danh sách bài mặc định. Khi đã nối Google Sheet, tên/phân loại trong Sheet sẽ được ưu tiên. */
 window.PU_LESSONS=[
 {
+"id": "K1bs1bL5dmdGB8aeLbFejv",
+"g": 8,
+"mon": "Science",
+"loai": "Ôn tập",
+"ten": "G8 Science End-Term 1 Review",
+"mota": "Ôn tập cuối kì 1 Science 8: vocab, study pack, Practice Test có key",
+"an": false,
+"tt": 46.5,
+"path": "bai/K1bs1bL5dmdGB8aeLbFejv.html"
+},
+{
 "id": "MDUEuc473EHJu1L92p7rcZ",
 "g": 6,
 "mon": "English",
