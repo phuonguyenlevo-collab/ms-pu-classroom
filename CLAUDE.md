@@ -42,3 +42,5 @@ Luôn kèm key đáp án chi tiết; vocab có audio; đáp án ABCD ẩn đến
 - GitHub chỉ cho tải lên web tối đa 100 file/lần — nay sửa trực tiếp trong repo rồi push là xong.
 - Không dùng tính năng riêng của Claude artifact (window.claude db/storage) vì web chạy ngoài Claude.
 - POST lên Apps Script dùng `Content-Type: text/plain` để tránh CORS preflight.
+
+- 08/12: thêm bài 10b88f04-1872-445f-a18a-06a1902e2d0e "Ôn tập HK1 test 1+2" (G6, English, Ôn tập, tt 9) — bài nhiều file `bai/10b88…/` (index.html + data.js + app.js). Check Vocab gõ từ (Unit 5 + HK1 + Word Form), 3 đề (Unit 5, HK1 Đề 1, Đề 2), đề tương tự A/B, bài mở rộng; đồng hồ 35 phút, roster/random/điểm riêng (data-tools="board"), cầu nối pu:ready, PU_GETSCORE. Giọng đọc = Web Speech en-GB (chưa có mp3); script bài nghe tự soạn lại. Unit 5 câu 6 đề gốc mơ hồ (đáp án A).
