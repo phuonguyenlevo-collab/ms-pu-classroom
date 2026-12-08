@@ -40,7 +40,7 @@ async function post(row){const url=CFG().scriptUrl;const q=LS.get('pu-queue',[])
   if(!url){LS.set('pu-queue',q.slice(-300));return false}
   const keep=[];for(const r of q){try{await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'log',row:r}),keepalive:true})}catch(e){keep.push(r)}}
   LS.set('pu-queue',keep.slice(-300));return keep.length===0}
-function row(type,extra){const m=lessonMeta();return Object.assign({t:new Date().toISOString(),ten:P.name,id:LID,bai:m.ten||document.title,khoi:m.g||'',loai:type,che_do:P.mode==='group'?'Cả lớp':'Cá nhân'},extra||{})}
+function row(type,extra){const m=lessonMeta();return Object.assign({t:new Date().toISOString(),ten:P.name,id:LID,bai:m.ten||document.title,khoi:m.g!=null?m.g:'',loai:type,che_do:P.mode==='group'?'Cả lớp':'Cá nhân'},extra||{})}
 
 /* ---------- trạng thái ---------- */
 const P=window.PU={name:'',mode:'solo',roster:[],start:Date.now(),sfx:k=>{try{SFX[k]&&SFX[k]()}catch(e){}},

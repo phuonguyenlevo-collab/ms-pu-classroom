@@ -1,6 +1,6 @@
 # Ms.Uyên (Pu) Classroom
 
-Web ôn tập cho học sinh của cô Phương Uyên (Ms.Pu / Ms.Uyên), giáo viên Tiếng Anh, Maths & Science (dạy bằng tiếng Anh), khối 6–10.
+Web ôn tập cho học sinh của cô Phương Uyên (Ms.Pu / Ms.Uyên), giáo viên Tiếng Anh, Maths & Science (dạy bằng tiếng Anh), khối Starters, 6–10.
 Chạy trên GitHub Pages: https://phuonguyenlevo-collab.github.io/ms-pu-classroom/
 Cô không biết code: trả lời bằng tiếng Việt, xưng "em", gọi "chị"; giải thích từng bước bấm ở đâu; ưu tiên sản phẩm đẹp, trực quan.
 
@@ -24,6 +24,7 @@ Cô không biết code: trả lời bằng tiếng Việt, xưng "em", gọi "ch
 
 - 07/12: thêm bài 1YkcWx9ZvPUnadhXHh8RyV "Ôn tập Test 1-2-3 HK1" (G9, mẫu Test, nối bằng tools/patch_test.py).
 - 08/12: bài K1bs1bL5dmdGB8aeLbFejv "G8 Science End-Term 1 Review" (G8, Science, Ôn tập, tt 46.5) — bài nhiều file `bai/K1bs…/` (index.html + data.js + app.js + audio.js + audio/*.mp3). Làm theo mẫu Science 9 Review: 8 bài theo study pack (mỗi bài: vocab có audio + Radio, key notes có hình SVG, practice nhiều bài label kiểu bấm ô số rồi bấm từ), cộng Practice Test ETT1 13 câu + key chi tiết. **Giọng đọc tự nhiên**: 253 file mp3 thu bằng Kokoro TTS (giọng bf_emma, en-GB, tải model từ GitHub release thewh1teagle/kokoro-onnx; Bing/edge-tts và HuggingFace bị chặn), tên file = djb2 base36 của câu đã clean; thiếu file thì dùng giọng máy. Bảng lớp/random/điểm riêng (data-tools="board"), cầu nối pu:ready, PU_GETSCORE.
+- 08/12: **mở mục Starters** trên trang chủ: khối `g:0` (G có `n:'Starters'`, hàm `GL()` hiện tên tab/tiêu đề; pu-kit gửi khoi 0). Bài đầu tiên ErS1ZU2zAxdemEtmuzp4DU "Tổng ôn Starters Part 1" (thư mục `bai/ErS1ZU2zAxdemEtmuzp4DU/` gồm index.html + data.js + img/ Twemoji SVG): Get Ready for Starters tr.25–74 (Unit 4–10, Revision 1–2), 14 phần · 289 câu: vocab 126 từ có hình + Radio, Look & write, Tick ✓✗, Matching (bấm nối), Điền khuyết, To be, Present simple, There is/are, some/any · much/many, Doing/can/where, Grammar mix, Listening (giọng Web Speech tự nhiên, ưu tiên Microsoft Natural trên Edge), Reading & Writing chia đôi, Nghe & viết, tab Sửa lỗi ×12 (từ sai tự gom, chép 12 lần). data-tools="board", cầu nối pu:ready, PU_GETSCORE.
 - 07/12: thêm bài 97NaQ2gRHXd6vJH1cdRC9V "Test 04 Cuối kì 1" (G9, Kiểm tra, tt 50.2; mẫu Test: âm thanh Noel đa dạng + bảng ghi chú riêng, không tên cài sẵn, nối bằng tools/patch_test.py).
 - Trang chủ có lọc **📝 Ôn tập & kiểm tra / 📖 Dạy học** (trường `kieu`; nếu trống thì suy từ Loại theo DEF_KIEU) + lọc môn (tự thêm môn mới); khi "Tất cả" thì chia 2 mục. Trang "Sửa tên & phân loại": kéo ⠿ / ▲▼ để sắp xếp (tự đánh lại tt), cột Ôn tập/Dạy học, Môn/Loại có "＋ Thêm mới…". Code.gs thêm cột 10 "Ôn tập/Dạy học" (trả v:2) — cô cần dán lại Code.gs + Phiên bản mới thì cột này mới lưu lên Sheet.
 

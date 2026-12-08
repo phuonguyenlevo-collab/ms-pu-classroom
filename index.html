@@ -210,11 +210,13 @@ async function pullSheet(){if(!CFG.scriptUrl)return;try{const r=await fetch(CFG.
 
 
 G.splice(0,G.length,
+ {g:0,c:'#ff5d8f',d:'Cambridge Starters',n:'Starters'},
  {g:6,c:'#e63946',d:'Global Success 6'},
  {g:7,c:'#1f9a5a',d:'GS7 · EMG'},
  {g:8,c:'#2f7cf0',d:'GS8 · Maths · Science'},
  {g:9,c:'#8b4dff',d:'GS9 · Science 9'},
  {g:10,c:'#f08a00',d:'Global Success 10'});
+const GL=g=>{const x=G.find(y=>y.g===g);return x&&x.n?x.n:'Khối '+g};
 const SUBS=['Tất cả','English','Maths','Science'];
 const TC={'Kiểm tra':'#ffd6d9','Thi thử':'#ffd6d9','Ôn tập':'#e9fbc0','Vocab':'#d9ecff','Bài giảng':'#fff1c2','Luyện tập':'#ece1ff','Trò chơi':'#ffe0c7','Thí nghiệm':'#d6f5ea'};
 const $=id=>document.getElementById(id);
@@ -270,7 +272,7 @@ $('mq').textContent=MQ.repeat(6);
 /* grades + lessons */
 let grade=6,sub='Tất cả',kieu='Tất cả',q='';
 const fromHash=()=>{const m=location.hash.match(/^#khoi-(\d+)$/);if(m&&G.some(x=>x.g==+m[1]))grade=+m[1]};
-const renderTabs=()=>{$('tabs').innerHTML=G.map(x=>`<button role="tab" style="--c:${x.c}" aria-selected="${x.g===grade}" data-g="${x.g}">Khối ${x.g}<small>${A.filter(a=>a[0]===x.g).length}</small></button>`).join('')};
+const renderTabs=()=>{$('tabs').innerHTML=G.map(x=>`<button role="tab" style="--c:${x.c}" aria-selected="${x.g===grade}" data-g="${x.g}">${GL(x.g)}<small>${A.filter(a=>a[0]===x.g).length}</small></button>`).join('')};
 const KIEUS=[['Tất cả','Tất cả'],['Ôn tập','📝 Ôn tập & kiểm tra'],['Dạy học','📖 Dạy học']];
 const renderSubs=()=>{const inG=A.filter(a=>a[0]===grade),has=[...new Set(inG.map(a=>a[1]))],hk=new Set(inG.map(a=>a[9]));
   const subs=['Tất cả',...SUBS.slice(1).filter(x=>has.includes(x)),...has.filter(x=>!SUBS.includes(x))];
@@ -278,7 +280,7 @@ const renderSubs=()=>{const inG=A.filter(a=>a[0]===grade),has=[...new Set(inG.ma
 const render=()=>{
   const gi=G.find(x=>x.g===grade);
   $('head').style.setProperty('--c',gi.c);
-  $('ttl').innerHTML='Khối <span>'+grade+'</span>';
+  $('ttl').innerHTML=gi.n?'<span>'+gi.n+'</span>':'Khối <span>'+grade+'</span>';
   const k=q.trim().toLowerCase();
   const list=A.filter(a=>a[0]===grade&&(sub==='Tất cả'||a[1]===sub)&&(kieu==='Tất cả'||a[9]===kieu)&&(!k||(a[3]+' '+a[4]+' '+a[2]).toLowerCase().includes(k)));
   $('count').textContent=(TEACH?'Chế độ giáo viên · ':'')+list.length+' bài · '+gi.d;
@@ -318,7 +320,7 @@ function teachBar(){return `<div class="tbar"><b>Chế độ giáo viên</b><but
 function renderEdit(list){return teachBar()+`<p class="thelp">Sửa trực tiếp trong ô. <b>Sắp xếp:</b> kéo biểu tượng ⠿ hoặc bấm ▲▼ để đổi chỗ bài. <b>Ôn tập / Dạy học</b> quyết định bài nằm ở mục nào trên trang chủ. Môn và Loại chọn "＋ Thêm mới…" để tự đặt tên mới. Đổi khối để chuyển bài sang khối khác. Tick "Ẩn" để học sinh không thấy bài. Xong bấm <b>Lưu thay đổi</b>.</p>
  <div class="scroll"><table class="tt"><thead><tr><th></th><th>Thứ tự</th><th>Tên bài</th><th>Mô tả</th><th>Khối</th><th>Ôn tập / Dạy học</th><th>Môn</th><th>Loại</th><th>Ẩn</th><th></th></tr></thead><tbody>${list.map(a=>{const id=a[5];return `<tr data-id="${esc(id)}" draggable="true">
  <td class="h" title="Kéo để đổi chỗ">⠿</td><td><div class="mv"><button data-mv="-1" title="Lên trên">▲</button><button data-mv="1" title="Xuống dưới">▼</button></div></td><td><input class="ti" data-f="ten" value="${esc(a[3])}"></td><td><input class="ti" data-f="mota" value="${esc(a[4])}"></td>
- <td><select class="ti" data-f="g">${G.map(x=>`<option value="${x.g}"${x.g===a[0]?' selected':''}>${x.g}</option>`).join('')}</select></td>
+ <td><select class="ti" data-f="g">${G.map(x=>`<option value="${x.g}"${x.g===a[0]?' selected':''}>${x.n||x.g}</option>`).join('')}</select></td>
  <td><select class="ti" data-f="kieu"><option value="Ôn tập"${a[9]==='Ôn tập'?' selected':''}>📝 Ôn tập</option><option value="Dạy học"${a[9]==='Dạy học'?' selected':''}>📖 Dạy học</option></select></td>
  <td><select class="ti" data-f="mon">${opt(MONS,a[1],'mon')}</select></td><td><select class="ti" data-f="loai">${opt(LOAIS,a[2],'loai')}</select></td>
  <td><input type="checkbox" data-f="an"${a[7]?' checked':''}></td><td><a class="tl" href="${esc(a[6])}" target="_blank">Mở</a></td></tr>`}).join('')}</tbody></table></div>
