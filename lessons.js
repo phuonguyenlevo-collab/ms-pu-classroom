@@ -6,10 +6,10 @@ window.PU_LESSONS=[
 "mon": "Science",
 "loai": "Ôn tập",
 "ten": "G8 Science End-Term 1 Review",
-"mota": "Ôn tập cuối kì 1 Science 8: vocab, study pack, Practice Test có key",
+"mota": "8 bài ôn theo study pack: vocab có audio, key notes có hình, nhiều bài label + Practice Test có key",
 "an": false,
 "tt": 46.5,
-"path": "bai/K1bs1bL5dmdGB8aeLbFejv.html"
+"path": "bai/K1bs1bL5dmdGB8aeLbFejv/"
 },
 {
 "id": "MDUEuc473EHJu1L92p7rcZ",

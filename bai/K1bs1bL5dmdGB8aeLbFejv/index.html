@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi" data-noel="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G8 Science End-Term 1 Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,700;0,800;1,700&family=Mountains+of+Christmas:wght@700&family=Source+Serif+4:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lớp ôn thi vui, rõ, chữ to cho máy chiếu
+   IDEA: sổ ôn thi Science như một tấm thiệp Noel: mỗi chủ đề là một thẻ quà
+   PICTURE: thẻ kiến thức, câu hỏi 2x2, đồ thị quãng đường–thời gian vẽ thật
+   COLOUR and TYPE: đỏ Noel, xanh thông, vàng kim, nền kem; Be Vietnam Pro, Mountains of Christmas, Source Serif 4
+   LAYOUT: thanh đỏ trên cùng, tab đánh số có đếm đúng/tổng, nội dung zoom 100–210% */
+:root{--red:#D7263D;--red2:#B51D31;--green:#1E7F4F;--green2:#14603A;--gold:#F2B33D;--bg:#FFF8EE;--soft:#FFEFE2;--line:#F1DCC4;--ink:#3A2A1E;
+--card:#fff;--mute:#7a6553;--okb:#e3f6ea;--nob:#fde4e6;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em}
+.deco{font-family:"Mountains of Christmas",cursive}
+header{position:sticky;top:0;z-index:30;background:var(--red);color:#fff;border-bottom:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px max(1.5vw,8px)}
+header .brand{font:700 25px "Mountains of Christmas",cursive;margin-right:4px;white-space:nowrap}
+.hb{border:0;border-radius:999px;background:rgba(255,255,255,.17);color:#fff;font-weight:800;padding:7px 13px;min-height:42px}
+.hb:hover{background:rgba(255,255,255,.3)}.hb.gold{background:var(--gold);color:#3A2A1E}
+.sp{flex:1}
+.zoom{display:flex;align-items:center;gap:2px;background:rgba(0,0,0,.15);border-radius:999px;padding:3px}.zoom b{min-width:52px;text-align:center}
+#tabs{position:sticky;top:60px;z-index:29;display:flex;gap:6px;overflow-x:auto;background:var(--soft);padding:7px max(1.5vw,8px);border-bottom:2px solid var(--line)}
+#tabs button{flex:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:5px 12px;font-weight:800;min-height:42px}
+#tabs button.on{border-color:var(--green);background:var(--green);color:#fff}
+#tabs .cnt{display:inline-block;margin-left:6px;background:var(--gold);color:#3A2A1E;border-radius:8px;padding:0 6px;font-size:.85em}
+main{max-width:1500px;margin:0 auto;padding:.8em max(2.5vw,10px) 4em}
+.title{font:700 2em "Mountains of Christmas",cursive;color:var(--red2)}
+.lead{color:var(--mute);margin:-.3em 0 .9em}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:.75em 1em;margin-bottom:.8em;box-shadow:0 3px 0 var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19em),1fr));gap:.75em}
+.grid .card{margin:0}
+.card h3{color:var(--green2)}
+.btn{border:0;border-radius:12px;padding:.4em .9em;min-height:44px;font-weight:800;background:var(--green);color:#fff}
+.btn:hover{background:var(--green2)}.btn.red{background:var(--red)}.btn.ghost{background:var(--soft);color:var(--ink);border:2px solid var(--line)}
+.btn.gold{background:var(--gold);color:#3A2A1E}
+.row{display:flex;flex-wrap:wrap;gap:.45em;align-items:center}
+.say{display:inline-flex;align-items:center;justify-content:center;width:1.85em;height:1.85em;border-radius:50%;border:0;background:#e3f2ea;color:var(--green);vertical-align:middle;margin-left:.2em;flex:none;font-size:1em}
+.say:hover{background:var(--green);color:#fff}.say svg{width:1em;height:1em}
+.ipa{font-family:"Source Serif 4",serif;color:var(--green);font-weight:500}
+.pos{color:var(--mute);font-style:italic}
+.rv{border:2px dashed var(--gold);background:#fff8e6;border-radius:12px;padding:.35em .7em;font-weight:800;min-height:44px;text-align:left}
+.rv.open{border-style:solid;border-color:var(--green);background:var(--okb);color:var(--green2)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:2px solid var(--line);padding:.35em .5em;text-align:left;vertical-align:top}th{color:var(--red2)}
+/* vocab */
+.vrow{display:grid;grid-template-columns:2.2em minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr);gap:.5em;align-items:center;padding:.45em .3em;border-bottom:2px dashed var(--line)}
+.vrow .w{font-weight:800;font-size:1.15em;color:var(--red2)}.vrow.play{background:#fff3c7;border-radius:10px}
+.vn{color:var(--green2);font-weight:800}
+@media(max-width:700px){.vrow{grid-template-columns:2.2em minmax(0,1fr)}.vrow>*:nth-child(n+3){grid-column:2}}
+/* questions */
+.q{background:#fff;border:2px solid var(--line);border-radius:18px;padding:.8em 1em;margin-bottom:.8em}
+.qt{font-weight:800;margin-bottom:.5em}.qn{display:inline-grid;place-items:center;min-width:2em;height:1.9em;padding:0 .3em;border-radius:10px;background:var(--red);color:#fff;margin-right:.4em}
+.pts{color:var(--mute);font-weight:700;font-size:.85em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.opt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:3px solid var(--line);background:var(--soft);border-radius:14px;padding:.45em .7em;min-height:2.7em;transition:transform .12s}
+.opt .l{display:flex;gap:.5em;align-items:center}
+.opt b.k{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:#fff;border:2px solid var(--line);flex:none}
+.opt:hover{transform:translateY(-2px)}.opt.sel{border-color:var(--gold);background:#fff3c7}
+.opt.ok{border-color:var(--green);background:var(--okb)}.opt.bad{border-color:var(--red);background:var(--nob);animation:shake .4s}
+.opt .m{font-size:.85em;color:var(--green2);font-weight:700;margin-top:.15em}
+.sel-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:.5em;align-items:center;padding:.3em 0;border-bottom:2px dashed var(--line)}
+select,.inp,textarea{width:100%;border:3px solid var(--line);border-radius:12px;background:var(--soft);padding:.3em .5em;min-height:44px;font-size:1em}
+select:focus,.inp:focus,textarea:focus{outline:3px solid var(--gold)}
+.okf{border-color:var(--green)!important;background:var(--okb)!important}.badf{border-color:var(--red)!important;background:var(--nob)!important}
+.tick{display:flex;gap:.5em;align-items:center;border:3px solid var(--line);background:var(--soft);border-radius:12px;padding:.35em .7em;min-height:44px;text-align:left}
+.tick .bx{width:1.3em;height:1.3em;border:2px solid var(--ink);border-radius:5px;display:grid;place-items:center;background:#fff;font-weight:800;flex:none}
+.tick.sel{border-color:var(--gold);background:#fff3c7}
+.qa{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.6em}
+.fb{margin-top:.6em;border-radius:14px;padding:.55em .8em;animation:pop .3s}
+.fb.good{background:var(--okb);border:2px solid var(--green)}.fb.nope{background:var(--nob);border:2px solid var(--red)}.fb.info{background:#fff8e6;border:2px solid var(--gold)}
+.fb strong{font-size:1.15em}.fb.good strong{color:var(--green2)}.fb.nope strong{color:var(--red2)}
+.fb p{margin:.3em 0 0}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1em;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+@media(max-width:560px){.opts{grid-template-columns:1fr}.sel-row{grid-template-columns:1fr}#tabs{top:104px}}
+.mol{display:inline-flex;align-items:center;gap:2px;vertical-align:middle}
+.at{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;color:#fff;font-weight:800;font-size:.85em}
+.at.A{background:#2f5aa8}.at.B{background:#c9474f}.at.C{background:#7aa83a}.bond{width:.5em;height:3px;background:#555}
+.arrow{display:inline-block;margin:0 .5em;color:#888;font-weight:800}
+.jump{display:flex;flex-wrap:wrap;gap:.3em;margin-bottom:.8em}.jump a{border:2px solid var(--line);border-radius:10px;padding:.15em .55em;text-decoration:none;color:var(--ink);font-weight:800;background:#fff}
+.tri{font-family:"Source Serif 4",serif}
+.bar{height:.9em;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.big{font:800 2.2em "Be Vietnam Pro",sans-serif;color:var(--red)}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(40,20,10,.55);display:none;place-items:center;padding:14px}.ov.on{display:grid}
+.box{background:#fff;border:4px solid var(--gold);border-radius:24px;padding:1.2em;max-width:680px;width:100%;max-height:90vh;overflow:auto;font-size:18px}
+.st{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:2px dashed var(--line)}
+.st b{flex:1;font-size:19px}.st.off b{opacity:.4;text-decoration:line-through}.st .pt{font-weight:800;font-size:24px;color:var(--red);min-width:42px;text-align:center}
+.st button{min-width:44px;min-height:42px;border:0;border-radius:10px;background:var(--soft);font-weight:800}
+.seg{display:flex;gap:6px;margin:.4em 0}.seg button{flex:1;border:3px solid var(--line);background:var(--soft);border-radius:14px;padding:.5em;font-weight:800}.seg button.on{border-color:var(--green);background:var(--okb)}
+#drop{position:fixed;left:50%;top:-30vh;transform:translateX(-50%);z-index:70;background:var(--red);color:#fff;border:5px solid var(--gold);border-radius:28px;padding:.3em 1em;font:800 clamp(40px,8vw,90px) "Be Vietnam Pro",sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.35);transition:top .55s cubic-bezier(.3,1.6,.5,1);pointer-events:none;white-space:nowrap}
+#drop.on{top:30vh}
+#timer{font-variant-numeric:tabular-nums}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(150%);background:var(--green);color:#fff;border:3px solid var(--gold);border-radius:18px;padding:.5em 1.1em;font-weight:800;font-size:22px;z-index:65;transition:transform .3s}
+#toast.on{transform:translateX(-50%) translateY(0)}
+.snow{position:fixed;top:-12px;color:#fff;text-shadow:0 0 3px #c9b8a6;pointer-events:none;z-index:5;animation:snow linear forwards;opacity:.85}
+@keyframes snow{to{transform:translateY(105vh) translateX(30px)}}
+.lights{height:10px;display:flex;justify-content:space-around;position:absolute;left:0;right:0;bottom:-11px;pointer-events:none}
+.lights i{width:8px;height:10px;border-radius:50%;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.cf{position:fixed;top:-20px;width:11px;height:15px;z-index:80;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.snow,.cf{display:none}.opt.bad,.fb{animation:none}#drop{transition:none}}
+
+.tag{display:inline-block;background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:0 .45em;font-size:.78em;margin-right:.3em;vertical-align:middle;color:var(--green2)}
+.dwrap{position:relative;width:100%;max-width:640px;margin:.3em auto}
+.dsvg{display:block;width:100%;height:auto}
+.slot{position:absolute;transform:translate(-50%,-50%);border:3px dashed var(--red);background:#fff;border-radius:12px;padding:.12em .45em;font-weight:800;font-size:.78em;line-height:1.2;max-width:12em;white-space:normal;text-align:center;min-height:2em;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.slot b{display:inline-grid;place-items:center;width:1.4em;height:1.4em;border-radius:50%;background:var(--red);color:#fff;margin-right:.3em;font-size:.85em}
+.slot.fill{border-style:solid;border-color:var(--gold);background:#fff8e0}.slot.act{outline:4px solid var(--gold);animation:pulse 1s infinite}
+.slot.show{border:2px solid var(--green);background:#f1fbf4;color:var(--green2);font-size:.7em;pointer-events:none}
+@keyframes pulse{50%{outline-color:rgba(242,179,61,.3)}}
+.bank{display:flex;flex-wrap:wrap;gap:.4em;justify-content:center;margin-top:.5em;padding:.5em;border:2px dashed var(--line);border-radius:14px;background:#fffdf8}
+.chip{border:3px solid var(--green);background:#fff;color:var(--green2);border-radius:999px;padding:.25em .8em;font-weight:800;min-height:44px}
+.chip:hover{background:var(--okb)}.chip.used{opacity:.4;border-style:dashed}
+.hint{color:var(--mute);font-size:.85em;text-align:center;margin:.3em 0 0}
+.why{margin:.4em 0;padding-left:1.1em}.why li{margin:.15em 0}.why li.y b{color:var(--green2)}.why li.n b{color:var(--red2)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1em;align-items:center;background:linear-gradient(135deg,#fff,#FFEFE2);border:3px solid var(--gold);border-radius:24px;padding:1em 1.4em;margin-bottom:1em}
+.tree{font-size:5em;line-height:1}
+.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15em),1fr));gap:.8em}
+.gift{display:flex;flex-direction:column;gap:.25em;text-align:left;background:#fff;border:3px solid var(--line);border-radius:20px;padding:.8em 1em;position:relative;box-shadow:0 4px 0 var(--line);transition:transform .15s}
+.gift:hover{transform:translateY(-4px);border-color:var(--red)}
+.gift::before{content:"";position:absolute;top:0;bottom:0;right:1.4em;width:.5em;background:var(--red);opacity:.85;border-radius:2px}
+.gift.big{grid-column:1/-1;background:var(--red);color:#fff;border-color:var(--gold)}.gift.big::before{background:var(--gold)}.gift.big .gv{color:#ffe7b0}
+.gi{font-size:2.2em}.gn{font-weight:800;font-size:1.1em;padding-right:1.6em}.gv{color:var(--mute);font-size:.85em;padding-right:1.6em}.gs{font-weight:800;color:var(--gold)}
+.thead{display:flex;gap:.6em;align-items:center}.ticon{font-size:3em}
+.sec{color:var(--red2);margin:.9em 0 .4em}.card .sec{margin:0}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,26em),1fr));gap:.8em}.notes .card{margin:0}
+.molrow{display:flex;flex-wrap:wrap;gap:1em;justify-content:center}.molrow>div{text-align:center;font-weight:700}.molrow span{display:block}
+.molsvg{width:9em;height:auto}.molbox{text-align:center}.molbox .molsvg{width:12em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.6em}.vbox{border-radius:14px;padding:.6em}.vbox.w{background:#e5f2fb;border:2px solid #7fb6e0}.vbox.f{background:#fff1d6;border:2px solid var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:.3em;margin-top:.3em}.chips i{font-style:normal;font-weight:800;background:#fff;border-radius:50%;width:2.2em;height:2.2em;display:inline-grid;place-items:center;border:2px solid var(--line)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;text-align:center}.three div{background:var(--soft);border-radius:14px;padding:.5em;font-size:1.6em}.three b{display:block;font-size:.6em;color:var(--red2)}.three span{display:block;font-size:.45em;color:var(--mute)}
+.bigline{font-weight:800;font-size:1.25em;text-align:center}
+.next{text-align:right;margin-top:1em}
+details summary{cursor:pointer}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.tree{display:none}.two,.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">🎄 G8 Science · End-Term 1</div>
+ <button class="hb gold" id="bClass">Lớp 8</button>
+ <div class="sp"></div>
+ <button class="hb" id="bTimer">⏱ <span id="timer">40:00</span></button>
+ <button class="hb" id="bRand">🎁 Random</button>
+ <button class="hb" id="bPick">Chọn HS</button>
+ <button class="hb" id="bBoard">⭐ Điểm & DS lớp</button>
+ <div class="zoom"><button class="hb" id="zm">A−</button><b id="zv">150%</b><button class="hb" id="zp">A+</button></div>
+ <div class="lights" id="lights"></div>
+</header>
+<nav id="tabs"></nav>
+<main id="view"></main>
+<div id="drop"></div><div id="toast"></div>
+
+<div class="ov" id="ovBoard"><div class="box">
+ <h2 class="deco" style="color:var(--red2);font-size:34px">Điểm & Danh sách lớp</h2>
+ <div class="seg" id="modeSeg"><button data-m="group">Lớp đông</button><button data-m="solo">Lớp 1 học sinh</button></div>
+ <div id="boardBody"></div>
+ <div class="row" style="margin-top:.7em"><button class="btn ghost" id="ptZero">Điểm về 0</button><button class="btn red" data-close>Đóng</button></div>
+</div></div>
+<div class="ov" id="ovPick"><div class="box"><h2>Chọn em trả lời</h2><div class="row" id="pickList"></div><div class="row" style="margin-top:.8em"><button class="btn red" data-close>Đóng</button></div></div></div>
+<div class="ov" id="ovTimer"><div class="box" style="text-align:center"><h2 class="deco" style="font-size:36px;color:var(--green2)">⏱ Đồng hồ Noel</h2>
+ <div class="big" id="tBig" style="font-size:72px">40:00</div>
+ <div class="row" style="justify-content:center"><button class="btn ghost" data-tm="-5">−5 phút</button><button class="btn ghost" data-tm="-1">−1</button><button class="btn ghost" data-tm="1">+1</button><button class="btn ghost" data-tm="5">+5 phút</button></div>
+ <div class="row" style="justify-content:center;margin-top:.6em"><button class="btn" id="tGo">Bắt đầu</button><button class="btn gold" id="tReset">Đặt lại</button><button class="btn red" data-close>Đóng</button></div></div></div>
+
+<script src="data.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+<script src="../../pu-kit.js" data-id="K1bs1bL5dmdGB8aeLbFejv" data-tools="board"></script>
+</body>
+</html>
