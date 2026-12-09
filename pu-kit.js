@@ -329,10 +329,40 @@ async function submit(){let sc=null;try{sc=window.PU_GETSCORE?window.PU_GETSCORE
   toast(ok?'Cô đã nhận bài của '+P.call()+' rồi nha!':'Đã lưu, máy sẽ gửi cho cô khi có mạng/khi cô nối Sheet.')}}
 
 /* ---------- khởi động ---------- */
+
+/* ---------- XEM THỬ tone mới (Marshmallow/Ribbon/Garland/Sugar Cookie/Hot Cacao) ----------
+   Chỉ bật khi vào từ demo-tone-moi.html (sessionStorage pu-tone=moi) hoặc link có ?tone=moi. Web chính không đổi. */
+function toneOn(){try{if(/[?&]tone=moi\b/.test(location.search))sessionStorage.setItem('pu-tone','moi');if(/[?&]tone=cu\b/.test(location.search))sessionStorage.removeItem('pu-tone');return sessionStorage.getItem('pu-tone')==='moi'}catch(e){return false}}
+function retone(){
+  const hex=n=>'#'+n.map(x=>x.toString(16).padStart(2,'0')).join('');
+  const OUT=new Set(['#3a1806','#f7e3de','#ecc4bd','#650300','#8f0500','#fffbe9','#ffecc5','#f0d6ad','#c8913a','#562400','#9c5a1f','#fff4dc','#044529','#e4efe7','#c8ddcf','#02301c']);
+  const map=(r,g,b)=>{if(OUT.has(hex([r,g,b])))return null;r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;
+    if(d){s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}
+    if(s<.15){return l<.25?'#3a1806':null}
+    if(h<14||h>=330){if(l>=.9)return'#f7e3de';if(l>=.78)return'#ecc4bd';return l<.33?'#650300':'#8f0500'}
+    if(h<60){if(l>=.95)return'#fffbe9';if(l>=.86)return'#ffecc5';if(l>=.74)return'#f0d6ad';if(h>=38&&l>.45)return'#c8913a';return l<.42?'#562400':'#9c5a1f'}
+    if(h<100){if(l>=.55)return l>=.9?'#fff4dc':'#ffecc5';return'#044529'}
+    if(h<200){if(l>=.9)return'#e4efe7';if(l>=.78)return'#c8ddcf';return l<.28?'#02301c':'#044529'}
+    return null};
+  const HEX=/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g,RGB=/rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(,\s*[\d.]+\s*)?\)/g;
+  const fix=v=>v.replace(HEX,m=>{let t=m.slice(1);if(t.length<5)t=[...t.slice(0,3)].map(c=>c+c).join('')+(t[3]?t[3]+t[3]:'');const n=map(parseInt(t.slice(0,2),16),parseInt(t.slice(2,4),16),parseInt(t.slice(4,6),16));return n?n+(t.slice(6,8)):m})
+    .replace(RGB,(m,a,b,c,al)=>{const n=map(+a,+b,+c);if(!n)return m;const R=parseInt(n.slice(1,3),16),G=parseInt(n.slice(3,5),16),B=parseInt(n.slice(5,7),16);return al?`rgba(${R},${G},${B}${al})`:`rgb(${R},${G},${B})`});
+  const doStyle=st=>{const t=st.cssText;if(!t||!/#|rgb/.test(t))return;const n=fix(t);if(n!==t)st.cssText=n};
+  const doRules=rs=>{for(const r of rs){if(r.style)doStyle(r.style);if(r.cssRules)doRules(r.cssRules)}};
+  const done=new WeakSet();
+  const sheets=()=>{for(const sh of document.styleSheets){if(done.has(sh))continue;try{doRules(sh.cssRules);done.add(sh)}catch(e){done.add(sh)}}};
+  const inl=root=>{(root.querySelectorAll?root.querySelectorAll('[style]'):[]).forEach(e=>doStyle(e.style));if(root.style)doStyle(root.style)};
+  sheets();inl(document.documentElement);
+  let busy=false;new MutationObserver(ms=>{if(busy)return;busy=true;try{sheets();for(const m of ms){if(m.type==='attributes'){if(m.target.style)doStyle(m.target.style)}else m.addedNodes.forEach(n=>{if(n.nodeType===1)inl(n)})}}finally{busy=false}})
+    .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['style']});
+  const b=document.createElement('div');b.className='pu';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:2147482500;background:#8f0500;color:#ffecc5;border:2.5px solid #562400;border-radius:999px;padding:6px 14px;font:700 13px "Be Vietnam Pro",system-ui;box-shadow:2px 2px 0 #562400';
+  b.innerHTML='✨ Xem thử tone mới · <a href="?tone=cu" style="color:#fff;font-weight:900">Xem tone cũ</a>';document.body.appendChild(b);
+}
 async function boot(){
   if(!window.PU_CONFIG)await loadScript(ROOT+'config.js');
   if(!window.PU_LESSONS)await loadScript(ROOT+'lessons.js');
-  mount();noelDeco();await gate();
+  mount();noelDeco();if(toneOn())try{retone()}catch(e){}
+  await gate();
   post(row('Vào bài'));
   try{nameSwap()}catch(e){}
   try{document.dispatchEvent(new CustomEvent('pu:ready',{detail:{mode:P.mode,name:P.name,roster:P.roster.slice()}}))}catch(e){}

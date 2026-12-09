@@ -56,7 +56,7 @@ rep("$('grid').addEventListener('click',e=>{const dl=e.target.closest('[data-dl]
 
 # demo banner
 rep('<canvas id="sky" aria-hidden="true"></canvas>',
-    '<div class="demo-ban">✨ <b>Bản xem thử tone màu mới</b> · chỉ để cô duyệt, web chính chưa đổi · <a href="index.html">Về web chính</a></div>\n<canvas id="sky" aria-hidden="true"></canvas>')
+    '<div class="demo-ban">✨ <b>Bản xem thử tone màu mới</b> · chỉ để cô duyệt, web chính chưa đổi · bấm vào bài bất kỳ để xem tone mới bên trong bài · <a href="index.html" onclick="try{sessionStorage.removeItem(\'pu-tone\')}catch(e){}">Về web chính</a></div><script>try{sessionStorage.setItem(\'pu-tone\',\'moi\')}catch(e){}</script>\n<canvas id="sky" aria-hidden="true"></canvas>')
 
 THEME = r"""
 <style>
