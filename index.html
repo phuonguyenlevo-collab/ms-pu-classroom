@@ -23,6 +23,7 @@ button,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script src="config.js"></script>
+<script src="pu-music.js"></script>
 <script src="lessons.js"></script>
 </head>
 <body>
@@ -141,6 +142,7 @@ main{padding-block:clamp(24px,3vw,40px) 56px}
 .subs .sep{width:3px;align-self:stretch;background:var(--ink);border-radius:3px;margin:4px 4px}
 .mv{display:flex;gap:4px}.mv button{width:34px;height:34px;border:2px solid var(--ink);border-radius:9px;background:#fff;font-weight:900;cursor:pointer}.mv button:hover{background:var(--lime,#d7ff5a)}
 .tt tr.drag{opacity:.45}.tt tr.over td{border-top:3px solid var(--pine)}.tt td.h{cursor:grab;font-size:18px;user-select:none;text-align:center}
+.mpop{position:fixed;z-index:9999;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:14px 16px;width:min(380px,92vw);font-style:normal}.mpop-h{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px;margin-bottom:10px}.mpop-x{border:2px solid var(--ink);border-radius:999px;background:#fff;width:30px;height:30px;cursor:pointer;font-weight:900}
 .empty{grid-column:1/-1;padding:40px;text-align:center;border:3px dashed var(--ink);border-radius:16px;background:#fff;font-weight:700}
 footer{border-top:3px solid var(--ink);background:var(--lime);padding:22px 0;font-weight:700}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
@@ -222,7 +224,7 @@ const TC={'Kiểm tra':'#ffd6d9','Thi thử':'#ffd6d9','Ôn tập':'#e9fbc0','Vo
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- âm thanh nhẹ nhàng + nhạc nền ---------- */
-let on=false;try{on=localStorage.getItem('pu-music')==='on'}catch(e){}
+let on=window.PUM?PUM.on():false;
 let AC=null,master=null;
 const mkMaster=()=>{master=AC.createGain();master.gain.value=.9;master.connect(AC.destination)};
 const ac=()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();mkMaster()}if(AC.state==='suspended')AC.resume();return AC};
@@ -233,17 +235,16 @@ const SFX={
  star(){if(on)[1047,1319,1568].forEach((f,i)=>chime(f,i*.07,.5,.045))},
  open(){if(on)[784,988,1175,1568].forEach((f,i)=>chime(f,i*.08,.6,.05))}
 };
-/* Silent Night – kiểu hộp nhạc, âm lượng nhỏ */
-const N={C4:262,D4:294,E4:330,F4:349,G4:392,A4:440,B4:494,C5:523,D5:587,E5:659,F5:698,G2:98,F2:87,C3:131};
-const MEL=[['G4',1.5],['A4',.5],['G4',1],['E4',3],['G4',1.5],['A4',.5],['G4',1],['E4',3],['D5',2],['D5',1],['B4',3],['C5',2],['C5',1],['G4',3],['A4',2],['A4',1],['C5',1.5],['B4',.5],['A4',1],['G4',1.5],['A4',.5],['G4',1],['E4',3],['A4',2],['A4',1],['C5',1.5],['B4',.5],['A4',1],['G4',1.5],['A4',.5],['G4',1],['E4',3],['D5',2],['D5',1],['F5',1.5],['D5',.5],['B4',1],['C5',3],['E5',3],['C5',1],['G4',1],['E4',1],['G4',1.5],['F4',.5],['D4',1],['C4',6]];
-const BASS=['C3','C3','G2','C3','F2','C3','F2','C3','G2','C3','C3','C3','C3','C3'];
-const BEAT=.62;let loopT=null;
-function playSong(){const c=ac();if(!c||!on)return;let t=.1;MEL.forEach(([n,b])=>{chime(N[n],t,Math.max(1.2,b*BEAT*1.6),.07);t+=b*BEAT});BASS.forEach((n,i)=>tone(N[n],.1+i*3*BEAT,3*BEAT*1.1,.035,'triangle'));loopT=setTimeout(playSong,(t+2.5)*1000)}
-const setSnd=()=>{$('snd').setAttribute('aria-pressed',on);$('sndt').textContent='Nhạc: '+(on?'bật':'tắt')};
-const stopMusic=()=>{clearTimeout(loopT);if(!AC)return;const T=AC.currentTime,m=master;m.gain.cancelScheduledValues(T);m.gain.setValueAtTime(m.gain.value,T);m.gain.linearRampToValueAtTime(.0001,T+.4);setTimeout(()=>m.disconnect(),450);mkMaster()};
-$('snd').addEventListener('click',()=>{on=!on;try{localStorage.setItem('pu-music',on?'on':'off')}catch(e){}setSnd();if(on){clearTimeout(loopT);playSong()}else stopMusic()});
-setSnd();
-if(on){const go=()=>{document.removeEventListener('pointerdown',go);clearTimeout(loopT);playSong()};document.addEventListener('pointerdown',go)}
+/* Nhạc nền: pu-music.js (hộp nhạc Silent Night hoặc YouTube, có âm lượng) — bấm nút Nhạc để mở khung chỉnh */
+const setSnd=()=>{on=PUM.on();$('snd').setAttribute('aria-pressed',on);$('sndt').textContent='Nhạc: '+(on?'bật':'tắt')};
+let mpop=null;const closeM=()=>{if(mpop){mpop.remove();mpop=null}};
+$('snd').addEventListener('click',e=>{e.stopPropagation();if(mpop)return closeM();
+  mpop=document.createElement('div');mpop.className='mpop';mpop.innerHTML='<div class="mpop-h">🎶 Nhạc nền <button class="mpop-x" aria-label="Đóng">✕</button></div>'+PUM.panelHTML();
+  document.body.appendChild(mpop);PUM.bindPanel(mpop);mpop.querySelector('.mpop-x').onclick=closeM;
+  const r=$('snd').getBoundingClientRect();mpop.style.top=(r.bottom+10)+'px';mpop.style.right=Math.max(10,innerWidth-r.right)+'px';
+  mpop.addEventListener('click',ev=>ev.stopPropagation())});
+document.addEventListener('click',closeM);
+PUM.onChange(setSnd);setSnd();PUM.start();
 
 /* ---------- tuyết rơi toàn trang, né theo chuột ---------- */
 {

@@ -28,7 +28,7 @@ Cô không biết code: trả lời bằng tiếng Việt, xưng "em", gọi "ch
 - 07/12: thêm bài 97NaQ2gRHXd6vJH1cdRC9V "Test 04 Cuối kì 1" (G9, Kiểm tra, tt 50.2; mẫu Test: âm thanh Noel đa dạng + bảng ghi chú riêng, không tên cài sẵn, nối bằng tools/patch_test.py).
 - Trang chủ có lọc **📝 Ôn tập & kiểm tra / 📖 Dạy học** (trường `kieu`; nếu trống thì suy từ Loại theo DEF_KIEU) + lọc môn (tự thêm môn mới); khi "Tất cả" thì chia 2 mục. Trang "Sửa tên & phân loại": kéo ⠿ / ▲▼ để sắp xếp (tự đánh lại tt), cột Ôn tập/Dạy học, Môn/Loại có "＋ Thêm mới…". Code.gs thêm cột 10 "Ôn tập/Dạy học" (trả v:2) — cô cần dán lại Code.gs + Phiên bản mới thì cột này mới lưu lên Sheet.
 
-- 08/12: nhạc nền Silent Night có trong MỌI bài (pu-kit: nút "🎵 Nhạc: bật/tắt" ở thanh công cụ góc dưới trái, `PU.music(v)`). Bật/tắt dùng chung khoá localStorage `pu-music` với nút Nhạc ở trang chủ → bật ở đâu thì vào bài khác vẫn bật.
+- 09/12: nhạc nền chuyển sang `pu-music.js` (dùng chung trang chủ + mọi bài; pu-kit tự nạp). Bấm nút Nhạc → khung chỉnh: bật/tắt, nguồn 🎼 hộp nhạc Silent Night hoặc ▶️ YouTube (dán link video/playlist; player YouTube ẩn, lặp lại, nhớ chỗ đang phát để sang bài khác phát tiếp), thanh âm lượng 0–100%. Lưu trên máy: localStorage `pu-music`, `pu-music-src`, `pu-music-yt`, `pu-music-vol`, `pu-music-pos`. Có thể đặt link mặc định cho mọi máy bằng `musicYT` trong config.js. `window.PUM` (set/toggle/setVolume/setSource/panelHTML/bindPanel). nameSwap thêm tên ngắn Quân/Tường/Hương/Hân (so khớp nguyên từ).
 
 ## Việc tiếp theo cô muốn
 1. ĐÃ XONG: mọi bài dùng chung cổng vào bài của pu-kit.
