@@ -155,6 +155,28 @@ window.PU_LESSONS=[
 "path": "bai/J3TCQ2nQH6RDk49dxsx1dw/"
 },
 {
+"id": "QR2oMsiMyoeiBf7z5YrWRf",
+"g": 7,
+"mon": "English",
+"loai": "Kiểm tra",
+"ten": "Test 03 Cuối kì 1",
+"mota": "Đề luyện số 3 · cuối bài có Vocab check + Phrase & structure check",
+"an": false,
+"tt": 11.6,
+"path": "bai/QR2oMsiMyoeiBf7z5YrWRf/"
+},
+{
+"id": "H8v7KbUQjui8QVKLLNFdK8",
+"g": 7,
+"mon": "English",
+"loai": "Kiểm tra",
+"ten": "Test 04 Cuối kì 1",
+"mota": "Đề luyện số 4 · cuối bài có Vocab check + Phrase & structure check",
+"an": false,
+"tt": 11.7,
+"path": "bai/H8v7KbUQjui8QVKLLNFdK8/"
+},
+{
 "id": "4oUF9cDwjA6ZVQARBxqa6U",
 "g": 7,
 "mon": "English",
