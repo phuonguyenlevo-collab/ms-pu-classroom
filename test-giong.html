@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm tra âm thanh · Ms.Uyên (Pu) Classroom</title>
+<style>
+:root{--red:#8f0500;--green:#044529;--bg:#fffbe9;--soft:#ffecc5;--ink:#562400}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:18px}
+h1{margin:0 0 4px;color:var(--red);font-size:26px}p.s{margin:0 0 16px;opacity:.8}
+.b{display:flex;flex-direction:column;gap:10px}
+button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:14px 16px;font:inherit;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+button .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+button .r{margin-left:auto;font-size:22px}
+.box{margin-top:16px;background:var(--soft);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.ok{color:var(--green)}.no{color:var(--red)}
+a{color:var(--red);font-weight:800}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🔊 Kiểm tra âm thanh</h1>
+<p class="s">Chị bấm lần lượt từng nút 1 → 5. Nút nào nghe được thì bấm ✓, không nghe thì bấm ✗. Xong chụp màn hình cả trang gửi em.</p>
+<div class="b">
+<button data-t="beep"><span class="n">1</span>Tiếng "ting" (hiệu ứng đúng/sai)<span class="r"></span></button>
+<button data-t="mp3"><span class="n">2</span>Giọng thu sẵn (file mp3)<span class="r"></span></button>
+<button data-t="tts"><span class="n">3</span>Giọng máy đọc — mặc định<span class="r"></span></button>
+<button data-t="ttsgb"><span class="n">4</span>Giọng máy đọc — tiếng Anh (UK)<span class="r"></span></button>
+<button data-t="online"><span class="n">5</span>Giọng online (dự phòng của web)<span class="r"></span></button>
+</div>
+<div class="box" id="ans"></div>
+<div class="box" id="info">Đang kiểm tra máy…</div>
+<p class="s" style="margin-top:14px"><a href="./">← Về trang chủ</a></p>
+</div>
+<script>
+const $=s=>document.querySelector(s),log=[],res={};
+const L=t=>{log.push(new Date().toLocaleTimeString()+' · '+t);info()};
+function voices(){try{return speechSynthesis.getVoices()||[]}catch(e){return[]}}
+function info(){const v=voices(),en=v.filter(x=>/^en/i.test(x.lang));
+  $('#info').textContent='Máy: '+navigator.userAgent+'\nCó giọng đọc: '+('speechSynthesis' in window?'có':'KHÔNG')+' · tổng '+v.length+' giọng · tiếng Anh '+en.length+
+  (en.length?'\n  → '+en.slice(0,8).map(x=>x.name+' ('+x.lang+')').join('\n  → '):'')+'\n\nNhật ký:\n'+log.slice(-14).join('\n')}
+try{speechSynthesis.onvoiceschanged=info}catch(e){}setTimeout(info,300);setTimeout(info,2000);
+function mark(t,ok){res[t]=ok;$('#ans').innerHTML=Object.entries(res).map(([k,v])=>'<b class="'+(v?'ok':'no')+'">'+(v?'✓':'✗')+' '+({beep:'1. Ting',mp3:'2. File mp3',tts:'3. Giọng máy mặc định',ttsgb:'4. Giọng máy UK',online:'5. Giọng online'}[k])+'</b>').join('<br>')}
+let AC;
+const T={
+  beep(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();[880,1175,1568].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.12;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.6)});L('1: đã phát ting · AudioContext '+AC.state)},
+  mp3(){const a=new Audio('bai/K1bs1bL5dmdGB8aeLbFejv/audio/102ep59.mp3'); a.onplay=()=>L('2: mp3 bắt đầu phát');a.onerror=()=>L('2: mp3 LỖI tải file');a.play().then(()=>L('2: mp3 đang phát')).catch(e=>L('2: mp3 bị chặn: '+e.name))},
+  tts(){say('Hello! This is the default voice.',null)},
+  ttsgb(){say('Hello class! Apple, banana, orange.','en-GB')},
+  online(){const a=new Audio();try{a.referrerPolicy='no-referrer'}catch(e){}a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-GB&q='+encodeURIComponent('Hello class! This is the online voice.');
+    a.onplay=()=>L('5: online bắt đầu phát');a.onerror=()=>L('5: online LỖI (mạng chặn hoặc Google từ chối)');a.play().catch(e=>L('5: online bị chặn: '+e.name))}
+};
+function say(t,lang){if(!('speechSynthesis' in window)){L('Máy không hỗ trợ giọng đọc');return}
+  try{speechSynthesis.cancel()}catch(e){}
+  setTimeout(()=>{const u=new SpeechSynthesisUtterance(t);if(lang){u.lang=lang;const v=voices().find(x=>x.lang.replace('_','-')===lang)||voices().find(x=>/^en/i.test(x.lang));if(v)u.voice=v}
+    const k=lang?'4':'3';u.onstart=()=>L(k+': giọng máy BẮT ĐẦU đọc'+(u.voice?' ('+u.voice.name+')':''));u.onend=()=>L(k+': đọc xong');u.onerror=e=>L(k+': LỖI giọng máy: '+(e.error||'?'));
+    speechSynthesis.speak(u);L(k+': đã gửi lệnh đọc · speaking='+speechSynthesis.speaking+' pending='+speechSynthesis.pending);
+    setTimeout(()=>{if(!speechSynthesis.speaking)L(k+': sau 2 giây vẫn chưa đọc')},2000)},150)}
+document.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;try{T[t]()}catch(e){L(t+': lỗi '+e.message)}
+  const r=b.querySelector('.r');r.innerHTML='<span style="cursor:pointer" data-y>✓</span> <span style="cursor:pointer" data-n>✗</span>';
+  r.querySelector('[data-y]').onclick=e=>{e.stopPropagation();mark(t,true)};r.querySelector('[data-n]').onclick=e=>{e.stopPropagation();mark(t,false)}});
+</script>
+
+</body>
+</html>

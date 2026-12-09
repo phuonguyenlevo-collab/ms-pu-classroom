@@ -11,18 +11,47 @@
 const ME=document.currentScript;
 const ROOT=new URL('.',ME.src).href;
 /* ---------- giọng đọc ổn định trên máy tính bảng (iPad/Android) ----------
-   iPad: danh sách giọng có chậm và hay không báo "voiceschanged" → bài tưởng không có giọng nên im;
-   đọc ngay sau cancel() bị nuốt; lần đọc đầu phải nằm trong cú chạm. Vá chung cho mọi bài. */
-(function(){const ss=window.speechSynthesis;if(!ss||ss.__pu)return;ss.__pu=1;
+   - iPad: danh sách giọng có chậm, không báo "voiceschanged" → dò lại rồi tự báo cho bài.
+   - Đọc ngay sau cancel() hay bị nuốt → lùi 150ms. Cú chạm đầu "mở khoá" giọng đọc.
+   - Máy không có giọng tiếng Anh / giọng máy không chạy (hay gặp ở Android, Samsung):
+     sau ~1,2 giây không thấy bắt đầu đọc → tự đọc bằng giọng online (Google) qua <audio>.
+   Vá chung cho mọi bài. Tắt giọng online: localStorage pu-tts-online = 'off'. */
+(function(){const ss=window.speechSynthesis,SU=window.SpeechSynthesisUtterance;if(!ss||!SU||ss.__pu)return;ss.__pu=1;
+  const FAKE={name:'Giọng online',lang:'en-GB',default:true,localService:false,voiceURI:'pu-online',__fake:1};
+  let real=()=>{try{return ss.getVoices()||[]}catch(e){return[]}},noVoice=false;
+  /* bỏ qua giọng giả khi bài gán u.voice */
+  try{const pr=SU.prototype,d=Object.getOwnPropertyDescriptor(pr,'voice');if(d&&d.set)Object.defineProperty(pr,'voice',{configurable:true,enumerable:d.enumerable,get(){return d.get.call(this)},set(v){if(v&&v.__fake)return;try{d.set.call(this,v)}catch(e){}}})}catch(e){}
+  const gv=ss.getVoices.bind(ss);ss.getVoices=function(){const v=gv()||[];return v.length?v:(noVoice?[FAKE]:v)};
   let n=0;const fire=()=>{try{const ev=new Event('voiceschanged');if(typeof ss.onvoiceschanged==='function')ss.onvoiceschanged(ev)}catch(e){}};
-  const poll=()=>{let v=[];try{v=ss.getVoices()}catch(e){}if(v&&v.length){fire();return}if(++n<40)setTimeout(poll,250)};
+  const poll=()=>{if(gv().length){noVoice=false;fire();return}if(++n<32)setTimeout(poll,250);else{noVoice=true;fire()}};
+  /* giọng online dự phòng */
+  const online=()=>{try{return localStorage.getItem('pu-tts-online')!=='off'}catch(e){return true}};
+  let A=null,AQ=[],cur=null;
+  const stopA=()=>{AQ=[];if(A){try{A.pause()}catch(e){}A.onended=A.onerror=null;A=null}};
+  const chunks=t=>{t=String(t||'').replace(/\s+/g,' ').trim();const out=[];while(t.length>180){let k=Math.max(t.lastIndexOf('. ',180),t.lastIndexOf(', ',180),t.lastIndexOf('? ',180),t.lastIndexOf('! ',180));if(k<40)k=t.lastIndexOf(' ',180);if(k<1)k=180;out.push(t.slice(0,k+1).trim());t=t.slice(k+1).trim()}if(t)out.push(t);return out};
+  const ev=(u,type)=>{try{u.dispatchEvent(new Event(type))}catch(e){try{const f=u['on'+type];if(typeof f==='function')f.call(u,{type,utterance:u})}catch(x){}}};
+  function speakOnline(u){stopA();try{oc()}catch(e){}cur=u;const lang=/^en/i.test(u.lang||'en')?(/US/i.test(u.lang)?'en-US':'en-GB'):(u.lang||'en-GB');
+    AQ=chunks(u.text);if(!AQ.length){ev(u,'end');return}ev(u,'start');
+    const next=()=>{if(cur!==u)return;const t=AQ.shift();if(t===undefined){A=null;ev(u,'end');return}
+      const a=new Audio();A=a;try{a.referrerPolicy='no-referrer'}catch(e){}a.preload='auto';
+      a.src='https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+encodeURIComponent(lang)+'&q='+encodeURIComponent(t);
+      a.volume=Math.max(0,Math.min(1,u.volume==null?1:u.volume));try{a.playbackRate=Math.max(.6,Math.min(1.6,u.rate||1))}catch(e){}
+      a.onended=next;a.onerror=()=>{if(cur===u){A=null;ev(u,'error');ev(u,'end')}};const p=a.play();if(p&&p.catch)p.catch(()=>{if(cur===u){ev(u,'error');ev(u,'end')}})};
+    next()}
   const orig=ss.speak.bind(ss),oc=ss.cancel.bind(ss);let lc=0;
-  ss.cancel=function(){lc=Date.now();try{return oc()}catch(e){}};
-  ss.speak=function(u){try{if(ss.paused)ss.resume()}catch(e){}
-    try{if(u&&!u.voice){const vs=ss.getVoices(),w=String(u.lang||'en-GB').toLowerCase().replace('_','-');
-      const v=vs.find(x=>x.lang.toLowerCase().replace('_','-')===w)||vs.find(x=>x.lang.toLowerCase().startsWith(w.slice(0,2)));if(v)u.voice=v}}catch(e){}
-    const d=Date.now()-lc;if(d<150)setTimeout(()=>{try{orig(u)}catch(e){}},150-d);else try{orig(u)}catch(e){}};
-  let un=false;const unlock=()=>{if(un)return;un=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;orig(u)}catch(e){}setTimeout(()=>{n=0;poll()},300)};
+  ss.cancel=function(){lc=Date.now();cur=null;stopA();try{return oc()}catch(e){}};
+  ss.speak=function(u){if(!u)return;try{if(ss.paused)ss.resume()}catch(e){}
+    if(u.__puSilent){try{orig(u)}catch(e){}return}
+    try{if(!u.voice){const vs=gv(),w=String(u.lang||'en-GB').toLowerCase().replace('_','-');
+      const v=vs.find(x=>x.lang.toLowerCase().replace('_','-')===w)||vs.find(x=>x.lang.toLowerCase().replace('_','-').startsWith(w.slice(0,2)));if(v)u.voice=v}}catch(e){}
+    if(!String(u.text||'').trim()){try{orig(u)}catch(e){}return}
+    if(!gv().length&&noVoice&&online()){speakOnline(u);return}
+    let started=false;cur=u;const mark=()=>{started=true};
+    try{u.addEventListener('start',mark);u.addEventListener('boundary',mark)}catch(e){}
+    const go=()=>{let busy=false;try{busy=ss.pending||(ss.speaking&&Date.now()-lc>400)}catch(e){}try{orig(u)}catch(e){}
+      if(online()&&!busy)setTimeout(()=>{if(!started&&cur===u)speakOnline(u)},1300)};
+    const d=Date.now()-lc;if(d<150)setTimeout(go,150-d);else go()};
+  let un=false;const unlock=()=>{if(un)return;un=true;try{const u=new SU(' ');u.volume=0;u.__puSilent=1;orig(u)}catch(e){}setTimeout(()=>{n=0;poll()},300)};
   ['touchend','pointerdown','keydown'].forEach(t=>document.addEventListener(t,unlock,{capture:true,once:true}));
   poll();
 })();
