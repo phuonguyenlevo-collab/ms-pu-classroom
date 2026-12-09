@@ -10,6 +10,23 @@
 (function(){
 const ME=document.currentScript;
 const ROOT=new URL('.',ME.src).href;
+/* ---------- giọng đọc ổn định trên máy tính bảng (iPad/Android) ----------
+   iPad: danh sách giọng có chậm và hay không báo "voiceschanged" → bài tưởng không có giọng nên im;
+   đọc ngay sau cancel() bị nuốt; lần đọc đầu phải nằm trong cú chạm. Vá chung cho mọi bài. */
+(function(){const ss=window.speechSynthesis;if(!ss||ss.__pu)return;ss.__pu=1;
+  let n=0;const fire=()=>{try{const ev=new Event('voiceschanged');if(typeof ss.onvoiceschanged==='function')ss.onvoiceschanged(ev)}catch(e){}};
+  const poll=()=>{let v=[];try{v=ss.getVoices()}catch(e){}if(v&&v.length){fire();return}if(++n<40)setTimeout(poll,250)};
+  const orig=ss.speak.bind(ss),oc=ss.cancel.bind(ss);let lc=0;
+  ss.cancel=function(){lc=Date.now();try{return oc()}catch(e){}};
+  ss.speak=function(u){try{if(ss.paused)ss.resume()}catch(e){}
+    try{if(u&&!u.voice){const vs=ss.getVoices(),w=String(u.lang||'en-GB').toLowerCase().replace('_','-');
+      const v=vs.find(x=>x.lang.toLowerCase().replace('_','-')===w)||vs.find(x=>x.lang.toLowerCase().startsWith(w.slice(0,2)));if(v)u.voice=v}}catch(e){}
+    const d=Date.now()-lc;if(d<150)setTimeout(()=>{try{orig(u)}catch(e){}},150-d);else try{orig(u)}catch(e){}};
+  let un=false;const unlock=()=>{if(un)return;un=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;orig(u)}catch(e){}setTimeout(()=>{n=0;poll()},300)};
+  ['touchend','pointerdown','keydown'].forEach(t=>document.addEventListener(t,unlock,{capture:true,once:true}));
+  poll();
+})();
+
 const LID=ME.dataset.id||'';
 const LOAD=(ME.dataset.load||'').split(',').map(s=>s.trim()).filter(Boolean);
 const TOOLS=(ME.dataset.tools||'timer,random,board').split(',').map(s=>s.trim());

@@ -34,6 +34,8 @@ Cô không biết code: trả lời bằng tiếng Việt, xưng "em", gọi "ch
 
 - 09/12: **ĐỔI TONE MÀU TOÀN WEB** (cô duyệt): Marshmallow #fffbe9 · Ribbon #8f0500 · Garland #044529 · Sugar Cookie #ffecc5 · Hot Cacao #562400. Trang chủ đổi bằng `tools/demo_tone.py apply` (chữ Playfair Display + Great Vibes; phân loại mới: lọc 2 hàng Mục/Môn, mỗi khối 2 khung gập/mở Ôn tập & kiểm tra (đỏ) / Dạy học (xanh), trong khung nhóm theo môn; trạng thái gập lưu `pu-shut`). 68 bài đổi tĩnh bằng `tools/tone_moi.py` (`<html data-tone="moi">`; phiếu in LHvF/MUyc/NRKF và bài màu-có-nghĩa chỉ :root có `data-notone`). pu-kit `retone()` luôn chạy để đổi màu lúc chạy (bài mới tự theo tone; tắt bằng `<html data-notone>`). Bài mới nên dùng thẳng bảng màu này.
 
+- 09/12: **sửa giọng đọc trên máy tính bảng** (pu-kit, đầu file): iPad trả danh sách giọng chậm và không báo voiceschanged → bài (vd mẫu Test `if(VOICE)`) tưởng không có giọng nên im. Bản vá: dò getVoices mỗi 250ms rồi tự gọi `speechSynthesis.onvoiceschanged`; mở khoá giọng ở cú chạm đầu (đọc 1 câu rỗng volume 0); đọc ngay sau cancel() thì lùi 150ms; tự gán giọng đúng lang nếu bài chưa gán; resume() nếu bị pause (Android).
+
 ## Việc tiếp theo cô muốn
 1. ĐÃ XONG: mọi bài dùng chung cổng vào bài của pu-kit.
 2. Theme Noel: ĐÃ đổi bảng màu 47 bài sang đỏ Noel/xanh thông/vàng kim/nền kem bằng `tools/noel_theme.py` (bài đã đổi có `<html data-noel="1">`; bài màu-có-nghĩa như thang pH chỉ đổi :root; phiếu in đen trắng LHvF/MUyc/NRKF giữ nguyên). pu-kit thêm dây đèn nhấp nháy trên đầu + tuyết nhẹ (tắt ở nút tên góc dưới trái). Âm thanh đúng/sai đã đồng bộ ở 23 bài (8 Test + 15 bài ôn thi); các bài còn lại vẫn âm thanh riêng.
