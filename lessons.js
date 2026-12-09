@@ -144,6 +144,17 @@ window.PU_LESSONS=[
 "path": "bai/1sfh6472oBu6K66apymDFV/"
 },
 {
+"id": "J3TCQ2nQH6RDk49dxsx1dw",
+"g": 7,
+"mon": "English",
+"loai": "Ôn tập",
+"ten": "Vocab check test 1+2 đề HK1",
+"mota": "Vocab chủ điểm · Word form · Viết câu (Test 1 + 2) – ôn trước Test 3",
+"an": false,
+"tt": 11.5,
+"path": "bai/J3TCQ2nQH6RDk49dxsx1dw/"
+},
+{
 "id": "4oUF9cDwjA6ZVQARBxqa6U",
 "g": 7,
 "mon": "English",
