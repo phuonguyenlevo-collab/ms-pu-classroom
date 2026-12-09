@@ -10,7 +10,8 @@ const MAT_KHAU = '2026';
 const SHEET_KQ = 'Kết quả';
 const SHEET_BAI = 'Danh sách bài';
 const COT_KQ = ['Thời gian', 'Tên học sinh', 'Mã bài', 'Tên bài', 'Khối', 'Hoạt động', 'Chế độ', 'Điểm đúng', 'Tổng câu', 'Số phút'];
-const COT_BAI = ['Mã bài', 'Khối', 'Môn', 'Loại', 'Tên bài', 'Mô tả', 'Ẩn', 'Thứ tự', 'Đường dẫn', 'Ôn tập/Dạy học'];
+const COT_BAI = ['Mã bài', 'Khối', 'Môn', 'Loại', 'Tên bài', 'Mô tả', 'Ẩn', 'Thứ tự', 'Đường dẫn', 'Ôn tập/Dạy học', 'Tài liệu tải về'];
+const THU_MUC = 'Ms.Pu Classroom · Tài liệu cho học sinh';
 
 function ss_() {
   // Mở từ Google Sheet thì dùng chính Sheet đó; nếu không, tự tạo 1 Sheet tên "Kết quả Ms.Pu Classroom" trong Drive.
@@ -46,7 +47,7 @@ function doGet(e) {
   if (p.action === 'lessons') {
     const sh = sheet_(SHEET_BAI, COT_BAI);
     const v = sh.getDataRange().getValues().slice(1).filter(r => r[0]);
-    return out_({ lessons: v.map(r => ({ id: String(r[0]), g: Number(r[1]), mon: r[2], loai: r[3], ten: r[4], mota: r[5], an: r[6] === true || r[6] === 'TRUE' || r[6] === 'x', tt: Number(r[7]) || 0, path: r[8], kieu: r[9] || '' })) });
+    return out_({ lessons: v.map(r => ({ id: String(r[0]), g: Number(r[1]), mon: r[2], loai: r[3], ten: r[4], mota: r[5], an: r[6] === true || r[6] === 'TRUE' || r[6] === 'x', tt: Number(r[7]) || 0, path: r[8], kieu: r[9] || '', files: files_(r[10]) })) });
   }
   if (p.action === 'results') {
     if (p.pin !== MAT_KHAU) return out_({ error: 'Sai mật khẩu' });
@@ -75,14 +76,41 @@ function doPost(e) {
       if (d.pin !== MAT_KHAU) return out_({ error: 'Sai mật khẩu' });
       const sh = sheet_(SHEET_BAI, COT_BAI);
       sh.getRange(2, 1, Math.max(sh.getLastRow(), 2), COT_BAI.length).clearContent();
-      const rows = (d.lessons || []).map(l => [l.id, l.g, l.mon, l.loai, l.ten, l.mota, l.an ? 'x' : '', l.tt, l.path, l.kieu || '']);
+      const rows = (d.lessons || []).map(l => [l.id, l.g, l.mon, l.loai, l.ten, l.mota, l.an ? 'x' : '', l.tt, l.path, l.kieu || '', (l.files && l.files.length) ? JSON.stringify(l.files) : '']);
       if (rows.length) sh.getRange(2, 1, rows.length, COT_BAI.length).setValues(rows);
-      return out_({ ok: true, n: rows.length, v: 2 });
+      return out_({ ok: true, n: rows.length, v: 3 });
+    }
+    if (d.action === 'upload') {
+      // Cô tải file mềm lên: lưu vào thư mục Drive riêng, ai có link đều tải được
+      if (d.pin !== MAT_KHAU) return out_({ error: 'Sai mật khẩu' });
+      const blob = Utilities.newBlob(Utilities.base64Decode(d.data), d.mime || 'application/octet-stream', String(d.name || 'tai-lieu').slice(0, 150));
+      const f = folder_().createFile(blob);
+      f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      return out_({ ok: true, n: f.getName(), u: 'https://drive.google.com/uc?export=download&id=' + f.getId(), xem: f.getUrl(), id: f.getId(), v: 3 });
     }
     return out_({ error: 'Không hiểu yêu cầu' });
   } finally {
     lock.releaseLock();
   }
+}
+
+function files_(x) {
+  if (!x) return [];
+  try { const a = JSON.parse(x); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+}
+function folder_() {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('FOLDER_ID');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  const it = DriveApp.getFoldersByName(THU_MUC);
+  const fd = it.hasNext() ? it.next() : DriveApp.createFolder(THU_MUC);
+  props.setProperty('FOLDER_ID', fd.getId());
+  return fd;
+}
+
+// Chạy hàm này 1 lần sau khi dán code mới (chọn "capQuyenDrive" rồi bấm ▷ Chạy) để cho phép web cất file mềm vào Google Drive của chị.
+function capQuyenDrive() {
+  Logger.log('Thư mục tài liệu: ' + folder_().getUrl());
 }
 
 // Chạy hàm này 1 lần (chọn "taoSheet" rồi bấm ▷ Chạy) để cấp quyền và tạo sẵn bảng.

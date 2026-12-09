@@ -77,7 +77,7 @@ const CSS=`
 .pu-link{background:none;border:0;color:#0f3d2a;font-weight:800;text-decoration:underline;cursor:pointer;font-size:14px;padding:6px 0}
 .pu-dock{position:fixed;left:12px;bottom:12px;z-index:2147482000;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 24px)}
 .pu-dock button{min-height:42px;padding:6px 12px;border:2.5px solid #111;border-radius:999px;background:#fff;color:#111;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:2px 2px 0 #111}
-.pu-dock .pu-me{background:#c9f56b}.pu-dock .pu-mu[aria-pressed="true"]{background:#fff3c4}.pu-dock .pu-tg{background:#0f3d2a;color:#fff}
+.pu-dock .pu-me{background:#c9f56b}.pu-dock .pu-fl{background:#fff1c2}.pu-dock .pu-mu[aria-pressed="true"]{background:#fff3c4}.pu-dock .pu-tg{background:#0f3d2a;color:#fff}
 .pu-dock.min button:not(.pu-tg){display:none}
 .pu-panel{position:fixed;left:12px;bottom:66px;z-index:2147482500;width:min(380px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#fff;color:#111;border:3px solid #111;border-radius:18px;box-shadow:6px 6px 0 #111;padding:16px}
 .pu-panel h3{margin:0 0 8px;font:900 italic 20px/1.1 "Be Vietnam Pro"}
@@ -203,14 +203,25 @@ function dock(){
   if(TOOLS.includes('random')&&P.mode==='group')b.push('<button data-a="random" class="pu-hot">Thi đua · Random</button>');
   if(TOOLS.includes('board'))b.push('<button data-a="board">Bảng ghi chú</button>');
   b.push(`<button data-a="music" class="pu-mu" title="Nhạc nền: bật/tắt, YouTube, âm lượng">${muLabel()}</button>`);
+  if(lessonFiles().length)b.push(`<button data-a="files" class="pu-fl">📥 Tài liệu (${lessonFiles().length})</button>`);
   b.push('<button data-a="submit">Nộp bài</button>',`<button data-a="home">Trang chủ</button>`);
   const d=el(`<div class="pu-dock">${b.join('')}</div>`).firstElementChild;
   d.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;SFX.tap();const k=a.dataset.a;
     if(k==='min'){d.classList.toggle('min');closePanel()}
     else if(k==='music')musicP()
+    else if(k==='files')filesP()
     else if(k==='me')meP();else if(k==='timer')timerP();else if(k==='random')classP();else if(k==='board')board();else if(k==='submit')submit();
     else if(k==='home')location.href=ROOT+'index.html'});
 }
+/* tài liệu tải về (file mềm cô tải lên ở trang chủ → Giáo viên → Sửa tên & phân loại → 📎) */
+let FRESH=null;
+function lessonFiles(){const f=(FRESH||lessonMeta()).files;return Array.isArray(f)?f.filter(x=>x&&x.u):[]}
+const FIC=n=>{const x=(String(n).split('.').pop()||'').toLowerCase();return /pdf/.test(x)?'📕':/docx?|odt/.test(x)?'📘':/xlsx?|csv/.test(x)?'📗':/pptx?/.test(x)?'📙':/png|jpe?g|gif|webp/.test(x)?'🖼️':/mp3|m4a|wav/.test(x)?'🎧':'📄'};
+function filesP(){const fs=lessonFiles();const p=openPanel(`<h3>📥 Tài liệu tải về</h3>${fs.map(f=>`<div class="pu-row" style="align-items:center;flex-wrap:nowrap"><span style="font-size:22px">${FIC(f.n)}</span><b style="flex:1;overflow-wrap:anywhere">${esc(f.n)}</b><a class="pu-btn main" style="text-decoration:none" href="${esc(f.u)}" target="_blank" rel="noopener">Tải về</a></div>`).join('')}<div class="pu-row"><button class="pu-btn" data-x="close">Đóng</button></div>`);
+  p.onclick=e=>{if(e.target.closest('[data-x]'))closePanel()}}
+async function freshFiles(){const url=CFG().scriptUrl;if(!url||!LID)return;try{const r=await fetch(url+'?action=lessons');const j=await r.json();const m=(j.lessons||[]).find(x=>x.id===LID);if(!m)return;FRESH=m;
+  const d=document.querySelector('.pu-dock');if(!d)return;let b=d.querySelector('.pu-fl');const n=lessonFiles().length;
+  if(!n){if(b)b.remove();return}if(!b){b=document.createElement('button');b.dataset.a='files';b.className='pu-fl';const sub=d.querySelector('[data-a="submit"]');d.insertBefore(b,sub)}b.textContent='📥 Tài liệu ('+n+')'}catch(e){}}
 function meP(){const p=openPanel(`<h3>${P.mode==='group'?'Cả lớp đang làm':'Xin chào '+esc(P.name)+'!'}</h3><p>Bài: ${esc(lessonMeta().ten||'')}</p><div class="pu-row"><button class="pu-btn" data-x="change">Đổi tên / chế độ</button><button class="pu-btn" data-x="snow">${P.snowOn&&P.snowOn()?'Tắt tuyết':'Bật tuyết'}</button><button class="pu-btn" data-x="close">Đóng</button></div>`);
   p.onclick=e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='change'){try{sessionStorage.removeItem('pu-session')}catch(e){}location.reload()}else if(x.dataset.x==='snow'){P.snow();meP()}else closePanel()}}
 
@@ -326,7 +337,7 @@ async function boot(){
   try{nameSwap()}catch(e){}
   try{document.dispatchEvent(new CustomEvent('pu:ready',{detail:{mode:P.mode,name:P.name,roster:P.roster.slice()}}))}catch(e){}
   for(const s of LOAD)await loadScript(new URL(s,location.href).href);
-  dock();
+  dock();freshFiles();
   await loadMusic();if(window.PUM){PUM.onChange(muSync);muSync();PUM.start()}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
