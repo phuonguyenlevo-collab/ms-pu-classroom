@@ -281,7 +281,12 @@ size();setLvl(lvl);tick();
 }
 
 /* hero extras */
-$('stats').innerHTML=[[A.length,'bài tập'],[G.length,'khối lớp'],[new Set(A.map(a=>a[1])).size,'môn học']].map(([n,l])=>`<span class="stat"><b>${n}</b>${l}</span>`).join('');
+const renderStats=()=>{const wf=A.filter(a=>!a[7]&&a[10]&&a[10].length),nf=wf.reduce((t,a)=>t+a[10].length,0);
+  $('stats').innerHTML=[[A.length,'bài tập'],[G.length,'khối lớp']].map(([n,l])=>`<span class="stat"><b>${n}</b>${l}</span>`).join('')+`<button class="stat dlst" id="allFiles"><b>${nf}</b><span>📥 File mềm tải về<small>${nf?'Bấm để xem & tải':'Cô sẽ cập nhật sớm'}</small></span></button>`};
+renderStats();
+$('stats').addEventListener('click',e=>{if(!e.target.closest('#allFiles'))return;SFX.tap();const wf=A.filter(a=>!a[7]&&a[10]&&a[10].length);
+  const m=modal(`<h3>📥 File mềm tải về</h3>${wf.length?G.map(x=>{const l=wf.filter(a=>a[0]===x.g);return l.length?`<p class="fsub" style="margin-top:14px"><b>${esc(GL(x.g))}</b></p>`+l.map(a=>`<div class="fgrp"><b>${esc(a[3])}</b>${a[10].map(f=>`<div class="fitem"><span class="fic">${FICON(f.n)}</span><b>${esc(f.n)}</b><a class="fdl" href="${esc(f.u)}" target="_blank" rel="noopener">Tải về</a></div>`).join('')}</div>`).join(''):''}).join(''):'<p class="fsub">Chưa có file nào. Cô sẽ cập nhật sớm nha!</p>'}<div class="trow"><button class="btn alt" data-close>Đóng</button></div>`);
+  m.querySelector('.tmc').classList.add('wide');m.querySelector('[data-close]').onclick=()=>m.remove()});
 const MQ='Merry Christmas ❦ Ôn thi cuối kì 1 ❦ English ❦ Maths ❦ Science ❦ Học mà như chơi ❦ ';
 $('mq').textContent=MQ.repeat(6);
 
@@ -297,7 +302,7 @@ const renderSubs=()=>{const inG=A.filter(a=>a[0]===grade),has=[...new Set(inG.ma
    +'<div class="frow"><span class="flab">Môn</span>'+subs.map(s=>`<button class="chip mon" aria-pressed="${s===sub}" data-s="${esc(s)}">${s==='Tất cả'?'✦ Mọi môn':(MI[s]||'📒')+' '+esc(s)}</button>`).join('')+'</div>'};
 const MI={English:'🇬🇧',Maths:'➗',Science:'🔬',Khác:'📒'};
 const SHUT=new Set(LSx.get('pu-shut',[]));
-const render=()=>{
+const render=()=>{if(typeof renderStats==='function')renderStats();
   const gi=G.find(x=>x.g===grade);
   $('head').style.setProperty('--c',gi.c);
   $('ttl').innerHTML=gi.n?'<span>'+gi.n+'</span>':'Khối <span>'+grade+'</span>';
@@ -490,6 +495,12 @@ footer{background:var(--garland);color:var(--cookie)}
 .grid.teach .blk{display:none}
 .fseg .chip{white-space:nowrap}
 @media(max-width:600px){.fseg{max-width:100%;overflow-x:auto;scrollbar-width:none}.blk>.sec{padding:12px 14px}.blk>.sec em{flex:1 1 100%;order:3;font-size:13px}.chev{margin-left:auto}.blk-b{padding:14px 12px 18px}}
+
+.dlst{font:inherit;color:inherit;text-align:left;cursor:pointer;border:3px solid var(--cacao)}
+.dlst span{display:flex;flex-direction:column;line-height:1.25}
+.dlst small{font-weight:600;font-size:13px;opacity:.75}
+.dlst:hover{transform:rotate(-1deg) translateY(-2px)!important}
+.fgrp{margin:6px 0 10px}.fgrp>b{display:block;margin:0 0 6px;color:var(--cacao)}.fgrp .fitem{margin-bottom:6px}
 </style>
 </body>
 </html>
