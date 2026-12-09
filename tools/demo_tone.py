@@ -1,5 +1,5 @@
 """Tạo demo-tone-moi.html từ index.html: tone Marshmallow/Ribbon/Garland/Sugar Cookie/Hot Cacao + phân loại mới.
-Chạy: python3 tools/demo_tone.py  (đọc index.html, ghi demo-tone-moi.html)"""
+Chạy: python3 tools/demo_tone.py apply  (ĐÃ ÁP DỤNG 09/12/2026 — đừng chạy lại trên index.html đã đổi)"""
 import sys
 src = open('index.html', encoding='utf-8').read()
 s = src
@@ -43,7 +43,7 @@ rep("""  $('subs').innerHTML=KIEUS.filter(k=>k[0]==='Tất cả'||hk.has(k[0])).
   $('subs').innerHTML='<div class="frow"><span class="flab">Mục</span><div class="fseg">'+KIEUS.filter(k=>k[0]==='Tất cả'||hk.has(k[0])).map(k=>`<button class="chip" aria-pressed="${k[0]===kieu}" data-k="${k[0]}">${k[0]==='Tất cả'?'Tất cả':k[1]}<small>${cnt(a=>k[0]==='Tất cả'||a[9]===k[0])}</small></button>`).join('')+'</div></div>'
    +'<div class="frow"><span class="flab">Môn</span>'+subs.map(s=>`<button class="chip mon" aria-pressed="${s===sub}" data-s="${esc(s)}">${s==='Tất cả'?'✦ Mọi môn':(MI[s]||'📒')+' '+esc(s)}</button>`).join('')+'</div>'};
 const MI={English:'🇬🇧',Maths:'➗',Science:'🔬',Khác:'📒'};
-const SHUT=new Set(LSx.get('pu-demo-shut',[]));""")
+const SHUT=new Set(LSx.get('pu-shut',[]));""")
 rep("""  const sec=(k,t)=>{const l=list.filter(a=>a[9]===k);return l.length?`<div class="sec">${t}<small>${l.length} bài</small></div>`+l.map(card).join(''):''};
   $('grid').innerHTML=list.length?(kieu==='Tất cả'&&new Set(list.map(a=>a[9])).size>1?sec('Ôn tập','📝 Ôn tập & kiểm tra')+sec('Dạy học','📖 Dạy học'):list.map(card).join('')):'<div class="empty">Chưa có bài phù hợp. Em thử chọn môn khác hoặc xoá ô tìm kiếm nhé.</div>';""",
 """  const bySub=l=>{const ms=[...new Set(l.map(a=>a[1]))];if(ms.length<2||sub!=='Tất cả')return `<div class="grid2">${l.map(card).join('')}</div>`;
@@ -52,10 +52,11 @@ rep("""  const sec=(k,t)=>{const l=list.filter(a=>a[9]===k);return l.length?`<di
     return `<section class="blk${shut?' shut':''}" data-key="${esc(key)}"><button class="sec" aria-expanded="${!shut}"><span class="sec-t">${t}</span><small>${l.length} bài</small><em>${note}</em><i class="chev">⌄</i></button><div class="blk-b">${bySub(l)}</div></section>`};
   $('grid').innerHTML=list.length?(sec('Ôn tập','📝 Ôn tập & kiểm tra','Đề thi thử, kiểm tra, ôn cuối kì')+sec('Dạy học','📖 Dạy học','Bài giảng, vocab, trò chơi trên lớp')):'<div class="empty">Chưa có bài phù hợp. Em thử chọn môn khác hoặc xoá ô tìm kiếm nhé.</div>';""")
 rep("$('grid').addEventListener('click',e=>{const dl=e.target.closest('[data-dl]');",
-    "$('grid').addEventListener('click',e=>{const sh=e.target.closest('.blk>.sec');if(sh){const b=sh.parentNode,k=b.dataset.key;b.classList.toggle('shut');sh.setAttribute('aria-expanded',!b.classList.contains('shut'));b.classList.contains('shut')?SHUT.add(k):SHUT.delete(k);LSx.set('pu-demo-shut',[...SHUT]);SFX.tap();return}const dl=e.target.closest('[data-dl]');")
+    "$('grid').addEventListener('click',e=>{const sh=e.target.closest('.blk>.sec');if(sh){const b=sh.parentNode,k=b.dataset.key;b.classList.toggle('shut');sh.setAttribute('aria-expanded',!b.classList.contains('shut'));b.classList.contains('shut')?SHUT.add(k):SHUT.delete(k);LSx.set('pu-shut',[...SHUT]);SFX.tap();return}const dl=e.target.closest('[data-dl]');")
 
 # demo banner
-rep('<canvas id="sky" aria-hidden="true"></canvas>',
+APPLY='apply' in sys.argv
+if not APPLY: rep('<canvas id="sky" aria-hidden="true"></canvas>',
     '<div class="demo-ban">✨ <b>Bản xem thử tone màu mới</b> · chỉ để cô duyệt, web chính chưa đổi · bấm vào bài bất kỳ để xem tone mới bên trong bài · <a href="index.html" onclick="try{sessionStorage.removeItem(\'pu-tone\')}catch(e){}">Về web chính</a></div><script>try{sessionStorage.setItem(\'pu-tone\',\'moi\')}catch(e){}</script>\n<canvas id="sky" aria-hidden="true"></canvas>')
 
 THEME = r"""
@@ -132,6 +133,6 @@ footer{background:var(--garland);color:var(--cookie)}
 </style>
 """
 rep('</body>', THEME + '</body>')
-rep('<title>Ms.Uyên (Pu) Classroom</title>', '<title>Xem thử tone mới · Ms.Uyên (Pu) Classroom</title>')
-open('demo-tone-moi.html', 'w', encoding='utf-8').write(s)
+if not APPLY: rep('<title>Ms.Uyên (Pu) Classroom</title>', '<title>Xem thử tone mới · Ms.Uyên (Pu) Classroom</title>')
+open('index.html' if APPLY else 'demo-tone-moi.html', 'w', encoding='utf-8').write(s)
 print('ok')

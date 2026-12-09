@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-noel="1" lang="vi">
+<html data-tone="moi" data-noel="1" lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7,11 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:light;--bg:#FFF8EE;--card:#fff;--ink:#3A2A1E;--mute:#D7263D;--line:#F1DCC4;--or:#D7263D;--or-d:#B51D31;--head:#B51D31;--soft:#FFEFE2;--softer:#FFEFE2;
- --ok:#2f8a4a;--ok-bg:#E5F5EA;--bad:#D7263D;--bad-bg:#FDE3E6;--mid:#B51D31;--mid-bg:#FFF3D6;--f-d:"Fraunces",Georgia,serif;--f-b:"Be Vietnam Pro",system-ui,sans-serif}
+:root{color-scheme:light;--bg:#fffbe9;--card:#fff;--ink:#562400;--mute:#8f0500;--line:#f0d6ad;--or:#8f0500;--or-d:#8f0500;--head:#8f0500;--soft:#ffecc5;--softer:#ffecc5;
+ --ok:#044529;--ok-bg:#e4efe7;--bad:#8f0500;--bad-bg:#f7e3de;--mid:#8f0500;--mid-bg:#ffecc5;--f-d:"Fraunces",Georgia,serif;--f-b:"Be Vietnam Pro",system-ui,sans-serif}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-b);min-height:100vh;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
- background-image:radial-gradient(circle at 12% 0%,#FFEFE2 0,transparent 38%),radial-gradient(circle at 100% 100%,#FFEFE2 0,transparent 40%)}
+ background-image:radial-gradient(circle at 12% 0%,#ffecc5 0,transparent 38%),radial-gradient(circle at 100% 100%,#ffecc5 0,transparent 40%)}
 button{font-family:var(--f-b);cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--or-d);outline-offset:2px}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:2px solid var(--line);background:rgba(255,255,255,.8);backdrop-filter:blur(6px);position:sticky;top:0;z-index:6}
@@ -23,12 +23,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or-d);outline-o
 .chip{background:#fff;border:2px solid var(--line);border-radius:12px;padding:5px 12px;text-align:center}
 .chip span{display:block;font:700 10px var(--f-b);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .chip b{font:800 19px var(--f-d);color:var(--head);font-variant-numeric:tabular-nums}
-.chip.clock.warn{border-color:#D7263D;background:#FFEFE2}.chip.clock.last{border-color:var(--bad);background:var(--bad-bg)}.chip.clock.last b{color:var(--bad)}
+.chip.clock.warn{border-color:#8f0500;background:#ffecc5}.chip.clock.last{border-color:var(--bad);background:var(--bad-bg)}.chip.clock.last b{color:var(--bad)}
 .ibtn{font:600 13px var(--f-b);padding:8px 11px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--head)}
 .ibtn:hover{border-color:var(--or)}
 .bar{height:6px;background:var(--softer)}.bar i{display:block;height:100%;background:var(--or);width:0;transition:width .4s}
 .wrap{max-width:900px;margin:0 auto;padding:22px 18px 40px}
-.card{background:var(--card);border-radius:26px;border:2px solid var(--line);box-shadow:0 10px 30px rgba(181,29,49,.08);padding:28px 30px 30px;position:relative;overflow:hidden}
+.card{background:var(--card);border-radius:26px;border:2px solid var(--line);box-shadow:0 10px 30px rgba(143,5,0,.08);padding:28px 30px 30px;position:relative;overflow:hidden}
 .badge{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:var(--or-d);background:var(--soft);padding:6px 12px;border-radius:999px}
 .qno{position:absolute;top:18px;right:18px;z-index:2;background:#fff;border:3px solid var(--or);border-radius:16px;padding:6px 14px 8px;text-align:center;box-shadow:0 4px 0 var(--soft);min-width:92px}
 .qno span{display:block;font:700 10.5px var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
@@ -48,7 +48,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or-d);outline-o
 .ain.ok{border-color:var(--ok);background:var(--ok-bg)}.ain.bad{border-color:var(--bad);background:var(--bad-bg)}
 .rows{margin-top:14px;border:2px solid var(--line);border-radius:18px;overflow:hidden}
 .row{display:grid;grid-template-columns:34px minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;border-bottom:1.5px solid var(--softer)}
-.row:last-child{border-bottom:0}.row:nth-child(even){background:#FFF8EE}
+.row:last-child{border-bottom:0}.row:nth-child(even){background:#fffbe9}
 .row .ar{font:800 16px var(--f-d);color:var(--or-d);text-align:center}
 .row .m{font-size:15.5px;line-height:1.35}
 .row .h{display:block;font:700 15px ui-monospace,Menlo,monospace;letter-spacing:.2em;color:var(--or-d);margin-top:3px}
@@ -90,7 +90,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or-d);outline-o
 table.det{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
 table.det th{text-align:left;font:700 11px var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:8px;border-bottom:2px solid var(--or)}
 table.det td{padding:8px;border-bottom:1px solid var(--softer);vertical-align:top}
-table.det tr.w td{background:#FFF8EE}
+table.det tr.w td{background:#fffbe9}
 table.det .no{font:800 15px var(--f-d);color:var(--or-d);white-space:nowrap}
 table.det .s{text-decoration:line-through;color:var(--bad)}
 table.det .e{color:var(--mute);font-style:italic}
@@ -104,10 +104,10 @@ table.det .r{font-weight:700}
 .react{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:20}
 .react .bub{display:flex;flex-direction:column;align-items:center;gap:6px;animation:rin .45s cubic-bezier(.2,1.6,.4,1) both}
 .react.out .bub{animation:rout .35s ease forwards}
-.react .em{font-size:clamp(110px,16vw,170px);line-height:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+.react .em{font-size:clamp(110px,16vw,170px);line-height:1;filter:drop-shadow(0 10px 18px rgba(58,24,6,.18))}
 .react.ok .em{animation:wow 1s ease-in-out infinite}.react.bad .em,.react.mid .em{animation:wob .9s ease-in-out infinite}
-.react .cap{font:800 clamp(22px,3vw,32px)/1.2 var(--f-d);padding:10px 22px;border-radius:999px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.12);text-align:center;max-width:90%}
-.react.ok .cap{color:var(--ok);border:3px solid var(--ok)}.react.bad .cap{color:var(--or-d);border:3px solid var(--or)}.react.mid .cap{color:var(--mid);border:3px solid #D7263D}
+.react .cap{font:800 clamp(22px,3vw,32px)/1.2 var(--f-d);padding:10px 22px;border-radius:999px;background:#fff;box-shadow:0 8px 24px rgba(58,24,6,.12);text-align:center;max-width:90%}
+.react.ok .cap{color:var(--ok);border:3px solid var(--ok)}.react.bad .cap{color:var(--or-d);border:3px solid var(--or)}.react.mid .cap{color:var(--mid);border:3px solid #8f0500}
 @keyframes rin{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes rout{to{transform:scale(.6) translateY(-30px);opacity:0}}
 @keyframes wow{0%,100%{transform:scale(1)}50%{transform:scale(1.14) rotate(4deg)}}

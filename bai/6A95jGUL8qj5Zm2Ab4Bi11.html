@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-tone="moi" lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,10 +12,10 @@
    PICTURE: a tree whose ornaments light up as each topic is mastered; label diagrams are the star of practice
    COLOUR and TYPE: pine green ground, berry red, gold ribbon, snow cream cards; Mountains of Christmas titles + Nunito body
    LAYOUT: sticky toolbar, hero tree + gift grid, one-question-at-a-time practice with big 2x2 options */
-:root{color-scheme:light;--pine:#0d3a2b;--pine2:#15553f;--red:#c62828;--berry:#8e1b1b;--gold:#f2b632;--snow:#fffaf2;--ink:#1d2b26;--ok:#2e7d32;--no:#d32f2f;--mut:#5f6f68}
+:root{color-scheme:light;--pine:#02301c;--pine2:#02301c;--red:#8f0500;--berry:#8f0500;--gold:#c8913a;--snow:#fffbe9;--ink:#02301c;--ok:#044529;--no:#8f0500;--mut:#5f6f68}
 *{box-sizing:border-box;min-width:0}
-html{font-size:20.8px;background:#082419}
-body{margin:0;background:radial-gradient(circle at 20% 0%,#1b6b4f 0,var(--pine) 45%,#082419 100%) fixed;color:var(--ink);font:1rem/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+html{font-size:20.8px;background:#02301c}
+body{margin:0;background:radial-gradient(circle at 20% 0%,#02301c 0,var(--pine) 45%,#02301c 100%) fixed;color:var(--ink);font:1rem/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 button{font:inherit;cursor:pointer;color:inherit}
 h1,h2,.xmas{font-family:"Mountains of Christmas",cursive}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -27,12 +27,12 @@ h1,h2,.xmas{font-family:"Mountains of Christmas",cursive}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .snow i{position:absolute;top:-10px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(30px,105vh)}}
-.lights{display:flex;justify-content:space-around;height:18px;margin:0;padding:0 2vw;background:linear-gradient(#0000 7px,#2a1a0e 7px 9px,#0000 9px)}
+.lights{display:flex;justify-content:space-around;height:18px;margin:0;padding:0 2vw;background:linear-gradient(#3a180600 7px,#562400 7px 9px,#3a180600 9px)}
 .lights b{width:12px;height:17px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:blink 1.6s infinite}
-.lights b:nth-child(4n+1){background:#ff5252;color:#ff5252}.lights b:nth-child(4n+2){background:var(--gold);color:var(--gold);animation-delay:.4s}
-.lights b:nth-child(4n+3){background:#69f0ae;color:#69f0ae;animation-delay:.8s}.lights b:nth-child(4n){background:#40c4ff;color:#40c4ff;animation-delay:1.2s}
+.lights b:nth-child(4n+1){background:#8f0500;color:#8f0500}.lights b:nth-child(4n+2){background:var(--gold);color:var(--gold);animation-delay:.4s}
+.lights b:nth-child(4n+3){background:#044529;color:#044529;animation-delay:.8s}.lights b:nth-child(4n){background:#044529;color:#044529;animation-delay:1.2s}
 @keyframes blink{50%{opacity:.35;box-shadow:none}0%,100%{box-shadow:0 0 12px currentColor}}
-.bar{position:sticky;top:0;z-index:20;background:linear-gradient(var(--berry),#6d1212);box-shadow:0 4px 14px #0006;padding:.35rem max(2vw,8px);display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;color:#fff}
+.bar{position:sticky;top:0;z-index:20;background:linear-gradient(var(--berry),#650300);box-shadow:0 4px 14px #3a180666;padding:.35rem max(2vw,8px);display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;color:#fff}
 .bar .ttl{font-family:"Mountains of Christmas",cursive;font-size:1.35rem;color:var(--gold);margin-right:auto;line-height:1.1}
 .tb{background:#ffffff1f;border:2px solid #ffffff40;border-radius:999px;padding:.3rem .8rem;color:#fff;font-weight:800;font-size:.8rem;min-height:44px}
 .tb:hover,.tb:focus-visible{background:#ffffff38;outline:2px solid var(--gold)}
@@ -54,24 +54,24 @@ main{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:1rem max
 </div>
 
 <style>
-.card{background:var(--snow);border-radius:22px;box-shadow:0 10px 30px #0005;padding:clamp(14px,2.4vw,28px)}
+.card{background:var(--snow);border-radius:22px;box-shadow:0 10px 30px #3a180655;padding:clamp(14px,2.4vw,28px)}
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.2rem;align-items:center;color:#fff;margin-bottom:1rem}
-.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.05;margin:.2rem 0;color:var(--gold);text-shadow:0 3px 0 #0005}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.05;margin:.2rem 0;color:var(--gold);text-shadow:0 3px 0 #3a180655}
 .hero p{margin:.3rem 0;max-width:36rem}
 .prog{height:16px;border-radius:99px;background:#ffffff26;overflow:hidden;margin:.6rem 0;max-width:28rem}
 .prog i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--red) 0 12px,#fff 12px 24px);border-radius:99px;transition:width .6s}
 .tree{width:100%;max-height:340px}
 .gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:1rem}
-.gift{position:relative;border:0;border-radius:16px;padding:1.4rem .8rem .8rem;color:#fff;text-align:left;box-shadow:0 8px 0 #0003,0 12px 24px #0004;transition:transform .2s;overflow:hidden;min-height:8.5rem}
+.gift{position:relative;border:0;border-radius:16px;padding:1.4rem .8rem .8rem;color:#fff;text-align:left;box-shadow:0 8px 0 #3a180633,0 12px 24px #3a180644;transition:transform .2s;overflow:hidden;min-height:8.5rem}
 .gift:hover,.gift:focus-visible{transform:translateY(-4px) rotate(-1deg);outline:3px solid var(--gold)}
 .gift::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:14px;margin-left:-7px;background:#ffffff55}
 .gift::after{content:"";position:absolute;left:0;right:0;top:38%;height:14px;background:#ffffff55}
 .gift>*{position:relative;z-index:1}
 .gift .ic{font-size:2rem;display:block}
-.gift .nm{font-weight:900;font-size:1rem;line-height:1.2;display:block;text-shadow:0 2px 0 #0004}
+.gift .nm{font-weight:900;font-size:1rem;line-height:1.2;display:block;text-shadow:0 2px 0 #3a180644}
 .gift .vi{font-size:.75rem;opacity:.9;display:block}
 .gift .st{position:absolute;right:.6rem;top:.5rem;background:#fff;color:var(--ink);border-radius:99px;padding:0 .5rem;font-size:.7rem;font-weight:900}
-.gift.fin{grid-column:1/-1;background:linear-gradient(135deg,#b71c1c,#f2b632);min-height:7rem;text-align:center}
+.gift.fin{grid-column:1/-1;background:linear-gradient(135deg,#8f0500,#c8913a);min-height:7rem;text-align:center}
 .gift.fin .nm{font-size:1.5rem;font-family:"Mountains of Christmas",cursive}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.tree{max-height:220px}}
 </style>
@@ -86,20 +86,20 @@ main{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:1rem max
 .tab.on{background:var(--snow);color:var(--berry)}
 .btn{border:0;border-radius:14px;padding:.55rem 1.1rem;background:var(--red);color:#fff;font-weight:900;min-height:44px;box-shadow:0 4px 0 var(--berry)}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--berry)}
-.btn.g{background:var(--ok);box-shadow:0 4px 0 #1b5e20}.btn.y{background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #b8860b}.btn.w{background:#fff;color:var(--ink);box-shadow:0 4px 0 #ccc}
-.mini{border:2px solid #e6d9c3;background:#fff;border-radius:99px;padding:.15rem .7rem;font-weight:800;font-size:.75rem;min-height:36px}
+.btn.g{background:var(--ok);box-shadow:0 4px 0 #02301c}.btn.y{background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #562400}.btn.w{background:#fff;color:var(--ink);box-shadow:0 4px 0 #ccc}
+.mini{border:2px solid #f0d6ad;background:#fff;border-radius:99px;padding:.15rem .7rem;font-weight:800;font-size:.75rem;min-height:36px}
 .mini:hover{border-color:var(--red)}
 .v{text-decoration:underline 3px var(--red);text-underline-offset:4px;cursor:pointer;font-weight:800;color:inherit}
-.v:hover{background:#ffe9a8}
+.v:hover{background:#f0d6ad}
 .gl .v::after{content:" (" attr(data-vi) ")";font-weight:700;color:#1565c0;font-size:.85em;text-decoration:none;display:inline}
 /* vocab */
 .vtools{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.7rem}
-.vc{border:3px solid #f0e2c8;border-radius:16px;padding:.6rem .8rem;background:#fff;position:relative}
+.vc{border:3px solid #ffecc5;border-radius:16px;padding:.6rem .8rem;background:#fff;position:relative}
 .vc .w{font-size:1.15rem}
 .vc .ip{color:var(--mut);font-size:.85rem}
 .vc .me{color:var(--berry);font-weight:800}
-.vc .df{font-style:italic;font-size:.85rem;color:#33463e;margin-top:.2rem;border-top:1px dashed #e6d9c3;padding-top:.2rem}
+.vc .df{font-style:italic;font-size:.85rem;color:#02301c;margin-top:.2rem;border-top:1px dashed #f0d6ad;padding-top:.2rem}
 .hide .vc .df{filter:blur(6px)}.hide .vc.sh .df{filter:none}
 .vc .say{position:absolute;right:.5rem;top:.5rem}
 .hide .vc .me{filter:blur(7px);cursor:pointer}.hide .vc.sh .me{filter:none}
@@ -108,9 +108,9 @@ main{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:1rem max
 .notes h3:first-child{margin-top:0}
 .notes table{border-collapse:collapse;width:100%;margin:.3rem 0;font-size:.9rem;background:#fff}
 .notes th{background:var(--pine2);color:#fff;text-align:left}
-.notes td,.notes th{border:1px solid #e5d8c0;padding:.35rem .5rem;vertical-align:top}
-.warn{background:#ffebee;border-left:6px solid var(--red);padding:.5rem .8rem;border-radius:8px;margin:.5rem 0}
-.tip{background:#fff8e1;border-left:6px solid var(--gold);padding:.5rem .8rem;border-radius:8px;margin:.5rem 0}
+.notes td,.notes th{border:1px solid #f0d6ad;padding:.35rem .5rem;vertical-align:top}
+.warn{background:#f7e3de;border-left:6px solid var(--red);padding:.5rem .8rem;border-radius:8px;margin:.5rem 0}
+.tip{background:#ffecc5;border-left:6px solid var(--gold);padding:.5rem .8rem;border-radius:8px;margin:.5rem 0}
 .flow{font-weight:900;font-size:1.1rem;color:var(--pine2)}
 .tblw{overflow-x:auto}
 </style>
@@ -119,39 +119,39 @@ main{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:1rem max
 .qc{position:relative}
 .qh{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.5rem}
 .qn{background:var(--pine2);color:#fff;border-radius:99px;padding:.1rem .8rem;font-weight:900;font-size:.85rem}
-.tag{background:#ffe9a8;border-radius:99px;padding:.1rem .7rem;font-weight:800;font-size:.8rem}
+.tag{background:#f0d6ad;border-radius:99px;padding:.1rem .7rem;font-weight:800;font-size:.8rem}
 .sp{flex:1}
 .qq{font-size:1.3rem;font-weight:800;line-height:1.35;margin:.3rem 0 .9rem}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
-.opt{display:flex;gap:.6rem;align-items:center;text-align:left;border:3px solid #ecdcbf;background:#fff;border-radius:18px;padding:.7rem .9rem;font-size:1.05rem;font-weight:700;min-height:3.6rem;transition:transform .15s,border-color .15s}
+.opt{display:flex;gap:.6rem;align-items:center;text-align:left;border:3px solid #f0d6ad;background:#fff;border-radius:18px;padding:.7rem .9rem;font-size:1.05rem;font-weight:700;min-height:3.6rem;transition:transform .15s,border-color .15s}
 .opt b{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:900}
-.opt:nth-child(2) b{background:var(--pine2)}.opt:nth-child(3) b{background:#d4a017}.opt:nth-child(4) b{background:#1565c0}
+.opt:nth-child(2) b{background:var(--pine2)}.opt:nth-child(3) b{background:#c8913a}.opt:nth-child(4) b{background:#1565c0}
 .opt:hover:not([disabled]){transform:scale(1.02);border-color:var(--gold)}
 .opt .v{pointer-events:none}
 .opt.sel{border-color:#1565c0;background:#e3f2fd}
-.opt.ok{border-color:var(--ok);background:#e8f5e9;animation:pop .4s}
-.opt.no{border-color:var(--no);background:#ffebee;animation:shake .4s}
+.opt.ok{border-color:var(--ok);background:#e4efe7;animation:pop .4s}
+.opt.no{border-color:var(--no);background:#f7e3de;animation:shake .4s}
 .key .opt[data-c]{outline:4px dashed var(--gold);outline-offset:2px}
 .key .opt[data-c]::after{content:"🔑";margin-left:auto}
 @keyframes pop{50%{transform:scale(1.05)}}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .fill{display:flex;gap:.6rem;flex-wrap:wrap}
-.fill input{flex:1 1 14rem;font:inherit;font-size:1.15rem;padding:.6rem .9rem;border-radius:14px;border:3px solid #ecdcbf;min-height:48px}
-.fill input.ok{border-color:var(--ok);background:#e8f5e9}.fill input.no{border-color:var(--no);background:#ffebee}
-.keyans{display:none;color:#b8860b;font-weight:900;margin-top:.3rem}.key .keyans{display:block}
+.fill input{flex:1 1 14rem;font:inherit;font-size:1.15rem;padding:.6rem .9rem;border-radius:14px;border:3px solid #f0d6ad;min-height:48px}
+.fill input.ok{border-color:var(--ok);background:#e4efe7}.fill input.no{border-color:var(--no);background:#f7e3de}
+.keyans{display:none;color:#562400;font-weight:900;margin-top:.3rem}.key .keyans{display:block}
 </style>
 
 <style>
 .lab{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1rem;align-items:start}
-.dia{position:relative;aspect-ratio:480/300;background:#fff;border:3px solid #ecdcbf;border-radius:18px;container-type:inline-size}
+.dia{position:relative;aspect-ratio:480/300;background:#fff;border:3px solid #f0d6ad;border-radius:18px;container-type:inline-size}
 .dia svg{position:absolute;inset:0;width:100%;height:100%}
 .slot{position:absolute;transform:translate(-50%,-50%);width:24%;min-height:8.5%;border:2.5px dashed #1565c0;background:#e3f2fdee;border-radius:9px;font-size:2.5cqw;font-weight:800;line-height:1.1;padding:.25cqw .5cqw;display:flex;align-items:center;justify-content:center;gap:.6cqw;text-align:center}
 .slot.w19{width:19%}.slot.w23{width:23%}
 .slot i{font-style:normal;background:#1565c0;color:#fff;border-radius:50%;min-width:3.2cqw;height:3.2cqw;display:grid;place-items:center;font-size:2cqw;flex:none}
-.slot.fill{border-style:solid;background:#fff8e1;border-color:#d4a017}
-.slot.ok{border:3px solid var(--ok);background:#e8f5e9}.slot.no{border:3px solid var(--no);background:#ffebee}
+.slot.fill{border-style:solid;background:#ffecc5;border-color:#c8913a}
+.slot.ok{border:3px solid var(--ok);background:#e4efe7}.slot.no{border:3px solid var(--no);background:#f7e3de}
 .slot.tgt{animation:pulse 1s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 .8cqw #f2b63288}}
+@keyframes pulse{50%{box-shadow:0 0 0 .8cqw #c8913a88}}
 .key .slot::after{content:attr(data-ans);position:absolute;top:100%;left:0;right:0;background:var(--gold);color:var(--ink);border-radius:6px;font-size:2cqw}
 .bank{display:flex;flex-wrap:wrap;gap:.5rem;align-content:flex-start}
 .bank .lbl{width:100%;font-weight:800;color:var(--mut);font-size:.85rem}
@@ -160,15 +160,15 @@ main{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:1rem max
 .chip.used{opacity:.3;text-decoration:line-through}
 @media(max-width:760px){.lab{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
 .fb{margin-top:1rem;border-radius:18px;padding:.8rem 1rem;border:3px solid}
-.fb.ok{background:#e8f5e9;border-color:var(--ok)}.fb.no{background:#fff3e0;border-color:#ef6c00}
+.fb.ok{background:#e4efe7;border-color:var(--ok)}.fb.no{background:#ffecc5;border-color:#9c5a1f}
 .fbh{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:1.35rem;font-weight:900}
-.fb.ok .fbh{color:var(--ok)}.fb.no .fbh{color:#e65100}
+.fb.ok .fbh{color:var(--ok)}.fb.no .fbh{color:#9c5a1f}
 .fb ul{margin:.4rem 0;padding-left:1.2rem}
-.fb .ex{margin-top:.5rem;background:#fff;border-radius:12px;padding:.6rem .8rem;border:2px dashed #e0cfa8}
+.fb .ex{margin-top:.5rem;background:#fff;border-radius:12px;padding:.6rem .8rem;border:2px dashed #f0d6ad}
 .fb .ex b{color:var(--berry)}
 .nav{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:space-between;margin-top:1rem}
 .dots{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center;flex:1}
-.dot{width:2.3rem;height:2.3rem;border-radius:50%;border:2px solid #e0cfa8;background:#fff;font-weight:900;font-size:.8rem}
+.dot{width:2.3rem;height:2.3rem;border-radius:50%;border:2px solid #f0d6ad;background:#fff;font-weight:900;font-size:.8rem}
 .dot.g{background:var(--ok);color:#fff;border-color:var(--ok)}.dot.r{background:var(--no);color:#fff;border-color:var(--no)}.dot.y{background:#bbdefb;border-color:#1565c0}
 .dot.cu{outline:3px solid var(--gold);outline-offset:2px}
 .done{text-align:center;padding:1rem}
@@ -188,18 +188,18 @@ main{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:1rem max
 </style>
 
 <style>
-#drawer{position:fixed;top:0;right:0;bottom:0;width:min(25rem,94vw);background:var(--snow);z-index:40;box-shadow:-10px 0 30px #0007;transform:translateX(105%);transition:transform .3s;overflow-y:auto;padding:1rem}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(25rem,94vw);background:var(--snow);z-index:40;box-shadow:-10px 0 30px #3a180677;transform:translateX(105%);transition:transform .3s;overflow-y:auto;padding:1rem}
 #drawer.open{transform:none}
 #drawer h2{margin:0 0 .5rem;color:var(--berry);font-size:2rem}
-.srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto auto;gap:.3rem;align-items:center;padding:.3rem 0;border-bottom:1px dashed #e0cfa8}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto auto;gap:.3rem;align-items:center;padding:.3rem 0;border-bottom:1px dashed #f0d6ad}
 .srow .n{font-weight:800;border:0;background:none;text-align:left;padding:.2rem;min-height:40px}
 .srow.ab .n{opacity:.4;text-decoration:line-through}
 .srow .p{font-weight:900;color:var(--red);min-width:2rem;text-align:center;font-size:1.1rem}
 .sb{border:0;border-radius:10px;min-width:38px;min-height:38px;font-weight:900;background:#eee}
-.sb.pl{background:var(--ok);color:#fff}.sb.mn{background:#ffcdd2}
-.add{display:flex;gap:.4rem;margin:.7rem 0}.add input,#bulk{flex:1;font:inherit;font-size:16px;padding:.4rem .6rem;border-radius:10px;border:2px solid #e0cfa8}
+.sb.pl{background:var(--ok);color:#fff}.sb.mn{background:#f7e3de}
+.add{display:flex;gap:.4rem;margin:.7rem 0}.add input,#bulk{flex:1;font:inherit;font-size:16px;padding:.4rem .6rem;border-radius:10px;border:2px solid #f0d6ad}
 #bulk{width:100%;min-height:10rem;margin:.4rem 0}
-#drop{position:fixed;inset:0;z-index:60;background:#06231acc;display:none;place-items:center;text-align:center;color:#fff;cursor:pointer;overflow:hidden}
+#drop{position:fixed;inset:0;z-index:60;background:#02301ccc;display:none;place-items:center;text-align:center;color:#fff;cursor:pointer;overflow:hidden}
 #drop.show{display:grid}
 #drop .nm{font-family:"Mountains of Christmas",cursive;font-size:clamp(3rem,12vw,8rem);color:var(--gold);text-shadow:0 6px 0 var(--berry),0 0 40px #fff8;line-height:1}
 #drop .sub{font-size:1.4rem;font-weight:900;margin-top:.6rem}
@@ -208,127 +208,127 @@ main{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:1rem max
 @keyframes drop{from{transform:translateY(-110vh) rotate(-12deg)}to{transform:none}}
 @keyframes popin{from{transform:scale(0) rotate(200deg)}to{transform:none}}
 #drop .conf{position:absolute;top:-20px;font-size:1.6rem;animation:fall 2.4s linear forwards}
-#pop{position:fixed;z-index:70;background:#fff;border:3px solid var(--gold);border-radius:16px;padding:.6rem .9rem;box-shadow:0 10px 30px #0006;max-width:20rem;display:none}
+#pop{position:fixed;z-index:70;background:#fff;border:3px solid var(--gold);border-radius:16px;padding:.6rem .9rem;box-shadow:0 10px 30px #3a180666;max-width:20rem;display:none}
 #pop.show{display:block}
 #pop .w{font-size:1.25rem;font-weight:900;color:var(--berry)}
 #pop .ip{color:var(--mut)}
-#toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:900;padding:.5rem 1.2rem;border-radius:99px;z-index:80;display:none;box-shadow:0 8px 20px #0006}
+#toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:900;padding:.5rem 1.2rem;border-radius:99px;z-index:80;display:none;box-shadow:0 8px 20px #3a180666}
 </style>
 <aside id="drawer"></aside>
 <div id="drop"></div>
 <div id="pop"></div>
 <div id="toast"></div>
-<svg width="0" height="0" style="position:absolute"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2b26"/></marker></defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#02301c"/></marker></defs></svg>
 
 <script>
 {
 /* ================= DIAGRAMS (viewBox 480x300) ================= */
-const L=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1d2b26" stroke-width="2"/><circle cx="${x1}" cy="${y1}" r="3.5" fill="#1d2b26"/>`;
+const L=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#02301c" stroke-width="2"/><circle cx="${x1}" cy="${y1}" r="3.5" fill="#02301c"/>`;
 const X=(x,y,c='#1d2b26')=>`<path d="M${x-6} ${y-6}l12 12m0-12l-12 12" stroke="${c}" stroke-width="3"/>`;
 const heart=`M240 150C190 115 200 80 225 85C235 87 240 95 240 100C240 95 245 87 255 85C280 80 290 115 240 150Z`;
 const D={
-cell:`<ellipse cx="240" cy="150" rx="150" ry="105" fill="#ffe3c4" stroke="#c62828" stroke-width="6"/>
-<circle cx="160" cy="110" r="3" fill="#e0a370"/><circle cx="300" cy="120" r="3" fill="#e0a370"/><circle cx="280" cy="220" r="3" fill="#e0a370"/><circle cx="130" cy="170" r="3" fill="#e0a370"/>
+cell:`<ellipse cx="240" cy="150" rx="150" ry="105" fill="#ffecc5" stroke="#8f0500" stroke-width="6"/>
+<circle cx="160" cy="110" r="3" fill="#9c5a1f"/><circle cx="300" cy="120" r="3" fill="#9c5a1f"/><circle cx="280" cy="220" r="3" fill="#9c5a1f"/><circle cx="130" cy="170" r="3" fill="#9c5a1f"/>
 <circle cx="225" cy="140" r="38" fill="#c39be3" stroke="#6a1b9a" stroke-width="3"/><circle cx="232" cy="134" r="11" fill="#6a1b9a"/>
-<g transform="translate(320 190) rotate(-20)"><ellipse rx="26" ry="12" fill="#ff8a65" stroke="#bf360c" stroke-width="2"/><path d="M-18 0q4-9 8 0t8 0t8 0t8 0" fill="none" stroke="#bf360c" stroke-width="2"/></g>
-<g transform="translate(160 205) rotate(25)"><ellipse rx="22" ry="10" fill="#ff8a65" stroke="#bf360c" stroke-width="2"/><path d="M-14 0q4-8 7 0t7 0t7 0t7 0" fill="none" stroke="#bf360c" stroke-width="2"/></g>
+<g transform="translate(320 190) rotate(-20)"><ellipse rx="26" ry="12" fill="#9c5a1f" stroke="#562400" stroke-width="2"/><path d="M-18 0q4-9 8 0t8 0t8 0t8 0" fill="none" stroke="#562400" stroke-width="2"/></g>
+<g transform="translate(160 205) rotate(25)"><ellipse rx="22" ry="10" fill="#9c5a1f" stroke="#562400" stroke-width="2"/><path d="M-14 0q4-8 7 0t7 0t7 0t7 0" fill="none" stroke="#562400" stroke-width="2"/></g>
 ${L(205,122,100,45)}${L(372,100,405,48)}${L(150,165,85,252)}${L(335,196,400,252)}`,
-hier:`<circle cx="50" cy="120" r="26" fill="#ffe3c4" stroke="#c62828" stroke-width="3"/><circle cx="52" cy="118" r="8" fill="#8e24aa"/>
-${[0,1,2].map(r=>[0,1,2].map(c=>`<circle cx="${123+c*22}" cy="${98+r*22}" r="10" fill="#ffccbc" stroke="#c62828" stroke-width="2"/><circle cx="${123+c*22}" cy="${98+r*22}" r="3" fill="#8e24aa"/>`).join('')).join('')}
-<path d="${heart}" fill="#e53935" stroke="#8e1b1b" stroke-width="3"/>
-<g transform="translate(335 122) scale(.55) translate(-240 -115)"><path d="${heart}" fill="#e53935"/></g>
-<path d="M335 100V60M335 62L310 76M335 62L360 76M335 140V182M335 180L310 168M335 180L360 168" stroke="#c62828" stroke-width="3" fill="none"/>
-<circle cx="430" cy="74" r="15" fill="#ffe0b2" stroke="#1d2b26" stroke-width="3"/><path d="M430 89V140M404 108H456M430 140L410 178M430 140L450 178" stroke="#1d2b26" stroke-width="4" fill="none" stroke-linecap="round"/>
-<g font-size="26" font-weight="900" fill="#15553f">${[97,192,287,382].map(x=>`<text x="${x}" y="130" text-anchor="middle">→</text>`).join('')}</g>`,
+hier:`<circle cx="50" cy="120" r="26" fill="#ffecc5" stroke="#8f0500" stroke-width="3"/><circle cx="52" cy="118" r="8" fill="#8e24aa"/>
+${[0,1,2].map(r=>[0,1,2].map(c=>`<circle cx="${123+c*22}" cy="${98+r*22}" r="10" fill="#ffecc5" stroke="#8f0500" stroke-width="2"/><circle cx="${123+c*22}" cy="${98+r*22}" r="3" fill="#8e24aa"/>`).join('')).join('')}
+<path d="${heart}" fill="#8f0500" stroke="#8f0500" stroke-width="3"/>
+<g transform="translate(335 122) scale(.55) translate(-240 -115)"><path d="${heart}" fill="#8f0500"/></g>
+<path d="M335 100V60M335 62L310 76M335 62L360 76M335 140V182M335 180L310 168M335 180L360 168" stroke="#8f0500" stroke-width="3" fill="none"/>
+<circle cx="430" cy="74" r="15" fill="#f0d6ad" stroke="#02301c" stroke-width="3"/><path d="M430 89V140M404 108H456M430 140L410 178M430 140L450 178" stroke="#02301c" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g font-size="26" font-weight="900" fill="#02301c">${[97,192,287,382].map(x=>`<text x="${x}" y="130" text-anchor="middle">→</text>`).join('')}</g>`,
 spec:`<path d="M30 120H105M18 108L30 120L16 128M22 135L30 120M105 120l12-14M105 120l14 6M105 120l10 14" stroke="#6a1b9a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="34" cy="120" r="11" fill="#c39be3" stroke="#6a1b9a" stroke-width="3"/>
-<path d="M128 120Q180 82 232 120Q180 158 128 120Z" fill="#ef9a9a" stroke="#b71c1c" stroke-width="3"/>${[150,165,180,195,210].map(x=>`<line x1="${x}" y1="${110}" x2="${x}" y2="${130}" stroke="#b71c1c" stroke-width="2"/>`).join('')}
-<ellipse cx="268" cy="120" rx="20" ry="13" fill="#fff59d" stroke="#f9a825" stroke-width="3"/><circle cx="264" cy="120" r="5" fill="#f9a825"/><path d="M288 120q10-12 20 0t20 0t20 0" stroke="#f9a825" stroke-width="3" fill="none"/>
-<rect x="385" y="112" width="72" height="58" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="3"/><path d="M385 112q6-20 12 0q6-20 12 0q6-20 12 0q6-20 12 0q6-20 12 0q6-20 12 0" fill="#c8e6c9" stroke="#2e7d32" stroke-width="3"/><circle cx="421" cy="148" r="8" fill="#2e7d32"/>`,
+<path d="M128 120Q180 82 232 120Q180 158 128 120Z" fill="#8f0500" stroke="#8f0500" stroke-width="3"/>${[150,165,180,195,210].map(x=>`<line x1="${x}" y1="${110}" x2="${x}" y2="${130}" stroke="#8f0500" stroke-width="2"/>`).join('')}
+<ellipse cx="268" cy="120" rx="20" ry="13" fill="#f0d6ad" stroke="#9c5a1f" stroke-width="3"/><circle cx="264" cy="120" r="5" fill="#9c5a1f"/><path d="M288 120q10-12 20 0t20 0t20 0" stroke="#9c5a1f" stroke-width="3" fill="none"/>
+<rect x="385" y="112" width="72" height="58" rx="6" fill="#c8ddcf" stroke="#044529" stroke-width="3"/><path d="M385 112q6-20 12 0q6-20 12 0q6-20 12 0q6-20 12 0q6-20 12 0q6-20 12 0" fill="#c8ddcf" stroke="#044529" stroke-width="3"/><circle cx="421" cy="148" r="8" fill="#044529"/>`,
 path:`<polygon points="60,92 84,106 84,134 60,148 36,134 36,106" fill="#e1bee7" stroke="#6a1b9a" stroke-width="3"/>${[[60,92,60,76],[84,106,98,98],[84,134,98,142],[60,148,60,164],[36,134,22,142],[36,106,22,98]].map(a=>`<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="#6a1b9a" stroke-width="3"/><circle cx="${a[2]}" cy="${a[3]}" r="4" fill="#6a1b9a"/>`).join('')}
-<rect x="152" y="104" width="64" height="32" rx="16" fill="#a5d6a7" stroke="#2e7d32" stroke-width="3"/><path d="M165 120q6-8 12 0t12 0t12 0" stroke="#1b5e20" stroke-width="2" fill="none"/><path d="M152 120q-7-9-14 0t-14 0" stroke="#2e7d32" stroke-width="2.5" fill="none"/>
-<path d="M262 150V110M262 110H338M300 110V78M338 110V140" stroke="#8d6e63" stroke-width="14" stroke-linecap="round" fill="none"/>${[[262,135],[285,110],[315,110],[300,88],[338,128]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#3e2723"/>`).join('')}
-<path d="M392 110C398 88 432 84 444 100C460 104 462 132 446 144C432 158 404 156 396 140C384 132 386 118 392 110Z" fill="#b3e5fc" stroke="#0277bd" stroke-width="3"/><circle cx="420" cy="122" r="10" fill="#0277bd"/>`,
-atom:`<circle cx="240" cy="150" r="60" fill="none" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 5"/><circle cx="240" cy="150" r="105" fill="none" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="152" y="104" width="64" height="32" rx="16" fill="#044529" stroke="#044529" stroke-width="3"/><path d="M165 120q6-8 12 0t12 0t12 0" stroke="#02301c" stroke-width="2" fill="none"/><path d="M152 120q-7-9-14 0t-14 0" stroke="#044529" stroke-width="2.5" fill="none"/>
+<path d="M262 150V110M262 110H338M300 110V78M338 110V140" stroke="#9c5a1f" stroke-width="14" stroke-linecap="round" fill="none"/>${[[262,135],[285,110],[315,110],[300,88],[338,128]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#650300"/>`).join('')}
+<path d="M392 110C398 88 432 84 444 100C460 104 462 132 446 144C432 158 404 156 396 140C384 132 386 118 392 110Z" fill="#c8ddcf" stroke="#0277bd" stroke-width="3"/><circle cx="420" cy="122" r="10" fill="#0277bd"/>`,
+atom:`<circle cx="240" cy="150" r="60" fill="none" stroke="#044529" stroke-width="2" stroke-dasharray="6 5"/><circle cx="240" cy="150" r="105" fill="none" stroke="#044529" stroke-width="2" stroke-dasharray="6 5"/>
 ${[[247,138,'n'],[232,143,'p'],[248,153,'p'],[229,157,'n'],[240,164,'p'],[243,148,'n']].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="9" fill="${a[2]=='p'?'#e53935':'#9e9e9e'}" stroke="#fff" stroke-width="1.5"/>${a[2]=='p'?`<text x="${a[0]}" y="${a[1]+4}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">+</text>`:''}`).join('')}
 ${[[240,90],[240,210],[135,150],[345,150],[166,224],[314,76]].map(e=>`<circle cx="${e[0]}" cy="${e[1]}" r="8" fill="#1e88e5"/><text x="${e[0]}" y="${e[1]+4}" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">−</text>`).join('')}
 ${L(226,140,100,45)}${L(248,153,395,48)}${L(229,157,395,252)}${L(166,224,100,255)}`,
-sym:`<text x="132" y="112" text-anchor="middle" font-size="46" font-weight="900" fill="#c62828">23</text><text x="132" y="222" text-anchor="middle" font-size="46" font-weight="900" fill="#1565c0">11</text><text x="255" y="196" text-anchor="middle" font-size="130" font-weight="900" fill="#1d2b26">Na</text>
+sym:`<text x="132" y="112" text-anchor="middle" font-size="46" font-weight="900" fill="#8f0500">23</text><text x="132" y="222" text-anchor="middle" font-size="46" font-weight="900" fill="#1565c0">11</text><text x="255" y="196" text-anchor="middle" font-size="130" font-weight="900" fill="#02301c">Na</text>
 ${L(118,80,92,48)}${L(118,214,92,252)}${L(320,112,392,58)}`,
-pt:`${Array.from({length:32},(_,k)=>{const c=k%8,r=Math.floor(k/8);let f='#fff';if(c==0)f='#ef9a9a';if(r==2)f='#a5d6a7';if(c==3)f='#ffe082';return `<rect x="${130+c*30}" y="${70+r*30}" width="28" height="28" rx="3" fill="${f}" stroke="#607d8b"/>`}).join('')}
-<line x1="235" y1="38" x2="235" y2="64" stroke="#1d2b26" stroke-width="3" marker-end="url(#ar)"/><line x1="114" y1="145" x2="126" y2="145" stroke="#1d2b26" stroke-width="3" marker-end="url(#ar)"/><line x1="145" y1="238" x2="145" y2="194" stroke="#1d2b26" stroke-width="3" marker-end="url(#ar)"/>
-<text x="400" y="100" font-size="15" fill="#607d8b">part of the</text><text x="400" y="118" font-size="15" fill="#607d8b">Periodic Table</text>`,
-part:`${[20,172,325].map(x=>`<rect x="${x}" y="40" width="135" height="160" rx="10" fill="#fafafa" stroke="#607d8b" stroke-width="2"/>`).join('')}
+pt:`${Array.from({length:32},(_,k)=>{const c=k%8,r=Math.floor(k/8);let f='#fff';if(c==0)f='#ef9a9a';if(r==2)f='#a5d6a7';if(c==3)f='#ffe082';return `<rect x="${130+c*30}" y="${70+r*30}" width="28" height="28" rx="3" fill="${f}" stroke="#044529"/>`}).join('')}
+<line x1="235" y1="38" x2="235" y2="64" stroke="#02301c" stroke-width="3" marker-end="url(#ar)"/><line x1="114" y1="145" x2="126" y2="145" stroke="#02301c" stroke-width="3" marker-end="url(#ar)"/><line x1="145" y1="238" x2="145" y2="194" stroke="#02301c" stroke-width="3" marker-end="url(#ar)"/>
+<text x="400" y="100" font-size="15" fill="#044529">part of the</text><text x="400" y="118" font-size="15" fill="#044529">Periodic Table</text>`,
+part:`${[20,172,325].map(x=>`<rect x="${x}" y="40" width="135" height="160" rx="10" fill="#fafafa" stroke="#044529" stroke-width="2"/>`).join('')}
 ${[[50,78],[95,68],[128,98],[58,138],[100,128],[128,170],[48,178]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#42a5f5" stroke="#0d47a1" stroke-width="2"/>`).join('')}
-${[[200,78],[262,72],[210,140],[272,130],[236,178]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#42a5f5" stroke="#0d47a1" stroke-width="2"/><circle cx="${p[0]+17}" cy="${p[1]}" r="8" fill="#ef5350" stroke="#b71c1c" stroke-width="2"/>`).join('')}
-${[[352,80],[420,152],[366,172]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#42a5f5" stroke="#0d47a1" stroke-width="2"/>`).join('')}${[[398,82],[350,128],[412,112]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#ef5350" stroke="#b71c1c" stroke-width="2"/><circle cx="${p[0]+15}" cy="${p[1]}" r="8" fill="#ef5350" stroke="#b71c1c" stroke-width="2"/>`).join('')}`,
-eqn:`<text x="240" y="42" text-anchor="middle" font-size="30" font-weight="900" fill="#1d2b26">Fe + 2HCl → FeCl₂ + H₂</text>
+${[[200,78],[262,72],[210,140],[272,130],[236,178]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#42a5f5" stroke="#0d47a1" stroke-width="2"/><circle cx="${p[0]+17}" cy="${p[1]}" r="8" fill="#8f0500" stroke="#8f0500" stroke-width="2"/>`).join('')}
+${[[352,80],[420,152],[366,172]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#42a5f5" stroke="#0d47a1" stroke-width="2"/>`).join('')}${[[398,82],[350,128],[412,112]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#8f0500" stroke="#8f0500" stroke-width="2"/><circle cx="${p[0]+15}" cy="${p[1]}" r="8" fill="#8f0500" stroke="#8f0500" stroke-width="2"/>`).join('')}`,
+eqn:`<text x="240" y="42" text-anchor="middle" font-size="30" font-weight="900" fill="#02301c">Fe + 2HCl → FeCl₂ + H₂</text>
 <rect x="34" y="112" width="52" height="40" rx="4" fill="#9e9e9e" stroke="#424242" stroke-width="3"/>
-${[[180,'#b3e5fc'],[300,'#c5e1a5']].map(b=>`<path d="M${b[0]-28} 92V158H${b[0]+28}V92" fill="none" stroke="#455a64" stroke-width="3"/><rect x="${b[0]-26}" y="118" width="52" height="38" fill="${b[1]}"/>`).join('')}
+${[[180,'#b3e5fc'],[300,'#c5e1a5']].map(b=>`<path d="M${b[0]-28} 92V158H${b[0]+28}V92" fill="none" stroke="#044529" stroke-width="3"/><rect x="${b[0]-26}" y="118" width="52" height="38" fill="${b[1]}"/>`).join('')}
 ${[[410,140,9],[428,118,7],[412,100,5],[432,150,6]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#fff" stroke="#1565c0" stroke-width="2.5"/>`).join('')}
-<g font-size="20" font-weight="800" fill="#1d2b26" text-anchor="middle"><text x="60" y="190">Fe</text><text x="180" y="190">2HCl</text><text x="300" y="190">FeCl₂</text><text x="420" y="190">H₂</text></g>`,
-exo:`<path d="M40 272H460M40 272V18" stroke="#1d2b26" stroke-width="3" marker-end="url(#ar)" fill="none"/><text x="24" y="160" font-size="14" transform="rotate(-90 24 160)" text-anchor="middle">Energy</text><text x="250" y="292" font-size="13" text-anchor="middle" fill="#5f6f68">progress of reaction</text>
-<path d="M150 110H430" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 5"/>
-<path d="M60 110H150C200 110 210 50 240 50C275 50 285 210 330 210H450" stroke="#c62828" stroke-width="5" fill="none"/>
+<g font-size="20" font-weight="800" fill="#02301c" text-anchor="middle"><text x="60" y="190">Fe</text><text x="180" y="190">2HCl</text><text x="300" y="190">FeCl₂</text><text x="420" y="190">H₂</text></g>`,
+exo:`<path d="M40 272H460M40 272V18" stroke="#02301c" stroke-width="3" marker-end="url(#ar)" fill="none"/><text x="24" y="160" font-size="14" transform="rotate(-90 24 160)" text-anchor="middle">Energy</text><text x="250" y="292" font-size="13" text-anchor="middle" fill="#5f6f68">progress of reaction</text>
+<path d="M150 110H430" stroke="#044529" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M60 110H150C200 110 210 50 240 50C275 50 285 210 330 210H450" stroke="#8f0500" stroke-width="5" fill="none"/>
 <line x1="205" y1="108" x2="205" y2="56" stroke="#1565c0" stroke-width="3" marker-start="url(#ar)" marker-end="url(#ar)"/>
-<line x1="420" y1="112" x2="420" y2="206" stroke="#2e7d32" stroke-width="3" marker-end="url(#ar)"/>${L(173,38,202,70)}${L(390,160,418,160)}`,
-endo:`<path d="M40 272H460M40 272V18" stroke="#1d2b26" stroke-width="3" marker-end="url(#ar)" fill="none"/><text x="24" y="160" font-size="14" transform="rotate(-90 24 160)" text-anchor="middle">Energy</text><text x="250" y="292" font-size="13" text-anchor="middle" fill="#5f6f68">progress of reaction</text>
-<path d="M150 210H430" stroke="#90a4ae" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="420" y1="112" x2="420" y2="206" stroke="#044529" stroke-width="3" marker-end="url(#ar)"/>${L(173,38,202,70)}${L(390,160,418,160)}`,
+endo:`<path d="M40 272H460M40 272V18" stroke="#02301c" stroke-width="3" marker-end="url(#ar)" fill="none"/><text x="24" y="160" font-size="14" transform="rotate(-90 24 160)" text-anchor="middle">Energy</text><text x="250" y="292" font-size="13" text-anchor="middle" fill="#5f6f68">progress of reaction</text>
+<path d="M150 210H430" stroke="#044529" stroke-width="2" stroke-dasharray="6 5"/>
 <path d="M60 210H150C200 210 210 50 240 50C275 50 285 110 330 110H450" stroke="#1565c0" stroke-width="5" fill="none"/>
-<line x1="200" y1="206" x2="200" y2="58" stroke="#c62828" stroke-width="3" marker-start="url(#ar)" marker-end="url(#ar)"/>
-<line x1="420" y1="208" x2="420" y2="114" stroke="#2e7d32" stroke-width="3" marker-end="url(#ar)"/>${L(173,130,198,130)}${L(390,160,418,160)}`,
-filter:`<polygon points="170,50 310,50 252,140 252,178 228,178 228,140" fill="#e3f2fd" stroke="#455a64" stroke-width="3"/>
-<polygon points="182,56 298,56 240,134" fill="#fffde7" stroke="#bdbdbd" stroke-width="2"/><polygon points="220,110 260,110 240,134" fill="#8d6e63"/><path d="M186 60H294" stroke="#90caf9" stroke-width="5"/>
+<line x1="200" y1="206" x2="200" y2="58" stroke="#8f0500" stroke-width="3" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line x1="420" y1="208" x2="420" y2="114" stroke="#044529" stroke-width="3" marker-end="url(#ar)"/>${L(173,130,198,130)}${L(390,160,418,160)}`,
+filter:`<polygon points="170,50 310,50 252,140 252,178 228,178 228,140" fill="#e3f2fd" stroke="#044529" stroke-width="3"/>
+<polygon points="182,56 298,56 240,134" fill="#fffbe9" stroke="#bdbdbd" stroke-width="2"/><polygon points="220,110 260,110 240,134" fill="#9c5a1f"/><path d="M186 60H294" stroke="#90caf9" stroke-width="5"/>
 <circle cx="240" cy="190" r="4" fill="#42a5f5"/><circle cx="240" cy="204" r="3" fill="#42a5f5"/>
-<path d="M218 186V206L160 282H320L262 206V186" fill="none" stroke="#455a64" stroke-width="3"/><polygon points="172,266 308,266 320,282 160,282" fill="#81d4fa"/>
+<path d="M218 186V206L160 282H320L262 206V186" fill="none" stroke="#044529" stroke-width="3"/><polygon points="172,266 308,266 320,282 160,282" fill="#044529"/>
 ${L(200,72,100,48)}${L(290,60,382,48)}${L(228,122,132,128)}${L(285,242,345,232)}${L(180,274,132,266)}`,
-distil:`<circle cx="100" cy="190" r="40" fill="#fff" stroke="#455a64" stroke-width="3"/><path d="M65 205A40 40 0 0 0 135 205Z" fill="#81d4fa"/><rect x="92" y="112" width="16" height="42" fill="#fff" stroke="#455a64" stroke-width="3"/>
-<line x1="100" y1="70" x2="100" y2="150" stroke="#e53935" stroke-width="4"/><circle cx="100" cy="152" r="5" fill="#e53935"/>
-<line x1="150" y1="140" x2="370" y2="215" stroke="#b3e5fc" stroke-width="28" stroke-linecap="round"/><line x1="108" y1="126" x2="372" y2="216" stroke="#455a64" stroke-width="4"/>
+distil:`<circle cx="100" cy="190" r="40" fill="#fff" stroke="#044529" stroke-width="3"/><path d="M65 205A40 40 0 0 0 135 205Z" fill="#044529"/><rect x="92" y="112" width="16" height="42" fill="#fff" stroke="#044529" stroke-width="3"/>
+<line x1="100" y1="70" x2="100" y2="150" stroke="#8f0500" stroke-width="4"/><circle cx="100" cy="152" r="5" fill="#8f0500"/>
+<line x1="150" y1="140" x2="370" y2="215" stroke="#c8ddcf" stroke-width="28" stroke-linecap="round"/><line x1="108" y1="126" x2="372" y2="216" stroke="#044529" stroke-width="4"/>
 <path d="M350 222v22M172 132v-20" stroke="#0277bd" stroke-width="5"/><text x="356" y="258" font-size="12" fill="#0277bd">water in</text><text x="150" y="104" font-size="12" fill="#0277bd">water out</text>
-<path d="M378 226V282H440V226" fill="none" stroke="#455a64" stroke-width="3"/><rect x="380" y="258" width="58" height="22" fill="#81d4fa"/>
-<path d="M88 270Q100 236 112 270Z" fill="#ff9800"/><path d="M94 270Q100 250 106 270Z" fill="#ffeb3b"/>
+<path d="M378 226V282H440V226" fill="none" stroke="#044529" stroke-width="3"/><rect x="380" y="258" width="58" height="22" fill="#044529"/>
+<path d="M88 270Q100 236 112 270Z" fill="#9c5a1f"/><path d="M94 270Q100 250 106 270Z" fill="#c8913a"/>
 ${L(104,78,150,42)}${L(268,182,288,122)}${L(390,266,330,274)}${L(118,262,140,264)}`,
-chrom:`<path d="M150 80V275H330V80" fill="none" stroke="#455a64" stroke-width="3"/><line x1="180" y1="60" x2="300" y2="60" stroke="#795548" stroke-width="6"/>
+chrom:`<path d="M150 80V275H330V80" fill="none" stroke="#044529" stroke-width="3"/><line x1="180" y1="60" x2="300" y2="60" stroke="#562400" stroke-width="6"/>
 <rect x="210" y="60" width="60" height="196" fill="#fff" stroke="#9e9e9e" stroke-width="2"/>
 <line x1="212" y1="215" x2="268" y2="215" stroke="#616161" stroke-width="2" stroke-dasharray="4 3"/>
-<circle cx="228" cy="215" r="4" fill="#8e24aa" opacity=".5"/><circle cx="252" cy="215" r="4" fill="#558b2f" opacity=".5"/>
-<ellipse cx="228" cy="128" rx="7" ry="9" fill="#e53935"/><ellipse cx="228" cy="170" rx="7" ry="9" fill="#1e88e5"/><ellipse cx="252" cy="150" rx="7" ry="9" fill="#fdd835"/>
-<rect x="152" y="232" width="176" height="41" fill="#81d4fa" opacity=".75"/>
+<circle cx="228" cy="215" r="4" fill="#8e24aa" opacity=".5"/><circle cx="252" cy="215" r="4" fill="#044529" opacity=".5"/>
+<ellipse cx="228" cy="128" rx="7" ry="9" fill="#8f0500"/><ellipse cx="228" cy="170" rx="7" ry="9" fill="#1e88e5"/><ellipse cx="252" cy="150" rx="7" ry="9" fill="#c8913a"/>
+<rect x="152" y="232" width="176" height="41" fill="#044529" opacity=".75"/>
 ${L(268,92,358,78)}${L(266,215,358,192)}${L(318,254,358,262)}${L(222,130,128,140)}`,
-wave:`<line x1="18" y1="150" x2="465" y2="150" stroke="#90a4ae" stroke-width="2" stroke-dasharray="7 5"/>
+wave:`<line x1="18" y1="150" x2="465" y2="150" stroke="#044529" stroke-width="2" stroke-dasharray="7 5"/>
 <path d="M30 150C52 57 88 57 110 150C132 243 168 243 190 150C212 57 248 57 270 150C292 243 328 243 350 150C372 57 408 57 430 150" stroke="#1565c0" stroke-width="5" fill="none"/>
-<line x1="70" y1="52" x2="230" y2="52" stroke="#c62828" stroke-width="3" marker-start="url(#ar)" marker-end="url(#ar)"/><path d="M70 46V78M230 46V78" stroke="#c62828" stroke-width="1.5" stroke-dasharray="3 3"/>
-<line x1="70" y1="148" x2="70" y2="84" stroke="#2e7d32" stroke-width="3" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<line x1="70" y1="52" x2="230" y2="52" stroke="#8f0500" stroke-width="3" marker-start="url(#ar)" marker-end="url(#ar)"/><path d="M70 46V78M230 46V78" stroke="#8f0500" stroke-width="1.5" stroke-dasharray="3 3"/>
+<line x1="70" y1="148" x2="70" y2="84" stroke="#044529" stroke-width="3" marker-start="url(#ar)" marker-end="url(#ar)"/>
 ${L(388,80,345,42)}${L(70,118,60,228)}${L(150,222,165,260)}${L(442,151,420,183)}`,
-refl:`<line x1="60" y1="220" x2="420" y2="220" stroke="#455a64" stroke-width="7"/>${Array.from({length:12},(_,k)=>`<line x1="${68+k*30}" y1="224" x2="${54+k*30}" y2="240" stroke="#90a4ae" stroke-width="2"/>`).join('')}
-<line x1="240" y1="60" x2="240" y2="220" stroke="#607d8b" stroke-width="2.5" stroke-dasharray="8 5"/>
-<line x1="100" y1="80" x2="240" y2="220" stroke="#f57c00" stroke-width="4"/><path d="M164 144l8-14l6 15z" fill="#f57c00" transform="rotate(-45 170 145)"/>
-<line x1="240" y1="220" x2="380" y2="80" stroke="#f57c00" stroke-width="4"/>
-<path d="M240 172A48 48 0 0 0 206 186" stroke="#c62828" stroke-width="3" fill="none"/><path d="M240 172A48 48 0 0 1 274 186" stroke="#1565c0" stroke-width="3" fill="none"/>
-<text x="222" y="166" font-size="18" font-weight="900" fill="#c62828">i</text><text x="250" y="166" font-size="18" font-weight="900" fill="#1565c0">r</text>${L(212,186,168,178)}`,
-refr:`<rect x="40" y="150" width="400" height="125" fill="#e1f5fe" stroke="#4fc3f7" stroke-width="3"/><text x="440" y="135" font-size="16" fill="#5f6f68" text-anchor="end">air</text>
-<line x1="240" y1="40" x2="240" y2="285" stroke="#607d8b" stroke-width="2.5" stroke-dasharray="8 5"/>
-<line x1="120" y1="50" x2="240" y2="150" stroke="#f57c00" stroke-width="4"/><line x1="240" y1="150" x2="292" y2="275" stroke="#f57c00" stroke-width="4"/><line x1="240" y1="150" x2="360" y2="50" stroke="#f57c00" stroke-width="2.5" opacity=".35"/>
+refl:`<line x1="60" y1="220" x2="420" y2="220" stroke="#044529" stroke-width="7"/>${Array.from({length:12},(_,k)=>`<line x1="${68+k*30}" y1="224" x2="${54+k*30}" y2="240" stroke="#044529" stroke-width="2"/>`).join('')}
+<line x1="240" y1="60" x2="240" y2="220" stroke="#044529" stroke-width="2.5" stroke-dasharray="8 5"/>
+<line x1="100" y1="80" x2="240" y2="220" stroke="#9c5a1f" stroke-width="4"/><path d="M164 144l8-14l6 15z" fill="#9c5a1f" transform="rotate(-45 170 145)"/>
+<line x1="240" y1="220" x2="380" y2="80" stroke="#9c5a1f" stroke-width="4"/>
+<path d="M240 172A48 48 0 0 0 206 186" stroke="#8f0500" stroke-width="3" fill="none"/><path d="M240 172A48 48 0 0 1 274 186" stroke="#1565c0" stroke-width="3" fill="none"/>
+<text x="222" y="166" font-size="18" font-weight="900" fill="#8f0500">i</text><text x="250" y="166" font-size="18" font-weight="900" fill="#1565c0">r</text>${L(212,186,168,178)}`,
+refr:`<rect x="40" y="150" width="400" height="125" fill="#e4efe7" stroke="#044529" stroke-width="3"/><text x="440" y="135" font-size="16" fill="#5f6f68" text-anchor="end">air</text>
+<line x1="240" y1="40" x2="240" y2="285" stroke="#044529" stroke-width="2.5" stroke-dasharray="8 5"/>
+<line x1="120" y1="50" x2="240" y2="150" stroke="#9c5a1f" stroke-width="4"/><line x1="240" y1="150" x2="292" y2="275" stroke="#9c5a1f" stroke-width="4"/><line x1="240" y1="150" x2="360" y2="50" stroke="#9c5a1f" stroke-width="2.5" opacity=".35"/>
 ${L(170,92,148,104)}${L(240,46,220,28)}${L(273,230,330,215)}`,
 mag:`<path d="M160 140C110 60 370 60 320 140M160 135C90 20 390 20 320 135M160 160C110 240 370 240 320 160M160 165C90 280 390 280 320 165M160 150H88M320 150H392" stroke="#5c6bc0" stroke-width="2.5" fill="none"/>
 ${[[240,80],[240,49],[240,220],[240,251]].map(p=>`<path d="M${p[0]-7} ${p[1]-6}L${p[0]+7} ${p[1]}L${p[0]-7} ${p[1]+6}z" fill="#5c6bc0"/>`).join('')}<path d="M104 144L92 150L104 156z" fill="#5c6bc0"/><path d="M344 144L332 150L344 156z" fill="#5c6bc0"/>
-<rect x="160" y="130" width="80" height="40" fill="#e53935"/><rect x="240" y="130" width="80" height="40" fill="#1e88e5"/><text x="200" y="158" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">N</text><text x="280" y="158" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">S</text>
+<rect x="160" y="130" width="80" height="40" fill="#8f0500"/><rect x="240" y="130" width="80" height="40" fill="#1e88e5"/><text x="200" y="158" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">N</text><text x="280" y="158" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">S</text>
 ${L(240,49,240,30)}${L(190,170,128,273)}${L(290,170,352,273)}${L(158,140,118,115)}`,
 emag:`<rect x="110" y="140" width="260" height="20" rx="3" fill="#9e9e9e" stroke="#616161" stroke-width="2"/>
-${Array.from({length:9},(_,k)=>`<ellipse cx="${150+k*22}" cy="150" rx="8" ry="23" fill="none" stroke="#d84315" stroke-width="3.5"/>`).join('')}
-<path d="M150 173V240H226M326 173V240H246" stroke="#d84315" stroke-width="3" fill="none"/><line x1="228" y1="222" x2="228" y2="258" stroke="#1d2b26" stroke-width="3"/><line x1="242" y1="231" x2="242" y2="249" stroke="#1d2b26" stroke-width="7"/>
-${[[386,176],[392,198],[382,218]].map(p=>`<rect x="${p[0]-6}" y="${p[1]-10}" width="12" height="22" rx="6" fill="none" stroke="#546e7a" stroke-width="3"/>`).join('')}
+${Array.from({length:9},(_,k)=>`<ellipse cx="${150+k*22}" cy="150" rx="8" ry="23" fill="none" stroke="#9c5a1f" stroke-width="3.5"/>`).join('')}
+<path d="M150 173V240H226M326 173V240H246" stroke="#9c5a1f" stroke-width="3" fill="none"/><line x1="228" y1="222" x2="228" y2="258" stroke="#02301c" stroke-width="3"/><line x1="242" y1="231" x2="242" y2="249" stroke="#02301c" stroke-width="7"/>
+${[[386,176],[392,198],[382,218]].map(p=>`<rect x="${p[0]-6}" y="${p[1]-10}" width="12" height="22" rx="6" fill="none" stroke="#044529" stroke-width="3"/>`).join('')}
 ${L(165,132,120,72)}${L(360,145,330,72)}${L(235,258,240,272)}${L(394,206,410,222)}`,
-graph:`<path d="M60 252H455M60 252V22" stroke="#1d2b26" stroke-width="3" marker-end="url(#ar)" fill="none"/>
-<line x1="80" y1="228" x2="435" y2="68" stroke="#c62828" stroke-width="3.5"/>
+graph:`<path d="M60 252H455M60 252V22" stroke="#02301c" stroke-width="3" marker-end="url(#ar)" fill="none"/>
+<line x1="80" y1="228" x2="435" y2="68" stroke="#8f0500" stroke-width="3.5"/>
 ${[[100,214],[150,197],[200,170],[260,147],[310,121],[370,99],[420,72]].map(p=>X(p[0],p[1])).join('')}${X(230,215,'#6a1b9a')}
 ${L(399,86,380,52)}${L(234,214,282,222)}`,
-vars:`<text x="110" y="26" font-size="17" font-weight="800" text-anchor="middle" fill="#1d2b26">the mass of the ball</text><text x="350" y="26" font-size="17" font-weight="800" text-anchor="middle" fill="#1d2b26">the height of the bounce</text><text x="220" y="196" font-size="17" font-weight="800" text-anchor="middle" fill="#1d2b26">the drop height</text>
-<circle cx="110" cy="118" r="26" fill="#e53935"/><circle cx="101" cy="109" r="7" fill="#fff" opacity=".6"/><text x="110" y="124" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">50 g</text>
-<line x1="110" y1="148" x2="110" y2="246" stroke="#607d8b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ar)"/>
-<circle cx="360" cy="150" r="20" fill="#e53935" opacity=".35"/><path d="M360 172V244" stroke="#607d8b" stroke-width="2" stroke-dasharray="4 4"/>
-<rect x="420" y="70" width="30" height="180" fill="#fff59d" stroke="#f9a825" stroke-width="2"/>${Array.from({length:9},(_,k)=>`<line x1="420" y1="${80+k*20}" x2="432" y2="${80+k*20}" stroke="#f9a825" stroke-width="2"/>`).join('')}
-<line x1="30" y1="250" x2="460" y2="250" stroke="#5d4037" stroke-width="6"/>`
+vars:`<text x="110" y="26" font-size="17" font-weight="800" text-anchor="middle" fill="#02301c">the mass of the ball</text><text x="350" y="26" font-size="17" font-weight="800" text-anchor="middle" fill="#02301c">the height of the bounce</text><text x="220" y="196" font-size="17" font-weight="800" text-anchor="middle" fill="#02301c">the drop height</text>
+<circle cx="110" cy="118" r="26" fill="#8f0500"/><circle cx="101" cy="109" r="7" fill="#fff" opacity=".6"/><text x="110" y="124" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">50 g</text>
+<line x1="110" y1="148" x2="110" y2="246" stroke="#044529" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<circle cx="360" cy="150" r="20" fill="#8f0500" opacity=".35"/><path d="M360 172V244" stroke="#044529" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="420" y="70" width="30" height="180" fill="#f0d6ad" stroke="#9c5a1f" stroke-width="2"/>${Array.from({length:9},(_,k)=>`<line x1="420" y1="${80+k*20}" x2="432" y2="${80+k*20}" stroke="#9c5a1f" stroke-width="2"/>`).join('')}
+<line x1="30" y1="250" x2="460" y2="250" stroke="#562400" stroke-width="6"/>`
 };
 
 /* ================= TOPICS ================= */
@@ -814,12 +814,12 @@ function home(){
  <p><b>${ok}/${all}</b> câu luyện tập đã đúng</p><div class="prog"><i style="width:${all?ok/all*100:0}%"></i></div>
  <p style="opacity:.8;font-size:.85rem">Lớp của cô Phương Uyên · Ms.Pu ❤️ Chúc các con thi thật tốt!</p></div>
  <svg class="tree" viewBox="0 0 300 300" aria-label="Christmas tree progress">
- <ellipse cx="150" cy="288" rx="120" ry="10" fill="#0006"/><rect x="135" y="255" width="30" height="32" fill="#6d4c41"/>
- <polygon points="150,40 60,160 240,160" fill="#2e7d32"/><polygon points="150,90 40,215 260,215" fill="#1b5e20"/><polygon points="150,140 25,262 275,262" fill="#2e7d32"/>
- <path d="M90 130Q150 160 205 125M70 195Q150 225 235 185M50 248Q150 270 255 240" stroke="#f2b632" stroke-width="3" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/>
- <polygon points="150,12 158,32 180,32 162,45 169,66 150,53 131,66 138,45 120,32 142,32" fill="#f2b632" stroke="#fff3" stroke-width="2"/>
+ <ellipse cx="150" cy="288" rx="120" ry="10" fill="#3a180666"/><rect x="135" y="255" width="30" height="32" fill="#562400"/>
+ <polygon points="150,40 60,160 240,160" fill="#044529"/><polygon points="150,90 40,215 260,215" fill="#02301c"/><polygon points="150,140 25,262 275,262" fill="#044529"/>
+ <path d="M90 130Q150 160 205 125M70 195Q150 225 235 185M50 248Q150 270 255 240" stroke="#c8913a" stroke-width="3" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/>
+ <polygon points="150,12 158,32 180,32 162,45 169,66 150,53 131,66 138,45 120,32 142,32" fill="#c8913a" stroke="#fff3" stroke-width="2"/>
  ${orn.map((o,i)=>{const lit=tProg(T[i])>=.7;return `<circle cx="${o[0]}" cy="${o[1]}" r="11" fill="${lit?cols[i]:'#ffffff30'}" stroke="#fff" stroke-width="2" ${lit?'style="filter:drop-shadow(0 0 8px '+cols[i]+')"':''}/><text x="${o[0]}" y="${o[1]+4}" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">${i+1}</text>`}).join('')}
- <rect x="50" y="262" width="40" height="28" fill="#c62828"/><rect x="66" y="262" width="8" height="28" fill="#f2b632"/><rect x="210" y="266" width="44" height="24" fill="#1565c0"/><rect x="228" y="266" width="8" height="24" fill="#fff"/></svg></section>
+ <rect x="50" y="262" width="40" height="28" fill="#8f0500"/><rect x="66" y="262" width="8" height="28" fill="#c8913a"/><rect x="210" y="266" width="44" height="24" fill="#1565c0"/><rect x="228" y="266" width="8" height="24" fill="#fff"/></svg></section>
  <div class="gifts">${T.map((t,i)=>{const p=P(t),d=p.filter(q=>S.res[q.id]===true).length;return `<button class="gift" style="background:linear-gradient(150deg,${t.c},${t.c}cc)" data-a="open" data-i="${i}"><span class="st">${d}/${p.length} ⭐</span><span class="ic">${t.ic}</span><span class="nm">${i+1}. ${t.n}</span><span class="vi">${t.vi}</span></button>`}).join('')}
  <button class="gift fin" data-a="final"><span class="ic">🎁</span><span class="nm">Final Test — Mixed Review</span><span class="vi">40 câu xáo trộn cả 10 bài · 45 phút · tự làm, nộp bài mới xem đáp án</span></button></div>`;
 }
@@ -838,7 +838,7 @@ function fbHTML(q,a,r,mode,ord){
 }
 function qHTML(q,mode,a,num,tot){
  const done=mode==='r'||(mode==='p'&&S.res[q.id]!=null);
- let h=`<div class="card qc" id="qc"><div class="qh"><span class="qn">Question ${num}/${tot}</span><span class="tag">${q.t==='l'?'🏷️ Label the diagram':q.t==='f'?'✏️ Fill in':'🔤 Choose A–D'}</span>${mode!=='p'?`<span class="tag" style="background:#e8f5e9">${T[TI[q.tp]].ic} ${T[TI[q.tp]].n}</span>`:''}<span class="sp"></span>
+ let h=`<div class="card qc" id="qc"><div class="qh"><span class="qn">Question ${num}/${tot}</span><span class="tag">${q.t==='l'?'🏷️ Label the diagram':q.t==='f'?'✏️ Fill in':'🔤 Choose A–D'}</span>${mode!=='p'?`<span class="tag" style="background:#e4efe7">${T[TI[q.tp]].ic} ${T[TI[q.tp]].n}</span>`:''}<span class="sp"></span>
  <button class="mini" data-a="gl">👀 Show nghĩa</button><button class="mini" data-a="say">🔊 Đọc câu hỏi</button>${mode==='p'?'<button class="mini" data-a="reset">↺ Làm lại</button>':''}</div>
  <div class="qq">${fm(q.q)}</div>`;
  if(q.t==='m'){
@@ -937,7 +937,7 @@ function cur(){if(V.p==='topic'&&V.tab==='p'){const p=P(T[V.t]);if(V.qi<p.length
 function grade(q,st){const r=isR(q,st[q.id]);S.res[q.id]=r;if(r){SFX.ok();const n=S.cur&&S.cls.find(s=>s.n===S.cur)}else SFX.no();save();render(true);const fb=document.querySelector('.fb');if(fb)fb.scrollIntoView({behavior:'smooth',block:'nearest'})}
 document.addEventListener('click',e=>{
  const vs=e.target.closest('.v');
- if(vs&&!e.target.closest('.opt')){const k=VOC[vs.dataset.k];if(k){const p=$('#pop'),r=vs.getBoundingClientRect();p.innerHTML=`<div class="w">${esc(k.w)} <button class="mini" data-a="sayw" data-w="${esc(k.w)}">🔊</button></div><div class="ip">${esc(k.i)}</div><div style="font-weight:800">${esc(k.v)}</div><div style="font-style:italic;color:#1d2b26;margin-top:.2rem">📘 ${esc(k.d)}</div>`;p.classList.add('show');p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.left))+'px';p.style.top=(r.bottom+8+p.offsetHeight>innerHeight?r.top-p.offsetHeight-8:r.bottom+8)+'px';playW(k.w);return}}
+ if(vs&&!e.target.closest('.opt')){const k=VOC[vs.dataset.k];if(k){const p=$('#pop'),r=vs.getBoundingClientRect();p.innerHTML=`<div class="w">${esc(k.w)} <button class="mini" data-a="sayw" data-w="${esc(k.w)}">🔊</button></div><div class="ip">${esc(k.i)}</div><div style="font-weight:800">${esc(k.v)}</div><div style="font-style:italic;color:#02301c;margin-top:.2rem">📘 ${esc(k.d)}</div>`;p.classList.add('show');p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.left))+'px';p.style.top=(r.bottom+8+p.offsetHeight>innerHeight?r.top-p.offsetHeight-8:r.bottom+8)+'px';playW(k.w);return}}
  if(!e.target.closest('#pop'))$('#pop').classList.remove('show');
  if(e.target.closest('#drop')){$('#drop').classList.remove('show');return}
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i,c=cur();

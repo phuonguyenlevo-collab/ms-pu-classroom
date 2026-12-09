@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-noel="1">
+<html data-tone="moi" lang="vi" data-noel="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,8 +13,8 @@
    PICTURE: hình minh hoạ to (Twemoji), chữ cái xáo trộn, cảnh công viên, tô màu theo lời nghe
    COLOUR and TYPE: đỏ Noel, xanh thông, vàng kim, nền kem; Be Vietnam Pro, Mountains of Christmas, Source Serif 4
    LAYOUT: thanh đỏ trên cùng, tab đánh số đếm đúng/tổng, zoom 100–210% */
-:root{--red:#D7263D;--red2:#B51D31;--green:#1E7F4F;--green2:#14603A;--gold:#F2B33D;--bg:#FFF8EE;--soft:#FFEFE2;--line:#F1DCC4;--ink:#3A2A1E;
---card:#fff;--mute:#7a6553;--okb:#e3f6ea;--nob:#fde4e6;color-scheme:light}
+:root{--red:#8f0500;--red2:#8f0500;--green:#044529;--green2:#02301c;--gold:#c8913a;--bg:#fffbe9;--soft:#ffecc5;--line:#f0d6ad;--ink:#562400;
+--card:#fff;--mute:#562400;--okb:#e4efe7;--nob:#f7e3de;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 button,select,input,textarea{font:inherit;color:inherit}
@@ -24,13 +24,13 @@ h1,h2,h3{line-height:1.15;margin:0 0 .4em}
 header{position:sticky;top:0;z-index:30;background:var(--red);color:#fff;border-bottom:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px max(1.5vw,8px)}
 header .brand{font:700 25px "Mountains of Christmas",cursive;margin-right:4px;white-space:nowrap}
 .hb{border:0;border-radius:999px;background:rgba(255,255,255,.17);color:#fff;font-weight:800;padding:7px 13px;min-height:42px}
-.hb:hover{background:rgba(255,255,255,.3)}.hb.gold{background:var(--gold);color:#3A2A1E}
+.hb:hover{background:rgba(255,255,255,.3)}.hb.gold{background:var(--gold);color:#562400}
 .sp{flex:1}
-.zoom{display:flex;align-items:center;gap:2px;background:rgba(0,0,0,.15);border-radius:999px;padding:3px}.zoom b{min-width:52px;text-align:center}
+.zoom{display:flex;align-items:center;gap:2px;background:rgba(58,24,6,.15);border-radius:999px;padding:3px}.zoom b{min-width:52px;text-align:center}
 #tabs{position:sticky;top:60px;z-index:29;display:flex;gap:6px;overflow-x:auto;background:var(--soft);padding:7px max(1.5vw,8px);border-bottom:2px solid var(--line)}
 #tabs button{flex:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:5px 12px;font-weight:800;min-height:42px}
 #tabs button.on{border-color:var(--green);background:var(--green);color:#fff}
-#tabs .cnt{display:inline-block;margin-left:6px;background:var(--gold);color:#3A2A1E;border-radius:8px;padding:0 6px;font-size:.85em}
+#tabs .cnt{display:inline-block;margin-left:6px;background:var(--gold);color:#562400;border-radius:8px;padding:0 6px;font-size:.85em}
 main{max-width:1500px;margin:0 auto;padding:.8em max(2.5vw,10px) 4em}
 .title{font:700 2em "Mountains of Christmas",cursive;color:var(--red2)}
 .lead{color:var(--mute);margin:-.3em 0 .9em}
@@ -38,9 +38,9 @@ main{max-width:1500px;margin:0 auto;padding:.8em max(2.5vw,10px) 4em}
 .card h3{color:var(--green2)}
 .btn{border:0;border-radius:12px;padding:.4em .9em;min-height:44px;font-weight:800;background:var(--green);color:#fff}
 .btn:hover{background:var(--green2)}.btn.red{background:var(--red)}.btn.ghost{background:var(--soft);color:var(--ink);border:2px solid var(--line)}
-.btn.gold{background:var(--gold);color:#3A2A1E}.btn.sm{min-height:36px;padding:.2em .6em;font-size:.85em}
+.btn.gold{background:var(--gold);color:#562400}.btn.sm{min-height:36px;padding:.2em .6em;font-size:.85em}
 .row{display:flex;flex-wrap:wrap;gap:.45em;align-items:center}
-.say{display:inline-flex;align-items:center;justify-content:center;width:1.85em;height:1.85em;border-radius:50%;border:0;background:#e3f2ea;color:var(--green);vertical-align:middle;margin-left:.2em;flex:none;font-size:1em}
+.say{display:inline-flex;align-items:center;justify-content:center;width:1.85em;height:1.85em;border-radius:50%;border:0;background:#e4efe7;color:var(--green);vertical-align:middle;margin-left:.2em;flex:none;font-size:1em}
 .say:hover{background:var(--green);color:#fff}.say svg{width:1em;height:1em}
 .ipa{font-family:"Source Serif 4",serif;color:var(--green);font-weight:500}
 .pos{color:var(--mute);font-style:italic}
@@ -58,7 +58,7 @@ span.pic{width:auto;height:auto;line-height:1.1}span.pic svg{width:1.6em;height:
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:.5em}
 .vc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.1em .6em;align-items:center;border:2px solid var(--line);border-radius:16px;padding:.45em .6em;background:#fff}
 .vc .pic{grid-row:span 3;width:3.2em;height:3.2em}.vc span.pic{font-size:2.4em;width:auto;height:auto}.vc span.pic svg{width:1.3em;height:1.3em}
-.vc .w{font-weight:800;font-size:1.2em;color:var(--red2)}.vc.play{background:#fff3c7;border-color:var(--gold)}
+.vc .w{font-weight:800;font-size:1.2em;color:var(--red2)}.vc.play{background:#ffecc5;border-color:var(--gold)}
 .vn{color:var(--green2);font-weight:800}
 /* questions */
 .q{background:#fff;border:2px solid var(--line);border-radius:18px;padding:.8em 1em;margin-bottom:.8em}
@@ -67,12 +67,12 @@ span.pic{width:auto;height:auto;line-height:1.1}span.pic svg{width:1.6em;height:
 .opt{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:3px solid var(--line);background:var(--soft);border-radius:14px;padding:.45em .7em;min-height:2.7em;transition:transform .12s}
 .opt .l{display:flex;gap:.5em;align-items:center}
 .opt b.k{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:#fff;border:2px solid var(--line);flex:none}
-.opt:hover{transform:translateY(-2px)}.opt.sel{border-color:var(--gold);background:#fff3c7}
+.opt:hover{transform:translateY(-2px)}.opt.sel{border-color:var(--gold);background:#ffecc5}
 .opt.ok{border-color:var(--green);background:var(--okb)}.opt.bad{border-color:var(--red);background:var(--nob);animation:shake .4s}
 .opt .m{font-size:.85em;color:var(--green2);font-weight:700;margin-top:.15em}
 .opt.yn{align-items:center;font-size:1.6em;font-weight:800;padding:.2em}.opt.yn b.k{display:none}
 .opts.three .opt{align-items:center}.opts.three .opt .lp{display:flex;gap:.1em;justify-content:center;margin:.1em 0}.opts.three .opt .lp img.pic{width:3em;height:3em}.opts.three .opt .lp span.pic{font-size:2.4em}
-.letters{display:flex;flex-wrap:wrap;gap:.3em;margin:.2em 0 .5em}.letters span{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:#fff3c7;border:2px solid var(--gold);font-weight:800;font-size:1.1em}
+.letters{display:flex;flex-wrap:wrap;gap:.3em;margin:.2em 0 .5em}.letters span{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:#ffecc5;border:2px solid var(--gold);font-weight:800;font-size:1.1em}
 select,.inp,textarea{width:100%;border:3px solid var(--line);border-radius:12px;background:var(--soft);padding:.3em .5em;min-height:44px;font-size:1em}
 select:focus,.inp:focus,textarea:focus{outline:3px solid var(--gold)}
 .okf{border-color:var(--green)!important;background:var(--okb)!important}.badf{border-color:var(--red)!important;background:var(--nob)!important}
@@ -81,7 +81,7 @@ select:focus,.inp:focus,textarea:focus{outline:3px solid var(--gold)}
 .fb.good{background:var(--okb);border:2px solid var(--green)}.fb.nope{background:var(--nob);border:2px solid var(--red)}
 .fb strong{font-size:1.15em}.fb.good strong{color:var(--green2)}.fb.nope strong{color:var(--red2)}
 .fb p{margin:.3em 0 0}
-.note{background:#fffaf0;border:2px dashed var(--gold);border-radius:16px;padding:.6em .9em;margin-bottom:.8em}.note h3{color:var(--red2)}
+.note{background:#fffbe9;border:2px dashed var(--gold);border-radius:16px;padding:.6em .9em;margin-bottom:.8em}.note h3{color:var(--red2)}
 /* scene */
 .scene{position:relative;border:3px solid var(--line);border-radius:18px;overflow:hidden;width:100%;aspect-ratio:16/9;max-width:640px}
 .scene .it{position:absolute;transform:translate(-50%,-50%)}.scene .it .pic{width:100%;height:100%}
@@ -93,18 +93,18 @@ select:focus,.inp:focus,textarea:focus{outline:3px solid var(--gold)}
 @media(max-width:860px){.split{grid-template-columns:1fr}.split>.pane{max-height:none}.split>.pane.l{position:static}}
 .passage{font-family:"Source Serif 4",serif;font-size:1.15em;line-height:1.75;background:#fff;border:2px solid var(--line);border-radius:18px;padding:.9em 1.1em}
 .vw{border:0;background:none;padding:0;font:inherit;color:var(--green2);text-decoration:underline 2px var(--gold);text-underline-offset:4px;cursor:pointer}
-.vw:hover{background:#fff3c7}
+.vw:hover{background:#ffecc5}
 .wbox{display:flex;flex-wrap:wrap;gap:.35em;border:3px solid var(--green);border-radius:14px;padding:.5em;margin-top:.6em}.wbox span{background:var(--okb);border-radius:10px;padding:.1em .6em;font-weight:800}
 /* listening */
-.player{display:flex;flex-wrap:wrap;gap:.45em;align-items:center;background:linear-gradient(90deg,#14603A,#1E7F4F);color:#fff;border-radius:18px;padding:.6em .8em;margin-bottom:.6em;border:3px solid var(--gold)}
+.player{display:flex;flex-wrap:wrap;gap:.45em;align-items:center;background:linear-gradient(90deg,#02301c,#044529);color:#fff;border-radius:18px;padding:.6em .8em;margin-bottom:.6em;border:3px solid var(--gold)}
 .player select{background:#fff;color:var(--ink)}.player h3{color:#fff;margin:0;flex:1 1 14em}.player .eq{display:inline-flex;gap:3px;align-items:flex-end;height:1.2em}.player .eq i{width:5px;background:var(--gold);height:30%;border-radius:2px}
 .player.on .eq i{animation:eq .6s infinite alternate}.player .eq i:nth-child(2){animation-delay:.2s}.player .eq i:nth-child(3){animation-delay:.4s}
 @keyframes eq{to{height:100%}}
-.script{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:.5em .8em;margin-bottom:.8em}.script p{margin:.2em 0}.script b{color:var(--red2)}.script p.now{background:#fff3c7;border-radius:8px}
+.script{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:.5em .8em;margin-bottom:.8em}.script p{margin:.2em 0}.script b{color:var(--red2)}.script p.now{background:#ffecc5;border-radius:8px}
 .mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5em 2.2em}.mcol{display:flex;flex-direction:column;gap:.4em}
 .mi{display:flex;align-items:center;gap:.5em;text-align:left;border:3px solid var(--pc,var(--line));background:var(--soft);border-radius:14px;padding:.3em .6em;min-height:2.7em;font-weight:700;box-shadow:inset 6px 0 0 var(--pc,transparent)}
 .mi .k{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:50%;background:#fff;border:2px solid var(--line);flex:none}.mi .pic{width:2.3em;height:2.3em}.mi span.pic{font-size:1.8em}
-.mi .tag{margin-left:auto;background:var(--pc,var(--gold));color:#fff;border-radius:8px;padding:0 .45em;font-weight:800}.mi.act{border-color:var(--gold);background:#fff3c7;transform:scale(1.02)}
+.mi .tag{margin-left:auto;background:var(--pc,var(--gold));color:#fff;border-radius:8px;padding:0 .45em;font-weight:800}.mi.act{border-color:var(--gold);background:#ffecc5;transform:scale(1.02)}
 .gp{line-height:2.3}.gin{display:inline-block;width:7.5em;border:3px solid var(--line);border-radius:10px;background:var(--soft);padding:0 .4em;font:inherit;font-family:'Be Vietnam Pro',sans-serif;margin:0 .15em}.gn{color:var(--red2);font-family:'Be Vietnam Pro',sans-serif}
 .colrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15em),1fr));gap:.6em}
 .colit{border:2px solid var(--line);border-radius:16px;padding:.4em;text-align:center;background:#fff}.colit svg{width:6em;height:6em}
@@ -125,18 +125,18 @@ details.key ol{margin:.3em 0;padding-left:1.4em}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 @keyframes pop{from{transform:scale(.94);opacity:0}}
 /* overlays */
-.ov{position:fixed;inset:0;z-index:60;background:rgba(40,20,10,.55);display:none;place-items:center;padding:14px}.ov.on{display:grid}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(86,36,0,.55);display:none;place-items:center;padding:14px}.ov.on{display:grid}
 .box{background:#fff;border:4px solid var(--gold);border-radius:24px;padding:1.2em;max-width:680px;width:100%;max-height:90vh;overflow:auto;font-size:18px}
 .st{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:2px dashed var(--line)}
 .st b{flex:1;font-size:19px}.st.off b{opacity:.4;text-decoration:line-through}.st .pt{font-weight:800;font-size:24px;color:var(--red);min-width:42px;text-align:center}
 .st button{min-width:44px;min-height:42px;border:0;border-radius:10px;background:var(--soft);font-weight:800}
 .seg{display:flex;gap:6px;margin:.4em 0}.seg button{flex:1;border:3px solid var(--line);background:var(--soft);border-radius:14px;padding:.5em;font-weight:800}.seg button.on{border-color:var(--green);background:var(--okb)}
-#drop{position:fixed;left:50%;top:-30vh;transform:translateX(-50%);z-index:70;background:var(--red);color:#fff;border:5px solid var(--gold);border-radius:28px;padding:.3em 1em;font:800 clamp(40px,8vw,90px) "Be Vietnam Pro",sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.35);transition:top .55s cubic-bezier(.3,1.6,.5,1);pointer-events:none;white-space:nowrap}
+#drop{position:fixed;left:50%;top:-30vh;transform:translateX(-50%);z-index:70;background:var(--red);color:#fff;border:5px solid var(--gold);border-radius:28px;padding:.3em 1em;font:800 clamp(40px,8vw,90px) "Be Vietnam Pro",sans-serif;box-shadow:0 12px 40px rgba(58,24,6,.35);transition:top .55s cubic-bezier(.3,1.6,.5,1);pointer-events:none;white-space:nowrap}
 #drop.on{top:30vh}
 #timer{font-variant-numeric:tabular-nums}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(150%);background:var(--green);color:#fff;border:3px solid var(--gold);border-radius:18px;padding:.5em 1.1em;font-weight:800;font-size:24px;z-index:65;transition:transform .3s;max-width:92vw;text-align:center}
 #toast.on{transform:translateX(-50%) translateY(0)}
-.snow{position:fixed;top:-12px;color:#fff;text-shadow:0 0 3px #c9b8a6;pointer-events:none;z-index:5;animation:snow linear forwards;opacity:.85}
+.snow{position:fixed;top:-12px;color:#fff;text-shadow:0 0 3px #9c5a1f;pointer-events:none;z-index:5;animation:snow linear forwards;opacity:.85}
 @keyframes snow{to{transform:translateY(105vh) translateX(30px)}}
 .lights{height:10px;display:flex;justify-content:space-around;position:absolute;left:0;right:0;bottom:-11px;pointer-events:none}
 .lights i{width:8px;height:10px;border-radius:50%;animation:blink 1.6s infinite}
@@ -144,7 +144,7 @@ details.key ol{margin:.3em 0;padding-left:1.4em}
 .cf{position:fixed;top:-20px;width:11px;height:15px;z-index:80;pointer-events:none;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg)}}
 /* own notes board (only when not on the web) */
-#nb{position:fixed;inset:0;z-index:58;background:rgba(255,248,238,.97);display:none;flex-direction:column}#nb.on{display:flex}
+#nb{position:fixed;inset:0;z-index:58;background:rgba(255,251,233,.97);display:none;flex-direction:column}#nb.on{display:flex}
 #nb .bar2{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--red);border-bottom:4px solid var(--gold)}
 #nb canvas{flex:1;touch-action:none;cursor:crosshair}
 #nb textarea{position:absolute;right:12px;top:70px;width:min(30vw,380px);height:40vh;font-size:22px;background:#fff}
@@ -200,16 +200,16 @@ const view=$('#view');
 /* pictures: Twemoji SVG in img/, fallback to system emoji */
 const cp=e=>{const a=[...e].map(c=>c.codePointAt(0).toString(16));return (a.includes('200d')?a:a.filter(x=>x!=='fe0f')).join('-')};
 const SVG={
- skirt:c=>`<svg viewBox="0 0 64 64"><path d="M20 12h24l12 40H8z" fill="${c||'#ff8fc0'}" stroke="#3A2A1E" stroke-width="2.5"/><path d="M20 12h24v6H20z" fill="#fff" stroke="#3A2A1E" stroke-width="2.5"/></svg>`,
- trousers:c=>`<svg viewBox="0 0 64 64"><path d="M18 6h28l4 52H36l-4-34-4 34H14z" fill="${c||'#7a5a3a'}" stroke="#3A2A1E" stroke-width="2.5"/></svg>`,
- tail:c=>`<svg viewBox="0 0 64 64"><path d="M8 40c14-2 18-30 34-24 12 4 8 18-2 18" fill="none" stroke="${c||'#c98b4a'}" stroke-width="8" stroke-linecap="round"/><circle cx="8" cy="40" r="6" fill="#3A2A1E"/></svg>`,
- rubber:c=>`<svg viewBox="0 0 64 64"><rect x="8" y="20" width="48" height="24" rx="5" fill="${c||'#ff8fc0'}" stroke="#3A2A1E" stroke-width="2.5"/><rect x="36" y="20" width="20" height="24" rx="5" fill="#5aa0e6" stroke="#3A2A1E" stroke-width="2.5"/></svg>`,
- board:c=>`<svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="36" rx="3" fill="${c||'#2f7d55'}" stroke="#8b5a2b" stroke-width="5"/><path d="M14 22h20M14 30h28" stroke="#fff" stroke-width="3"/><path d="M20 46l-6 12M44 46l6 12" stroke="#8b5a2b" stroke-width="4"/></svg>`,
- kite:c=>`<svg viewBox="0 0 64 64"><path d="M32 4L52 26 32 48 12 26z" fill="${c||'#fff'}" stroke="#3A2A1E" stroke-width="2.5"/><path d="M32 4v44M12 26h40" stroke="#3A2A1E" stroke-width="1.5"/><path d="M32 48c-4 4 4 6 0 10" fill="none" stroke="#3A2A1E" stroke-width="2"/></svg>`,
- tshirt:c=>`<svg viewBox="0 0 64 64"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 5-6 7-10 7s-8-2-10-7z" fill="${c||'#fff'}" stroke="#3A2A1E" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
- hat:c=>`<svg viewBox="0 0 64 64"><ellipse cx="32" cy="44" rx="28" ry="8" fill="${c||'#fff'}" stroke="#3A2A1E" stroke-width="2.5"/><path d="M16 44c0-22 32-22 32 0z" fill="${c||'#fff'}" stroke="#3A2A1E" stroke-width="2.5"/></svg>`,
- bag:c=>`<svg viewBox="0 0 64 64"><path d="M22 22c0-12 20-12 20 0" fill="none" stroke="#3A2A1E" stroke-width="3"/><rect x="10" y="22" width="44" height="34" rx="6" fill="${c||'#fff'}" stroke="#3A2A1E" stroke-width="2.5"/><rect x="22" y="34" width="20" height="12" rx="3" fill="none" stroke="#3A2A1E" stroke-width="2"/></svg>`,
- ball:c=>`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="${c||'#fff'}" stroke="#3A2A1E" stroke-width="2.5"/><path d="M10 26c14 6 30 6 44 0M14 44c12-6 24-6 36 0" fill="none" stroke="#3A2A1E" stroke-width="2"/></svg>`
+ skirt:c=>`<svg viewBox="0 0 64 64"><path d="M20 12h24l12 40H8z" fill="${c||'#ff8fc0'}" stroke="#562400" stroke-width="2.5"/><path d="M20 12h24v6H20z" fill="#fff" stroke="#562400" stroke-width="2.5"/></svg>`,
+ trousers:c=>`<svg viewBox="0 0 64 64"><path d="M18 6h28l4 52H36l-4-34-4 34H14z" fill="${c||'#7a5a3a'}" stroke="#562400" stroke-width="2.5"/></svg>`,
+ tail:c=>`<svg viewBox="0 0 64 64"><path d="M8 40c14-2 18-30 34-24 12 4 8 18-2 18" fill="none" stroke="${c||'#c98b4a'}" stroke-width="8" stroke-linecap="round"/><circle cx="8" cy="40" r="6" fill="#562400"/></svg>`,
+ rubber:c=>`<svg viewBox="0 0 64 64"><rect x="8" y="20" width="48" height="24" rx="5" fill="${c||'#ff8fc0'}" stroke="#562400" stroke-width="2.5"/><rect x="36" y="20" width="20" height="24" rx="5" fill="#5aa0e6" stroke="#562400" stroke-width="2.5"/></svg>`,
+ board:c=>`<svg viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="36" rx="3" fill="${c||'#2f7d55'}" stroke="#562400" stroke-width="5"/><path d="M14 22h20M14 30h28" stroke="#fff" stroke-width="3"/><path d="M20 46l-6 12M44 46l6 12" stroke="#562400" stroke-width="4"/></svg>`,
+ kite:c=>`<svg viewBox="0 0 64 64"><path d="M32 4L52 26 32 48 12 26z" fill="${c||'#fff'}" stroke="#562400" stroke-width="2.5"/><path d="M32 4v44M12 26h40" stroke="#562400" stroke-width="1.5"/><path d="M32 48c-4 4 4 6 0 10" fill="none" stroke="#562400" stroke-width="2"/></svg>`,
+ tshirt:c=>`<svg viewBox="0 0 64 64"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 5-6 7-10 7s-8-2-10-7z" fill="${c||'#fff'}" stroke="#562400" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+ hat:c=>`<svg viewBox="0 0 64 64"><ellipse cx="32" cy="44" rx="28" ry="8" fill="${c||'#fff'}" stroke="#562400" stroke-width="2.5"/><path d="M16 44c0-22 32-22 32 0z" fill="${c||'#fff'}" stroke="#562400" stroke-width="2.5"/></svg>`,
+ bag:c=>`<svg viewBox="0 0 64 64"><path d="M22 22c0-12 20-12 20 0" fill="none" stroke="#562400" stroke-width="3"/><rect x="10" y="22" width="44" height="34" rx="6" fill="${c||'#fff'}" stroke="#562400" stroke-width="2.5"/><rect x="22" y="34" width="20" height="12" rx="3" fill="none" stroke="#562400" stroke-width="2"/></svg>`,
+ ball:c=>`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="${c||'#fff'}" stroke="#562400" stroke-width="2.5"/><path d="M10 26c14 6 30 6 44 0M14 44c12-6 24-6 36 0" fill="none" stroke="#562400" stroke-width="2"/></svg>`
 };
 function pic(e){if(!e)return'';if(e.startsWith('svg:'))return `<span class="pic">${SVG[e.slice(4)]()}</span>`;const [ch,cl]=e.split('|');
  return `<img class="pic ${cl||''}" src="img/${cp(ch)}.svg" alt="${ch}" draggable="false" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'pic',textContent:this.alt}))">`}
@@ -323,7 +323,7 @@ function typHTML(){const W=Object.entries(st.err).sort((a,b)=>b[1].n-a[1].n);
  return `<h1 class="title">⌨️ Sửa lỗi chính tả · chép mỗi từ 12 lần</h1><p class="lead">Danh sách tự tạo từ các từ học sinh gõ sai (phần Look & write, Nghe & viết) – từ sai nhiều nhất ở trên. Gõ đúng ô nào ô đó xanh. Cô có thể thêm từ.</p>
  <div class="card row"><input class="inp" id="addW" placeholder="Thêm từ cần luyện (vd: pineapple, trousers)…" style="flex:1"><button class="btn" id="addWB">＋ Thêm</button>${W.length?`<button class="btn ghost" id="typReset">Xoá bài chép</button><button class="btn ghost" id="errClr">Xoá danh sách</button>`:''}</div>
  ${W.length?W.map(([w,e])=>{const T=st.typ[w]||[];const okN=T.filter(x=>norm(x)===norm(w)).length;
- return `<div class="tw ${okN>=12?'done':''}" id="tw-${esc(w)}"><div class="hd">${pic(vp(w))}<span class="w">${esc(w)}</span>${say(w)}<button class="btn ghost sm" data-spell="${esc(w)}">🔤 Đánh vần</button><span class="badge">sai ${e.n} lần</span><span class="badge" style="background:${okN>=12?'var(--green)':'#fff3c7'};color:${okN>=12?'#fff':'inherit'}">${okN}/12 ✓</span><span class="who">${e.who.filter(x=>x!=='—').length?'Em sai: '+e.who.filter(x=>x!=='—').map(esc).join(', '):''}</span><span class="sp"></span><button class="btn ghost sm" data-delw="${esc(w)}">✕</button></div>
+ return `<div class="tw ${okN>=12?'done':''}" id="tw-${esc(w)}"><div class="hd">${pic(vp(w))}<span class="w">${esc(w)}</span>${say(w)}<button class="btn ghost sm" data-spell="${esc(w)}">🔤 Đánh vần</button><span class="badge">sai ${e.n} lần</span><span class="badge" style="background:${okN>=12?'var(--green)':'#ffecc5'};color:${okN>=12?'#fff':'inherit'}">${okN}/12 ✓</span><span class="who">${e.who.filter(x=>x!=='—').length?'Em sai: '+e.who.filter(x=>x!=='—').map(esc).join(', '):''}</span><span class="sp"></span><button class="btn ghost sm" data-delw="${esc(w)}">✕</button></div>
  <div class="tgrid">${Array.from({length:12},(_,i)=>`<input data-tw="${esc(w)}" data-k="${i}" value="${esc(T[i]||'')}" class="${norm(T[i])===norm(w)?'okf':T[i]?'badf':''}" placeholder="${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`).join('')}</div></div>`}).join(''):'<div class="card"><p>🎉 Chưa có từ sai nào. Làm phần <b>Look & write</b> và <b>Nghe & viết</b> trước, từ sai sẽ tự hiện ở đây.</p></div>'}`}
 function tabs(){$('#tabs').innerHTML=SEC.map((s,i)=>{const sc=secScore(s.id);return `<button data-tab="${s.id}" class="${st.tab===s.id?'on':''}">${i+1}. ${s.ic} ${s.t}<span class="cnt">${sc.d}/${sc.t}</span></button>`}).join('')+
  `<button data-tab="typ" class="${st.tab==='typ'?'on':''}">${SEC.length+1}. ⌨️ Sửa lỗi ×12<span class="cnt">${Object.keys(st.err).length}</span></button><button data-tab="res" class="${st.tab==='res'?'on':''}">${SEC.length+2}. 🏆 Kết quả & Key</button>`}
@@ -470,7 +470,7 @@ nbc.addEventListener('pointermove',e=>{if(!drawing)return;nx.lineTo(e.offsetX,e.
 addEventListener('pointerup',()=>{if(drawing){drawing=false;nbSave()}});$('#nbt').addEventListener('input',nbSave);
 
 /* decoration: lights + light snow (skipped when web kit adds its own) */
-$('#lights').innerHTML=Array.from({length:28},(_,i)=>`<i style="background:${['#F2B33D','#1E7F4F','#fff','#F2B33D'][i%4]};animation-delay:${(i%5)*.3}s"></i>`).join('');
+$('#lights').innerHTML=Array.from({length:28},(_,i)=>`<i style="background:${['#c8913a','#044529','#fff','#c8913a'][i%4]};animation-delay:${(i%5)*.3}s"></i>`).join('');
 let snowT=setInterval(()=>{if(window.PU){clearInterval(snowT);return}if(document.hidden)return;const s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*10)+'px';s.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),13500)},900);
 setTimeout(()=>{if(window.PU)$('#bNote').style.display='none'},1500);
 

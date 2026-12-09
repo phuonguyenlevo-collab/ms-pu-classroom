@@ -55,69 +55,69 @@ const P=window.PU={music:v=>window.PUM&&(v===undefined?PUM.toggle():PUM.set(!!v)
 /* ---------- giao diện ---------- */
 const CSS=`
 .pu,.pu *{box-sizing:border-box;font-family:"Be Vietnam Pro",system-ui,sans-serif}
-.pu-ov{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(15,61,42,.55);backdrop-filter:blur(4px)}
-.pu-card{width:min(520px,100%);max-height:92vh;overflow:auto;background:#fff;color:#111;border:3px solid #111;border-radius:22px;box-shadow:8px 8px 0 #111;padding:22px}
+.pu-ov{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(2,48,28,.55);backdrop-filter:blur(4px)}
+.pu-card{width:min(520px,100%);max-height:92vh;overflow:auto;background:#fff;color:#3a1806;border:3px solid #3a1806;border-radius:22px;box-shadow:8px 8px 0 #3a1806;padding:22px}
 .pu-card h2{margin:0;font:900 italic clamp(26px,4vw,34px)/1.1 "Be Vietnam Pro";letter-spacing:-.02em}
-.pu-card .pu-x{font:700 22px/1 "Mountains of Christmas",cursive;color:#e63946;margin:0 0 6px}
+.pu-card .pu-x{font:700 22px/1 "Mountains of Christmas",cursive;color:#8f0500;margin:0 0 6px}
 .pu-card p{margin:8px 0;color:#4d5a4f;font-size:15px}
-.pu-in{width:100%;min-height:54px;border:3px solid #111;border-radius:14px;padding:8px 16px;font-size:20px;font-weight:800;margin:12px 0}
-.pu-ta{width:100%;min-height:180px;border:3px solid #111;border-radius:14px;padding:10px 14px;font-size:16px;font-weight:600;line-height:1.5}
-.pu-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 18px;border:3px solid #111;border-radius:14px;background:#fff;color:#111;font-weight:900;font-size:15px;cursor:pointer;box-shadow:3px 3px 0 #111}
-.pu-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
-.pu-btn.main{background:#0f3d2a;color:#fff}.pu-btn.lime{background:#c9f56b}.pu-btn.red{background:#e63946;color:#fff}
+.pu-in{width:100%;min-height:54px;border:3px solid #3a1806;border-radius:14px;padding:8px 16px;font-size:20px;font-weight:800;margin:12px 0}
+.pu-ta{width:100%;min-height:180px;border:3px solid #3a1806;border-radius:14px;padding:10px 14px;font-size:16px;font-weight:600;line-height:1.5}
+.pu-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 18px;border:3px solid #3a1806;border-radius:14px;background:#fff;color:#3a1806;font-weight:900;font-size:15px;cursor:pointer;box-shadow:3px 3px 0 #3a1806}
+.pu-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #3a1806}
+.pu-btn.main{background:#02301c;color:#fff}.pu-btn.lime{background:#ffecc5}.pu-btn.red{background:#8f0500;color:#fff}
 .pu-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
 .pu-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
-.pu-pick{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 10px;border:3px solid #111;border-radius:18px;background:#fff;cursor:pointer;box-shadow:4px 4px 0 #111;text-align:center;width:100%}
-.pu-pick:hover{background:#e9fbc0;transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
+.pu-pick{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 10px;border:3px solid #3a1806;border-radius:18px;background:#fff;cursor:pointer;box-shadow:4px 4px 0 #3a1806;text-align:center;width:100%}
+.pu-pick:hover{background:#ffecc5;transform:translate(-2px,-2px);box-shadow:6px 6px 0 #3a1806}
 .pu-pick b{font:900 italic 21px/1.15 "Be Vietnam Pro"}.pu-pick small{font-size:13px;color:#4d5a4f;font-weight:600}
 .pu-ic{font-size:40px;line-height:1}
-.pu-cont{flex-direction:row;justify-content:space-between;background:#c9f56b;padding:12px 16px;margin-top:6px}.pu-cont b{font-size:17px}
+.pu-cont{flex-direction:row;justify-content:space-between;background:#ffecc5;padding:12px 16px;margin-top:6px}.pu-cont b{font-size:17px}
 .pu-cnt{font-weight:800;color:#4d5a4f;font-size:14px}
 @media(max-width:480px){.pu-two{grid-template-columns:1fr}}
-.pu-link{background:none;border:0;color:#0f3d2a;font-weight:800;text-decoration:underline;cursor:pointer;font-size:14px;padding:6px 0}
+.pu-link{background:none;border:0;color:#02301c;font-weight:800;text-decoration:underline;cursor:pointer;font-size:14px;padding:6px 0}
 .pu-dock{position:fixed;left:12px;bottom:12px;z-index:2147482000;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100vw - 24px)}
-.pu-dock button{min-height:42px;padding:6px 12px;border:2.5px solid #111;border-radius:999px;background:#fff;color:#111;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:2px 2px 0 #111}
-.pu-dock .pu-me{background:#c9f56b}.pu-dock .pu-fl{background:#fff1c2}.pu-dock .pu-mu[aria-pressed="true"]{background:#fff3c4}.pu-dock .pu-tg{background:#0f3d2a;color:#fff}
+.pu-dock button{min-height:42px;padding:6px 12px;border:2.5px solid #3a1806;border-radius:999px;background:#fff;color:#3a1806;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:2px 2px 0 #3a1806}
+.pu-dock .pu-me{background:#ffecc5}.pu-dock .pu-fl{background:#ffecc5}.pu-dock .pu-mu[aria-pressed="true"]{background:#ffecc5}.pu-dock .pu-tg{background:#02301c;color:#fff}
 .pu-dock.min button:not(.pu-tg){display:none}
-.pu-panel{position:fixed;left:12px;bottom:66px;z-index:2147482500;width:min(380px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#fff;color:#111;border:3px solid #111;border-radius:18px;box-shadow:6px 6px 0 #111;padding:16px}
+.pu-panel{position:fixed;left:12px;bottom:66px;z-index:2147482500;width:min(380px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:#fff;color:#3a1806;border:3px solid #3a1806;border-radius:18px;box-shadow:6px 6px 0 #3a1806;padding:16px}
 .pu-panel h3{margin:0 0 8px;font:900 italic 20px/1.1 "Be Vietnam Pro"}
-.pu-clock{position:fixed;top:12px;right:12px;z-index:2147482000;border:3px solid #111;border-radius:16px;background:#0f3d2a;color:#c9f56b;padding:6px 16px;font:900 italic 34px/1 "Be Vietnam Pro";box-shadow:4px 4px 0 #111;cursor:pointer}
-.pu-clock.warn{background:#e63946;color:#fff;animation:pu-bl 1s infinite}
+.pu-clock{position:fixed;top:12px;right:12px;z-index:2147482000;border:3px solid #3a1806;border-radius:16px;background:#02301c;color:#ffecc5;padding:6px 16px;font:900 italic 34px/1 "Be Vietnam Pro";box-shadow:4px 4px 0 #3a1806;cursor:pointer}
+.pu-clock.warn{background:#8f0500;color:#fff;animation:pu-bl 1s infinite}
 @keyframes pu-bl{50%{transform:scale(1.06)}}
-.pu-big{font:900 italic clamp(36px,8vw,72px)/1.05 "Be Vietnam Pro";text-align:center;margin:14px 0;color:#e63946;word-break:break-word}
+.pu-big{font:900 italic clamp(36px,8vw,72px)/1.05 "Be Vietnam Pro";text-align:center;margin:14px 0;color:#8f0500;word-break:break-word}
 .pu-names{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.pu-names span{border:2px solid #111;border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px;cursor:pointer}
-.pu-names span.done{background:#e9fbc0}.pu-names span.off{opacity:.35;text-decoration:line-through}
+.pu-names span{border:2px solid #3a1806;border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px;cursor:pointer}
+.pu-names span.done{background:#ffecc5}.pu-names span.off{opacity:.35;text-decoration:line-through}
 .pu-panel.wide{width:min(560px,calc(100vw - 24px));max-height:78vh}
 .pu-lb{display:grid;gap:6px;margin:6px 0}
-.pu-li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(40px,1fr) 38px 40px 38px auto;align-items:center;gap:6px;padding:4px 6px;border:2px solid #111;border-radius:12px;background:#fff}
-.pu-li.cur{background:#fff3c4;outline:3px solid #e63946}.pu-li.off{opacity:.4}
+.pu-li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(40px,1fr) 38px 40px 38px auto;align-items:center;gap:6px;padding:4px 6px;border:2px solid #3a1806;border-radius:12px;background:#fff}
+.pu-li.cur{background:#ffecc5;outline:3px solid #8f0500}.pu-li.off{opacity:.4}
 .pu-nm{border:0;background:none;text-align:left;font-weight:800;font-size:15px;cursor:pointer;padding:6px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pu-bar{height:10px;border-radius:99px;background:#eef3e6;overflow:hidden}.pu-bar i{display:block;height:100%;background:#1f9a5a;border-radius:99px}
-.pu-pm{width:38px;height:38px;border:2.5px solid #111;border-radius:10px;background:#ffd6d9;font:900 20px/1 "Be Vietnam Pro";cursor:pointer}.pu-pm.plus{background:#c9f56b}
+.pu-bar{height:10px;border-radius:99px;background:#fff4dc;overflow:hidden}.pu-bar i{display:block;height:100%;background:#044529;border-radius:99px}
+.pu-pm{width:38px;height:38px;border:2.5px solid #3a1806;border-radius:10px;background:#f7e3de;font:900 20px/1 "Be Vietnam Pro";cursor:pointer}.pu-pm.plus{background:#ffecc5}
 .pu-pt{text-align:center;font:900 italic 20px/1 "Be Vietnam Pro"}
 .pu-off{border:0;background:none;color:#4d5a4f;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline}
-.pu-dock .pu-hot{background:#e63946;color:#fff}
-.pu-call{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483050;background:#fff;border:4px solid #111;border-radius:26px;box-shadow:10px 10px 0 #111;padding:20px 40px;text-align:center;cursor:pointer}
-.pu-call small{display:block;font:700 22px/1 "Mountains of Christmas",cursive;color:#1f9a5a}
-.pu-call b{display:block;font:900 italic clamp(44px,8vw,96px)/1.05 "Be Vietnam Pro";color:#e63946}
+.pu-dock .pu-hot{background:#8f0500;color:#fff}
+.pu-call{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483050;background:#fff;border:4px solid #3a1806;border-radius:26px;box-shadow:10px 10px 0 #3a1806;padding:20px 40px;text-align:center;cursor:pointer}
+.pu-call small{display:block;font:700 22px/1 "Mountains of Christmas",cursive;color:#044529}
+.pu-call b{display:block;font:900 italic clamp(44px,8vw,96px)/1.05 "Be Vietnam Pro";color:#8f0500}
 .pu-call.pop{animation:pu-pop .35s ease-out}@keyframes pu-pop{from{transform:translate(-50%,-50%) scale(.6)}}
 @media(max-width:480px){.pu-li{grid-template-columns:minmax(0,1fr) 34px 34px 34px;}.pu-bar,.pu-off{display:none}}
-.pu-lights{position:fixed;top:0;left:0;right:0;height:18px;z-index:2147481000;pointer-events:none;background:radial-gradient(ellipse 60% 14px at 50% -6px,transparent 70%,#1E7F4F 72%,#1E7F4F 82%,transparent 84%) 0 0/46px 18px}
-.pu-lights i{position:absolute;inset:0;background:radial-gradient(circle at 23px 12px,#D7263D 0 4px,transparent 5px) 0 0/138px 18px,radial-gradient(circle at 69px 12px,#F2B33D 0 4px,transparent 5px) 0 0/138px 18px,radial-gradient(circle at 115px 12px,#2F6FB0 0 4px,transparent 5px) 0 0/138px 18px;animation:pu-tw 1.6s ease-in-out infinite}
-.pu-lights i+i{background:radial-gradient(circle at 23px 12px,#1E9E5A 0 4px,transparent 5px) 69px 0/138px 18px,radial-gradient(circle at 69px 12px,#fff 0 4px,transparent 5px) 69px 0/138px 18px;animation-delay:-.8s}
+.pu-lights{position:fixed;top:0;left:0;right:0;height:18px;z-index:2147481000;pointer-events:none;background:radial-gradient(ellipse 60% 14px at 50% -6px,transparent 70%,#044529 72%,#044529 82%,transparent 84%) 0 0/46px 18px}
+.pu-lights i{position:absolute;inset:0;background:radial-gradient(circle at 23px 12px,#8f0500 0 4px,transparent 5px) 0 0/138px 18px,radial-gradient(circle at 69px 12px,#c8913a 0 4px,transparent 5px) 0 0/138px 18px,radial-gradient(circle at 115px 12px,#2F6FB0 0 4px,transparent 5px) 0 0/138px 18px;animation:pu-tw 1.6s ease-in-out infinite}
+.pu-lights i+i{background:radial-gradient(circle at 23px 12px,#044529 0 4px,transparent 5px) 69px 0/138px 18px,radial-gradient(circle at 69px 12px,#fff 0 4px,transparent 5px) 69px 0/138px 18px;animation-delay:-.8s}
 @keyframes pu-tw{50%{opacity:.25}}
 .pu-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147480500}
 @media (prefers-reduced-motion:reduce){.pu-lights i{animation:none}}
 .pu-board{position:fixed;inset:0;z-index:2147482800;display:flex;flex-direction:column}
 .pu-board.white{background:#fff}
-.pu-bbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;background:#0f3d2a;border-bottom:3px solid #111}
-.pu-bbar button{min-height:40px;min-width:40px;padding:4px 12px;border:2.5px solid #111;border-radius:12px;background:#fff;font-weight:800;cursor:pointer}
-.pu-bbar button.on{outline:3px solid #c9f56b;outline-offset:1px}
+.pu-bbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;background:#02301c;border-bottom:3px solid #3a1806}
+.pu-bbar button{min-height:40px;min-width:40px;padding:4px 12px;border:2.5px solid #3a1806;border-radius:12px;background:#fff;font-weight:800;cursor:pointer}
+.pu-bbar button.on{outline:3px solid #ffecc5;outline-offset:1px}
 .pu-bbar .sw{width:40px;padding:0}
 .pu-cv{flex:1;touch-action:none;cursor:crosshair}
-.pu-notes{position:absolute;right:12px;top:70px;width:min(360px,40vw);height:calc(100% - 90px);border:3px solid #111;border-radius:16px;background:#fffbe8;padding:12px;font:600 20px/1.5 "Be Vietnam Pro";resize:none;box-shadow:5px 5px 0 #111}
-.pu-toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483100;background:#111;color:#c9f56b;border-radius:999px;padding:10px 20px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.pu-notes{position:absolute;right:12px;top:70px;width:min(360px,40vw);height:calc(100% - 90px);border:3px solid #3a1806;border-radius:16px;background:#fffbe9;padding:12px;font:600 20px/1.5 "Be Vietnam Pro";resize:none;box-shadow:5px 5px 0 #3a1806}
+.pu-toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483100;background:#3a1806;color:#ffecc5;border-radius:999px;padding:10px 20px;font-weight:900;box-shadow:0 6px 20px rgba(58,24,6,.25)}
 @media(max-width:600px){.pu-notes{width:calc(100% - 24px);height:40%;top:auto;bottom:12px}.pu-dock button{padding:6px 10px;font-size:12.5px}}
 `;
 function mount(){
@@ -330,9 +330,9 @@ async function submit(){let sc=null;try{sc=window.PU_GETSCORE?window.PU_GETSCORE
 
 /* ---------- khởi động ---------- */
 
-/* ---------- XEM THỬ tone mới (Marshmallow/Ribbon/Garland/Sugar Cookie/Hot Cacao) ----------
-   Chỉ bật khi vào từ demo-tone-moi.html (sessionStorage pu-tone=moi) hoặc link có ?tone=moi. Web chính không đổi. */
-function toneOn(){try{if(/[?&]tone=moi\b/.test(location.search))sessionStorage.setItem('pu-tone','moi');if(/[?&]tone=cu\b/.test(location.search))sessionStorage.removeItem('pu-tone');return sessionStorage.getItem('pu-tone')==='moi'}catch(e){return false}}
+/* ---------- tone màu chung của web: Marshmallow/Ribbon/Garland/Sugar Cookie/Hot Cacao ----------
+   Tự đổi màu bài lúc chạy (bài mới sau này cũng theo). Bài không muốn đổi: <html data-notone>. */
+function toneOn(){return !document.documentElement.hasAttribute('data-notone')}
 function retone(){
   const hex=n=>'#'+n.map(x=>x.toString(16).padStart(2,'0')).join('');
   const OUT=new Set(['#3a1806','#f7e3de','#ecc4bd','#650300','#8f0500','#fffbe9','#ffecc5','#f0d6ad','#c8913a','#562400','#9c5a1f','#fff4dc','#044529','#e4efe7','#c8ddcf','#02301c']);
@@ -355,8 +355,6 @@ function retone(){
   sheets();inl(document.documentElement);
   let busy=false;new MutationObserver(ms=>{if(busy)return;busy=true;try{sheets();for(const m of ms){if(m.type==='attributes'){if(m.target.style)doStyle(m.target.style)}else m.addedNodes.forEach(n=>{if(n.nodeType===1)inl(n)})}}finally{busy=false}})
     .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['style']});
-  const b=document.createElement('div');b.className='pu';b.style.cssText='position:fixed;right:10px;bottom:10px;z-index:2147482500;background:#8f0500;color:#ffecc5;border:2.5px solid #562400;border-radius:999px;padding:6px 14px;font:700 13px "Be Vietnam Pro",system-ui;box-shadow:2px 2px 0 #562400';
-  b.innerHTML='✨ Xem thử tone mới · <a href="?tone=cu" style="color:#fff;font-weight:900">Xem tone cũ</a>';document.body.appendChild(b);
 }
 async function boot(){
   if(!window.PU_CONFIG)await loadScript(ROOT+'config.js');

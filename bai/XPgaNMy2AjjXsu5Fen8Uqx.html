@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html data-noel="1" lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html data-tone="moi" data-noel="1" lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bone Squad – Science 8</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--o:#D7263D;--ink:#3A2A1E;--bg:#FFEFE2;--line:#D7263D}
+:root{--o:#8f0500;--ink:#562400;--bg:#ffecc5;--line:#8f0500}
 *{box-sizing:border-box}html{font-size:18px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.5}
 h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.2;margin:.2em 0 .5em}
-header{background:linear-gradient(120deg,#D7263D,#D7263D);padding:14px 16px;color:#3A2A1E}
+header{background:linear-gradient(120deg,#8f0500,#8f0500);padding:14px 16px;color:#562400}
 header h1{font-size:1.7rem;margin:0}
 .bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--line)}
 .row{display:flex;gap:8px;align-items:center;max-width:960px;margin:auto;padding:8px 12px;flex-wrap:wrap}
 nav{display:flex;gap:6px;overflow-x:auto;max-width:960px;margin:auto;padding:0 12px 8px}
 button{font:800 1rem Nunito,sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;min-height:46px}
 button:focus-visible,input:focus-visible{outline:3px solid #1c7ed6}
-button.on{background:var(--o);border-color:var(--o);color:#fff}button.ok{background:#d3f9d8;border-color:#2b8a3e}button.no{background:#FDE3E6;border-color:#D7263D;animation:sh .3s}
+button.on{background:var(--o);border-color:var(--o);color:#fff}button.ok{background:#e4efe7;border-color:#044529}button.no{background:#f7e3de;border-color:#8f0500;animation:sh .3s}
 button:disabled{cursor:default;opacity:.75}
 @keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 nav button{white-space:nowrap}
@@ -22,10 +22,10 @@ main{max-width:960px;margin:auto;padding:14px 12px 60px}
 .card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
 svg{width:100%;max-height:480px;display:block}
-.k{background:#F2B33D;border-radius:6px;padding:0 4px;font-weight:800;cursor:pointer}
+.k{background:#c8913a;border-radius:6px;padding:0 4px;font-weight:800;cursor:pointer}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .slot{display:block;width:100%;text-align:left;margin:6px 0}
-.tip{background:#FFF3D6;border-left:6px solid #D7263D;border-radius:8px;padding:8px 12px;margin:8px 0}
+.tip{background:#ffecc5;border-left:6px solid #8f0500;border-radius:8px;padding:8px 12px;margin:8px 0}
 .opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .voc{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .voc button{text-align:left;font-weight:500}.voc b{font-size:1.2rem}.voc button.on b{color:#fff}
@@ -89,8 +89,8 @@ const ST=[
 {id:'s5',n:'5 💪 Muscles',h:`<h2>Station 5: Cơ làm việc theo cặp</h2><p>${K('muscle')}s pull on bones. One ${K('contract')}s (co), the other ${K('relax')}es (giãn) → ${K('antagonistic pair')}.</p><p><b>Bend (gập) tay:</b> ${K('biceps')} contracts, ${K('triceps')} relaxes.<br><b>Straighten (duỗi) tay:</b> triceps contracts, biceps relaxes.</p><p>Đùi: ${K('quadriceps')} (trước), ${K('hamstrings')} (sau) → kéo xương cẳng chân.</p>`,f:'s5',L:[[1,'biceps'],[2,'triceps'],[3,'tendon'],[4,'forearm bone'],[5,'upper arm bone']],q:Q5,arm:1},
 {id:'s6',n:'6 ⚙️ Joints',h:`<h2>Station 6: 4 loại khớp</h2><p>A ${K('joint')} = where two bones meet.</p><p>🔮 ${K('ball and socket joint')}: nhiều hướng nhất. VD: shoulder, hip<br>🚪 ${K('hinge joint')}: một hướng. VD: knee, elbow, finger<br>⛸️ ${K('gliding joint')}: xương trượt lên nhau, nhiều hướng nhưng mạnh nhất ở một hướng. VD: wrist, spine<br>🔒 ${K('fixed joint')}: không cử động. VD: skull</p>`,f:'s6',L:[['A','ball and socket joint'],['B','hinge joint'],['C','gliding joint'],['D','fixed joint']],q:Q6}];
 
-function armDemo(){const c=el(`<div class="card"><h3>🎬 Bấm để xem tay cử động</h3><div class="chips"><button>💪 Bend</button><button>✋ Straighten</button></div><svg viewBox="0 0 360 300" style="max-height:300px"><path d="M70 40L130 220" stroke="#e8c99a" stroke-width="18" stroke-linecap="round"/><path id="bi" d="M80 50Q150 120 135 195" fill="none" stroke="#e03131" stroke-linecap="round"/><path id="tri" d="M58 56Q55 160 112 228" fill="none" stroke="#1c7ed6" stroke-linecap="round"/><g class="flex"><path d="M130 220H300" stroke="#e8c99a" stroke-width="16" stroke-linecap="round"/><text x="305" y="232" font-size="38">✊</text></g></svg><p class="big" style="font-size:1.3rem"></p></div>`);
-const set=b=>{c.querySelector('.flex').style.transform=`rotate(${b?-60:18}deg)`;c.querySelector('#bi').setAttribute('stroke-width',b?44:18);c.querySelector('#tri').setAttribute('stroke-width',b?14:36);c.querySelector('p').innerHTML=b?'<span style="color:#e03131">Biceps contracts</span> · <span style="color:#1c7ed6">Triceps relaxes</span>':'<span style="color:#1c7ed6">Triceps contracts</span> · <span style="color:#e03131">Biceps relaxes</span>'};
+function armDemo(){const c=el(`<div class="card"><h3>🎬 Bấm để xem tay cử động</h3><div class="chips"><button>💪 Bend</button><button>✋ Straighten</button></div><svg viewBox="0 0 360 300" style="max-height:300px"><path d="M70 40L130 220" stroke="#f0d6ad" stroke-width="18" stroke-linecap="round"/><path id="bi" d="M80 50Q150 120 135 195" fill="none" stroke="#8f0500" stroke-linecap="round"/><path id="tri" d="M58 56Q55 160 112 228" fill="none" stroke="#1c7ed6" stroke-linecap="round"/><g class="flex"><path d="M130 220H300" stroke="#f0d6ad" stroke-width="16" stroke-linecap="round"/><text x="305" y="232" font-size="38">✊</text></g></svg><p class="big" style="font-size:1.3rem"></p></div>`);
+const set=b=>{c.querySelector('.flex').style.transform=`rotate(${b?-60:18}deg)`;c.querySelector('#bi').setAttribute('stroke-width',b?44:18);c.querySelector('#tri').setAttribute('stroke-width',b?14:36);c.querySelector('p').innerHTML=b?'<span style="color:#8f0500">Biceps contracts</span> · <span style="color:#1c7ed6">Triceps relaxes</span>':'<span style="color:#1c7ed6">Triceps contracts</span> · <span style="color:#8f0500">Biceps relaxes</span>'};
 const bs=c.querySelectorAll('button');bs[0].onclick=()=>set(1);bs[1].onclick=()=>set(0);set(0);return c}
 function sorter(id,s){const c=el(`<div class="card"><h3>📦 Phân loại</h3><div></div></div>`),box=c.lastChild;shuf(s.i).forEach(([n,a],k)=>{const r=el(`<div class="chips" style="align-items:center"><b style="min-width:150px">${n}</b></div>`);s.t.forEach((t,j)=>{const b=el(`<button>${t}</button>`);b.onclick=()=>{const ok=j==a;mark(id+'S'+n,ok);b.className=ok?'ok':'no';if(ok)r.querySelectorAll('button').forEach(x=>x.disabled=true)};r.append(b)});box.append(r)});return c}
 

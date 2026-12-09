@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html data-noel="1" lang="vi">
+<html data-tone="moi" data-noel="1" lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KT Cuối HK1 – Tiếng Anh 9</title>
 <style>
-:root{--pri:#D7263D;--deep:#B51D31;--bg:#FFF8EE;--card:#fff;--txt:#2c3e50;--ok:#1E7F4F;--bad:#D7263D;--blue:#2980b9;--gray:#95a5a6;--radius:12px;--shadow:0 2px 12px rgba(0,0,0,.08)}
+:root{--pri:#8f0500;--deep:#8f0500;--bg:#fffbe9;--card:#fff;--txt:#2c3e50;--ok:#044529;--bad:#8f0500;--blue:#2980b9;--gray:#95a5a6;--radius:12px;--shadow:0 2px 12px rgba(58,24,6,.08)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
-header{background:linear-gradient(135deg,var(--pri),var(--deep));color:#fff;padding:16px 20px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header{background:linear-gradient(135deg,var(--pri),var(--deep));color:#fff;padding:16px 20px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(58,24,6,.15)}
 header h1{font-size:18px;margin-bottom:4px}
 .bar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:14px}
 .bar select,.bar button{font-size:13px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
@@ -22,58 +22,58 @@ main{max-width:900px;margin:0 auto;padding:16px}
 .tab .badge{display:inline-block;background:var(--ok);color:#fff;border-radius:50%;width:18px;height:18px;font-size:11px;line-height:18px;text-align:center;margin-left:4px}
 h2{color:var(--deep);margin-bottom:12px;font-size:18px}
 h3{color:var(--pri);margin:14px 0 8px;font-size:16px}
-.q{margin-bottom:16px;padding:14px;border-radius:10px;border-left:4px solid var(--pri);background:#FFF8EE}
-.q.ok{border-left-color:var(--ok);background:#f0faf4}
-.q.wrong{border-left-color:var(--bad);background:#FFF8EE}
+.q{margin-bottom:16px;padding:14px;border-radius:10px;border-left:4px solid var(--pri);background:#fffbe9}
+.q.ok{border-left-color:var(--ok);background:#e4efe7}
+.q.wrong{border-left-color:var(--bad);background:#fffbe9}
 .q-label{font-weight:700;color:var(--deep);margin-bottom:6px;font-size:15px}
 .mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .mc-opt{padding:10px 14px;border-radius:8px;border:2px solid #ddd;cursor:pointer;font-size:15px;text-align:left;background:#fff;transition:.2s}
-.mc-opt:hover{border-color:var(--pri);background:#FFF8EE}
+.mc-opt:hover{border-color:var(--pri);background:#fffbe9}
 .mc-opt.sel{border-color:var(--blue);background:#ebf5fb;font-weight:600}
-.mc-opt.cor{border-color:var(--ok);background:#E4F6EB;font-weight:700}
-.mc-opt.inc{border-color:var(--bad);background:#FDE3E6;opacity:.7}
+.mc-opt.cor{border-color:var(--ok);background:#e4efe7;font-weight:700}
+.mc-opt.inc{border-color:var(--bad);background:#f7e3de;opacity:.7}
 .mc-opt.dis{pointer-events:none}
 .inp{width:100%;padding:10px;border:2px solid #ddd;border-radius:8px;font-size:15px;margin-top:6px;font-family:inherit}
 .inp:focus{outline:none;border-color:var(--pri)}
-.inp.ok{border-color:var(--ok);background:#f0faf4}
-.inp.wrong{border-color:var(--bad);background:#FFF8EE}
+.inp.ok{border-color:var(--ok);background:#e4efe7}
+.inp.wrong{border-color:var(--bad);background:#fffbe9}
 .btn{padding:8px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;font-weight:600;transition:.2s}
 .btn.pri{background:var(--pri);color:#fff}.btn.pri:hover{background:var(--deep)}
 .btn.ok{background:var(--ok);color:#fff}
 .btn.sm{padding:5px 12px;font-size:12px}
 .explain{margin-top:8px;padding:10px 14px;border-radius:8px;font-size:14px;display:none}
 .explain.show{display:block}
-.explain.right{background:#E4F6EB;border:1px solid var(--ok)}
-.explain.wrong{background:#FDE3E6;border:1px solid var(--bad)}
+.explain.right{background:#e4efe7;border:1px solid var(--ok)}
+.explain.wrong{background:#f7e3de;border:1px solid var(--bad)}
 .tf-row{display:flex;gap:8px;margin-top:8px}
 .tf-btn{flex:1;padding:10px;border-radius:8px;border:2px solid #ddd;cursor:pointer;font-size:15px;font-weight:600;text-align:center;background:#fff;transition:.2s}
 .tf-btn:hover{border-color:var(--pri)}
 .tf-btn.sel{border-color:var(--blue);background:#ebf5fb}
-.tf-btn.cor{border-color:var(--ok);background:#E4F6EB}
-.tf-btn.inc{border-color:var(--bad);background:#FDE3E6}
+.tf-btn.cor{border-color:var(--ok);background:#e4efe7}
+.tf-btn.inc{border-color:var(--bad);background:#f7e3de}
 .tf-btn.dis{pointer-events:none}
 .reading-split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:700px){.reading-split{grid-template-columns:1fr}}
-.passage{background:#FFF8EE;padding:16px;border-radius:10px;border:1px solid #F1DCC4;font-size:14px;max-height:500px;overflow-y:auto;line-height:1.8}
+.passage{background:#fffbe9;padding:16px;border-radius:10px;border:1px solid #f0d6ad;font-size:14px;max-height:500px;overflow-y:auto;line-height:1.8}
 .passage h4{text-align:center;color:var(--deep);margin-bottom:8px}
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:12px}
-.st{background:#fff;border-radius:10px;padding:10px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-between;gap:4px}
-.st.top1{background:linear-gradient(135deg,#FFF3D6,#FFF3D6);border:2px solid #F2B33D}
+.st{background:#fff;border-radius:10px;padding:10px;text-align:center;box-shadow:0 1px 4px rgba(58,24,6,.08);display:flex;align-items:center;justify-content:space-between;gap:4px}
+.st.top1{background:linear-gradient(135deg,#ffecc5,#ffecc5);border:2px solid #c8913a}
 .nm{font-size:13px;text-align:left;flex:1}
 .cl{font-size:11px;color:var(--gray)}
 .pt{font-weight:700;font-size:18px;color:var(--deep);min-width:30px}
 .pm{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:#fff;cursor:pointer;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center}
+.ov{position:fixed;inset:0;background:rgba(58,24,6,.5);z-index:200;display:flex;align-items:center;justify-content:center}
 .ov.hidden{display:none}
-.modal{background:#fff;border-radius:16px;padding:28px;max-width:520px;width:90%;max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.modal{background:#fff;border-radius:16px;padding:28px;max-width:520px;width:90%;max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(58,24,6,.2)}
 .cls{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap}
 .clsb{flex:1;min-width:180px;padding:16px;border-radius:12px;border:2px solid #eee;cursor:pointer;text-align:center;background:#fff;transition:.2s;display:flex;flex-direction:column;gap:4px;align-items:center}
-.clsb:hover{border-color:var(--pri);background:#FFF8EE}
+.clsb:hover{border-color:var(--pri);background:#fffbe9}
 .clsb .big{font-size:36px}
 .slot{font-size:32px;font-weight:700;color:var(--deep);margin:16px 0;min-height:50px}
 .note{font-size:13px;color:var(--gray)}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
-.toast-item{padding:12px 24px;border-radius:12px;color:#fff;font-weight:600;font-size:16px;animation:toastIn .4s ease;box-shadow:0 4px 16px rgba(0,0,0,.2);text-align:center;max-width:90vw}
+.toast-item{padding:12px 24px;border-radius:12px;color:#fff;font-weight:600;font-size:16px;animation:toastIn .4s ease;box-shadow:0 4px 16px rgba(58,24,6,.2);text-align:center;max-width:90vw}
 .toast-item.ok{background:var(--ok)}.toast-item.bad{background:var(--bad)}.toast-item.info{background:var(--blue)}
 @keyframes toastIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 /* Timer screen */
@@ -85,22 +85,22 @@ h3{color:var(--pri);margin:14px 0 8px;font-size:16px}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
 .timer-bar{width:100%;max-width:400px;height:12px;background:#eee;border-radius:6px;overflow:hidden;margin:16px 0}
 .timer-fill{height:100%;background:linear-gradient(90deg,var(--ok),var(--pri));border-radius:6px;transition:width 1s linear}
-.timer-fill.warn{background:linear-gradient(90deg,var(--bad),#D7263D)}
+.timer-fill.warn{background:linear-gradient(90deg,var(--bad),#8f0500)}
 .timer-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;justify-content:center}
 #correctionApp{display:none}
 details summary{cursor:pointer;font-weight:700;color:var(--deep)}
 textarea{font-family:inherit;resize:vertical}
-.cloze-passage{background:#FFF8EE;padding:16px;border-radius:10px;border:1px solid #F1DCC4;line-height:2;font-size:15px;margin-bottom:16px}
+.cloze-passage{background:#fffbe9;padding:16px;border-radius:10px;border:1px solid #f0d6ad;line-height:2;font-size:15px;margin-bottom:16px}
 .cloze-passage b{color:var(--deep)}
-.sign-desc{background:#e8f4fd;padding:12px;border-radius:8px;font-size:14px;margin:8px 0;border:1px solid #E4F6EB}
+.sign-desc{background:#e8f4fd;padding:12px;border-radius:8px;font-size:14px;margin:8px 0;border:1px solid #e4efe7}
 .speak-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1px solid #ddd;background:#fff;cursor:pointer;font-size:13px;margin-left:4px;vertical-align:middle;transition:.2s}
 .speak-btn:hover{background:#ebf5fb;border-color:var(--blue)}
 .vocab-hint{display:none;font-size:12px;color:var(--blue);margin-left:6px;font-style:italic}
 .show-vocab .vocab-hint{display:inline}
 .vocab-word{text-decoration:underline;text-decoration-color:var(--pri);text-underline-offset:3px;cursor:pointer}
-.vocab-word:hover{background:#FFF8EE;border-radius:3px}
-.vocab-pop{position:fixed;background:#fff;border:2px solid var(--pri);border-radius:10px;padding:10px 14px;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:300;max-width:320px}
-.wf-panel{background:#f0faf4;border:1px solid #c8e6c9;border-radius:10px;padding:16px;margin:16px 0}
+.vocab-word:hover{background:#fffbe9;border-radius:3px}
+.vocab-pop{position:fixed;background:#fff;border:2px solid var(--pri);border-radius:10px;padding:10px 14px;font-size:15px;box-shadow:0 4px 16px rgba(58,24,6,.2);z-index:300;max-width:320px}
+.wf-panel{background:#e4efe7;border:1px solid #c8ddcf;border-radius:10px;padding:16px;margin:16px 0}
 .wf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:8px}
 .wf-card{background:#fff;border-radius:8px;padding:8px 10px;border:1px solid #e0e0e0;font-size:13px}
 .wf-card b{color:var(--deep)}
@@ -644,7 +644,7 @@ function renderContent(){
     part.qs.forEach(q=>{html+=renderMC(q)});
     html+=`</div></div>`;
   }else if(part.type==='context'){
-    html+=`<div class="reading-split"><div class="passage" style="background:#e8f4fd;border-color:#bee5eb">
+    html+=`<div class="reading-split"><div class="passage" style="background:#e8f4fd;border-color:#c8ddcf">
       <h4>📖 Cambridge Dictionary – tradition</h4>
       <p><i>(noun)</i> UK /trəˈdɪʃ.ən/</p>
       <p>A long-established custom, belief or practice within a society or group.</p>
@@ -818,7 +818,7 @@ function renderManage(){
 
   // --- ROSTER EDIT ---
   if(MODE==='group'){
-    h+=`<div style="background:#fefaf5;padding:16px;border-radius:10px;border:1px solid #f0e0c8;margin-bottom:20px">`;
+    h+=`<div style="background:#fffbe9;padding:16px;border-radius:10px;border:1px solid #ffecc5;margin-bottom:20px">`;
     h+=`<h3 style="margin-top:0">📋 Danh sách lớp (${roster.length} HS)</h3>`;
     h+=`<div id="mgRosterList" style="margin-bottom:12px">`;
     roster.forEach((n,i)=>{
@@ -839,13 +839,13 @@ function renderManage(){
     h+=`</div>`;
     h+=`</div>`;
   }else{
-    h+=`<div style="background:#e8f4fd;padding:14px;border-radius:10px;margin-bottom:20px;border:1px solid #bee5eb">`;
+    h+=`<div style="background:#e8f4fd;padding:14px;border-radius:10px;margin-bottom:20px;border:1px solid #c8ddcf">`;
     h+=`<p>👩‍🎓 Đang ở lớp <b>${esc(SOLO)}</b> (1 học sinh). Nhấn <b>🔄 Đổi lớp</b> để chuyển sang lớp đông.</p>`;
     h+=`</div>`;
   }
 
   // --- BONUS POINTS ---
-  h+=`<div style="background:#f0faf4;padding:16px;border-radius:10px;border:1px solid #c8e6c9;margin-bottom:20px">`;
+  h+=`<div style="background:#e4efe7;padding:16px;border-radius:10px;border:1px solid #c8ddcf;margin-bottom:20px">`;
   h+=`<h3 style="margin-top:0">🎁 Cộng / Trừ điểm thủ công</h3>`;
   h+=`<p style="font-size:14px;color:var(--gray);margin-bottom:12px">Chọn học sinh, nhập số điểm, nhấn cộng hoặc trừ.</p>`;
   h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">`;
@@ -868,7 +868,7 @@ function renderManage(){
   h+=`<div style="background:#fff;padding:16px;border-radius:10px;border:1px solid #eee">`;
   h+=`<h3 style="margin-top:0">📊 Bảng điểm hiện tại</h3>`;
   h+=`<table style="width:100%;border-collapse:collapse;font-size:14px">`;
-  h+=`<tr style="background:#fdf6ec"><th style="padding:8px;text-align:left;border-bottom:2px solid #eee">STT</th><th style="padding:8px;text-align:left;border-bottom:2px solid #eee">Họ tên</th><th style="padding:8px;text-align:center;border-bottom:2px solid #eee">Điểm</th><th style="padding:8px;text-align:center;border-bottom:2px solid #eee">Lần gọi</th><th style="padding:8px;text-align:center;border-bottom:2px solid #eee">Thao tác</th></tr>`;
+  h+=`<tr style="background:#fffbe9"><th style="padding:8px;text-align:left;border-bottom:2px solid #eee">STT</th><th style="padding:8px;text-align:left;border-bottom:2px solid #eee">Họ tên</th><th style="padding:8px;text-align:center;border-bottom:2px solid #eee">Điểm</th><th style="padding:8px;text-align:center;border-bottom:2px solid #eee">Lần gọi</th><th style="padding:8px;text-align:center;border-bottom:2px solid #eee">Thao tác</th></tr>`;
   ns.forEach((n,i)=>{
     const pts=S.pts[n]||0;
     h+=`<tr style="border-bottom:1px solid #f0f0f0">`;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-noel="1" lang="vi">
+<html data-tone="moi" data-noel="1" lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,14 +8,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lexend:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --or:#D7263D; --or-d:#D7263D; --or-l:#FFEFE2; --or-xl:#FFF8EE; --cream:#FFF8EE;
-  --ink:#2f2a26; --mut:#7a6e64; --line:#F1DCC4;
-  --gr:#3f8f4f; --gr-l:#e6f4e8; --rd:#D7263D; --rd-l:#FDE3E6; --bl:#3d7bb5;
+  --or:#8f0500; --or-d:#8f0500; --or-l:#ffecc5; --or-xl:#fffbe9; --cream:#fffbe9;
+  --ink:#3a1806; --mut:#7a6e64; --line:#f0d6ad;
+  --gr:#044529; --gr-l:#e4efe7; --rd:#8f0500; --rd-l:#f7e3de; --bl:#3d7bb5;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--or-xl);font-size:18px;line-height:1.5}
 .wrap{max-width:980px;margin:0 auto;padding:18px 16px 120px}
-header.hero{background:linear-gradient(135deg,#D7263D,#D7263D 60%,#D7263D);color:#fff;border-radius:22px;padding:22px 26px;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(215,38,61,.25)}
+header.hero{background:linear-gradient(135deg,#8f0500,#8f0500 60%,#8f0500);color:#fff;border-radius:22px;padding:22px 26px;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(143,5,0,.25)}
 .hero h1{font-family:Lexend,sans-serif;margin:0 0 4px;font-size:30px;line-height:1.15}
 .hero p{margin:0;opacity:.95;font-weight:600}
 .hero .leafdeco{position:absolute;right:-20px;top:-20px;opacity:.18}
@@ -26,7 +26,7 @@ header.hero{background:linear-gradient(135deg,#D7263D,#D7263D 60%,#D7263D);color
 .stu-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .stu-row b{font-size:16px;color:var(--mut);margin-right:4px}
 .chip{border:2px solid var(--line);background:var(--cream);border-radius:99px;padding:8px 16px;font:700 17px Nunito,system-ui,sans-serif;cursor:pointer;color:var(--ink)}
-.chip.on{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 4px 10px rgba(215,38,61,.3)}
+.chip.on{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 4px 10px rgba(143,5,0,.3)}
 .chip.add{border-style:dashed;color:var(--or-d)}
 .chip .x{margin-left:8px;opacity:.7;font-weight:900}
 .addbox{display:none;gap:8px;align-items:center}
@@ -40,10 +40,10 @@ header.hero{background:linear-gradient(135deg,#D7263D,#D7263D 60%,#D7263D);color
 .btn.ghost{background:#fff;border:2px solid var(--line);color:var(--ink)}
 .btn.gr{background:var(--gr);color:#fff}
 
-.sticky{position:sticky;top:0;z-index:20;background:rgba(255,248,238,.95);backdrop-filter:blur(6px);padding:10px 0;margin-top:6px}
+.sticky{position:sticky;top:0;z-index:20;background:rgba(255,251,233,.95);backdrop-filter:blur(6px);padding:10px 0;margin-top:6px}
 .bar{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px}
 .prog{flex:1;height:12px;background:var(--or-l);border-radius:99px;overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#D7263D,var(--or));transition:width .3s}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8f0500,var(--or));transition:width .3s}
 .bar .lbl{font-weight:800;font-size:16px;white-space:nowrap}
 .bar .who{font-weight:900;color:var(--or-d);white-space:nowrap}
 
@@ -62,7 +62,7 @@ header.hero{background:linear-gradient(135deg,#D7263D,#D7263D 60%,#D7263D);color
 .qtext{font-weight:700;margin-bottom:8px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .opt{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;background:var(--cream);font-weight:600;user-select:none}
-.opt:hover{border-color:#D7263D}
+.opt:hover{border-color:#8f0500}
 .opt .k{width:28px;height:28px;border-radius:8px;background:#fff;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:15px;flex:none}
 .opt.sel{border-color:var(--or);background:var(--or-l)}
 .opt.sel .k{background:var(--or);border-color:var(--or);color:#fff}
@@ -91,7 +91,7 @@ textarea:focus{border-color:var(--or)}
 .diagram h3{margin:0 0 4px;font:700 18px Lexend,system-ui,sans-serif}
 .diagram .hint{color:var(--mut);font-size:15px;margin:0 0 10px;font-weight:600}
 .lab{display:flex;align-items:center;gap:10px;margin:8px 0;padding:6px;border-radius:12px;border:2px solid transparent}
-.lab .num{width:32px;height:32px;border-radius:50%;border:2.5px solid #3c6b33;color:#3c6b33;font-weight:900;display:grid;place-items:center;flex:none;background:#fff}
+.lab .num{width:32px;height:32px;border-radius:50%;border:2.5px solid #044529;color:#044529;font-weight:900;display:grid;place-items:center;flex:none;background:#fff}
 .lab select{flex:1;min-width:0}
 .leaves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .leafcard{background:var(--cream);border:2px solid var(--line);border-radius:14px;padding:8px;text-align:center}
@@ -100,14 +100,14 @@ textarea:focus{border-color:var(--or)}
 .leafcard select{min-width:0;width:100%;margin-top:6px}
 
 /* states */
-.q.ok,.lab.ok,.leafcard.ok{border-color:#9fd3a7;background:var(--gr-l)}
-.q.bad,.lab.bad,.leafcard.bad{border-color:#D7263D;background:var(--rd-l)}
+.q.ok,.lab.ok,.leafcard.ok{border-color:#044529;background:var(--gr-l)}
+.q.bad,.lab.bad,.leafcard.bad{border-color:#8f0500;background:var(--rd-l)}
 .fb{margin-top:8px;font-weight:800;font-size:16px}
 .fb .c{color:var(--gr)}
 .fb .w{color:var(--rd)}
-.fb .ans{background:#fff;border:1.5px solid #9fd3a7;color:var(--gr);border-radius:8px;padding:1px 8px;margin-left:4px}
-.opt.right{border-color:var(--gr)!important;background:#d5eed9!important}
-.opt.wrong{border-color:var(--rd)!important;background:#FDE3E6!important}
+.fb .ans{background:#fff;border:1.5px solid #044529;color:var(--gr);border-radius:8px;padding:1px 8px;margin-left:4px}
+.opt.right{border-color:var(--gr)!important;background:#c8ddcf!important}
+.opt.wrong{border-color:var(--rd)!important;background:#f7e3de!important}
 .override{display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle}
 .override button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:2px 10px;font:900 15px Nunito,system-ui,sans-serif;cursor:pointer}
 .override button.on-ok{background:var(--gr);border-color:var(--gr);color:#fff}
@@ -137,9 +137,9 @@ textarea:focus{border-color:var(--or)}
 .sec-foot .sfs{font:700 20px Lexend,system-ui,sans-serif;color:var(--or-d)}
 .sec-foot .sfm{font-weight:700;color:var(--mut);font-size:15px}
 .sec-foot .redo{margin-left:auto}
-.sec.done .sec-h{background:#F1DCC4}
+.sec.done .sec-h{background:#f0d6ad}
 .sec.locked .opt,.sec.locked select,.sec.locked input,.sec.locked textarea{pointer-events:none}
-.modal{position:fixed;inset:0;background:rgba(47,42,38,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal{position:fixed;inset:0;background:rgba(58,24,6,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 .modal.show{display:flex}
 .modal .card{background:#fff;border-radius:20px;padding:22px;max-width:420px;width:100%;text-align:center}
 .modal h3{margin:0 0 6px;font:700 20px Lexend,system-ui,sans-serif}
@@ -163,7 +163,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;margin-top:30px;font-we
 <div class="wrap">
 
 <header class="hero">
-  <svg class="leafdeco" width="200" height="200" viewBox="0 0 100 100"><path d="M10 90 C10 40 40 10 90 10 C90 60 60 90 10 90Z" fill="#fff"/><path d="M10 90 L80 20" stroke="#f28c38" stroke-width="3"/></svg>
+  <svg class="leafdeco" width="200" height="200" viewBox="0 0 100 100"><path d="M10 90 C10 40 40 10 90 10 C90 60 60 90 10 90Z" fill="#fff"/><path d="M10 90 L80 20" stroke="#9c5a1f" stroke-width="3"/></svg>
   <h1>Science 7 · Transpiration &amp; Nutrients</h1>
   <p>Review Test – Bài kiểm tra ôn tập chuyên sâu · 50 câu</p>
   <div class="meta">
@@ -320,25 +320,25 @@ function finalize(){const d=cur();d.graded=true;SECTIONS.forEach(s=>d.done[s.id]
 function secHead(s,i){return `<section class="sec" id="sec${s.id}"><div class="sec-h"><div class="letter">${s.id}</div><div><h2>${s.title}</h2><div class="vn">${s.vn}</div></div><div class="pts" id="pts${s.id}">${s.n} câu · ${s.n} điểm</div></div><div class="sec-b">`;}
 
 function svgStoma(){return `<svg viewBox="0 0 420 260" width="420">
- <rect x="20" y="30" width="380" height="120" rx="10" fill="#d7e6c8" stroke="#4f7a3b" stroke-width="3"/>
- <g fill="#bcd6a6" stroke="#6b8f55" stroke-width="1.5">${[0,1,2,3,4,5].map(i=>`<rect x="${34+i*60}" y="44" width="50" height="40" rx="8"/>`).join("")}</g>
- <text x="40" y="118" font-family="Nunito" font-size="15" font-style="italic" fill="#4f7a3b">inside the leaf</text>
- <ellipse cx="180" cy="150" rx="34" ry="20" fill="#6f9a52" stroke="#3c6b33" stroke-width="3"/>
- <ellipse cx="246" cy="150" rx="34" ry="20" fill="#6f9a52" stroke="#3c6b33" stroke-width="3"/>
+ <rect x="20" y="30" width="380" height="120" rx="10" fill="#ffecc5" stroke="#044529" stroke-width="3"/>
+ <g fill="#ffecc5" stroke="#044529" stroke-width="1.5">${[0,1,2,3,4,5].map(i=>`<rect x="${34+i*60}" y="44" width="50" height="40" rx="8"/>`).join("")}</g>
+ <text x="40" y="118" font-family="Nunito" font-size="15" font-style="italic" fill="#044529">inside the leaf</text>
+ <ellipse cx="180" cy="150" rx="34" ry="20" fill="#044529" stroke="#044529" stroke-width="3"/>
+ <ellipse cx="246" cy="150" rx="34" ry="20" fill="#044529" stroke="#044529" stroke-width="3"/>
  <line x1="213" y1="105" x2="213" y2="200" stroke="#3d7bb5" stroke-width="3"/><polygon points="206,196 220,196 213,210" fill="#3d7bb5"/>
  <g fill="none" stroke="#3d7bb5" stroke-width="2">${[[195,225],[213,232],[231,225],[200,246],[226,248]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6"/>`).join("")}</g>
  ${mark(330,236,"1",232,240)}${mark(330,180,"2",213,152)}${mark(70,200,"3",160,160)}
 </svg>`;}
 function svgTubes(){return `<svg viewBox="0 0 420 300" width="420">
- <rect x="60" y="30" width="80" height="220" fill="#cfe2f3" stroke="#3c6b33" stroke-width="3"/>
+ <rect x="60" y="30" width="80" height="220" fill="#cfe2f3" stroke="#044529" stroke-width="3"/>
  <line x1="100" y1="230" x2="100" y2="60" stroke="#3d7bb5" stroke-width="4"/><polygon points="91,66 109,66 100,46" fill="#3d7bb5"/>
- <rect x="240" y="30" width="80" height="220" fill="#fbecd2" stroke="#9a6b3a" stroke-width="3"/>
- <g stroke="#9a6b3a" stroke-width="3" stroke-dasharray="8 6">${[90,150,210].map(y=>`<line x1="240" y1="${y}" x2="320" y2="${y}"/>`).join("")}</g>
- <line x1="265" y1="230" x2="265" y2="55" stroke="#b57a3c" stroke-width="3"/><polygon points="257,60 273,60 265,44" fill="#b57a3c"/>
- <line x1="295" y1="45" x2="295" y2="222" stroke="#b57a3c" stroke-width="3"/><polygon points="287,218 303,218 295,234" fill="#b57a3c"/>
+ <rect x="240" y="30" width="80" height="220" fill="#ffecc5" stroke="#562400" stroke-width="3"/>
+ <g stroke="#562400" stroke-width="3" stroke-dasharray="8 6">${[90,150,210].map(y=>`<line x1="240" y1="${y}" x2="320" y2="${y}"/>`).join("")}</g>
+ <line x1="265" y1="230" x2="265" y2="55" stroke="#9c5a1f" stroke-width="3"/><polygon points="257,60 273,60 265,44" fill="#9c5a1f"/>
+ <line x1="295" y1="45" x2="295" y2="222" stroke="#9c5a1f" stroke-width="3"/><polygon points="287,218 303,218 295,234" fill="#9c5a1f"/>
  ${mark(30,280,"1",80,240)}${mark(390,280,"2",315,240)}${mark(390,110,"3",320,150)}
 </svg>`;}
-function mark(cx,cy,t,tx,ty){return `<line x1="${cx}" y1="${cy}" x2="${tx}" y2="${ty}" stroke="#3c6b33" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="4" fill="#3c6b33"/><circle cx="${cx}" cy="${cy}" r="15" fill="#fff" stroke="#3c6b33" stroke-width="2.5"/><text x="${cx}" y="${cy+5.5}" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="16" fill="#3c6b33">${t}</text>`;}
+function mark(cx,cy,t,tx,ty){return `<line x1="${cx}" y1="${cy}" x2="${tx}" y2="${ty}" stroke="#044529" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="4" fill="#044529"/><circle cx="${cx}" cy="${cy}" r="15" fill="#fff" stroke="#044529" stroke-width="2.5"/><text x="${cx}" y="${cy+5.5}" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="16" fill="#044529">${t}</text>`;}
 
 function selHTML(id,opts){return `<select data-q="${id}"><option value="">— choose —</option>${opts.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`;}
 

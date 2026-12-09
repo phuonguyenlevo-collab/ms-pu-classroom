@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-noel="1" lang="vi">
+<html data-tone="moi" data-noel="1" lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,9 +13,9 @@
    COLOUR and TYPE: banknote green dominant, coin gold support, hot pink alarm accent; I green, P blue, r red, t purple as in the video; Baloo 2 + Nunito
    LAYOUT: sticky header with zoom + score, tab per lesson stage, split screens for examples, 2x2 answer grids */
 :root{color-scheme:light dark;--z:1.4;
---bg:light-dark(#f2f9f5,#14603A);--card:light-dark(#ffffff,#14603A);--ink:light-dark(#14603A,#E4F6EB);--mute:light-dark(#587066,#9cb8aa);--line:light-dark(#E4F6EB,#14603A);
---g:#14603A;--g2:light-dark(#E4F6EB,#14603A);--gold:#F2B33D;--gold2:light-dark(#FFF3D6,#3A2A1E);--hot:#D7263D;--hot2:light-dark(#FDE3E6,#B51D31);
---cI:#1E7F4F;--cP:#1f6fd1;--cR:#D7263D;--cT:#8a2fc0;--okb:light-dark(#E4F6EB,#14603A);--selb:light-dark(#e6efff,#16243d)}
+--bg:light-dark(#e4efe7,#02301c);--card:light-dark(#ffffff,#02301c);--ink:light-dark(#02301c,#e4efe7);--mute:light-dark(#587066,#044529);--line:light-dark(#e4efe7,#02301c);
+--g:#02301c;--g2:light-dark(#e4efe7,#02301c);--gold:#c8913a;--gold2:light-dark(#ffecc5,#562400);--hot:#8f0500;--hot2:light-dark(#f7e3de,#8f0500);
+--cI:#044529;--cP:#1f6fd1;--cR:#8f0500;--cT:#8a2fc0;--okb:light-dark(#e4efe7,#02301c);--selb:light-dark(#e6efff,#16243d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html{font-size:calc(16px*var(--z));scroll-padding-top:7rem}
 *{box-sizing:border-box;min-width:0}
@@ -24,13 +24,13 @@ h1,h2,h3,.disp{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:.2
 h2{font-size:1.7rem}h3{font-size:1.25rem}
 .vI{color:var(--cI);font-weight:900}.vP{color:var(--cP);font-weight:900}.vR{color:var(--cR);font-weight:900}.vT{color:var(--cT);font-weight:900}
 /* header */
-.top{position:sticky;top:0;z-index:30;background:var(--g);color:#fff;box-shadow:0 3px 12px #0003}
+.top{position:sticky;top:0;z-index:30;background:var(--g);color:#fff;box-shadow:0 3px 12px #3a180633}
 .row1{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;padding:.35rem .8rem;font-size:max(14px,.7rem)}
 .brand{font-family:"Baloo 2";font-weight:800;font-size:1.3em;margin-right:auto;display:flex;align-items:center;gap:.4em}
-.brand i{font-style:normal;background:var(--gold);color:#3A2A1E;border-radius:.5em;padding:0 .45em}
+.brand i{font-style:normal;background:var(--gold);color:#562400;border-radius:.5em;padding:0 .45em}
 .zoom{display:flex;align-items:center;gap:.3em;background:#ffffff22;border-radius:2em;padding:.15em .3em}
 .zoom button,.hbtn{font:inherit;font-weight:900;border:0;border-radius:2em;min-width:2.4em;min-height:2.2em;cursor:pointer;background:#fff;color:var(--g)}
-.hbtn{padding:0 .9em;background:var(--gold);color:#3A2A1E}
+.hbtn{padding:0 .9em;background:var(--gold);color:#562400}
 .activeStu{background:#ffffff26;border-radius:2em;padding:.2em .8em;font-weight:800}
 .tabs{display:flex;gap:.3rem;overflow-x:auto;padding:.35rem .6rem;background:var(--card);border-bottom:3px solid var(--line);font-size:max(14px,.68rem)}
 .tabs button{flex:none;font:inherit;font-weight:800;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:2em;padding:.35em .9em;cursor:pointer;min-height:40px}
@@ -40,11 +40,11 @@ main{max-width:1500px;margin:0 auto;padding:1rem max(3vw,12px) 4rem}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
 .card{background:var(--card);border:2px solid var(--line);border-radius:1.1rem;padding:1rem 1.1rem;box-shadow:0 4px 0 var(--line)}
 .muted{color:var(--mute)}
-.btn{font:inherit;font-weight:800;border:0;border-radius:.8rem;padding:.4rem 1rem;background:var(--g);color:#fff;cursor:pointer;min-height:44px;box-shadow:0 4px 0 #14603A;transition:transform .08s}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #14603A}
+.btn{font:inherit;font-weight:800;border:0;border-radius:.8rem;padding:.4rem 1rem;background:var(--g);color:#fff;cursor:pointer;min-height:44px;box-shadow:0 4px 0 #02301c;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #02301c}
 .btn.alt{background:var(--g2);color:var(--ink);box-shadow:0 4px 0 var(--line)}
-.btn.gold{background:var(--gold);color:#3A2A1E;box-shadow:0 4px 0 #B51D31}
-.btn.hot{background:var(--hot);box-shadow:0 4px 0 #B51D31}
+.btn.gold{background:var(--gold);color:#562400;box-shadow:0 4px 0 #8f0500}
+.btn.hot{background:var(--hot);box-shadow:0 4px 0 #8f0500}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -64,7 +64,7 @@ input,select,textarea{font:inherit;font-size:max(16px,1rem);color:var(--ink);bac
 .vc .ic{font-size:2.4rem;line-height:1}
 .vc .w{font-family:"Baloo 2";font-size:1.45rem;font-weight:800;color:var(--g)}
 .vc .ipa{color:var(--mute);font-size:.9rem}
-.tag{position:absolute;top:.5rem;right:.5rem;background:var(--gold);color:#3A2A1E;font-weight:900;font-size:.7rem;border-radius:1em;padding:.1em .6em}
+.tag{position:absolute;top:.5rem;right:.5rem;background:var(--gold);color:#562400;font-weight:900;font-size:.7rem;border-radius:1em;padding:.1em .6em}
 .spk{font:inherit;border:0;background:var(--g2);color:var(--g);border-radius:50%;width:2.4rem;height:2.4rem;cursor:pointer;font-size:1.1rem;flex:none}
 .rv{cursor:pointer;border-radius:.4rem;padding:0 .3em;transition:.2s}
 .rv:not(.on){color:transparent!important;background:repeating-linear-gradient(45deg,var(--g2) 0 8px,var(--line) 8px 16px);user-select:none}
@@ -72,9 +72,9 @@ input,select,textarea{font:inherit;font-size:max(16px,1rem);color:var(--ink);bac
 .ex{font-size:.95rem}.ex b{color:var(--hot)}
 /* radio */
 .radio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem}
-.rbody{background:linear-gradient(160deg,#D7263D,#D7263D);border-radius:1.6rem;padding:1.2rem;color:#fff;position:relative;box-shadow:0 8px 0 #B51D31}
+.rbody{background:linear-gradient(160deg,#8f0500,#8f0500);border-radius:1.6rem;padding:1.2rem;color:#fff;position:relative;box-shadow:0 8px 0 #8f0500}
 .rbody:before{content:"";position:absolute;width:5px;height:4rem;background:#555;left:2.5rem;top:-3.6rem;transform:rotate(-20deg);border-radius:3px}
-.lcd{background:#cfe9b9;color:#173a10;border-radius:.8rem;padding:.8rem 1rem;min-height:9rem;box-shadow:inset 0 3px 8px #0004;text-align:center}
+.lcd{background:#ffecc5;color:#02301c;border-radius:.8rem;padding:.8rem 1rem;min-height:9rem;box-shadow:inset 0 3px 8px #3a180644;text-align:center}
 .lcd .big{font-family:"Baloo 2";font-size:2.4rem;font-weight:800;line-height:1.05}
 .waves{display:flex;gap:4px;justify-content:center;height:2.2rem;align-items:flex-end;margin:.5rem 0}
 .waves span{width:7px;background:var(--gold);border-radius:3px;height:20%}
@@ -82,7 +82,7 @@ input,select,textarea{font:inherit;font-size:max(16px,1rem);color:var(--ink);bac
 .waves span:nth-child(2n){animation-delay:.15s}.waves span:nth-child(3n){animation-delay:.3s}
 @keyframes wv{to{height:100%}}
 .grill{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:.8rem}
-.grill i{aspect-ratio:1;border-radius:50%;background:#0003}
+.grill i{aspect-ratio:1;border-radius:50%;background:#3a180633}
 .plist{max-height:26rem;overflow:auto;display:flex;flex-direction:column;gap:.3rem}
 .plist button{font:inherit;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:.6rem;padding:.3rem .6rem;cursor:pointer}
 .plist button.now{border-color:var(--hot);background:var(--hot2)}
@@ -145,7 +145,7 @@ table.t th{background:var(--g2)}
 .extabs{display:flex;gap:.4rem;flex-wrap:wrap}
 /* games */
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.8rem}
-.gcard{font:inherit;text-align:left;color:#fff;border:0;border-radius:1.1rem;padding:1rem;cursor:pointer;min-height:9rem;box-shadow:0 6px 0 #0003;display:flex;flex-direction:column;gap:.3rem}
+.gcard{font:inherit;text-align:left;color:#fff;border:0;border-radius:1.1rem;padding:1rem;cursor:pointer;min-height:9rem;box-shadow:0 6px 0 #3a180633;display:flex;flex-direction:column;gap:.3rem}
 .gcard .e{font-size:2.4rem;line-height:1}.gcard b{font-family:"Baloo 2";font-size:1.35rem}
 .game{display:none}.game.on{display:block}
 .hud{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-weight:900;font-size:1.1rem}
@@ -161,7 +161,7 @@ table.t th{background:var(--g2)}
 /* test */
 .part{margin-top:1.4rem}
 .part>h2{display:flex;align-items:center;gap:.5rem}
-.part>h2 small{font-size:.9rem;background:var(--gold);color:#3A2A1E;border-radius:1em;padding:.1em .7em}
+.part>h2 small{font-size:.9rem;background:var(--gold);color:#562400;border-radius:1em;padding:.1em .7em}
 .sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.7rem}
 .sp .q{margin:0}
 .sp input{width:100%}
@@ -184,14 +184,14 @@ table.t th{background:var(--g2)}
 .stu button{font:inherit;font-weight:900;border:0;border-radius:50%;width:2.2em;height:2.2em;cursor:pointer;background:var(--g2);color:var(--ink)}
 .spinOut{font-family:"Baloo 2";font-size:2em;font-weight:800;text-align:center;min-height:1.6em;color:var(--hot)}
 /* toast */
-#toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;z-index:60;background:var(--card);border:5px solid var(--cI);border-radius:1.5rem;padding:1rem 2rem;text-align:center;box-shadow:0 20px 60px #0005;transition:.18s;max-width:90vw}
+#toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;z-index:60;background:var(--card);border:5px solid var(--cI);border-radius:1.5rem;padding:1rem 2rem;text-align:center;box-shadow:0 20px 60px #3a180655;transition:.18s;max-width:90vw}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #toast.bad{border-color:var(--hot)}
 #toast .em{font-size:3.2rem;line-height:1}#toast .tx{font-family:"Baloo 2";font-size:2.2rem;font-weight:800}
 #toast .hint{font-weight:700;color:var(--mute)}
 .conf{position:fixed;top:-20px;width:12px;height:16px;z-index:59;pointer-events:none;animation:fall 1.3s linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
-.modal{position:fixed;inset:0;background:#0008;z-index:70;display:none;place-items:center;padding:1rem}
+.modal{position:fixed;inset:0;background:#3a180688;z-index:70;display:none;place-items:center;padding:1rem}
 .modal.on{display:grid}
 .modal .card{max-width:36rem;width:100%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -552,9 +552,9 @@ document.addEventListener('click',e=>{const r=e.target.closest('.rv');if(r&&!r.c
   const top=base-(n-1)*16-30;
   s+=`<text x="${x+cw/2}" y="${base+40}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="22" fill="var(--ink)">${y===0?'Today':'Year '+y}</text>`;
   s+=`<text x="${x+cw/2}" y="${top}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="20" fill="var(--ink)">${y===0?'P':'P + '+(y===1?'':y)+'I'}</text>`;
-  if(y>0)s+=`<path d="M${x-58} ${base-(n-3)*16-20} q30 -30 52 -6" fill="none" stroke="#ff3d68" stroke-width="4" marker-end="url(#ah)"/><text x="${x-40}" y="${base-(n-3)*16-46}" font-weight="900" font-size="18" fill="#ff3d68">+I</text>`}
- s='<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff3d68"/></marker></defs>'+s;
- s+='<rect x="380" y="22" width="16" height="16" rx="8" fill="#1aa35f"/><text x="402" y="36" font-size="16" font-weight="800" fill="var(--ink)">principal (P)</text><rect x="510" y="22" width="16" height="16" rx="8" fill="#f5b301"/><text x="532" y="36" font-size="16" font-weight="800" fill="var(--ink)">interest (I)</text>';
+  if(y>0)s+=`<path d="M${x-58} ${base-(n-3)*16-20} q30 -30 52 -6" fill="none" stroke="#8f0500" stroke-width="4" marker-end="url(#ah)"/><text x="${x-40}" y="${base-(n-3)*16-46}" font-weight="900" font-size="18" fill="#8f0500">+I</text>`}
+ s='<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8f0500"/></marker></defs>'+s;
+ s+='<rect x="380" y="22" width="16" height="16" rx="8" fill="#044529"/><text x="402" y="36" font-size="16" font-weight="800" fill="var(--ink)">principal (P)</text><rect x="510" y="22" width="16" height="16" rx="8" fill="#c8913a"/><text x="532" y="36" font-size="16" font-weight="800" fill="var(--ink)">interest (I)</text>';
  $('#heroSvg').innerHTML=s}
 
 /* ---------- VOCAB ---------- */
@@ -603,20 +603,20 @@ const DISTR=['lend','fraction','decimal'];
 {let s=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
 <rect width="760" height="430" rx="22" fill="light-dark(#e9f6ff,#10202c)"/>
 <rect y="395" width="760" height="35" fill="light-dark(#c9e8c9,#173527)"/>
-<g><rect x="40" y="38" width="96" height="84" rx="10" fill="#fff" stroke="#333" stroke-width="3"/><rect x="40" y="38" width="96" height="26" rx="10" fill="#d4283a"/><text x="88" y="58" text-anchor="middle" fill="#fff" font-weight="900" font-size="16">CALENDAR</text><text x="88" y="104" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="26" fill="#8a2fc0">1 YEAR</text></g>
-<g transform="translate(100 150)"><circle cx="20" cy="30" r="28" fill="#f2c28b"/><path d="M-6 14q26 -30 52 0" fill="#3b2a1a"/><circle cx="11" cy="32" r="3" fill="#222"/><circle cx="29" cy="32" r="3" fill="#222"/><path d="M12 44q8 6 16 0" stroke="#222" stroke-width="3" fill="none"/><rect x="-8" y="60" width="56" height="92" rx="18" fill="#1f6fd1"/><rect x="0" y="148" width="16" height="70" rx="6" fill="#263238"/><rect x="24" y="148" width="16" height="70" rx="6" fill="#263238"/><text x="20" y="250" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="24" fill="var(--ink)">Alex</text></g>
-<g><polygon points="545,150 650,92 755,150" fill="#8d6e63"/><rect x="560" y="150" width="180" height="22" fill="#6d4c41"/><text x="650" y="167" text-anchor="middle" fill="#fff" font-weight="900" font-size="17">BANK</text>
-${[0,1,2,3].map(i=>`<rect x="${572+i*44}" y="176" width="20" height="160" fill="#efebe9" stroke="#8d6e63" stroke-width="2"/>`).join('')}<rect x="555" y="336" width="190" height="20" fill="#6d4c41"/><rect x="630" y="276" width="40" height="60" fill="#4e342e"/></g>
-<g><rect x="485" y="12" width="128" height="40" rx="10" fill="#d4283a"/><text x="549" y="39" text-anchor="middle" fill="#fff" font-family="Baloo 2" font-weight="800" font-size="22">10% / year</text><line x1="549" y1="52" x2="600" y2="92" stroke="#555" stroke-width="3"/></g>
+<g><rect x="40" y="38" width="96" height="84" rx="10" fill="#fff" stroke="#3a1806" stroke-width="3"/><rect x="40" y="38" width="96" height="26" rx="10" fill="#8f0500"/><text x="88" y="58" text-anchor="middle" fill="#fff" font-weight="900" font-size="16">CALENDAR</text><text x="88" y="104" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="26" fill="#8a2fc0">1 YEAR</text></g>
+<g transform="translate(100 150)"><circle cx="20" cy="30" r="28" fill="#f0d6ad"/><path d="M-6 14q26 -30 52 0" fill="#562400"/><circle cx="11" cy="32" r="3" fill="#3a1806"/><circle cx="29" cy="32" r="3" fill="#3a1806"/><path d="M12 44q8 6 16 0" stroke="#3a1806" stroke-width="3" fill="none"/><rect x="-8" y="60" width="56" height="92" rx="18" fill="#1f6fd1"/><rect x="0" y="148" width="16" height="70" rx="6" fill="#02301c"/><rect x="24" y="148" width="16" height="70" rx="6" fill="#02301c"/><text x="20" y="250" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="24" fill="var(--ink)">Alex</text></g>
+<g><polygon points="545,150 650,92 755,150" fill="#9c5a1f"/><rect x="560" y="150" width="180" height="22" fill="#562400"/><text x="650" y="167" text-anchor="middle" fill="#fff" font-weight="900" font-size="17">BANK</text>
+${[0,1,2,3].map(i=>`<rect x="${572+i*44}" y="176" width="20" height="160" fill="#ffecc5" stroke="#9c5a1f" stroke-width="2"/>`).join('')}<rect x="555" y="336" width="190" height="20" fill="#562400"/><rect x="630" y="276" width="40" height="60" fill="#650300"/></g>
+<g><rect x="485" y="12" width="128" height="40" rx="10" fill="#8f0500"/><text x="549" y="39" text-anchor="middle" fill="#fff" font-family="Baloo 2" font-weight="800" font-size="22">10% / year</text><line x1="549" y1="52" x2="600" y2="92" stroke="#555" stroke-width="3"/></g>
 <text x="380" y="222" text-anchor="middle" font-weight="900" font-size="18" fill="var(--mute)">TODAY</text>
 <line x1="540" y1="190" x2="190" y2="190" stroke="#555" stroke-width="7" marker-end="url(#ar)"/>
-<g transform="translate(340 90)"><path d="M10 30q-14 50 30 58h20q44 -8 30 -58z" fill="#1aa35f"/><rect x="28" y="18" width="44" height="14" rx="5" fill="#0a5432"/><text x="50" y="75" text-anchor="middle" fill="#fff" font-weight="900" font-size="18">$1,000</text></g>
+<g transform="translate(340 90)"><path d="M10 30q-14 50 30 58h20q44 -8 30 -58z" fill="#044529"/><rect x="28" y="18" width="44" height="14" rx="5" fill="#02301c"/><text x="50" y="75" text-anchor="middle" fill="#fff" font-weight="900" font-size="18">$1,000</text></g>
 <text x="380" y="252" text-anchor="middle" font-weight="900" font-size="18" fill="var(--mute)">NEXT YEAR</text>
 <line x1="190" y1="300" x2="540" y2="300" stroke="#555" stroke-width="7" marker-end="url(#ar)"/>
-<g transform="translate(280 268)"><path d="M6 18q-10 34 22 40h14q32 -6 22 -40z" fill="#1aa35f"/><text x="36" y="50" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">$1,000</text></g>
-<g><circle cx="415" cy="300" r="26" fill="#f5b301" stroke="#b88500" stroke-width="4"/><text x="415" y="307" text-anchor="middle" font-weight="900" font-size="17" fill="#3a2a00">$100</text></g>
-<g><rect x="250" y="345" width="290" height="44" rx="12" fill="#fff" stroke="#0f7a47" stroke-width="3"/><text x="395" y="374" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="22" fill="#0f7a47">$1,000 + $100 = $1,100</text></g>`;
- s+=LBL.map(l=>`<g class="hot" data-n="${l.n}"><circle cx="${l.x}" cy="${l.y}" r="18" fill="#ff3d68" stroke="#fff" stroke-width="3"/><text x="${l.x}" y="${l.y+7}" text-anchor="middle" fill="#fff" font-weight="900" font-size="20" pointer-events="none">${l.n}</text></g>`).join('');
+<g transform="translate(280 268)"><path d="M6 18q-10 34 22 40h14q32 -6 22 -40z" fill="#044529"/><text x="36" y="50" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">$1,000</text></g>
+<g><circle cx="415" cy="300" r="26" fill="#c8913a" stroke="#562400" stroke-width="4"/><text x="415" y="307" text-anchor="middle" font-weight="900" font-size="17" fill="#562400">$100</text></g>
+<g><rect x="250" y="345" width="290" height="44" rx="12" fill="#fff" stroke="#02301c" stroke-width="3"/><text x="395" y="374" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="22" fill="#02301c">$1,000 + $100 = $1,100</text></g>`;
+ s+=LBL.map(l=>`<g class="hot" data-n="${l.n}"><circle cx="${l.x}" cy="${l.y}" r="18" fill="#8f0500" stroke="#fff" stroke-width="3"/><text x="${l.x}" y="${l.y+7}" text-anchor="middle" fill="#fff" font-weight="900" font-size="20" pointer-events="none">${l.n}</text></g>`).join('');
  $('#scene').innerHTML=s}
 let lblSel=null,lblErr=0,lblDone=new Set();
 function renderLbl(){

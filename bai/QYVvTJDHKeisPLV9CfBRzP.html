@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-noel="1" lang="vi">
+<html data-tone="moi" data-noel="1" lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --o:#D7263D; --o2:#D7263D; --o3:#FFEFE2; --o4:#FFF8EE; --deep:#B51D31;
-  --ink:#2A2522; --mute:#6B625B; --line:#F1DCC4; --ok:#1E7F4F; --okbg:#E4F6EB; --bad:#D7263D; --badbg:#FFF8EE;
+  --o:#8f0500; --o2:#8f0500; --o3:#ffecc5; --o4:#fffbe9; --deep:#8f0500;
+  --ink:#3a1806; --mute:#6B625B; --line:#f0d6ad; --ok:#044529; --okbg:#e4efe7; --bad:#8f0500; --badbg:#fffbe9;
   --blue:#2F6FB3; --bluebg:#EAF2FB;
 }
 *{box-sizing:border-box}
@@ -20,7 +20,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit;font-size:18px}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:3px solid var(--o2);box-shadow:0 2px 10px rgba(181,29,49,.08)}
+.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:3px solid var(--o2);box-shadow:0 2px 10px rgba(143,5,0,.08)}
 .top-in{max-width:1000px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .logo{font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--deep);font-size:22px}
 .who{margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--o3);border-radius:999px;padding:5px 6px 5px 16px;font-weight:600}
@@ -33,7 +33,7 @@ input,select,textarea{font-family:inherit;font-size:18px}
 main{max-width:1000px;margin:0 auto;padding:24px 18px 80px}
 
 /* hero */
-.hero{background:linear-gradient(135deg,#D7263D,#D7263D);color:#fff;border-radius:26px;padding:34px 34px 30px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#8f0500,#8f0500);color:#fff;border-radius:26px;padding:34px 34px 30px;position:relative;overflow:hidden}
 .hero h1{font-size:46px}
 .hero .sub{font-size:20px;opacity:.95}
 .hero .tag{display:inline-block;background:rgba(255,255,255,.25);border-radius:999px;padding:3px 14px;font-size:15px;margin-bottom:10px;font-weight:600}
@@ -60,7 +60,7 @@ section.sec{margin-top:40px}
 /* vocab underline */
 .v{text-decoration:underline;text-decoration-color:var(--o);text-decoration-thickness:3px;text-underline-offset:4px;cursor:pointer;font-weight:600;color:var(--deep);border-radius:4px}
 .v:hover{background:var(--o3)}
-#pop{position:fixed;z-index:60;display:none;background:#fff;border:2.5px solid var(--o);border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:14px 16px;width:300px;max-width:calc(100vw - 20px)}
+#pop{position:fixed;z-index:60;display:none;background:#fff;border:2.5px solid var(--o);border-radius:18px;box-shadow:0 12px 30px rgba(58,24,6,.18);padding:14px 16px;width:300px;max-width:calc(100vw - 20px)}
 #pop .pw{font-family:'Baloo 2',sans-serif;font-size:26px;font-weight:800;color:var(--deep);line-height:1.1}
 #pop .pi{color:var(--mute);font-size:16px}
 #pop .pv{font-size:19px;margin:6px 0 10px;font-weight:600}
@@ -154,7 +154,7 @@ textarea.wr{width:calc(100% - 42px);margin:8px 0 0 42px;min-height:80px;border:2
 .hist{font-size:15px;color:var(--mute);margin-top:10px}
 
 /* modal */
-#modal{position:fixed;inset:0;z-index:100;background:rgba(58,42,30,.55);display:grid;place-items:center;padding:16px}
+#modal{position:fixed;inset:0;z-index:100;background:rgba(86,36,0,.55);display:grid;place-items:center;padding:16px}
 .mbox{background:#fff;border-radius:28px;padding:30px;max-width:560px;width:100%;text-align:center}
 .mbox h2{font-size:34px;color:var(--deep)}
 .stu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
@@ -278,7 +278,7 @@ textarea.wr{width:calc(100% - 42px);margin:8px 0 0 42px;min-height:80px;border:2
       <div class="sp-c"><div class="t"><span class="v" data-k="cube">Cube numbers</span></div><div class="s">1, 8, 27, 64, 125, …</div><div class="h">1³, 2³, 3³, 4³, 5³</div></div>
     </div>
     <svg viewBox="0 0 520 110" style="width:100%;max-width:520px;display:block;margin:6px auto" aria-label="Triangular numbers as dots">
-      <g fill="#F28C38">
+      <g fill="#9c5a1f">
         <circle cx="30" cy="90" r="8"/>
         <circle cx="110" cy="90" r="8"/><circle cx="130" cy="90" r="8"/><circle cx="120" cy="72" r="8"/>
         <circle cx="210" cy="90" r="8"/><circle cx="230" cy="90" r="8"/><circle cx="250" cy="90" r="8"/><circle cx="220" cy="72" r="8"/><circle cx="240" cy="72" r="8"/><circle cx="230" cy="54" r="8"/>
@@ -334,11 +334,11 @@ textarea.wr{width:calc(100% - 42px);margin:8px 0 0 42px;min-height:80px;border:2
   <div class="card theory">
     <p>The nth term helps us <span class="v" data-k="predict">predict</span> values. The easiest way to read data from a graph is in a <span class="v" data-k="chart">chart</span>.</p>
     <svg viewBox="0 0 380 230" style="width:100%;max-width:440px;display:block;margin:0 auto" aria-label="Plant height bar chart">
-      <g stroke="#F3D9BF" stroke-width="1.5"><line x1="50" y1="190" x2="370" y2="190"/><line x1="50" y1="130" x2="370" y2="130"/><line x1="50" y1="70" x2="370" y2="70"/></g>
+      <g stroke="#f0d6ad" stroke-width="1.5"><line x1="50" y1="190" x2="370" y2="190"/><line x1="50" y1="130" x2="370" y2="130"/><line x1="50" y1="70" x2="370" y2="70"/></g>
       <g font-family="Lexend" font-size="13" fill="#6B625B" text-anchor="end"><text x="42" y="194">0</text><text x="42" y="134">10</text><text x="42" y="74">20</text></g>
-      <g fill="#F28C38"><rect x="70" y="188" width="40" height="2" rx="2"/><rect x="130" y="160" width="40" height="30" rx="5"/><rect x="190" y="130" width="40" height="60" rx="5"/><rect x="250" y="100" width="40" height="90" rx="5"/><rect x="310" y="70" width="40" height="120" rx="5"/></g>
-      <g font-family="Lexend" font-size="13" fill="#2A2522" text-anchor="middle"><text x="90" y="210">Day 1</text><text x="150" y="210">Day 2</text><text x="210" y="210">Day 3</text><text x="270" y="210">Day 4</text><text x="330" y="210">Day 5</text></g>
-      <text x="210" y="24" font-family="Baloo 2" font-weight="800" font-size="18" fill="#B4500F" text-anchor="middle">Plant Height (in cm)</text>
+      <g fill="#9c5a1f"><rect x="70" y="188" width="40" height="2" rx="2"/><rect x="130" y="160" width="40" height="30" rx="5"/><rect x="190" y="130" width="40" height="60" rx="5"/><rect x="250" y="100" width="40" height="90" rx="5"/><rect x="310" y="70" width="40" height="120" rx="5"/></g>
+      <g font-family="Lexend" font-size="13" fill="#3a1806" text-anchor="middle"><text x="90" y="210">Day 1</text><text x="150" y="210">Day 2</text><text x="210" y="210">Day 3</text><text x="270" y="210">Day 4</text><text x="330" y="210">Day 5</text></g>
+      <text x="210" y="24" font-family="Baloo 2" font-weight="800" font-size="18" fill="#562400" text-anchor="middle">Plant Height (in cm)</text>
     </svg>
     <table class="tb" style="margin:14px auto">
       <tr><th>Days (term number n)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
