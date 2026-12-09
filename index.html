@@ -246,9 +246,9 @@ const ac=()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(
 function tone(f,t,d,v,type){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),T=c.currentTime+t;o.type=type||'sine';o.frequency.setValueAtTime(f,T);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+.03);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g);g.connect(master);o.start(T);o.stop(T+d+.05)}
 const chime=(f,t,d,v)=>{tone(f,t,d,v);tone(f*2,t,d*.6,v*.18);tone(f*3.01,t,d*.35,v*.06)};
 const SFX={
- tap(){if(on)chime(1319,0,.35,.05)},
- star(){if(on)[1047,1319,1568].forEach((f,i)=>chime(f,i*.07,.5,.045))},
- open(){if(on)[784,988,1175,1568].forEach((f,i)=>chime(f,i*.08,.6,.05))}
+ tap(){chime(1319,0,.35,.09)},
+ star(){[1047,1319,1568].forEach((f,i)=>chime(f,i*.07,.5,.08))},
+ open(){[784,988,1175,1568].forEach((f,i)=>chime(f,i*.08,.6,.09))}
 };
 /* Nhạc nền: pu-music.js (hộp nhạc Silent Night hoặc YouTube, có âm lượng) — bấm nút Nhạc để mở khung chỉnh */
 const setSnd=()=>{on=PUM.on();$('snd').setAttribute('aria-pressed',on);$('sndt').textContent='Nhạc: '+(on?'bật':'tắt')};
@@ -323,7 +323,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('subs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.k)kieu=b.dataset.k;else sub=b.dataset.s;SFX.tap();render()});
 $('q').addEventListener('input',e=>{q=e.target.value;render()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}});
-$('grid').addEventListener('click',e=>{const sh=e.target.closest('.blk>.sec');if(sh){const b=sh.parentNode,k=b.dataset.key;b.classList.toggle('shut');sh.setAttribute('aria-expanded',!b.classList.contains('shut'));b.classList.contains('shut')?SHUT.add(k):SHUT.delete(k);LSx.set('pu-shut',[...SHUT]);SFX.tap();return}const dl=e.target.closest('[data-dl]');if(dl){e.preventDefault();e.stopPropagation();SFX.tap();showFiles(dl.dataset.dl);return}const a=e.target.closest('.card');if(!a||e.ctrlKey||e.metaKey||!on)return;e.preventDefault();SFX.open();setTimeout(()=>{location.href=a.getAttribute('href')},420)});
+$('grid').addEventListener('click',e=>{const sh=e.target.closest('.blk>.sec');if(sh){const b=sh.parentNode,k=b.dataset.key;b.classList.toggle('shut');sh.setAttribute('aria-expanded',!b.classList.contains('shut'));b.classList.contains('shut')?SHUT.add(k):SHUT.delete(k);LSx.set('pu-shut',[...SHUT]);SFX.tap();return}const dl=e.target.closest('[data-dl]');if(dl){e.preventDefault();e.stopPropagation();SFX.tap();showFiles(dl.dataset.dl);return}const a=e.target.closest('.card');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();SFX.open();setTimeout(()=>{location.href=a.getAttribute('href')},420)});
 window.addEventListener('hashchange',()=>{fromHash();sub='Tất cả';render()});
 fromHash();render();
 

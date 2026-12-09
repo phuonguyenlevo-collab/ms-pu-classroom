@@ -33,7 +33,7 @@ const SFX={
  pick(){[784,988,1175,1568].forEach((f,i)=>bell(f,i*.08,.5,.13));jingle(0,.5)},
  ok(){[1047,1319,1568,2093].forEach((f,i)=>bell(f,i*.07,.55,.13));jingle(0,.35)},
  win(){[[659,0],[659,.14],[659,.28],[659,.5],[659,.64],[659,.78],[659,1],[784,1.14],[523,1.28],[587,1.42],[659,1.56]].forEach(([f,t])=>bell(f,t,.45,.15));jingle(0,1.8)},
- no(){bell(523,0,.35,.12);bell(415,.16,.5,.12);tone(196,.05,.4,.08,'triangle')},
+ no(){bell(523,0,.35,.12);bell(415,.16,.5,.12);tone(196,.05,.4,.08,'triangle');try{santa()}catch(e){}},
  end(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>bell(f,i*.16,.7,.18));jingle(0,1.4)}
 };
 
@@ -54,6 +54,14 @@ const P=window.PU={music:v=>window.PUM&&(v===undefined?PUM.toggle():PUM.set(!!v)
 
 /* ---------- giao diện ---------- */
 const CSS=`
+.pu-santa{position:fixed;right:2vw;bottom:0;z-index:2147483300;pointer-events:none;transform:translateY(110%)}
+.pu-santa>svg{display:block;width:100%;height:auto;overflow:visible}
+.pu-sa-say{position:absolute;right:70%;top:4%;white-space:nowrap;background:#fffbe9;color:#562400;border:3px solid #562400;border-radius:18px 18px 4px 18px;padding:6px 14px;font:900 italic 18px/1.2 "Be Vietnam Pro",system-ui;box-shadow:3px 3px 0 #562400;opacity:0;transform:scale(.5);transform-origin:right bottom;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.6,1)}
+.pu-sa-say.on{opacity:1;transform:scale(1)}
+.pu-sb{position:fixed;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 40%,#e4efe7 75%,#c8ddcf);box-shadow:0 2px 6px rgba(58,24,6,.25);z-index:2147483301;pointer-events:none}
+.pu-splat{position:fixed;z-index:2147483299;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(58,24,6,.18))}
+.pu-splat svg{width:100%;height:100%;display:block}
+
 .pu,.pu *{box-sizing:border-box;font-family:"Be Vietnam Pro",system-ui,sans-serif}
 .pu-ov{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:16px;background:rgba(2,48,28,.55);backdrop-filter:blur(4px)}
 .pu-card{width:min(520px,100%);max-height:92vh;overflow:auto;background:#fff;color:#3a1806;border:3px solid #3a1806;border-radius:22px;box-shadow:8px 8px 0 #3a1806;padding:22px}
@@ -222,8 +230,8 @@ function filesP(){const fs=lessonFiles();const p=openPanel(`<h3>📥 Tài liệu
 async function freshFiles(){const url=CFG().scriptUrl;if(!url||!LID)return;try{const r=await fetch(url+'?action=lessons');const j=await r.json();const m=(j.lessons||[]).find(x=>x.id===LID);if(!m)return;FRESH=m;
   const d=document.querySelector('.pu-dock');if(!d)return;let b=d.querySelector('.pu-fl');const n=lessonFiles().length;
   if(!n){if(b)b.remove();return}if(!b){b=document.createElement('button');b.dataset.a='files';b.className='pu-fl';const sub=d.querySelector('[data-a="submit"]');d.insertBefore(b,sub)}b.textContent='📥 Tài liệu ('+n+')'}catch(e){}}
-function meP(){const p=openPanel(`<h3>${P.mode==='group'?'Cả lớp đang làm':'Xin chào '+esc(P.name)+'!'}</h3><p>Bài: ${esc(lessonMeta().ten||'')}</p><div class="pu-row"><button class="pu-btn" data-x="change">Đổi tên / chế độ</button><button class="pu-btn" data-x="snow">${P.snowOn&&P.snowOn()?'Tắt tuyết':'Bật tuyết'}</button><button class="pu-btn" data-x="close">Đóng</button></div>`);
-  p.onclick=e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='change'){try{sessionStorage.removeItem('pu-session')}catch(e){}location.reload()}else if(x.dataset.x==='snow'){P.snow();meP()}else closePanel()}}
+function meP(){const p=openPanel(`<h3>${P.mode==='group'?'Cả lớp đang làm':'Xin chào '+esc(P.name)+'!'}</h3><p>Bài: ${esc(lessonMeta().ten||'')}</p><div class="pu-row"><button class="pu-btn" data-x="change">Đổi tên / chế độ</button><button class="pu-btn" data-x="snow">${P.snowOn&&P.snowOn()?'Tắt tuyết':'Bật tuyết'}</button><button class="pu-btn" data-x="santa">${santaOn()?'🎅 Tắt ông Noel ném tuyết':'🎅 Bật ông Noel ném tuyết'}</button><button class="pu-btn" data-x="close">Đóng</button></div>`);
+  p.onclick=e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='change'){try{sessionStorage.removeItem('pu-session')}catch(e){}location.reload()}else if(x.dataset.x==='snow'){P.snow();meP()}else if(x.dataset.x==='santa'){LS.set('pu-santa',!santaOn());if(santaOn())santa();meP()}else closePanel()}}
 
 /* đồng hồ */
 const TM=LS.get('pu-timer-'+LID,{dur:600,left:600,end:null});let tmI=null,clockEl=null;
@@ -356,6 +364,55 @@ function retone(){
   let busy=false;new MutationObserver(ms=>{if(busy)return;busy=true;try{sheets();for(const m of ms){if(m.type==='attributes'){if(m.target.style)doStyle(m.target.style)}else m.addedNodes.forEach(n=>{if(n.nodeType===1)inl(n)})}}finally{busy=false}})
     .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['style']});
 }
+
+/* ---------- ÔNG GIÀ NOEL NÉM TUYẾT khi trả lời sai ----------
+   Tự chạy khi bài gọi PU.sfx('no'), hoặc khi một ô vừa bấm bị đánh dấu sai (class wrong/incorrect/bad/sai…).
+   Tắt/bật ở nút tên góc dưới trái. Đầu ông già Noel: Twemoji (CC-BY 4.0), thân vẽ bằng SVG. */
+const SANTA_HEAD=`<path fill="#FFDC5D" d="M5 21c0 2.209-1.119 4-2.5 4S0 23.209 0 21s1.119-4 2.5-4S5 18.791 5 21z"/><path fill="#FFDC5D" d="M3 18.562C3 10.037 8.373 3.125 15 3.125s12 6.912 12 15.438C27 27.088 21.627 34 15 34S3 27.088 3 18.562z"/><path fill="#DD2E44" d="M20 0c-.249 0-.478.007-.713.012C19.19.01 19.097 0 19 0 9 0 2 4.582 2 9s6.373 4 13 4c4.442 0 7.648 0 9.966-.086L25 13l6 15h2s.343-3.055 1-7c1-6 .533-21-14-21z"/><path fill="#FFDC5D" d="M30 21c0 2.209-1.119 4-2.5 4S25 23.209 25 21s1.119-4 2.5-4 2.5 1.791 2.5 4z"/><path fill="#662113" d="M10 21c-.552 0-1-.447-1-1v-2c0-.552.448-1 1-1s1 .448 1 1v2c0 .553-.448 1-1 1zm10 0c-.553 0-1-.447-1-1v-2c0-.552.447-1 1-1s1 .448 1 1v2c0 .553-.447 1-1 1z"/><path fill="#B7755E" d="M16 26h-2c-.552 0-1-.447-1-1s.448-1 1-1h2c.552 0 1 .447 1 1s-.448 1-1 1z"/><path fill="#E6E7E8" d="M27 25c0-2-2.293-.707-3 0-1 1-3 3-5 2-2.828-1.414-4-1-4-1s-1.171-.414-4 1c-2 1-4-1-5-2-.707-.707-3-2-3 0s1 2 1 2c-1 2 1 3 1 3 0 3 3 3 3 3 0 3 4 2 4 2 1 1 3 1 3 1s2 0 3-1c0 0 4 1 4-2 0 0 3 0 3-3 0 0 2-1 1-3 0 0 1 0 1-2z"/><path fill="#FFDC5D" d="M15 28c7 0 4 2 0 2s-7-2 0-2z"/><ellipse fill="#D1D3D4" cx="3" cy="14" rx="2" ry="4"/><ellipse fill="#D1D3D4" cx="26" cy="14" rx="2" ry="4"/><circle fill="#F1F2F2" cx="32" cy="29" r="4"/><path fill="#F1F2F2" d="M29 12c0 1.104-.896 2-2 2H2c-1.104 0-2-.896-2-2v-1c0-1.104.896-2 2-2h25c1.104 0 2 .896 2 2v1z"/>`;
+const SANTA_SVG=`<svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="164" rx="40" ry="5" fill="rgba(58,24,6,.18)"/>
+ <rect x="38" y="138" width="17" height="24" rx="5" fill="#3a1806"/><rect x="65" y="138" width="17" height="24" rx="5" fill="#3a1806"/>
+ <path d="M30 140 Q26 92 44 76 L76 76 Q94 92 90 140 Z" fill="#8f0500"/>
+ <rect x="56" y="78" width="8" height="62" fill="#fffbe9"/>
+ <rect x="30" y="118" width="60" height="9" fill="#3a1806"/><rect x="53" y="116" width="14" height="13" rx="2" fill="none" stroke="#c8913a" stroke-width="3"/>
+ <path d="M28 136 Q60 146 92 136 L92 143 Q60 153 28 143 Z" fill="#fffbe9"/>
+ <g><path d="M42 82 Q26 96 24 116" stroke="#8f0500" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="24" cy="118" r="7" fill="#fffbe9"/><circle cx="24" cy="121" r="5.5" fill="#3a1806"/></g>
+ <g class="pu-sa-arm" style="transform-origin:78px 82px"><path d="M78 82 Q98 72 104 52" stroke="#8f0500" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="105" cy="49" r="6" fill="#fffbe9"/><circle cx="106" cy="44" r="5.5" fill="#3a1806"/><circle class="pu-sa-ball" cx="107" cy="36" r="8" fill="#fff" stroke="#c8ddcf" stroke-width="1.5"/></g>
+ <svg x="18" y="2" width="84" height="84" viewBox="0 0 36 36">${SANTA_HEAD}</svg>
+</svg>`;
+const SPLAT=`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="puSg" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#f4f8f6"/><stop offset="1" stop-color="#dfe9e4"/></radialGradient></defs>
+ <path fill="url(#puSg)" stroke="rgba(4,69,41,.18)" stroke-width="2" d="M100 22c12 0 14 18 26 20s22-12 30-2-6 22 2 32 24 4 24 18-18 14-20 26 12 22 2 30-22-4-30 4-4 28-18 30-16-16-28-16-18 18-30 10 2-24-8-32-28 2-30-12 16-16 14-28-18-14-10-26 24-2 30-12-8-26 4-32 18 8 28 2 6-28 14-28z"/>
+ <circle cx="40" cy="40" r="9" fill="#fff"/><circle cx="168" cy="52" r="7" fill="#fff"/><circle cx="30" cy="150" r="8" fill="#fff"/><circle cx="170" cy="160" r="10" fill="#fff"/><circle cx="100" cy="186" r="6" fill="#fff"/></svg>`;
+const santaOn=()=>LS.get('pu-santa',true);
+let santaBusy=false,lastTap=0;
+addEventListener('pointerdown',()=>{lastTap=Date.now()},true);
+function whoosh(t){const c=ac();if(!c)return;const n=Math.floor(c.sampleRate*.45),b=c.createBuffer(1,n,c.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(400,c.currentTime+t);f.frequency.exponentialRampToValueAtTime(2500,c.currentTime+t+.4);g.gain.value=.25;s.connect(f);f.connect(g);g.connect(c.destination);s.start(c.currentTime+t)}
+function splatS(t){const c=ac();if(!c)return;const n=Math.floor(c.sampleRate*.25),b=c.createBuffer(1,n,c.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=1400;g.gain.value=.5;s.connect(f);f.connect(g);g.connect(c.destination);s.start(c.currentTime+t);tone(140,t,.18,.12,'sine')}
+function santa(){if(santaBusy||!santaOn())return;santaBusy=true;
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const W=innerWidth,H=innerHeight,sz=Math.min(190,Math.max(120,W*.16));
+  const box=document.createElement('div');box.className='pu pu-santa';box.style.width=sz+'px';box.innerHTML=SANTA_SVG+'<div class="pu-sa-say">Hô hô hô! Sai rồi nha 😆</div>';document.body.appendChild(box);
+  const arm=box.querySelector('.pu-sa-arm'),ball=box.querySelector('.pu-sa-ball');
+  box.animate([{transform:'translateY(110%)'},{transform:'translateY(0)'}],{duration:rm?1:320,easing:'cubic-bezier(.3,1.4,.6,1)',fill:'forwards'});
+  arm.animate([{transform:'rotate(0)'},{transform:'rotate(35deg)',offset:.55},{transform:'rotate(-70deg)'}],{duration:rm?1:520,delay:320,easing:'ease-in',fill:'forwards'});
+  setTimeout(()=>{ball.style.opacity=0;const r=box.getBoundingClientRect(),sx=r.left+r.width*.85,sy=r.top+r.height*.2;
+    const n=W<600?2:3;whoosh(0);
+    for(let i=0;i<n;i++){const tx=W*(.22+Math.random()*.56),ty=H*(.18+Math.random()*.5),d=420+i*110,big=Math.min(W,H)*(.3+Math.random()*.14);
+      const sb=document.createElement('div');sb.className='pu pu-sb';document.body.appendChild(sb);
+      const peak=Math.min(sy,ty)-H*.22;
+      sb.animate([{transform:`translate(${sx}px,${sy}px) scale(.6)`},{transform:`translate(${(sx+tx)/2}px,${peak}px) scale(1.3)`,offset:.5},{transform:`translate(${tx}px,${ty}px) scale(1.8)`}],{duration:rm?1:d,delay:i*120,easing:'linear',fill:'forwards'});
+      setTimeout(()=>{sb.remove();splatS(0);const sp=document.createElement('div');sp.className='pu pu-splat';sp.style.cssText=`left:${tx-big/2}px;top:${ty-big/2}px;width:${big}px;height:${big}px;transform:rotate(${Math.random()*360}deg)`;sp.innerHTML=SPLAT;document.body.appendChild(sp);
+        sp.animate([{transform:sp.style.transform+' scale(.2)',opacity:.4},{transform:sp.style.transform+' scale(1.08)',opacity:1,offset:.25},{transform:sp.style.transform+' scale(1)',opacity:1}],{duration:260,fill:'forwards'});
+        setTimeout(()=>{sp.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'0 40px'}],{duration:700,fill:'forwards'}).onfinish=()=>sp.remove()},1500)},(rm?1:d)+i*120)}
+    box.querySelector('.pu-sa-say').classList.add('on');
+  },rm?10:760);
+  setTimeout(()=>{box.animate([{transform:'translateY(0)'},{transform:'translateY(115%)'}],{duration:rm?1:380,easing:'ease-in',fill:'forwards'}).onfinish=()=>{box.remove();santaBusy=false}},2500)}
+P.santa=santa;
+/* bài tự có âm thanh riêng: ô vừa bấm bị gắn class "sai" → cũng ném tuyết */
+const WRONG=/(^|[\s_-])(wrong|incorrect|bad|sai)($|[\s_-])/i;
+new MutationObserver(ms=>{if(Date.now()-lastTap>900)return;for(const m of ms){const el=m.target,o=m.oldValue||'',c=typeof el.className==='string'?el.className:'';
+  if(!el.closest||el.closest('.pu'))continue;const added=c.split(/\s+/).filter(k=>k&&!o.split(/\s+/).includes(k));if(added.some(k=>WRONG.test(k))){santa();return}}})
+  .observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
 async function boot(){
   if(!window.PU_CONFIG)await loadScript(ROOT+'config.js');
   if(!window.PU_LESSONS)await loadScript(ROOT+'lessons.js');
