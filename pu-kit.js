@@ -73,7 +73,7 @@ function jingle(t,d){const c=ac();if(!c)return;const n=Math.floor(c.sampleRate*.
 const muLabel=()=>window.PUM&&PUM.on()?'🎵 Nhạc: bật':'🔇 Nhạc: tắt';
 const muSync=()=>document.querySelectorAll('.pu-mu').forEach(b=>{b.textContent=muLabel();b.setAttribute('aria-pressed',!!(window.PUM&&PUM.on()))});
 function loadMusic(){return new Promise(r=>{if(window.PUM)return r();const x=document.createElement('script');x.src=ROOT+'pu-music.js';x.onload=()=>r();x.onerror=()=>r();document.head.appendChild(x)})}
-function musicP(){if(!window.PUM)return;const p=openPanel(`<h3>🎶 Nhạc nền</h3>${PUM.panelHTML()}`);PUM.bindPanel(p)}
+function musicP(){if(!window.PUM)return;const p=openPanel(`<button class="pu-px" data-x="close" aria-label="Đóng">✕</button><h3>🎶 Nhạc nền</h3>${PUM.panelHTML()}<div class="pu-row"><button class="pu-btn main" data-x="close">Xong · Đóng</button></div>`);PUM.bindPanel(p);p.addEventListener('click',e=>{if(e.target.closest('[data-x="close"]'))closePanel()})}
 const SFX={
  tap(){bell(1568,0,.3,.1)},
  pick(){[784,988,1175,1568].forEach((f,i)=>bell(f,i*.08,.5,.13));jingle(0,.5)},
@@ -100,6 +100,9 @@ const P=window.PU={music:v=>window.PUM&&(v===undefined?PUM.toggle():PUM.set(!!v)
 
 /* ---------- giao diện ---------- */
 const CSS=`
+.pu-px{position:sticky;top:0;float:right;width:40px;height:40px;margin:-6px -6px 0 8px;border:2.5px solid #3a1806;border-radius:50%;background:#fff;font-weight:900;font-size:18px;cursor:pointer;z-index:2}
+.pu-px:hover{background:#8f0500;color:#fff}
+
 .pu-fab{position:fixed;left:0;top:0;z-index:2147483200;transform-origin:0 0;min-height:52px;padding:10px 22px;border:3px solid #3a1806;border-radius:999px;background:#8f0500;color:#ffecc5;font:900 18px/1 "Be Vietnam Pro",system-ui,sans-serif;box-shadow:3px 3px 0 #3a1806;cursor:pointer;white-space:nowrap;touch-action:manipulation}
 .pu-fab:active{translate:2px 2px;box-shadow:1px 1px 0 #3a1806}
 
@@ -253,6 +256,7 @@ function gate(){return new Promise(done=>{
 
 /* ---------- thanh công cụ ---------- */
 let panel=null;const closePanel=()=>{if(panel){(panel.parentNode||panel).remove();panel=null}};
+document.addEventListener('pointerdown',e=>{if(!panel)return;const t=e.target;if(panel.contains(t)||(t.closest&&t.closest('.pu-dock,.pu-fab')))return;closePanel()},true);
 function openPanel(h){closePanel();panel=el(`<div class="pu-panel">${h}</div>`).firstElementChild;return panel}
 function dock(){
   const b=[`<button class="pu-tg" data-a="min" title="Thu gọn">≡</button>`,`<button class="pu-me" data-a="me">${esc(P.mode==='group'?'Lớp đông · '+P.roster.length+' HS':P.name)}</button>`];
@@ -353,11 +357,18 @@ function board(){closePanel();const BK='pu-board-'+LID;const saved=LS.get(BK,{im
  const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);const img=cv.width?cv.toDataURL():saved.img;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);if(img){const i=new Image();i.onload=()=>cx.drawImage(i,0,0,r.width,r.height);i.src=img}};
  setTimeout(fit,0);
  const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
- cv.onpointerdown=e=>{drawing=true;cv.setPointerCapture(e.pointerId);hist.push(cv.toDataURL());if(hist.length>30)hist.shift();last=pos(e)};
- cv.onpointermove=e=>{if(!drawing)return;const p=pos(e);cx.lineCap='round';cx.lineJoin='round';
+ let penSeen=false,act=null,actType='';
+ const palm=e=>e.pointerType==='touch'&&(penSeen||(e.width||0)>40||(e.height||0)>40);
+ cv.onpointerdown=e=>{if(e.pointerType==='pen')penSeen=true;
+   if(palm(e))return;
+   if(act!==null&&act!==e.pointerId){ /* bút chạm khi tay đang vẽ dở → bỏ nét của tay, chuyển sang bút */
+     if(e.pointerType==='pen'&&actType==='touch'&&hist.length){const i=new Image(),snap=hist[hist.length-1];i.onload=()=>{cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(i,0,0);cx.restore()};i.src=snap;hist.pop()}
+     else return}
+   act=e.pointerId;actType=e.pointerType;drawing=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}hist.push(cv.toDataURL());if(hist.length>30)hist.shift();last=pos(e)};
+ cv.onpointermove=e=>{if(!drawing||e.pointerId!==act)return;const p=pos(e);cx.lineCap='round';cx.lineJoin='round';
    cx.globalCompositeOperation=tool==='er'?'destination-out':'source-over';cx.globalAlpha=tool==='hl'?.35:1;cx.strokeStyle=col;cx.lineWidth=tool==='hl'?size*3:tool==='er'?size*4:size;
    cx.beginPath();cx.moveTo(last[0],last[1]);cx.lineTo(p[0],p[1]);cx.stroke();last=p};
- cv.onpointerup=()=>{drawing=false};
+ cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId===act){drawing=false;act=null}};
  const save=()=>LS.set(BK,{img:cv.toDataURL(),notes:ta.value,white:w.classList.contains('white')});
  ta.oninput=save;
  w.querySelector('.pu-bbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;
@@ -467,11 +478,19 @@ new MutationObserver(ms=>{if(Date.now()-lastTap>900)return;for(const m of ms){co
    Hiện khi bảng ghi chú của pu-kit (.pu-board) hoặc bảng riêng của bài (#nb) đang mở. Phím Esc cũng đóng. */
 const BOARDS=[['.pu-board','[data-x="close"]'],['#nb','[data-nact="close"]'],['#noteBoard','[data-act="close"],.close']];
 function openBoardClose(){for(const [w,c] of BOARDS){const el=document.querySelector(w);if(!el||!el.getClientRects().length)continue;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)continue;const btn=el.querySelector(c);if(btn)return btn}return null}
+const FOLLOW=[['.pu-board .pu-bbar','top'],['#nb .nbt','top'],['.pu-dock','bl'],['.pu-panel','bl2']];
+function follow(){const vv=window.visualViewport;const s=vv?vv.scale:1,z=s>1.03;
+  for(const [sel,at] of FOLLOW)document.querySelectorAll(sel).forEach(el=>{const st=el.style;
+    if(!z){if(el.dataset.fol){['position','left','top','right','bottom','transform','width','transformOrigin','maxWidth','zIndex'].forEach(k=>st[k]='');delete el.dataset.fol}return}
+    el.dataset.fol=1;const ox=vv.offsetLeft,oy=vv.offsetTop,w=vv.width,h=vv.height;
+    st.position='fixed';st.left='0';st.top='0';st.right='auto';st.bottom='auto';st.transformOrigin='0 0';
+    if(at==='top'){st.width=(w*s)+'px';st.zIndex='2147483100';st.transform=`translate(${ox}px,${oy}px) scale(${1/s})`}
+    else{st.maxWidth=Math.max(200,w*s-24)+'px';const eh=el.offsetHeight,dk=document.querySelector('.pu-dock'),off=at==='bl2'?((dk?dk.offsetHeight:42)+24):12;st.transform=`translate(${ox+12/s}px,${oy+h-(eh+off)/s}px) scale(${1/s})`}})}
 function boardFab(){
   const b=document.createElement('button');b.className='pu pu-fab';b.type='button';b.innerHTML='✕ Đóng bảng ghi chú';b.style.display='none';document.body.appendChild(b);
   const place=()=>{const vv=window.visualViewport;const s=vv?vv.scale:1,ox=vv?vv.offsetLeft:0,oy=vv?vv.offsetTop:0,w=vv?vv.width:innerWidth,h=vv?vv.height:innerHeight;
-    const bw=b.offsetWidth||200,bh=b.offsetHeight||52;b.style.transform=`translate(${ox+w/2-bw/(2*s)}px,${oy+h-(bh+18)/s}px) scale(${1/s})`};
-  const sync=()=>{const c=openBoardClose();const show=!!c;if((b.style.display!=='none')!==show)b.style.display=show?'block':'none';if(show)place()};
+    const bw=b.offsetWidth||200,bh=b.offsetHeight||52;const dk=document.querySelector('.pu-dock'),dh=dk?dk.offsetHeight+14:0;b.style.transform=`translate(${ox+w/2-bw/(2*s)}px,${oy+h-(bh+18+dh)/s}px) scale(${1/s})`};
+  const sync=()=>{try{follow()}catch(e){}const c=openBoardClose();const show=!!c;if((b.style.display!=='none')!==show)b.style.display=show?'block':'none';if(show)place()};
   b.addEventListener('click',e=>{e.stopPropagation();const c=openBoardClose();if(c)c.click();setTimeout(sync,50)});
   if(window.visualViewport){visualViewport.addEventListener('resize',sync);visualViewport.addEventListener('scroll',sync)}
   addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);
