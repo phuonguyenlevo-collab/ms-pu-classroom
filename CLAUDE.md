@@ -1,7 +1,7 @@
 # Ms.Uyên (Pu) Classroom
 
 Web ôn tập cho học sinh của cô Phương Uyên (Ms.Pu / Ms.Uyên), giáo viên Tiếng Anh, Maths & Science (dạy bằng tiếng Anh), khối Starters, 6–10.
-Chạy trên GitHub Pages: https://phuonguyenlevo-collab.github.io/ms-pu-classroom/
+Chạy trên GitHub Pages, tên miền riêng https://msuyenclassroom.com (file CNAME, DNS ở P.A Việt Nam: 4 A @ → 185.199.108-111.153, CNAME www → phuonguyenlevo-collab.github.io; link cũ github.io tự chuyển). Đổi tên miền làm mất localStorage cũ (danh sách lớp, PIN, nhạc, bảng ghi chú) — phải nhập lại 1 lần.
 Cô không biết code: trả lời bằng tiếng Việt, xưng "em", gọi "chị"; giải thích từng bước bấm ở đâu; ưu tiên sản phẩm đẹp, trực quan.
 
 ## Cấu trúc

@@ -13,7 +13,7 @@ window.PU_LESSONS=[
 "files": [
 {
 "n": "GS10-U5-1-Vocab1-TracNghiem_DE.pdf",
-"u": "https://phuonguyenlevo-collab.github.io/ms-pu-classroom/bai/ktcKqTT7s5AixNzzhCcyBQ/GS10-U5-1-Vocab1-TracNghiem_DE.pdf"
+"u": "https://msuyenclassroom.com/bai/ktcKqTT7s5AixNzzhCcyBQ/GS10-U5-1-Vocab1-TracNghiem_DE.pdf"
 }
 ]
 },
@@ -30,7 +30,7 @@ window.PU_LESSONS=[
 "files": [
 {
 "n": "GS10-U5-2-Vocab2-DienTu_DE.pdf",
-"u": "https://phuonguyenlevo-collab.github.io/ms-pu-classroom/bai/opyJnTpGKtNZSU1eH6s6w7/GS10-U5-2-Vocab2-DienTu_DE.pdf"
+"u": "https://msuyenclassroom.com/bai/opyJnTpGKtNZSU1eH6s6w7/GS10-U5-2-Vocab2-DienTu_DE.pdf"
 }
 ]
 },
@@ -47,7 +47,7 @@ window.PU_LESSONS=[
 "files": [
 {
 "n": "GS10-U5-3-Grammar1-PresentPerfect_DE.pdf",
-"u": "https://phuonguyenlevo-collab.github.io/ms-pu-classroom/bai/TobGjEsVziBbfcbVqmMKe2/GS10-U5-3-Grammar1-PresentPerfect_DE.pdf"
+"u": "https://msuyenclassroom.com/bai/TobGjEsVziBbfcbVqmMKe2/GS10-U5-3-Grammar1-PresentPerfect_DE.pdf"
 }
 ]
 },
@@ -64,7 +64,7 @@ window.PU_LESSONS=[
 "files": [
 {
 "n": "GS10-U5-4-Grammar2-GerundInfinitive_DE.pdf",
-"u": "https://phuonguyenlevo-collab.github.io/ms-pu-classroom/bai/MCPERBmEzAP58qvUN1mHFZ/GS10-U5-4-Grammar2-GerundInfinitive_DE.pdf"
+"u": "https://msuyenclassroom.com/bai/MCPERBmEzAP58qvUN1mHFZ/GS10-U5-4-Grammar2-GerundInfinitive_DE.pdf"
 }
 ]
 },
