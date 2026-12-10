@@ -235,7 +235,8 @@ G.splice(0,G.length,
  {g:7,c:'#044529',d:'GS7 · EMG'},
  {g:8,c:'#562400',d:'GS8 · Maths · Science'},
  {g:9,c:'#2e6b4c',d:'GS9 · Science 9'},
- {g:10,c:'#9c5a1f',d:'Global Success 10'});
+ {g:10,c:'#9c5a1f',d:'Global Success 10'},
+ {g:100,c:'#6b1f3a',d:'Ngữ pháp chung · dùng cho mọi khối',n:'Grammar'});
 const GL=g=>{const x=G.find(y=>y.g===g);return x&&x.n?x.n:'Khối '+g};
 const SUBS=['Tất cả','English','Maths','Science'];
 const TC={'Kiểm tra':'#f6d3cf','Thi thử':'#f6d3cf','Ôn tập':'#ffecc5','Vocab':'#d6e7dc','Bài giảng':'#fbe2c4','Luyện tập':'#efe0d3','Trò chơi':'#f8d8c6','Thí nghiệm':'#d6e7dc'};
@@ -285,7 +286,7 @@ size();setLvl(lvl);tick();
 
 /* hero extras */
 const renderStats=()=>{const wf=A.filter(a=>!a[7]&&a[10]&&a[10].length),nf=wf.reduce((t,a)=>t+a[10].length,0);
-  $('stats').innerHTML=[[A.length,'bài tập'],[G.length,'khối lớp']].map(([n,l])=>`<span class="stat"><b>${n}</b>${l}</span>`).join('')+`<button class="stat dlst" id="allFiles"><b>📥</b><span>File mềm tải về</span></button>`};
+  $('stats').innerHTML=[[A.length,'bài tập'],[G.filter(x=>x.g!==100).length,'khối lớp']].map(([n,l])=>`<span class="stat"><b>${n}</b>${l}</span>`).join('')+`<button class="stat dlst" id="allFiles"><b>📥</b><span>File mềm tải về</span></button>`};
 renderStats();
 $('stats').addEventListener('click',e=>{if(!e.target.closest('#allFiles'))return;SFX.tap();const wf=A.filter(a=>!a[7]&&a[10]&&a[10].length);
   const m=modal(`<h3>📥 File mềm tải về</h3>${wf.length?G.map(x=>{const l=wf.filter(a=>a[0]===x.g);return l.length?`<p class="fsub" style="margin-top:14px"><b>${esc(GL(x.g))}</b></p>`+l.map(a=>`<div class="fgrp"><b>${esc(a[3])}</b>${a[10].map(f=>`<div class="fitem"><span class="fic">${FICON(f.n)}</span><b>${esc(f.n)}</b><a class="fdl" href="${esc(f.u)}" target="_blank" rel="noopener">Tải về</a></div>`).join('')}</div>`).join(''):''}).join(''):'<p class="fsub">Chưa có file nào. Cô sẽ cập nhật sớm nha!</p>'}<div class="trow"><button class="btn alt" data-close>Đóng</button></div>`);

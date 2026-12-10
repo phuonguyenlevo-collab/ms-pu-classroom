@@ -815,5 +815,22 @@ window.PU_LESSONS=[
 "an": false,
 "tt": 9,
 "path": "bai/10b88f04-1872-445f-a18a-06a1902e2d0e/"
+},
+{
+"id": "TRa2rdhizMRDGwCaFmxpdi",
+"g": 100,
+"mon": "English",
+"loai": "Ôn tập",
+"ten": "Passive Voice",
+"mota": "Câu bị động 5 thì: hiện tại đơn, quá khứ đơn, tương lai đơn, hiện tại tiếp diễn, hiện tại hoàn thành · 36 câu viết lại",
+"an": false,
+"tt": 70,
+"path": "bai/TRa2rdhizMRDGwCaFmxpdi/",
+"files": [
+{
+"n": "Grammar-Passive-Voice_DE.pdf",
+"u": "https://msuyenclassroom.com/bai/TRa2rdhizMRDGwCaFmxpdi/Grammar-Passive-Voice_DE.pdf"
+}
+]
 }
 ];
