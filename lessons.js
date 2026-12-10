@@ -1,6 +1,74 @@
 /* Danh sách bài mặc định. Khi đã nối Google Sheet, tên/phân loại trong Sheet sẽ được ưu tiên. */
 window.PU_LESSONS=[
 {
+"id": "ktcKqTT7s5AixNzzhCcyBQ",
+"g": 10,
+"mon": "English",
+"loai": "Ôn tập",
+"ten": "Unit 5 - Inventions Vocabulary · Trắc nghiệm",
+"mota": "100 câu trắc nghiệm từ vựng Inventions (access, artificial, device, invention…), nghĩa + audio từng phương án, key giải thích",
+"an": false,
+"tt": 58.1,
+"path": "bai/ktcKqTT7s5AixNzzhCcyBQ/",
+"files": [
+{
+"n": "GS10-U5-1-Vocab1-TracNghiem_DE.pdf",
+"u": "https://phuonguyenlevo-collab.github.io/ms-pu-classroom/bai/ktcKqTT7s5AixNzzhCcyBQ/GS10-U5-1-Vocab1-TracNghiem_DE.pdf"
+}
+]
+},
+{
+"id": "opyJnTpGKtNZSU1eH6s6w7",
+"g": 10,
+"mon": "English",
+"loai": "Ôn tập",
+"ten": "Unit 5 - Inventions Vocabulary · Điền từ (word bank)",
+"mota": "75 câu điền từ theo 15 ô từ chủ điểm Inventions, ô từ bấm chọn, audio vocab, key gợi ý ngữ cảnh",
+"an": false,
+"tt": 58.2,
+"path": "bai/opyJnTpGKtNZSU1eH6s6w7/",
+"files": [
+{
+"n": "GS10-U5-2-Vocab2-DienTu_DE.pdf",
+"u": "https://phuonguyenlevo-collab.github.io/ms-pu-classroom/bai/opyJnTpGKtNZSU1eH6s6w7/GS10-U5-2-Vocab2-DienTu_DE.pdf"
+}
+]
+},
+{
+"id": "TobGjEsVziBbfcbVqmMKe2",
+"g": 10,
+"mon": "English",
+"loai": "Ôn tập",
+"ten": "Unit 5 - Present Perfect · since/for, last, the first time",
+"mota": "100 câu viết lại câu thì hiện tại hoàn thành: since/for, last…ago, It is…since, first time/never, When/How long, bị động",
+"an": false,
+"tt": 58.3,
+"path": "bai/TobGjEsVziBbfcbVqmMKe2/",
+"files": [
+{
+"n": "GS10-U5-3-Grammar1-PresentPerfect_DE.pdf",
+"u": "https://phuonguyenlevo-collab.github.io/ms-pu-classroom/bai/TobGjEsVziBbfcbVqmMKe2/GS10-U5-3-Grammar1-PresentPerfect_DE.pdf"
+}
+]
+},
+{
+"id": "MCPERBmEzAP58qvUN1mHFZ",
+"g": 10,
+"mon": "English",
+"loai": "Ôn tập",
+"ten": "Unit 5 - Gerunds & Infinitives · to V / V-ing / V",
+"mota": "50 câu chia động từ: to V, V-ing, V nguyên mẫu (enjoy, avoid, decide, make/let, look forward to…)",
+"an": false,
+"tt": 58.4,
+"path": "bai/MCPERBmEzAP58qvUN1mHFZ/",
+"files": [
+{
+"n": "GS10-U5-4-Grammar2-GerundInfinitive_DE.pdf",
+"u": "https://phuonguyenlevo-collab.github.io/ms-pu-classroom/bai/MCPERBmEzAP58qvUN1mHFZ/GS10-U5-4-Grammar2-GerundInfinitive_DE.pdf"
+}
+]
+},
+{
 "id": "ErS1ZU2zAxdemEtmuzp4DU",
 "g": 0,
 "mon": "English",
