@@ -832,5 +832,22 @@ window.PU_LESSONS=[
 "u": "https://msuyenclassroom.com/bai/TRa2rdhizMRDGwCaFmxpdi/Grammar-Passive-Voice_DE.pdf"
 }
 ]
+},
+{
+"id": "79RcdqGEHXhkptVQv2xSvz",
+"g": 100,
+"mon": "English",
+"loai": "Ôn tập",
+"ten": "Reported Speech",
+"mota": "Câu tường thuật 8 level: lùi thì, câu kể, Yes/No, Wh-, mệnh lệnh, reporting verbs nâng cao, trường hợp đặc biệt + 2 bài test tổng hợp · 145 câu",
+"an": false,
+"tt": 71,
+"path": "bai/79RcdqGEHXhkptVQv2xSvz/",
+"files": [
+{
+"n": "Grammar-Reported-Speech_DE.pdf",
+"u": "https://msuyenclassroom.com/bai/79RcdqGEHXhkptVQv2xSvz/Grammar-Reported-Speech_DE.pdf"
+}
+]
 }
 ];
