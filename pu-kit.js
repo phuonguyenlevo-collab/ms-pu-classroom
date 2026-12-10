@@ -100,6 +100,9 @@ const P=window.PU={music:v=>window.PUM&&(v===undefined?PUM.toggle():PUM.set(!!v)
 
 /* ---------- giao diện ---------- */
 const CSS=`
+.pu-fab{position:fixed;left:0;top:0;z-index:2147483200;transform-origin:0 0;min-height:52px;padding:10px 22px;border:3px solid #3a1806;border-radius:999px;background:#8f0500;color:#ffecc5;font:900 18px/1 "Be Vietnam Pro",system-ui,sans-serif;box-shadow:3px 3px 0 #3a1806;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.pu-fab:active{translate:2px 2px;box-shadow:1px 1px 0 #3a1806}
+
 .pu-santa{position:fixed;right:2vw;bottom:0;z-index:2147483300;pointer-events:none;transform:translateY(110%)}
 .pu-santa>svg{display:block;width:100%;height:auto;overflow:visible}
 .pu-sa-say{position:absolute;right:70%;top:4%;white-space:nowrap;background:#fffbe9;color:#562400;border:3px solid #562400;border-radius:18px 18px 4px 18px;padding:6px 14px;font:900 italic 18px/1.2 "Be Vietnam Pro",system-ui;box-shadow:3px 3px 0 #562400;opacity:0;transform:scale(.5);transform-origin:right bottom;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.6,1)}
@@ -459,6 +462,22 @@ const WRONG=/(^|[\s_-])(wrong|incorrect|bad|sai)($|[\s_-])/i;
 new MutationObserver(ms=>{if(Date.now()-lastTap>900)return;for(const m of ms){const el=m.target,o=m.oldValue||'',c=typeof el.className==='string'?el.className:'';
   if(!el.closest||el.closest('.pu'))continue;const added=c.split(/\s+/).filter(k=>k&&!o.split(/\s+/).includes(k));if(added.some(k=>WRONG.test(k))){santa();return}}})
   .observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+
+/* ---------- NÚT ĐÓNG BẢNG GHI CHÚ luôn nằm trong màn hình (kể cả khi zoom trên iPad) ----------
+   Hiện khi bảng ghi chú của pu-kit (.pu-board) hoặc bảng riêng của bài (#nb) đang mở. Phím Esc cũng đóng. */
+const BOARDS=[['.pu-board','[data-x="close"]'],['#nb','[data-nact="close"]'],['#noteBoard','[data-act="close"],.close']];
+function openBoardClose(){for(const [w,c] of BOARDS){const el=document.querySelector(w);if(!el||!el.getClientRects().length)continue;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)continue;const btn=el.querySelector(c);if(btn)return btn}return null}
+function boardFab(){
+  const b=document.createElement('button');b.className='pu pu-fab';b.type='button';b.innerHTML='✕ Đóng bảng ghi chú';b.style.display='none';document.body.appendChild(b);
+  const place=()=>{const vv=window.visualViewport;const s=vv?vv.scale:1,ox=vv?vv.offsetLeft:0,oy=vv?vv.offsetTop:0,w=vv?vv.width:innerWidth,h=vv?vv.height:innerHeight;
+    const bw=b.offsetWidth||200,bh=b.offsetHeight||52;b.style.transform=`translate(${ox+w/2-bw/(2*s)}px,${oy+h-(bh+18)/s}px) scale(${1/s})`};
+  const sync=()=>{const c=openBoardClose();const show=!!c;if((b.style.display!=='none')!==show)b.style.display=show?'block':'none';if(show)place()};
+  b.addEventListener('click',e=>{e.stopPropagation();const c=openBoardClose();if(c)c.click();setTimeout(sync,50)});
+  if(window.visualViewport){visualViewport.addEventListener('resize',sync);visualViewport.addEventListener('scroll',sync)}
+  addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);
+  addEventListener('keydown',e=>{if(e.key==='Escape'){const c=document.querySelector('.pu-board [data-x="close"]');if(c){c.click();setTimeout(sync,50)}}});
+  new MutationObserver(()=>sync()).observe(document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['class','style']});
+  setInterval(sync,600);sync()}
 async function boot(){
   if(!window.PU_CONFIG)await loadScript(ROOT+'config.js');
   if(!window.PU_LESSONS)await loadScript(ROOT+'lessons.js');
@@ -468,7 +487,7 @@ async function boot(){
   try{nameSwap()}catch(e){}
   try{document.dispatchEvent(new CustomEvent('pu:ready',{detail:{mode:P.mode,name:P.name,roster:P.roster.slice()}}))}catch(e){}
   for(const s of LOAD)await loadScript(new URL(s,location.href).href);
-  dock();freshFiles();
+  dock();freshFiles();try{boardFab()}catch(e){}
   await loadMusic();if(window.PUM){PUM.onChange(muSync);muSync();PUM.start()}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
