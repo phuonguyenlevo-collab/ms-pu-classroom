@@ -185,6 +185,8 @@ select.ti[data-f=kieu]{min-width:128px}
 .fup{cursor:pointer;background:var(--red)}
 .flink{margin:6px 0;border:2px dashed #cfd8c4;border-radius:12px;padding:8px 12px}.flink summary{cursor:pointer;font-weight:800}.flink .ti{margin-top:8px}.flink .btn{margin-top:8px;min-height:44px}
 .fbtn{min-height:40px;padding:4px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}.fbtn.has{background:var(--lime)}
+.xbtn{margin-left:8px;min-height:34px;padding:3px 10px;border:2px solid #8f0500;border-radius:999px;background:#fff;color:#8f0500;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}.xbtn:hover{background:#8f0500;color:#fff}
+.trl{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #0003}.trl b{flex:1}.trl small{opacity:.7}
 .dlb{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:5px 12px;border:2.5px solid var(--ink);border-radius:999px;background:#fff1c2;font-weight:900;font-size:13.5px;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
 .dlb small{background:var(--ink);color:#fff;border-radius:999px;padding:0 7px;font-size:12px}
 .dlb:hover{background:var(--lime)}
@@ -217,9 +219,10 @@ LESSONS=addNew(LESSONS);
 const DEF_PATH={};(window.PU_LESSONS||[]).forEach(l=>DEF_PATH[l.id]=l.path);
 const DEF_KIEU={'Kiểm tra':'Ôn tập','Thi thử':'Ôn tập','Ôn tập':'Ôn tập','Luyện tập':'Ôn tập','Bài giảng':'Dạy học','Vocab':'Dạy học','Trò chơi':'Dạy học','Thí nghiệm':'Dạy học'};
 const kieuOf=l=>l.kieu==='Ôn tập'||l.kieu==='Dạy học'?l.kieu:(DEF_KIEU[l.loai]||'Dạy học');
+const XOA='Thùng rác',isDel=l=>l.kieu===XOA;
 const toA=l=>[l.g,l.mon,l.loai,l.ten,l.mota,l.id,l.path||DEF_PATH[l.id]||('bai/'+l.id+'.html'),!!l.an,l.tt||0,kieuOf(l),Array.isArray(l.files)?l.files:[]];
 const A=[];
-function rebuild(){A.length=0;LESSONS.slice().sort((x,y)=>(x.tt||0)-(y.tt||0)).forEach(l=>{if(!l.an||TEACH)A.push(toA(l))})}
+function rebuild(){A.length=0;LESSONS.slice().sort((x,y)=>(x.tt||0)-(y.tt||0)).forEach(l=>{if(isDel(l))return;if(!l.an||TEACH)A.push(toA(l))})}
 let TEACH=false,PIN=LSx.get('pu-pin','');
 rebuild();
 async function pullSheet(){if(!CFG.scriptUrl)return;try{const r=await fetch(CFG.scriptUrl+'?action=lessons');const j=await r.json();
@@ -345,17 +348,17 @@ $('tBtn').addEventListener('click',()=>{if(TEACH){TEACH=false;$('tBtn').setAttri
 
 const opt=(arr,v,add)=>{const all=[...new Set(arr.concat(LESSONS.map(l=>add==='mon'?l.mon:add==='loai'?l.loai:null).filter(Boolean)).concat(v?[v]:[]))];return all.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')+(add?`<option>${ADD}</option>`:'')};
 function teachBar(){return `<div class="tbar"><b>Chế độ giáo viên</b><button class="chip" aria-pressed="${TVIEW==='edit'}" data-tv="edit">Sửa tên & phân loại</button><button class="chip" aria-pressed="${TVIEW==='res'}" data-tv="res">Kết quả học sinh</button><span style="flex:1"></span><span class="tmsg">${CFG.scriptUrl?'Đã nối Google Sheet':'Chưa nối Google Sheet · lưu trên máy này'}</span></div>`}
-function renderEdit(list){return teachBar()+`<p class="thelp">Sửa trực tiếp trong ô. <b>Sắp xếp:</b> kéo biểu tượng ⠿ hoặc bấm ▲▼ để đổi chỗ bài. <b>Ôn tập / Dạy học</b> quyết định bài nằm ở mục nào trên trang chủ. Môn và Loại chọn "＋ Thêm mới…" để tự đặt tên mới. Đổi khối để chuyển bài sang khối khác. Tick "Ẩn" để học sinh không thấy bài. Xong bấm <b>Lưu thay đổi</b>.</p>
+function renderEdit(list){return teachBar()+`<p class="thelp">Sửa trực tiếp trong ô. <b>Sắp xếp:</b> kéo biểu tượng ⠿ hoặc bấm ▲▼ để đổi chỗ bài. <b>Ôn tập / Dạy học</b> quyết định bài nằm ở mục nào trên trang chủ. Môn và Loại chọn "＋ Thêm mới…" để tự đặt tên mới. Đổi khối để chuyển bài sang khối khác. Tick "Ẩn" để học sinh không thấy bài; bài đã ẩn sẽ có nút <b>🗑 Xoá</b> (bài xoá nằm trong <b>Thùng rác</b>, khôi phục lại được). Xong bấm <b>Lưu thay đổi</b>.</p>
  <div class="scroll"><table class="tt"><thead><tr><th></th><th>Thứ tự</th><th>Tên bài</th><th>Mô tả</th><th>Khối</th><th>Ôn tập / Dạy học</th><th>Môn</th><th>Loại</th><th>Tài liệu</th><th>Ẩn</th><th></th></tr></thead><tbody>${list.map(a=>{const id=a[5];return `<tr data-id="${esc(id)}" draggable="true">
  <td class="h" title="Kéo để đổi chỗ">⠿</td><td><div class="mv"><button data-mv="-1" title="Lên trên">▲</button><button data-mv="1" title="Xuống dưới">▼</button></div></td><td><input class="ti" data-f="ten" value="${esc(a[3])}"></td><td><input class="ti" data-f="mota" value="${esc(a[4])}"></td>
  <td><select class="ti" data-f="g">${G.map(x=>`<option value="${x.g}"${x.g===a[0]?' selected':''}>${x.n||x.g}</option>`).join('')}</select></td>
  <td><select class="ti" data-f="kieu"><option value="Ôn tập"${a[9]==='Ôn tập'?' selected':''}>📝 Ôn tập</option><option value="Dạy học"${a[9]==='Dạy học'?' selected':''}>📖 Dạy học</option></select></td>
  <td><select class="ti" data-f="mon">${opt(MONS,a[1],'mon')}</select></td><td><select class="ti" data-f="loai">${opt(LOAIS,a[2],'loai')}</select></td>
- <td><button class="fbtn${a[10].length?' has':''}" data-files="${esc(id)}" title="Tải file mềm lên cho học sinh tải về">📎 ${a[10].length?a[10].length+' file':'Thêm file'}</button></td><td><input type="checkbox" data-f="an"${a[7]?' checked':''}></td><td><a class="tl" href="${esc(a[6])}" target="_blank">Mở</a></td></tr>`}).join('')}</tbody></table></div>
- <div class="trow tsave"><button class="btn" id="tSave">Lưu thay đổi</button><button class="btn alt" id="tReset">Khôi phục mặc định</button><span class="tmsg" id="tSaved"></span></div>`}
+ <td><button class="fbtn${a[10].length?' has':''}" data-files="${esc(id)}" title="Tải file mềm lên cho học sinh tải về">📎 ${a[10].length?a[10].length+' file':'Thêm file'}</button></td><td><input type="checkbox" data-f="an"${a[7]?' checked':''}></td><td><a class="tl" href="${esc(a[6])}" target="_blank">Mở</a>${a[7]?`<button class="xbtn" data-xoa="${esc(id)}" title="Xoá bài này (bỏ vào Thùng rác, khôi phục được)">🗑 Xoá</button>`:''}</td></tr>`}).join('')}</tbody></table></div>
+ <div class="trow tsave"><button class="btn" id="tSave">Lưu thay đổi</button><button class="btn alt" id="tReset">Khôi phục mặc định</button><button class="btn alt" id="tTrash">🗑 Thùng rác (${LESSONS.filter(isDel).length})</button><span class="tmsg" id="tSaved"></span></div>`}
 async function saveSheet(){LSx.set('pu-lessons-cache',LESSONS);rebuild();
   if(!CFG.scriptUrl)return 'Đã lưu trên máy này';
-  try{const r=await fetch(CFG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'saveLessons',pin:PIN,lessons:LESSONS.map(l=>Object.assign({},l,{path:l.path||DEF_PATH[l.id],kieu:kieuOf(l),files:Array.isArray(l.files)?l.files:[]}))})});const j=await r.json();
+  try{const r=await fetch(CFG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'saveLessons',pin:PIN,lessons:LESSONS.map(l=>Object.assign({},l,{path:l.path||DEF_PATH[l.id],kieu:isDel(l)?XOA:kieuOf(l),files:Array.isArray(l.files)?l.files:[]}))})});const j=await r.json();
     if(!j.ok)return 'Lỗi: '+(j.error||'');
     if(j.v>=3)return 'Đã lưu lên Google Sheet, học sinh tải lại trang là thấy';
     return 'Đã lưu tên, môn, loại, thứ tự. Riêng phần Tài liệu và cột Ôn tập/Dạy học cần cập nhật Apps Script (Code.gs) mới lưu được'}catch(e){return 'Không lưu được, kiểm tra mạng'}}
@@ -386,13 +389,24 @@ function filesP(id){const l=LESSONS.find(x=>x.id===id);if(!l)return;if(!Array.is
          if(j.ok){l.files.push({n:j.n||f.name,u:j.u,xem:j.xem,id:j.id});ok++}else err=j.error==='Không hiểu yêu cầu'?'Chị cần cập nhật Apps Script (Code.gs mới) thì mới tải file lên được.':('Lỗi: '+(j.error||''))}catch(x){err='Tải '+f.name+' không được, chị kiểm tra mạng rồi thử lại.'}}
      if(ok){dirty();draw('Đang lưu…');const s=await saveSheet();draw((err?err+' ':'')+'Đã thêm '+ok+' file. '+s);render();SFX.star()}else draw(err)};
   };draw()}
+function delLesson(id){const l=LESSONS.find(x=>x.id===id);if(!l)return;
+  const m=modal(`<h3>🗑 Xoá bài này?</h3><p class="fsub"><b>${esc(l.ten||'')}</b></p><p>Bài sẽ biến mất khỏi trang chủ và khỏi bảng này, chuyển vào <b>Thùng rác</b>. Lỡ xoá nhầm thì chị bấm nút <b>🗑 Thùng rác</b> ở cuối bảng để khôi phục.</p><div class="trow"><span class="tmsg" id="xMsg"></span><span style="flex:1"></span><button class="btn alt" data-close>Thôi, giữ lại</button><button class="btn" id="xGo">Xoá</button></div>`);
+  m.querySelector('[data-close]').onclick=()=>m.remove();
+  m.querySelector('#xGo').onclick=async()=>{l.kieu0=kieuOf(l);l.kieu=XOA;l.an=true;dirty();m.querySelector('#xMsg').textContent='Đang lưu…';const s=await saveSheet();m.remove();render();if($('tSaved'))$('tSaved').textContent='Đã chuyển vào Thùng rác. '+s;SFX.tap()}}
+function trashP(){const m=modal('');m.querySelector('.tmc').classList.add('wide');
+  const draw=msg=>{const L=LESSONS.filter(isDel);m.querySelector('.tmc').innerHTML=`<h3>🗑 Thùng rác</h3><p class="fsub">Bài đã xoá. Bấm <b>Khôi phục</b> để đưa bài về lại bảng (bài vẫn ở trạng thái Ẩn, chị bỏ tick Ẩn khi muốn học sinh thấy).</p>
+   <div class="flist">${L.map(l=>`<div class="trl"><b>${esc(l.ten||l.id)}</b><small>${esc((G.find(x=>x.g===l.g)||{}).n||('Lớp '+l.g))} · ${esc(l.mon||'')}</small><button class="btn alt" data-back="${esc(l.id)}">↩ Khôi phục</button></div>`).join('')||'<p class="fsub">Thùng rác trống.</p>'}</div>
+   <div class="trow"><span class="tmsg" id="rMsg"></span><span style="flex:1"></span><button class="btn alt" data-close>Đóng</button></div>`;
+   m.querySelector('#rMsg').textContent=msg||'';m.querySelector('[data-close]').onclick=()=>m.remove();
+   m.querySelectorAll('[data-back]').forEach(b=>b.onclick=async()=>{const l=LESSONS.find(x=>x.id===b.dataset.back);if(!l)return;l.kieu=l.kieu0==='Ôn tập'||l.kieu0==='Dạy học'?l.kieu0:(DEF_KIEU[l.loai]||'Dạy học');delete l.kieu0;l.an=true;dirty();draw('Đang lưu…');const s=await saveSheet();render();draw('Đã khôi phục. '+s);SFX.star()})};
+  draw()}
 const confirmDel=f=>window.confirm('Gỡ "'+(f&&f.n||'file')+'" khỏi bài này? (File vẫn còn trong Google Drive của chị)');
 function dirty(){LSx.set('pu-lessons-cache',LESSONS);const t=$('tSaved');if(t)t.textContent='Chưa lưu lên Sheet — nhớ bấm Lưu thay đổi'}
 function bindEdit(){
   $('grid').querySelectorAll('tr[data-id]').forEach(tr=>tr.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;const l=LESSONS.find(x=>x.id===tr.dataset.id);if(!l)return;
     let v=e.target.type==='checkbox'?e.target.checked:e.target.value;if(f==='g'||f==='tt')v=+v;
     if(v===ADD){const n=(prompt(f==='mon'?'Tên môn mới (ví dụ: Phonics, IELTS…):':'Tên loại bài mới (ví dụ: Speaking, Phiếu in…):')||'').trim();if(!n){e.target.value=l[f];return}v=n;if(f==='mon'&&!MONS.includes(n))MONS.push(n);if(f==='loai'&&!LOAIS.includes(n))LOAIS.push(n)}
-    if(f==='loai'&&!l.kieu)l.kieu=kieuOf(l);l[f]=v;dirty();if(f==='g'||v===ADD||f==='mon'||f==='loai'){rebuild();render()}}));
+    if(f==='loai'&&!l.kieu)l.kieu=kieuOf(l);l[f]=v;dirty();if(f==='an'){const td=tr.querySelector('a.tl').parentNode,x=td.querySelector('[data-xoa]');if(v&&!x){td.insertAdjacentHTML('beforeend',`<button class="xbtn" data-xoa="${esc(l.id)}" title="Xoá bài này (bỏ vào Thùng rác, khôi phục được)">🗑 Xoá</button>`);td.lastChild.onclick=()=>{SFX.tap();delLesson(l.id)}}else if(!v&&x)x.remove()}if(f==='g'||v===ADD||f==='mon'||f==='loai'){rebuild();render()}}));
   const rows=()=>[...$('grid').querySelectorAll('tr[data-id]')].map(t=>t.dataset.id);
   const reorder=ids=>{const base=Math.min(...ids.map(id=>(LESSONS.find(x=>x.id===id)||{}).tt||0));ids.forEach((id,i)=>{const l=LESSONS.find(x=>x.id===id);if(l)l.tt=base+i});dirty();rebuild();render()};
   $('grid').querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const id=b.closest('tr').dataset.id,ids=rows(),i=ids.indexOf(id),j=i+(+b.dataset.mv);if(j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];reorder(ids);SFX.tap();
@@ -404,6 +418,8 @@ function bindEdit(){
     tr.addEventListener('drop',e=>{e.preventDefault();if(!dragId||dragId===tr.dataset.id){dragId=null;return}const ids=rows().filter(x=>x!==dragId);ids.splice(ids.indexOf(tr.dataset.id),0,dragId);dragId=null;reorder(ids);SFX.tap()})});
   $('tSave').onclick=async()=>{const s=$('tSaved');s.textContent='Đang lưu…';const msg=await saveSheet();render();if($('tSaved'))$('tSaved').textContent=msg;SFX.star()};
   $('grid').querySelectorAll('[data-files]').forEach(b=>b.onclick=()=>{SFX.tap();filesP(b.dataset.files)});
+  $('grid').querySelectorAll('[data-xoa]').forEach(b=>b.onclick=()=>{SFX.tap();delLesson(b.dataset.xoa)});
+  $('tTrash').onclick=()=>{SFX.tap();trashP()};
   $('tReset').onclick=()=>{LESSONS=(window.PU_LESSONS||[]).map(l=>Object.assign({},l));LSx.set('pu-lessons-cache',null);rebuild();render();$('tSaved').textContent='Đã về mặc định, bấm Lưu để cập nhật Sheet'};
 }
 async function loadRes(){if(!CFG.scriptUrl){RES=LSx.get('pu-queue',[]);return}
