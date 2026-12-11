@@ -80,6 +80,17 @@ window.PU_LESSONS=[
 "path": "bai/ErS1ZU2zAxdemEtmuzp4DU/index.html"
 },
 {
+"id": "PW2XeyM2eDRzWN1AdM7ZMB",
+"g": 2,
+"mon": "English",
+"loai": "Vocab",
+"ten": "Flyers Picture Book · Speaking",
+"mota": "8 tranh theo Flyers Word List Picture Book: bấm vào tranh học từ + câu tả nhân vật, toàn cảnh thời tiết, speaking hỏi đáp chấm AI, typing flashcard, chép sai ×15",
+"an": false,
+"tt": 2.1,
+"path": "bai/PW2XeyM2eDRzWN1AdM7ZMB/"
+},
+{
 "id": "aqGT8xj8Ex6bg5ifDD996m",
 "g": 0,
 "mon": "English",
