@@ -455,6 +455,17 @@ window.PU_LESSONS=[
 "path": "bai/Bqtj9JRS3LvzbQBTYSSNkp.html"
 },
 {
+"id": "cXS9cr5SNmFZJWymp687Bz",
+"g": 7,
+"mon": "Science",
+"loai": "Bài giảng",
+"ten": "Introduction to Reproduction",
+"mota": "Sinh sản hữu tính & vô tính · hoa 3D · label, matching · Final test",
+"an": false,
+"tt": 26.5,
+"path": "bai/cXS9cr5SNmFZJWymp687Bz/index.html"
+},
+{
 "id": "1uSvUKkXEoh5NJBvyYagHE",
 "g": 8,
 "mon": "English",
