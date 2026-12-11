@@ -61,6 +61,16 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  // AI chấm speaking (Movers/Flyers): xử lý TRƯỚC khoá để không chặn việc ghi kết quả
+  let d0 = {};
+  try { d0 = JSON.parse(e.postData.contents || '{}'); } catch (x) {}
+  if (d0.action === 'grade') return out_(grade_(d0));
+  if (d0.action === 'setAIKey') {
+    if (d0.pin !== MAT_KHAU) return out_({ error: 'Sai mật khẩu' });
+    PropertiesService.getScriptProperties().setProperty('GEMINI_KEY', String(d0.key || '').trim());
+    return out_({ ok: true, test: grade_({ q: 'What colour is the sky?', ans: 'The sky are blue.', level: 'movers', model_answer: 'The sky is blue.' }) });
+  }
+  if (d0.action === 'aiStatus') return out_({ ok: true, ai: !!PropertiesService.getScriptProperties().getProperty('GEMINI_KEY') });
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -94,6 +104,55 @@ function doPost(e) {
   }
 }
 
+/* ===== AI chấm câu trả lời speaking =====
+   Cần 1 khoá Gemini miễn phí (aistudio.google.com → Get API key). Cô dán khoá ở ô "🤖 Cài AI chấm" trong bài (cần mật khẩu GV),
+   web tự cất vào Script Properties (GEMINI_KEY) — khoá KHÔNG nằm trong code. */
+const AI_MODELS = ['gemini-flash-latest', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'];
+function grade_(d) {
+  const key = PropertiesService.getScriptProperties().getProperty('GEMINI_KEY');
+  if (!key) return { error: 'nokey' };
+  const cut = (x, n) => String(x == null ? '' : x).slice(0, n);
+  const level = cut(d.level || 'movers', 20);
+  const prompt = [
+    'You are a kind, encouraging Cambridge YLE (' + level + ') speaking examiner for Vietnamese children aged 8-11.',
+    'The child answered a question about a picture. Grade the answer.',
+    'Picture facts: ' + cut(d.context, 2500),
+    'Question: ' + cut(d.q, 300),
+    'Model answer: ' + cut(d.model_answer, 300),
+    'Useful words: ' + cut(Array.isArray(d.keywords) ? d.keywords.join(', ') : d.keywords, 300),
+    'Child\'s answer (may come from speech recognition, so ignore capital letters and punctuation): "' + cut(d.ans, 400) + '"',
+    'Rules: score 0-10 (10 = correct meaning AND correct grammar AND a full sentence; 7-9 = right meaning with small grammar slips or a short answer; 4-6 = partly right; 0-3 = wrong or off-topic). ' +
+    'Judge content against the picture facts. Accept any true, sensible answer, not only the model answer. ' +
+    (d.free
+      ? 'This is an open question (describe the picture in 3-5 sentences): reward correct picture words and more correct sentences (1 good sentence = max 5, 3+ good sentences = 8-10). "corrected" = ALL the child\'s sentences kept in order, each fixed for grammar (drop only sentences that are false about the picture). '
+      : '"corrected" = the child\'s own answer rewritten with correct grammar as ONE full simple sentence at ' + level + ' level (keep their idea if it is true; if the idea is wrong, give a correct sentence). ') +
+    '"errors" = list of short items "wrong → right" for grammar/word mistakes (empty if none). ' +
+    '"tip_vi" = one short friendly tip in Vietnamese (max 25 words) explaining the main grammar point. ' +
+    '"praise" = 2-5 cheerful English words.',
+    'Reply with JSON only: {"score":0,"ok":true,"corrected":"","errors":[],"tip_vi":"","praise":""}'
+  ].join('\n');
+  const body = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json' } };
+  let last = '';
+  for (const m of AI_MODELS) {
+    try {
+      const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', {
+        method: 'post', contentType: 'application/json', payload: JSON.stringify(body), muteHttpExceptions: true,
+        headers: { 'x-goog-api-key': key }
+      });
+      const code = r.getResponseCode();
+      if (code !== 200) { last = code + ' ' + cut(r.getContentText(), 200); if (code === 400 || code === 401 || code === 403) { if (/API key/i.test(last)) break; } continue; }
+      const j = JSON.parse(r.getContentText());
+      const t = j.candidates[0].content.parts.map(p => p.text || '').join('');
+      const o = JSON.parse(t.replace(/^```json|```$/g, '').trim());
+      o.score = Math.max(0, Math.min(10, Number(o.score) || 0));
+      o.ok = o.score >= 7;
+      o.model = m;
+      return o;
+    } catch (x) { last = String(x); }
+  }
+  return { error: 'ai', detail: cut(last, 300) };
+}
+
 function files_(x) {
   if (!x) return [];
   try { const a = JSON.parse(x); return Array.isArray(a) ? a : []; } catch (e) { return []; }
@@ -111,6 +170,12 @@ function folder_() {
 // Chạy hàm này 1 lần sau khi dán code mới (chọn "capQuyenDrive" rồi bấm ▷ Chạy) để cho phép web cất file mềm vào Google Drive của chị.
 function capQuyenDrive() {
   Logger.log('Thư mục tài liệu: ' + folder_().getUrl());
+}
+
+// Chạy hàm này 1 lần sau khi dán code mới (chọn "capQuyenAI" rồi bấm ▷ Chạy) để cho phép script gọi AI chấm speaking.
+function capQuyenAI() {
+  Logger.log(UrlFetchApp.fetch('https://generativelanguage.googleapis.com/', { muteHttpExceptions: true }).getResponseCode());
+  Logger.log(JSON.stringify(grade_({ q: 'What colour is the sky?', ans: 'The sky are blue.', level: 'movers', model_answer: 'The sky is blue.' })));
 }
 
 // Chạy hàm này 1 lần (chọn "taoSheet" rồi bấm ▷ Chạy) để cấp quyền và tạo sẵn bảng.
