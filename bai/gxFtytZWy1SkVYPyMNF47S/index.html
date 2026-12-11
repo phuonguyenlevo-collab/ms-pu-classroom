@@ -212,7 +212,7 @@ const view=$('#view');
 const cp=e=>{const a=[...e].map(c=>c.codePointAt(0).toString(16));return (a.includes('200d')?a:a.filter(x=>x!=='fe0f')).join('-')};
 const emImg=(e,cls)=>e?`<img class="${cls||'em'}" src="img/${cp(e)}.svg" alt="" onerror="this.replaceWith(document.createTextNode('${e}'))">`:'';
 /* every item gets an id */
-SC.forEach(s=>{s.items.forEach(it=>{it.id=s.id+'_'+it.k;it.sc=s.id});s.qa.forEach((q,i)=>q.id=s.id+'_q'+(i+1))});
+SC.forEach(s=>{if(!s.qa.some(q=>q.free))s.qa.push({q:'Look at the picture. Tell me what you can see.',a:s.scene.say.slice(0,2).join(' '),kw:s.items.map(i=>i.w),vi:'Nhìn tranh và kể những gì em thấy (3–5 câu).',free:1});s.items.forEach(it=>{it.id=s.id+'_'+it.k;it.sc=s.id});s.qa.forEach((q,i)=>q.id=s.id+'_q'+(i+1))});
 const ALLW=[];SC.forEach(s=>s.items.forEach(it=>ALLW.push({w:it.w,vi:it.vi,em:it.em,sc:s.id,ex:it.say[0]})));
 
 /* ================= STATE ================= */
@@ -259,7 +259,7 @@ function sceneSVG(s){
  const ord=s.items.slice().sort((a,b)=>{const ya=a.p?a.p.y:boxOf(a)[1]+boxOf(a)[3],yb=b.p?b.p.y:boxOf(b)[1]+boxOf(b)[3];return ya-yb});
  let g=s.bg();
  ord.forEach(it=>{const b=boxOf(it);g+=`<g class="hs" data-k="${it.id}"><rect class="hit" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}"/>${it.d||''}${it.p?P(it.p):''}${it.extra||''}${it.over||''}</g>`});
- s.items.forEach((it,i)=>{const b=boxOf(it);const cx=it.pin?it.pin[0]:Math.min(1170,Math.max(30,b[0]+b[2]/2)),cy=it.pin?it.pin[1]:Math.max(28,b[1]+4);g+=`<g class="pin" data-pin="${it.id}"><circle cx="${cx}" cy="${cy}" r="20"/><text x="${cx}" y="${cy+1}">${i+1}</text></g>`});
+ s.items.forEach((it,i)=>{const b=boxOf(it);const cx=it.pin?it.pin[0]:Math.min(1172,Math.max(28,b[0]+b[2]-4)),cy=it.pin?it.pin[1]:Math.min(692,Math.max(28,b[1]+(it.p?36:6)));g+=`<g class="pin" data-pin="${it.id}"><circle cx="${cx}" cy="${cy}" r="20"/><text x="${cx}" y="${cy+1}">${i+1}</text></g>`});
  return `<svg viewBox="0 0 1200 720" role="img" aria-label="${esc(s.t)}">${g}</svg>`}
 function itemCard(it){const seen=st.seen[it.id];
  return `<div class="icard ${st.hidevi?'hidevi':''}"><div class="w">${emImg(it.em)}<b>${esc(it.w)}</b>${say(it.w)}<span class="ipa">${esc(it.ipa)}</span> <span class="pos">(${esc(it.pos)})</span></div>
@@ -425,7 +425,7 @@ function doMic(btn){const id=btn.dataset.mic;if(btn.classList.contains('rec')){Y
 function doGrade(id){const q=findQ(id),s=findS(id);const inp=document.querySelector(`[data-ans="${id}"]`);const ans=inp?inp.value:'';
  const btn=document.querySelector(`[data-grade="${id}"]`);if(btn){btn.textContent='⏳';btn.disabled=true}
  const ctx=s.scene.say.join(' ')+' '+s.items.map(it=>it.say.join(' ')).join(' ');
- YLE.grade({q:q.q,ans,level:'movers',model_answer:q.a,keywords:q.kw,context:ctx}).then(res=>{
+ YLE.grade({q:q.q,ans,level:'movers',model_answer:q.a,keywords:q.kw,context:ctx,free:!!q.free}).then(res=>{
   const r=st.spk[id]||(st.spk[id]={});r.ans=ans;r.r=res;r.who=curName();save();reQ(id);
   if(res.score>=7){sfx('ok');confetti(res.score>=9?60:30);toast((res.score>=9?'🌟 ':'✔ ')+praise(true))}else{sfx('no');toast(praise(false))}
   if(res.corrected&&res.score<10)setTimeout(()=>speak(res.corrected),900)})}

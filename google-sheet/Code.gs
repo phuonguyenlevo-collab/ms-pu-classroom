@@ -116,14 +116,16 @@ function grade_(d) {
   const prompt = [
     'You are a kind, encouraging Cambridge YLE (' + level + ') speaking examiner for Vietnamese children aged 8-11.',
     'The child answered a question about a picture. Grade the answer.',
-    'Picture facts: ' + cut(d.context, 1500),
+    'Picture facts: ' + cut(d.context, 2500),
     'Question: ' + cut(d.q, 300),
     'Model answer: ' + cut(d.model_answer, 300),
     'Useful words: ' + cut(Array.isArray(d.keywords) ? d.keywords.join(', ') : d.keywords, 300),
     'Child\'s answer (may come from speech recognition, so ignore capital letters and punctuation): "' + cut(d.ans, 400) + '"',
     'Rules: score 0-10 (10 = correct meaning AND correct grammar AND a full sentence; 7-9 = right meaning with small grammar slips or a short answer; 4-6 = partly right; 0-3 = wrong or off-topic). ' +
     'Judge content against the picture facts. Accept any true, sensible answer, not only the model answer. ' +
-    '"corrected" = the child\'s own answer rewritten with correct grammar as ONE full simple sentence at ' + level + ' level (keep their idea if it is true; if the idea is wrong, give a correct sentence). ' +
+    (d.free
+      ? 'This is an open question (describe the picture in 3-5 sentences): reward correct picture words and more correct sentences (1 good sentence = max 5, 3+ good sentences = 8-10). "corrected" = ALL the child\'s sentences kept in order, each fixed for grammar (drop only sentences that are false about the picture). '
+      : '"corrected" = the child\'s own answer rewritten with correct grammar as ONE full simple sentence at ' + level + ' level (keep their idea if it is true; if the idea is wrong, give a correct sentence). ') +
     '"errors" = list of short items "wrong → right" for grammar/word mistakes (empty if none). ' +
     '"tip_vi" = one short friendly tip in Vietnamese (max 25 words) explaining the main grammar point. ' +
     '"praise" = 2-5 cheerful English words.',

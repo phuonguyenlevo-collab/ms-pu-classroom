@@ -24,6 +24,7 @@ const RULES=[
  [/\ba ([aeiou]\w+)/gi,(m,a)=>/^(uni|use|eu|one)/i.test(a)?m:'an '+a],[/\ban ([b-df-hj-np-tv-z]\w+)/gi,(m,a)=>/^h(our|onest)/i.test(a)?m:'a '+a],
  [/\b(he|she|it|they|we|i|you)\s+(\w+ing)\b/gi,(m,a,b)=>/^(thing|nothing|something|king|ring|morning|evening|spring|wing|building|ceiling|swing|ring|sing|bring)$/i.test(b)?m:a+' '+({he:'is',she:'is',it:'is',they:'are',we:'are',you:'are',i:'am'}[a.toLowerCase()])+' '+b],
  [/\b(he|she|it|they|we|i|you)\s+(tall|short|fat|thin|happy|sad|old|young|tired|hungry|thirsty|ill|angry|surprised|cold|hot|kind|beautiful|funny|small|big|asleep|awake)\b/gi,(m,a,b)=>a+' '+({he:'is',she:'is',it:'is',they:'are',we:'are',you:'are',i:'am'}[a.toLowerCase()])+' '+b],
+ [/\b(the (?:boy|girl|man|woman|doctor|nurse|farmer|dad|mum|grandfather|grandmother|baby|dog|puppy|cat|sky|weather|water))\s+(tall|short|fat|thin|happy|sad|old|young|tired|hungry|ill|angry|surprised|cold|hot|kind|beautiful|funny|small|big|blue|sunny|asleep|awake)\b/gi,(m,a,b)=>a+' is '+b],
  [/\bhe got\b/gi,"he's got"],[/\bshe got\b/gi,"she's got"],[/\b(\w+) hairs\b/gi,(m,a)=>a+' hair'],[/\bmany hair\b/gi,'a lot of hair'],
  [/\bchilds\b/gi,'children'],[/\bmans\b/gi,'men'],[/\bwomans\b/gi,'women'],[/\bfishs\b/gi,'fish'],[/\bteeths\b/gi,'teeth'],[/\bleafs\b/gi,'leaves'],
 ];
@@ -34,10 +35,11 @@ function localGrade(o){
  RULES.forEach(([re,to])=>{fixed=fixed.replace(re,(...m)=>{const r=typeof to==='function'?to(...m):to;if(r.toLowerCase()!==m[0].toLowerCase())errors.push(m[0]+' → '+r);return r})});
  const words=a.split(' ').filter(Boolean).length;
  let score=0;const okKw=kws.length?hit/kws.length:0;
- if(!words)score=0;else if(hit===0&&kws.length)score=words>=3?3:2;else{score=okKw>=.5||hit>=2?9:7;if(words<3)score-=2;score-=Math.min(4,errors.length*2)}
+ if(o.free){const sn=raw.split(/[.!?]+|\band\b/i).filter(x=>x.trim().split(/\s+/).length>=3).length;score=Math.min(10,2+hit*2+Math.min(3,sn))-Math.min(4,errors.length);}
+ else if(!words)score=0;else if(hit===0&&kws.length)score=words>=3?3:2;else{score=okKw>=.5||hit>=2?9:7;if(words<3)score-=2;score-=Math.min(4,errors.length*2)}
  score=Math.max(0,Math.min(10,score));
  if(fixed){fixed=fixed[0].toUpperCase()+fixed.slice(1);if(!/[.!?]$/.test(fixed))fixed+='.'}
- const corrected=hit===0&&kws.length?o.model_answer:fixed;
+ const corrected=hit===0&&kws.length&&!o.free?o.model_answer:fixed;
  const tip=errors.length?'Chú ý ngữ pháp: '+errors.join('; '):(words<3?'Hãy nói thành câu đầy đủ nhé (ví dụ bắt đầu bằng He’s / She’s / There’s / It’s).':(hit===0&&kws.length?'Nhìn kĩ lại bức tranh nhé, câu mẫu ở dưới.':'Tốt lắm! Thử nói dài hơn một chút nhé.'));
  return {score,ok:score>=7,corrected,errors,tip_vi:tip,praise:score>=9?'Excellent!':score>=7?'Well done!':score>=4?'Good try!':'Try again!',src:'local'};
 }
