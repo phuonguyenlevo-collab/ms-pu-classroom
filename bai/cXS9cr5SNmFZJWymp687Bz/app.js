@@ -29,7 +29,7 @@ try{pickV();speechSynthesis.addEventListener('voiceschanged',pickV)}catch(e){}
 function stopAll(){try{if(curA){curA.onended=null;curA.pause()}speechSynthesis.cancel()}catch(e){}}
 function tts(t,done){try{const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang='en-GB';u.rate=.85;u.onend=()=>done&&done();speechSynthesis.speak(u)}catch(e){done&&done()}}
 function speak(text,done){stopAll();const t=clean(text),h=hsh(t);if(!t){done&&done();return}
- if(AUDS.has(h)){const a=new Audio('audio/'+h+'.mp3');curA=a;a.onended=()=>done&&done();a.play().catch(()=>tts(t,done));return}
+ if(AUDS.has(h)){const B=window.RP_AUDB;const a=new Audio(B&&B[h]?'data:audio/mpeg;base64,'+B[h]:'audio/'+h+'.mp3');curA=a;a.onended=()=>done&&done();a.play().catch(()=>tts(t,done));return}
  tts(t,done)}
 
 /* ---------- state ---------- */
