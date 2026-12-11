@@ -883,5 +883,39 @@ window.PU_LESSONS=[
 "u": "https://msuyenclassroom.com/bai/79RcdqGEHXhkptVQv2xSvz/Grammar-Reported-Speech_DE.pdf"
 }
 ]
+},
+{
+"id": "8NXRNFmmL1UsH1KdidajaS",
+"g": 8,
+"mon": "English",
+"loai": "Ôn tập",
+"ten": "Đề cương Cuối HK1 · 2026–2027",
+"mota": "Đề cương ôn tập Cuối kì 1 Units 1–6 (bỏ Listening) · 272 câu: phát âm, hội thoại, biển báo, điền đoạn văn, đọc hiểu, word form, dictionary, viết lại câu",
+"an": false,
+"tt": 30.5,
+"path": "bai/8NXRNFmmL1UsH1KdidajaS/",
+"files": [
+{
+"n": "De-cuong-HK1-Tieng-Anh-8_DE.pdf",
+"u": "https://msuyenclassroom.com/bai/8NXRNFmmL1UsH1KdidajaS/De-cuong-HK1-Tieng-Anh-8_DE.pdf"
+}
+]
+},
+{
+"id": "JX4A8igSwtzJgYhw9pFVHf",
+"g": 9,
+"mon": "English",
+"loai": "Ôn tập",
+"ten": "Đề cương ôn tập HK1 · Tiếng Anh 9",
+"mota": "Phát âm, trọng âm, 122 câu từ vựng, biển báo, word form, dictionary, viết lại câu (thì, unless, wish, so sánh kép) · 274 câu",
+"an": false,
+"tt": 46.9,
+"path": "bai/JX4A8igSwtzJgYhw9pFVHf/",
+"files": [
+{
+"n": "De-cuong-HK1-Tieng-Anh-9_DE.pdf",
+"u": "https://msuyenclassroom.com/bai/JX4A8igSwtzJgYhw9pFVHf/De-cuong-HK1-Tieng-Anh-9_DE.pdf"
+}
+]
 }
 ];
