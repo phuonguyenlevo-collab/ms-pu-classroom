@@ -69,6 +69,17 @@ window.PU_LESSONS=[
 ]
 },
 {
+"id": "gxFtytZWy1SkVYPyMNF47S",
+"g": 1,
+"mon": "English",
+"loai": "Luyện tập",
+"ten": "Movers Picture Talk · Nói theo tranh",
+"mota": "6 bức tranh lớn bấm từng chi tiết: từ vựng + câu miêu tả (tóc, dáng, cảm xúc, thời tiết, nơi chốn), Find it!, speaking hỏi đáp AI chấm & sửa ngữ pháp, typing flashcard chép 15 lần",
+"an": false,
+"tt": 1.1,
+"path": "bai/gxFtytZWy1SkVYPyMNF47S/index.html"
+},
+{
 "id": "ErS1ZU2zAxdemEtmuzp4DU",
 "g": 0,
 "mon": "English",
