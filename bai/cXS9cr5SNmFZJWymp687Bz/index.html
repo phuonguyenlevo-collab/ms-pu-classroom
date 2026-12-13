@@ -200,6 +200,26 @@ details summary{cursor:pointer}
 @media(max-width:860px){.passage{position:static;max-height:none}}
 .kq{padding:.35em 0;border-bottom:2px dashed var(--line)}
 .card.info{background:#fffbe9;border-color:var(--gold)}
+
+/* song ngữ + chức năng bộ phận hoa */
+.vi{display:block;margin:.35em 0 .1em;padding:.35em .6em;border-left:4px solid var(--gold,#f2b33d);background:#fff6dc;border-radius:8px;color:#5a3a12;font-size:.92em;line-height:1.45}
+span.vi{display:block;font-size:.88em;margin-top:.25em}
+small.vi{display:block;font-size:.8em;padding:.15em .45em;margin-top:.3em;border-left-width:3px}
+p.vi{margin:.6em 0}
+body.nobi .vi{display:none!important}
+#bBi.off{opacity:.55;text-decoration:line-through}
+.fntab{width:100%;border-collapse:separate;border-spacing:0 6px;margin:.4em 0}
+.fntab th{text-align:left;font-size:.85em;color:#8f0500;padding:0 .5em}
+.fntab td{background:#fffbe9;padding:.5em .6em;border-top:2px solid #f1dcc4;border-bottom:2px solid #f1dcc4;vertical-align:top}
+.fntab td:first-child{border-left:2px solid #f1dcc4;border-radius:12px 0 0 12px}
+.fntab td:last-child{border-right:2px solid #f1dcc4;border-radius:0 12px 12px 0}
+.fntab tr[data-fnp]{cursor:pointer}
+.fntab tr[data-fnp]:hover td{background:#ffecc5}
+.fntab tr.on td{background:#ffe1a8;border-color:#f2b33d}
+.fntab .fi{font-size:1.6em;width:1.6em;text-align:center}
+.fntab td.vn{color:#044529}
+.fnb{margin-top:.5em;padding:.45em .6em;background:#eef7f0;border-radius:10px;border-left:4px solid #044529}
+body.nobi .fntab td.vn,body.nobi .fntab th:last-child{display:none}
 </style>
 </head>
 <body>
@@ -211,6 +231,7 @@ details summary{cursor:pointer}
  <button class="hb" id="bRand">🎁 Random</button>
  <button class="hb" id="bPick">Chọn HS</button>
  <button class="hb" id="bBoard">⭐ Điểm & DS lớp</button>
+ <button class="hb" id="bBi" title="Bật/tắt tiếng Việt">🇻🇳 Song ngữ</button>
  <div class="zoom"><button class="hb" id="zm">A−</button><b id="zv">150%</b><button class="hb" id="zp">A+</button></div>
  <div class="lights" id="lights"></div>
 </header>
@@ -232,6 +253,7 @@ details summary{cursor:pointer}
 
 <script src="figs.js"></script>
 <script src="data.js"></script>
+<script src="vi.js"></script>
 <script src="audio.js"></script>
 <script src="app.js"></script>
 <script type="module" src="p3d.js"></script>
