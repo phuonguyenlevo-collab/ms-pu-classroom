@@ -182,6 +182,7 @@ function ielts_(d) {
       'Task: write ONE sentence using the target phrase correctly and naturally (academic IELTS style).',
       'Target phrase: "' + cut(d.phrase, 120) + '" (meaning in Vietnamese: ' + cut(d.vi, 120) + ')',
       'Learner sentence: "' + cut(d.text, 600) + '"',
+      'If the Vietnamese text starts with "Dịch câu:", the task is to TRANSLATE that Vietnamese sentence into natural English using the target phrase (adapting the subject/form of the phrase is fine); also judge whether the meaning of the translation is accurate.',
       'Check: (1) is the target phrase actually used (inflected forms fine)? (2) is it used with the right meaning, collocation and grammar pattern? (3) grammar, spelling, punctuation, naturalness.',
       'score 0-10: 9-10 correct, natural, band-7+ sentence; 7-8 correct with tiny slips; 4-6 phrase used but awkward/grammar errors; 0-3 phrase missing or misused.',
       'Reply JSON only: {"score":0,"ok":true,"used":true,"corrected":"learner sentence fixed (keep her idea)","errors":[{"wrong":"","right":"","why":"short reason in Vietnamese"}],"better":"one upgraded band-8 version","tip_vi":"one short tip in Vietnamese (max 30 words)"}'].join('\n');
