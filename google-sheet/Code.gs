@@ -65,6 +65,7 @@ function doPost(e) {
   let d0 = {};
   try { d0 = JSON.parse(e.postData.contents || '{}'); } catch (x) {}
   if (d0.action === 'grade') return out_(grade_(d0));
+  if (d0.action === 'ielts') return out_(ielts_(d0));
   if (d0.action === 'setAIKey') {
     if (d0.pin !== MAT_KHAU) return out_({ error: 'Sai mật khẩu' });
     PropertiesService.getScriptProperties().setProperty('GEMINI_KEY', String(d0.key || '').trim());
@@ -147,6 +148,78 @@ function grade_(d) {
       o.score = Math.max(0, Math.min(10, Number(o.score) || 0));
       o.ok = o.score >= 7;
       o.model = m;
+      return o;
+    } catch (x) { last = String(x); }
+  }
+  return { error: 'ai', detail: cut(last, 300) };
+}
+
+/* ===== AI chấm IELTS (mục IELTS tự học) =====
+   Dùng chung khoá GEMINI_KEY. Chấm theo IELTS Writing / Speaking Band Descriptors (public version, 05/2023).
+   mode: 'sentence' (đặt câu với cụm) · 'para' (1 đoạn) · 'essay' (cả bài Task 1/2) · 'speak' (Speaking Part 3, từ bản chép lời) */
+const IELTS_W = [
+  'TA (Task 1 Task Achievement): 9 all requirements fully met; 8 key features well selected and illustrated; 7 clear overview, main trends/differences identified, key features highlighted but could be more fully extended; 6 overview attempted, key features covered but not adequately developed, some irrelevant/inaccurate detail; 5 no clear overview, details mechanical, may lack data; 4 few key features, format may be inappropriate.',
+  'TR (Task 2 Task Response): 9 prompt fully explored in depth, clear fully developed position; 8 sufficiently addressed, well-developed position, relevant extended ideas with occasional lapses; 7 main parts addressed, clear position throughout, ideas extended and supported but may over-generalise/lack focus; 6 main parts addressed though some more than others, relevant position but conclusions may be unclear, some ideas underdeveloped; 5 partly addressed, position not always clear, limited ideas, irrelevant detail; 4 minimal/tangential, position hard to find.',
+  'CC: 9 effortless to follow, cohesion attracts no attention, skilful paragraphing; 8 logical sequencing, cohesion well managed, occasional lapses; 7 clear progression throughout, range of cohesive devices used flexibly with some inaccuracy/over-under use, clear central topic per paragraph; 6 generally coherent, cohesive devices effective but mechanical or faulty, referencing not always clear, paragraphing not always logical; 5 organisation evident but not wholly logical, limited/overused devices, inadequate paragraphing; 4 not coherently arranged, basic inaccurate devices.',
+  'LR: 9 wide range, natural, sophisticated control, rare minor slips; 8 wide resource used fluently and flexibly, skilful less common/idiomatic items, occasional errors in word choice/collocation; 7 sufficient for flexibility and precision, some less common items, awareness of style and collocation, occasional errors in word choice, spelling or word formation; 6 adequate range, attempts less common vocabulary with some inaccuracy, some spelling/word-formation errors not impeding; 5 limited, minimally adequate, frequent simplifications, noticeable errors may cause difficulty; 4 basic, repetitive, errors may impede meaning.',
+  'GRA: 9 wide range with full flexibility and accuracy, rare slips; 8 wide range flexibly used, majority of sentences error-free, occasional non-systematic errors; 7 variety of complex structures with some flexibility, frequent error-free sentences, good control though a few errors persist; 6 mix of simple and complex forms with limited flexibility, errors in complex sentences rarely impede; 5 limited range, complex sentences attempted but faulty, frequent errors may cause difficulty; 4 very limited range, mainly simple sentences, frequent errors.'
+].join('\n');
+const IELTS_S = [
+  'FC: 9 fluent, only very occasional repetition/self-correction; 8 fluent, occasional hesitation for content; 7 speaks at length without noticeable effort, some language-related hesitation, flexible discourse markers; 6 willing to speak at length, coherence occasionally lost through repetition/self-correction/hesitation, markers not always appropriate; 5 maintains flow but relies on repetition, slow speech, overuse of connectives; 4 noticeable pauses, frequent repetition.',
+  'LR: 9 full flexibility and precision, idiomatic; 8 wide resource, skilful less common and idiomatic items, occasional inaccuracies; 7 flexible across topics, some less common/idiomatic vocabulary, awareness of style and collocation with some inappropriate choices, effective paraphrase; 6 sufficient to discuss at length, meaning clear despite inappropriacies, paraphrases with some success; 5 limited flexibility, paraphrase attempted with mixed success; 4 sufficient for familiar topics only, frequent errors.',
+  'GRA: 9 precise and accurate structures throughout; 8 wide range flexibly used, majority error-free; 7 range of complex structures with some flexibility, frequent error-free sentences, some errors persist; 6 mix of short and complex forms, limited flexibility, errors in complex structures rarely impede; 5 basic forms fairly controlled, complex structures limited and error-prone; 4 basic sentences, rare subordination, frequent errors.'
+].join('\n');
+function ieltsRound_(x) { const f = Math.floor(x), d = x - f; return d < 0.25 ? f : d < 0.75 ? f + 0.5 : f + 1; }
+function ielts_(d) {
+  const key = PropertiesService.getScriptProperties().getProperty('GEMINI_KEY');
+  if (!key) return { error: 'nokey' };
+  const cut = (x, n) => String(x == null ? '' : x).slice(0, n);
+  const mode = cut(d.mode, 10), task = Number(d.task) === 1 ? 1 : 2;
+  const wc = String(d.text || '').trim().split(/\s+/).filter(String).length;
+  let prompt;
+  if (mode === 'sentence') {
+    prompt = ['You are a strict but kind IELTS Writing teacher (examiner-trained). The learner is a Vietnamese English teacher aiming for band 7+.',
+      'Task: write ONE sentence using the target phrase correctly and naturally (academic IELTS style).',
+      'Target phrase: "' + cut(d.phrase, 120) + '" (meaning in Vietnamese: ' + cut(d.vi, 120) + ')',
+      'Learner sentence: "' + cut(d.text, 600) + '"',
+      'Check: (1) is the target phrase actually used (inflected forms fine)? (2) is it used with the right meaning, collocation and grammar pattern? (3) grammar, spelling, punctuation, naturalness.',
+      'score 0-10: 9-10 correct, natural, band-7+ sentence; 7-8 correct with tiny slips; 4-6 phrase used but awkward/grammar errors; 0-3 phrase missing or misused.',
+      'Reply JSON only: {"score":0,"ok":true,"used":true,"corrected":"learner sentence fixed (keep her idea)","errors":[{"wrong":"","right":"","why":"short reason in Vietnamese"}],"better":"one upgraded band-8 version","tip_vi":"one short tip in Vietnamese (max 30 words)"}'].join('\n');
+  } else if (mode === 'speak') {
+    prompt = ['You are a certified IELTS Speaking examiner. Assess this Part 3 answer using ONLY the official IELTS Speaking Band Descriptors (public version) summarised here:', IELTS_S,
+      'The answer is a speech-recognition transcript, so ignore punctuation/capitals and do not assess pronunciation.',
+      'Question: ' + cut(d.q, 300), 'Answer transcript: "' + cut(d.text, 2500) + '"',
+      'Give whole-number bands 0-9 for FC, LR, GRA, each with a one-sentence justification in Vietnamese quoting the descriptor wording that decided it. Be realistic, not generous.',
+      'Reply JSON only: {"crit":{"FC":{"band":0,"why":""},"LR":{"band":0,"why":""},"GRA":{"band":0,"why":""}},"errors":[{"wrong":"","right":"","why":""}],"improved":"a natural band-8 answer to the same question (60-90 words) reusing her ideas","next_vi":"2 concrete tips in Vietnamese to reach the next band"}'].join('\n');
+  } else {
+    const isPart = mode === 'para';
+    prompt = ['You are a certified IELTS Writing examiner. Assess the response using ONLY the official IELTS Writing Band Descriptors (public version, May 2023), summarised here:', IELTS_W,
+      'This is Academic Writing Task ' + task + '. Use ' + (task === 1 ? 'TA (Task Achievement)' : 'TR (Task Response)') + ' as the first criterion (key "TA").',
+      task === 1 ? 'Task 1 must be at least 150 words, report main features with an overview, and make comparisons; check figures against the chart data if given.' : 'Task 2 must be at least 250 words and answer every part of the question with a clear position.',
+      isPart ? ('IMPORTANT: this is only ONE PARAGRAPH, not a full essay. Instruction given to the learner: "' + cut(d.ask, 300) + '". Estimate the bands the paragraph would deserve if the rest of the essay were of the same quality; do NOT penalise length or missing other paragraphs.') : ('Word count: ' + wc + '.'),
+      'Task prompt: ' + cut(d.prompt, 800), d.chart ? ('Chart data (JSON): ' + cut(d.chart, 1500)) : '',
+      'Response:\n"""' + cut(d.text, 6000) + '"""',
+      'Give whole-number bands 0-9 per criterion. For each, "why" = 1-2 sentences in Vietnamese naming the band-descriptor features that decided it (e.g. "có overview rõ, nhưng chi tiết chưa mở rộng → 7"). Be realistic like a real examiner, not generous.',
+      'errors: up to 10 most important language errors {"wrong","right","why" (Vietnamese)}. upgrades: up to 6 {"from","to"} replacing plain wording with band-8 collocations. next_vi: 2-3 concrete steps in Vietnamese to reach the next band. improved: ' + (isPart ? 'a rewritten band-8 version of the paragraph' : 'a rewritten band-8 version of the weakest paragraph') + '.',
+      'Reply JSON only: {"crit":{"TA":{"band":0,"why":""},"CC":{"band":0,"why":""},"LR":{"band":0,"why":""},"GRA":{"band":0,"why":""}},"errors":[],"upgrades":[],"next_vi":"","improved":""}'].join('\n');
+  }
+  const body = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.1, responseMimeType: 'application/json' } };
+  let last = '';
+  for (const m of AI_MODELS) {
+    try {
+      const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', {
+        method: 'post', contentType: 'application/json', payload: JSON.stringify(body), muteHttpExceptions: true, headers: { 'x-goog-api-key': key }
+      });
+      const code = r.getResponseCode();
+      if (code !== 200) { last = code + ' ' + cut(r.getContentText(), 200); if (/API key/i.test(last)) break; continue; }
+      const j = JSON.parse(r.getContentText());
+      const o = JSON.parse(j.candidates[0].content.parts.map(p => p.text || '').join('').replace(/^```json|```$/g, '').trim());
+      o.model = m;
+      if (mode === 'sentence') { o.score = Math.max(0, Math.min(10, Number(o.score) || 0)); o.ok = o.score >= 7; return o; }
+      const ks = Object.keys(o.crit || {});
+      ks.forEach(k => { o.crit[k].band = Math.max(0, Math.min(9, Math.round(Number(o.crit[k].band) || 0))); });
+      o.overall = ieltsRound_(ks.reduce((s, k) => s + o.crit[k].band, 0) / (ks.length || 1));
+      o.wc = wc;
       return o;
     } catch (x) { last = String(x); }
   }

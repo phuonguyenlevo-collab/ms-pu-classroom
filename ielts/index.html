@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>IELTS · Tự học</title>
+<meta name="claude:search" content="Trang tự học IELTS Writing có khoá mật khẩu 6 số: lý thuyết từng dạng bài, bài viết mẫu được tô màu các cụm tả tăng giảm và cụm theo đề, ngân hàng cụm có giọng đọc, thực hành đặt câu và viết đoạn có AI chấm theo band descriptors, và phần trả bài ôn cụm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,800;1,600&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffbe9;--card:#fff;--ink:#2a1a10;--mut:#7a6455;--red:#8f0500;--grn:#044529;--sug:#ffecc5;--coc:#562400;--line:#e9dcc4;--z:1;
+ --ht:#f8d0cb;--htb:#c0392b;--hc:#ffe3a6;--hcb:#c98a00;--hl:#d5ead9;--hlb:#2e7d4f;--hs:#eadcf3;--hsb:#7b4aa0;--hp:#d4e6f7;--hpb:#2f6fa8;--ho:#d5ead9;--hob:#2e7d4f}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(16px * var(--z))}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.15;margin:.2em 0 .5em}
+a{color:var(--grn)}
+.hide{display:none!important}
+/* ---------- cổng mật khẩu ---------- */
+#gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:
+ radial-gradient(circle at 20% 15%,#fff3d6 0 18%,transparent 19%),radial-gradient(circle at 85% 80%,#ffe6c0 0 22%,transparent 23%),var(--bg)}
+.gbox{width:min(440px,100%);background:#fff;border:3px solid var(--coc);border-radius:22px;box-shadow:8px 8px 0 var(--coc);padding:30px 26px;text-align:center}
+.gbox .lock{width:72px;height:72px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-size:34px}
+.gbox h1{font-size:2.3rem;color:var(--red);margin:.2em 0 .1em}
+.gbox p{color:var(--mut);margin:.2em 0 1em}
+.pins{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.pins input{width:46px;height:58px;text-align:center;font-size:1.6rem;font-weight:800;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+.pins input:focus{outline:3px solid var(--grn);border-color:var(--grn)}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.gmsg{min-height:1.4em;font-weight:600;color:var(--red)}
+.chk{display:inline-flex;gap:6px;align-items:center;color:var(--mut);font-size:.9rem}
+.btn{border:2px solid var(--coc);background:#fff;border-radius:12px;padding:8px 14px;font-weight:700;min-height:44px;box-shadow:3px 3px 0 var(--coc);transition:transform .08s}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--coc)}
+.btn.pri{background:var(--red);color:#fff;border-color:var(--red);box-shadow:3px 3px 0 #4a0300}
+.btn.grn{background:var(--grn);color:#fff;border-color:var(--grn);box-shadow:3px 3px 0 #02240f}
+.btn.sm{min-height:34px;padding:4px 10px;font-size:.88rem;box-shadow:2px 2px 0 var(--coc)}
+.btn:disabled{opacity:.5}
+/* ---------- khung app ---------- */
+header.top{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap;border-bottom:3px solid var(--coc)}
+header.top .brand{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:800;margin-right:auto;display:flex;align-items:center;gap:8px}
+header.top .brand small{font-family:'Be Vietnam Pro';font-size:.75rem;font-weight:600;opacity:.85}
+header.top button,header.top a{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:10px;padding:6px 10px;font-weight:700;min-height:38px;text-decoration:none;font-size:.9rem}
+header.top button[aria-pressed=true]{background:#fff;color:var(--red)}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:calc(100vh - 58px)}
+nav.side{background:var(--sug);border-right:3px solid var(--coc);padding:12px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}
+nav.side .day{margin-bottom:12px}
+nav.side .dh{font-family:'Playfair Display',serif;font-weight:800;font-size:1.15rem;color:var(--red);padding:4px 6px}
+nav.side .dh small{display:block;font-family:'Be Vietnam Pro';font-size:.75rem;color:var(--coc);font-weight:600;line-height:1.3}
+nav.side a{display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.92rem}
+nav.side a:hover{background:#fff6dd}
+nav.side a.on{background:var(--grn);color:#fff}
+nav.side a .dn{margin-left:auto;font-size:.75rem;opacity:.75}
+nav.side .soon{opacity:.55;font-size:.85rem;padding:3px 9px}
+nav.side .gl{border-top:2px dashed #e0c99d;margin-top:10px;padding-top:10px}
+main{padding:22px clamp(14px,3vw,36px) 80px;max-width:1180px;width:100%}
+.crumb{color:var(--mut);font-weight:600;font-size:.9rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.card h3{font-size:1.25rem;color:var(--coc)}
+.ladder{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ladder span,.domino span,.scale span{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.domino{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;font-weight:700}
+.domino span{position:relative}
+.domino span small{font-weight:500}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:center;font-weight:700;font-size:.9rem}
+.scale span:nth-child(1){background:#fdecea}.scale span:nth-child(2){background:#f9d3cf}.scale span:nth-child(3){background:#f3aaa2}.scale span:nth-child(4){background:#e2736a;color:#fff}.scale span:nth-child(5){background:var(--red);color:#fff}
+.tbl{border-collapse:collapse;width:100%}.tbl td,.tbl th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}.tbl th{background:var(--sug)}
+.ph{background:#fff0c9;border-bottom:2px solid var(--hcb);border-radius:5px;padding:0 3px;cursor:pointer;font-weight:600}
+.ph:hover{background:#ffe08a}
+/* ---------- bài viết có tô màu ---------- */
+.prompt{background:var(--sug);border-left:6px solid var(--coc);border-radius:10px;padding:12px 14px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.legend button{border:2px solid;border-radius:999px;padding:3px 10px;font-size:.85rem;font-weight:700;background:#fff;min-height:34px}
+.legend button[aria-pressed=true]{color:#fff}
+.essay p{margin:0 0 1em;font-size:1.06rem;line-height:1.85}
+.essay .pp{display:flex;gap:8px;align-items:flex-start}
+.essay .pp>button{flex:none;border:0;background:var(--sug);border-radius:8px;width:34px;height:34px;margin-top:4px}
+mark{background:none;color:inherit;border-radius:5px;padding:1px 2px;cursor:pointer;transition:filter .1s}
+mark:hover{filter:brightness(.93)}
+.essay.on-t mark.t{background:var(--ht);box-shadow:inset 0 -2px 0 var(--htb)}
+.essay.on-c mark.c{background:var(--hc);box-shadow:inset 0 -2px 0 var(--hcb)}
+.essay.on-l mark.l{background:var(--hl);box-shadow:inset 0 -2px 0 var(--hlb)}
+.essay.on-s mark.s{background:var(--hs);box-shadow:inset 0 -2px 0 var(--hsb)}
+.essay.on-p mark.p{background:var(--hp);box-shadow:inset 0 -2px 0 var(--hpb)}
+.essay.on-o mark.o{background:var(--ho);box-shadow:inset 0 -2px 0 var(--hob)}
+.essay.memo mark{color:transparent;background:#e8dfcf!important;box-shadow:none!important;border-radius:4px}
+.essay.memo mark.rv{color:inherit;background:#fff3b0!important}
+.notes li{margin:.3em 0}
+.upg td:first-child{color:#9a3b2e;text-decoration:line-through;text-decoration-color:#c0392b80}
+.upg td:nth-child(2){color:var(--grn);font-weight:700}
+#pop{position:fixed;z-index:60;width:min(360px,calc(100vw - 20px));background:#fff;border:3px solid var(--coc);border-radius:14px;box-shadow:6px 6px 0 var(--coc);padding:12px 14px}
+#pop .en{font-weight:800;font-size:1.1rem;color:var(--red)}
+#pop .vi{color:var(--coc);font-weight:600;margin:.2em 0 .5em}
+#pop .alt{display:flex;flex-direction:column;gap:4px;margin:.4em 0}
+#pop .alt span{background:var(--bg);border-radius:8px;padding:4px 8px;cursor:pointer}
+#pop .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:1.2rem}
+/* ---------- ngân hàng cụm ---------- */
+.bank{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pc{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;position:relative}
+.pc .en{font-weight:800;color:var(--red);cursor:pointer}
+.pc .vi{color:var(--coc);font-size:.92rem}
+.pc .ex{font-size:.92rem;color:#3d2c22;cursor:pointer;background:var(--bg);border-radius:8px;padding:4px 8px}
+.pc .ex b{color:var(--grn)}
+.pc svg{position:absolute;right:10px;top:10px}
+.pc.playing{outline:3px solid var(--grn)}
+.gh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.gh h3{margin:0}
+/* ---------- biểu đồ ---------- */
+.chart{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;margin:10px 0}
+.chart .ct{font-weight:700;color:var(--coc);font-size:.92rem;margin-bottom:4px}
+.chart svg{width:100%;height:auto;display:block}
+/* ---------- thực hành ---------- */
+.pr{border-left:6px solid var(--grn)}
+.pr .tag{display:inline-block;background:var(--grn);color:#fff;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700}
+textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:1rem;background:#fffdf6;resize:vertical}
+textarea.big{min-height:260px}
+textarea:focus,input[type=text]:focus{outline:3px solid #04452955;border-color:var(--grn)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.wc{color:var(--mut);font-size:.88rem;margin-left:auto}
+.res{margin-top:12px;border-radius:12px;padding:12px 14px;background:#f4fbf6;border:2px solid #b9dcc5}
+.res.bad{background:#fff3f1;border-color:#f2b8b0}
+.res .src{font-size:.78rem;color:var(--mut);margin-top:6px}
+.res .err{margin:.3em 0;padding-left:1.1em}
+.res .err li{margin:.15em 0}
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.bd{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.bd b{font-size:1.7rem;font-family:'Playfair Display',serif;color:var(--red)}
+.bd .bar{height:8px;background:#eee;border-radius:9px;overflow:hidden}.bd .bar i{display:block;height:100%;background:var(--grn)}
+.overall{display:flex;align-items:center;gap:14px;background:var(--red);color:#fff;border-radius:14px;padding:10px 16px;margin:8px 0}
+.overall b{font-size:2.4rem;font-family:'Playfair Display',serif}
+.wd{display:inline-block;padding:0 3px;border-radius:4px}
+.wd.ok{background:#d5ead9}.wd.no{background:#f8d0cb;text-decoration:line-through}.wd.miss{background:#ffe3a6}
+/* ---------- trả bài ---------- */
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.modes button{border:2px solid var(--coc);border-radius:999px;padding:6px 14px;background:#fff;font-weight:700;min-height:40px}
+.modes button[aria-pressed=true]{background:var(--coc);color:#fff}
+.q{font-size:1.15rem}
+.q .vi{font-size:1.3rem;font-weight:800;color:var(--coc)}
+.q input[type=text]{width:100%;font-size:1.1rem;padding:10px 12px;border:2px solid var(--line);border-radius:12px;margin-top:8px}
+.hint{font-family:ui-monospace,monospace;letter-spacing:.06em;color:var(--grn);font-weight:700}
+.prog{height:10px;background:#eee;border-radius:9px;overflow:hidden;margin:6px 0 12px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--grn),#4caf50);transition:width .3s}
+.abcd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.abcd button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-weight:700;min-height:52px}
+.abcd button.ok{background:#d5ead9;border-color:var(--grn)}.abcd button.no{background:#f8d0cb;border-color:var(--red)}
+.cz input{border:0;border-bottom:2px dashed var(--coc);background:#fff7e0;border-radius:4px;padding:0 4px;font:inherit;font-weight:700;color:var(--grn)}
+.cz input.ok{background:#d5ead9;border-bottom-color:var(--grn)}.cz input.no{background:#f8d0cb;color:var(--red)}
+.fb{font-weight:800;font-size:1.1rem;margin-top:8px}
+.fb.ok{color:var(--grn)}.fb.no{color:var(--red)}
+.burst{position:fixed;pointer-events:none;z-index:80;font-size:2rem;animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translateY(-90px) scale(1.4);opacity:0}}
+/* ---------- descriptors ---------- */
+.dtab{overflow-x:auto}
+.dtab table{border-collapse:collapse;min-width:760px;width:100%;font-size:.9rem}
+.dtab th,.dtab td{border:1px solid var(--line);padding:8px;vertical-align:top}
+.dtab th{background:var(--red);color:#fff;position:sticky;top:0}
+.dtab td:first-child{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800;color:var(--red);text-align:center;background:var(--sug)}
+.hist{display:flex;gap:6px;flex-wrap:wrap}
+.hist span{background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px 8px;font-size:.85rem}
+.fab{position:fixed;left:14px;bottom:14px;z-index:30;display:flex;gap:6px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--coc);color:#fff;padding:10px 16px;border-radius:12px;z-index:90;font-weight:600;max-width:90vw}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}nav.side{position:static;height:auto;border-right:0;border-bottom:3px solid var(--coc)}.domino{grid-template-columns:1fr 1fr}.abcd{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){header.top{position:static}header.top .brand small{display:none}header.top button,header.top a{padding:4px 8px;min-height:36px}.essay .pp{gap:4px}.essay .pp>button{width:28px;height:28px;font-size:.8rem}main{padding:14px 12px 70px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- ============ Cổng mật khẩu ============ -->
+<section id="gate">
+ <form class="gbox" id="gform" autocomplete="off">
+  <div class="lock">🔒</div>
+  <h1>IELTS</h1>
+  <p>Góc tự học riêng · nhập mật khẩu 6 số</p>
+  <div class="pins" id="pins"></div>
+  <div class="gmsg" id="gmsg"></div>
+  <label class="chk"><input type="checkbox" id="remember"> Nhớ trên máy này</label>
+  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri" id="gopen" type="submit">Mở khoá</button><a class="btn" href="../" style="text-decoration:none">← Về trang chủ</a></div>
+ </form>
+</section>
+
+<!-- ============ App ============ -->
+<div id="app" class="hide">
+ <header class="top">
+  <div class="brand">IELTS <small>Tự học · Writing &amp; Speaking</small></div>
+  <button id="bBands" title="Band descriptors">📏 Band</button>
+  <button id="bGrade" title="Chấm cả bài">🤖 Chấm bài</button>
+  <button id="zm" title="Thu nhỏ chữ">A−</button><button id="zp" title="Phóng to chữ">A+</button>
+  <a href="../" title="Trang chủ web">🏠</a>
+  <button id="bLock" title="Khoá lại">🔒</button>
+ </header>
+ <div class="wrap">
+  <nav class="side" id="side"></nav>
+  <main id="main"></main>
+ </div>
+</div>
+<div id="pop" class="hide"></div>
+
+<script src="../config.js"></script>
+<script src="data.enc.js"></script>
+<script src="audio.js"></script>
+<script>
+{
+/* ======================= tiện ích ======================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SS={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+const toast=(t,ms)=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2600)};
+const N=s=>String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/…|\.\.\./g,' ').replace(/[^a-z0-9$%' -]/g,' ').replace(/\s+/g,' ').trim();
+const K=t=>{t=String(t).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return h.toString(36)};
+const CFG=window.PU_CONFIG||{};
+
+/* ======================= âm thanh ======================= */
+const AUD=new Set(window.IE_AUDIO||[]);let curA=null,radioStop=null;
+function stopAll(){try{curA&&curA.pause()}catch(e){}curA=null;try{speechSynthesis.cancel()}catch(e){}}
+function say(t,rate){return new Promise(res=>{stopAll();const k=K(t);
+ if(AUD.has(k)){const a=new Audio('audio/'+k+'.mp3');curA=a;a.playbackRate=rate||1;a.onended=a.onerror=()=>res();a.play().catch(()=>res());return}
+ try{const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,'').replace(/…/g,'...'));u.lang='en-GB';u.rate=.92;
+  const v=speechSynthesis.getVoices().filter(v=>/en-GB/i.test(v.lang));if(v.length)u.voice=v.find(x=>/Natural|Online|Google/i.test(x.name))||v[0];
+  u.onend=u.onerror=()=>res();speechSynthesis.speak(u)}catch(e){res()}})}
+let AC=null;const ac=()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume();return AC};
+function tone(f,t,d,v,type){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),T=c.currentTime+t;o.type=type||'triangle';o.frequency.setValueAtTime(f,T);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+.02);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g);g.connect(c.destination);o.start(T);o.stop(T+d+.05)}
+const SFX={ok(){[784,988,1319,1568].forEach((f,i)=>tone(f,i*.07,.28,.12))},no(){tone(330,0,.18,.14,'sawtooth');tone(247,.16,.32,.12,'sawtooth')},tap(){tone(1175,0,.12,.07)},win(){[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.08,.4,.1))}};
+const burst=(el,e)=>{const r=el.getBoundingClientRect();const d=document.createElement('div');d.className='burst';d.textContent=['🎉','⭐','💯','✨','🔥'][Math.random()*5|0];d.style.left=(r.left+r.width/2-16)+'px';d.style.top=(r.top-10)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)};
+const PRAISE=['Quá đỉnh!','Dữ vậy chòi!','Số một luôn!','Chuẩn band 7+!','Xuất sắc!'],OOPS=['Ê ê ê, xem lại nha!','Nào nào nào, gần đúng rồi!','Huhu, thử lại nhé!','Rồi xong :))) làm lại nha!'];
+const pick=a=>a[Math.random()*a.length|0];
+
+/* ======================= mở khoá ======================= */
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function decrypt(pin){const E=window.IE_ENC;if(!E||!crypto.subtle)throw new Error('nocrypto');
+ const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(E.s),iterations:E.it,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(E.iv)},key,b64(E.ct));return JSON.parse(new TextDecoder().decode(pt))}
+const pins=$('#pins');pins.innerHTML=Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" aria-label="Số ${i+1}" data-i="${i}">`).join('');
+const PI=$$('#pins input');
+PI.forEach((inp,i)=>{inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(-1);if(inp.value&&i<5)PI[i+1].focus();if(PI.every(x=>x.value))$('#gform').requestSubmit()});
+ inp.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!inp.value&&i>0){PI[i-1].focus();PI[i-1].value=''}});
+ inp.addEventListener('paste',e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(t.length){e.preventDefault();t.split('').forEach((c,j)=>PI[j]&&(PI[j].value=c));if(t.length===6)$('#gform').requestSubmit()}})});
+let D=null;
+async function unlock(pin,quiet){$('#gmsg').textContent=quiet?'':'Đang mở…';$('#gopen').disabled=true;
+ try{D=await decrypt(pin);SS.set('ie-pin',pin);if($('#remember').checked)LS.set('ie-pin',pin);$('#gate').classList.add('hide');$('#app').classList.remove('hide');start();SFX.win()}
+ catch(e){if(!quiet){$('#gmsg').textContent=e.message==='nocrypto'?'Trình duyệt này không hỗ trợ mở khoá (cần https).':'Sai mật khẩu, chị thử lại nhé.';$('.gbox').classList.add('shake');setTimeout(()=>$('.gbox').classList.remove('shake'),450);SFX.no();PI.forEach(x=>x.value='');PI[0].focus()}}
+ $('#gopen').disabled=false}
+$('#gform').addEventListener('submit',e=>{e.preventDefault();const p=PI.map(x=>x.value).join('');if(p.length===6)unlock(p)});
+$('#bLock').onclick=()=>{SS.del('ie-pin');LS.set('ie-pin','');location.hash='';location.reload()};
+{const saved=SS.get('ie-pin')||LS.get('ie-pin','');if(saved){$('#remember').checked=!!LS.get('ie-pin','');unlock(saved,true)}else PI[0].focus()}
+
+/* ======================= cỡ chữ ======================= */
+let Z=+LS.get('ie-z',1)||1;const setZ=z=>{Z=Math.max(.8,Math.min(2.1,Math.round(z*10)/10));document.documentElement.style.setProperty('--z',Z);LS.set('ie-z',Z);};setZ(Z);
+$('#zp').onclick=()=>{setZ(Z+.1);toast('Cỡ chữ '+Math.round(Z*100)+'%',1200)};$('#zm').onclick=()=>{setZ(Z-.1);toast('Cỡ chữ '+Math.round(Z*100)+'%',1200)};
+
+/* ======================= dữ liệu ======================= */
+const MARK=/\[([a-z])\|([^|\]]+)(?:\|([^|\]]*))?(?:\|([^\]]*))?\]/g;
+const KN={t:['📈 Tăng/giảm, xu hướng','--htb'],c:['🔢 So sánh & số liệu','--hcb'],l:['🧩 Khung câu & mốc thời gian','--hlb'],s:['👥 Chủ ngữ paraphrase','--hsb'],p:['🎯 Cụm theo đề bài','--hpb'],o:['🧱 Khung bài & quan điểm','--hob']};
+const PART={},DAYOF={};let ALL=[];
+function start(){
+ D.days.forEach(d=>d.parts.forEach(p=>{PART[p.id]=p;DAYOF[p.id]=d}));
+ renderSide();window.addEventListener('hashchange',route);route();
+ $('#bBands').onclick=()=>location.hash='bands';$('#bGrade').onclick=()=>location.hash='grade';
+}
+function renderSide(){
+ const done=LS.get('ie-done',{});
+ $('#side').innerHTML=D.days.map(d=>`<div class="day"><div class="dh">${esc(d.name)}<small>${esc(d.title)}</small></div>${d.parts.map(p=>`<a href="#${p.id}" data-id="${p.id}"><span>${p.icon}</span><span>${esc(p.title.replace(/ · Day \d+/,''))}</span>${done[p.id]?'<span class="dn">✓</span>':''}</a>`).join('')}</div>`).join('')
+ +D.soon.map(s=>`<div class="soon">🔒 ${esc(s[1])} · ${esc(s[2])} <i>(sẽ soạn)</i></div>`).join('')
+ +`<div class="gl"><a href="#bands" data-id="bands">📏 <span>Band descriptors chính thức</span></a><a href="#grade" data-id="grade">🤖 <span>Chấm cả bài (Task 1 / 2)</span></a><a href="#mywrong" data-id="mywrong">🧠 <span>Cụm hay quên</span></a></div>`;
+}
+function mark(id){const d=LS.get('ie-done',{});d[id]=1;LS.set('ie-done',d);const a=$(`#side a[data-id="${id}"]`);if(a&&!a.querySelector('.dn'))a.insertAdjacentHTML('beforeend','<span class="dn">✓</span>')}
+function route(){stopAll();hidePop();const id=(location.hash||'').slice(1)||D.days[0].parts[0].id;
+ $$('#side a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
+ const m=$('#main');m.scrollTop=0;window.scrollTo(0,0);
+ if(id==='bands')return viewBands(m);if(id==='grade')return viewGrade(m);if(id==='mywrong')return viewWrong(m);
+ const p=PART[id];if(!p)return viewBands(m);const d=DAYOF[id];
+ const head=`<div class="crumb">${esc(d.name)} · ${esc(d.title)}</div><h2>${p.icon} ${esc(p.title)}</h2>`;
+ ({theory:viewTheory,essay:viewEssay,bank:viewBank,practice:viewPractice,review:viewReview})[p.kind](m,p,head);
+ const ids=d.parts.map(x=>x.id),i=ids.indexOf(id);
+ m.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:22px">${i>0?`<a class="btn" style="text-decoration:none" href="#${ids[i-1]}">← ${esc(PART[ids[i-1]].title)}</a>`:''}<span style="flex:1"></span>${i<ids.length-1?`<a class="btn grn" style="text-decoration:none" href="#${ids[i+1]}">${esc(PART[ids[i+1]].title)} →</a>`:''}</div>`);
+ if(p.kind==='theory'||p.kind==='bank')mark(id);
+}
+/* {{cụm}} trong lý thuyết → bấm nghe */
+const phr=h=>h.replace(/\{\{(.+?)\}\}/g,(m,t)=>`<span class="ph" data-say="${esc(t)}">${t}</span>`);
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);SFX.tap()}});
+
+/* ======================= biểu đồ SVG ======================= */
+const COL=['#8f0500','#044529','#c98a00','#2f6fa8','#7b4aa0'];
+function chartSVG(c){
+ const W=640,H=300,L=46,R=120,T=16,B=40,w=W-L-R,h=H-T-B;
+ const vals=c.series.flatMap(s=>s[1]),mx=Math.ceil(Math.max(...vals)*1.15/10)*10||10;
+ const y=v=>T+h-(v/mx)*h;let g='';
+ for(let i=0;i<=5;i++){const v=mx*i/5,yy=y(v);g+=`<line x1="${L}" x2="${L+w}" y1="${yy}" y2="${yy}" stroke="#eee"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="#7a6455">${Math.round(v)}</text>`}
+ if(c.type==='bar'){const G=c.groups.length,S=c.series.length,gw=w/G,bw=gw*.7/S;
+  c.groups.forEach((gn,gi)=>{c.series.forEach((s,si)=>{const v=s[1][gi],x=L+gi*gw+gw*.15+si*bw;g+=`<rect x="${x}" y="${y(v)}" width="${bw-3}" height="${T+h-y(v)}" rx="3" fill="${COL[si]}"><title>${esc(s[0])}: ${v}</title></rect><text x="${x+bw/2-1.5}" y="${y(v)-4}" text-anchor="middle" font-size="10.5" fill="#2a1a10">${v}</text>`});
+   g+=`<text x="${L+gi*gw+gw/2}" y="${H-B+18}" text-anchor="middle" font-size="12" font-weight="700" fill="#562400">${esc(gn)}</text>`})}
+ else{const n=c.x.length,xx=i=>L+i*w/(n-1);
+  c.x.forEach((t,i)=>g+=`<text x="${xx(i)}" y="${H-B+18}" text-anchor="middle" font-size="11.5" fill="#562400">${t}</text>`);
+  c.series.forEach((s,si)=>{g+=`<polyline fill="none" stroke="${COL[si]}" stroke-width="3" stroke-linejoin="round" points="${s[1].map((v,i)=>xx(i)+','+y(v)).join(' ')}"/>`+s[1].map((v,i)=>`<circle cx="${xx(i)}" cy="${y(v)}" r="3.5" fill="${COL[si]}"><title>${esc(s[0])} ${c.x[i]}: ${v}${c.unit||''}</title></circle>`).join('')})}
+ c.series.forEach((s,si)=>{const yy=T+10+si*20;g+=`<rect x="${L+w+14}" y="${yy-9}" width="12" height="12" rx="2" fill="${COL[si]}"/><text x="${L+w+30}" y="${yy+1}" font-size="12" fill="#2a1a10">${esc(s[0])}</text>`});
+ return `<div class="chart"><div class="ct">📊 ${esc(c.title)}${c.unit?` <small>(đơn vị: ${esc(c.unit.trim())})</small>`:''}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">${g}</svg></div>`}
+const SHAPES={'up-sharp':[8,10,12,40,70,85],'up-grad':[20,30,40,50,60,70],'down-sharp':[85,80,75,40,15,10],'down-grad':[75,65,55,45,35,25],'down-slight':[60,58,56,54,53,52],'peak':[20,40,70,90,60,35],'bottom':[80,55,25,10,30,55],'stable':[50,52,49,51,50,50],'fluct':[40,65,35,70,40,62],'fluct-up':[20,40,30,55,45,72]};
+const spark=(s,w,h)=>{const a=SHAPES[s];if(!a)return'';w=w||64;h=h||32;return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="#8f0500" stroke-width="2.5" stroke-linejoin="round" points="${a.map((v,i)=>(3+i*(w-6)/(a.length-1))+','+(h-3-v/100*(h-6))).join(' ')}"/></svg>`};
+
+/* ======================= Lý thuyết ======================= */
+function viewTheory(m,p,head){m.innerHTML=head+`<p class="crumb">Bấm vào cụm <span class="ph">tô vàng</span> để nghe giọng đọc.</p>`+p.blocks.map(b=>`<div class="card"><h3>${esc(b.h)}</h3>${phr(b.html)}</div>`).join('')}
+
+/* ======================= Bài viết có tô màu ======================= */
+const marks=p=>{const out=[];p.paras.forEach((t,pi)=>{let m;MARK.lastIndex=0;while(m=MARK.exec(t))out.push({k:m[1],en:m[2],vi:m[3]||'',alt:(m[4]||'').split(';').map(x=>x.trim()).filter(Boolean),pi,src:p.id})});return out};
+const plain=t=>t.replace(MARK,(m,k,en)=>en);
+const sents=t=>plain(t).split(/(?<=[.!?])\s+(?=[A-Z])/).filter(x=>x.trim());
+function viewEssay(m,p,head){
+ const kinds=[...new Set(marks(p).map(x=>x.k))];
+ let n=0;const paraHTML=p.paras.map((t,pi)=>`<div class="pp"><button data-para="${pi}" title="Nghe đoạn này">🔊</button><p>${esc(t).replace(/\[([a-z])\|([^|\]]+)(?:\|([^|\]]*))?(?:\|([^\]]*))?\]/g,(mm,k,en,vi,alt)=>`<mark class="${k}" data-k="${k}" data-en="${en}" data-vi="${vi||''}" data-alt="${alt||''}">${en}</mark>`)}</p></div>`).join('');
+ m.innerHTML=head+`<div class="prompt">📝 ${esc(p.prompt)}</div>`+(p.chart?chartSVG(p.chart):'')
+ +`<div class="card"><div class="row" style="margin-top:0"><b>Tô màu:</b><div class="legend" id="leg">${kinds.map(k=>`<button aria-pressed="true" data-k="${k}" style="border-color:var(${KN[k][1]});--b:var(${KN[k][1]})">${KN[k][0]}</button>`).join('')}</div></div>
+  <div class="row"><button class="btn sm" id="memo">🙈 Che cụm để học thuộc</button><button class="btn sm" id="radio">📻 Nghe cả bài</button><button class="btn sm grn" id="aiThis">🤖 AI chấm bài này</button><span class="wc">${plain(p.paras.join(' ')).split(/\s+/).length} từ</span></div></div>
+ <div class="card essay ${kinds.map(k=>'on-'+k).join(' ')}" id="ess">${paraHTML}</div>
+ <div class="card"><h3>📌 Ghi chú</h3><ul class="notes">${p.notes.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="card"><h3>⬆️ Nâng cấp câu</h3><div class="dtab"><table class="tbl upg"><tr><th>Bản gốc của chị</th><th>Gợi ý nâng cấp</th><th>Vì sao</th></tr>${p.upg.map(u=>`<tr><td>${esc(u[0])}</td><td><span class="ph" data-say="${esc(u[1])}">${esc(u[1])}</span></td><td>${esc(u[2])}</td></tr>`).join('')}</table></div></div>
+ <div id="aiRes"></div>`;
+ const ess=$('#ess');
+ $$('#leg button').forEach(b=>{const k=b.dataset.k;const paint=()=>{const on=b.getAttribute('aria-pressed')==='true';b.style.background=on?`var(${KN[k][1]})`:'#fff';b.style.color=on?'#fff':`var(${KN[k][1]})`};paint();
+  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);ess.classList.toggle('on-'+k,on);paint();SFX.tap()}});
+ $('#memo').onclick=e=>{const on=ess.classList.toggle('memo');e.target.textContent=on?'👀 Hiện lại cụm':'🙈 Che cụm để học thuộc';$$('#ess mark.rv').forEach(x=>x.classList.remove('rv'))};
+ ess.addEventListener('click',e=>{const mk=e.target.closest('mark');if(mk){if(ess.classList.contains('memo')&&!mk.classList.contains('rv')){mk.classList.add('rv');say(mk.dataset.en);return}showPop(mk,{en:mk.dataset.en,vi:mk.dataset.vi,alt:mk.dataset.alt.split(';').map(x=>x.trim()).filter(Boolean),k:mk.dataset.k});return}
+  const b=e.target.closest('[data-para]');if(b)playList(sents(p.paras[+b.dataset.para]),b)});
+ $('#radio').onclick=e=>playList(p.paras.flatMap(sents),e.target);
+ $('#aiThis').onclick=()=>{const r=$('#aiRes');r.innerHTML='<div class="card">⏳ AI đang chấm theo band descriptors…</div>';r.scrollIntoView({behavior:'smooth'});
+  gradeEssay({task:p.task,prompt:p.prompt,text:p.paras.map(plain).join('\n\n'),chart:p.chart}).then(o=>{r.innerHTML=essayResult(o,p.task);saveHist(o,p.task,p.title)})};
+ mark(p.id);
+}
+async function playList(list,btn){if(radioStop){radioStop();return}let stop=false;const old=btn&&btn.textContent;radioStop=()=>{stop=true;stopAll();radioStop=null;if(btn)btn.textContent=old};if(btn)btn.textContent='⏹ Dừng';
+ for(const t of list){if(stop)break;await say(t);await new Promise(r=>setTimeout(r,250))}if(!stop&&radioStop)radioStop()}
+/* popup cụm */
+function showPop(el,o){const pp=$('#pop');pp.innerHTML=`<button class="x" aria-label="Đóng">✕</button><div class="en">🔊 ${esc(o.en)}</div><div class="vi">${esc(o.vi)}</div>${o.k?`<div style="font-size:.8rem;color:var(${KN[o.k][1]});font-weight:700">${KN[o.k][0]}</div>`:''}
+ ${o.alt.length?`<div style="margin-top:6px;font-weight:700">Cách nói khác (bấm nghe):</div><div class="alt">${o.alt.map(a=>`<span data-say="${esc(a)}">↪ ${esc(a)}</span>`).join('')}</div>`:''}
+ <div class="row"><button class="btn sm grn" id="popSent">✍️ Đặt câu với cụm này (AI chấm)</button></div>`;
+ pp.classList.remove('hide');const r=el.getBoundingClientRect();let top=r.bottom+8,left=Math.min(r.left,innerWidth-pp.offsetWidth-10);if(top+pp.offsetHeight>innerHeight-10)top=Math.max(10,r.top-pp.offsetHeight-8);pp.style.top=top+'px';pp.style.left=Math.max(10,left)+'px';
+ say(o.en);pp.querySelector('.x').onclick=hidePop;pp.querySelector('.en').onclick=()=>say(o.en);
+ $('#popSent').onclick=()=>{hidePop();quickSent(o)}}
+function hidePop(){$('#pop').classList.add('hide')}
+document.addEventListener('pointerdown',e=>{if(!$('#pop').classList.contains('hide')&&!e.target.closest('#pop')&&!e.target.closest('mark'))hidePop()});
+function quickSent(o){const id='qs'+Date.now();const box=document.createElement('div');box.className='card pr';box.innerHTML=sentCard({phrase:o.en,vi:o.vi,task:'Đặt 1 câu của chị với cụm này.'},id);
+ const ai=$('#aiRes')||$('#main');ai.prepend(box);box.scrollIntoView({behavior:'smooth',block:'center'});bindSent(box,{phrase:o.en,vi:o.vi})}
+
+/* ======================= Ngân hàng cụm ======================= */
+function viewBank(m,p,head){
+ m.innerHTML=head+`<p class="crumb">Bấm cụm hoặc câu ví dụ để nghe · 📻 phát lần lượt cả nhóm (cụm → câu ví dụ).</p>`+p.groups.map((g,gi)=>`<div class="gh"><h3 style="color:var(${KN[g.k][1]})">${esc(g.g)}</h3><button class="btn sm" data-radio="${gi}">📻 Radio</button></div>
+ <div class="bank">${g.items.map((it,ii)=>`<div class="pc" id="pc${gi}_${ii}" style="border-left:6px solid var(${KN[g.k][1]})">${it[3]?spark(it[3]):''}<span class="en" data-say="${esc(it[0])}">🔊 ${esc(it[0])}</span><span class="vi">${esc(it[1])}</span><span class="ex" data-say="${esc(it[2])}">${hlEx(it[2],it[0])}</span><button class="btn sm" data-sent="${gi}_${ii}" style="align-self:flex-start">✍️ Đặt câu</button></div>`).join('')}</div>`).join('')+'<div id="aiRes"></div>';
+ m.querySelectorAll('[data-radio]').forEach(b=>b.onclick=async()=>{const g=p.groups[+b.dataset.radio];if(radioStop){radioStop();return}let stop=false;radioStop=()=>{stop=true;stopAll();radioStop=null;b.textContent='📻 Radio';$$('.pc.playing').forEach(x=>x.classList.remove('playing'))};b.textContent='⏹ Dừng';
+  for(let i=0;i<g.items.length&&!stop;i++){const c=$(`#pc${b.dataset.radio}_${i}`);$$('.pc.playing').forEach(x=>x.classList.remove('playing'));c.classList.add('playing');c.scrollIntoView({block:'nearest',behavior:'smooth'});await say(g.items[i][0]);if(stop)break;await new Promise(r=>setTimeout(r,400));await say(g.items[i][2]);await new Promise(r=>setTimeout(r,600))}if(radioStop)radioStop()});
+ m.querySelectorAll('[data-sent]').forEach(b=>b.onclick=()=>{const[gi,ii]=b.dataset.sent.split('_').map(Number),it=p.groups[gi].items[ii];quickSent({en:it[0],vi:it[1]})});
+}
+const hlEx=(ex,ph)=>{const words=N(ph).split(' ').filter(w=>w.length>2&&!/^(the|and|for|was|were|from)$/.test(w));let s=esc(ex);words.forEach(w=>{s=s.replace(new RegExp('\\b('+w.replace(/[$]/g,'\\$')+')\\b','i'),'<b>$1</b>')});return s};
+
+/* ======================= Thực hành ======================= */
+const MIC=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen(lang){return new Promise((res,rej)=>{if(!MIC)return rej(new Error('nomic'));const r=new MIC();r.lang=lang||'en-GB';r.interimResults=false;r.continuous=false;r.maxAlternatives=1;let got='';r.onresult=e=>{got=[...e.results].map(x=>x[0].transcript).join(' ')};r.onerror=e=>rej(new Error(e.error||'mic'));r.onend=()=>res(got);try{r.start()}catch(e){rej(e)}})}
+const sentCard=(it,id)=>`<span class="tag">Đặt câu</span><h3 style="margin-top:6px"><span class="ph" data-say="${esc(it.phrase)}">${esc(it.phrase)}</span> <small style="font-family:'Be Vietnam Pro';font-size:.9rem;color:var(--mut)">· ${esc(it.vi)}</small></h3><p>${esc(it.task)}</p><textarea id="${id}" placeholder="Gõ câu của chị ở đây…"></textarea><div class="row">${MIC?`<button class="btn sm" data-mic>🎤 Nói</button>`:''}<button class="btn sm pri" data-go>🤖 Chấm</button></div><div data-out></div>`;
+function bindSent(box,it){const ta=box.querySelector('textarea');const mic=box.querySelector('[data-mic]');
+ if(mic)mic.onclick=()=>{mic.textContent='🎙️ Đang nghe…';listen().then(t=>{ta.value=(ta.value+' '+t).trim()}).catch(()=>toast('Không bật được micro trên máy này.')).finally(()=>mic.textContent='🎤 Nói')};
+ box.querySelector('[data-go]').onclick=()=>{const out=box.querySelector('[data-out]');if(!ta.value.trim()){toast('Chị viết câu trước nhé!');return}out.innerHTML='<div class="res">⏳ Đang chấm…</div>';
+  gradeSent({phrase:it.phrase,vi:it.vi,text:ta.value}).then(o=>{out.innerHTML=sentResult(o);if(o.ok){SFX.ok();burst(out)}else SFX.no();if(!o.ok)addWrong({en:it.phrase,vi:it.vi})})}}
+function viewPractice(m,p,head){
+ m.innerHTML=head+`<p class="crumb">AI chấm theo <a href="#bands">band descriptors IELTS</a>. Khi chưa nối AI, máy kiểm tra nhanh tại chỗ (không cho band).</p>`+p.items.map((it,i)=>{const id='pi'+i;
+  if(it.type==='sent')return `<div class="card pr" data-i="${i}">${sentCard(it,id)}</div>`;
+  if(it.type==='para')return `<div class="card pr" data-i="${i}"><span class="tag">Viết đoạn · Task ${it.task}</span><p style="margin-top:8px">${it.ask}</p><div class="prompt">📝 ${esc(it.prompt)}</div>${it.chart?chartSVG(it.chart):''}<textarea class="big" id="${id}" placeholder="Viết ở đây…"></textarea><div class="row"><button class="btn sm pri" data-go>🤖 AI chấm đoạn này</button><span class="wc" data-wc>0 từ</span></div><div data-out></div></div>`;
+  if(it.type==='read')return `<div class="card pr" data-i="${i}"><span class="tag">Đọc to · phát âm</span><p class="q" style="margin:.5em 0">“${esc(it.text)}”</p><div class="row"><button class="btn sm" data-say="${esc(it.text)}">🔊 Nghe mẫu</button>${MIC?`<button class="btn sm pri" data-rec>🎤 Đọc theo</button>`:'<span class="crumb">Máy này chưa hỗ trợ nhận giọng nói (dùng Chrome/Edge).</span>'}</div><div data-out></div></div>`;
+  if(it.type==='speak')return `<div class="card pr" data-i="${i}"><span class="tag">Speaking Part 3</span><p class="q" style="margin:.5em 0"><span class="ph" data-say="${esc(it.q)}">${esc(it.q)}</span></p><p class="crumb">Nói 3–5 câu (≈40 giây). Máy chuyển giọng nói thành chữ, chị sửa được trước khi chấm.</p><textarea id="${id}" placeholder="Bấm 🎤 rồi nói, hoặc gõ câu trả lời…"></textarea><div class="row">${MIC?`<button class="btn sm" data-mic>🎤 Trả lời</button>`:''}<button class="btn sm pri" data-go>🤖 AI chấm Speaking</button></div><div data-out></div></div>`;
+ }).join('')+'<div id="aiRes"></div>';
+ m.querySelectorAll('.card.pr').forEach(box=>{const it=p.items[+box.dataset.i];const out=box.querySelector('[data-out]');const ta=box.querySelector('textarea');
+  if(it.type==='sent')return bindSent(box,it);
+  if(ta&&box.querySelector('[data-wc]'))ta.addEventListener('input',()=>box.querySelector('[data-wc]').textContent=ta.value.trim().split(/\s+/).filter(Boolean).length+' từ');
+  const mic=box.querySelector('[data-mic]');if(mic)mic.onclick=()=>{mic.textContent='🎙️ Đang nghe…';listen().then(t=>ta.value=(ta.value+' '+t).trim()).catch(()=>toast('Không bật được micro trên máy này.')).finally(()=>mic.textContent='🎤 Trả lời')};
+  if(it.type==='para')box.querySelector('[data-go]').onclick=()=>{if(ta.value.trim().split(/\s+/).length<15){toast('Đoạn hơi ngắn, chị viết thêm nhé!');return}out.innerHTML='<div class="res">⏳ AI đang chấm…</div>';gradeEssay({task:it.task,prompt:it.prompt,text:ta.value,part:true,ask:it.ask.replace(/<[^>]+>/g,''),chart:it.chart}).then(o=>{out.innerHTML=essayResult(o,it.task,true);mark(p.id)})};
+  if(it.type==='read')box.querySelector('[data-rec]')&&(box.querySelector('[data-rec]').onclick=e=>{const b=e.target;b.textContent='🎙️ Đang nghe…';listen().then(t=>{out.innerHTML=readResult(it.text,t);mark(p.id)}).catch(()=>toast('Không bật được micro.')).finally(()=>b.textContent='🎤 Đọc theo')});
+  if(it.type==='speak')box.querySelector('[data-go]').onclick=()=>{if(!ta.value.trim()){toast('Chị trả lời trước nhé!');return}out.innerHTML='<div class="res">⏳ AI đang chấm…</div>';gradeSpeak({q:it.q,text:ta.value}).then(o=>{out.innerHTML=speakResult(o);mark(p.id)})};
+ })}
+/* so khớp đọc to */
+function readResult(target,got){const a=N(target).split(' '),b=N(got).split(' ').filter(Boolean);
+ const dp=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+ const ok=new Set();let i=0,j=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){ok.add(i);i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
+ const pc=Math.round(ok.size/a.length*100);pc>=85?SFX.ok():SFX.no();
+ return `<div class="res ${pc<70?'bad':''}"><b>Máy nghe được:</b> “${esc(got||'(không nghe rõ)')}”<div style="margin:.5em 0">${a.map((w,k)=>`<span class="wd ${ok.has(k)?'ok':'miss'}">${esc(w)}</span>`).join(' ')}</div><b style="font-size:1.2rem">${pc}% từ được nhận đúng</b> · ${pc>=90?pick(PRAISE):pc>=70?'Khá tốt! Luyện lại các từ tô vàng.':'Bấm 🔊 nghe mẫu rồi đọc chậm lại nhé.'}<div class="src">Từ tô vàng = máy chưa nghe ra (thường do phát âm/âm cuối). Đây là kiểm tra độ rõ, không thay cho chấm Pronunciation đầy đủ.</div></div>`}
+
+/* ======================= AI ======================= */
+const post=(o,ms)=>{if(!CFG.scriptUrl)return Promise.reject(new Error('nourl'));const ctl=window.AbortController?new AbortController():null;const t=setTimeout(()=>ctl&&ctl.abort(),ms||60000);
+ return fetch(CFG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),signal:ctl&&ctl.signal}).then(r=>r.json()).finally(()=>clearTimeout(t))};
+const LINK=['however','moreover','furthermore','in addition','therefore','consequently','as a result','for example','for instance','to illustrate','to be specific','specifically','in conclusion','on the one hand','on the other hand','while','whereas','although','meanwhile','firstly','secondly','overall','in contrast','conversely','thus','thereby','respectively','in terms of','with regard to'];
+const BANK=()=>D.days.flatMap(d=>d.parts.flatMap(p=>p.kind==='bank'?p.groups.flatMap(g=>g.items.map(i=>i[0])):p.kind==='essay'?marks(p).map(x=>x.en):[]));
+const core=ph=>N(ph).split(' ').filter(w=>w&&!/^(sb|sth|x|y)$/.test(w));
+const hasPhrase=(text,ph)=>{const t=' '+N(text)+' ';const parts=N(ph.replace(/…|\.\.\./g,'|')).split('|').map(x=>x.trim()).filter(Boolean);
+ return parts.every(pt=>{const w=pt.split(' ');return w.every(x=>new RegExp('\\b'+x.replace(/[$]/g,'\\$').replace(/(e?s|ed|ing)$/,'')+'\\w*\\b').test(t))})};
+function gradeSent(o){return post(Object.assign({action:'ielts',mode:'sentence'},o),40000).then(r=>{if(!r||r.error||typeof r.score!=='number')throw r;r.src='ai';return r}).catch(()=>localSent(o))}
+function localSent(o){const t=o.text.trim(),w=t.split(/\s+/).length,used=hasPhrase(t,o.phrase);const errors=[];
+ if(!/^[A-Z]/.test(t))errors.push('Viết hoa chữ cái đầu câu');if(!/[.!?]$/.test(t))errors.push('Thiếu dấu chấm cuối câu');if(w<7)errors.push('Câu hơi ngắn – IELTS cần câu đủ ý (≥ 8 từ)');
+ if(/\b\d+\$/.test(t))errors.push('Đơn vị tiền đặt trước số: $42 (không phải 42$)');
+ const ok=used&&!errors.length;return{src:'local',ok,score:null,used,corrected:'',errors:errors.map(e=>({wrong:'',right:'',why:e})),tip_vi:used?(ok?'Đã dùng đúng cụm. Khi nối AI, chị sẽ được chấm độ tự nhiên & ngữ pháp kỹ hơn.':'Đã dùng cụm, sửa các điểm trên nhé.'):'Câu chưa có cụm “'+o.phrase+'”. Chị thử lại nhé!'}}
+function sentResult(o){return `<div class="res ${o.ok?'':'bad'}"><div class="fb ${o.ok?'ok':'no'}">${o.ok?'✅ '+pick(PRAISE):'❌ '+pick(OOPS)} ${o.score!=null?`<span style="float:right">${o.score}/10</span>`:''}</div>
+ ${o.used===false?'<p>⚠️ Câu chưa dùng đúng cụm yêu cầu.</p>':''}
+ ${o.corrected?`<p><b>Câu sửa:</b> <span class="ph" data-say="${esc(o.corrected)}">${esc(o.corrected)}</span></p>`:''}
+ ${o.errors&&o.errors.length?`<ul class="err">${o.errors.map(e=>`<li>${e.wrong?`<s>${esc(e.wrong)}</s> → <b>${esc(e.right)}</b> `:''}${esc(e.why||'')}</li>`).join('')}</ul>`:''}
+ ${o.better?`<p><b>Nâng band:</b> <span class="ph" data-say="${esc(o.better)}">${esc(o.better)}</span></p>`:''}
+ ${o.tip_vi?`<p>💡 ${esc(o.tip_vi)}</p>`:''}<div class="src">${o.src==='ai'?'🤖 AI chấm':'🖥️ Kiểm tra nhanh tại máy (chưa nối AI)'}</div></div>`}
+function gradeEssay(o){return post(Object.assign({action:'ielts',mode:o.part?'para':'essay'},o,{chart:o.chart?JSON.stringify(o.chart):''}),90000).then(r=>{if(!r||r.error||!r.crit)throw r;r.src='ai';return r}).catch(e=>localEssay(o,e))}
+function localEssay(o,e){const t=o.text,words=t.trim().split(/\s+/).filter(Boolean),wc=words.length,paras=t.split(/\n\s*\n/).filter(x=>x.trim()).length;
+ const sent=t.split(/[.!?]+\s/).filter(x=>x.trim().length>3);const links=LINK.filter(l=>new RegExp('\\b'+l+'\\b','i').test(t));
+ const bank=[...new Set(BANK())].filter(ph=>ph.length>8&&hasPhrase(t,ph));const cnt={};words.map(w=>N(w)).filter(w=>w.length>4).forEach(w=>cnt[w]=(cnt[w]||0)+1);
+ const rep=Object.entries(cnt).filter(x=>x[1]>=4).sort((a,b)=>b[1]-a[1]).slice(0,5);const min=o.part?0:(o.task===1?150:250);const chk=[];
+ if(min)chk.push([wc>=min,`Số từ: ${wc} (tối thiểu ${min})`]);
+ if(!o.part)chk.push([paras>=4,`Số đoạn: ${paras} (nên 4 đoạn)`]);
+ if(o.task===1&&!o.part)chk.push([/overall|in general|it is (clear|evident)|from an overall perspective/i.test(t),'Có câu Overview (Overall / From an overall perspective…)']);
+ if(o.task===2&&!o.part)chk.push([/\b(I (believe|think|would contend|am of the (opinion|view)|assert|agree|disagree))\b/i.test(t),'Có câu nêu quan điểm (I believe that…)']);
+ chk.push([links.length>=4,`Từ nối: ${links.length} (${links.slice(0,8).join(', ')||'—'})`]);
+ chk.push([bank.length>=3,`Cụm đã học dùng trong bài: ${bank.length}${bank.length?' ('+bank.slice(0,6).join(' · ')+')':''}`]);
+ chk.push([!rep.length,rep.length?`Từ lặp nhiều: ${rep.map(r=>r[0]+' ×'+r[1]).join(', ')}`:'Không lặp từ quá nhiều']);
+ return{src:'local',why:e&&e.error,checks:chk,wc}}
+function essayResult(o,task,part){if(o.src==='local')return `<div class="res bad"><h3>🖥️ Kiểm tra sơ bộ tại máy</h3><p>AI chưa được nối nên <b>chưa cho band</b> (không chấm cảm tính). Các điểm kỹ thuật:</p><ul>${o.checks.map(c=>`<li>${c[0]?'✅':'⚠️'} ${esc(c[1])}</li>`).join('')}</ul><div class="src">Khi nối AI (Code.gs mới), phần này sẽ cho band 4 tiêu chí theo IELTS band descriptors.</div></div>`;
+ const C=o.crit,names=task===1?{TA:'Task Achievement',CC:'Coherence & Cohesion',LR:'Lexical Resource',GRA:'Grammar'}:{TA:'Task Response',CC:'Coherence & Cohesion',LR:'Lexical Resource',GRA:'Grammar'};
+ return `<div class="res"><div class="overall"><b>${o.overall}</b><div>${part?'Ước tính band cho đoạn này':'Band ước tính Task '+task}<br><small>${o.wc||''} từ · trung bình 4 tiêu chí, làm tròn 0.5 theo IELTS</small></div></div>
+ <div class="bands">${Object.keys(names).map(k=>`<div class="bd"><div style="font-weight:700;font-size:.85rem">${names[k]}</div><b>${C[k]?C[k].band:'–'}</b><div class="bar"><i style="width:${(C[k]?C[k].band:0)/9*100}%"></i></div><div style="font-size:.85rem;margin-top:4px">${esc(C[k]?C[k].why:'')}</div></div>`).join('')}</div>
+ ${o.errors&&o.errors.length?`<h3>✏️ Lỗi cần sửa</h3><ul class="err">${o.errors.map(e=>`<li><s>${esc(e.wrong)}</s> → <b>${esc(e.right)}</b> <i>${esc(e.why||'')}</i></li>`).join('')}</ul>`:''}
+ ${o.upgrades&&o.upgrades.length?`<h3>⬆️ Nâng band</h3><ul class="err">${o.upgrades.map(e=>`<li>${esc(e.from)} → <span class="ph" data-say="${esc(e.to)}">${esc(e.to)}</span></li>`).join('')}</ul>`:''}
+ ${o.next_vi?`<p>💡 <b>Để lên band tiếp theo:</b> ${esc(o.next_vi)}</p>`:''}
+ ${o.improved?`<details><summary><b>Xem bản viết lại (band cao hơn)</b></summary><p style="white-space:pre-wrap">${esc(o.improved)}</p></details>`:''}
+ <div class="src">🤖 AI chấm theo IELTS Writing Band Descriptors (public version) · ${esc(o.model||'')}. Kết quả là ước tính để tự luyện, không thay điểm thi chính thức.</div></div>`}
+function gradeSpeak(o){return post(Object.assign({action:'ielts',mode:'speak'},o),60000).then(r=>{if(!r||r.error||!r.crit)throw r;r.src='ai';return r}).catch(()=>{const w=o.text.trim().split(/\s+/).length,l=LINK.filter(x=>new RegExp('\\b'+x+'\\b','i').test(o.text));return{src:'local',checks:[[w>=40,`Độ dài: ${w} từ (Part 3 nên ≥ 40 từ)`],[l.length>=2,`Từ nối: ${l.join(', ')||'—'}`],[/because|since|this is why|for example|for instance/i.test(o.text),'Có giải thích lý do / ví dụ']]}})}
+function speakResult(o){if(o.src==='local')return essayResult(o,2,true).replace('Kiểm tra sơ bộ tại máy','Kiểm tra sơ bộ Speaking');
+ const C=o.crit;return `<div class="res"><div class="overall"><b>${o.overall}</b><div>Band ước tính Speaking<br><small>FC · LR · GRA (P: xem bài Đọc to)</small></div></div><div class="bands">${['FC','LR','GRA'].map(k=>`<div class="bd"><div style="font-weight:700;font-size:.85rem">${k}</div><b>${C[k]?C[k].band:'–'}</b><div style="font-size:.85rem">${esc(C[k]?C[k].why:'')}</div></div>`).join('')}</div>
+ ${o.errors&&o.errors.length?`<ul class="err">${o.errors.map(e=>`<li><s>${esc(e.wrong)}</s> → <b>${esc(e.right)}</b> <i>${esc(e.why||'')}</i></li>`).join('')}</ul>`:''}${o.improved?`<p><b>Câu trả lời mẫu nâng band:</b> <span class="ph" data-say="${esc(o.improved)}">${esc(o.improved)}</span></p>`:''}${o.next_vi?`<p>💡 ${esc(o.next_vi)}</p>`:''}<div class="src">🤖 AI chấm theo IELTS Speaking Band Descriptors. Phát âm (P) không chấm được từ chữ viết.</div></div>`}
+
+/* ======================= Trả bài ======================= */
+function poolFor(p){const out=[];p.from.forEach(id=>{const q=PART[id];if(q.kind==='essay')marks(q).filter(x=>x.vi).forEach(x=>out.push({en:x.en,vi:x.vi,alt:x.alt,k:x.k}));if(q.kind==='bank')q.groups.forEach(g=>g.items.forEach(i=>out.push({en:i[0],vi:i[1],alt:[],k:g.k,ex:i[2],s:i[3]})))});
+ const seen=new Set();return out.filter(x=>{const k=N(x.en);if(seen.has(k))return false;seen.add(k);return true})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hint=(en,lv)=>en.split(' ').map(w=>w==='…'?'…':lv>=2?w:w[0]+w.slice(1).replace(/[a-z]/gi,'_')).join(' ');
+const okAns=(inp,it)=>{const a=N(inp);return[it.en,...(it.alt||[])].some(x=>N(x)===a)};
+function viewReview(m,p,head){const pool=poolFor(p);let mode=LS.get('ie-rvmode','vi');
+ m.innerHTML=head+`<p class="crumb">Ôn <b>cả cụm</b> (không ôn từ lẻ): ${pool.length} cụm từ bài của chị + ngân hàng cụm. Sai sẽ vào mục 🧠 Cụm hay quên.</p><div class="modes" id="modes">
+ <button data-m="vi">🇻🇳 Nghĩa → viết cụm</button><button data-m="cz">✍️ Điền lại bài của chị</button><button data-m="pic">📈 Nhìn hình chọn cụm</button><button data-m="dict">🎧 Nghe → chép cụm</button></div><div id="rv"></div>`;
+ const go=md=>{mode=md;LS.set('ie-rvmode',md);$$('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===md));stopAll();
+  if(md==='cz')return rvCloze(p);if(md==='pic')return rvPic(pool,p);rvType(pool,md,p)};
+ $$('#modes button').forEach(b=>b.onclick=()=>{SFX.tap();go(b.dataset.m)});go(mode)}
+function rvType(pool,md,p,list){const items=list||shuffle(pool).slice(0,15);let i=0,score=0,lv=0,tried=false;const R=$('#rv')||$('#main');
+ const draw=()=>{if(i>=items.length){R.innerHTML=`<div class="card" style="text-align:center"><h2>🎉 ${score}/${items.length}</h2><p>${score===items.length?pick(PRAISE):'Ôn lại các cụm sai trong 🧠 Cụm hay quên nhé!'}</p><button class="btn grn" id="again">🔁 Làm lượt mới</button></div>`;score>=items.length*.8&&(SFX.win(),p&&mark(p.id));$('#again').onclick=()=>rvType(pool,md,p,list);return}
+  const it=items[i];lv=0;tried=false;
+  R.innerHTML=`<div class="prog"><i style="width:${i/items.length*100}%"></i></div><div class="card q"><div class="crumb">Câu ${i+1}/${items.length} · ${KN[it.k]?KN[it.k][0]:''}</div>
+   ${md==='vi'?`<div class="vi">${esc(it.vi)}</div>`:`<div class="row" style="margin-top:0"><button class="btn pri" id="play">🔊 Nghe cụm</button><span class="crumb">${esc(it.vi)}</span></div>`}
+   <input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ cả cụm tiếng Anh…"><div class="hint" id="hint"></div>
+   <div class="row"><button class="btn sm" id="hb">💡 Gợi ý</button><button class="btn sm pri" id="ck">Kiểm tra</button><button class="btn sm" id="sk">Bỏ qua →</button></div><div id="fb"></div></div>`;
+  const A=$('#ans');A.focus();if(md==='dict'){$('#play').onclick=()=>say(it.en);setTimeout(()=>say(it.en),300)}
+  $('#hb').onclick=()=>{lv++;$('#hint').textContent=hint(it.en,lv)};
+  const next=()=>{i++;draw()};$('#sk').onclick=()=>{addWrong(it);next()};
+  const check=()=>{if($('#ck').dataset.done)return next();if(okAns(A.value,it)){if(!tried&&!lv)score++;SFX.ok();burst(A);$('#fb').innerHTML=`<div class="fb ok">✅ ${pick(PRAISE)} <span class="ph" data-say="${esc(it.en)}">${esc(it.en)}</span></div>${it.ex?`<p class="crumb">${esc(it.ex)}</p>`:''}`;say(it.en);$('#ck').textContent='Tiếp →';$('#ck').dataset.done=1}
+   else{SFX.no();if(!tried)addWrong(it);tried=true;$('#fb').innerHTML=`<div class="fb no">❌ ${pick(OOPS)}</div><p>Đáp án: <span class="ph" data-say="${esc(it.en)}">${esc(it.en)}</span>${it.alt&&it.alt.length?` · cũng được: ${it.alt.map(esc).join(' / ')}`:''}</p><p class="crumb">Gõ lại cho đúng rồi bấm Kiểm tra.</p>`}};
+  $('#ck').onclick=check;A.addEventListener('keydown',e=>{if(e.key==='Enter')check()})};draw()}
+function rvCloze(p){const R=$('#rv');const es=p.from.map(id=>PART[id]).filter(x=>x.kind==='essay');let ei=+LS.get('ie-cz-'+p.id,0)||0;if(ei>=es.length)ei=0;
+ const draw=()=>{const e=es[ei];let n=0;const html=e.paras.map(t=>'<p>'+esc(t).replace(/\[([a-z])\|([^|\]]+)(?:\|([^|\]]*))?(?:\|([^\]]*))?\]/g,(mm,k,en,vi)=>{if(!/[tcpo]/.test(k))return en;const id='cz'+(n++);return `<input id="${id}" data-a="${esc(en)}" data-vi="${esc(vi||'')}" title="${esc(vi||'')}" size="${Math.max(6,en.length)}" autocomplete="off" spellcheck="false">`})+'</p>').join('');
+  R.innerHTML=`<div class="row" style="margin-top:0">${es.map((x,i)=>`<button class="btn sm ${i===ei?'grn':''}" data-e="${i}">${esc(x.title.replace('Bài của chị · ',''))}</button>`).join('')}</div>
+  <div class="card"><p class="crumb">Điền lại các cụm đã tô màu trong bài của chị (rê chuột/chạm vào ô để xem nghĩa). Gõ xong bấm Chấm.</p><div class="essay cz">${html}</div>
+  <div class="row"><button class="btn sm" id="czh">💡 Hiện chữ cái đầu</button><button class="btn pri" id="czk">Chấm</button><button class="btn sm" id="czs">Xem đáp án</button><span class="wc" id="czr"></span></div></div>`;
+  $$('#rv [data-e]').forEach(b=>b.onclick=()=>{ei=+b.dataset.e;LS.set('ie-cz-'+p.id,ei);draw()});
+  $$('#rv .cz input').forEach(inp=>inp.addEventListener('focus',()=>{if(inp.dataset.vi)toast('💬 '+inp.dataset.vi,1600)}));
+  $('#czh').onclick=()=>$$('#rv .cz input').forEach(inp=>{if(!inp.value)inp.placeholder=inp.dataset.a.split(' ').map(w=>w[0]+'…').join(' ')});
+  $('#czs').onclick=()=>$$('#rv .cz input').forEach(inp=>{if(!inp.classList.contains('ok')){inp.value=inp.dataset.a;inp.classList.add('no')}});
+  $('#czk').onclick=()=>{let ok=0,all=0;$$('#rv .cz input').forEach(inp=>{all++;const g=N(inp.value)===N(inp.dataset.a);inp.classList.toggle('ok',g);inp.classList.toggle('no',!g&&inp.value!=='');if(g)ok++;else if(inp.value)addWrong({en:inp.dataset.a,vi:inp.dataset.vi})});
+   $('#czr').textContent=`${ok}/${all} cụm đúng`;ok===all?(SFX.win(),mark(p.id)):ok>all*.7?SFX.ok():SFX.no()}};draw()}
+function rvPic(pool,p){const R=$('#rv');const T=pool.filter(x=>x.s);if(T.length<4){R.innerHTML='<div class="card">Phần này dùng cho Day có biểu đồ đường (Line graph). Chị chọn kiểu ôn khác nhé.</div>';return}
+ const items=shuffle(T).slice(0,10);let i=0,sc=0;
+ const draw=()=>{if(i>=items.length){R.innerHTML=`<div class="card" style="text-align:center"><h2>📈 ${sc}/${items.length}</h2><button class="btn grn" id="again">🔁 Lượt mới</button></div>`;if(sc>=8){SFX.win();mark(p.id)}$('#again').onclick=()=>rvPic(pool,p);return}
+  const it=items[i];const opts=shuffle([it,...shuffle(T.filter(x=>x.s!==it.s&&!(x.s+it.s).match(/(up.*up|down.*down)/))).slice(0,3)]);
+  R.innerHTML=`<div class="prog"><i style="width:${i/items.length*100}%"></i></div><div class="card q" style="text-align:center"><div class="crumb">Câu ${i+1}/${items.length} · Đường này mô tả bằng cụm nào?</div>${spark(it.s,260,110)}
+  <div class="abcd">${opts.map((o,k)=>`<button data-k="${k}">${'ABCD'[k]}. ${esc(o.en)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  $$('#rv .abcd button').forEach(b=>b.onclick=()=>{if(b.parentNode.dataset.done)return;b.parentNode.dataset.done=1;const o=opts[+b.dataset.k];const good=o===it;
+   $$('#rv .abcd button').forEach((x,k)=>{if(opts[k]===it)x.classList.add('ok')});if(!good){b.classList.add('no');SFX.no();addWrong(it)}else{sc++;SFX.ok();burst(b)}
+   $('#fb').innerHTML=`<p class="fb ${good?'ok':'no'}">${good?pick(PRAISE):pick(OOPS)}</p><p>${esc(it.en)} = ${esc(it.vi)}</p><p class="crumb">${esc(it.ex||'')}</p><button class="btn grn" id="nx">Tiếp →</button>`;say(it.ex||it.en);$('#nx').onclick=()=>{i++;draw()}})};draw()}
+/* cụm hay quên */
+function addWrong(it){const w=LS.get('ie-wrong',[]);if(!w.find(x=>N(x.en)===N(it.en)))w.push({en:it.en,vi:it.vi,alt:it.alt||[],k:it.k||'',n:1});else w.find(x=>N(x.en)===N(it.en)).n++;LS.set('ie-wrong',w.slice(-200))}
+function viewWrong(m){const w=LS.get('ie-wrong',[]);m.innerHTML=`<h2>🧠 Cụm hay quên</h2><p class="crumb">${w.length} cụm chị từng làm sai. Ôn đến khi đúng thì bấm ✓ để bỏ khỏi danh sách.</p>`+(w.length?`<div class="row"><button class="btn pri" id="wgo">🔁 Ôn tất cả (nghĩa → cụm)</button><button class="btn sm" id="wclr">Xoá danh sách</button></div><div id="rv"></div><div class="bank" style="margin-top:12px">${w.map((x,i)=>`<div class="pc"><span class="en" data-say="${esc(x.en)}">🔊 ${esc(x.en)}</span><span class="vi">${esc(x.vi)} · sai ${x.n} lần</span><button class="btn sm" data-rm="${i}" style="align-self:flex-start">✓ Đã thuộc</button></div>`).join('')}</div>`:'<div class="card">Chưa có cụm nào. Làm phần 🔁 Trả bài nhé!</div>');
+ if(!w.length)return;$('#wgo').onclick=()=>rvType(w,'vi',null,shuffle(w));$('#wclr').onclick=()=>{LS.set('ie-wrong',[]);viewWrong(m)};m.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{w.splice(+b.dataset.rm,1);LS.set('ie-wrong',w);viewWrong(m)})}
+
+/* ======================= Band descriptors ======================= */
+function viewBands(m){let tab='w';const draw=()=>{const crit=D.bands[tab];
+ m.innerHTML=`<h2>📏 IELTS Band Descriptors</h2><p class="crumb">${esc(D.src)}</p><div class="modes"><button data-t="w" aria-pressed="${tab==='w'}">✍️ Writing</button><button data-t="s" aria-pressed="${tab==='s'}">🗣️ Speaking</button></div>
+ <div class="card dtab"><table><tr><th>Band</th>${crit.map(c=>`<th>${esc(c[0])}<br><small style="font-weight:500">${esc(c[2])}</small></th>`).join('')}</tr>${[9,8,7,6,5,4].map(b=>`<tr><td>${b}</td>${crit.map(c=>`<td>${esc(c[3][b])}</td>`).join('')}</tr>`).join('')}</table></div>
+ <div class="card"><h3>Cách tính điểm</h3><ul><li>Mỗi tiêu chí chấm từ 0–9 (số nguyên). Điểm mỗi Task = trung bình 4 tiêu chí.</li><li>Writing tổng = (Task 1 + Task 2 × 2) ÷ 3, làm tròn 0.5 gần nhất (.25 → lên .5; .75 → lên số nguyên).</li><li>Task 1 dưới 150 từ, Task 2 dưới 250 từ: bị trừ ở Task Achievement/Response.</li><li>Muốn đạt 7 ở một tiêu chí: phải thoả <b>tất cả</b> ý của band 7 trong tiêu chí đó.</li></ul></div>
+ <div class="card"><h3>📈 Lịch sử chấm của chị</h3>${histHTML()}</div>`;
+ m.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()})};draw()}
+function saveHist(o,task,title){if(o.src!=='ai')return;const h=LS.get('ie-hist',[]);h.push({d:new Date().toLocaleDateString('vi-VN'),t:task,ti:title||'',o:o.overall,c:Object.fromEntries(Object.entries(o.crit).map(([k,v])=>[k,v.band]))});LS.set('ie-hist',h.slice(-60))}
+const histHTML=()=>{const h=LS.get('ie-hist',[]);return h.length?`<div class="hist">${h.slice().reverse().map(x=>`<span>${esc(x.d)} · T${x.t} ${esc(x.ti)} · <b>${x.o}</b> <small>(${Object.entries(x.c).map(([k,v])=>k+' '+v).join(', ')})</small></span>`).join('')}</div>`:'<p class="crumb">Chưa có bài nào được AI chấm.</p>'};
+
+/* ======================= Chấm cả bài ======================= */
+function viewGrade(m){const dr=LS.get('ie-draft',{task:2,prompt:'',text:''});
+ m.innerHTML=`<h2>🤖 Chấm cả bài theo band descriptors</h2><p class="crumb">Dán đề + bài viết. AI chấm 4 tiêu chí theo IELTS Writing Band Descriptors, chỉ lỗi, gợi ý nâng band. Bài nháp được lưu trên máy.</p>
+ <div class="card"><div class="modes"><button data-t="1">Task 1</button><button data-t="2">Task 2</button></div><label><b>Đề bài</b></label><textarea id="gp" placeholder="Dán đề bài…">${esc(dr.prompt)}</textarea><label><b>Bài viết</b></label><textarea class="big" id="gt" placeholder="Dán hoặc viết bài ở đây…">${esc(dr.text)}</textarea>
+ <div class="row"><button class="btn pri" id="gg">🤖 Chấm bài</button><span class="wc" id="gw"></span></div></div><div id="gr"></div><div class="card"><h3>📈 Lịch sử chấm</h3>${histHTML()}</div>`;
+ let task=dr.task;const st=()=>{$$('[data-t]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===task));const w=$('#gt').value.trim().split(/\s+/).filter(Boolean).length,min=task===1?150:250;$('#gw').textContent=`${w} từ / tối thiểu ${min}`;$('#gw').style.color=w>=min?'var(--grn)':'var(--red)';LS.set('ie-draft',{task,prompt:$('#gp').value,text:$('#gt').value})};st();
+ $$('[data-t]').forEach(b=>b.onclick=()=>{task=+b.dataset.t;st()});$('#gt').oninput=st;$('#gp').oninput=st;
+ $('#gg').onclick=()=>{if($('#gt').value.trim().split(/\s+/).length<40){toast('Bài quá ngắn để chấm.');return}$('#gr').innerHTML='<div class="card">⏳ AI đang chấm… (khoảng 20–40 giây)</div>';
+  gradeEssay({task,prompt:$('#gp').value,text:$('#gt').value}).then(o=>{$('#gr').innerHTML=essayResult(o,task);saveHist(o,task,'Bài tự dán')})}}
+}
+</script>
+</body>
+</html>
