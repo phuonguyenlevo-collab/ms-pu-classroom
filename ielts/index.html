@@ -423,7 +423,7 @@ function readResult(target,got){const a=N(target).split(' '),b=N(got).split(' ')
 
 /* ======================= AI ======================= */
 const post=(o,ms)=>{if(!CFG.scriptUrl)return Promise.reject(new Error('nourl'));const ctl=window.AbortController?new AbortController():null;const t=setTimeout(()=>ctl&&ctl.abort(),ms||60000);
- return fetch(CFG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),signal:ctl&&ctl.signal}).then(r=>r.json()).finally(()=>clearTimeout(t))};
+ return fetch(CFG.scriptUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),signal:ctl&&ctl.signal}).then(r=>r.text()).then(x=>{try{return JSON.parse(x)}catch(_){throw{error:'html',detail:x.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,160)}}}).finally(()=>clearTimeout(t))};
 const LINK=['however','moreover','furthermore','in addition','therefore','consequently','as a result','for example','for instance','to illustrate','to be specific','specifically','in conclusion','on the one hand','on the other hand','while','whereas','although','meanwhile','firstly','secondly','overall','in contrast','conversely','thus','thereby','respectively','in terms of','with regard to'];
 const BANK=()=>D.days.flatMap(d=>d.parts.flatMap(p=>p.kind==='bank'?p.groups.flatMap(g=>g.items.map(i=>i[0])):p.kind==='essay'?marks(p).map(x=>x.en):[]));
 const core=ph=>N(ph).split(' ').filter(w=>w&&!/^(sb|sth|x|y)$/.test(w));
@@ -433,10 +433,11 @@ let AIWHY='';
 function noteAI(e){const er=e&&e.error;
  if(er==='nokey')AIWHY='Apps Script đã có bản mới nhưng <b>chưa có khoá AI (Gemini)</b>. Chị bấm nút bên dưới để dán khoá.';
  else if(er==='ai')AIWHY='Đã có khoá AI nhưng Gemini báo lỗi'+(e.detail?': <code>'+esc(String(e.detail).slice(0,160))+'</code>':'')+'. Có thể khoá sai hoặc hết lượt miễn phí trong ngày.';
+ else if(er==='html')AIWHY='Apps Script trả về trang lỗi thay vì kết quả'+(e.detail?' (<code>'+esc(e.detail)+'</code>)':'')+'. Thường do <b>chưa cấp quyền gọi AI</b>: trong Apps Script chọn hàm <b>capQuyenAI</b> → ▷ Chạy → Cho phép, rồi Triển khai Phiên bản mới.';
  else if(er)AIWHY='Apps Script báo: '+esc(String(er));
  else if(e&&typeof e==='object'&&!(e instanceof Error))AIWHY='Apps Script đang chạy <b>bản cũ</b> (chưa nhận lệnh IELTS). Chị kiểm tra lại đã dán Code.gs mới và chọn <b>Phiên bản mới</b> khi triển khai chưa.';
  else if(e&&e.message==='nourl')AIWHY='Web chưa nối Apps Script (config.js).';
- else AIWHY='Không kết nối được Apps Script'+(e&&e.name==='AbortError'?' (chờ quá lâu)':'')+'. Chị thử lại sau ít phút.';}
+ else AIWHY='Không kết nối được Apps Script'+(e&&e.name==='AbortError'?' (chờ quá lâu)':'')+'. Hay gặp nhất là <b>chưa cấp quyền gọi AI</b> (chạy hàm <b>capQuyenAI</b> trong Apps Script → Cho phép → Triển khai Phiên bản mới) hoặc lúc triển khai chưa chọn <b>Người có quyền truy cập: Bất kỳ ai</b>.';}
 function aiWhyHTML(){return `<div class="aiwhy">🔎 <b>Vì sao chưa có AI:</b> ${AIWHY||'chưa rõ'}<div style="margin-top:6px"><button class="btn" onclick="aiKeyDlg()">🔑 Dán khoá AI</button> <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Lấy khoá miễn phí ở Google AI Studio ↗</a></div></div>`}
 function aiKeyDlg(){let d=document.getElementById('aikd');if(d)d.remove();d=document.createElement('div');d.id='aikd';
  d.innerHTML=`<div class="aikb"><h3>🔑 Khoá AI (Gemini)</h3><p>Khoá dùng chung cho cả bài Movers/Flyers. Dán khoá lấy ở <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a> (bấm <i>Create API key</i>).</p><label>Mật khẩu giáo viên<input id="aikp" type="password" placeholder="mật khẩu nút Giáo viên"></label><label>Khoá AI<input id="aikk" placeholder="AIza..."></label><div id="aikm"></div><div class="row"><button class="btn pri" id="aiks">Lưu & thử</button><button class="btn" id="aikx">Đóng</button></div></div>`;
@@ -446,7 +447,7 @@ function aiKeyDlg(){let d=document.getElementById('aikd');if(d)d.remove();d=docu
    if(r&&r.error)m.innerHTML='❌ '+esc(r.error);
    else if(r&&r.test&&!r.test.error){m.innerHTML='✅ Đã lưu, AI chạy tốt! Chị bấm chấm lại bài nhé.';AIWHY=''}
    else m.innerHTML='⚠️ Đã lưu khoá nhưng thử chấm lỗi: '+esc(JSON.stringify(r&&r.test||r).slice(0,200));
-  }).catch(e=>{m.innerHTML='❌ Không kết nối được Apps Script.'})}}
+  }).catch(e=>{noteAI(e);m.innerHTML='❌ '+AIWHY})}}
 function gradeSent(o){return post(Object.assign({action:'ielts',mode:'sentence'},o),40000).then(r=>{if(!r||r.error||typeof r.score!=='number')throw r;r.src='ai';return r}).catch(e=>{noteAI(e);return localSent(o)})}
 function localSent(o){const t=o.text.trim(),w=t.split(/\s+/).length,used=hasPhrase(t,o.phrase);const errors=[];
  if(!/^[A-Z]/.test(t))errors.push('Viết hoa chữ cái đầu câu');if(!/[.!?]$/.test(t))errors.push('Thiếu dấu chấm cuối câu');if(w<7)errors.push('Câu hơi ngắn – IELTS cần câu đủ ý (≥ 8 từ)');
