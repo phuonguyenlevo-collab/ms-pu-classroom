@@ -220,6 +220,30 @@ body.nobi .vi{display:none!important}
 .fntab td.vn{color:#044529}
 .fnb{margin-top:.5em;padding:.45em .6em;background:#eef7f0;border-radius:10px;border-left:4px solid #044529}
 body.nobi .fntab td.vn,body.nobi .fntab th:last-child{display:none}
+.spbtn{position:fixed;right:16px;bottom:16px;z-index:60;display:none;border:3px solid #562400;background:#044529;color:#fff;font:800 17px "Be Vietnam Pro",sans-serif;padding:.55em 1.1em;border-radius:999px;box-shadow:0 6px 0 #562400;cursor:pointer}
+.spbtn.on{display:block}.spbtn:active{transform:translateY(3px);box-shadow:0 3px 0 #562400}
+.clipbox{width:min(980px,96vw);max-width:none;max-height:96vh;overflow:auto}
+.clipstage{border:3px solid #562400;border-radius:18px;overflow:hidden;background:#fffbe9;margin:.5em 0}
+.clipstage svg{display:block;width:100%;height:auto;max-height:58vh}
+.clipsegs{display:flex;gap:6px}.clipsegs button{flex:1;height:14px;border-radius:7px;border:2px solid #562400;background:#ffecc5;padding:0;overflow:hidden;cursor:pointer}
+.clipsegs button i{display:block;height:100%;background:#044529}.clipsegs button.past i{width:100%!important}
+.clipcap{font-size:1.25em;font-weight:700;margin:.5em 0 .2em}
+.clipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:.4em 0}
+.clipcard{border:3px solid #562400;border-radius:16px;background:#fffbe9;padding:0;overflow:hidden;cursor:pointer;text-align:left;box-shadow:0 5px 0 #562400;font:inherit}
+.clipcard:hover{transform:translateY(-2px)}.cth{position:relative;display:block}.cth svg{display:block;width:100%;height:auto}
+.cplay{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:rgba(143,5,0,.85);color:#fff;display:grid;place-items:center;font-size:24px}
+.ctn{display:block;padding:.45em .6em;font-weight:800;color:#562400}
+.btn.sm{font-size:.8em;padding:.3em .7em}
+body.clipon .spbtn{display:none!important}
+.vpic{width:2.1em;height:2.1em;vertical-align:middle;margin-right:.35em;object-fit:contain}
+.qpic{display:block;width:96px;height:96px;object-fit:contain;margin:.2em auto .4em}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.pcard{margin:0;background:#fffbe9;border:3px solid #f1dcc4;border-radius:16px;padding:.6em;text-align:center}
+.pcard img{width:96px;height:96px;object-fit:contain}.pcard figcaption{font-size:.95em}.pcard .vi{margin-top:.4em;text-align:left}
+small.vi2{display:block;font-size:.72em;font-weight:600;opacity:.85;color:#044529}
+.ord{display:grid;gap:8px}.orow{display:flex;gap:.7em;align-items:center;text-align:left;border:3px solid #f1dcc4;background:#fffbe9;border-radius:14px;padding:.55em .8em;font:inherit;cursor:pointer}
+.orow .on{flex:none;width:2em;height:2em;border-radius:50%;display:grid;place-items:center;background:#ffecc5;border:2px dashed #8f0500;color:#8f0500}
+.orow.fill .on{background:#044529;border:2px solid #044529;color:#fff}.orow.okf{border-color:#2e8b57;background:#e8f6ec}.orow.badf{border-color:#c0392b;background:#fdecea}
 </style>
 </head>
 <body>
@@ -245,6 +269,14 @@ body.nobi .fntab td.vn,body.nobi .fntab th:last-child{display:none}
  <div id="boardBody"></div>
  <div class="row" style="margin-top:.7em"><button class="btn ghost" id="ptZero">Điểm về 0</button><button class="btn red" data-close>Đóng</button></div>
 </div></div>
+<div class="ov" id="ovClip"><div class="box clipbox">
+ <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 class="deco" id="clipT" style="margin:0;color:var(--red2)"></h2><button class="btn red" id="clipX">✕ Đóng</button></div>
+ <div class="clipstage" id="clipStage"></div>
+ <div class="clipsegs" id="clipSegs"></div>
+ <p class="clipcap" id="clipCap"></p><p class="vi" id="clipVi"></p>
+ <div class="row stc"><button class="btn ghost" data-clip="prev">⏮ Bộ phận trước</button><button class="btn" data-clip="play">⏸ Tạm dừng</button><button class="btn ghost" data-clip="replay">↺ Xem lại bước này</button><button class="btn ghost" data-clip="next">Bộ phận sau ⏭</button></div>
+ <div class="row" id="clipChips" style="justify-content:center"></div>
+</div></div>
 <div class="ov" id="ovPick"><div class="box"><h2>Chọn em trả lời</h2><div class="row" id="pickList"></div><div class="row" style="margin-top:.8em"><button class="btn red" data-close>Đóng</button></div></div></div>
 <div class="ov" id="ovTimer"><div class="box" style="text-align:center"><h2 class="deco" style="font-size:36px;color:var(--green2)">⏱ Đồng hồ Noel</h2>
  <div class="big" id="tBig" style="font-size:72px">40:00</div>
@@ -254,6 +286,8 @@ body.nobi .fntab td.vn,body.nobi .fntab th:last-child{display:none}
 <script src="figs.js"></script>
 <script src="data.js"></script>
 <script src="vi.js"></script>
+<script src="more.js"></script>
+<script src="clips.js"></script>
 <script src="audio.js"></script>
 <script src="app.js"></script>
 <script type="module" src="p3d.js"></script>

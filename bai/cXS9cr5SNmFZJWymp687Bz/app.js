@@ -28,10 +28,14 @@ const say=t=>{const c=clean(t);return c?`<button class="say" data-say="${esc(c)}
 let curA=null,voice=null;
 const pickV=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang)&&/Natural|Online/i.test(x.name))||v.find(x=>/Google UK English Female/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
 try{pickV();speechSynthesis.addEventListener('voiceschanged',pickV)}catch(e){}
-function stopAll(){try{if(curA){curA.onended=null;curA.pause()}speechSynthesis.cancel()}catch(e){}}
-function tts(t,done){try{const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang='en-GB';u.rate=.85;u.onend=()=>done&&done();speechSynthesis.speak(u)}catch(e){done&&done()}}
+let spPaused=false;
+function spUI(on){const b=document.getElementById('spBtn');if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=spPaused?'▶ Đọc tiếp':'⏸ Tạm dừng đọc'}
+function stopAll(){spPaused=false;spUI(false);try{if(curA){curA.onended=null;curA.pause()}speechSynthesis.cancel()}catch(e){}}
+function pauseSpeech(){spPaused=true;try{if(curA&&!curA.ended)curA.pause();else speechSynthesis.pause()}catch(e){}spUI(true)}
+function resumeSpeech(){spPaused=false;try{if(curA&&!curA.ended)curA.play().catch(()=>{});else speechSynthesis.resume()}catch(e){}spUI(true)}
+function tts(t,done){try{curA=null;const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang='en-GB';u.rate=.85;u.onend=()=>{spUI(!!playing);done&&done()};speechSynthesis.speak(u);spUI(true)}catch(e){done&&done()}}
 function speak(text,done){stopAll();const t=clean(text),h=hsh(t);if(!t){done&&done();return}
- if(AUDS.has(h)){const B=window.RP_AUDB;const a=new Audio(B&&B[h]?'data:audio/mpeg;base64,'+B[h]:'audio/'+h+'.mp3');curA=a;a.onended=()=>done&&done();a.play().catch(()=>tts(t,done));return}
+ if(AUDS.has(h)){const B=window.RP_AUDB;const a=new Audio(B&&B[h]?'data:audio/mpeg;base64,'+B[h]:'audio/'+h+'.mp3');curA=a;a.onended=()=>{spUI(!!playing);done&&done()};a.play().then(()=>spUI(true)).catch(()=>tts(t,done));return}
  tts(t,done)}
 
 /* ---------- state ---------- */
@@ -63,8 +67,11 @@ const shuf=(arr,id)=>{let s=[...id].reduce((a,c)=>a+c.charCodeAt(0),seed0);retur
 ALL.forEach(t=>t.qs.forEach((q,i)=>{q.id=t.id+i;q.top=t.id;q.k=i+1;Q[q.id]=q;
  if(q.t==='l')q.keys=q.s.map(s=>s[2]);
  if(q.t==='cz'){q.keys=[];q.txt.replace(/\{\{([^}]+)\}\}/g,(m,w)=>{q.keys.push(w);return m})}
- const n=q.t==='l'||q.t==='cz'?q.keys.length:q.t==='mt'?q.L.length:q.t==='cat'?q.it.length:1;
- q.items=n>1||['l','cz','mt','cat'].includes(q.t)?Array.from({length:n},(_,j)=>q.id+'_'+j):[q.id];
+ const v=(G.QV||{})[q.id];if(v){if(!q.qv)q.qv=v.qv;if(!q.ov)q.ov=v.ov;if(!q.ovl)q.ovl=v.ovl}
+ if(q.t==='mt'&&q.R.every(r=>/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹáàãéèíìóòõúùý]/i.test(r)))q.vnm=true;
+ const n=q.t==='l'||q.t==='cz'?q.keys.length:q.t==='mt'?q.L.length:q.t==='cat'||q.t==='ord'?q.it.length:1;
+ if(q.t==='ord')q.sh=shuf(q.it.map((x,j)=>j),q.id+'o');
+ q.items=n>1||['l','cz','mt','cat','ord'].includes(q.t)?Array.from({length:n},(_,j)=>q.id+'_'+j):[q.id];
  if(q.keys)q.bank=shuf(q.keys.concat(q.x||[]),q.id)}));
 const norm=s=>String(s||'').toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
 const jx=iid=>+String(iid).split('_')[1];
@@ -73,6 +80,7 @@ function itemOk(q,iid){const v=st.ans[iid],j=jx(iid);
  if(q.t==='l'||q.t==='cz')return v===q.keys[j];
  if(q.t==='mt')return v===q.a[j];
  if(q.t==='cat')return v===q.it[j][1];
+ if(q.t==='ord')return v===j+1;
  if(q.t==='tick')return (v||[]).slice().sort().join(',')===q.a.slice().sort().join(',');
  if(q.t==='n'){const n=parseFloat(String(v||'').replace(',','.'));return !isNaN(n)&&Math.abs(n-q.a)<=q.tol}
  if(q.t==='t'){if(st.ans[q.id+'#ok'])return true;const s=norm(v);return !!s&&q.acc.some(ws=>ws.every(w=>s.includes(w)))}
@@ -89,17 +97,19 @@ const showTags=(d,upto,lk)=>{const L=G.LB[d];if(!L)return '';const [,,W,H]=vb(d)
 
 /* ---------- render a question ---------- */
 function slotBtn(q,j,extra){const iid=q.id+'_'+j,v=st.ans[iid],c=st.chk[q.id];let cl='slot';if(act===iid)cl+=' act';if(v)cl+=' fill';if(c)cl+=itemOk(q,iid)?' okf':' badf';return `<button class="${cl}" data-slot="${iid}" ${extra||''}><b>${j+1}</b>${v?esc(v):'?'}</button>`}
-function bankHTML(q){const used=new Set(q.items.map(i=>st.ans[i]).filter(Boolean));return `<div class="bank">${q.bank.map(w=>`<button class="chip${used.has(w)?' used':''}" data-chip="${q.id}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>`}
-function qHTML(q){const c=st.chk[q.id];let body='';
- if(q.t==='m'){const showM=st.rev['m_'+q.id];body=`<div class="opts${q.o.length===2?' tf':''}">${q.o.map((o,i)=>{let cl='opt';if(st.ans[q.id]===i)cl+=' sel';if(c){if(i===q.a)cl+=' ok';else if(st.ans[q.id]===i)cl+=' bad'}return `<button class="${cl}" data-mc="${q.id}" data-i="${i}"><span class="l"><b class="k">${L4[i]}</b><span>${o}</span></span>${showM&&q.m?`<span class="m">${q.m[i]}</span>`:''}</button>`}).join('')}</div>`}
+function bankHTML(q){const used=new Set(q.items.map(i=>st.ans[i]).filter(Boolean));return `<div class="bank">${q.bank.map(w=>`<button class="chip${used.has(w)?' used':''}" data-chip="${q.id}" data-w="${esc(w)}">${esc(w)}${st.rev['v_'+q.id]&&VNx(w)?`<small class="vi2">${VNx(w)}</small>`:''}</button>`).join('')}</div>`}
+const VNx=w=>{const v=VD[String(w).toLowerCase()];return v?v[3]:''};
+function qHTML(q){const c=st.chk[q.id];let body='';const sv=!!st.rev['v_'+q.id];const vs=t=>sv&&t?`<small class="vi">🇻🇳 ${t}</small>`:'';
+ if(q.t==='m'){const showM=st.rev['m_'+q.id];body=`<div class="opts${q.o.length===2?' tf':''}">${q.o.map((o,i)=>{let cl='opt';if(st.ans[q.id]===i)cl+=' sel';if(c){if(i===q.a)cl+=' ok';else if(st.ans[q.id]===i)cl+=' bad'}return `<button class="${cl}" data-mc="${q.id}" data-i="${i}"><span class="l"><b class="k">${L4[i]}</b><span>${o}</span></span>${(showM||sv)&&q.m?`<span class="m">${q.m[i]}</span>`:''}</button>`}).join('')}</div>`}
  else if(q.t==='l'){const [,,W,H]=vb(q.d);
   body=`<div class="labq"><div class="dwrap">${svg(q.d)}${q.s.map((s,j)=>slotBtn(q,j,`style="left:${s[0]/W*100}%;top:${s[1]/H*100}%"`)).join('')}</div>${bankHTML(q)}<p class="hint">Bấm một ô số trên hình, rồi bấm từ đúng trong khung. Bấm lại ô đã điền để xoá.</p></div>`}
  else if(q.t==='cz'){let j=-1;const txt=q.txt.replace(/\{\{[^}]+\}\}/g,()=>{j++;return slotBtn(q,j,'data-inl="1"').replace('class="slot','class="slot inl')});
   body=`<div class="czwrap"><p class="cz">${txt}</p>${VIZ[q.id]&&st.rev['z_'+q.id]?viB(VIZ[q.id],'p'):''}${bankHTML(q)}<p class="hint">Bấm ô trống rồi bấm từ trong khung (hoặc bấm từ là tự điền vào ô trống kế tiếp).</p></div>`}
- else if(q.t==='mt'){body=`<div class="mt"><div class="mtl">${q.L.map((l,j)=>{const iid=q.id+'_'+j,v=st.ans[iid];let cl='mrow';if(act===iid)cl+=' act';if(v!=null)cl+=' fill';if(c)cl+=itemOk(q,iid)?' okf':' badf';return `<button class="${cl}" data-mrow="${iid}"><b class="mn">${j+1}</b><span>${vw(l)}</span><b class="ml">${v!=null?L4[v]:'?'}</b></button>`}).join('')}</div>
+ else if(q.t==='mt'){body=`<div class="mt"><div class="mtl">${q.L.map((l,j)=>{const iid=q.id+'_'+j,v=st.ans[iid];let cl='mrow';if(act===iid)cl+=' act';if(v!=null)cl+=' fill';if(c)cl+=itemOk(q,iid)?' okf':' badf';return `<button class="${cl}" data-mrow="${iid}"><b class="mn">${j+1}</b><span>${vw(l)}${q.vnm?'':vs(VNx(l))}</span><b class="ml">${v!=null?L4[v]:'?'}</b></button>`}).join('')}</div>
   <div class="mtr">${q.R.map((r,i)=>{const used=q.items.some(x=>st.ans[x]===i);return `<button class="mdef${used?' used':''}" data-mdef="${q.id}" data-i="${i}"><b class="k">${L4[i]}</b><span>${vw(r)}${VIQ[q.id]?viB(VIQ[q.id][i],'small'):''}</span></button>`}).join('')}</div></div><p class="hint">Bấm một dòng bên trái, rồi bấm định nghĩa đúng bên phải.</p>`}
- else if(q.t==='cat'){body=`<div class="cat">${q.it.map((it,j)=>{const iid=q.id+'_'+j,v=st.ans[iid];const cl=c?(itemOk(q,iid)?' okf':' badf'):'';return `<div class="crow${cl}"><span class="ct"><b>${j+1}.</b> ${vw(it[0])}</span><span class="cb">${q.o.map((o,i)=>`<button class="cbtn c${i}${v===i?' on':''}" data-cat="${iid}" data-i="${i}">${o}</button>`).join('')}</span></div>`}).join('')}</div>`}
- else if(q.t==='tick'){const v=st.ans[q.id]||[];body=`<div class="opts">${q.o.map((o,i)=>{const on=v.includes(i);let cl='tick'+(on?' sel':'');if(c){if(q.a.includes(i))cl+=' okf';else if(on)cl+=' badf'}return `<button class="${cl}" data-tick="${q.id}" data-i="${i}"><span class="bx">${on?'✓':''}</span><span>${vw(o)}</span></button>`}).join('')}</div>`}
+ else if(q.t==='cat'){body=`<div class="cat">${q.it.map((it,j)=>{const iid=q.id+'_'+j,v=st.ans[iid];const cl=c?(itemOk(q,iid)?' okf':' badf'):'';return `<div class="crow${cl}"><span class="ct"><b>${j+1}.</b> ${vw(it[0])}${vs(q.ov&&q.ov[j])}</span><span class="cb">${q.o.map((o,i)=>`<button class="cbtn c${i%3}${v===i?' on':''}" data-cat="${iid}" data-i="${i}">${o}${sv&&q.ovl?`<small class="vi2">${q.ovl[i]}</small>`:''}</button>`).join('')}</span></div>`}).join('')}</div>`}
+ else if(q.t==='tick'){const v=st.ans[q.id]||[];body=`<div class="opts">${q.o.map((o,i)=>{const on=v.includes(i);let cl='tick'+(on?' sel':'');if(c){if(q.a.includes(i))cl+=' okf';else if(on)cl+=' badf'}return `<button class="${cl}" data-tick="${q.id}" data-i="${i}"><span class="bx">${on?'✓':''}</span><span>${vw(o)}${vs(q.ov&&q.ov[i])}</span></button>`}).join('')}</div>`}
+ else if(q.t==='ord'){body=`<div class="ord">${q.sh.map(j=>{const iid=q.id+'_'+j,v=st.ans[iid];let cl='orow';if(v!=null)cl+=' fill';if(c)cl+=itemOk(q,iid)?' okf':' badf';return `<button class="${cl}" data-ord="${iid}"><b class="on">${v!=null?v:'?'}</b><span>${vw(q.it[j])} ${vs(q.ov&&q.ov[j])}</span></button>`}).join('')}</div><p class="hint">Bấm lần lượt từng câu theo thứ tự 1, 2, 3… Bấm lại một câu để bỏ số.</p>`}
  else if(q.t==='n'||q.t==='t'){const cl=c?(itemOk(q,q.id)?'okf':'badf'):'';body=q.t==='t'?`<textarea class="inp ${cl}" rows="2" data-inp="${q.id}" placeholder="Type your answer…">${esc(st.ans[q.id]||'')}</textarea>`:`<div class="row"><input class="inp ${cl}" style="max-width:10em" data-inp="${q.id}" value="${esc(st.ans[q.id]||'')}" inputmode="decimal" placeholder="Số…" autocomplete="off">${q.u?`<b>${q.u}</b>`:''}</div>`}
  let fb='';
  if(c){const all=q.items.every(i=>itemOk(q,i));const nOk=q.items.filter(i=>itemOk(q,i)).length;
@@ -107,20 +117,21 @@ function qHTML(q){const c=st.chk[q.id];let body='';
   fb=`<div class="fb ${all?'good':'nope'}"><strong>${esc(c)}</strong> ${q.items.length>1?`(${nOk}/${q.items.length} đúng)`:''} ${all||q.t==='l'?'':'<br>Đáp án: <b>'+keyText(q)+'</b>'}${det}<p>${q.t==='t'?'<b>Gợi ý đáp án:</b> '+q.m+'<br>':''}${q.e||''}</p>${q.t==='t'&&!all?`<div class="qa"><button class="btn" data-grade="${q.id}">Cô chấm: Đạt ✓</button></div>`:''}</div>`}
  const zh=q.t==='cz'&&VIZ[q.id]?`<button class="btn ghost" data-zh="${q.id}">${st.rev['z_'+q.id]?'Ẩn tiếng Việt':'🇻🇳 Gợi ý tiếng Việt'}</button>`:'';
  const mean=q.t==='m'&&q.m?`<button class="btn gold" data-mean="${q.id}">${st.rev['m_'+q.id]?'Ẩn nghĩa':'Hiện nghĩa & nghe'}</button>`:'';
- const tag={m:'🔤 Choose',l:'🏷️ Label',cz:'🧩 Fill in',mt:'🔗 Match',cat:'🗂️ Sort',tick:'☑️ Tick',n:'🧮 Number',t:'✏️ Write'}[q.t];
- return `<div class="q" id="b-${q.id}"><div class="qt"><span class="qn">${q.n||q.k}</span><span class="tag">${tag}</span> ${vw(q.q)} ${say(q.q)}</div>${body}
- <div class="qa"><button class="btn" data-chk="${q.id}">Check</button>${mean}${zh}<button class="btn ghost" data-redo="${q.id}">Làm lại</button></div>${fb}</div>`}
+ const tag={m:'🔤 Choose',l:'🏷️ Label',cz:'🧩 Fill in',mt:'🔗 Match',cat:'🗂️ Sort',tick:'☑️ Tick',n:'🧮 Number',t:'✏️ Write',ord:'🔢 Order'}[q.t];
+ const vnb=`<button class="btn ghost" data-qvn="${q.id}">${sv?'Ẩn nghĩa TV':'🇻🇳 Nghĩa tiếng Việt'}</button>`;
+ return `<div class="q" id="b-${q.id}"><div class="qt"><span class="qn">${q.n||q.k}</span><span class="tag">${tag}</span> ${vw(q.q)} ${say(q.q)}${sv&&q.qv?`<span class="vi">🇻🇳 ${q.qv}</span>`:''}</div>${q.pic&&G.PICF?`<img class="qpic" src="${G.PICF(q.pic)}" alt="">`:''}${body}
+ <div class="qa"><button class="btn" data-chk="${q.id}">Check</button>${mean}${zh}${vnb}<button class="btn ghost" data-redo="${q.id}">Làm lại</button></div>${fb}</div>`}
 function keyText(q){if(q.t==='m')return L4[q.a]+'. '+q.o[q.a];if(q.t==='l'||q.t==='cz')return q.keys.map((s,j)=>`${j+1}. ${s}`).join(' · ');
  if(q.t==='mt')return q.L.map((l,j)=>`${j+1}–${L4[q.a[j]]}`).join(' · ');if(q.t==='cat')return q.it.map((it,j)=>`${j+1}. ${q.o[it[1]]}`).join(' · ');
- if(q.t==='tick')return q.a.map(i=>q.o[i]).join(', ');if(q.t==='n')return q.a+' '+(q.u||'');if(q.t==='t')return q.m;return ''}
-function keyFull(q){if(q.t==='mt')return q.L.map((l,j)=>`${j+1}. ${l} → <b>${L4[q.a[j]]}</b> (${vw(q.R[q.a[j]])})`).join('<br>');if(q.t==='cat')return q.it.map((it,j)=>`${j+1}. ${it[0]} → <b>${q.o[it[1]]}</b>`).join('<br>');return '<b>'+keyText(q)+'</b>'}
+ if(q.t==='tick')return q.a.map(i=>q.o[i]).join(', ');if(q.t==='ord')return q.it.map((x,j)=>`${j+1}. ${x}`).join(' → ');if(q.t==='n')return q.a+' '+(q.u||'');if(q.t==='t')return q.m;return ''}
+function keyFull(q){if(q.t==='ord')return q.it.map((x,j)=>`<b>${j+1}.</b> ${x}${q.ov?` <span class="pos">(${q.ov[j]})</span>`:''}`).join('<br>');if(q.t==='mt')return q.L.map((l,j)=>`${j+1}. ${l} → <b>${L4[q.a[j]]}</b> (${vw(q.R[q.a[j]])})`).join('<br>');if(q.t==='cat')return q.it.map((it,j)=>`${j+1}. ${it[0]} → <b>${q.o[it[1]]}</b>`).join('<br>');return '<b>'+keyText(q)+'</b>'}
 const reQ=id=>{const el=document.getElementById('b-'+id);if(!el)return;el.outerHTML=qHTML(Q[id]);tabs()};
 
 /* ---------- notes: images, steppers, 3D ---------- */
 const STEP={};let stepN=0;
 function stepHTML(n){const vc=VIC[n.h]||[];const id='s'+(stepN++);const s=n.step;STEP[id]={d:s.d,cap:s.cap,lk:s.lk,labels:n.labels,cur:-1};
  return `<div class="stepper" id="${id}"><div class="dwrap">${svg(s.d)}${n.labels?showTags(s.d,null,s.lk):''}</div>
- <div class="row stc"><button class="btn ghost" data-stp="${id}" data-v="-1">◀</button><button class="btn" data-stplay="${id}">▶ Xem từng bước</button><button class="btn ghost" data-stp="${id}" data-v="1">▶</button><span class="stn"></span></div>
+ <div class="row stc"><button class="btn ghost" data-stp="${id}" data-v="-1">◀</button><button class="btn" data-stplay="${id}">▶ Xem từng bước</button><button class="btn red" data-ststop="${id}" style="display:none">⏹ Dừng</button><button class="btn ghost" data-stp="${id}" data-v="1">▶</button><span class="stn"></span></div>
  <div class="cap">${s.cap.map((c,k)=>`<p data-k="${k}"><b>${k+1}.</b> ${c} ${say(c)}${viB(vc[k],'span')}</p>`).join('')}</div></div>`}
 function stepSet(id,k){const S=STEP[id],el=document.getElementById(id);if(!S||!el)return;const N=S.cap.length;S.cur=Math.max(-1,Math.min(N-1,k));
  el.querySelectorAll('.stg').forEach(g=>{const kk=+g.dataset.k;g.classList.toggle('dim',S.cur>=0&&kk>S.cur);g.classList.toggle('cur',kk===S.cur)});
@@ -128,8 +139,13 @@ function stepSet(id,k){const S=STEP[id],el=document.getElementById(id);if(!S||!e
  el.querySelectorAll('.cap p').forEach(p=>p.classList.toggle('on',+p.dataset.k===S.cur));
  el.querySelector('.stn').textContent=S.cur<0?'Tất cả các bước':`Bước ${S.cur+1}/${N}`}
 let playing=null;
-function stepPlay(id){const S=STEP[id];if(playing===id){playing=null;stopAll();return}playing=id;let k=0;
- const go=()=>{if(playing!==id)return;if(k>=S.cap.length){playing=null;stepSet(id,-1);return}stepSet(id,k);sfx('tap');speak(S.cap[k],()=>{k++;setTimeout(go,700)})};go()}
+function stepBtn(id){const b=document.querySelector(`[data-stplay="${id}"]`);if(b)b.textContent=playing!==id?'▶ Xem từng bước':spPaused?'▶ Tiếp tục':'⏸ Tạm dừng';const x=document.querySelector(`[data-ststop="${id}"]`);if(x)x.style.display=playing===id?'':'none'}
+function stepStop(){const o=playing;playing=null;stopAll();if(o){STEP[o]&&(STEP[o].wait=null);stepBtn(o)}}
+function stepPlay(id){const S=STEP[id];
+ if(playing===id){if(spPaused){spPaused=false;if(S.wait){const w=S.wait;S.wait=null;spUI(true);w()}else resumeSpeech()}else pauseSpeech();stepBtn(id);return}
+ stepStop();playing=id;let k=S.cur>0?S.cur:0;
+ const go=()=>{if(playing!==id)return;if(spPaused){S.wait=go;return}if(k>=S.cap.length){playing=null;stepSet(id,-1);stepBtn(id);spUI(false);return}stepSet(id,k);sfx('tap');speak(S.cap[k],()=>{k++;setTimeout(()=>{if(playing!==id)return;if(spPaused)S.wait=go;else go()},700)})};
+ go();stepBtn(id)}
 function imgHTML(L){return `<div class="pics">${L.map(([f,c])=>`<figure><img src="img/${f}" alt="${esc(c)}" loading="lazy"><figcaption>${c} ${say(c)}</figcaption></figure>`).join('')}</div>`}
 const W3={flower:`<div class="w3wrap"><div class="w3d" data-w3d="flower"></div><div class="w3side"><p class="hint" style="text-align:left">🖱️ Kéo để xoay hoa · bấm vào một bộ phận để xem tên, nghĩa và nghe.</p>
  <div class="row">${['Anther','Filament','Stamen','Stigma','Style','Ovary','Ovule','Pistil','Petal','Sepal','Receptacle'].map(p=>`<button class="chip" data-part="${p.toLowerCase()}">${p}</button>`).join('')}</div>
@@ -143,9 +159,32 @@ function noteHTML(n){let fig='';
  else if(n.step)fig=stepHTML(n);
  else if(n.fig)fig=`<div class="dwrap">${svg(n.fig.d)}${n.labels?showTags(n.fig.d):''}</div>`;
  if(n.fn)fig=fnHTML(n.fn);
+ if(n.clips)fig=clipGrid();
+ if(n.cards)fig=`<div class="pcards">${n.cards.map(([f,en,vn])=>`<figure class="pcard"><img src="${G.PICF(f)}" alt="" loading="lazy"><figcaption><b>${vw(en)}</b> ${say(en)}<span class="vi">🇻🇳 ${vn}</span></figcaption></figure>`).join('')}</div>`;
  const sayT=n.say===true?plain(n.html):n.say;
- return `<div class="card note${n.w3d||n.step||n.fig||n.fn?' wide':''}"><h3>${n.h} ${sayT?say(sayT):''}</h3>${fig}${n.html?vw(n.html):''}${viB(VI[n.h])}${n.img?imgHTML(n.img):''}</div>`}
-function fnHTML(L){return `<table class="fntab"><tr><th></th><th>Part · Bộ phận</th><th>Function (what it does)</th><th>Chức năng</th></tr>${L.map(p=>{const f=FN[p]||['','',''],v=VD[p];return `<tr data-fnp="${p}"><td class="fi">${f[2]}</td><td><b class="w">${p[0].toUpperCase()+p.slice(1)}</b>${v?`<br><span class="vn">${v[3]}</span>`:''}</td><td>${vw(f[0])} ${say(f[0])}</td><td class="vn">${f[1]}</td></tr>`}).join('')}</table>`}
+ return `<div class="card note${n.w3d||n.step||n.fig||n.fn||n.clips||n.cards?' wide':''}"><h3>${n.h} ${sayT?say(sayT):''}</h3>${fig}${n.html?vw(n.html):''}${viB(VI[n.h])}${n.img?imgHTML(n.img):''}</div>`}
+function fnHTML(L){return `<table class="fntab"><tr><th></th><th>Part · Bộ phận</th><th>Function (what it does)</th><th>Chức năng</th></tr>${L.map(p=>{const f=FN[p]||['','',''],v=VD[p];return `<tr data-fnp="${p}"><td class="fi">${f[2]}</td><td><b class="w">${p[0].toUpperCase()+p.slice(1)}</b>${v?`<br><span class="vn">${v[3]}</span>`:''}</td><td>${vw(f[0])} ${say(f[0])}</td><td class="vn">${f[1]}</td>${G.CLIPS&&G.CLIPS[p]?`<td><button class="btn gold sm" data-clipopen="${p}">🎬 Video</button></td>`:'<td></td>'}</tr>`}).join('')}</table>`}
+/* ---------- "video" clips: function of each flower part ---------- */
+function clipGrid(){return `<div class="clipgrid">${G.CLIP_ORDER.map(k=>{const c=G.CLIPS[k],n=c.seg.length-1;return `<button class="clipcard" data-clipopen="${k}"><span class="cth">${G.clipThumb(k)}<b class="cplay">▶</b></span><span class="ctn">${c.ic} ${c.name}</span></button>`}).join('')}</div>`}
+const CL={k:null,i:0,u:0,t:0,paused:false,aud:false,raf:0,last:0,done:false};
+function clipOpen(k){CL.k=k;$('#ovClip').classList.add('on');document.body.classList.add('clipon');clipSeg(0);clipRun()}
+function clipClose(){cancelAnimationFrame(CL.raf);CL.k=null;stopAll();$('#ovClip').classList.remove('on');document.body.classList.remove('clipon')}
+function clipSeg(i){const c=G.CLIPS[CL.k];CL.i=i;CL.u=0;CL.aud=false;CL.done=false;CL.paused=false;const s=c.seg[i];CL.hold=0;
+ $('#clipT').textContent=c.ic+' '+c.name;$('#clipCap').innerHTML=`<b>${i+1}/${c.seg.length}.</b> ${vw(s.en)} ${say(s.en)}`;$('#clipVi').innerHTML='🇻🇳 '+s.vi;
+ $('#clipSegs').innerHTML=c.seg.map((x,j)=>`<button data-clipseg="${j}" class="${j<i?'past':j===i?'cur':''}"><i style="width:${j<i?100:0}%"></i></button>`).join('');
+ $('#clipChips').innerHTML=G.CLIP_ORDER.map(k=>`<button class="chip${k===CL.k?' on':''}" data-clipopen="${k}">${G.CLIPS[k].ic} ${k}</button>`).join('');
+ speak(s.en,()=>{CL.aud=true});clipBtn();clipDraw()}
+function clipDraw(){$('#clipStage').innerHTML=G.clipFrame(CL.k,CL.i,CL.u,CL.t);const b=document.querySelector('#clipSegs .cur i');if(b)b.style.width=Math.round(CL.u*100)+'%'}
+function clipBtn(){const b=document.querySelector('[data-clip=play]');if(b)b.textContent=CL.done?'↺ Xem lại':CL.paused?'▶ Tiếp tục':'⏸ Tạm dừng'}
+function clipRun(){cancelAnimationFrame(CL.raf);CL.last=performance.now();const tick=now=>{if(!CL.k)return;const dt=Math.min(.1,(now-CL.last)/1000);CL.last=now;
+  if(!CL.paused&&!CL.done){const c=G.CLIPS[CL.k],s=c.seg[CL.i];CL.t+=dt;CL.u=Math.min(1,CL.u+dt/s.d);
+   if(CL.u>=1){CL.hold=(CL.hold||0)+dt;if((CL.aud&&CL.hold>.6)||CL.hold>s.en.split(' ').length*.45+2){CL.hold=0;if(CL.i<c.seg.length-1)clipSeg(CL.i+1);else{CL.done=true;clipBtn();sfx('ok')}}}
+   clipDraw()}
+  CL.raf=requestAnimationFrame(tick)};CL.raf=requestAnimationFrame(tick)}
+function clipCtl(a){const c=G.CLIPS[CL.k];
+ if(a==='play'){if(CL.done){clipSeg(0);return}CL.paused=!CL.paused;if(CL.paused)pauseSpeech();else resumeSpeech();clipBtn();return}
+ if(a==='replay'){clipSeg(CL.i);return}
+ const o=G.CLIP_ORDER,j=o.indexOf(CL.k);if(a==='next'){CL.k=o[(j+1)%o.length];clipSeg(0)}if(a==='prev'){CL.k=o[(j-1+o.length)%o.length];clipSeg(0)}}
 
 /* ---------- pages ---------- */
 const tabList=()=>[['home','🏠'],...TOP.map((t,i)=>[t.id,`${i+1}. ${t.n}`]),['test',`🎁 Final Test`],['res',`🔑 Kết quả & Key`]];
@@ -156,7 +195,7 @@ function home(){let D=0,N=0;ALL.forEach(t=>{const s=topScore(t);D+=s.d;N+=s.n});
  <p class="pos"><b>${D}/${N}</b> ý đã đúng ⭐</p></div><div class="tree">🌸</div></div>
  <div class="gifts">${ALL.map((t,i)=>{const s=topScore(t);const pc=s.n?s.d/s.n:0;return `<button class="gift${t.id==='test'?' big':''}" data-tab="${t.id}"><span class="gi">${t.ic}</span><span class="gn">${t.id==='test'?'':i+1+'. '}${t.n}</span><span class="gv">${t.vn}</span><span class="bar"><i style="width:${pc*100}%"></i></span><span class="gs">${s.d}/${s.n} ⭐</span></button>`}).join('')}</div>`}
 function vocabHTML(t){const f=st.fold[t.id];return `<div class="card"><div class="row" style="justify-content:space-between"><h2 class="sec">📖 Vocabulary · ${t.voc.length} words</h2><div class="row"><button class="btn gold" data-radio="${t.id}">${radio===t.id?'⏹ Dừng Radio':'📻 Radio'}</button><button class="btn ghost" data-fold="${t.id}">${f?'Mở rộng':'Thu gọn'}</button></div></div>
- ${f?'':t.voc.map((v,i)=>`<div class="vrow" id="v-${t.id}-${i}"><b class="pos">${i+1}</b><div><span class="w">${v[0]}</span> ${say(v[0])}</div><div><span class="pos">(${v[1]})</span> <span class="ipa">${v[2]}</span></div><div class="vn">${v[3]}</div></div>`).join('')}</div>`}
+ ${f?'':t.voc.map((v,i)=>`<div class="vrow" id="v-${t.id}-${i}"><b class="pos">${i+1}</b><div>${G.PIC&&G.PIC[v[0].toLowerCase()]?`<img class="vpic" src="${G.PICF(G.PIC[v[0].toLowerCase()])}" alt="" loading="lazy">`:''}<span class="w">${v[0]}</span> ${say(v[0])}</div><div><span class="pos">(${v[1]})</span> <span class="ipa">${v[2]}</span></div><div class="vn">${v[3]}</div></div>`).join('')}</div>`}
 const tools=id=>`<div class="row" style="margin:.3em 0 .8em"><button class="btn" data-chkall="${id}">Check cả phần</button><button class="btn ghost" data-redoall="${id}">Làm lại phần này</button></div>`;
 const PART={A:'Part A · Multiple choice (20)',B:'Part B · Label the diagrams',C:'Part C · Matching',D:'Part D · Sexual or asexual?',E:'Part E · Fill in the blanks',F:'Part F · Tick & short answers'};
 function topicHTML(t){const i=ALL.indexOf(t),nx=ALL[i+1];
@@ -182,10 +221,10 @@ function mount3d(){mounted.forEach(m=>{try{m.dispose()}catch(e){}});mounted=[];i
    upd(0);el.addEventListener('p3d:t',e=>upd(e.detail));el.addEventListener('p3d:done',()=>{o.playing=false;side.querySelector('[data-w3x=play]').textContent='▶ Play'});o.upd=upd}})}
 document.addEventListener('p3d:ready',()=>mount3d());
 function partInfo(o,p){const v=VD[p];const box=o.el.parentNode.querySelector('.w3info');o.highlight(p,p[0].toUpperCase()+p.slice(1));sfx('pick');
- const f=FN[p];box.innerHTML=(v?`<b class="w">${v[0]}</b> <span class="ipa">${v[2]}</span> ${say(v[0])}<br><span class="vn">${v[3]}</span>`:p)+(f?`<div class="fnb"><b>${f[2]} Function:</b> ${vw(f[0])} ${say(f[0])}<br><span class="vn">🇻🇳 ${f[1]}</span></div>`:'');
+ const f=FN[p];box.innerHTML=(v?`<b class="w">${v[0]}</b> <span class="ipa">${v[2]}</span> ${say(v[0])}<br><span class="vn">${v[3]}</span>`:p)+(f?`<div class="fnb"><b>${f[2]} Function:</b> ${vw(f[0])} ${say(f[0])}<br><span class="vn">🇻🇳 ${f[1]}</span>${G.CLIPS&&G.CLIPS[p]?`<br><button class="btn gold sm" data-clipopen="${p}">🎬 Xem video chức năng</button>`:''}</div>`:'');
  document.querySelectorAll('.fntab tr.on').forEach(r=>r.classList.remove('on'));document.querySelectorAll(`.fntab tr[data-fnp="${p}"]`).forEach(r=>r.classList.add('on'));
  speak(p,()=>{if(f)setTimeout(()=>speak(f[0]),250)})}
-function render(){document.body.classList.toggle('nobi',!st.bi);const bb=$('#bBi');if(bb)bb.classList.toggle('off',!st.bi);tabs();view.style.fontSize=(16*st.zoom/100)+'px';$('#zv').textContent=st.zoom+'%';playing=null;
+function render(){document.body.classList.toggle('nobi',!st.bi);const bb=$('#bBi');if(bb)bb.classList.toggle('off',!st.bi);tabs();view.style.fontSize=(16*st.zoom/100)+'px';$('#zv').textContent=st.zoom+'%';stepStop();
  if(st.tab==='home')view.innerHTML=home();else if(st.tab==='res')view.innerHTML=resHTML();else view.innerHTML=topicHTML(ALL.find(t=>t.id===st.tab)||TOP[0]);
  Object.keys(STEP).forEach(id=>{if(document.getElementById(id))stepSet(id,-1);else delete STEP[id]});mount3d()}
 
@@ -202,7 +241,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');if(!b){if(!e.target.closest('#vpop'))$('#vpop').classList.remove('on');return}const d=b.dataset;
  if(d.say!=null){speak(d.say);return}
  if(d.tab){st.tab=d.tab;act=null;save();stopRadio();stopAll();render();scrollTo({top:0});return}
- if(d.close!=null){b.closest('.ov').classList.remove('on');return}
+ if(d.close!=null){if(b.closest('#ovClip')){clipClose();return}b.closest('.ov').classList.remove('on');return}
  if(d.mc){const q=Q[d.mc];if(st.chk[q.id])return;st.ans[q.id]=+d.i;sfx('tap');save();reQ(q.id);return}
  if(d.tick){if(st.chk[d.tick])return;const v=st.ans[d.tick]||[],i=+d.i;st.ans[d.tick]=v.includes(i)?v.filter(x=>x!==i):v.concat(i);sfx('tap');save();reQ(d.tick);return}
  if(d.cat){const q=qOf(d.cat);if(st.chk[q.id])return;st.ans[d.cat]=+d.i;sfx('tap');save();reQ(q.id);return}
@@ -214,6 +253,12 @@ document.addEventListener('click',e=>{
  if(d.chk){check(d.chk);return}
  if(d.redo){const q=Q[d.redo];delete st.chk[q.id];delete st.ans[q.id+'#ok'];q.items.forEach(i=>delete st.ans[i]);act=null;sfx('tap');save();reQ(q.id);return}
  if(d.grade){const q=Q[d.grade];st.ans[q.id+'#ok']=1;st.chk[q.id]=praise(true);sfx('ok');confetti();save();reQ(q.id);return}
+ if(d.clipopen){if(CL.k){CL.k=d.clipopen;clipSeg(0)}else clipOpen(d.clipopen);return}
+ if(d.clip){clipCtl(d.clip);return}
+ if(d.clipseg!=null){clipSeg(+d.clipseg);return}
+ if(b.id==='clipX'){clipClose();return}
+ if(d.qvn){const k='v_'+d.qvn;st.rev[k]=!st.rev[k];save();sfx('pick');reQ(d.qvn);return}
+ if(d.ord){const q=qOf(d.ord);if(st.chk[q.id])return;const v=st.ans[d.ord];if(v!=null){delete st.ans[d.ord];q.items.forEach(i=>{if(st.ans[i]>v)st.ans[i]--})}else{st.ans[d.ord]=q.items.filter(i=>st.ans[i]!=null).length+1}sfx('tap');save();reQ(q.id);return}
  if(d.zh){const k='z_'+d.zh;st.rev[k]=!st.rev[k];save();sfx('pick');reQ(d.zh);return}
  if(d.mean){const k='m_'+d.mean;st.rev[k]=!st.rev[k];save();if(st.rev[k]){sfx('pick');readOpts(Q[d.mean].o)}reQ(d.mean);return}
  if(d.chkall){const t=ALL.find(x=>x.id===d.chkall);let r=0,n=0;t.qs.forEach(q=>{const ok=check(q.id,true);if(ok!=null){n++;if(ok)r++}});
@@ -221,7 +266,8 @@ document.addEventListener('click',e=>{
  if(d.redoall){ALL.find(x=>x.id===d.redoall).qs.forEach(q=>{delete st.chk[q.id];q.items.forEach(i=>delete st.ans[i])});act=null;sfx('tap');save();render();return}
  if(d.fold){st.fold[d.fold]=!st.fold[d.fold];save();render();return}
  if(d.radio){radio===d.radio?stopRadio():startRadio(d.radio);return}
- if(d.stp){const S=STEP[d.stp];playing=null;stepSet(d.stp,(S.cur<0&&+d.v<0?S.cap.length:S.cur)+ +d.v);sfx('tap');if(S.cur>=0)speak(S.cap[S.cur]);return}
+ if(d.ststop){stepStop();return}
+ if(d.stp){const S=STEP[d.stp];stepStop();stepSet(d.stp,(S.cur<0&&+d.v<0?S.cap.length:S.cur)+ +d.v);sfx('tap');if(S.cur>=0)speak(S.cap[S.cur]);return}
  if(d.stplay){stepPlay(d.stplay);return}
  if(d.part){const o=mounted.find(m=>m.kind==='flower');if(o)partInfo(o,d.part);return}
  if(d.w3x){const wrap=b.closest('.w3wrap'),o=mounted.find(m=>m.el===wrap.querySelector('.w3d'));if(!o)return;
@@ -304,12 +350,14 @@ document.addEventListener('pu:ready',e=>{const d=e.detail||{};
 
 /* list of every spoken text (for recording natural voice) */
 window.RP_SAYS=()=>{const out=new Set();const add=x=>{const c=clean(x);if(c)out.add(c)};
- TOP.forEach(t=>{t.voc.forEach(v=>add(v[0]));if(t.read)t.read.replace(/<p>([\s\S]*?)<\/p>/g,(m,x)=>{add(x);return m});t.notes.forEach(n=>{if(n.say)add(n.say===true?plain(n.html):n.say);if(n.step)n.step.cap.forEach(add);(n.img||[]).forEach(i=>add(i[1]))})});
- ['anther','filament','stamen','stigma','style','ovary','ovule','pistil','petal','sepal','receptacle'].forEach(add);Object.values(FN).forEach(f=>add(f[0]));(G.GL||[]).forEach(v=>add(v[0]));
+ TOP.forEach(t=>{t.voc.forEach(v=>add(v[0]));if(t.read)t.read.replace(/<p>([\s\S]*?)<\/p>/g,(m,x)=>{add(x);return m});t.notes.forEach(n=>{if(n.say)add(n.say===true?plain(n.html):n.say);if(n.step)n.step.cap.forEach(add);(n.img||[]).forEach(i=>add(i[1]));(n.cards||[]).forEach(c=>add(c[1]))})});
+ ['anther','filament','stamen','stigma','style','ovary','ovule','pistil','petal','sepal','receptacle'].forEach(add);Object.values(FN).forEach(f=>add(f[0]));Object.values(G.CLIPS||{}).forEach(c=>c.seg.forEach(x=>add(x.en)));(G.GL||[]).forEach(v=>add(v[0]));
  Object.values(CELLCAP).forEach(f=>[0,.1,.5,.9].forEach(t=>add(f(t))));
  ['Pollination: a pollen grain lands on the stigma.','A pollen tube grows down the style to the ovule.','Fertilisation: the male gamete fuses with the egg in the ovule. The ovule will become a seed.'].forEach(add);
- ALL.forEach(t=>t.qs.forEach(q=>{add(q.q);if(q.t==='m')q.o.forEach(add);if(q.t==='tick')q.o.forEach(add);if(q.bank)q.bank.forEach(add)}));return [...out]};
+ ALL.forEach(t=>t.qs.forEach(q=>{add(q.q);if(q.t==='m')q.o.forEach(add);if(q.t==='tick')q.o.forEach(add);if(q.t==='ord')q.it.forEach(add);if(q.bank)q.bank.forEach(add)}));return [...out]};
 
 $('#bBi').onclick=()=>{st.bi=!st.bi;save();sfx('tap');render();toast(st.bi?'Đã bật song ngữ Anh – Việt':'Đã tắt tiếng Việt')};
+document.body.insertAdjacentHTML('beforeend','<button id="spBtn" class="spbtn" title="Tạm dừng / đọc tiếp"></button>');
+$('#spBtn').onclick=()=>{if(playing){stepPlay(playing);return}if(spPaused)resumeSpeech();else pauseSpeech()};
 head();render();
 }
