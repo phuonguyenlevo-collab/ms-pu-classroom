@@ -935,6 +935,17 @@ window.PU_LESSONS=[
 ]
 },
 {
+"id": "q9d5TAGv6yvj3auFbtM44h",
+"g": 7,
+"mon": "Maths",
+"loai": "Bài giảng",
+"ten": "Graphs 1 & 2 · Linear Graphs",
+"mota": "Graph 1: trục toạ độ, góc phần tư, chấm điểm, chia thang trục, vẽ đồ thị từ bảng giá trị · Graph 2: gradient, midpoint, y = mx + b · hình động từng bước, bảng lưới vẽ tự chấm, Final Practice từng phần + Final Test",
+"an": false,
+"tt": 22.5,
+"path": "bai/q9d5TAGv6yvj3auFbtM44h/"
+},
+{
 "id": "JX4A8igSwtzJgYhw9pFVHf",
 "g": 9,
 "mon": "English",
