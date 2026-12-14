@@ -191,6 +191,7 @@ nav.side a.ls{font-size:.86rem;font-weight:600;padding:5px 9px 5px 18px}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}nav.side{position:static;height:auto;border-right:0;border-bottom:3px solid var(--coc)}.domino{grid-template-columns:1fr 1fr}.abcd{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){header.top{position:static}header.top .brand small{display:none}header.top button,header.top a{padding:4px 8px;min-height:36px}.essay .pp{gap:4px}.essay .pp>button{width:28px;height:28px;font-size:.8rem}main{padding:14px 12px 70px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.aiwhy{margin-top:10px;padding:10px 12px;border:2px dashed #8f0500;border-radius:10px;background:#fff;font-size:.92rem}.aiwhy code{font-size:.8rem}#aikd{position:fixed;inset:0;background:#0007;z-index:99;display:grid;place-items:center}.aikb{background:#fffbe9;border:3px solid #562400;border-radius:16px;padding:18px;max-width:420px;width:92%}.aikb label{display:block;margin:8px 0;font-weight:700}.aikb input{display:block;width:100%;padding:8px;margin-top:4px;border:2px solid #562400;border-radius:8px;font:inherit}.aikb .row{display:flex;gap:8px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -418,18 +419,36 @@ const BANK=()=>D.days.flatMap(d=>d.parts.flatMap(p=>p.kind==='bank'?p.groups.fla
 const core=ph=>N(ph).split(' ').filter(w=>w&&!/^(sb|sth|x|y)$/.test(w));
 const hasPhrase=(text,ph)=>{const t=' '+N(text)+' ';const parts=N(ph.replace(/…|\.\.\./g,'|')).split('|').map(x=>x.trim()).filter(Boolean);
  return parts.every(pt=>{const w=pt.split(' ');return w.every(x=>new RegExp('\\b'+x.replace(/[$]/g,'\\$').replace(/(e?s|ed|ing)$/,'')+'\\w*\\b').test(t))})};
-function gradeSent(o){return post(Object.assign({action:'ielts',mode:'sentence'},o),40000).then(r=>{if(!r||r.error||typeof r.score!=='number')throw r;r.src='ai';return r}).catch(()=>localSent(o))}
+let AIWHY='';
+function noteAI(e){const er=e&&e.error;
+ if(er==='nokey')AIWHY='Apps Script đã có bản mới nhưng <b>chưa có khoá AI (Gemini)</b>. Chị bấm nút bên dưới để dán khoá.';
+ else if(er==='ai')AIWHY='Đã có khoá AI nhưng Gemini báo lỗi'+(e.detail?': <code>'+esc(String(e.detail).slice(0,160))+'</code>':'')+'. Có thể khoá sai hoặc hết lượt miễn phí trong ngày.';
+ else if(er)AIWHY='Apps Script báo: '+esc(String(er));
+ else if(e&&typeof e==='object'&&!(e instanceof Error))AIWHY='Apps Script đang chạy <b>bản cũ</b> (chưa nhận lệnh IELTS). Chị kiểm tra lại đã dán Code.gs mới và chọn <b>Phiên bản mới</b> khi triển khai chưa.';
+ else if(e&&e.message==='nourl')AIWHY='Web chưa nối Apps Script (config.js).';
+ else AIWHY='Không kết nối được Apps Script'+(e&&e.name==='AbortError'?' (chờ quá lâu)':'')+'. Chị thử lại sau ít phút.';}
+function aiWhyHTML(){return `<div class="aiwhy">🔎 <b>Vì sao chưa có AI:</b> ${AIWHY||'chưa rõ'}<div style="margin-top:6px"><button class="btn" onclick="aiKeyDlg()">🔑 Dán khoá AI</button> <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Lấy khoá miễn phí ở Google AI Studio ↗</a></div></div>`}
+function aiKeyDlg(){let d=document.getElementById('aikd');if(d)d.remove();d=document.createElement('div');d.id='aikd';
+ d.innerHTML=`<div class="aikb"><h3>🔑 Khoá AI (Gemini)</h3><p>Khoá dùng chung cho cả bài Movers/Flyers. Dán khoá lấy ở <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a> (bấm <i>Create API key</i>).</p><label>Mật khẩu giáo viên<input id="aikp" type="password" placeholder="mật khẩu nút Giáo viên"></label><label>Khoá AI<input id="aikk" placeholder="AIza..."></label><div id="aikm"></div><div class="row"><button class="btn pri" id="aiks">Lưu & thử</button><button class="btn" id="aikx">Đóng</button></div></div>`;
+ document.body.appendChild(d);d.onclick=ev=>{if(ev.target===d)d.remove()};d.querySelector('#aikx').onclick=()=>d.remove();
+ d.querySelector('#aiks').onclick=()=>{const m=d.querySelector('#aikm');m.textContent='Đang lưu và thử chấm 1 câu…';
+  post({action:'setAIKey',pin:d.querySelector('#aikp').value.trim(),key:d.querySelector('#aikk').value.trim()},60000).then(r=>{
+   if(r&&r.error)m.innerHTML='❌ '+esc(r.error);
+   else if(r&&r.test&&!r.test.error){m.innerHTML='✅ Đã lưu, AI chạy tốt! Chị bấm chấm lại bài nhé.';AIWHY=''}
+   else m.innerHTML='⚠️ Đã lưu khoá nhưng thử chấm lỗi: '+esc(JSON.stringify(r&&r.test||r).slice(0,200));
+  }).catch(e=>{m.innerHTML='❌ Không kết nối được Apps Script.'})}}
+function gradeSent(o){return post(Object.assign({action:'ielts',mode:'sentence'},o),40000).then(r=>{if(!r||r.error||typeof r.score!=='number')throw r;r.src='ai';return r}).catch(e=>{noteAI(e);return localSent(o)})}
 function localSent(o){const t=o.text.trim(),w=t.split(/\s+/).length,used=hasPhrase(t,o.phrase);const errors=[];
  if(!/^[A-Z]/.test(t))errors.push('Viết hoa chữ cái đầu câu');if(!/[.!?]$/.test(t))errors.push('Thiếu dấu chấm cuối câu');if(w<7)errors.push('Câu hơi ngắn – IELTS cần câu đủ ý (≥ 8 từ)');
  if(/\b\d+\$/.test(t))errors.push('Đơn vị tiền đặt trước số: $42 (không phải 42$)');
  const ok=used&&!errors.length;return{src:'local',ok,score:null,used,corrected:'',errors:errors.map(e=>({wrong:'',right:'',why:e})),tip_vi:used?(ok?'Đã dùng đúng cụm. Khi nối AI, chị sẽ được chấm độ tự nhiên & ngữ pháp kỹ hơn.':'Đã dùng cụm, sửa các điểm trên nhé.'):'Câu chưa có cụm “'+o.phrase+'”. Chị thử lại nhé!'}}
 function sentResult(o){return `<div class="res ${o.ok?'':'bad'}"><div class="fb ${o.ok?'ok':'no'}">${o.ok?'✅ '+pick(PRAISE):'❌ '+pick(OOPS)} ${o.score!=null?`<span style="float:right">${o.score}/10</span>`:''}</div>
- ${o.used===false?'<p>⚠️ Câu chưa dùng đúng cụm yêu cầu.</p>':''}
+ ${o.used===false?'<p>⚠️ Câu chưa dùng đúng cụm yêu cầu.</p>':''}${o.src==='local'?aiWhyHTML():''}
  ${o.corrected?`<p><b>Câu sửa:</b> <span class="ph" data-say="${esc(o.corrected)}">${esc(o.corrected)}</span></p>`:''}
  ${o.errors&&o.errors.length?`<ul class="err">${o.errors.map(e=>`<li>${e.wrong?`<s>${esc(e.wrong)}</s> → <b>${esc(e.right)}</b> `:''}${esc(e.why||'')}</li>`).join('')}</ul>`:''}
  ${o.better?`<p><b>Nâng band:</b> <span class="ph" data-say="${esc(o.better)}">${esc(o.better)}</span></p>`:''}
  ${o.tip_vi?`<p>💡 ${esc(o.tip_vi)}</p>`:''}<div class="src">${o.src==='ai'?'🤖 AI chấm':'🖥️ Kiểm tra nhanh tại máy (chưa nối AI)'}</div></div>`}
-function gradeEssay(o){return post(Object.assign({action:'ielts',mode:o.part?'para':'essay'},o,{chart:o.chart?JSON.stringify(o.chart):''}),90000).then(r=>{if(!r||r.error||!r.crit)throw r;r.src='ai';return r}).catch(e=>localEssay(o,e))}
+function gradeEssay(o){return post(Object.assign({action:'ielts',mode:o.part?'para':'essay'},o,{chart:o.chart?JSON.stringify(o.chart):''}),90000).then(r=>{if(!r||r.error||!r.crit)throw r;r.src='ai';return r}).catch(e=>{noteAI(e);return localEssay(o,e)})}
 function localEssay(o,e){const t=o.text,words=t.trim().split(/\s+/).filter(Boolean),wc=words.length,paras=t.split(/\n\s*\n/).filter(x=>x.trim()).length;
  const sent=t.split(/[.!?]+\s/).filter(x=>x.trim().length>3);const links=LINK.filter(l=>new RegExp('\\b'+l+'\\b','i').test(t));
  const bank=[...new Set(BANK())].filter(ph=>ph.length>8&&hasPhrase(t,ph));const cnt={};words.map(w=>N(w)).filter(w=>w.length>4).forEach(w=>cnt[w]=(cnt[w]||0)+1);
@@ -442,7 +461,7 @@ function localEssay(o,e){const t=o.text,words=t.trim().split(/\s+/).filter(Boole
  chk.push([bank.length>=3,`Cụm đã học dùng trong bài: ${bank.length}${bank.length?' ('+bank.slice(0,6).join(' · ')+')':''}`]);
  chk.push([!rep.length,rep.length?`Từ lặp nhiều: ${rep.map(r=>r[0]+' ×'+r[1]).join(', ')}`:'Không lặp từ quá nhiều']);
  return{src:'local',why:e&&e.error,checks:chk,wc}}
-function essayResult(o,task,part){if(o.src==='local')return `<div class="res bad"><h3>🖥️ Kiểm tra sơ bộ tại máy</h3><p>AI chưa được nối nên <b>chưa cho band</b> (không chấm cảm tính). Các điểm kỹ thuật:</p><ul>${o.checks.map(c=>`<li>${c[0]?'✅':'⚠️'} ${esc(c[1])}</li>`).join('')}</ul><div class="src">Khi nối AI (Code.gs mới), phần này sẽ cho band 4 tiêu chí theo IELTS band descriptors.</div></div>`;
+function essayResult(o,task,part){if(o.src==='local')return `<div class="res bad"><h3>🖥️ Kiểm tra sơ bộ tại máy</h3><p>AI chưa được nối nên <b>chưa cho band</b> (không chấm cảm tính). Các điểm kỹ thuật:</p><ul>${o.checks.map(c=>`<li>${c[0]?'✅':'⚠️'} ${esc(c[1])}</li>`).join('')}</ul><div class="src">Khi nối AI (Code.gs mới), phần này sẽ cho band 4 tiêu chí theo IELTS band descriptors.</div>${aiWhyHTML()}</div>`;
  const C=o.crit,names=task===1?{TA:'Task Achievement',CC:'Coherence & Cohesion',LR:'Lexical Resource',GRA:'Grammar'}:{TA:'Task Response',CC:'Coherence & Cohesion',LR:'Lexical Resource',GRA:'Grammar'};
  return `<div class="res"><div class="overall"><b>${o.overall}</b><div>${part?'Ước tính band cho đoạn này':'Band ước tính Task '+task}<br><small>${o.wc||''} từ · trung bình 4 tiêu chí, làm tròn 0.5 theo IELTS</small></div></div>
  <div class="bands">${Object.keys(names).map(k=>`<div class="bd"><div style="font-weight:700;font-size:.85rem">${names[k]}</div><b>${C[k]?C[k].band:'–'}</b><div class="bar"><i style="width:${(C[k]?C[k].band:0)/9*100}%"></i></div><div style="font-size:.85rem;margin-top:4px">${esc(C[k]?C[k].why:'')}</div></div>`).join('')}</div>
@@ -451,7 +470,7 @@ function essayResult(o,task,part){if(o.src==='local')return `<div class="res bad
  ${o.next_vi?`<p>💡 <b>Để lên band tiếp theo:</b> ${esc(o.next_vi)}</p>`:''}
  ${o.improved?`<details><summary><b>Xem bản viết lại (band cao hơn)</b></summary><p style="white-space:pre-wrap">${esc(o.improved)}</p></details>`:''}
  <div class="src">🤖 AI chấm theo IELTS Writing Band Descriptors (public version) · ${esc(o.model||'')}. Kết quả là ước tính để tự luyện, không thay điểm thi chính thức.</div></div>`}
-function gradeSpeak(o){return post(Object.assign({action:'ielts',mode:'speak'},o),60000).then(r=>{if(!r||r.error||!r.crit)throw r;r.src='ai';return r}).catch(()=>{const w=o.text.trim().split(/\s+/).length,l=LINK.filter(x=>new RegExp('\\b'+x+'\\b','i').test(o.text));return{src:'local',checks:[[w>=40,`Độ dài: ${w} từ (Part 3 nên ≥ 40 từ)`],[l.length>=2,`Từ nối: ${l.join(', ')||'—'}`],[/because|since|this is why|for example|for instance/i.test(o.text),'Có giải thích lý do / ví dụ']]}})}
+function gradeSpeak(o){return post(Object.assign({action:'ielts',mode:'speak'},o),60000).then(r=>{if(!r||r.error||!r.crit)throw r;r.src='ai';return r}).catch(e=>{noteAI(e);const w=o.text.trim().split(/\s+/).length,l=LINK.filter(x=>new RegExp('\\b'+x+'\\b','i').test(o.text));return{src:'local',checks:[[w>=40,`Độ dài: ${w} từ (Part 3 nên ≥ 40 từ)`],[l.length>=2,`Từ nối: ${l.join(', ')||'—'}`],[/because|since|this is why|for example|for instance/i.test(o.text),'Có giải thích lý do / ví dụ']]}})}
 function speakResult(o){if(o.src==='local')return essayResult(o,2,true).replace('Kiểm tra sơ bộ tại máy','Kiểm tra sơ bộ Speaking');
  const C=o.crit;return `<div class="res"><div class="overall"><b>${o.overall}</b><div>Band ước tính Speaking<br><small>FC · LR · GRA (P: xem bài Đọc to)</small></div></div><div class="bands">${['FC','LR','GRA'].map(k=>`<div class="bd"><div style="font-weight:700;font-size:.85rem">${k}</div><b>${C[k]?C[k].band:'–'}</b><div style="font-size:.85rem">${esc(C[k]?C[k].why:'')}</div></div>`).join('')}</div>
  ${o.errors&&o.errors.length?`<ul class="err">${o.errors.map(e=>`<li><s>${esc(e.wrong)}</s> → <b>${esc(e.right)}</b> <i>${esc(e.why||'')}</i></li>`).join('')}</ul>`:''}${o.improved?`<p><b>Câu trả lời mẫu nâng band:</b> <span class="ph" data-say="${esc(o.improved)}">${esc(o.improved)}</span></p>`:''}${o.next_vi?`<p>💡 ${esc(o.next_vi)}</p>`:''}<div class="src">🤖 AI chấm theo IELTS Speaking Band Descriptors. Phát âm (P) không chấm được từ chữ viết.</div></div>`}
