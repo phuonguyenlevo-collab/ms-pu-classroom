@@ -118,6 +118,9 @@ mark:hover{filter:brightness(.93)}
 .chart{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;margin:10px 0}
 .chart .ct{font-weight:700;color:var(--coc);font-size:.92rem;margin-bottom:4px}
 .chart svg{width:100%;height:auto;display:block}
+.pics{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.pics img,.card img.fig{max-width:100%;height:auto;border-radius:10px;border:1px solid #eadcc8;background:#fff}.pics img{flex:1 1 300px;max-width:min(100%,760px);object-fit:contain}
+.card img.fig{display:block;margin:8px auto;max-height:560px}.figs{display:flex;flex-wrap:wrap;gap:8px}.figs img.fig{flex:1 1 280px;max-width:min(100%,520px)}
+.tpl{border-left:5px solid var(--grn);background:#f3f8f2;padding:8px 12px;border-radius:8px;margin:6px 0}.tpl b.lb{display:block;color:var(--grn);margin-top:6px}
 /* ---------- thực hành ---------- */
 .pr{border-left:6px solid var(--grn)}
 .pr .tag{display:inline-block;background:var(--grn);color:#fff;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700}
@@ -158,6 +161,7 @@ textarea:focus,input[type=text]:focus{outline:3px solid #04452955;border-color:v
 .burst{position:fixed;pointer-events:none;z-index:80;font-size:2rem;animation:up 1s ease-out forwards}
 @keyframes up{to{transform:translateY(-90px) scale(1.4);opacity:0}}
 /* ---------- descriptors ---------- */
+.gtab{overflow-x:auto;margin:6px 0}.gtab table{border-collapse:collapse;width:100%;font-size:.93rem}.gtab th,.gtab td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}.gtab th{background:var(--grn);color:#fff}.gtab td:first-child{font-weight:700;color:var(--coc);background:#fff8e6}
 .dtab{overflow-x:auto}
 .dtab table{border-collapse:collapse;min-width:760px;width:100%;font-size:.9rem}
 .dtab th,.dtab td{border:1px solid var(--line);padding:8px;vertical-align:top}
@@ -320,6 +324,7 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(
 /* ======================= biểu đồ SVG ======================= */
 const COL=['#8f0500','#044529','#c98a00','#2f6fa8','#7b4aa0'];
 function chartSVG(c){
+ if(c.type==='img')return `<div class="chart"><div class="ct">🖼️ ${esc(c.title||'Hình đề')}</div><div class="pics">${[].concat(c.src).map(u=>`<img src="${u}" alt="">`).join('')}</div></div>`;
  if(c.type==='table')return `<div class="chart"><div class="ct">📋 ${esc(c.title)}${c.unit?` <small>(đơn vị: ${esc(c.unit.trim())})</small>`:''}</div><div style="overflow-x:auto"><table class="ctab"><tr><th></th>${c.series.map(s=>`<th>${esc(s[0])}</th>`).join('')}</tr>${c.groups.map((g,gi)=>`<tr><td>${esc(g)}</td>${c.series.map(s=>`<td>${s[1][gi]}${esc(c.unit||'')}</td>`).join('')}</tr>`).join('')}</table></div></div>`;
  if(c.type==='process')return `<div class="chart"><div class="ct">🔄 ${esc(c.title)}</div><div class="flow">${c.steps.map((st,i)=>(i?'<span class="ar">➜</span>':'')+`<div class="st"><span class="em">${st[0]}</span><b>${i+1}</b>${esc(st[1])}${st[2]?`<small>${esc(st[2])}</small>`:''}</div>`).join('')}${c.cycle?'<span class="ar">↺</span><div class="st" style="flex:0 1 120px;border-style:dashed"><span class="em">🔁</span>quay lại bước 1</div>':''}</div></div>`;
  if(c.type==='map'){const cell=(x,y)=>{const o=typeof x==='string'?{t:x}:x;return `<div class="cl ${o.c||''}"><span class="em">${o.e||''}</span>${esc(o.t||'')}</div>`};
@@ -349,12 +354,12 @@ const sents=t=>plain(t).split(/(?<=[.!?])\s+(?=[A-Z])/).filter(x=>x.trim());
 function viewEssay(m,p,head){
  const kinds=[...new Set(marks(p).map(x=>x.k))];
  let n=0;const paraHTML=p.paras.map((t,pi)=>`<div class="pp"><button data-para="${pi}" title="Nghe đoạn này">🔊</button><p>${esc(t).replace(/\[([a-z])\|([^|\]]+)(?:\|([^|\]]*))?(?:\|([^\]]*))?\]/g,(mm,k,en,vi,alt)=>`<mark class="${k}" data-k="${k}" data-en="${en}" data-vi="${vi||''}" data-alt="${alt||''}">${en}</mark>`)}</p></div>`).join('');
- m.innerHTML=head+`<div class="prompt">📝 ${esc(p.prompt)}</div>`+(p.chart?chartSVG(p.chart):'')
+ m.innerHTML=head+(p.src?`<p class="crumb">📗 ${esc(p.src)}</p>`:'')+`<div class="prompt">📝 ${esc(p.prompt)}</div>`+(p.pic?chartSVG({type:'img',title:'Hình đề gốc (giáo trình)',src:p.pic}):p.chart?chartSVG(p.chart):'')
  +`<div class="card"><div class="row" style="margin-top:0"><b>Tô màu:</b><div class="legend" id="leg">${kinds.map(k=>`<button aria-pressed="true" data-k="${k}" style="border-color:var(${KN[k][1]});--b:var(${KN[k][1]})">${KN[k][0]}</button>`).join('')}</div></div>
   <div class="row"><button class="btn sm" id="memo">🙈 Che cụm để học thuộc</button><button class="btn sm" id="radio">📻 Nghe cả bài</button><button class="btn sm grn" id="aiThis">🤖 AI chấm bài này</button><span class="wc">${plain(p.paras.join(' ')).split(/\s+/).length} từ</span></div></div>
  <div class="card essay ${kinds.map(k=>'on-'+k).join(' ')}" id="ess">${paraHTML}</div>
- <div class="card"><h3>📌 Ghi chú</h3><ul class="notes">${p.notes.map(x=>`<li>${x}</li>`).join('')}</ul></div>
- <div class="card"><h3>⬆️ Nâng cấp câu</h3><div class="dtab"><table class="tbl upg"><tr><th>Bản gốc của chị</th><th>Gợi ý nâng cấp</th><th>Vì sao</th></tr>${p.upg.map(u=>`<tr><td>${esc(u[0])}</td><td><span class="ph" data-say="${esc(u[1])}">${esc(u[1])}</span></td><td>${esc(u[2])}</td></tr>`).join('')}</table></div></div>
+ ${(p.notes||[]).length?`<div class="card"><h3>📌 Ghi chú</h3><ul class="notes">${p.notes.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+ ${(p.upg||[]).length?`<div class="card"><h3>⬆️ Nâng cấp câu</h3><div class="dtab"><table class="tbl upg"><tr><th>Bản gốc của chị</th><th>Gợi ý nâng cấp</th><th>Vì sao</th></tr>${p.upg.map(u=>`<tr><td>${esc(u[0])}</td><td><span class="ph" data-say="${esc(u[1])}">${esc(u[1])}</span></td><td>${esc(u[2])}</td></tr>`).join('')}</table></div></div>`:''}
  <div id="aiRes"></div>`;
  const ess=$('#ess');
  $$('#leg button').forEach(b=>{const k=b.dataset.k;const paint=()=>{const on=b.getAttribute('aria-pressed')==='true';b.style.background=on?`var(${KN[k][1]})`:'#fff';b.style.color=on?'#fff':`var(${KN[k][1]})`};paint();
@@ -459,7 +464,7 @@ function sentResult(o){return `<div class="res ${o.ok?'':'bad'}"><div class="fb 
  ${o.errors&&o.errors.length?`<ul class="err">${o.errors.map(e=>`<li>${e.wrong?`<s>${esc(e.wrong)}</s> → <b>${esc(e.right)}</b> `:''}${esc(e.why||'')}</li>`).join('')}</ul>`:''}
  ${o.better?`<p><b>Nâng band:</b> <span class="ph" data-say="${esc(o.better)}">${esc(o.better)}</span></p>`:''}
  ${o.tip_vi?`<p>💡 ${esc(o.tip_vi)}</p>`:''}<div class="src">${o.src==='ai'?'🤖 AI chấm':'🖥️ Kiểm tra nhanh tại máy (chưa nối AI)'}</div></div>`}
-function gradeEssay(o){return post(Object.assign({action:'ielts',mode:o.part?'para':'essay'},o,{chart:o.chart?JSON.stringify(o.chart):''}),90000).then(r=>{if(!r||r.error||!r.crit)throw r;r.src='ai';return r}).catch(e=>{noteAI(e);return localEssay(o,e)})}
+function gradeEssay(o){return post(Object.assign({action:'ielts',mode:o.part?'para':'essay'},o,{chart:o.chart&&o.chart.type!=='img'?JSON.stringify(o.chart):''}),90000).then(r=>{if(!r||r.error||!r.crit)throw r;r.src='ai';return r}).catch(e=>{noteAI(e);return localEssay(o,e)})}
 function localEssay(o,e){const t=o.text,words=t.trim().split(/\s+/).filter(Boolean),wc=words.length,paras=t.split(/\n\s*\n/).filter(x=>x.trim()).length;
  const sent=t.split(/[.!?]+\s/).filter(x=>x.trim().length>3);const links=LINK.filter(l=>new RegExp('\\b'+l+'\\b','i').test(t));
  const bank=[...new Set(BANK())].filter(ph=>ph.length>8&&hasPhrase(t,ph));const cnt={};words.map(w=>N(w)).filter(w=>w.length>4).forEach(w=>cnt[w]=(cnt[w]||0)+1);
@@ -547,7 +552,7 @@ const ldone=l=>LSTEP.filter(k=>LS.get('ie-done',{})[l.id+'-'+k]).length;
 function renderSide2(){const B=D.book;const byT={};B.lessons.forEach(l=>(byT[l.t]=byT[l.t]||[]).push(l));const order=[...new Set(B.lessons.map(l=>l.t))];
  $('#side').innerHTML=`<div class="sec">📚 Task 2 theo chủ đề</div><a href="#plan" data-id="plan">🗺️ <span>Lộ trình 32 bài học</span></a><a href="#find" data-id="find">🔎 <span>Tra cụm trong sách</span></a>`
  +order.map(t=>`<details><summary>${esc(TN(t))} <small style="font-weight:600;color:var(--mut)">· ${esc(B.tvi[t]||'')}</small></summary>${byT[t].map(l=>`<a class="ls" href="#${l.id}" data-id="${l.id}"><span>Bài ${l.id.slice(1)} · ${esc(l.es.map(n=>BE[n].title).join(', '))}</span><span class="dn">${ldone(l)?ldone(l)+'/4':''}</span></a>`).join('')}</details>`).join('')
- +`<div class="sec">✍️ Bài viết của chị</div>`+D.days.map(d=>`<details><summary>${esc(d.name)} <small style="font-weight:600;color:var(--mut)">· ${esc(d.title)}</small></summary>${d.parts.map(p=>`<a class="ls" href="#${p.id}" data-id="${p.id}"><span>${p.icon} ${esc(p.title.replace(/ · Day \d+/,''))}</span></a>`).join('')}</details>`).join('')
+ +`<div class="sec">✍️ Giáo trình &amp; bài viết theo Day</div>`+D.days.map(d=>`<details><summary>${esc(d.name)} <small style="font-weight:600;color:var(--mut)">· ${esc(d.title)}</small></summary>${d.parts.map(p=>`<a class="ls" href="#${p.id}" data-id="${p.id}"><span>${p.icon} ${esc(p.title.replace(/ · Day \d+/,''))}</span></a>`).join('')}</details>`).join('')
  +D.soon.map(x=>`<div class="soon">🔒 ${esc(x[1])} · ${esc(x[2])} <i>(sẽ soạn)</i></div>`).join('')
  +`<div class="sec">🧰 Công cụ</div><a href="#bands" data-id="bands">📏 <span>Band descriptors</span></a><a href="#grade" data-id="grade">🤖 <span>Chấm cả bài</span></a><a href="#mywrong" data-id="mywrong">🧠 <span>Cụm hay quên</span></a>`}
 function viewPlan(m){const B=D.book;const byT={};B.lessons.forEach(l=>(byT[l.t]=byT[l.t]||[]).push(l));const order=[...new Set(B.lessons.map(l=>l.t))];
