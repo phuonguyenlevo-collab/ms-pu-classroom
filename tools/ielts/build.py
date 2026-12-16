@@ -12,7 +12,7 @@ out_speech = sys.argv[3] if len(sys.argv) > 3 else None
 spec = importlib.util.spec_from_file_location('ielts_content', src)
 C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 
-data = {'v': 2, 'bands': C.BANDS, 'src': C.SRC, 'days': C.DAYS, 'soon': C.SOON, 'book': getattr(C, 'BOOK', None)}
+data = {'v': 2, 'bands': C.BANDS, 'src': C.SRC, 'days': C.DAYS, 'soon': C.SOON, 'book': getattr(C, 'BOOK', None), 'mods': getattr(C, 'MODS', None), 'weeks': getattr(C, 'WEEKS', None), 'cmt': getattr(C, 'CMT', {})}
 raw = json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
 
 ITER = 250000
