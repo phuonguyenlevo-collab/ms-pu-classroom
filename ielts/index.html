@@ -235,6 +235,22 @@ nav.side a.ls{font-size:.86rem;font-weight:600;padding:5px 9px 5px 18px}
 .rleg{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}.rleg span{color:#fff;border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700}
 .vt2{margin:0 0 8px}.vt2 button[aria-pressed=true]{background:var(--coc);color:#fff}
 .syn2 td:first-child{font-family:inherit;font-size:inherit;text-align:left;font-weight:700;color:var(--ink);background:#fff}
+
+.cic{width:34px;height:34px;border-radius:8px;border:2px solid #2b2622;object-fit:cover;flex:none;background:#aad7f4;box-shadow:2px 2px 0 rgba(43,38,34,.18)}
+.cic.sm{width:22px;height:22px;border-radius:6px;border-width:1.5px;vertical-align:-5px;box-shadow:none}
+.cic.bd{width:20px;height:20px;border-radius:5px;border:1.5px solid #fff;vertical-align:-5px;box-shadow:none;margin-right:2px}
+.cic.big{width:112px;height:112px;border-radius:14px;border-width:3px;box-shadow:4px 4px 0 rgba(43,38,34,.25);transform:rotate(-2deg)}
+.mhead{display:flex;gap:18px;align-items:center;margin-bottom:6px}
+nav.side a.on .cic{border-color:#fff}
+nav.side a .dn{white-space:nowrap}
+@media(max-width:700px){.cic.big{width:76px;height:76px}}
+
+.pols{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin:6px 0 18px}
+.pol{display:flex;flex-direction:column;align-items:center;background:#fffdf6;border:3px solid #2b2622;border-radius:10px;padding:10px 10px 8px;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 rgba(43,38,34,.2);transition:transform .15s}
+.pol:nth-child(odd){transform:rotate(-1.2deg)}.pol:nth-child(even){transform:rotate(1deg)}
+.pol:hover{transform:rotate(0) translateY(-4px) scale(1.03)}
+.pol .cic{width:100%;height:auto;aspect-ratio:1;border-radius:4px;border-width:2.5px;box-shadow:none}
+.pol b{margin-top:8px;font-size:1rem;text-align:center;line-height:1.2}.pol small{color:var(--mut);font-size:.78rem;text-align:center}
 </style>
 </head>
 <body>
@@ -645,15 +661,16 @@ function prepMods(){if(!D.mods)return;D.mods.forEach(o=>{MOD[o.id]=o;(o.am||[]).
 const modParts=o=>[...o.theory,...o.samples,...o.mine,...o.banks,...o.prac,...o.rv].filter(id=>PART[id]);
 const mdone=o=>{const d=LS.get('ie-done',{}),ids=modParts(o);return ids.length?Math.round(ids.filter(id=>d[id]).length/ids.length*100):0};
 const amOf=o=>D.book?D.book.essays.filter(e=>(o.am||[]).includes(e.type)):[];
+const CI=(k,c)=>`<img class="cic ${c||''}" src="cat/${k}.webp" alt="" loading="lazy">`;
 function renderSide3(){const T=k=>D.mods.filter(o=>o.task===k);
- const a=(h,ic,t,s)=>`<a href="#${h}" data-id="${h}"><span>${ic}</span><span>${t}</span><span class="dn">${s||''}</span></a>`;
- $('#side').innerHTML=`<div class="sec">🧭 Bắt đầu</div>${a('home','🗺️','Lộ trình 8 tuần')}
- <div class="sec">📊 Task 1 · theo dạng biểu đồ</div>${T(1).map(o=>a('m-'+o.id,o.ic,esc(o.n),mdone(o)?mdone(o)+'%':'')).join('')}
- <div class="sec">✍️ Task 2 · theo dạng đề</div>${T(2).map(o=>a('m-'+o.id,o.ic,esc(o.n),(amOf(o).length+o.samples.length+o.mine.length)+' bài')).join('')}
- <div class="sec">🧰 Công cụ</div>${a('plan','📚','Luyện theo chủ đề (32 bài)')}${a('find','🔎','Tra cụm từ')}${a('grade','🤖','AI chấm cả bài')}${a('bands','📏','Band descriptors')}${a('mywrong','🧠','Cụm hay quên')}`}
+ const a=(h,ic,t,s)=>`<a href="#${h}" data-id="${h}">${CI(ic)}<span>${t}</span><span class="dn">${s||''}</span></a>`;
+ $('#side').innerHTML=`<div class="sec">Bắt đầu</div>${a('home','home','Lộ trình 8 tuần')}
+ <div class="sec">${CI('line','sm')} Task 1 · theo dạng biểu đồ</div>${T(1).map(o=>a('m-'+o.id,o.id,esc(o.n),mdone(o)?mdone(o)+'%':'')).join('')}
+ <div class="sec">${CI('discuss','sm')} Task 2 · theo dạng đề</div>${T(2).map(o=>a('m-'+o.id,o.id,esc(o.n),(amOf(o).length+o.samples.length+o.mine.length)+' bài')).join('')}
+ <div class="sec">${CI('tools','sm')} Công cụ</div>${a('plan','plan','Luyện theo chủ đề (32 bài)')}${a('find','find','Tra cụm từ')}${a('grade','grade','AI chấm cả bài')}${a('bands','bands','Band descriptors')}${a('mywrong','mywrong','Cụm hay quên')}`}
 function navId(id){if(/^m-/.test(id)||['home','plan','find','grade','bands','mywrong'].includes(id))return id;
  if(/^L\d+/.test(id))return 'plan';const am=id.match(/^am(\d+)$/);if(am&&BE[am[1]])return 'm-'+AMMOD[BE[am[1]].type];if(MODOF[id])return 'm-'+MODOF[id];return id}
-const badge=o=>o?`<a class="mbadge" href="#m-${o.id}">${o.ic} TASK ${o.task} · ${esc(o.n.toUpperCase())}</a>`:'';
+const badge=o=>o?`<a class="mbadge" href="#m-${o.id}">TASK ${o.task} · ${esc(o.n.toUpperCase())}</a>`:'';
 const tplHTML=o=>`<div class="tpl2">${o.tpl.map(t=>`<b>${esc(t[0])}</b><div>${esc(t[1])}</div>`).join('')}</div>`;
 const doDont=o=>`<div class="two"><div class="card dd do"><h3>✓ Nên</h3><ul>${o.do.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="card dd dont"><h3>✗ Không nên</h3><ul>${o.dont.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
 const partLink=(id,sub)=>{const p=PART[id];if(!p)return'';const dn=LS.get('ie-done',{})[id];return `<a class="plink" href="#${id}"><b>${p.icon} ${esc(p.title.replace(/ · Day \d+/,''))}</b><small>${sub||esc(DAYOF[id].name)}${dn?' · ✓ đã xem':''}</small></a>`};
@@ -661,8 +678,10 @@ const partLink=(id,sub)=>{const p=PART[id];if(!p)return'';const dn=LS.get('ie-do
 function viewHome(m){const W=D.weeks||[];const done=LS.get('ie-done',{});
  const pct=w=>{const d=D.days.find(x=>x.id===w.day);if(!d)return 0;return Math.round(d.parts.filter(p=>done[p.id]).length/d.parts.length*100)};
  m.innerHTML=`<div class="hero2"><div><h2>Lộ trình IELTS Writing 8 tuần</h2><p>Mỗi tuần học <b>1 dạng Task 1 + 1 dạng Task 2</b>. Vào từng dạng (menu bên trái) và đi lần lượt 6 bước: <b>① Nhận diện đề → ② Lý thuyết & khung bài → ③ Nên / Không nên → ④ Bài mẫu → ⑤ Luyện với AI → ⑥ Trả bài</b>.</p><p>Học xong 7 tuần, sang <a href="#plan" style="color:#fff">📚 Luyện theo chủ đề</a> với ${D.book?D.book.essays.length:0} bài mẫu.</p></div></div>
+ ${[1,2].map(t=>`<h3 class="mh">${t===1?'Task 1 · chọn dạng biểu đồ':'Task 2 · chọn dạng đề'}</h3><div class="pols">${D.mods.filter(o=>o.task===t).map(o=>`<a class="pol" href="#m-${o.id}">${CI(o.id)}<b>${esc(o.n)}</b><small>${esc(o.vi)}</small></a>`).join('')}</div>`).join('')}
+ <h3 class="mh">Lộ trình từng tuần</h3>
  <div class="weeks">${W.map(w=>{const d=D.days.find(x=>x.id===w.day);const p=pct(w);return `<div class="card wk2"><div class="wh"><span class="wn">${esc(w.w)}</span><b>${esc(w.t)}</b><span class="wp">${p}%</span></div><div class="prog"><i style="width:${p}%"></i></div>
- <div class="row" style="margin:6px 0">${w.mods.map(id=>MOD[id]?`<a class="mchip t${MOD[id].task}" href="#m-${id}">${MOD[id].ic} ${esc(MOD[id].n)}</a>`:'').join('')}</div>
+ <div class="row" style="margin:6px 0">${w.mods.map(id=>MOD[id]?`<a class="mchip t${MOD[id].task}" href="#m-${id}">${CI(id,'sm')} ${esc(MOD[id].n)}</a>`:'').join('')}</div>
  ${d?`<details><summary>Các mục của tuần (${d.parts.length})</summary><div class="plist">${d.parts.map(x=>partLink(x.id,esc(d.name))).join('')}</div></details>`:''}</div>`}).join('')}</div>`}
 /* ---------- Module ---------- */
 const MSTEP=['Nhận diện đề','Lý thuyết & khung bài','Nên / Không nên','Bài mẫu','Luyện với AI','Trả bài'];
@@ -670,7 +689,7 @@ let MTP='';
 function viewModule(m,o){const ams=amOf(o);const tops=[...new Set(ams.map(e=>e.topic))].sort((a,b)=>a-b);if(MTP&&!tops.includes(+MTP))MTP='';
  const list=ams.filter(e=>!MTP||e.topic===+MTP);const lessonOf=n=>D.book.lessons.find(x=>x.es.includes(n));
  const th=o.theory.filter(id=>PART[id]);
- m.innerHTML=`<div class="crumb">Task ${o.task} · ${o.task===1?'dạng biểu đồ':'dạng đề'}</div>${badge(o)}<h2 style="margin-top:8px">${o.ic} ${esc(o.n)} <small style="font-family:'Be Vietnam Pro';font-size:.55em;color:var(--mut)">· ${esc(o.vi)}</small></h2><p class="crumb" style="margin-top:-6px">${esc(o.d)}</p>
+ m.innerHTML=`<div class="crumb">Task ${o.task} · ${o.task===1?'dạng biểu đồ':'dạng đề'}</div><div class="mhead">${CI(o.id,'big')}<div>${badge(o)}<h2 style="margin-top:8px">${esc(o.n)} <small style="font-family:'Be Vietnam Pro';font-size:.55em;color:var(--mut)">· ${esc(o.vi)}</small></h2><p class="crumb" style="margin-top:-6px">${esc(o.d)}</p></div></div>
  <div class="mgrid"><nav class="msteps" id="mst">${MSTEP.map((s,i)=>`<a href="#ms${i+1}" class="${i?'':'on'}"><i>${i+1}</i>${s}</a>`).join('')}<div class="prog" title="Tiến độ dạng này"><i style="width:${mdone(o)}%"></i></div><small class="crumb">Đã xem ${mdone(o)}%</small></nav><div>
  <div class="card" id="ms1"><h3>① Nhận diện đề</h3>${o.recog}</div>
  <div class="card" id="ms2"><h3>② Lý thuyết & khung bài</h3>${tplHTML(o)}${th.map((id,i)=>`<details class="thd" ${i?'':'open'}><summary>${PART[id].icon} ${esc(PART[id].title)} <small>· ${esc(DAYOF[id].name)}</small></summary>${PART[id].blocks.map(b=>`<div class="tb"><h4>${esc(b.h)}</h4>${phr(b.html)}</div>`).join('')}</details>`).join('')}</div>
