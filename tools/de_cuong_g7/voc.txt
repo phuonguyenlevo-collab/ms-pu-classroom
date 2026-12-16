@@ -1,0 +1,422 @@
+donated||v|đã quyên góp
+picked||v|đã hái, nhặt
+helped||v|đã giúp đỡ
+passed||v|đã vượt qua, đi qua
+work||v, n|làm việc; công việc
+doctor||n|bác sĩ
+word||n|từ
+world||n|thế giới
+about||prep|về, khoảng
+affect||v|ảnh hưởng
+agree||v|đồng ý
+any||det|bất kỳ, nào
+adores||v|rất thích
+goes||v|đi
+loves||v|yêu, rất thích
+washes||v|rửa, giặt
+enough||adj, adv|đủ
+light||n, adj|ánh sáng; nhẹ
+bright||adj|sáng, tươi
+sight||n|thị lực; cảnh
+cooked||v|đã nấu
+needed||v|đã cần
+tasted||v|đã nếm
+listed||v|đã liệt kê
+hears||v|nghe thấy
+sings||v|hát
+helps||v|giúp đỡ
+says||v|nói
+learn||v|học
+near||prep, adj|gần
+earth||n|trái đất
+research||n, v|nghiên cứu
+away||adv|xa, đi khỏi
+around||prep|xung quanh
+yoga||n|yoga
+classmate||n|bạn cùng lớp
+visited||v|đã thăm
+loved||v|đã yêu thích
+excited||adj|hào hứng
+shared||v|đã chia sẻ
+search||v, n|tìm kiếm
+worked||v|đã làm việc
+washed||v|đã rửa
+clapped||v|đã vỗ tay
+started||v|đã bắt đầu
+played||v|đã chơi
+learned||v|đã học
+opened||v|đã mở
+stopped||v|đã dừng
+watched||v|đã xem
+wanted||v|đã muốn
+tiny||adj|tí hon, rất nhỏ
+continue||v|tiếp tục
+blind||adj|mù
+launch||v|ra mắt, phóng
+torch||n|đèn pin, ngọn đuốc
+lord||n|chúa, lãnh chúa
+awful||adj|tệ, kinh khủng
+stand||v|đứng
+stall||n|quầy hàng, sạp
+naughty||adj|nghịch ngợm
+television||n|ti vi
+pleasure||n|niềm vui
+sure||adj|chắc chắn
+measure||v|đo lường
+sugar||n|đường
+usual||adj|thông thường
+ensure||v|đảm bảo
+tension||n|sự căng thẳng
+headache||n|đau đầu
+meat||n|thịt
+eat||v|ăn
+weak||adj|yếu
+Christmas||n|Giáng sinh
+catch||v|bắt
+teacher||n|giáo viên
+change||v, n|thay đổi
+service||n|dịch vụ
+water||n|nước
+germ||n|vi trùng
+prefer||v|thích hơn
+tofu||n|đậu phụ
+fit||adj|khỏe mạnh, cân đối
+food||n|thức ăn
+of||prep|của
+recycled||v|đã tái chế
+decided||v|đã quyết định
+planted||v|đã trồng
+pot||n|cái nồi, chậu
+pork||n|thịt lợn
+hot||adj|nóng
+bottle||n|cái chai
+hobby||n|sở thích
+model||n|mô hình
+poster||n|áp phích
+campaign||n|chiến dịch
+regular||adj|đều đặn
+family||n|gia đình
+maturity||n|sự trưởng thành
+vegetable||n|rau củ
+active||adj|năng động
+harmful||adj|có hại
+healthy||adj|khỏe mạnh, lành mạnh
+avoid||v|tránh
+command||n|mệnh lệnh
+disease||n|bệnh
+advise||v|khuyên
+fever||n|sốt
+obese||adj|béo phì
+order||v, n|gọi món; mệnh lệnh
+limit||v, n|giới hạn
+lifestyle||n|lối sống
+value||n|giá trị
+collect||v|sưu tầm, thu gom
+patient||adj, n|kiên nhẫn; bệnh nhân
+helpful||adj|hữu ích
+careful||adj|cẩn thận
+afraid||adj|sợ
+furniture||n|đồ nội thất
+violin||n|đàn vi-ô-lông
+judo||n|võ judo
+pimple||n|mụn nhọt
+sunburn||n|cháy nắng
+cheesecake||n|bánh phô mai
+cardboard||n|bìa cứng
+adore||v|rất thích
+visit||v|thăm
+develop||v|phát triển
+exchange||v|trao đổi
+provide||v|cung cấp
+popular||adj|phổ biến
+dollhouse||n|nhà búp bê
+mountainous||adj|có nhiều núi
+tutor||v, n|dạy kèm; gia sư
+valuable||adj|có giá trị
+protect||v|bảo vệ
+reduce||v|giảm
+decide||v|quyết định
+combine||v|kết hợp
+apply||v|nộp đơn, áp dụng
+happen||v|xảy ra
+believe||v|tin
+marriage||n|hôn nhân
+response||n|sự phản hồi
+maintain||v|duy trì
+guitar||n|đàn ghi-ta
+music||n|âm nhạc
+artist||n|họa sĩ, nghệ sĩ
+singer||n|ca sĩ
+museum||n|bảo tàng
+perform||v|biểu diễn
+enjoy||v|thích, tận hưởng
+exciting||adj|thú vị, sôi động
+beautiful||adj|đẹp
+interesting||adj|thú vị
+terrible||adj|kinh khủng
+country||n|đất nước
+setting||n|bối cảnh
+surprise||n|sự ngạc nhiên
+garden||n|khu vườn
+donate||v|quyên góp
+performance||n|buổi biểu diễn
+composer||n|nhà soạn nhạc
+musician||n|nhạc sĩ
+classical||adj|cổ điển
+volunteer||n, v|tình nguyện viên
+exercise||n, v|bài tập; tập thể dục
+skin condition|/skɪn kənˈdɪʃn/|n.phr|bệnh về da
+habit|/ˈhæbɪt/|n|thói quen
+diet|/ˈdaɪət/|n|chế độ ăn
+nursing|/ˈnɜːsɪŋ/|n|nghề điều dưỡng
+history|/ˈhɪstri/|n|lịch sử
+community service|/kəˈmjuːnəti ˈsɜːvɪs/|n.phr|phục vụ cộng đồng
+literature|/ˈlɪtrətʃə(r)/|n|văn học
+pick in||-|(không có nghĩa)
+pick to||-|(không có nghĩa)
+pick off|/pɪk ˈɒf/|phr.v|hái, ngắt (từng cái)
+pick up|/pɪk ˈʌp/|phr.v|nhặt lên
+extend|/ɪkˈstend/|v|kéo dài, mở rộng
+inject|/ɪnˈdʒekt/|v|tiêm
+count|/kaʊnt/|v|đếm
+lifestyles|/ˈlaɪfstaɪlz/|n|lối sống
+experts|/ˈekspɜːts/|n|chuyên gia
+diseases|/dɪˈziːzɪz/|n|bệnh tật
+commands|/kəˈmɑːndz/|n|mệnh lệnh
+allergy|/ˈælədʒi/|n|dị ứng
+cold|/kəʊld/|n|cảm lạnh
+balance|/ˈbæləns/|n|sự cân bằng
+playing|/ˈpleɪɪŋ/|v|chơi
+doing|/ˈduːɪŋ/|v|làm
+collecting|/kəˈlektɪŋ/|v|sưu tầm
+going|/ˈɡəʊɪŋ/|v|đi
+medicine|/ˈmedsn/|n|thuốc
+fruit|/fruːt/|n|trái cây
+junk food|/ˈdʒʌŋk fuːd/|n.phr|đồ ăn vặt
+rice|/raɪs/|n|gạo, cơm
+plant trees|/plɑːnt triːz/|v.phr|trồng cây
+go swimming|/ɡəʊ ˈswɪmɪŋ/|v.phr|đi bơi
+health|/helθ/|n|sức khỏe
+itchy|/ˈɪtʃi/|adj|ngứa
+mental|/ˈmentl/|adj|thuộc tinh thần
+fresh|/freʃ/|adj|tươi, trong lành
+doll|/dɒl/|n|búp bê
+coin|/kɔɪn/|n|đồng xu
+used|/juːst/|v|đã dùng
+had|/hæd/|v|đã có
+collected|/kəˈlektɪd/|v|đã thu gom
+carried|/ˈkærid/|v|đã mang
+go|/ɡəʊ/|v|đi
+walk|/wɔːk/|v|đi bộ
+ride|/raɪd/|v|đạp (xe), cưỡi
+make|/meɪk/|v|làm
+money|/ˈmʌni/|n|tiền
+stamps|/stæmps/|n|tem
+films|/fɪlmz/|n|phim
+horse riding|/ˈhɔːs raɪdɪŋ/|n|cưỡi ngựa
+gardening|/ˈɡɑːdnɪŋ/|n|làm vườn
+swimming|/ˈswɪmɪŋ/|n|bơi lội
+dancing|/ˈdɑːnsɪŋ/|n|khiêu vũ
+benefits|/ˈbenɪfɪts/|n|lợi ích
+donations|/dəʊˈneɪʃnz/|n|đồ quyên góp
+programmes|/ˈprəʊɡræmz/|n|chương trình
+differences|/ˈdɪfrənsɪz/|n|sự khác biệt
+collection|/kəˈlekʃn/|n|bộ sưu tập
+collector|/kəˈlektə(r)/|n|nhà sưu tầm
+painting|/ˈpeɪntɪŋ/|n|hội họa, bức tranh
+comedies|/ˈkɒmədiz/|n|phim hài
+vitamin|/ˈvɪtəmɪn/|n|vi-ta-min
+flu|/fluː/|n|cúm
+acne|/ˈækni/|n|mụn trứng cá
+chapped lips|/tʃæpt lɪps/|n.phr|môi nứt nẻ
+energy|/ˈenədʒi/|n|năng lượng
+cleaned|/kliːnd/|v|đã lau dọn
+watered|/ˈwɔːtəd/|v|đã tưới nước
+picked up|/pɪkt ˈʌp/|phr.v|đã nhặt
+raised|/reɪzd/|v|đã quyên (tiền), nâng
+exchanged|/ɪksˈtʃeɪndʒd/|v|đã trao đổi
+unique|/juˈniːk/|adj|độc nhất
+fragile|/ˈfrædʒaɪl/|adj|dễ vỡ
+difficult|/ˈdɪfɪkəlt/|adj|khó
+unusual|/ʌnˈjuːʒuəl/|adj|khác thường
+protein|/ˈprəʊtiːn/|n|chất đạm
+fat|/fæt/|n|chất béo
+salt|/sɔːlt/|n|muối
+general|/ˈdʒenrəl/|adj|chung
+noisy|/ˈnɔɪzi/|adj|ồn ào
+boring|/ˈbɔːrɪŋ/|adj|nhàm chán
+artistic|/ɑːˈtɪstɪk/|adj|thuộc nghệ thuật
+valueless|/ˈvæljuːləs/|adj|vô giá trị
+amazed|/əˈmeɪzd/|adj|kinh ngạc
+impressive|/ɪmˈpresɪv/|adj|ấn tượng
+shape|/ʃeɪp/|n|hình dáng
+size|/saɪz/|n|kích cỡ
+festival|/ˈfestɪvl/|n|lễ hội
+anthem|/ˈænθəm/|n|bài ca, quốc ca
+song|/sɒŋ/|n|bài hát
+drawing|/ˈdrɔːɪŋ/|n|bức vẽ
+photography|/fəˈtɒɡrəfi/|n|nhiếp ảnh, quay phim
+popularity|/ˌpɒpjuˈlærəti/|n|sự nổi tiếng
+nursing home|/ˈnɜːsɪŋ həʊm/|n.phr|viện dưỡng lão
+hospital|/ˈhɒspɪtl/|n|bệnh viện
+orphanage|/ˈɔːfənɪdʒ/|n|trại trẻ mồ côi
+community|/kəˈmjuːnəti/|n|cộng đồng
+charity|/ˈtʃærəti/|n|từ thiện
+commercial|/kəˈmɜːʃl/|adj|thương mại
+professional|/prəˈfeʃənl/|adj|chuyên nghiệp
+spectacular|/spekˈtækjələ(r)/|adj|ngoạn mục
+participated|/pɑːˈtɪsɪpeɪtɪd/|v|đã tham gia
+joined|/dʒɔɪnd/|v|đã gia nhập
+listened|/ˈlɪsnd/|v|đã lắng nghe
+developed|/dɪˈveləpt/|v|đã phát triển
+begin|/bɪˈɡɪn/|v|bắt đầu
+originated|/əˈrɪdʒɪneɪtɪd/|v|đã bắt nguồn
+formed|/fɔːmd/|v|đã hình thành
+Luckily|/ˈlʌkɪli/|adv|may mắn thay
+Astonishingly|/əˈstɒnɪʃɪŋli/|adv|thật đáng kinh ngạc
+Clearly|/ˈklɪəli/|adv|rõ ràng
+Personally|/ˈpɜːsənəli/|adv|cá nhân tôi
+drink|/drɪŋk/|n|đồ uống
+dish|/dɪʃ/|n|món ăn
+meal|/miːl/|n|bữa ăn
+recipe|/ˈresəpi/|n|công thức nấu ăn
+ingredient|/ɪnˈɡriːdiənt/|n|nguyên liệu
+teaspoon|/ˈtiːspuːn/|n|thìa cà phê
+tablespoon|/ˈteɪblspuːn/|n|thìa canh
+glass|/ɡlɑːs/|n|cốc thủy tinh
+fork|/fɔːk/|n|cái nĩa
+prepare|/prɪˈpeə(r)/|v|chuẩn bị, sơ chế
+cook|/kʊk/|v|nấu
+stew|/stjuː/|v|hầm
+eat up|/iːt ˈʌp/|phr.v|ăn hết
+eat out|/iːt ˈaʊt/|phr.v|ăn ngoài
+try on|/traɪ ˈɒn/|phr.v|mặc thử
+wash up|/wɒʃ ˈʌp/|phr.v|rửa bát
+kilo|/ˈkiːləʊ/|n|ki-lô-gam
+litre|/ˈliːtə(r)/|n|lít
+butter|/ˈbʌtə(r)/|n|bơ
+broth|/brɒθ/|n|nước dùng
+sauce|/sɔːs/|n|nước sốt
+sausage|/ˈsɒsɪdʒ/|n|xúc xích
+frying|/ˈfraɪɪŋ/|v|chiên
+baking|/ˈbeɪkɪŋ/|v|nướng (lò)
+stewing|/ˈstjuːɪŋ/|v|hầm
+grilling|/ˈɡrɪlɪŋ/|v|nướng (vỉ)
+pepper|/ˈpepə(r)/|n|hạt tiêu
+flour|/ˈflaʊə(r)/|n|bột mì
+noodles|/ˈnuːdlz/|n|mì, bún
+add|/æd/|v|thêm vào
+chop|/tʃɒp/|v|chặt, thái
+boil|/bɔɪl/|v|luộc, đun sôi
+cans|/kænz/|n|lon
+kilos|/ˈkiːləʊz/|n|ki-lô-gam
+litres|/ˈliːtəz/|n|lít
+tablespoons|/ˈteɪblspuːnz/|n|thìa canh
+responsibility|/rɪˌspɒnsəˈbɪləti/|n|trách nhiệm
+creativity|/ˌkriːeɪˈtɪvəti/|n|sự sáng tạo
+patience|/ˈpeɪʃns/|n|sự kiên nhẫn
+cotton|/ˈkɒtn/|n|vải bông
+paint|/peɪnt/|n|sơn
+plastic|/ˈplæstɪk/|n|nhựa
+sunburned|/ˈsʌnbɜːnd/|adj|bị cháy nắng
+bored|/bɔːd/|adj|chán
+relaxed|/rɪˈlækst/|adj|thư giãn
+polluted|/pəˈluːtɪd/|adj|ô nhiễm
+recycle|/ˌriːˈsaɪkl/|v|tái chế
+decorate|/ˈdekəreɪt/|v|trang trí
+tutored|/ˈtjuːtəd/|v|đã dạy kèm
+portraits|/ˈpɔːtreɪts/|n|tranh chân dung
+cartoons|/kɑːˈtuːnz/|n|tranh hoạt hình
+posters|/ˈpəʊstəz/|n|áp phích
+landscapes|/ˈlændskeɪps/|n|tranh phong cảnh
+painter|/ˈpeɪntə(r)/|n|họa sĩ
+photographer|/fəˈtɒɡrəfə(r)/|n|nhiếp ảnh gia
+actress|/ˈæktrəs/|n|nữ diễn viên
+compulsory|/kəmˈpʌlsəri/|adj|bắt buộc
+optional|/ˈɒpʃənl/|adj|tự chọn
+creative|/kriˈeɪtɪv/|adj|sáng tạo
+control|/kənˈtrəʊl/|v|điều khiển
+celebrate|/ˈselɪbreɪt/|v|tổ chức, kỷ niệm
+compose|/kəmˈpəʊz/|v|soạn nhạc
+originate|/əˈrɪdʒɪneɪt/|v|bắt nguồn
+landscape|/ˈlændskeɪp/|n|tranh phong cảnh
+cartoon|/kɑːˈtuːn/|n|tranh hoạt hình
+portrait|/ˈpɔːtreɪt/|n|tranh chân dung
+snack|/snæk/|n|đồ ăn nhẹ
+can|/kæn/|n|lon
+portion|/ˈpɔːʃn/|n|khẩu phần
+fried|/fraɪd/|adj|chiên
+sticky|/ˈstɪki/|adj|dẻo, dính
+instant|/ˈɪnstənt/|adj|ăn liền
+travel|/ˈtrævl/|v|đi du lịch
+arrive|/əˈraɪv/|v|đến nơi
+gather|/ˈɡæðə(r)/|v|tụ họp, quây quần
+examination|/ɪɡˌzæmɪˈneɪʃn/|n|kỳ thi
+facility|/fəˈsɪləti/|n|cơ sở vật chất
+activity|/ækˈtɪvəti/|n|hoạt động
+subject|/ˈsʌbdʒɪkt/|n|môn học
+subjects|/ˈsʌbdʒɪkts/|n|môn học
+examinations|/ɪɡˌzæmɪˈneɪʃnz/|n|kỳ thi
+facilities|/fəˈsɪlətiz/|n|cơ sở vật chất
+classmates|/ˈklɑːsmeɪts/|n|bạn cùng lớp
+History|/ˈhɪstri/|n|môn Lịch sử
+Biology|/baɪˈɒlədʒi/|n|môn Sinh học
+Maths|/mæθs/|n|môn Toán
+Geography|/dʒiˈɒɡrəfi/|n|môn Địa lí
+education|/ˌedʒuˈkeɪʃn/|n|giáo dục
+entertainment|/ˌentəˈteɪnmənt/|n|sự giải trí
+equipment|/ɪˈkwɪpmənt/|n|thiết bị
+environment|/ɪnˈvaɪrənmənt/|n|môi trường
+at|/ət/|prep|ở, tại
+for|/fə(r)/|prep|cho, vì
+with|/wɪð/|prep|với
+skilled|/skɪld/|adj|lành nghề
+famous|/ˈfeɪməs/|adj|nổi tiếng
+friendly|/ˈfrendli/|adj|thân thiện
+typically|/ˈtɪpɪkli/|adv|điển hình là
+traditionally|/trəˈdɪʃənəli/|adv|theo truyền thống
+surprisingly|/səˈpraɪzɪŋli/|adv|đáng ngạc nhiên
+specially|/ˈspeʃəli/|adv|đặc biệt
+composing|/kəmˈpəʊzɪŋ/|v|sáng tác
+consisting|/kənˈsɪstɪŋ/|v|gồm có (consist of)
+including|/ɪnˈkluːdɪŋ/|prep|bao gồm
+shows|/ʃəʊz/|n|chương trình, buổi diễn
+performances|/pəˈfɔːmənsɪz/|n|các buổi biểu diễn
+stages|/ˈsteɪdʒɪz/|n|sân khấu
+puppets|/ˈpʌpɪts/|n|con rối
+want|/wɒnt/|v|muốn
+must|/mʌst/|modal|phải
+should|/ʃʊd/|modal|nên
+will|/wɪl/|modal|sẽ
+wrapped|/ræpt/|v|được gói
+folded|/ˈfəʊldɪd/|v|được gấp
+torn|/tɔːn/|v|bị xé
+taken|/ˈteɪkən/|v|được lấy
+making|/ˈmeɪkɪŋ/|n|việc làm (ra)
+changing|/ˈtʃeɪndʒɪŋ/|n|việc thay đổi
+receiving|/rɪˈsiːvɪŋ/|n|việc nhận
+handmake||-|(không có từ này)
+handmaking||-|(không có từ này)
+handmade|/ˌhændˈmeɪd/|adj|làm bằng tay
+making hand||-|(sai trật tự)
+in|/ɪn/|prep|trong
+on|/ɒn/|prep|trên
+over|/ˈəʊvə(r)/|prep|qua, hơn
+ever|/ˈevə(r)/|adv|từng
+never|/ˈnevə(r)/|adv|không bao giờ
+before|/bɪˈfɔː(r)/|adv|trước đây
+to|/tə/|prep|đến
+profit|/ˈprɒfɪt/|n|lợi nhuận
+contribute|/kənˈtrɪbjuːt/|v|đóng góp
+comfort|/ˈkʌmfət/|n|sự thoải mái
+benefit|/ˈbenɪfɪt/|n|lợi ích
+learning|/ˈlɜːnɪŋ/|n|việc học
+to learn|/tə lɜːn/|v|để học
+When|/wen/|conj|khi
+Who|/huː/|pron|ai
+While|/waɪl/|conj|trong khi
+What|/wɒt/|pron|cái gì
+fish|/fɪʃ/|n|cá
+soup|/suːp/|n|súp, canh
+fry|/fraɪ/|v|chiên
+onion|/ˈʌnjən/|n|hành tây

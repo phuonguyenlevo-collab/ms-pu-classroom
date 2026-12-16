@@ -918,6 +918,23 @@ window.PU_LESSONS=[
 ]
 },
 {
+"id": "oUvbetnUQUueUt6eqDlgIq",
+"g": 7,
+"mon": "English",
+"loai": "Ôn tập",
+"ten": "Đề cương tổng hợp Cuối HK1",
+"mota": "Đề cương tổng hợp Cuối kì 1 Units 1–6 · 445 câu chia theo dạng: phát âm, trọng âm, trắc nghiệm từ vựng – ngữ pháp, verb form, word form, biển báo, dictionary, đọc hiểu, sắp xếp câu, viết lại câu",
+"an": false,
+"tt": 9.5,
+"path": "bai/oUvbetnUQUueUt6eqDlgIq/",
+"files": [
+{
+"n": "De-cuong-HK1-Tieng-Anh-7_DE.pdf",
+"u": "https://msuyenclassroom.com/bai/oUvbetnUQUueUt6eqDlgIq/De-cuong-HK1-Tieng-Anh-7_DE.pdf"
+}
+]
+},
+{
 "id": "8NXRNFmmL1UsH1KdidajaS",
 "g": 8,
 "mon": "English",
