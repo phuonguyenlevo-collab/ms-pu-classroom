@@ -107,10 +107,15 @@ function tabsBar(){const T=$('#tabs');const ne=Object.keys(st.err).filter(w=>!st
 
 /* ================= GAME TIMER + LEVELS (dùng chung) ================= */
 let GT=null;
-function tStart(sec,onEnd){tStop();GT={left:sec,tot:sec,onEnd,iv:setInterval(()=>{if(!GT||GT.pause||document.hidden)return;GT.left--;tPaint();if(GT.left<=5&&GT.left>0)sfx('tick');if(GT.left<=0){const f=GT.onEnd;tStop();f&&f()}},1000)};tPaint()}
+function tStart(sec,onEnd){tStop();sec=Math.max(5,Math.round(sec/SPD()));GT={left:sec,tot:sec,onEnd,iv:setInterval(()=>{if(!GT||GT.pause||document.hidden)return;GT.left--;tPaint();if(GT.left<=5&&GT.left>0)sfx('tick');if(GT.left<=0){const f=GT.onEnd;tStop();f&&f()}},1000)};tPaint()}
 function tStop(){if(GT){clearInterval(GT.iv);GT=null}}
 function tPaint(){const e=$('#gt');if(!e)return;if(!GT){e.style.visibility='hidden';return}e.style.visibility='';e.querySelector('b').textContent=GT.left+'s';e.querySelector('i').style.width=(GT.left/GT.tot*100)+'%';e.classList.toggle('low',GT.left<=10)}
 const tBar=()=>`<div class="gt" id="gt"><span>⏱</span><div class="tb"><i></i></div><b></b><button class="btn ghost sm" id="gtP" title="Tạm dừng">⏸</button></div>`;
+
+/* tốc độ game chung (cô chỉnh): 0.5× … 1.5× — ảnh hưởng tốc độ bay/nhảy và thời gian đồng hồ */
+const SPDS=[[.5,'🐌 Rất chậm'],[.75,'🐢 Chậm'],[1,'🙂 Vừa'],[1.25,'🚀 Nhanh'],[1.5,'⚡ Siêu nhanh']];
+const SPD=()=>st.gspd||1;
+const spdBar=()=>`<label class="spd">Tốc độ <select id="gspd">${SPDS.map(([v,l])=>`<option value="${v}" ${SPD()===v?'selected':''}>${l}</option>`).join('')}</select></label>`;
 const LVN=['🌱 Level 1','🌿 Level 2','🌳 Level 3'];
 function lvBar(game,info){const lv=st.lv[game]||1;return `<div class="seg lv">${[1,2,3].map(k=>`<button data-lv="${game}" data-k="${k}" class="${lv===k?'on':''}" title="${esc(info?info[k-1]:'')}">${LVN[k-1]}</button>`).join('')}</div>`}
 const LV=g=>st.lv[g]||1;
@@ -141,7 +146,7 @@ function nextMiss(){if(MS.i>=MS.ord.length){MS.cur=null;return}const w=W[MS.ord[
  const miss=pickI.sort((a,b)=>a-b);const need=miss.map(i=>L[i].toLowerCase());const pool=[...new Set('abcdefghijklmnoprstuwy'.split(''))].filter(c=>!need.includes(c));
  const tiles=shuffle(need.concat(shuffle(pool).slice(0,lv===1?2:lv===2?3:5)));MS.cur={w,L,miss,fill:{},tiles,used:{},wrong:false}}
 function vMiss(){if(!MS)newMiss();const m=$('#view');
- const top=`<h1 class="title">🔤 Missing letters · Điền chữ còn thiếu</h1><div class="gtop">${lvBar('miss',['1 chữ (nguyên âm) · 150 giây','~40% chữ · 120 giây','hơn nửa số chữ · 90 giây'])}${bestTxt('miss')}<button class="btn ghost sm" id="mRe">↺ Chơi lại</button></div>
+ const top=`<h1 class="title">🔤 Missing letters · Điền chữ còn thiếu</h1><div class="gtop">${lvBar('miss',['1 chữ (nguyên âm) · 150 giây','~40% chữ · 120 giây','hơn nửa số chữ · 90 giây'])}${spdBar()}${bestTxt('miss')}<button class="btn ghost sm" id="mRe">↺ Chơi lại</button></div>
  <div class="gtop"><div class="prog"><i style="width:${MS.i/W.length*100}%"></i></div><b>${Math.min(MS.i+1,W.length)}/${W.length}</b><span class="pill">⭐ ${MS.ok}</span>${tBar()}</div>`;
  if(!MS.cur||MS.timeup){tStop();m.innerHTML=top+gameEnd('miss',MS.ok,W.length,MS.timeup);tPaint();return}
  if(!MS.started){MS.started=true;tStart(MS_T[LV('miss')-1],()=>{MS.timeup=true;sfx('end');st.tab==='miss'&&vMiss()})}
@@ -161,7 +166,7 @@ function nextOrder(){if(OS.i>=OS.ord.length){OS.cur=null;return}const w=W[OS.ord
  let base=L.slice(lv===1?1:0);if(lv===3)base=base.concat(shuffle('bdfhkmprtw'.split('').filter(c=>!L.includes(c))).slice(0,2));
  let sh;let k=0;do{sh=shuffle(base)}while(sh.join('')===base.join('')&&k++<20);OS.cur={w,L,sh,put:lv===1?[L[0]]:[],used:{},wrong:false,hint:0}}
 function vOrder(){if(!OS)newOrder();const m=$('#view');
- const top=`<h1 class="title">🧩 Letter order · Sắp xếp chữ cái</h1><div class="gtop">${lvBar('order',['cho sẵn chữ đầu · 150 giây','đủ chữ · 120 giây','có 2 chữ thừa · 90 giây'])}${bestTxt('order')}<button class="btn ghost sm" id="oRe">↺ Chơi lại</button></div>
+ const top=`<h1 class="title">🧩 Letter order · Sắp xếp chữ cái</h1><div class="gtop">${lvBar('order',['cho sẵn chữ đầu · 150 giây','đủ chữ · 120 giây','có 2 chữ thừa · 90 giây'])}${spdBar()}${bestTxt('order')}<button class="btn ghost sm" id="oRe">↺ Chơi lại</button></div>
  <div class="gtop"><div class="prog"><i style="width:${OS.i/W.length*100}%"></i></div><b>${Math.min(OS.i+1,W.length)}/${W.length}</b><span class="pill">⭐ ${OS.ok}</span>${tBar()}</div>`;
  if(!OS.cur||OS.timeup){tStop();m.innerHTML=top+gameEnd('order',OS.ok,W.length,OS.timeup);tPaint();return}
  if(!OS.started){OS.started=true;tStart(OS_T[LV('order')-1],()=>{OS.timeup=true;sfx('end');st.tab==='order'&&vOrder()})}
@@ -179,7 +184,7 @@ function newMatch(){const lv=LV('match');const per=lv===1?4:6;const o=shuffle(W.
  MT={R,r:0,P:null,Wd:null,ok:{},wr:{},n:0,timeup:false,started:false,flip:[],lock:false};setRound()}
 function setRound(){const ids=MT.R[MT.r];if(!ids)return;MT.pl=shuffle(ids);MT.wl=shuffle(ids);MT.cards=shuffle(ids.map(i=>({i,k:'p'})).concat(ids.map(i=>({i,k:'w'}))));MT.flip=[]}
 function vMatch(){if(!MT)newMatch();const m=$('#view');const lv=LV('match');
- const top=`<h1 class="title">🔗 Matching · Nối hình với từ</h1><div class="gtop">${lvBar('match',['4 cặp mỗi lượt · 120 giây','6 cặp mỗi lượt · 100 giây','Lật thẻ trí nhớ · 150 giây'])}${bestTxt('match')}<button class="btn ghost sm" id="tRe">↺ Chơi lại</button></div>
+ const top=`<h1 class="title">🔗 Matching · Nối hình với từ</h1><div class="gtop">${lvBar('match',['4 cặp mỗi lượt · 120 giây','6 cặp mỗi lượt · 100 giây','Lật thẻ trí nhớ · 150 giây'])}${spdBar()}${bestTxt('match')}<button class="btn ghost sm" id="tRe">↺ Chơi lại</button></div>
  <div class="gtop"><span class="pill">Lượt ${Math.min(MT.r+1,MT.R.length)}/${MT.R.length}</span><div class="prog"><i style="width:${Object.keys(MT.ok).length/W.length*100}%"></i></div><span class="pill">⭐ ${MT.n}</span>${tBar()}</div>`;
  if(MT.r>=MT.R.length||MT.timeup){tStop();m.innerHTML=top+gameEnd('match',MT.n,W.length,MT.timeup);tPaint();return}
  if(!MT.started){MT.started=true;tStart(MT_T[lv-1],()=>{MT.timeup=true;sfx('end');st.tab==='match'&&vMatch()})}
@@ -206,7 +211,7 @@ const balSVG=c=>`<svg viewBox="0 0 60 90" class="bsvg"><path d="M30 2 C12 2 3 18
 const AR={shoot:{name:'✈️ Sky Shooter · Bắn máy bay',T:[90,75,60],SP:[55,85,125],max:4,how:'Máy bay chở từ vựng bay qua bầu trời.<br>Nghe đọc, nhìn hình rồi <b>bấm đúng máy bay</b> để bắn! 💥<br>Sai 3 lần hoặc hết giờ là kết thúc.'},
  pop:{name:'🎈 Balloon Pop · Bắn bóng bay',T:[75,60,50],SP:[45,65,90],max:[3,5,6],how:'Bóng bay mang chữ bay lên trời 🎈<br>Nghe đọc rồi <b>chọc vỡ đúng quả bóng</b>!<br>Level 3: chỉ được nghe, không có hình.'}};
 function vArcade(g){const m=$('#view');const A=AR[g];const lv=LV(g);const md=g==='shoot'?(st.smode||1):(lv===3?2:1);
- m.innerHTML=`<h1 class="title">${A.name}</h1><div class="gtop">${lvBar(g,g==='shoot'?['bay chậm · 90 giây','bay vừa · 75 giây','bay nhanh · 60 giây']:['3 bóng · có hình · 75 giây','5 bóng · có hình · 60 giây','6 bóng · chỉ nghe · 50 giây'])}
+ m.innerHTML=`<h1 class="title">${A.name}</h1><div class="gtop">${spdBar()}${lvBar(g,g==='shoot'?['bay chậm · 90 giây','bay vừa · 75 giây','bay nhanh · 60 giây']:['3 bóng · có hình · 75 giây','5 bóng · có hình · 60 giây','6 bóng · chỉ nghe · 50 giây'])}
  ${g==='shoot'?`<div class="seg">${[[1,'🎯 Nhìn hình'],[2,'🎧 Chỉ nghe'],[3,'🔤 Đọc chữ → bắn hình']].map(([k,l])=>`<button data-smode="${k}" class="${md===k?'on':''}">${l}</button>`).join('')}</div>`:''}${bestTxt(g)}</div>
  <div class="gtop">${tBar()}</div>
  <div class="sky ${g==='pop'?'pop':''}" id="sky"><span class="cl" style="top:6%;animation-duration:60s">☁️</span><span class="cl" style="top:30%;animation-duration:85s;animation-delay:-30s">☁️</span><span class="cl" style="top:55%;animation-duration:70s;animation-delay:-50s;font-size:2.4em">☁️</span>
@@ -224,7 +229,7 @@ function nextTarget(){const pool=W.map((_,i)=>i).filter(i=>!SH.used.includes(i))
  setTimeout(()=>SH&&SH.tg===i&&speak(W[i].w),250)}
 function spawn(forceTarget){const S=SH;if(!S)return;const H=S.sky.clientHeight,Wd=S.sky.clientWidth;const onScreen=S.pl.map(p=>p.i);const lv=LV(S.g);
  let i;if(forceTarget||(!onScreen.includes(S.tg)&&Math.random()<.55))i=S.tg;else{const others=W.map((_,k)=>k).filter(k=>k!==S.tg&&!onScreen.includes(k));i=others.length?rnd(others):S.tg}
- const el=document.createElement('div');const spd=AR[S.g].SP[lv-1]*(0.85+Math.random()*.35);let p;
+ const el=document.createElement('div');const spd=AR[S.g].SP[lv-1]*SPD()*(0.85+Math.random()*.35);let p;
  if(S.g==='shoot'){const lanes=[.1,.27,.44,.61].map(f=>f*H);const busy=S.pl.map(p=>p.lane);const free=[0,1,2,3].filter(k=>!busy.includes(k));if(!free.length)return;const lane=rnd(free);
   const l2r=Math.random()<.5;el.className='plane'+(l2r?' l2r':'');const tag=S.md===3?`<span class="tag"><span class="im">${pic(W[i].img)}</span></span>`:`<span class="tag kid">${esc(W[i].w)}</span>`;
   el.innerHTML=l2r?tag+planeSVG(rnd(PLANE_C)):planeSVG(rnd(PLANE_C))+tag;S.sky.appendChild(el);const w=el.offsetWidth;p={el,i,lane,x:l2r?-w:Wd,y:lanes[lane],vx:l2r?spd:-spd,vy:0,w}}
@@ -235,7 +240,7 @@ function spawn(forceTarget){const S=SH;if(!S)return;const H=S.sky.clientHeight,W
 function loop(){const S=SH;if(!S||S.dead||S.pause)return;const now=performance.now();const dt=Math.min(.05,(now-S.t0)/1000);S.t0=now;const Wd=S.sky.clientWidth;const mx=S.g==='shoot'?4:[3,5,6][LV('pop')-1];
  S.pl.slice().forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;let x=p.x;if(S.g==='pop'){p.ph+=dt*2;x+=Math.sin(p.ph)*10}p.el.style.transform=`translate(${x}px,${p.y}px)`;
   if((p.vx>0&&p.x>Wd+10)||(p.vx<0&&p.x<-p.w-10)||(p.vy<0&&p.y<-p.h-10)){p.el.remove();S.pl.splice(S.pl.indexOf(p),1)}});
- S.spawnT-=dt;if(S.spawnT<=0&&S.pl.length<mx){spawn(!S.pl.some(p=>p.i===S.tg)&&Math.random()<.7);S.spawnT=(S.g==='pop'?.7:1.1)+Math.random()*1.1}
+ S.spawnT-=dt;if(S.spawnT<=0&&S.pl.length<mx){spawn(!S.pl.some(p=>p.i===S.tg)&&Math.random()<.7);S.spawnT=((S.g==='pop'?.7:1.1)+Math.random()*1.1)/SPD()}
  if(!['shoot','pop'].includes(st.tab)){stopShoot();return}requestAnimationFrame(loop)}
 function shot(p){const S=SH;if(!S||S.pause||p.dead)return;const sky=S.sky.getBoundingClientRect(),r=p.el.getBoundingClientRect();const tx=r.left-sky.left+r.width/2,ty=r.top-sky.top+r.height/2;
  const fin=()=>{if(!SH||SH!==S)return;
@@ -254,7 +259,7 @@ function endShoot(timeEnd){const S=SH;if(!S)return;S.dead=true;tStop();S.pl.forE
 /* ================= WHACK-A-MOLE (Đập chuột chũi) ================= */
 let WM=null;const WM_T=[60,60,50],WM_UP=[2600,1900,1400];
 function vWhack(){const m=$('#view');const lv=LV('whack');const n=lv===1?6:9;
- m.innerHTML=`<h1 class="title">🔨 Whack-a-mole · Đập chuột chũi</h1><div class="gtop">${lvBar('whack',['6 hang · chậm · 60 giây','9 hang · nhanh hơn · 60 giây','9 hang · chỉ nghe · 50 giây'])}${bestTxt('whack')}</div><div class="gtop">${tBar()}<span class="pill" id="wmS">⭐ 0</span></div>
+ m.innerHTML=`<h1 class="title">🔨 Whack-a-mole · Đập chuột chũi</h1><div class="gtop">${lvBar('whack',['6 hang · chậm · 60 giây','9 hang · nhanh hơn · 60 giây','9 hang · chỉ nghe · 50 giây'])}${spdBar()}${bestTxt('whack')}</div><div class="gtop">${tBar()}<span class="pill" id="wmS">⭐ 0</span></div>
  <div class="field" id="field"><div class="wtg" id="wmT"></div><div class="holes n${n}">${Array.from({length:n},(_,k)=>`<div class="hole" data-h="${k}"><div class="mole" id="mo${k}"></div><span class="dirt"></span></div>`).join('')}</div>
  <div class="overlay" id="wmO"><div style="font-size:4em">🐹🔨</div><h2>Whack-a-mole</h2><p>Chuột chũi giơ bảng từ vựng lên khỏi hang!<br>Nghe đọc, nhìn hình rồi <b>đập đúng chú chuột</b> mang từ đó. Đập sai bị trừ điểm nha 😜</p><button class="btn red" id="wmGo" style="font-size:1.4em">▶ Bắt đầu</button></div></div>`;
  $('#wmGo').onclick=startWhack;tPaint()}
@@ -264,9 +269,9 @@ function wmTarget(){const pool=W.map((_,i)=>i).filter(i=>!WM.used.includes(i));i
  $('#wmT').innerHTML=`${LV('whack')===3?'<span style="font-size:2.6em">🎧</span>':`<span class="im">${pic(W[i].img)}</span>`}<button class="say" data-say="${esc(W[i].w)}">🔊</button>`;setTimeout(()=>WM&&WM.tg===i&&speak(W[i].w),200)}
 function wmTick(){if(!WM||WM.dead)return;if(st.tab!=='whack'){stopWhack();tStop();return}const lv=LV('whack');const free=[...Array(WM.n).keys()].filter(k=>WM.up[k]==null);const upN=Object.keys(WM.up).length;
  if(free.length&&upN<(lv===1?3:4)){const h=rnd(free);const hasT=Object.values(WM.up).includes(WM.tg);const i=!hasT&&Math.random()<.6?WM.tg:rnd(W.map((_,k)=>k).filter(k=>!Object.values(WM.up).includes(k)));moleUp(h,i)}
- WM.loop=setTimeout(wmTick,lv===1?700:500)}
+ WM.loop=setTimeout(wmTick,(lv===1?700:500)/SPD())}
 function moleUp(h,i){WM.up[h]=i;const el=$('#mo'+h);el.innerHTML=`<span class="mface">${one('1f439')}</span><span class="sign kid">${esc(W[i].w)}</span>`;el.className='mole up';
- WM.tm[h]=setTimeout(()=>moleDown(h),WM_UP[LV('whack')-1]*(0.8+Math.random()*.4))}
+ WM.tm[h]=setTimeout(()=>moleDown(h),WM_UP[LV('whack')-1]/SPD()*(0.8+Math.random()*.4))}
 function moleDown(h){if(!WM)return;clearTimeout(WM.tm[h]);delete WM.up[h];const el=$('#mo'+h);if(el){el.className='mole'}}
 function whack(h){if(!WM||WM.dead)return;const i=WM.up[h];if(i==null)return;const el=$('#mo'+h);
  if(i===WM.tg){WM.score+=10;WM.hits++;el.className='mole up hit';sfx('pop');sfx('ok');mark('whack',W[i].w,true);speak(W[i].w);plusFor();setTimeout(()=>moleDown(h),350);wmTarget()}
@@ -278,7 +283,7 @@ function endWhack(){if(!WM)return;const S=WM;stopWhack();const nb=best('whack',S
 /* ================= SPELLING RACE (Đua xe chính tả) ================= */
 let RC=null;const RC_N=8,RC_CPU=[70,50,36];
 function vRace(){const m=$('#view');const lv=LV('race');
- const top=`<h1 class="title">🏎️ Spelling Race · Đua xe chính tả</h1><div class="gtop">${lvBar('race',['xe máy chạy chậm · có chữ đầu','xe máy chạy vừa','xe máy chạy nhanh · chỉ nghe'])}${bestTxt('race')}<button class="btn ghost sm" id="rcRe">↺ Đua lại</button></div><div class="gtop">${tBar()}</div>`;
+ const top=`<h1 class="title">🏎️ Spelling Race · Đua xe chính tả</h1><div class="gtop">${lvBar('race',['xe máy chạy chậm · có chữ đầu','xe máy chạy vừa','xe máy chạy nhanh · chỉ nghe'])}${spdBar()}${bestTxt('race')}<button class="btn ghost sm" id="rcRe">↺ Đua lại</button></div><div class="gtop">${tBar()}</div>`;
  if(!RC||RC.over){const R=RC;m.innerHTML=top+`<div class="stage result">${R&&R.over?`<div class="big">${R.win?'🏆':'🤖'}</div><h2>${R.win?'You win!':'Robot thắng rồi!'}</h2><p style="font-size:1.3em">Gõ đúng <b>${R.pos}/${RC_N}</b> từ · ${R.sec}s ${R.nb?'· 🎉 Kỷ lục mới!':''}</p>`:`<div class="big">🏎️💨🤖</div><h2>Spelling Race</h2><p>Nhìn hình, nghe đọc rồi <b>gõ đúng từ</b> để xe của em chạy lên 1 chặng.<br>Về đích (${RC_N} từ) trước xe Robot là thắng! 🏁</p>`}
  <div class="row" style="justify-content:center"><button class="btn red" id="rcGo" style="font-size:1.3em">▶ ${R&&R.over?'Đua lại':'Bắt đầu'}</button>${R&&R.over&&R.win&&lv<3?`<button class="btn gold" data-lv="race" data-k="${lv+1}">⬆ Lên ${LVN[lv]}</button>`:''}</div></div>`;$('#rcGo').onclick=startRace;tPaint();return}
  const w=W[RC.ord[RC.pos]];
@@ -289,7 +294,7 @@ function vRace(){const m=$('#view');const lv=LV('race');
  inp.onkeydown=e=>{if(e.key!=='Enter')return;const v=nw(inp.value);if(!v)return;if(v===nw(w.w)){RC.pos++;sfx('ok');mark('race',w.w,!RC.wr[w.w]);plusFor();if(RC.pos>=RC_N)raceEnd(true);else vRace()}else{RC.wr[w.w]=1;inp.classList.add('badf','shake');sfx('no');logErr(w.w);setTimeout(()=>{inp.classList.remove('badf','shake');inp.value=''},500);toast('Chưa đúng! Nghe lại và thử nữa nha 💪',1300);speak(spellText(w.w))}};
  inp.oninput=()=>{if(nw(inp.value)===nw(w.w))inp.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))}}
 function startRace(){stopRace();RC={ord:shuffle(W.map((_,i)=>i)).concat(shuffle(W.map((_,i)=>i))),pos:0,cpu:0,wr:{},t0:Date.now(),over:false};
- const lv=LV('race');RC.iv=setInterval(()=>{if(!RC||RC.over||document.hidden)return;if(st.tab!=='race'){stopRace();return}RC.cpu+=RC_N/(RC_CPU[lv-1]*10);const c=$('#cpu');if(c)c.style.left=(Math.min(RC.cpu,RC_N)/RC_N*88)+'%';if(RC.cpu>=RC_N)raceEnd(false)},100);
+ const lv=LV('race');RC.iv=setInterval(()=>{if(!RC||RC.over||document.hidden)return;if(st.tab!=='race'){stopRace();return}RC.cpu+=RC_N*SPD()/(RC_CPU[lv-1]*10);const c=$('#cpu');if(c)c.style.left=(Math.min(RC.cpu,RC_N)/RC_N*88)+'%';if(RC.cpu>=RC_N)raceEnd(false)},100);
  tStart(RC_CPU[lv-1],()=>{});vRace()}
 function stopRace(){if(RC){clearInterval(RC.iv)}}
 function raceEnd(win){RC.over=true;RC.win=win;clearInterval(RC.iv);tStop();RC.sec=Math.round((Date.now()-RC.t0)/1000);RC.nb=win&&best('race',Math.max(1,200-RC.sec));sfx(win?'win':'end');if(win)confetti(90);vRace()}
@@ -306,7 +311,7 @@ function vHunt(){if(!TH)newHunt();const m=$('#view');const q=TH.q;const SP=TH.SP
  ${SP.map((p,k)=>`<span class="stone ${k<TH.pos?'done':''}" style="left:${p[0]}%;top:${p[1]}%">${k===N-1?'':k+1}</span>`).join('')}
  <span class="chest" style="left:${SP[N-1][0]}%;top:${SP[N-1][1]}%">${one(TH.pos>=N-1?'1f48e':'1f9f0')}</span>
  <span class="hero" style="left:${SP[Math.min(TH.pos,N-1)][0]}%;top:${SP[Math.min(TH.pos,N-1)][1]}%">${one('1f9d2')}</span><span class="croc" id="croc" style="left:-20%;top:50%">${one('1f40a')}</span></div>`;
- const top=`<h1 class="title">🗺️ Treasure Hunt · Tìm kho báu</h1><div class="gtop">${lvBar('hunt',['8 bước · 20 giây/câu','10 bước · 12 giây/câu','12 bước · 8 giây/câu'])}<button class="btn ghost sm" id="hRe">↺ Chơi lại</button></div>
+ const top=`<h1 class="title">🗺️ Treasure Hunt · Tìm kho báu</h1><div class="gtop">${lvBar('hunt',['8 bước · 20 giây/câu','10 bước · 12 giây/câu','12 bước · 8 giây/câu'])}${spdBar()}<button class="btn ghost sm" id="hRe">↺ Chơi lại</button></div>
  <div class="gtop"><span class="hearts">${'❤️'.repeat(Math.max(0,TH.hearts))}${'🤍'.repeat(3-Math.max(0,TH.hearts))}</span><span class="pill">Bước ${TH.pos}/${N-1}</span>${tBar()}</div>`;
  if(TH.pos>=N-1||TH.hearts<=0){tStop();const win=TH.pos>=N-1;m.innerHTML=top+map+`<div class="stage result"><div class="big">${win?'💎🎉':'🐊💔'}</div><h2>${win?'You found the treasure!':'Oh no! Try again!'}</h2><div class="row" style="justify-content:center"><button class="btn red" id="hRe2">↺ Phiêu lưu lần nữa</button>${win&&LV('hunt')<3?`<button class="btn gold" data-lv="hunt" data-k="${LV('hunt')+1}">⬆ Lên ${LVN[LV('hunt')]}</button>`:''}</div></div>`;tPaint();return}
  const w=W[q.i];let body='';
@@ -324,7 +329,7 @@ function gItems(g){return g.items}
 const BC=['#d1495b','#2a9d8f','#e09f3e','#3d5a80'];
 function exHTML(h){return String(h).replace(/\{\{(.+?)\}\}/g,(m,t)=>`<span class="ex" data-say="${esc(t.replace(/<[^>]+>/g,''))}">🔊 ${t}</span>`)}
 function vGram(g){const m=$('#view');const I=gItems(g);let k=st.gi[g.id]||0;const R=st.gres[g.id]||(st.gres[g.id]={});
- const GTM=[25,15,8];const dots=`<div class="gtop" style="justify-content:center">${lvBar(g.id,['25 giây mỗi câu','15 giây mỗi câu','8 giây mỗi câu'])}${tBar()}</div><div class="dots">${I.map((_,j)=>`<i class="${R[j]===1?'y':R[j]===0?'n':''} ${j===k?'c':''}" data-gj="${j}"></i>`).join('')}</div>`;
+ const GTM=[25,15,8];const dots=`<div class="gtop" style="justify-content:center">${lvBar(g.id,['25 giây mỗi câu','15 giây mỗi câu','8 giây mỗi câu'])}${spdBar()}${tBar()}</div><div class="dots">${I.map((_,j)=>`<i class="${R[j]===1?'y':R[j]===0?'n':''} ${j===k?'c':''}" data-gj="${j}"></i>`).join('')}</div>`;
  const head=`<h1 class="title">🧠 ${esc(g.t)}</h1><div class="rule"><h3>${esc(g.rt||'Ghi nhớ')}</h3>${exHTML(g.rule)}</div>`;
  if(k>=I.length){tStop();const c=secCount(g.id);best(g.id,c.d);m.innerHTML=head+dots+`<div class="stage result"><div class="big">${c.d===I.length?'🏆':'⭐'}</div><h2>${c.d}/${I.length} đúng ngay lần đầu</h2><div class="row" style="justify-content:center"><button class="btn red" data-gre="${g.id}">↺ Làm lại</button>${nextGramBtn(g)}</div></div>`;return}
  const it=I[k];const done=R[k]!=null&&it._fin;let body='';
@@ -417,6 +422,7 @@ document.addEventListener('click',e=>{ac();const b=e.target.closest('button,[dat
  const g=U.G.find(x=>x.id===st.tab);if(g){gramClick(g,b);return}});
 document.addEventListener('pointerdown',e=>{const h=e.target.closest('.hole');if(h&&WM){e.preventDefault();whack(+h.dataset.h)}});
 document.addEventListener('click',e=>{const c=e.target.closest('.wc');if(c&&!e.target.closest('button'))speak(W[+c.dataset.wi].w)});
+document.addEventListener('change',e=>{if(e.target.id==='gspd'){st.gspd=+e.target.value;save();sfx('tada');toast('Tốc độ: '+SPDS.find(x=>x[0]===st.gspd)[1]);tStop();stopShoot();stopWhack();if(RC&&!RC.over){stopRace();RC=null}MS=OS=MT=TH=null;render()}});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.fw!=null){const w=t.dataset.fw,j=+t.dataset.fj;st.fx=st.fx||{};const got=st.fx[w]||(st.fx[w]=[]);
  if(nw(t.value)===nw(w)){got[j]=1;t.classList.add('okf');sfx('pick');const nx=t.parentNode.querySelector(`input[data-fj="${j+1}"]`);nx&&nx.focus();
   if(Array.from({length:st.fixN},(_,k)=>got[k]).every(Boolean)){st.fixed[w]=1;sfx('ok');confetti(50);toast('🎉 Luyện xong từ “'+w+'”!');save();tabsBar();setTimeout(()=>st.tab==='fix'&&vFix(),900)}save()}}});
