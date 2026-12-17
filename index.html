@@ -81,7 +81,7 @@ button,input{font:inherit;color:inherit}
   <div class="copy">
     <p class="xmas">Merry Christmas!</p>
     <h1>Ms.Uyên (Pu) <span>Classroom</span></h1>
-    <p class="sub">Ôn thi cuối kì 1 cùng Ms.Pu</p>
+    <p class="sub">Taught with love, learned with heart.</p>
     <p>Chọn khối lớp, mở bài và làm trực tiếp trên web. Có âm thanh, chấm điểm ngay, học mà như chơi.</p>
     <div class="cta"><a class="btn" href="#bai">Chọn bài ngay →</a></div>
     <div class="stats" id="stats"></div>
@@ -299,7 +299,7 @@ renderStats();
 $('stats').addEventListener('click',e=>{if(!e.target.closest('#allFiles'))return;SFX.tap();const wf=A.filter(a=>!a[7]&&a[10]&&a[10].length);
   const m=modal(`<h3>📥 File mềm tải về</h3>${wf.length?G.map(x=>{const l=wf.filter(a=>a[0]===x.g);return l.length?`<p class="fsub" style="margin-top:14px"><b>${esc(GL(x.g))}</b></p>`+l.map(a=>`<div class="fgrp"><b>${esc(a[3])}</b>${a[10].map(f=>`<div class="fitem"><span class="fic">${FICON(f.n)}</span><b>${esc(f.n)}</b><a class="fdl" href="${esc(f.u)}" target="_blank" rel="noopener">Tải về</a></div>`).join('')}</div>`).join(''):''}).join(''):'<p class="fsub">Chưa có file nào. Cô sẽ cập nhật sớm nha!</p>'}<div class="trow"><button class="btn alt" data-close>Đóng</button></div>`);
   m.querySelector('.tmc').classList.add('wide');m.querySelector('[data-close]').onclick=()=>m.remove()});
-const MQ='Merry Christmas ❦ Ôn thi cuối kì 1 ❦ English ❦ Maths ❦ Science ❦ Học mà như chơi ❦ ';
+const MQ='Merry Christmas ❦ Taught with love, learned with heart ❦ English ❦ Maths ❦ Science ❦ Học mà như chơi ❦ ';
 $('mq').textContent=MQ.repeat(6);
 
 /* grades + lessons */
