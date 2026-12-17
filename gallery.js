@@ -17,9 +17,8 @@ const list=()=>{const r=row();return r&&Array.isArray(r.files)?r.files:DEF};
 const css=document.createElement('style');css.textContent=`
 section.hero{grid-template-columns:minmax(0,9fr) minmax(0,11fr);align-items:center;gap:clamp(20px,3.4vw,44px);padding-block:clamp(20px,3.5vw,48px) clamp(28px,4vw,52px)}
 section.hero .copy h1{font-size:clamp(40px,5.2vw,70px)}
-section.hero .copy .sub{display:flex;align-items:center;gap:12px;margin-top:20px;font:500 italic clamp(17px,1.55vw,21px)/1.3 "Playfair Display",serif;color:var(--garland);letter-spacing:.01em}
-section.hero .copy .sub:before{content:"";width:34px;height:2px;background:var(--ribbon);border-radius:2px;flex:none}
-section.hero .copy .sub+p{margin-top:8px}
+section.hero .copy .sub{margin:24px 0 28px;font:700 italic clamp(19px,2.1vw,28px)/1.25 "Playfair Display",serif;white-space:nowrap;color:var(--garland);letter-spacing:.01em}
+@media(max-width:420px){section.hero .copy .sub{font-size:4.9vw}}
 .hero .copy .cta{margin-bottom:22px}
 .hero .stats{display:flex;flex-wrap:wrap;gap:12px}
 .hero .stats .stat{transform:none!important;padding:8px 16px;gap:10px;font-size:14px;border-radius:14px;box-shadow:4px 4px 0 var(--cacao)}
