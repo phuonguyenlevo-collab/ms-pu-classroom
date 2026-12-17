@@ -20,10 +20,15 @@ def clean(t):
     return t
 os.makedirs(R+'audio',exist_ok=True)
 L=json.load(open(sys.argv[1]))
+# 3 giọng cô chọn (17/12/2026), luân phiên theo câu: Heart, Bella (Mỹ), George (Anh, nam)
+VO=[('af_heart','en-us',.92),('af_bella','en-us',.92),('bm_george','en-gb',.9)]
 for i,t in enumerate(L):
+    v=None
+    if isinstance(t,list): t,v=t
     f=R+'audio/'+hsh(t)+'.mp3'
     if os.path.exists(f): continue
-    s,sr=k.create(clean(t),voice='bf_emma',speed=0.85,lang='en-gb')
+    vo=[x for x in VO if x[0]==v][0] if v else VO[sum(map(ord,t))%3]
+    s,sr=k.create(clean(t),voice=vo[0],speed=vo[2],lang=vo[1])
     sf.write('/tmp/a.wav',s,sr)
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/a.wav','-af','loudnorm=I=-16:TP=-1.5','-ac','1','-ar','24000','-b:a','48k',f],check=True)
     if i%40==0: print(i,len(L),flush=True)

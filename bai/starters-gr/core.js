@@ -470,6 +470,6 @@ window.PU_GETSCORE=()=>{let dung=0,tong=0;const secs=['miss','order','match'].co
 /* danh sách câu cần thu âm (tools/starters_gr/tts.py) */
 window.__speechList=()=>{const L=new Set();const add=t=>t&&L.add(akey(t));W.forEach(x=>{add(x.w);add(spellText(x.w))});
  U.G.forEach(g=>{(g.rule.match(/\{\{(.+?)\}\}/g)||[]).forEach(m=>add(m.slice(2,-2).replace(/<[^>]+>/g,'')));g.items.forEach(it=>{if(it.s)add(it.s);if(it.t==='tf')add(it.q);if(it.t==='sort')it.items.forEach(q=>add(q[0].replace(/_{2,}/,it.bins[q[1]])))})});
- U.R.forEach(l=>add(l.s));return [...L]};
+ const BOYS=/^(Sam|Ben|Tom|Nick|Alex|Bill|Dan|Pat|Tony|Mr)/i;const VH={};U.R.forEach(l=>{add(l.s);if(l.w)VH[akey(l.s)]=BOYS.test(l.w)?'bm_george':'af_heart'});return [...L].map(t=>VH[t]?[t,VH[t]]:t)};
 initChrome();head();render();
 })();
