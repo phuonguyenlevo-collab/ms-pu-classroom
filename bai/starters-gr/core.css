@@ -1,0 +1,347 @@
+/* =====================================================================
+   Get Ready for Starters · Game course · core.css (dùng chung mọi unit)
+   VOICE: trẻ 6–9 tuổi mới làm quen mặt chữ – vui, hồi hộp, chữ to rõ
+   IDEA: mỗi unit là một chuyến phiêu lưu: học từ → trò chơi chữ → bắn máy bay → tìm kho báu → ngữ pháp → đọc theo
+   COLOUR: Marshmallow #fffbe9 · Ribbon #8f0500 · Garland #044529 · Sugar Cookie #ffecc5 · Hot Cacao #562400
+   TYPE: Andika (chữ cho trẻ tập đọc: a, g một tầng) cho từ vựng/ô chữ; Be Vietnam Pro chữ thường; Mountains of Christmas tiêu đề
+   ===================================================================== */
+:root{--red:#8f0500;--red2:#6e0400;--green:#044529;--green2:#02301c;--gold:#c8913a;--gold2:#f2c46a;--bg:#fffbe9;--soft:#ffecc5;--line:#f0d6ad;--ink:#562400;
+--ok:#1f8a4c;--okb:#e1f3e7;--no:#c0392b;--nob:#fbe3de;--sky1:#bfe6ff;--sky2:#eaf7ff;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kid{font-family:"Andika","Be Vietnam Pro",sans-serif}
+.deco{font-family:"Mountains of Christmas",cursive}
+h1,h2,h3{line-height:1.15;margin:0 0 .35em}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:40;background:var(--red);color:#fff;border-bottom:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px max(1.4vw,8px)}
+header .brand{font:700 24px "Mountains of Christmas",cursive;white-space:nowrap;margin-right:4px}
+header .brand small{font:600 14px "Be Vietnam Pro";opacity:.85;margin-left:6px}
+.hb{border:0;border-radius:999px;background:rgba(255,255,255,.17);color:#fff;font-weight:800;padding:6px 12px;min-height:40px}
+.hb:hover{background:rgba(255,255,255,.3)}.hb.gold{background:var(--gold);color:#3a1800}
+.sp{flex:1}
+.zoom{display:flex;align-items:center;gap:2px;background:rgba(0,0,0,.15);border-radius:999px;padding:3px}.zoom b{min-width:50px;text-align:center}
+#tabs{position:sticky;top:56px;z-index:39;display:flex;gap:6px;overflow-x:auto;background:var(--soft);padding:6px max(1.4vw,8px);border-bottom:2px solid var(--line);scrollbar-width:thin}
+#tabs button{flex:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:4px 11px;font-weight:800;min-height:42px;white-space:nowrap}
+#tabs button.on{border-color:var(--green);background:var(--green);color:#fff}
+#tabs button.gram{border-color:#e7b9b5}#tabs button.gram.on{background:var(--red);border-color:var(--red)}
+#tabs .cnt{display:inline-block;margin-left:5px;background:var(--gold2);color:#3a1800;border-radius:8px;padding:0 6px;font-size:.82em}
+#tabs .sep{flex:none;width:2px;background:var(--line);margin:4px 2px}
+main{max-width:1400px;margin:0 auto;padding:.7em max(2.4vw,10px) 5em}
+.title{font:700 2em "Mountains of Christmas",cursive;color:var(--red);margin:.1em 0 .1em}
+.lead{margin:0 0 .8em;opacity:.9}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:.8em 1em;margin-bottom:.8em;box-shadow:0 4px 0 var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:.45em;align-items:center}
+.btn{border:0;border-radius:14px;padding:.35em .9em;min-height:2.6em;font-weight:800;background:var(--green);color:#fff;box-shadow:0 3px 0 var(--green2)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.red{background:var(--red);box-shadow:0 3px 0 var(--red2)}.btn.gold{background:var(--gold);color:#3a1800;box-shadow:0 3px 0 #9c6d23}
+.btn.ghost{background:var(--soft);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.sm{min-height:2.1em;padding:.15em .6em;font-size:.9em}
+.btn.on{outline:3px solid var(--gold)}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:.3em .8em;font-weight:800;min-height:2.4em}.seg button.on{background:var(--green);color:#fff}
+.pill{display:inline-block;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:.05em .7em;font-weight:800}
+.hint{font-size:.9em;opacity:.85}
+.inp{border:2px solid var(--line);border-radius:12px;padding:.35em .6em;background:#fff;min-height:2.5em}
+img.e{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.pics{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2%;width:100%;height:100%}
+.pics img.e{width:auto;height:auto;max-width:31%;max-height:48%;flex:0 0 auto}
+.pics.n1 img.e{max-width:100%;max-height:100%}.pics.n2 img.e{max-width:48%;max-height:100%}
+.pics.n3 img.e,.pics.n4 img.e{max-width:48%;max-height:48%}
+
+/* ---------- words ---------- */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5em,1fr));gap:.7em}
+.wc{position:relative;background:#fff;border:3px solid var(--line);border-radius:22px;padding:.6em .5em .5em;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s}
+.wc:hover{transform:translateY(-3px);border-color:var(--gold)}
+.wc.play{border-color:var(--red);box-shadow:0 0 0 5px rgba(143,5,0,.15);transform:scale(1.04)}
+.wc .im{height:5.2em;margin:0 auto .3em;width:80%}
+.wc .w{font:700 1.75em/1.1 "Andika",sans-serif;color:var(--green2)}
+.wc .ipa{font-family:"Source Serif 4",serif;opacity:.75}
+.wc .vi{font-weight:700;color:var(--red)}
+.wc .tools{display:flex;justify-content:center;gap:.3em;margin-top:.35em}
+.wc .stars{position:absolute;top:.25em;right:.4em;font-size:.95em;letter-spacing:-2px}
+.nov .wc .vi{visibility:hidden}
+.mic{border:0;border-radius:14px;background:var(--red);color:#fff;min-height:2.3em;min-width:2.6em;font-size:1.05em;box-shadow:0 3px 0 var(--red2)}
+.mic.on{background:#e0533d;animation:micp 1s infinite}
+@keyframes micp{50%{box-shadow:0 0 0 10px rgba(224,83,61,.25)}}
+.say{border:0;border-radius:14px;background:var(--green);color:#fff;min-height:2.3em;min-width:2.6em;box-shadow:0 3px 0 var(--green2)}
+.heard{margin-top:.3em;font-size:.92em;border-radius:12px;padding:.2em .5em;background:var(--soft)}
+.heard.y{background:var(--okb)}.heard.n{background:var(--nob)}
+
+/* ---------- game shell ---------- */
+.gtop{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin-bottom:.6em}
+.prog{flex:1;min-width:8em;height:1.1em;background:#fff;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s}
+.stage{background:#fff;border:3px solid var(--line);border-radius:26px;padding:1em;text-align:center;box-shadow:0 5px 0 var(--line);position:relative;overflow:hidden}
+.bigpic{height:7.5em;width:min(16em,80%);margin:0 auto .4em;position:relative}
+.slots{display:flex;justify-content:center;flex-wrap:wrap;gap:.25em;margin:.5em 0 .7em}
+.slot{width:1.55em;height:1.85em;border-bottom:5px solid var(--green);font:700 2.3em/1.75em "Andika",sans-serif;color:var(--green2);text-align:center;border-radius:6px 6px 0 0;background:var(--sky2)}
+.slot.fix{background:none;border-bottom-color:var(--line);color:var(--ink)}
+.slot.blank{background:#fff7d6;border-bottom-color:var(--gold);animation:blink 1.2s infinite}
+.slot.blank.cur{background:#ffe9a8}
+.slot.got{background:var(--okb);border-bottom-color:var(--ok);animation:pop .35s}
+@keyframes blink{50%{background:#fff}}
+.tiles{display:flex;justify-content:center;flex-wrap:wrap;gap:.45em}
+.tile{width:2.3em;height:2.3em;border:0;border-radius:16px;font:700 1.9em/1 "Andika",sans-serif;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .12s}
+.tile:active{transform:translateY(3px)}
+.tile.used{visibility:hidden}
+.tile.bad,.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.t0{background:#d1495b}.t1{background:#2a9d8f}.t2{background:#e09f3e}.t3{background:#3d5a80}.t4{background:#8f5aa8}.t5{background:#5b8e3e}.t6{background:#c26a2b}.t7{background:#1d7ea8}
+.done-msg{font:700 1.5em "Mountains of Christmas",cursive;color:var(--ok);min-height:1.4em}
+.levels{display:flex;gap:.4em;flex-wrap:wrap}
+.result{padding:1.2em;text-align:center}
+.result .big{font-size:3.4em;line-height:1}
+.result h2{font:700 2em "Mountains of Christmas",cursive;color:var(--red)}
+
+/* ---------- matching ---------- */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+.mcol{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5em,1fr));gap:.6em;align-content:start}
+.mc{border:3px solid var(--line);background:#fff;border-radius:20px;min-height:5.6em;padding:.3em;display:flex;align-items:center;justify-content:center;transition:transform .15s,opacity .4s}
+.mc .im{height:4.6em;width:100%}
+.mc.w{font:700 1.6em "Andika",sans-serif;color:var(--green2)}
+.mc.sel{border-color:var(--gold);background:#fff6dd;transform:scale(1.05)}
+.mc.ok{border-color:var(--ok);background:var(--okb);opacity:.35;pointer-events:none}
+.mc.bad{border-color:var(--no);background:var(--nob)}
+
+/* ---------- sky shooter ---------- */
+.sky{position:relative;height:min(62vh,34em);border-radius:24px;overflow:hidden;background:linear-gradient(#7cc7f5,var(--sky1) 55%,var(--sky2));border:3px solid var(--line);user-select:none;touch-action:manipulation}
+.sky .cl{position:absolute;font-size:3.5em;opacity:.9;filter:drop-shadow(0 3px 0 rgba(0,0,0,.05));animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-20vw)}to{transform:translateX(120vw)}}
+.plane{position:absolute;left:0;top:0;display:flex;align-items:center;gap:.2em;cursor:pointer;will-change:transform;padding:.2em}
+.plane svg{width:4.6em;height:2.6em;flex:none;filter:drop-shadow(0 4px 2px rgba(0,0,0,.18))}
+.plane .tag{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:.05em .5em;font:700 1.55em "Andika",sans-serif;color:var(--ink);white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.plane .tag .im{display:inline-block;width:2.3em;height:2.3em;vertical-align:middle}
+.plane.l2r svg{transform:scaleX(-1)}
+.plane.hitp{pointer-events:none}
+.plane.miss .tag{background:var(--nob);border-color:var(--no)}
+.boom{position:absolute;font-size:4em;transform:translate(-50%,-50%);pointer-events:none;animation:boom .7s forwards}
+@keyframes boom{0%{transform:translate(-50%,-50%) scale(.3)}50%{transform:translate(-50%,-50%) scale(1.4)}100%{transform:translate(-50%,-50%) scale(1.7);opacity:0}}
+.pts{position:absolute;font:800 1.6em "Be Vietnam Pro";color:var(--gold);text-shadow:0 2px 0 #fff;pointer-events:none;animation:up 1s forwards}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+.missile{position:absolute;width:12px;height:12px;border-radius:50%;background:#ff7b00;box-shadow:0 0 12px 6px rgba(255,170,0,.7);pointer-events:none;transition:left .28s linear,top .28s linear}
+.cannon{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:flex-end;gap:.5em}
+.cannon .tgt{background:#fff;border:4px solid var(--red);border-radius:20px 20px 0 0;padding:.3em .7em .2em;display:flex;align-items:center;gap:.4em;box-shadow:0 -3px 10px rgba(0,0,0,.12)}
+.cannon .tgt .im{width:4em;height:4em}
+.cannon .tgt .lbl{font:700 1.5em "Andika",sans-serif;color:var(--red)}
+.hud{position:absolute;left:.6em;top:.5em;right:.6em;display:flex;gap:.6em;align-items:center;font-weight:800;z-index:3;pointer-events:none}
+.hud .b{background:rgba(255,255,255,.85);border-radius:999px;padding:.1em .7em;pointer-events:auto}
+.overlay{position:absolute;inset:0;background:rgba(255,251,233,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6em;z-index:5;text-align:center;padding:1em}
+.overlay h2{font:700 2.2em "Mountains of Christmas",cursive;color:var(--red);margin:0}
+
+/* ---------- treasure hunt ---------- */
+.map{position:relative;height:13em;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#f3d48b 0 40%,transparent 41%),linear-gradient(#7fd0f0,#3fa7d6);border:3px solid var(--line)}
+.map svg.path{position:absolute;inset:0;width:100%;height:100%}
+.stone{position:absolute;width:2.6em;height:2.6em;margin:-1.3em 0 0 -1.3em;border-radius:50%;background:#f7e1a8;border:3px solid #b9893f;display:flex;align-items:center;justify-content:center;font-weight:800;color:#7a531c;z-index:1}
+.stone.done{background:#bfe8c8;border-color:var(--ok);color:var(--ok)}
+.hero{position:absolute;width:3.4em;height:3.4em;margin:-2.9em 0 0 -1.7em;transition:left .7s cubic-bezier(.5,1.6,.5,1),top .7s cubic-bezier(.5,1.6,.5,1);z-index:3}
+.chest{position:absolute;width:3.8em;height:3.8em;margin:-2.4em 0 0 -1.9em;z-index:2}
+.croc{position:absolute;width:5em;height:5em;z-index:4;transition:left .3s,top .3s;pointer-events:none}
+.croc.snap{animation:snap .5s 2}
+@keyframes snap{50%{transform:scale(1.3) rotate(-12deg)}}
+.hearts{font-size:1.5em;letter-spacing:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.6em;max-width:44em;margin:.6em auto 0}
+.opt{border:3px solid var(--line);background:#fff;border-radius:20px;padding:.4em .6em;min-height:3.2em;font:700 1.5em "Andika",sans-serif;color:var(--ink);display:flex;align-items:center;gap:.4em;justify-content:center;position:relative;transition:transform .12s}
+.opt:hover{transform:translateY(-2px);border-color:var(--gold)}
+.opt .k{position:absolute;left:.45em;top:.3em;font:800 .6em "Be Vietnam Pro";background:var(--soft);border-radius:8px;padding:0 .4em}
+.opt .im{width:4.2em;height:4.2em}
+.opt.pic{min-height:6em}
+.opt.ok{border-color:var(--ok);background:var(--okb);animation:pop .35s}
+.opt.bad{border-color:var(--no);background:var(--nob);animation:shake .4s}
+.opt .m{display:block;font:600 .55em "Be Vietnam Pro";color:var(--red);margin-left:.3em}
+
+/* ---------- grammar ---------- */
+.rule{background:linear-gradient(135deg,#fff,#fff6e0);border:3px dashed var(--gold);border-radius:22px;padding:.7em 1em;margin-bottom:.8em}
+.rule h3{color:var(--red);margin-bottom:.2em}
+.rule .ex{display:inline-flex;align-items:center;gap:.3em;background:#fff;border:2px solid var(--line);border-radius:12px;padding:.1em .6em;margin:.15em .2em;cursor:pointer;font:700 1.15em "Andika",sans-serif;color:var(--green2)}
+.rule .ex:hover{border-color:var(--green)}
+.rule table{border-collapse:collapse;margin:.3em 0}.rule td,.rule th{border:2px solid var(--line);padding:.15em .6em;text-align:left}
+.gq{font:700 1.75em/1.35 "Andika",sans-serif;color:var(--ink);margin:.3em 0}
+.gq .gap{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--gold);color:var(--ok);text-align:center}
+.gscene{height:9em;width:min(22em,92%);margin:0 auto .2em;position:relative}
+.balloons{display:grid;grid-template-columns:1fr 1fr;gap:.7em 1.2em;max-width:40em;margin:.5em auto 0}
+.bal{position:relative;border:0;background:none;padding:0;min-height:5.2em;display:flex;align-items:center;justify-content:center}
+.bal .b{position:relative;width:100%;max-width:15em;min-height:4.4em;border-radius:50% 50% 46% 46%/55% 55% 45% 45%;display:flex;align-items:center;justify-content:center;flex-direction:column;font:700 1.45em/1.1 "Andika",sans-serif;color:#fff;box-shadow:inset -10px -10px 0 rgba(0,0,0,.12),0 5px 0 rgba(0,0,0,.12);padding:.3em .6em;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.bal .b::after{content:"";position:absolute;bottom:-.7em;left:50%;width:2px;height:.8em;background:#7a6a5a}
+.bal .k{position:absolute;left:.6em;top:.2em;font:800 .65em "Be Vietnam Pro";opacity:.9}
+.bal .m{font:600 .55em "Be Vietnam Pro";text-shadow:none;background:rgba(255,255,255,.9);color:var(--red);border-radius:8px;padding:0 .4em;margin-top:.2em}
+.bal:hover .b{transform:translateY(-3px)}
+.bal.popd .b{animation:popb .45s forwards}
+@keyframes popb{40%{transform:scale(1.25)}100%{transform:scale(1.25);opacity:.25}}
+.bal.bad .b{animation:shake .4s;filter:grayscale(.7)}
+.bal.ok .b{outline:5px solid var(--ok);outline-offset:3px}
+.tfb{display:flex;justify-content:center;gap:1.2em;margin-top:.6em}
+.tfb button{width:4.6em;height:4.6em;border-radius:50%;border:0;font-size:2.2em;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.tfb .y{background:var(--ok)}.tfb .n{background:var(--no)}
+.tfb button.sel{outline:6px solid var(--gold)}
+.train{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.25em;min-height:3.6em;margin:.4em 0;padding:.2em;border-bottom:6px double #8a6a4a}
+.train .eng{font-size:2.6em;line-height:1}
+.car{border:0;border-radius:12px 12px 6px 6px;padding:.2em .6em;font:700 1.45em "Andika",sans-serif;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.25);position:relative;margin-bottom:.4em}
+.car::before,.car::after{content:"";position:absolute;bottom:-.45em;width:.55em;height:.55em;border-radius:50%;background:#333}
+.car::before{left:.3em}.car::after{right:.3em}
+.pool{display:flex;flex-wrap:wrap;justify-content:center;gap:.45em;margin-top:.5em}
+.pool .car{margin:0 0 .5em}
+.pool .car.used{visibility:hidden}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:.8em;margin-top:.7em}
+.bin{border:4px solid var(--line);border-radius:22px 22px 30px 30px;background:#fff;min-height:7em;padding:.4em;display:flex;flex-direction:column;align-items:center;gap:.3em;cursor:pointer;transition:transform .15s}
+.bin:hover{transform:translateY(-3px);border-color:var(--gold)}
+.bin .bl{font:700 1.6em "Andika",sans-serif;color:#fff;border-radius:14px;padding:.05em .7em}
+.bin .got{display:flex;flex-wrap:wrap;gap:.2em;justify-content:center;font-size:.85em}
+.bin .got span{background:var(--okb);border-radius:8px;padding:0 .4em}
+.bin.flash{border-color:var(--ok);background:var(--okb)}
+.bin.bad{animation:shake .4s;border-color:var(--no)}
+.dots{display:flex;gap:.3em;flex-wrap:wrap;justify-content:center;margin:.3em 0}
+.dots i{width:1em;height:1em;border-radius:50%;background:#fff;border:2px solid var(--line)}
+.dots i.y{background:var(--ok);border-color:var(--ok)}.dots i.n{background:var(--no);border-color:var(--no)}.dots i.c{border-color:var(--gold);transform:scale(1.3)}
+.typebox{font:700 1.6em "Andika",sans-serif;text-align:center;width:min(12em,90%);border:3px solid var(--line);border-radius:16px;padding:.15em .4em}
+.typebox.okf{border-color:var(--ok);background:var(--okb)}.typebox.badf{border-color:var(--no);background:var(--nob)}
+
+/* prepositions mini scene */
+.pp{position:absolute;inset:0}
+.pp .A,.pp .B{position:absolute}
+.pp .B{width:44%;height:70%;left:28%;top:24%}
+.pp.on .A{width:30%;height:42%;left:35%;top:-6%}
+.pp.in .B{z-index:2;opacity:.93}.pp.in .A{width:26%;height:38%;left:37%;top:36%;z-index:1}
+.pp.under .B{top:0}.pp.under .A{width:28%;height:38%;left:36%;top:62%}
+.pp.nextto .B{left:12%}.pp.nextto .A{width:34%;height:52%;left:58%;top:40%}
+.pp.behind .A{width:34%;height:50%;left:46%;top:8%;z-index:0}.pp.behind .B{z-index:1;left:22%}
+.pp.between .A{width:24%;height:40%;left:38%;top:48%}.pp.between .B{width:28%;height:52%;left:6%;top:38%}.pp.between .C{position:absolute;width:28%;height:52%;left:66%;top:38%}
+.pp.infront .B{width:46%;height:72%;left:27%;top:6%}.pp.infront .A{width:32%;height:46%;left:34%;top:50%;z-index:2}
+
+/* read along */
+.ra{display:grid;gap:.6em}
+.ral{display:flex;flex-wrap:wrap;align-items:center;gap:.5em;background:#fff;border:2px solid var(--line);border-radius:18px;padding:.5em .7em}
+.ral.play{border-color:var(--red);box-shadow:0 0 0 4px rgba(143,5,0,.12)}
+.ral .who{font-weight:800;color:var(--red);min-width:3.5em}
+.ral .txt{flex:1;font:700 1.45em/1.3 "Andika",sans-serif;color:var(--green2);min-width:10em}
+.ral .res{flex-basis:100%;font-size:.95em}
+.wd{display:inline-block;border-radius:6px;padding:0 .2em;margin:0 .05em}
+.wd.y{background:var(--okb);color:var(--ok)}.wd.n{background:var(--nob);color:var(--no);text-decoration:underline wavy}
+
+/* fix-it (sửa lỗi) */
+.fx{display:grid;grid-template-columns:7em 1fr;gap:.6em;align-items:center;background:#fff;border:2px solid var(--line);border-radius:18px;padding:.5em;margin-bottom:.6em}
+.fx .im{height:5.5em}
+.fx .boxes{display:flex;flex-wrap:wrap;gap:.35em}
+.fx .boxes input{width:7.5em;font:700 1.2em "Andika",sans-serif;border:2px solid var(--line);border-radius:10px;padding:.15em .3em;text-align:center}
+.fx .boxes input.okf{border-color:var(--ok);background:var(--okb)}
+.fx.clear{opacity:.5}
+
+/* key */
+.ktab{border-collapse:collapse;width:100%;background:#fff}.ktab td,.ktab th{border:2px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}
+.ktab th{background:var(--soft)}
+
+/* overlays, toast, name drop */
+.ov{position:fixed;inset:0;background:rgba(40,20,5,.45);display:none;align-items:center;justify-content:center;z-index:80;padding:1em}
+.ov.on{display:flex}
+.ov .box{background:var(--bg);border:3px solid var(--gold);border-radius:22px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:1em}
+.ov h3{color:var(--red)}
+.stu{display:flex;align-items:center;gap:.4em;border-bottom:1px dashed var(--line);padding:.25em 0}
+.stu b{flex:1}.stu.off{opacity:.45}
+.stu button{border:2px solid var(--line);background:#fff;border-radius:10px;min-width:2.2em;min-height:2.2em;font-weight:800}
+.stu .pt{min-width:2em;text-align:center;font-weight:800;font-size:1.2em}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,150%);background:var(--green2);color:#fff;padding:.6em 1.2em;border-radius:16px;font-weight:800;z-index:90;transition:transform .3s;max-width:92vw;text-align:center;font-size:1.1em}
+#toast.on{transform:translate(-50%,0)}
+#drop{position:fixed;left:50%;top:-30%;transform:translate(-50%,-50%);background:var(--red);color:#fff;border:5px solid var(--gold);border-radius:28px;font:800 3em "Be Vietnam Pro";padding:.3em 1em;z-index:95;transition:top .5s cubic-bezier(.3,1.6,.5,1);white-space:nowrap}
+#drop.on{top:40%}
+#plus{position:fixed;right:18px;bottom:80px;z-index:85;display:none}
+#plus.on{display:block;animation:pop .35s}
+.cf{position:fixed;top:-12px;width:10px;height:14px;z-index:99;pointer-events:none;animation:cf 2s ease-in forwards}
+@keyframes cf{to{transform:translate(var(--x),105vh) rotate(720deg)}}
+#timerBig{font:800 4em "Be Vietnam Pro";text-align:center;color:var(--red)}
+.lights{position:fixed;top:0;left:0;right:0;height:0;z-index:41;pointer-events:none}
+@media (max-width:760px){.mgrid{grid-template-columns:1fr}header .brand small{display:none}.opts,.balloons{gap:.4em}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- timer + level ---------- */
+.gt{display:flex;align-items:center;gap:.4em;flex:1;min-width:12em;font-weight:800}
+.gt .tb{flex:1;height:1.1em;border-radius:999px;background:#fff;border:2px solid var(--line);overflow:hidden}
+.gt .tb i{display:block;height:100%;background:linear-gradient(90deg,#2a9d8f,#7fd3a8);transition:width 1s linear}
+.gt.low .tb i{background:linear-gradient(90deg,#d1495b,#f08a5d)}.gt.low b{color:var(--no);animation:pop .5s infinite}
+.gt b{min-width:2.6em;text-align:right;font-size:1.2em}
+.seg.lv button{font-size:.95em}
+/* ---------- memory flip ---------- */
+.memo{display:grid;grid-template-columns:repeat(auto-fill,minmax(8em,1fr));gap:.6em}
+.mm{position:relative;height:7.5em;border:0;background:none;perspective:600px;padding:0}
+.mm .back,.mm .front{position:absolute;inset:0;border-radius:18px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;transition:transform .45s;border:3px solid var(--line)}
+.mm .back{background:repeating-linear-gradient(45deg,var(--red),var(--red) 10px,#a3140e 10px,#a3140e 20px);font-size:2.4em;color:#fff;border-color:var(--gold)}
+.mm .front{background:#fff;transform:rotateY(180deg)}
+.mm .front.w{font:700 1.5em "Andika",sans-serif;color:var(--green2)}
+.mm .front .im{width:80%;height:80%}
+.mm.open .back{transform:rotateY(180deg)}.mm.open .front{transform:rotateY(360deg)}
+.mm.ok .front{border-color:var(--ok);background:var(--okb)}
+/* ---------- balloon pop ---------- */
+.sky.pop{background:linear-gradient(#9ad9ff,#dff3ff 60%,#c9f0c0 92%)}
+.balloon{position:absolute;left:0;top:0;width:6.2em;display:flex;flex-direction:column;align-items:center;cursor:pointer;will-change:transform}
+.balloon .bsvg{width:5.4em;height:8em;filter:drop-shadow(0 4px 2px rgba(0,0,0,.15))}
+.balloon .bw{position:absolute;top:2.1em;font:700 1.25em "Andika",sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);white-space:nowrap}
+.balloon.miss{animation:shake .4s}
+/* ---------- whack-a-mole ---------- */
+.field{position:relative;border-radius:26px;background:radial-gradient(circle at 30% 20%,#9bd77a,#5aa845);border:3px solid var(--line);padding:.6em 1em;min-height:28em;user-select:none;touch-action:manipulation}
+.wtg{display:flex;align-items:center;justify-content:center;gap:.5em;background:#fff;border:4px solid var(--red);border-radius:20px;width:max-content;margin:0 auto .8em;padding:.2em .8em}
+.wtg .im{width:4.5em;height:4.5em}
+.holes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em 1em;max-width:46em;margin:0 auto}
+.hole{position:relative;height:9.6em;overflow:hidden;cursor:pointer}
+.hole .dirt{position:absolute;left:5%;right:5%;bottom:0;height:1.8em;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#3b2414,#6b4423 70%);z-index:2}
+.mole{position:absolute;left:50%;bottom:-7.5em;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:bottom .22s ease-out;z-index:1}
+.mole.up{bottom:1.9em}
+.mole .mface{width:4.6em;height:4.6em}
+.mole .sign{order:-1;background:#fff;border:3px solid var(--ink);border-radius:10px;padding:0 .4em;font:700 1.15em "Andika",sans-serif;white-space:nowrap;margin-bottom:-.3em}
+.mole.hit .mface{transform:scale(.8) rotate(-15deg)}.mole.hit .sign{background:var(--okb);border-color:var(--ok)}
+.mole.wrong .sign{background:var(--nob);border-color:var(--no);animation:shake .4s}
+/* ---------- race ---------- */
+.track{position:relative;background:repeating-linear-gradient(90deg,#666 0 40px,#777 40px 80px);border-radius:20px;padding:.5em 3.5em .5em .5em;margin-bottom:.7em;border:3px solid var(--line)}
+.track .lane{position:relative;height:4.2em;border-bottom:3px dashed #fff}.track .lane:last-of-type{border-bottom:0}
+.track .car{position:absolute;top:.3em;width:3.6em;height:3.6em;transition:left .6s cubic-bezier(.4,1.6,.5,1)}
+.track .car.cpu{transition:left .1s linear}
+.track .who{position:absolute;left:.3em;bottom:.1em;color:#fff;font-weight:800;font-size:.8em;opacity:.8}
+.track .flag{position:absolute;right:.4em;top:50%;transform:translateY(-50%);font-size:2.6em}
+
+/* =====================================================================
+   SẶC SỠ CHO TRẺ EM (cô yêu cầu 17/12): cầu vồng kẹo ngọt
+   ===================================================================== */
+:root{--k1:#ff4d6d;--k2:#ff9f1c;--k3:#ffd23f;--k4:#06d6a0;--k5:#2ec4b6;--k6:#3a86ff;--k7:#8338ec;--k8:#ff6fb5}
+body{background:#fff8e7 radial-gradient(circle,rgba(255,77,109,.16) 3px,transparent 4px) 0 0/46px 46px,#fff8e7;background-image:radial-gradient(circle,rgba(255,77,109,.15) 3px,transparent 4px),radial-gradient(circle,rgba(58,134,255,.14) 3px,transparent 4px),radial-gradient(circle,rgba(255,210,63,.25) 4px,transparent 5px);background-size:52px 52px,52px 52px,52px 52px;background-position:0 0,26px 26px,13px 39px}
+header{background:linear-gradient(90deg,#ff4d6d,#ff7a3d 25%,#8338ec 70%,#3a86ff);border-bottom:5px solid var(--k3)}
+.hb.gold{background:var(--k3);color:#4a2a00}
+#tabs{background:linear-gradient(90deg,#fff0f6,#fff7da,#e6fff7,#e8f0ff);border-bottom:3px solid #ffd6e4}
+#tabs button{border-width:3px}
+#tabs button:nth-of-type(8n+1){border-color:var(--k1)}#tabs button:nth-of-type(8n+2){border-color:var(--k2)}#tabs button:nth-of-type(8n+3){border-color:#e8b800}#tabs button:nth-of-type(8n+4){border-color:var(--k4)}
+#tabs button:nth-of-type(8n+5){border-color:var(--k5)}#tabs button:nth-of-type(8n+6){border-color:var(--k6)}#tabs button:nth-of-type(8n+7){border-color:var(--k7)}#tabs button:nth-of-type(8n){border-color:var(--k8)}
+#tabs button.on,#tabs button.gram.on{background:linear-gradient(135deg,#ff4d6d,#8338ec);border-color:#fff;color:#fff;box-shadow:0 3px 0 rgba(131,56,236,.35)}
+#tabs button.gram{background:#fff4fb}
+.title{color:#ff3d68;text-shadow:3px 3px 0 #ffd23f,5px 5px 0 rgba(131,56,236,.25)}
+.btn{background:var(--k5);box-shadow:0 4px 0 #1b8f85}.btn.red{background:var(--k1);box-shadow:0 4px 0 #c22d4b}.btn.gold{background:var(--k3);color:#4a2a00;box-shadow:0 4px 0 #d4a400}
+.btn.ghost{background:#fff;border-color:#ffc6d9}
+.say{background:var(--k6);box-shadow:0 3px 0 #2560c2}.mic{background:var(--k1);box-shadow:0 3px 0 #c22d4b}
+.seg{border-color:#d9c6ff}.seg button.on{background:linear-gradient(135deg,#8338ec,#3a86ff)}
+.card{border-color:#ffd6e4;box-shadow:0 5px 0 #ffd6e4}
+.stage{border:4px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#ff4d6d,#ffd23f,#06d6a0,#3a86ff,#8338ec) border-box;box-shadow:0 6px 0 rgba(131,56,236,.18)}
+.pill{background:#fff3c4;border-color:#ffd23f}
+.prog i{background:linear-gradient(90deg,#ff4d6d,#ff9f1c,#ffd23f,#06d6a0,#3a86ff)}
+.gt .tb i{background:linear-gradient(90deg,#06d6a0,#3a86ff)}
+/* thẻ từ nhiều màu */
+.wc{border-width:4px;background:#fff}
+.wc:nth-child(8n+1){border-color:var(--k1);background:#fff0f3}.wc:nth-child(8n+2){border-color:var(--k2);background:#fff5e8}.wc:nth-child(8n+3){border-color:#f2c200;background:#fffbe0}.wc:nth-child(8n+4){border-color:var(--k4);background:#e9fff8}
+.wc:nth-child(8n+5){border-color:var(--k5);background:#e8fbf9}.wc:nth-child(8n+6){border-color:var(--k6);background:#edf3ff}.wc:nth-child(8n+7){border-color:var(--k7);background:#f4ecff}.wc:nth-child(8n){border-color:var(--k8);background:#fff0f8}
+.wc:nth-child(8n+1) .w{color:#d6284c}.wc:nth-child(8n+2) .w{color:#d9700a}.wc:nth-child(8n+3) .w{color:#a37e00}.wc:nth-child(8n+4) .w{color:#079a73}
+.wc:nth-child(8n+5) .w{color:#16857b}.wc:nth-child(8n+6) .w{color:#2063d1}.wc:nth-child(8n+7) .w{color:#6a24c9}.wc:nth-child(8n) .w{color:#d43d8f}
+.wc .vi{color:#c22d4b}
+.mc{border-width:4px}.mcol .mc:nth-child(6n+1){border-color:var(--k1)}.mcol .mc:nth-child(6n+2){border-color:var(--k2)}.mcol .mc:nth-child(6n+3){border-color:var(--k4)}.mcol .mc:nth-child(6n+4){border-color:var(--k6)}.mcol .mc:nth-child(6n+5){border-color:var(--k7)}.mcol .mc:nth-child(6n){border-color:var(--k8)}
+.mm .back{background:repeating-linear-gradient(45deg,#8338ec,#8338ec 10px,#9d5cf5 10px,#9d5cf5 20px);border-color:var(--k3)}
+.t0{background:#ff4d6d}.t1{background:#06c2a0}.t2{background:#ff9f1c}.t3{background:#3a86ff}.t4{background:#8338ec}.t5{background:#2ec4b6}.t6{background:#ff6fb5}.t7{background:#f2b600}
+.slot{background:#eef6ff;border-bottom-color:var(--k6);color:#2063d1}.slot.fix{color:#6a24c9}
+.rule{border-color:var(--k7);background:linear-gradient(135deg,#fff,#f6efff 60%,#fff4d1)}.rule h3{color:#8338ec}
+.rule .ex{border-color:#c9e0ff;color:#2063d1}
+.gq .gap{border-bottom-color:var(--k1)}
+.ral{border-width:3px}.ral:nth-child(4n+1){border-color:#ffc2d0}.ral:nth-child(4n+2){border-color:#ffe08a}.ral:nth-child(4n+3){border-color:#9ff0d6}.ral:nth-child(4n){border-color:#bcd6ff}
+.ral .who{color:#8338ec}.ral .txt{color:#d6284c}
+.fx{border-color:#d9c6ff}
+.result .big{filter:drop-shadow(0 4px 0 rgba(0,0,0,.08))}.result h2,.overlay h2{color:#8338ec;text-shadow:3px 3px 0 #ffd23f}
+.cannon .tgt{border-color:var(--k1)}.wtg{border-color:var(--k7)}
+.ov .box{border-color:var(--k7)}
+#drop{background:linear-gradient(135deg,#ff4d6d,#8338ec);border-color:var(--k3)}
+.spd{display:inline-flex;align-items:center;gap:.3em;font-weight:800;background:#fff;border:3px solid #9ff0d6;border-radius:14px;padding:.15em .5em}
+.spd select{border:0;background:#e9fff8;border-radius:10px;font-weight:800;padding:.2em .3em}

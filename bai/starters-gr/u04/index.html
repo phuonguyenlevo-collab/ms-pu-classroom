@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi" data-tone="moi" data-noel="1" data-notone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starters Unit 4 · Food!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Be+Vietnam+Pro:ital,wght@0,500;0,700;0,800;1,700&family=Mountains+of+Christmas:wght@700&family=Source+Serif+4:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core.css">
+</head>
+<body>
+<header>
+ <span class="brand" id="brand">Starters Adventure</span>
+ <button class="hb" id="bClass">👥 Lớp</button>
+ <span class="sp"></span>
+ <button class="hb gold" id="bRand">🎲 Random</button>
+ <button class="hb" id="bPick">👆 Chọn HS</button>
+ <button class="hb" id="bBoard">🏆 Điểm</button>
+ <button class="hb" id="bTimer">⏱</button>
+ <div class="zoom"><button class="hb" id="zm">A−</button><b id="zv">150%</b><button class="hb" id="zp">A+</button></div>
+</header>
+<nav id="tabs"></nav>
+<main id="view"></main>
+<div class="ov" id="ovBoard"><div class="box"><div class="row" style="justify-content:space-between"><h3>🏆 Điểm &amp; danh sách lớp</h3><button class="btn ghost sm" data-close>✕</button></div>
+ <div class="seg" id="modeSeg"><button data-m="group">👥 Lớp đông</button><button data-m="solo">👤 1 học sinh</button></div>
+ <div id="boardBody" style="margin-top:.6em"></div></div></div>
+<div class="ov" id="ovPick"><div class="box"><div class="row" style="justify-content:space-between"><h3>👆 Cô chọn học sinh</h3><button class="btn ghost sm" data-close>✕</button></div><div class="row" id="pickList"></div></div></div>
+<div class="ov" id="ovTimer"><div class="box" style="text-align:center"><div class="row" style="justify-content:space-between"><h3>⏱ Đồng hồ</h3><button class="btn ghost sm" data-close>✕</button></div>
+ <div id="timerBig">05:00</div><div class="row" style="justify-content:center"><button class="btn ghost" data-tm="-1">− 1 phút</button><button class="btn red" id="tGo">▶ Bắt đầu</button><button class="btn ghost" data-tm="1">+ 1 phút</button><button class="btn ghost" id="tReset">↺</button></div></div></div>
+<div id="toast"></div><div id="drop"></div><button class="btn gold" id="plus">+1</button>
+<script src="data.js"></script>
+<script src="../audio.js"></script>
+<script src="../core.js"></script>
+<script src="../../../pu-kit.js" data-id="grs-u04" data-tools="board"></script>
+</body>
+</html>
