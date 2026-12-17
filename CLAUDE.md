@@ -38,13 +38,15 @@ Cô không biết code: trả lời bằng tiếng Việt, xưng "em", gọi "ch
 
 - 16/12: **Đề cương tổng hợp Cuối HK1 · Tiếng Anh 7** oUvbetnUQUueUt6eqDlgIq (G7, Ôn tập, tt 9.5; cô duyệt 16/12). Gộp 3 đề cương HK1 GS7 của 3 trường, chia theo dạng bài, xáo câu (seed cố định → PDF và web cùng thứ tự): 445 câu / 25 phần (Phát âm, Trọng âm, Trắc nghiệm Vocab/Grammar/Prep/Connectives/Everyday English, Verb form, Word form, Biển báo (ảnh từ PDF gốc), Dictionary, Cloze + Reading chia đôi có 📍 dẫn chứng, Sắp xếp câu, Viết lại câu). Khung = bài đề cương TA8 (8NXRN). Nghĩa 4 đáp án lấy từ `voc.txt`. Audio Kokoro bf_emma (853 mp3). Nguồn `tools/de_cuong_g7/`; PDF đề/KEY đầy đủ + bản không có đoạn văn ở project files `de-cuong-hk1-lop7/`; PDF _DE đầy đủ gắn 📎.
 
+- 17/12: **ĐỔI GIỌNG ĐỌC TOÀN WEB sang 3 giọng Kokoro** (chị duyệt demo 17/12, dặn dùng từ nay về sau): **Heart** `af_heart` (Mỹ, ấm áp) · **Bella** `af_bella` (Mỹ, tươi vui) · **George** `bm_george` (Anh, nam), luân phiên cả trong 1 bài: giọng = `'hbg'[int(mã_file,36)%3]`, speed 0.9, loudnorm. **Không dùng bf_emma nữa.** 18 bài có mp3 riêng được thu lại (giữ tên file); ~50 bài giọng máy chuyển sang mp3 qua pu-kit: thẻ pu-kit có `data-voice` → nạp `voice/<id>/list.js` (window.PU_VOICE), câu có `voice/<id>/<djb2 XOR của khoá chữ thường a-z0-9'>.mp3` thì phát mp3 (có start/end, pause/resume/cancel), còn lại giọng máy như cũ. Công cụ + hướng dẫn: `tools/giong/` (tts3.py cho bài mới, README.md).
+
 ## Việc tiếp theo cô muốn
 1. ĐÃ XONG: mọi bài dùng chung cổng vào bài của pu-kit.
 2. Theme Noel: ĐÃ đổi bảng màu 47 bài sang đỏ Noel/xanh thông/vàng kim/nền kem bằng `tools/noel_theme.py` (bài đã đổi có `<html data-noel="1">`; bài màu-có-nghĩa như thang pH chỉ đổi :root; phiếu in đen trắng LHvF/MUyc/NRKF giữ nguyên). pu-kit thêm dây đèn nhấp nháy trên đầu + tuyết nhẹ (tắt ở nút tên góc dưới trái). Âm thanh đúng/sai đã đồng bộ ở 23 bài (8 Test + 15 bài ôn thi); các bài còn lại vẫn âm thanh riêng.
 3. Thiếu file: `bai/UCpeHpGpyc49Q5QoSNo7Xv/audio/u6-quiz.mp3` (4,5 MB, cần cô gửi); Science 9 Review (`6A95jGUL8qj5Zm2Ab4Bi11`) thiếu ~300 file audio/q, audio/w → đang dùng giọng máy đọc thay thế.
 
 ## Chuẩn artifact/bài của cô (giữ khi làm bài mới)
-Luôn kèm key đáp án chi tiết; vocab có audio; đáp án ABCD ẩn đến khi GV bấm hiện, xếp 2 trên 2 dưới; reading chia 2 cột song song; âm thanh đúng/sai sôi nổi; ô cộng điểm cho HS và sửa danh sách lớp; random gọi tên chia đều; cỡ chữ chỉnh tới 210%.
+Luôn kèm key đáp án chi tiết; vocab có audio (mp3 Kokoro 3 giọng Heart/Bella/George luân phiên, xem tools/giong/README.md); đáp án ABCD ẩn đến khi GV bấm hiện, xếp 2 trên 2 dưới; reading chia 2 cột song song; âm thanh đúng/sai sôi nổi; ô cộng điểm cho HS và sửa danh sách lớp; random gọi tên chia đều; cỡ chữ chỉnh tới 210%.
 
 ## Lưu ý kỹ thuật
 - GitHub chỉ cho tải lên web tối đa 100 file/lần — nay sửa trực tiếp trong repo rồi push là xong.

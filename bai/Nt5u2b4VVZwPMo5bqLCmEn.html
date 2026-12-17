@@ -482,6 +482,6 @@ showIdle();renderList();
 document.addEventListener('pu:ready',e=>{const d=e.detail,K=d.mode==='group'?'Cả lớp':d.name,L=d.mode==='group'&&d.roster.length?d.roster.slice():[d.name];try{CLASS.length=0;L.forEach(n=>CLASS.push(n));CLASS.forEach(n=>{if(!S.scores[n])S.scores[n]={pts:0,ok:0,bad:0,calls:0}});S.sBag=[];S.absent=S.absent.filter(n=>CLASS.includes(n));save();renderList()}catch(x){console.warn('cầu nối',x)}});
 /* ===== hết cầu nối ===== */
 </script>
-<script src="../pu-kit.js" data-id="Nt5u2b4VVZwPMo5bqLCmEn"></script>
+<script src="../pu-kit.js" data-id="Nt5u2b4VVZwPMo5bqLCmEn" data-voice></script>
 </body>
 </html>
