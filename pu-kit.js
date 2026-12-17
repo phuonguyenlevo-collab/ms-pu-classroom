@@ -39,8 +39,29 @@ const ROOT=new URL('.',ME.src).href;
       a.onended=next;a.onerror=()=>{if(cur===u){A=null;ev(u,'error');ev(u,'end')}};const p=a.play();if(p&&p.catch)p.catch(()=>{if(cur===u){ev(u,'error');ev(u,'end')}})};
     next()}
   const orig=ss.speak.bind(ss),oc=ss.cancel.bind(ss);let lc=0;
-  ss.cancel=function(){lc=Date.now();cur=null;stopA();try{return oc()}catch(e){}};
-  ss.speak=function(u){if(!u)return;try{if(ss.paused)ss.resume()}catch(e){}
+  ss.cancel=function(){lc=Date.now();cur=null;stopA();kStop();try{return oc()}catch(e){}};
+  const pz=ss.pause.bind(ss),rz=ss.resume.bind(ss);ss.pause=function(){if(KA){try{KA.pause()}catch(e){}}try{pz()}catch(e){}};ss.resume=function(){if(KA){try{KA.play()}catch(e){}}try{rz()}catch(e){}};
+  /* ---- giọng Kokoro (mp3 thu sẵn, 3 giọng Heart · Bella · George luân phiên) ----
+     Bài gắn pu-kit với data-voice → nạp voice/<mã bài>/list.js (window.PU_VOICE = danh sách mã).
+     Câu nào có mp3 thì phát mp3 thay giọng máy; không có thì vẫn dùng giọng máy như cũ. */
+  const VK=t=>String(t||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/[’‘]/g,"'").toLowerCase().replace(/[^a-z0-9']+/g,' ').replace(/\s+/g,' ').replace(/^[\s']+|[\s']+$/g,'');
+  const VH=t=>{let h=5381;for(const c of t)h=((h*33)^c.codePointAt(0))>>>0;return h.toString(36)};
+  let VS=null,VB='',KQ=[],KA=null,KU=null;
+  try{const id=document.currentScript&&document.currentScript.dataset;if(id&&id.voice!=null&&id.id){VB=new URL('voice/'+id.id+'/',document.currentScript.src).href;
+    const sc=document.createElement('script');sc.src=VB+'list.js';sc.onload=()=>{VS=new Set(window.PU_VOICE||[])};document.head.appendChild(sc)}}catch(e){}
+  const kStop=()=>{KQ=[];const a=KA,u=KU;KA=KU=null;if(a){a.onended=a.onerror=null;try{a.pause()}catch(e){}}if(u)ev(u,'end')};
+  function kNext(){if(KA)return;const u=KQ.shift();if(!u)return;const h=VH(VK(u.text));
+    if(!VS||!VS.has(h)){speakSys(u);return}
+    const a=new Audio(VB+h+'.mp3');KA=a;KU=u;a.volume=Math.max(0,Math.min(1,u.volume==null?1:u.volume));
+    try{const r=u.rate||1;a.playbackRate=r<.75?.85:(r>1.25?1.15:1)}catch(e){}
+    let st=false;const fin=(bad)=>{if(KA!==a)return;KA=KU=null;if(bad&&!st){speakSys(u);return}ev(u,'end');kNext()};
+    a.onplaying=()=>{if(!st){st=true;ev(u,'start')}};a.onended=()=>fin(false);a.onerror=()=>fin(true);
+    const p=a.play();if(p&&p.catch)p.catch(()=>fin(true))}
+  ss.speak=function(u){if(!u)return;
+    if(VS&&!u.__puSilent&&!u.__puSys&&VS.has(VH(VK(u.text)))){KQ.push(u);kNext();return}
+    speakSys(u)};
+  try{const D=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(ss),'speaking');if(D&&D.get)Object.defineProperty(ss,'speaking',{configurable:true,get(){return !!KA||D.get.call(ss)}})}catch(e){}
+  function speakSys(u){if(!u)return;try{if(ss.paused)ss.resume()}catch(e){}
     if(u.__puSilent){try{orig(u)}catch(e){}return}
     try{if(!u.voice){const vs=gv(),w=String(u.lang||'en-GB').toLowerCase().replace('_','-');
       const v=vs.find(x=>x.lang.toLowerCase().replace('_','-')===w)||vs.find(x=>x.lang.toLowerCase().replace('_','-').startsWith(w.slice(0,2)));if(v)u.voice=v}}catch(e){}
