@@ -15,16 +15,19 @@ const row=()=>H.LESSONS.find(l=>l.id===GID);
 const list=()=>{const r=row();return r&&Array.isArray(r.files)?r.files:DEF};
 
 const css=document.createElement('style');css.textContent=`
-section.hero{grid-template-columns:minmax(0,9fr) minmax(0,11fr);align-items:center;gap:clamp(20px,3.4vw,44px);padding-block:clamp(20px,3.5vw,48px) clamp(28px,4vw,52px)}
-section.hero .copy h1{font-size:clamp(40px,5.2vw,70px)}
-section.hero .copy .sub{margin:24px 0 28px;font:700 italic clamp(19px,2.1vw,28px)/1.25 "Playfair Display",serif;white-space:nowrap;color:var(--garland);letter-spacing:.01em}
-@media(max-width:420px){section.hero .copy .sub{font-size:4.9vw}}
-.hero .copy .cta{margin-bottom:22px}
-.hero .stats{display:flex;flex-wrap:wrap;gap:12px}
-.hero .stats .stat{transform:none!important;padding:8px 16px;gap:10px;font-size:14px;border-radius:14px;box-shadow:4px 4px 0 var(--cacao)}
-.hero .stats .stat b{font-size:28px}
+.wrap{max-width:1600px}
+section.hero.wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(24px,4vw,72px);padding-block:clamp(20px,3vw,44px) clamp(28px,3.5vw,52px)}
+section.hero .copy .xmas{font-size:clamp(30px,3vw,46px)}
+section.hero .copy h1{font-size:clamp(40px,4.6vw,76px)}
+section.hero .copy .sub{margin:22px 0 26px;font:700 italic clamp(17px,1.75vw,28px)/1.25 "Playfair Display",serif;white-space:nowrap;color:var(--garland);letter-spacing:.01em}
+@media(max-width:860px){section.hero .copy .sub{font-size:clamp(16px,4.6vw,26px)}}
+.hero .cta{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:0}
+.hero .cta .btn{padding:10px 18px;font-size:16px}
+.hero .stats{display:contents}
+.hero .stats .stat:not(.dlst){display:none}
+.hero .stats .dlst{transform:none!important;min-height:52px;padding:8px 16px;gap:10px;font-size:15px;border-radius:14px;box-shadow:4px 4px 0 var(--cacao)}
 .hero .stats .dlst b{font-size:22px}
-.gthumbs{display:flex;gap:12px;margin-top:22px;overflow-x:auto;padding:4px 6px 10px 2px;scrollbar-width:thin;scroll-snap-type:x mandatory}
+.gthumbs{display:flex;gap:12px;margin-top:30px;overflow-x:auto;padding:4px 6px 10px 2px;scrollbar-width:thin;scroll-snap-type:x mandatory}
 .gthumbs button{flex:0 0 auto;width:clamp(96px,10vw,128px);aspect-ratio:4/3;padding:0;border:3px solid var(--cacao);border-radius:12px;overflow:hidden;background:var(--cookie);cursor:pointer;box-shadow:4px 4px 0 var(--cacao);scroll-snap-align:start;transition:transform .15s,box-shadow .15s,opacity .15s;opacity:.78}
 .gthumbs button:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--cacao);opacity:1}
 .gthumbs button[aria-current=true]{opacity:1;border-color:var(--ribbon);box-shadow:4px 4px 0 var(--ribbon);transform:rotate(-2deg)}
@@ -50,7 +53,7 @@ section.hero .copy .sub{margin:24px 0 28px;font:700 italic clamp(19px,2.1vw,28px
 .gdots button[aria-current=true]{width:26px;background:var(--cookie)}
 .gedit{position:absolute;top:-14px;right:18px;z-index:4;border:3px solid var(--cacao);border-radius:999px;background:var(--cookie);color:var(--cacao);font-weight:800;font-size:13px;padding:5px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--cacao)}
 .gempty{position:absolute;inset:0;display:grid;place-items:center;color:var(--cookie);font-weight:700;text-align:center;padding:20px}
-@media(max-width:860px){section.hero{grid-template-columns:minmax(0,1fr)}.garr{width:42px;height:42px;font-size:20px}.gthumbs{display:none}}
+@media(max-width:860px){section.hero.wrap{grid-template-columns:minmax(0,1fr)}.garr{width:42px;height:42px;font-size:20px}.gthumbs{display:none}}
 /* trang quản lý kho ảnh */
 .gm-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 16px}
 .gm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
