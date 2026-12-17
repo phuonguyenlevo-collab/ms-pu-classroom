@@ -6,7 +6,7 @@
 (function(){
 const H=window.PUH;if(!H)return;
 const {GID,CFG,$,esc,SFX,saveSheet,render}=H;
-const DEF=Array.from({length:11},(_,i)=>{const n=String(i+1).padStart(2,'0');return {u:'img/lop/lop-'+n+'.jpg',t:'img/lop/lop-'+n+'-n.jpg'}});
+const DEF=Array.from({length:23},(_,i)=>{const n=String(i+1).padStart(2,'0');return {u:'img/lop/lop-'+n+'.jpg',t:'img/lop/lop-'+n+'-n.jpg'}});
 const CAP='Những khoảnh khắc cùng Ms. Pu';
 const drv=(id,w)=>'https://lh3.googleusercontent.com/d/'+id+'=w'+w;
 const big=p=>p.id?drv(p.id,1600):p.u, small=p=>p.id?drv(p.id,480):(p.t||p.u);
