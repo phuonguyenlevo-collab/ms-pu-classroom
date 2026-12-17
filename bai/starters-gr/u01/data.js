@@ -34,7 +34,7 @@ G:[
  {t:'type',q:'How many goats? Two ___.',pic:'1f410*2',ans:['goats'],s:'How many goats? Two goats.'},
  {t:'type',q:'How many birds? Four ___.',pic:'1f426*4',ans:['birds'],s:'How many birds? Four birds.'},
  {t:'type',q:'How many sheep? Two ___.',pic:'1f411*2',ans:['sheep'],s:'How many sheep? Two sheep.'},
- {t:'sort',bins:['+ s','không đổi','đổi chữ'],items:[['two ___ (dog)',0,'1f415'],['two ___ (sheep)',1,'1f411'],['two ___ (mouse)',2,'1f401'],['two ___ (horse)',0,'1f40e'],['two ___ (fish)',1,'1f41f'],['two ___ (chicken)',0,'1f414']]},
+ {t:'sort',bins:['+ s','không đổi','đổi chữ'],items:[['two ___ (dog)',0,'1f415','two dogs'],['two ___ (sheep)',1,'1f411','two sheep'],['two ___ (mouse)',2,'1f401','two mice'],['two ___ (horse)',0,'1f40e','two horses'],['two ___ (fish)',1,'1f41f','two fish'],['two ___ (chicken)',0,'1f414','two chickens']]},
  {t:'order',s:'How many frogs are there?',pic:'1f438*3',vi:'Có bao nhiêu con ếch?'}
  ]},
 {id:'g3',tab:'Where’s…?',t:'Where’s the frog? · in / on / next to',rt:'Con vật ở đâu?',

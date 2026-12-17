@@ -9,7 +9,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const DEF='Cục Dàng';const KEY='grs-'+U.id;const CK='grs-class';
+const DEF='Cục Dàng';const UL=U.no?'Unit '+U.no+' · ':'';const KEY='grs-'+U.id;const CK='grs-class';
 /* ---------------- state ---------------- */
 let st;try{st=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){st=null}
 if(!st||!st.v)st={v:1,tab:'words',zoom:150,vi:true,sc:{},err:{},fixN:10,fixed:{},stars:{},lv:{miss:1,shoot:1},gi:{},gres:{},ra:{}};
@@ -124,7 +124,7 @@ const bestTxt=game=>{const b=(st.best||{})[game+LV(game)];return b?`<span class=
 
 /* ================= WORDS ================= */
 function vWords(){const m=$('#view');
- m.innerHTML=`<h1 class="title">Unit ${U.no} · ${esc(U.title)}</h1><p class="lead">${esc(U.vi)} · <span class="hint">sách ${esc(U.page)}</span></p>
+ m.innerHTML=`<h1 class="title">${UL}${esc(U.title)}</h1><p class="lead">${esc(U.vi)} · <span class="hint">sách ${esc(U.page)}</span></p>
  <div class="card row"><button class="btn red" id="radio">📻 Radio cả bài</button><button class="btn ghost" id="radio2">🔁 Nghe &amp; nhắc lại</button>
  <button class="btn ghost" id="viT">${st.vi?'🙈 Ẩn nghĩa':'👀 Hiện nghĩa'}</button><span class="hint">Bấm thẻ để nghe · 🎤 để học sinh đọc, AI nghe và chấm sao ⭐⭐⭐</span></div>
  <div class="wgrid ${st.vi?'':'nov'}" id="wg">${W.map((x,i)=>`<div class="wc" data-wi="${i}"><span class="stars">${'⭐'.repeat(st.stars[x.w]||0)}</span><div class="im">${pic(x.img)}</div><div class="w">${esc(x.w)}</div><div class="ipa">${esc(x.ipa)} · <i>${esc(x.pos)}</i></div><div class="vi">${esc(x.vi)}</div>
@@ -344,7 +344,7 @@ function vGram(g){const m=$('#view');const I=gItems(g);let k=st.gi[g.id]||0;cons
   <div class="pool">${ws.map((x,j)=>`<button class="car t${(j+3)%8} ${x.u?'used':''}" data-gw="${j}">${esc(x.w)}</button>`).join('')}</div>${it._fin?`<p>${sayBtn(it.s)}</p>`:''}`}
  else if(it.t==='sort'){const q=it.items[it._j||0];
   body=it._j>=it.items.length?'':`${q[2]?`<div class="gscene" style="height:6em">${pic(q[2])}</div>`:''}<p class="gq">${esc(q[0]).replace(/_{2,}/,'<span class="gap">&nbsp;?&nbsp;</span>')}</p><p class="hint">Bấm vào giỏ đúng 👇 (${(it._j||0)+1}/${it.items.length})</p>
-  <div class="bins">${it.bins.map((b,j)=>`<div class="bin" data-gbin="${j}"><span class="bl" style="background:${BC[j]}">${esc(b)}</span><div class="got">${it.items.slice(0,it._j||0).filter(x=>x[1]===j).map(x=>`<span>${esc(x[0].replace(/_{2,}/,b))}</span>`).join('')}</div></div>`).join('')}</div>`}
+  <div class="bins">${it.bins.map((b,j)=>`<div class="bin" data-gbin="${j}"><span class="bl" style="background:${BC[j]}">${esc(b)}</span><div class="got">${it.items.slice(0,it._j||0).filter(x=>x[1]===j).map(x=>`<span>${esc(x[3]||x[0].replace(/_{2,}/,b))}</span>`).join('')}</div></div>`).join('')}</div>`}
  else if(it.t==='type'){body=`${sc}<p class="gq">${qtxt(it.q)}</p><input class="typebox ${it._fin?(R[k]?'okf':'badf'):''}" id="gtype" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(it._v||'')}" ${it._fin?'disabled':''}> <button class="btn" id="gtGo">✔ Check</button>${it._fin?`<p class="gq" style="color:var(--ok);font-size:1.2em">${esc(it.s||it.ans)} ${sayBtn(it.s||it.ans)}</p>`:''}`}
  m.innerHTML=head+dots+`<div class="stage">${body}<div class="row" style="justify-content:space-between;margin-top:.8em"><button class="btn ghost sm" data-gnav="-1">◀ Câu trước</button><span class="pill">Câu ${k+1}/${I.length}</span><button class="btn ${it._fin?'red':'ghost'} sm" data-gnav="1">Câu tiếp ▶</button></div></div>`;
  if(!it._fin&&!it._tm){it._tm=1;const sec=Math.round(GTM[LV(g.id)-1]*(it.t==='sort'?it.items.length*.6:it.t==='type'||it.t==='order'?1.6:1));tStart(sec,()=>{if(st.tab!==g.id||it._fin)return;toast('⏰ Hết giờ rồi!',1400);gFin(g,k,false)})}else if(it._fin)tStop();tPaint();
@@ -363,7 +363,7 @@ function gramClick(g,b){const k=st.gi[g.id]||0;const it=g.items[k];const d=b.dat
  if(d.gtf!=null){const v=d.gtf==='1';it._pick=v;gFin(g,k,v===it.a);return}
  if(d.gw!=null){const x=it._ws[+d.gw];if(x.u)return;const target=it.s.replace(/([?.!,])$/,' $1').split(' ');const need=target[it._put.length];
   if(x.w===need){x.u=1;it._put.push(x.w);sfx('pick');if(it._put.length===target.length)gFin(g,k,!it._bad);else vGram(g)}else{it._bad=1;if(st.gres[g.id][k]==null){st.gres[g.id][k]=0;mark(g.id,k,false)}b.classList.add('bad');sfx('no')}return}
- if(d.gbin!=null){const j=it._j||0;const q=it.items[j];if(!q)return;if(+d.gbin===q[1]){it._j=j+1;sfx('pick');speak(q[0].replace(/_{2,}/,it.bins[q[1]]));if(it._j>=it.items.length){gFin(g,k,!it._bad)}else vGram(g);const bb=$(`[data-gbin="${q[1]}"]`);bb&&bb.classList.add('flash')}else{it._bad=1;if(st.gres[g.id][k]==null){st.gres[g.id][k]=0;mark(g.id,k,false)}b.classList.add('bad');sfx('no');toast('Chưa đúng giỏ rồi! 😜',1200)}return}}
+ if(d.gbin!=null){const j=it._j||0;const q=it.items[j];if(!q)return;if(+d.gbin===q[1]){it._j=j+1;sfx('pick');speak(q[3]||q[0].replace(/_{2,}/,it.bins[q[1]]));if(it._j>=it.items.length){gFin(g,k,!it._bad)}else vGram(g);const bb=$(`[data-gbin="${q[1]}"]`);bb&&bb.classList.add('flash')}else{it._bad=1;if(st.gres[g.id][k]==null){st.gres[g.id][k]=0;mark(g.id,k,false)}b.classList.add('bad');sfx('no');toast('Chưa đúng giỏ rồi! 😜',1200)}return}}
 
 /* ================= READ ALONG ================= */
 function vRead(){const m=$('#view');
@@ -390,7 +390,7 @@ function keyLine(it){if(it.t==='mc')return `${esc(it.q).replace(/_{2,}/,'<b>'+es
  if(it.t==='tf')return `${esc(it.q)} → <b>${it.a?'✔ Yes':'✘ No'}</b>${it.fix?` <span class="hint">(${esc(it.fix)})</span>`:''}`;
  if(it.t==='order')return `<b>${esc(it.s)}</b>${it.vi?` <span class="hint">(${esc(it.vi)})</span>`:''}`;
  if(it.t==='type')return `${esc(it.q).replace(/_{2,}/,'<b>'+esc([].concat(it.ans)[0])+'</b>')}`;
- if(it.t==='sort')return it.items.map(q=>esc(q[0]).replace(/_{2,}/,'<b>'+esc(it.bins[q[1]])+'</b>')).join(' · ');return ''}
+ if(it.t==='sort')return it.items.map(q=>q[3]?'<b>'+esc(q[3])+'</b>':esc(q[0]).replace(/_{2,}/,'<b>'+esc(it.bins[q[1]])+'</b>')).join(' · ');return ''}
 
 /* ================= router ================= */
 function render(){tabsBar();$('#view').style.fontSize=(16*st.zoom/100)+'px';$('#zv').textContent=st.zoom+'%';$('#view').classList.toggle('nov',!st.vi);
@@ -460,7 +460,7 @@ function initChrome(){
  $('#tReset').onclick=()=>{clearInterval(run);run=null;left=tmin*60;ts()};
  $$('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))o.classList.remove('on')}));
  $('#zm').onclick=()=>{st.zoom=Math.max(100,st.zoom-10);save();render()};$('#zp').onclick=()=>{st.zoom=Math.min(210,st.zoom+10);save();render()};
- document.title=`Starters Unit ${U.no} · ${U.title}`;$('#brand').innerHTML=`Starters Adventure <small>Unit ${U.no} · ${esc(U.title)}</small>`}
+ document.title=`Starters ${UL}${U.title}`;$('#brand').innerHTML=`Starters Adventure <small>${UL}${esc(U.title)}</small>`}
 
 /* web kit bridge + score */
 document.addEventListener('pu:ready',e=>{const d=e.detail||{};if(d.mode==='solo'){cls.mode='solo';cls.solo=d.name||DEF}else{cls.mode='group';const old=Object.fromEntries(cls.roster.map(s=>[s.n,s]));cls.roster=(d.roster||[]).map(n=>old[n]||{n,p:0,off:false});cls.called=cls.called.filter(n=>(d.roster||[]).includes(n))}
@@ -469,7 +469,7 @@ window.PU_GETSCORE=()=>{let dung=0,tong=0;const secs=['miss','order','match'].co
  return {dung,tong,chua:tong-done,lop:cls.mode==='group'&&cls.roster.length?Object.fromEntries(cls.roster.map(s=>[s.n,s.p])):null}};
 /* danh sách câu cần thu âm (tools/starters_gr/tts.py) */
 window.__speechList=()=>{const L=new Set();const add=t=>t&&L.add(akey(t));W.forEach(x=>{add(x.w);add(spellText(x.w))});
- U.G.forEach(g=>{(g.rule.match(/\{\{(.+?)\}\}/g)||[]).forEach(m=>add(m.slice(2,-2).replace(/<[^>]+>/g,'')));g.items.forEach(it=>{if(it.s)add(it.s);if(it.t==='tf')add(it.q);if(it.t==='sort')it.items.forEach(q=>add(q[0].replace(/_{2,}/,it.bins[q[1]])))})});
- const BOYS=/^(Sam|Ben|Tom|Nick|Alex|Bill|Dan|Pat|Tony|Mr)/i;const VH={};U.R.forEach(l=>{add(l.s);if(l.w)VH[akey(l.s)]=BOYS.test(l.w)?'bm_george':'af_heart'});return [...L].map(t=>VH[t]?[t,VH[t]]:t)};
+ U.G.forEach(g=>{(g.rule.match(/\{\{(.+?)\}\}/g)||[]).forEach(m=>add(m.slice(2,-2).replace(/<[^>]+>/g,'')));g.items.forEach(it=>{if(it.s)add(it.s);if(it.t==='tf')add(it.q);if(it.t==='sort')it.items.forEach(q=>add(q[3]||q[0].replace(/_{2,}/,it.bins[q[1]])))})});
+ const BOYS=/^(Sam|Ben|Tom|Nick|Alex|Bill|Dan|Pat|Tony|Mr|Dad|Grandpa|Grandfather)/i;const VH={};U.R.forEach(l=>{add(l.s);if(l.w)VH[akey(l.s)]=BOYS.test(l.w)?'bm_george':'af_heart'});return [...L].map(t=>VH[t]?[t,VH[t]]:t)};
 initChrome();head();render();
 })();
