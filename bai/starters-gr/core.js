@@ -107,13 +107,13 @@ function tabsBar(){const T=$('#tabs');const ne=Object.keys(st.err).filter(w=>!st
 
 /* ================= GAME TIMER + LEVELS (dùng chung) ================= */
 let GT=null;
-function tStart(sec,onEnd){tStop();sec=Math.max(5,Math.round(sec/SPD()));GT={left:sec,tot:sec,onEnd,iv:setInterval(()=>{if(!GT||GT.pause||document.hidden)return;GT.left--;tPaint();if(GT.left<=5&&GT.left>0)sfx('tick');if(GT.left<=0){const f=GT.onEnd;tStop();f&&f()}},1000)};tPaint()}
+function tStart(sec,onEnd){tStop();sec=Math.max(5,Math.round(sec/Math.min(SPD(),1.25)));GT={left:sec,tot:sec,onEnd,iv:setInterval(()=>{if(!GT||GT.pause||document.hidden)return;GT.left--;tPaint();if(GT.left<=5&&GT.left>0)sfx('tick');if(GT.left<=0){const f=GT.onEnd;tStop();f&&f()}},1000)};tPaint()}
 function tStop(){if(GT){clearInterval(GT.iv);GT=null}}
 function tPaint(){const e=$('#gt');if(!e)return;if(!GT){e.style.visibility='hidden';return}e.style.visibility='';e.querySelector('b').textContent=GT.left+'s';e.querySelector('i').style.width=(GT.left/GT.tot*100)+'%';e.classList.toggle('low',GT.left<=10)}
 const tBar=()=>`<div class="gt" id="gt"><span>⏱</span><div class="tb"><i></i></div><b></b><button class="btn ghost sm" id="gtP" title="Tạm dừng">⏸</button></div>`;
 
 /* tốc độ game chung (cô chỉnh): 0.5× … 1.5× — ảnh hưởng tốc độ bay/nhảy và thời gian đồng hồ */
-const SPDS=[[.5,'🐌 Rất chậm'],[.75,'🐢 Chậm'],[1,'🙂 Vừa'],[1.25,'🚀 Nhanh'],[1.5,'⚡ Siêu nhanh']];
+const SPDS=[[.5,'🐌 Rất chậm'],[.75,'🐢 Chậm'],[1,'🙂 Vừa'],[1.5,'🚀 Nhanh'],[2.2,'⚡ Siêu nhanh'],[3,'🔥 Tên lửa']];
 const SPD=()=>st.gspd||1;
 const spdBar=()=>`<label class="spd">Tốc độ <select id="gspd">${SPDS.map(([v,l])=>`<option value="${v}" ${SPD()===v?'selected':''}>${l}</option>`).join('')}</select></label>`;
 const LVN=['🌱 Level 1','🌿 Level 2','🌳 Level 3'];
@@ -208,8 +208,8 @@ let SH=null;
 const PLANE_C=['#d1495b','#2a9d8f','#e09f3e','#3d5a80','#8f5aa8','#5b8e3e'];
 const planeSVG=c=>`<svg viewBox="0 0 120 64"><path d="M8 34 Q10 26 24 26 L92 24 Q112 24 116 32 Q112 40 92 40 L24 40 Q10 40 8 34Z" fill="${c}" stroke="#3a2a1e" stroke-width="3"/><path d="M60 26 L40 4 L52 4 L78 26Z M60 40 L40 60 L52 60 L78 40Z" fill="${c}" stroke="#3a2a1e" stroke-width="3"/><path d="M12 30 L4 12 L14 12 L26 27Z" fill="${c}" stroke="#3a2a1e" stroke-width="3"/><circle cx="96" cy="31" r="4" fill="#bfe6ff" stroke="#3a2a1e" stroke-width="2"/><circle cx="84" cy="31" r="4" fill="#bfe6ff" stroke="#3a2a1e" stroke-width="2"/><circle cx="72" cy="31" r="4" fill="#bfe6ff" stroke="#3a2a1e" stroke-width="2"/></svg>`;
 const balSVG=c=>`<svg viewBox="0 0 60 90" class="bsvg"><path d="M30 2 C12 2 3 18 3 32 C3 50 20 62 28 66 L26 72 L34 72 L32 66 C40 62 57 50 57 32 C57 18 48 2 30 2Z" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="2"/><ellipse cx="19" cy="22" rx="6" ry="10" fill="#fff" opacity=".45"/><path d="M30 72 Q24 80 32 88" stroke="#7a6a5a" stroke-width="2" fill="none"/></svg>`;
-const AR={shoot:{name:'✈️ Sky Shooter · Bắn máy bay',T:[90,75,60],SP:[55,85,125],max:4,how:'Máy bay chở từ vựng bay qua bầu trời.<br>Nghe đọc, nhìn hình rồi <b>bấm đúng máy bay</b> để bắn! 💥<br>Sai 3 lần hoặc hết giờ là kết thúc.'},
- pop:{name:'🎈 Balloon Pop · Bắn bóng bay',T:[75,60,50],SP:[45,65,90],max:[3,5,6],how:'Bóng bay mang chữ bay lên trời 🎈<br>Nghe đọc rồi <b>chọc vỡ đúng quả bóng</b>!<br>Level 3: chỉ được nghe, không có hình.'}};
+const AR={shoot:{name:'✈️ Sky Shooter · Bắn máy bay',T:[90,75,60],SP:[70,105,150],max:4,how:'Máy bay chở từ vựng bay qua bầu trời.<br>Nghe đọc, nhìn hình rồi <b>bấm đúng máy bay</b> để bắn! 💥<br>Sai 3 lần hoặc hết giờ là kết thúc.'},
+ pop:{name:'🎈 Balloon Pop · Bắn bóng bay',T:[75,60,50],SP:[60,85,115],max:[3,5,6],how:'Bóng bay mang chữ bay lên trời 🎈<br>Nghe đọc rồi <b>chọc vỡ đúng quả bóng</b>!<br>Level 3: chỉ được nghe, không có hình.'}};
 function vArcade(g){const m=$('#view');const A=AR[g];const lv=LV(g);const md=g==='shoot'?(st.smode||1):(lv===3?2:1);
  m.innerHTML=`<h1 class="title">${A.name}</h1><div class="gtop">${spdBar()}${lvBar(g,g==='shoot'?['bay chậm · 90 giây','bay vừa · 75 giây','bay nhanh · 60 giây']:['3 bóng · có hình · 75 giây','5 bóng · có hình · 60 giây','6 bóng · chỉ nghe · 50 giây'])}
  ${g==='shoot'?`<div class="seg">${[[1,'🎯 Nhìn hình'],[2,'🎧 Chỉ nghe'],[3,'🔤 Đọc chữ → bắn hình']].map(([k,l])=>`<button data-smode="${k}" class="${md===k?'on':''}">${l}</button>`).join('')}</div>`:''}${bestTxt(g)}</div>
@@ -238,7 +238,7 @@ function spawn(forceTarget){const S=SH;if(!S)return;const H=S.sky.clientHeight,W
   p={el,i,lane,x:(lane+.5)*(Wd/cols)-w/2,y:H,vx:0,vy:-spd,w,h:el.offsetHeight,ph:Math.random()*6}}
  S.pl.push(p);el.style.transform=`translate(${p.x}px,${p.y}px)`;el.onpointerdown=e=>{e.preventDefault();shot(p)}}
 function loop(){const S=SH;if(!S||S.dead||S.pause)return;const now=performance.now();const dt=Math.min(.05,(now-S.t0)/1000);S.t0=now;const Wd=S.sky.clientWidth;const mx=S.g==='shoot'?4:[3,5,6][LV('pop')-1];
- S.pl.slice().forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;let x=p.x;if(S.g==='pop'){p.ph+=dt*2;x+=Math.sin(p.ph)*10}p.el.style.transform=`translate(${x}px,${p.y}px)`;
+ S.pl.slice().forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;let x=p.x;if(S.g==='pop'){p.ph+=dt*2*SPD();x+=Math.sin(p.ph)*10}p.el.style.transform=`translate(${x}px,${p.y}px)`;
   if((p.vx>0&&p.x>Wd+10)||(p.vx<0&&p.x<-p.w-10)||(p.vy<0&&p.y<-p.h-10)){p.el.remove();S.pl.splice(S.pl.indexOf(p),1)}});
  S.spawnT-=dt;if(S.spawnT<=0&&S.pl.length<mx){spawn(!S.pl.some(p=>p.i===S.tg)&&Math.random()<.7);S.spawnT=((S.g==='pop'?.7:1.1)+Math.random()*1.1)/SPD()}
  if(!['shoot','pop'].includes(st.tab)){stopShoot();return}requestAnimationFrame(loop)}
