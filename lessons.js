@@ -1154,5 +1154,38 @@ window.PU_LESSONS=[
 "an": false,
 "tt": 0.55,
 "path": "bai/starters-gr/u15/index.html"
+},
+{
+"id": "grs-r01",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters · Revision 1",
+"mota": "Get Ready for Starters – Ôn tập Hello! – Unit 5: từ vựng ôn + đọc theo AI chấm, 8 game có level + đồng hồ, 4 phần grammar ôn tập dạng game (theo trang Revision của sách), sửa lỗi chép lại",
+"an": false,
+"tt": 0.455,
+"path": "bai/starters-gr/r01/index.html"
+},
+{
+"id": "grs-r02",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters · Revision 2",
+"mota": "Get Ready for Starters – Ôn tập Unit 6 – Unit 10: từ vựng ôn + đọc theo AI chấm, 8 game có level + đồng hồ, 4 phần grammar ôn tập dạng game (theo trang Revision của sách), sửa lỗi chép lại",
+"an": false,
+"tt": 0.505,
+"path": "bai/starters-gr/r02/index.html"
+},
+{
+"id": "grs-r03",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters · Revision 3",
+"mota": "Get Ready for Starters – Ôn tập Unit 11 – Unit 15: từ vựng ôn + đọc theo AI chấm, 8 game có level + đồng hồ, 4 phần grammar ôn tập dạng game (theo trang Revision của sách), sửa lỗi chép lại",
+"an": false,
+"tt": 0.555,
+"path": "bai/starters-gr/r03/index.html"
 }
 ];

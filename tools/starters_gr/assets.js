@@ -1,7 +1,7 @@
 // node assets.js : tải Twemoji còn thiếu cho mọi unit + in danh sách câu cần thu âm (speech.json)
 const fs=require('fs'),path=require('path'),{execSync}=require('child_process');
 const R=path.resolve(__dirname,'../../bai/starters-gr');
-const units=fs.readdirSync(R).filter(d=>/^u\d+$/.test(d));
+const units=fs.readdirSync(R).filter(d=>/^[ur]\d+$/.test(d));
 const codes=new Set(['1f9d2','1f9f0','1f48e','1f40a']);
 for(const u of units){const src=fs.readFileSync(path.join(R,u,'data.js'),'utf8');(src.match(/['"]([0-9a-f]{4,5}(?:-[0-9a-f]{4,5})*)(?:\*\d+)?/g)||[]).forEach(m=>codes.add(m.slice(1).replace(/\*\d+$/,'')));
  (src.match(/\b1f[0-9a-f]{3}(-[0-9a-f]{4,5})*\b|\b2[0-9a-f]{3}(-fe0f)?\b/g)||[]).forEach(c=>codes.add(c))}
