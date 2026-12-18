@@ -124,6 +124,17 @@ window.PU_LESSONS=[
 "path": "bai/movers-sm/u04/index.html"
 },
 {
+"id": "sm3-u05",
+"g": 1,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Super Minds 3 · Unit 5 · Under the sea",
+"mota": "Sách Super Minds 3 (2nd ed.) – Unit 5 Under the sea (SB + WB tr.58–69): sinh vật biển có hình + 8 game có level & đồng hồ, grammar (was/were, Was/Were …?, Where were you?), nghe audio gốc của sách kiểu đề Movers (có tạm dừng), truyện The trap & Saved by dolphins, đọc chia đôi màn hình, nói & viết AI chấm, key chi tiết",
+"an": false,
+"tt": 1.35,
+"path": "bai/movers-sm/u05/index.html"
+},
+{
 "id": "ErS1ZU2zAxdemEtmuzp4DU",
 "g": 0,
 "mon": "English",
