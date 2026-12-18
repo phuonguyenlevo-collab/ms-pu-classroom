@@ -102,6 +102,17 @@ window.PU_LESSONS=[
 "path": "bai/movers-sm/u02/index.html"
 },
 {
+"id": "sm3-u03",
+"g": 1,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Super Minds 3 · Unit 3 · Daily tasks",
+"mota": "Giáo trình Movers theo sách Super Minds 3 (2nd ed.): xem giờ, trạng từ tần suất, thói quen hằng ngày · game, nghe audio gốc, đọc, nói & viết AI chấm.",
+"an": false,
+"tt": 1.33,
+"path": "bai/movers-sm/u03/index.html"
+},
+{
 "id": "ErS1ZU2zAxdemEtmuzp4DU",
 "g": 0,
 "mon": "English",
