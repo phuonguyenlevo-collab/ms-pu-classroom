@@ -388,7 +388,7 @@ img.e.ph{border-radius:12px;background:#fff}
 .pics4 .ab{justify-content:center}.opic{display:block;width:4.2em;height:4.2em}
 .okq{background:var(--okb)!important;border-color:var(--ok)!important}.badq{background:var(--nob)!important;border-color:var(--no)!important}
 .pr{display:flex;flex-wrap:wrap;align-items:center;gap:.5em;border:2px solid #eee;border-radius:12px;padding:.35em .6em;margin:.3em 0;font:700 1.12em "Andika",sans-serif}
-.pr .q{flex:1 1 14em}.pk{display:flex;gap:.35em}
+.pr .q{flex:1 1 14em}.pk{display:flex;flex-wrap:wrap;gap:.35em;max-width:100%}.pb{padding:.15em .5em}
 .pb{min-width:3em;min-height:2.5em;border-radius:12px;border:3px solid #3a86ff;background:#fff;font-weight:800;font-size:1em}
 .pb.y{border-color:var(--ok)}.pb.n{border-color:var(--no)}.pb.ok{background:#3a86ff;color:#fff}.pb.y.ok{background:var(--ok)}.pb.n.ok{background:var(--no)}.pb.bad{opacity:.4;text-decoration:line-through}
 .exm{opacity:.75;background:#f6f6f6}.fix{color:var(--ok);font-size:.9em}
