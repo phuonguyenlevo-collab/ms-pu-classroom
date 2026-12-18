@@ -187,13 +187,10 @@ L:[
  ]},
 {id:'l8',tab:'Natural wonders',t:'Think and learn · Wonders of the world',src:'Student’s Book tr.102 · Track 108',audio:'sb108',pic:'b:mapw',
  how:'Nghe và chỉ vào 7 kỳ quan thiên nhiên. Chọn số đúng cho mỗi bức ảnh.',
- script:'What are some of the natural wonders of the world?\nThere are seven continents on Earth: North America, South America, Africa, Europe, Asia, Australasia and Antarctica. And there are natural wonders on every continent.\nIn Asia, there’s the world’s tallest mountain – Mount Everest. Mount Everest is in the Himalayan mountain range.\nIn Africa, there’s one of the most beautiful waterfalls – Victoria Falls. Victoria Falls is 100 metres high.\nIn Australasia, you can see the Great Barrier Reef. This amazing reef is 2,600 kilometres long.\nIn North America, there’s the incredible Grand Canyon. The Colorado River is at the bottom of the canyon.\nIn South America, there are lots of natural wonders. In Brazil, there’s the beautiful harbour of Rio de Janeiro. Six million people live in the city of Rio. And in Mexico there’s the Paricutin Volcano. This volcano is quite new. It appeared in 1943.\nIn some parts of Europe, you can see strange and amazing lights in the sky at night. These are called the Northern Lights. You can also see strange lights on other continents, including Antarctica. In Antarctica, these lights are called the Southern Lights.\nThere are natural wonders all over the world. Let’s find out more!\n\n(Track 108) 1 Northern Lights · 2 Grand Canyon · 3 Paricutin Volcano · 4 Harbour of Rio de Janeiro · 5 Victoria Falls · 6 Great Barrier Reef · 7 Mount Everest',
+ script:'(Track 108) 1 Northern Lights · 2 Grand Canyon · 3 Paricutin Volcano · 4 Harbour of Rio de Janeiro · 5 Victoria Falls · 6 Great Barrier Reef · 7 Mount Everest',
  ex:[
  {type:'pick',t:'Listen and point (Student’s Book tr.102).',opts:['Northern Lights','Grand Canyon','Paricutin Volcano','Harbour of Rio de Janeiro','Victoria Falls','Great Barrier Reef','Mount Everest'],items:[
   {q:'1',img:'b:nlights',a:0},{q:'2',img:'b:gcanyon',a:1},{q:'3',img:'b:volcano',a:2},{q:'4',img:'b:rio',a:3},{q:'5',img:'b:vfalls',a:4},{q:'6',img:'b:reef',a:5},{q:'7',img:'b:everest',a:6}]},
- {type:'gap',t:'Listen again and write the numbers.',items:[
-  {q:'Victoria Falls is ___ metres high.',a:['100','one hundred']},{q:'The Great Barrier Reef is ___ kilometres long.',a:['2,600','2600']},
-  {q:'___ million people live in the city of Rio.',a:['Six','6','six']},{q:'The Paricutin Volcano appeared in ___.',a:['1943']},{q:'There are ___ continents on Earth.',a:['seven','7']}]}
  ]},
 {id:'l9',tab:'Man-made wonders',t:'Match the facts with the man-made wonders',src:'Student’s Book tr.103 · Track 109',audio:'sb109',pic:'b:pyramid',
  how:'Nghe và nối mỗi thông tin với kỳ quan do con người xây dựng: a Kim tự tháp Giza · b Vạn Lý Trường Thành · c Taj Mahal.',
