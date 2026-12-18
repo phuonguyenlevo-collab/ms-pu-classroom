@@ -80,6 +80,17 @@ window.PU_LESSONS=[
 "path": "bai/gxFtytZWy1SkVYPyMNF47S/index.html"
 },
 {
+"id": "sm3-u01",
+"g": 1,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Super Minds 3 · Unit 1 · Our school",
+"mota": "Sách Super Minds 3 (2nd ed.) – Unit 1 Our school (SB + WB tr.10–21): từ vựng có hình + 8 game có level & đồng hồ, grammar (like + V-ing, have to/has to), nghe audio gốc của sách kiểu đề Movers (có tạm dừng), đọc chia đôi màn hình, nói & viết AI chấm, key chi tiết",
+"an": false,
+"tt": 1.31,
+"path": "bai/movers-sm/u01/index.html"
+},
+{
 "id": "ErS1ZU2zAxdemEtmuzp4DU",
 "g": 0,
 "mon": "English",
