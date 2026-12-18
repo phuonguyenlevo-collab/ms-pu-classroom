@@ -401,7 +401,7 @@ function vKey(){const m=$('#view');
  <div class="card"><h3>🗣️ Speaking · câu trả lời mẫu</h3><ol>${SPK.map(q=>`<li>${esc(q.q)} → <b>${esc(q.m)}</b></li>`).join('')}</ol></div>
  <div class="card"><h3>✍️ Writing · đáp án mẫu (chấp nhận câu khác nếu đúng nghĩa + ngữ pháp)</h3><ol>${WRT.map(w=>`<li>${esc(w.vi)} → <b>${esc(w.free?w.m:w.a.join(' / '))}</b></li>`).join('')}</ol></div>
  <div class="card"><h3>🎤 Read along</h3><ol>${U.R.map(l=>`<li>${l.w?'<b>'+esc(l.w)+':</b> ':''}${esc(l.s)}</li>`).join('')}</ol></div>`}
-function keyEx(ex){const L='abcdef';
+function keyEx(ex){const L='abcdefghij';
  if(ex.type==='mc')return `<ol>${ex.items.map(it=>`<li>${esc(it.q)} → <b>${'ABCD'[it.a]}. ${it.pics?esc((it.m||[])[it.a]||''):esc(it.o[it.a])}</b></li>`).join('')}</ol>`;
  if(ex.type==='pick')return `<ol>${ex.items.map(it=>`<li>${esc(it.q)} → <b>${esc(ex.opts[it.a])}</b></li>`).join('')}</ol>`;
  if(ex.type==='tf')return `<ol>${ex.items.map(it=>`<li>${esc(it.q)} → <b>${it.a?'✔ True':'✘ False'}</b>${it.fix?` (${esc(it.fix)})`:''}</li>`).join('')}</ol>`;
@@ -471,7 +471,7 @@ function exBody(sec,ex,ei,S){const P=`${sec}|${ei}`;
  if(ex.type==='order'){const n=ex.lines.length;if(!S.v.perm){const idx=ex.lines.map((_,i)=>i).filter(i=>!(ex.first&&i===0));S.v.perm=(ex.first?[0]:[]).concat(shuffle(idx));S.v.seq=ex.first?[0]:[]}
   const seq=S.v.seq;const fin=seq.length===n;
   return `<p class="hint">Bấm các dòng theo đúng thứ tự (1 → ${n}). Bấm ↶ để bỏ dòng vừa chọn.</p><div class="ordl">${S.v.perm.map(i=>{const p=seq.indexOf(i);const ok=fin?(p===i):null;return `<button class="ol ${p>=0?'on':''} ${ok===true?'okq':ok===false?'badq':''}" data-exol="${P}|${i}"><span class="num">${p>=0?p+1:''}</span>${esc(ex.lines[i])}${S.show?`<span class="kans">${i+1}</span>`:''}</button>`}).join('')}</div><div class="row"><button class="btn ghost" data-exundo="${P}">↶ Bỏ dòng cuối</button>${fin?`<span class="pill">${seq.every((x,i)=>x===i)?'🎉 Đúng hết!':'Dòng đỏ chưa đúng vị trí – bấm ↺ làm lại'}</span>`:''}</div>`}
- if(ex.type==='match'){const L='abcdef'.split('');return `<div class="mt2"><div>${ex.left.map((q,i)=>{const pre=ex.ex&&i===0;const v=pre?ex.key[0]:S.v['m'+i];const r=S.v.chk&&!pre?(v===ex.key[i]?'okq':'badq'):'';
+ if(ex.type==='match'){const L='abcdefghij'.split('');return `<div class="mt2"><div>${ex.left.map((q,i)=>{const pre=ex.ex&&i===0;const v=pre?ex.key[0]:S.v['m'+i];const r=S.v.chk&&!pre?(v===ex.key[i]?'okq':'badq'):'';
    return `<div class="ml ${r} ${pre?'exm':''}"><b>${i+1}.</b> <span>${esc(q)}</span><select data-exsel="${P}|${i}" ${pre?'disabled':''}><option value="">—</option>${ex.right.map((_,j)=>`<option value="${j}" ${v===j?'selected':''}>${L[j]}</option>`).join('')}</select>${S.show&&!pre?`<span class="kans">${L[ex.key[i]]}</span>`:''}</div>`}).join('')}</div>
    <div class="mr">${ex.right.map((a,j)=>`<div><b>${L[j]}</b> ${esc(a)} ${sayBtn(a,'sm')}</div>`).join('')}</div></div><div class="row"><button class="btn red" data-exchk="${P}">✔ Kiểm tra</button></div>`}
  if(ex.type==='sort'){const j=S.v.j||0;const q=ex.items[j];return `${q?`<div class="sortq"><span class="sl">${esc(q[0])}</span> <span class="hint">(${j+1}/${ex.items.length}) → bấm giỏ đúng 👇</span></div>`:'<p class="pill">🎉 Xong!</p>'}
