@@ -190,15 +190,21 @@ const CSS=`
 @keyframes pu-tw{50%{opacity:.25}}
 .pu-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147480500}
 @media (prefers-reduced-motion:reduce){.pu-lights i{animation:none}}
-.pu-board{position:fixed;inset:0;z-index:2147482800;display:flex;flex-direction:column}
-.pu-board.white{background:#fff}
-.pu-bbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;background:#02301c;border-bottom:3px solid #3a1806}
-.pu-bbar button{min-height:40px;min-width:40px;padding:4px 12px;border:2.5px solid #3a1806;border-radius:12px;background:#fff;font-weight:800;cursor:pointer}
-.pu-bbar button.on{outline:3px solid #ffecc5;outline-offset:1px}
-.pu-bbar .sw{width:40px;padding:0}
-.pu-cv{flex:1;touch-action:none;cursor:crosshair}
-.pu-notes{position:absolute;right:12px;top:70px;width:min(360px,40vw);height:calc(100% - 90px);border:3px solid #3a1806;border-radius:16px;background:#fffbe9;padding:12px;font:600 20px/1.5 "Be Vietnam Pro";resize:none;box-shadow:5px 5px 0 #3a1806}
-.pu-toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483100;background:#3a1806;color:#ffecc5;border-radius:999px;padding:10px 20px;font-weight:900;box-shadow:0 6px 20px rgba(58,24,6,.25)}
+.pu-ink{position:fixed;left:0;top:0;width:100%;height:100%;z-index:2147481800;pointer-events:none;touch-action:none}
+.pu-ink.draw{pointer-events:auto;cursor:crosshair}
+.pu-ink.white{background:#fff}
+.pu-board{position:fixed;left:0;right:0;bottom:62px;z-index:2147482800;display:flex;justify-content:center;pointer-events:none;padding:0 8px}
+.pu-board.top{bottom:auto;top:22px}
+.pu-bbar{pointer-events:auto;display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center;max-width:100%;padding:5px 7px;background:#02301c;border:3px solid #3a1806;border-radius:18px;box-shadow:4px 4px 0 #3a1806}
+.pu-bbar button{display:inline-flex;align-items:center;justify-content:center;gap:3px;line-height:1;margin:0;min-height:38px;min-width:38px;padding:3px 8px;border:2.5px solid #3a1806;border-radius:12px;background:#fff;color:#3a1806;font-weight:800;font-size:13.5px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.pu-bbar button.on{outline:3px solid #ffecc5;outline-offset:1px;background:#ffecc5}
+.pu-bbar .sw{width:34px;min-width:34px;padding:0}.pu-bbar .sw.on{outline-color:#fff}
+.pu-bbar .mode{background:#8f0500;color:#fff;min-width:112px}
+.pu-bbar .mode.int{background:#c9f56b;color:#3a1806}
+.pu-bbar .cl{background:#ffecc5}
+.pu-bbar i{width:1px;align-self:stretch;margin:4px 1px;background:#ffecc5;opacity:.35}
+.pu-notes{position:fixed;right:12px;top:70px;z-index:2147482700;width:min(360px,40vw);height:50vh;border:3px solid #3a1806;border-radius:16px;background:#fffbe9;padding:12px;font:600 20px/1.5 "Be Vietnam Pro";resize:both;box-shadow:5px 5px 0 #3a1806}
+.pu-toast{pointer-events:none;position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483100;background:#3a1806;color:#ffecc5;border-radius:999px;padding:10px 20px;font-weight:900;box-shadow:0 6px 20px rgba(58,24,6,.25)}
 @media(max-width:600px){.pu-notes{width:calc(100% - 24px);height:40%;top:auto;bottom:12px}.pu-dock button{padding:6px 10px;font-size:12.5px}}
 `;
 function mount(){
@@ -293,7 +299,7 @@ function dock(){
     else if(k==='music')musicP()
     else if(k==='files')filesP()
     else if(k==='me')meP();else if(k==='timer')timerP();else if(k==='random')classP();else if(k==='board')board();else if(k==='submit')submit();
-    else if(k==='home')location.href=ROOT+'index.html'});
+    else if(k==='home')leaveAsk(()=>{location.href=ROOT+'index.html'})});
 }
 /* tài liệu tải về (file mềm cô tải lên ở trang chủ → Giáo viên → Sửa tên & phân loại → 📎) */
 let FRESH=null;
@@ -364,46 +370,176 @@ function classP(){const st=TD();const R=P.roster;const live=R.filter(n=>!st.off.
     q.onclick=ev=>{const y=ev.target.closest('[data-y]');if(!y)return;if(y.dataset.y==='ok'){const r=[...new Set(q.querySelector('#puEd').value.split('\n').map(z=>z.trim()).filter(Boolean))];if(r.length){P.saveRoster(r);SS.set('pu-session',{name:P.name,mode:P.mode,roster:r})}}classP()}}
   else closePanel()}}
 
-/* bảng ghi chú giảng bài */
-function board(){closePanel();const BK='pu-board-'+LID;const saved=LS.get(BK,{img:null,notes:'',white:false});
- const w=el(`<div class="pu-board${saved.white?' white':''}"><div class="pu-bbar">
-  ${['#e63946','#1f6fd0','#1f9a5a','#111','#ffd23f'].map((c,i)=>`<button class="sw${i===0?' on':''}" data-c="${c}" style="background:${c}" title="Màu"></button>`).join('')}
-  <button data-t="pen" class="on">Bút</button><button data-t="hl">Dạ quang</button><button data-t="er">Tẩy</button>
-  <button data-s="3">Nhỏ</button><button data-s="6" class="on">Vừa</button><button data-s="12">To</button>
-  <button data-x="undo">Hoàn tác</button><button data-x="clear">Xoá hết</button><button data-x="white">${saved.white?'Nền trong suốt':'Nền trắng'}</button><button data-x="notes">Ghi chú chữ</button>
-  <span style="flex:1"></span><button data-x="close" style="background:#c9f56b">Đóng bảng</button></div><canvas class="pu-cv"></canvas>
-  <textarea class="pu-notes" placeholder="Gõ ghi chú giảng bài ở đây…" style="display:${saved.notes?'block':'none'}"></textarea></div>`).firstElementChild;
- const cv=w.querySelector('canvas'),cx=cv.getContext('2d'),ta=w.querySelector('textarea');ta.value=saved.notes||'';
- let col='#e63946',tool='pen',size=6,hist=[],drawing=false,last=null;
- const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);const img=cv.width?cv.toDataURL():saved.img;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);if(img){const i=new Image();i.onload=()=>cx.drawImage(i,0,0,r.width,r.height);i.src=img}};
- setTimeout(fit,0);
- const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
- let penSeen=false,act=null,actType='';
- const palm=e=>e.pointerType==='touch'&&(penSeen||(e.width||0)>40||(e.height||0)>40);
- cv.onpointerdown=e=>{if(e.pointerType==='pen')penSeen=true;
-   if(palm(e))return;
-   if(act!==null&&act!==e.pointerId){ /* bút chạm khi tay đang vẽ dở → bỏ nét của tay, chuyển sang bút */
-     if(e.pointerType==='pen'&&actType==='touch'&&hist.length){const i=new Image(),snap=hist[hist.length-1];i.onload=()=>{cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(i,0,0);cx.restore()};i.src=snap;hist.pop()}
-     else return}
-   act=e.pointerId;actType=e.pointerType;drawing=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}hist.push(cv.toDataURL());if(hist.length>30)hist.shift();last=pos(e)};
- cv.onpointermove=e=>{if(!drawing||e.pointerId!==act)return;const p=pos(e);cx.lineCap='round';cx.lineJoin='round';
-   cx.globalCompositeOperation=tool==='er'?'destination-out':'source-over';cx.globalAlpha=tool==='hl'?.35:1;cx.strokeStyle=col;cx.lineWidth=tool==='hl'?size*3:tool==='er'?size*4:size;
-   cx.beginPath();cx.moveTo(last[0],last[1]);cx.lineTo(p[0],p[1]);cx.stroke();last=p};
- cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId===act){drawing=false;act=null}};
- const save=()=>LS.set(BK,{img:cv.toDataURL(),notes:ta.value,white:w.classList.contains('white')});
- ta.oninput=save;
- w.querySelector('.pu-bbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.c){col=b.dataset.c;w.querySelectorAll('[data-c]').forEach(z=>z.classList.toggle('on',z===b));if(tool==='er'){tool='pen';w.querySelectorAll('[data-t]').forEach(z=>z.classList.toggle('on',z.dataset.t==='pen'))}}
-  else if(b.dataset.t){tool=b.dataset.t;w.querySelectorAll('[data-t]').forEach(z=>z.classList.toggle('on',z===b))}
-  else if(b.dataset.s){size=+b.dataset.s;w.querySelectorAll('[data-s]').forEach(z=>z.classList.toggle('on',z===b))}
-  else{const k=b.dataset.x;
-   if(k==='undo'&&hist.length){const i=new Image();i.onload=()=>{cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(i,0,0);cx.restore()};i.src=hist.pop()}
-   else if(k==='clear'){hist.push(cv.toDataURL());cx.save();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.restore()}
-   else if(k==='white'){w.classList.toggle('white');b.textContent=w.classList.contains('white')?'Nền trong suốt':'Nền trắng'}
-   else if(k==='notes'){ta.style.display=ta.style.display==='none'?'block':'none';if(ta.style.display==='block')ta.focus()}
-   else if(k==='close'){save();w.parentNode.remove();return}
-   save()}};
+/* ---------- BẢNG GHI CHÚ TRONG SUỐT (17/12) ----------
+   Cô vẽ thẳng lên bài mà KHÔNG khoá màn hình:
+   - Nét vẽ "dính" vào nội dung bên dưới (lưu theo phần tử của bài + toạ độ tương đối), nên cuộn trang,
+     cuộn khung đọc chia đôi, đổi tab… nét đi theo đúng chỗ (tab bị ẩn thì nét cũng ẩn).
+   - Đang cầm bút vẫn: lăn chuột / kéo 2 ngón (1 ngón nếu đang dùng bút cảm ứng) để cuộn;
+     chạm/bấm nhanh 1 cái (không kéo) = bấm vào bài bên dưới (chọn đáp án, Check, mở tab…).
+   - Nút "✏️ Đang vẽ ⇄ 👆 Đang bấm bài": tắt bút hẳn để thao tác như bình thường, nét vẫn hiện.
+   - "✕ Cất bút": cất thanh công cụ, nét vẫn nằm trên bài. "🗑 Xoá hết" (Hoàn tác được).
+   - Thoát bài bằng nút Trang chủ / link trong bài → hỏi có xoá ghi chú không.
+     Đóng tab thì trình duyệt không cho hỏi → lần sau mở bài sẽ hỏi giữ hay xoá ghi chú cũ.
+   - 5 bài có bảng vẽ riêng che kín màn hình (#nb có canvas, nút #bNote) → dùng bảng này thay. */
+const INK_K='pu-ink-'+LID,NOTE_K='pu-board-'+LID;
+const INK={strokes:[],hist:[],open:false,draw:true,tool:'pen',col:'#e63946',size:6,white:false,hide:false,cv:null,cx:null,w:null,ta:null,raf:0,cache:new Map()};
+const r1=v=>Math.round(v*10)/10;
+const noteText=()=>INK.ta?INK.ta.value:(LS.get(NOTE_K,{}).notes||'');
+const inkHas=()=>INK.strokes.length>0||!!String(noteText()).trim();
+function inkLoad(){const s=LS.get(INK_K,null);INK.strokes=(s&&Array.isArray(s.s))?s.s.filter(x=>x&&x.p&&x.p.length):[]}
+function inkSave(){LS.set(INK_K,{s:INK.strokes});LS.set(NOTE_K,{notes:noteText()})}
+function inkWipe(){INK.hist.push(INK.strokes.slice());INK.strokes=[];if(INK.ta)INK.ta.value='';try{localStorage.removeItem(INK_K);localStorage.removeItem(NOTE_K)}catch(e){}req()}
+function req(){if(!INK.raf&&INK.cv)INK.raf=requestAnimationFrame(inkDraw)}
+/* phần tử bên dưới điểm (bỏ qua lớp vẽ) */
+function under(x,y){const cv=INK.cv;if(!cv)return document.elementFromPoint(x,y);const o=cv.style.pointerEvents;cv.style.pointerEvents='none';const t=document.elementFromPoint(x,y);cv.style.pointerEvents=o;return t}
+const SVGNS='http://www.w3.org/2000/svg';
+const canScroll=e=>{const cs=getComputedStyle(e);return /(auto|scroll|overlay)/.test(cs.overflowY+' '+cs.overflowX)&&(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)};
+/* chọn phần tử để "neo" nét: khối đủ lớn gần nhất (thẻ câu hỏi, đoạn văn, khung bài…) */
+function pickA(x,y){let e=under(x,y);
+  while(e&&e!==document.body&&e!==document.documentElement){
+    const svgIn=e.namespaceURI===SVGNS&&e.tagName.toLowerCase()!=='svg';
+    if(!svgIn&&!/^(BUTTON|A|LABEL|INPUT|TEXTAREA|SELECT|OPTION|SPAN|B|I|EM|STRONG|U|SMALL|IMG|BR|SUP|SUB|MARK|CODE)$/.test(e.tagName)){const r=e.getBoundingClientRect();if(r.height>=60&&r.width>=160)return e}
+    e=e.parentElement}
+  return document.documentElement}
+function aPath(e){if(!e||e===document.body||e===document.documentElement)return 'D';const p=[];
+  while(e&&e!==document.body){if(e.id&&!/[\s>]/.test(e.id)&&document.getElementById(e.id)===e){p.unshift('#'+e.id);break}
+    const par=e.parentElement;if(!par)return 'D';p.unshift([].indexOf.call(par.children,e));e=par}
+  return p.join('>')}
+function aGet(k){if(k==='D')return document.documentElement;let e=INK.cache.get(k);if(e&&e.isConnected)return e;
+  e=document.body;for(const part of k.split('>')){if(!e)break;e=part[0]==='#'?document.getElementById(part.slice(1)):e.children[+part]}
+  if(e)INK.cache.set(k,e);return e||null}
+/* vị trí gốc (góc trên trái) của phần tử neo trên màn hình + khung cắt nếu nằm trong khung cuộn riêng */
+function aBase(k){if(k==='W')return INK.white?{x:0,y:0,clip:null}:null;if(INK.white)return null;
+  const e=aGet(k);if(!e)return null;
+  if(k==='D'){const r=e.getBoundingClientRect();return{x:r.left,y:r.top,clip:null}}
+  if(!e.getClientRects().length)return null;
+  const r=e.getBoundingClientRect();let x=r.left,y=r.top,clip=null;
+  if(canScroll(e)){x+=e.clientLeft-e.scrollLeft;y+=e.clientTop-e.scrollTop;clip=[r.left,r.top,r.right,r.bottom]}
+  else{let p=e.parentElement;while(p&&p!==document.body&&p!==document.documentElement){if(canScroll(p)){const q=p.getBoundingClientRect();clip=[q.left,q.top,q.right,q.bottom];break}p=p.parentElement}}
+  return{x,y,clip}}
+function sDraw(cx,s,b){const p=s.p,n=p.length;if(!n)return;cx.save();
+  if(b.clip){cx.beginPath();cx.rect(b.clip[0],b.clip[1],b.clip[2]-b.clip[0],b.clip[3]-b.clip[1]);cx.clip()}
+  cx.globalAlpha=s.t==='hl'?.35:1;cx.strokeStyle=cx.fillStyle=s.c;cx.lineWidth=s.w;cx.lineCap='round';cx.lineJoin='round';
+  if(n<=2){cx.beginPath();cx.arc(p[0]+b.x,p[1]+b.y,s.w/2,0,7);cx.fill()}
+  else{cx.beginPath();cx.moveTo(p[0]+b.x,p[1]+b.y);for(let i=2;i<n;i+=2)cx.lineTo(p[i]+b.x,p[i+1]+b.y);cx.stroke()}
+  cx.restore()}
+function inkDraw(){INK.raf=0;const cv=INK.cv,cx=INK.cx;if(!cv)return;
+  const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);
+  if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+  cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,W,H);if(INK.hide)return;
+  const L=new Map();for(const s of INK.strokes){let b=L.get(s.a);if(b===undefined){b=aBase(s.a);L.set(s.a,b)}if(b)sDraw(cx,s,b)}}
+const segD=(px,py,ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-ax-t*dx,py-ay-t*dy)};
+function erase(x,y){const R=INK.size*2+8,L=new Map();let did=false;
+  INK.strokes=INK.strokes.filter(s=>{let b=L.get(s.a);if(b===undefined){b=aBase(s.a);L.set(s.a,b)}if(!b)return true;const p=s.p,rr=R+s.w/2;
+    for(let i=0;i<p.length;i+=2){const ax=p[i]+b.x,ay=p[i+1]+b.y,j=i+2<p.length?i+2:i;if(segD(x,y,ax,ay,p[j]+b.x,p[j+1]+b.y)<=rr){did=true;return false}}return true});
+  if(did)req();return did}
+/* khung cuộn phù hợp dưới điểm (có hướng cuộn thì chọn khung còn cuộn được theo hướng đó) */
+function scroller(t,dy){let e=t;while(e&&e!==document.body&&e!==document.documentElement){if(canScroll(e)){if(dy==null||dy===0||(dy>0?e.scrollTop+e.clientHeight<e.scrollHeight-1:e.scrollTop>0))return e}e=e.parentElement}return null}
+const scrollBy2=(s,dx,dy)=>{if(s)s.scrollBy(dx,dy);else window.scrollBy(dx,dy)};
+/* chạm nhanh khi đang vẽ = bấm vào bài bên dưới */
+function passClick(x,y,e){const t=under(x,y);if(!t||t===document.documentElement)return;
+  const o={bubbles:true,cancelable:true,composed:true,view:window,clientX:x,clientY:y,screenX:e.screenX,screenY:e.screenY,button:0,detail:1};
+  const P2=Object.assign({pointerId:9999,pointerType:'mouse',isPrimary:true},o);
+  try{t.dispatchEvent(new PointerEvent('pointerdown',Object.assign({},P2,{buttons:1})))}catch(x){}
+  t.dispatchEvent(new MouseEvent('mousedown',Object.assign({},o,{buttons:1})));
+  const f=t.closest&&t.closest('input,textarea,select,[contenteditable=""],[contenteditable="true"]');
+  if(f){try{f.focus()}catch(x){}if(f.tagName==='SELECT'&&f.showPicker)try{f.showPicker()}catch(x){}}
+  try{t.dispatchEvent(new PointerEvent('pointerup',P2))}catch(x){}
+  t.dispatchEvent(new MouseEvent('mouseup',o));t.dispatchEvent(new MouseEvent('click',o))}
+function inkLayer(){if(INK.cv)return;
+  const cv=document.createElement('canvas');cv.className='pu pu-ink';document.body.appendChild(cv);INK.cv=cv;INK.cx=cv.getContext('2d');
+  let G=null,penSeen=false;const tp=new Map();
+  const cen=()=>{const a=[...tp.values()];return[a.reduce((s,p)=>s+p[0],0)/a.length,a.reduce((s,p)=>s+p[1],0)/a.length]};
+  const panStart=()=>{const c=cen();G={kind:'pan',c,t:under(c[0],c[1])}};
+  const dropLive=()=>{if(G&&G.kind!=='pan'&&INK.hist.length){INK.strokes=INK.hist.pop();req()}G=null};
+  cv.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='pen')penSeen=true;
+    if(e.pointerType==='touch'){tp.set(e.pointerId,[e.clientX,e.clientY]);
+      if(!INK.white&&(penSeen||tp.size>=2)){if(G&&G.kind!=='pan'&&G.type==='touch')dropLive();if(!G||G.kind==='pan')panStart();return}
+      if((e.width||0)>40||(e.height||0)>40)return}
+    if(G){if(G.kind!=='pan'&&e.pointerType==='pen'&&G.type==='touch')dropLive();else return}
+    e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}
+    const x=e.clientX,y=e.clientY;G={kind:INK.tool==='er'?'er':'draw',id:e.pointerId,type:e.pointerType,x0:x,y0:y,t0:Date.now(),moved:0,did:false};
+    INK.hist.push(INK.strokes.slice());if(INK.hist.length>60)INK.hist.shift();
+    if(G.kind==='draw'){let k='W',b={x:0,y:0};if(!INK.white){const a=pickA(x,y);k=aPath(a);if(k!=='D')INK.cache.set(k,a);b=aBase(k)||b}
+      G.b=b;G.s={a:k,t:INK.tool,c:INK.col,w:INK.tool==='hl'?INK.size*3:INK.size,p:[r1(x-b.x),r1(y-b.y)]};INK.strokes.push(G.s);req()}
+    else G.did=erase(x,y)});
+  cv.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch'&&tp.has(e.pointerId)){tp.set(e.pointerId,[e.clientX,e.clientY]);
+      if(G&&G.kind==='pan'){const c=cen(),dx=c[0]-G.c[0],dy=c[1]-G.c[1];G.c=c;scrollBy2(scroller(G.t,-dy),-dx,-dy);return}}
+    if(!G||G.id!==e.pointerId)return;const x=e.clientX,y=e.clientY;G.moved=Math.max(G.moved,Math.hypot(x-G.x0,y-G.y0));
+    let list=e.getCoalescedEvents?e.getCoalescedEvents():null;if(!list||!list.length)list=[e];
+    if(G.kind==='draw'){const p=G.s.p;for(const c of list){const px=r1(c.clientX-G.b.x),py=r1(c.clientY-G.b.y);if(Math.abs(px-p[p.length-2])+Math.abs(py-p[p.length-1])>=1.5)p.push(px,py)}req()}
+    else for(const c of list)if(erase(c.clientX,c.clientY))G.did=true});
+  const end=e=>{
+    if(e.pointerType==='touch'&&tp.has(e.pointerId)){tp.delete(e.pointerId);if(G&&G.kind==='pan'){if(!tp.size)G=null;else panStart();return}}
+    if(!G||G.id!==e.pointerId)return;const g=G;G=null;
+    const tap=e.type==='pointerup'&&g.moved<6&&Date.now()-g.t0<350&&!INK.white;
+    if(tap&&!(g.kind==='er'&&g.did)){if(INK.hist.length)INK.strokes=INK.hist.pop();req();passClick(g.x0,g.y0,e);return}
+    if(g.kind==='er'&&!g.did){INK.hist.pop();return}
+    inkSave();req()};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();const k=e.deltaMode===1?40:e.deltaMode===2?innerHeight:1,dx=e.deltaX*k,dy=e.deltaY*k;
+    scrollBy2(scroller(under(e.clientX,e.clientY),dy),dx,dy)},{passive:false});
+  cv.addEventListener('contextmenu',e=>e.preventDefault());
+  addEventListener('scroll',req,{capture:true,passive:true});addEventListener('resize',req);
+  if(window.visualViewport){visualViewport.addEventListener('resize',req);visualViewport.addEventListener('scroll',req)}
+  document.addEventListener('transitionend',req,true);document.addEventListener('animationend',req,true);document.addEventListener('toggle',req,true);
+  new MutationObserver(req).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden','open']});
+  setInterval(()=>{if(INK.strokes.length)req()},500);
 }
+function inkMode(){const cv=INK.cv;if(!cv)return;const dr=INK.white||(INK.open&&INK.draw);cv.classList.toggle('draw',dr);cv.classList.toggle('white',INK.white);
+  const w=INK.w;if(!w)return;const m=w.querySelector('[data-x="mode"]');m.classList.toggle('int',!dr);m.textContent=dr?'✏️ Đang vẽ':'👆 Bấm bài';m.title=dr?'Bấm để tắt bút, thao tác bài như bình thường (nét vẫn giữ)':'Bấm để vẽ tiếp';
+  w.querySelector('[data-x="white"]').textContent=INK.white?'⬜ Bỏ bảng trắng':'⬜ Bảng trắng';const hd=w.querySelector('[data-x="hide"]');hd.textContent=INK.hide?'🙈 Hiện nét':'👁 Ẩn';hd.title=INK.hide?'Hiện lại nét vẽ':'Ẩn tạm nét vẽ';req()}
+function inkClose(){INK.open=false;INK.white=false;if(INK.ta){LS.set(NOTE_K,{notes:INK.ta.value});INK.ta.remove();INK.ta=null}if(INK.w){INK.w.parentNode.remove();INK.w=null}inkMode()}
+/* bảng ghi chú giảng bài */
+function board(){closePanel();inkLayer();if(INK.open){inkClose();return}
+  INK.open=true;INK.draw=true;INK.hide=false;
+  const B=(INK.tool),S=INK.size;
+  const w=el(`<div class="pu-board${LS.get('pu-bbar-top',false)?' top':''}"><div class="pu-bbar">
+  <button data-x="mode" class="mode"></button><i></i>
+  ${['#e63946','#1f6fd0','#1f9a5a','#111','#ffd23f'].map(c=>`<button class="sw${c===INK.col?' on':''}" data-c="${c}" style="background:${c}" title="Màu"></button>`).join('')}<i></i>
+  <button data-t="pen"${B==='pen'?' class="on"':''}>✏️ Bút</button><button data-t="hl"${B==='hl'?' class="on"':''} title="Bút dạ quang tô chữ">🖍️ Tô</button><button data-t="er"${B==='er'?' class="on"':''}>🧽 Tẩy</button><i></i>
+  <button data-s="3"${S===3?' class="on"':''} title="Nét nhỏ">•</button><button data-s="6"${S===6?' class="on"':''} title="Nét vừa">●</button><button data-s="12"${S===12?' class="on"':''} title="Nét to">⬤</button><i></i>
+  <button data-x="undo" title="Hoàn tác">↶</button><button data-x="clear" title="Xoá hết nét vẽ (Hoàn tác được)">🗑 Xoá hết</button><button data-x="hide"></button><button data-x="white" title="Bảng trắng che bài để giảng riêng"></button><button data-x="notes" title="Ô gõ ghi chú chữ">📝 Chữ</button>
+  <button data-x="flip" title="Chuyển thanh công cụ lên trên / xuống dưới">⇅</button><button data-x="close" class="cl" title="Cất thanh công cụ, nét vẫn giữ trên bài">✕ Cất bút</button></div></div>`).firstElementChild;
+  INK.w=w;const saved=LS.get(NOTE_K,{});
+  const ta=document.createElement('textarea');ta.className='pu pu-notes';ta.placeholder='Gõ ghi chú giảng bài ở đây…';ta.value=saved.notes||'';ta.style.display=ta.value?'block':'none';w.parentNode.appendChild(ta);INK.ta=ta;ta.oninput=inkSave;
+  const on=(sel,b)=>w.querySelectorAll(sel).forEach(z=>z.classList.toggle('on',z===b));
+  w.querySelector('.pu-bbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.c){INK.col=b.dataset.c;on('[data-c]',b);if(INK.tool==='er'){INK.tool='pen';on('[data-t]',w.querySelector('[data-t="pen"]'))}INK.draw=true;INK.hide=false}
+    else if(b.dataset.t){INK.tool=b.dataset.t;on('[data-t]',b);INK.draw=true;INK.hide=false}
+    else if(b.dataset.s){INK.size=+b.dataset.s;on('[data-s]',b);INK.draw=true}
+    else{const k=b.dataset.x;
+      if(k==='mode'){if(INK.white)INK.white=false;else INK.draw=!INK.draw}
+      else if(k==='undo'){if(INK.hist.length){INK.strokes=INK.hist.pop();inkSave()}}
+      else if(k==='clear'){if(INK.strokes.length){INK.hist.push(INK.strokes.slice());INK.strokes=[];inkSave();toast('Đã xoá hết nét vẽ · lỡ tay thì bấm ↶ Hoàn tác')}}
+      else if(k==='hide')INK.hide=!INK.hide;
+      else if(k==='white'){INK.white=!INK.white;INK.hide=false}
+      else if(k==='notes'){ta.style.display=ta.style.display==='none'?'block':'none';if(ta.style.display==='block')ta.focus()}
+      else if(k==='flip'){const t=!w.classList.contains('top');w.classList.toggle('top',t);LS.set('pu-bbar-top',t)}
+      else if(k==='close'){inkSave();inkClose();return}}
+    inkMode()};
+  inkMode();
+  if(!LS.get('pu-ink-tip',false)){LS.set('pu-ink-tip',true);toast('Vẽ thẳng lên bài · lăn chuột / kéo 2 ngón để cuộn · bấm nhanh 1 cái = chọn đáp án')}
+}
+/* thoát bài → hỏi xoá ghi chú */
+function leaveAsk(go){if(!inkHas()){go();return}
+  const n=INK.strokes.length,t=!!String(noteText()).trim();
+  const o=el(`<div class="pu-ov"><div class="pu-card"><p class="pu-x">Trước khi thoát bài</p><h2>Xoá ghi chú trên bài này không?</h2>
+   <p>Bài đang có ${n?n+' nét vẽ':''}${n&&t?' và ':''}${t?'ghi chú chữ':''}. Giữ lại thì lần sau mở bài vẫn còn.</p>
+   <div class="pu-row"><button class="pu-btn red" data-y="del">🗑 Xoá ghi chú & thoát</button><button class="pu-btn main" data-y="keep">Giữ ghi chú & thoát</button><button class="pu-btn" data-y="stay">Ở lại bài</button></div></div></div>`);
+  o.onclick=e=>{const y=e.target.closest('[data-y]');if(!y)return;const k=y.dataset.y;o.remove();if(k==='stay')return;if(k==='del')inkWipe();else inkSave();go()}}
+P.leave=leaveAsk;
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||(a.target&&a.target!=='_self')||a.hasAttribute('download'))return;
+  let u;try{u=new URL(a.href,location.href)}catch(x){return}if(u.origin!==location.origin||u.pathname===location.pathname||!TOOLS.includes('board')||!inkHas())return;
+  e.preventDefault();e.stopPropagation();leaveAsk(()=>{location.href=u.href})},true);
+/* bài có bảng vẽ riêng che kín màn hình → mở bảng trong suốt này thay */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#bNote');if(!b||!document.querySelector('#nb canvas')||!TOOLS.includes('board'))return;e.preventDefault();e.stopPropagation();board()},true);
+/* mở lại bài còn ghi chú cũ → hỏi giữ hay xoá */
+function inkBoot(){if(!TOOLS.includes('board'))return;inkLoad();const t=!!String(noteText()).trim();if(!INK.strokes.length&&!t)return;inkLayer();req();
+  const n=INK.strokes.length,p=openPanel(`<h3>📝 Ghi chú lần trước</h3><p>Bài này còn ${n?n+' nét vẽ':''}${n&&t?' và ':''}${t?'ghi chú chữ':''} từ lần trước.</p><div class="pu-row"><button class="pu-btn main" data-k="keep">Giữ lại</button><button class="pu-btn red" data-k="del">🗑 Xoá hết</button></div>`);
+  p.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;if(b.dataset.k==='del'){inkWipe();INK.hist=[];toast('Đã xoá ghi chú cũ')}closePanel()}}
 
 /* nộp bài */
 async function submit(){let sc=null;try{sc=window.PU_GETSCORE?window.PU_GETSCORE():null}catch(e){}
@@ -440,9 +576,10 @@ function retone(){
   const doRules=rs=>{for(const r of rs){if(r.style)doStyle(r.style);if(r.cssRules)doRules(r.cssRules)}};
   const done=new WeakSet();
   const sheets=()=>{for(const sh of document.styleSheets){if(done.has(sh))continue;try{doRules(sh.cssRules);done.add(sh)}catch(e){done.add(sh)}}};
-  const inl=root=>{(root.querySelectorAll?root.querySelectorAll('[style]'):[]).forEach(e=>doStyle(e.style));if(root.style)doStyle(root.style)};
+  const skip=e=>e.closest&&e.closest('.pu-bbar');/* ô màu bút ghi chú giữ đúng màu */
+  const inl=root=>{(root.querySelectorAll?root.querySelectorAll('[style]'):[]).forEach(e=>{if(!skip(e))doStyle(e.style)});if(root.style&&!skip(root))doStyle(root.style)};
   sheets();inl(document.documentElement);
-  let busy=false;new MutationObserver(ms=>{if(busy)return;busy=true;try{sheets();for(const m of ms){if(m.type==='attributes'){if(m.target.style)doStyle(m.target.style)}else m.addedNodes.forEach(n=>{if(n.nodeType===1)inl(n)})}}finally{busy=false}})
+  let busy=false;new MutationObserver(ms=>{if(busy)return;busy=true;try{sheets();for(const m of ms){if(m.type==='attributes'){if(m.target.style&&!skip(m.target))doStyle(m.target.style)}else m.addedNodes.forEach(n=>{if(n.nodeType===1)inl(n)})}}finally{busy=false}})
     .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['style']});
 }
 
@@ -496,8 +633,8 @@ new MutationObserver(ms=>{if(Date.now()-lastTap>900)return;for(const m of ms){co
   .observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
 
 /* ---------- NÚT ĐÓNG BẢNG GHI CHÚ luôn nằm trong màn hình (kể cả khi zoom trên iPad) ----------
-   Hiện khi bảng ghi chú của pu-kit (.pu-board) hoặc bảng riêng của bài (#nb) đang mở. Phím Esc cũng đóng. */
-const BOARDS=[['.pu-board','[data-x="close"]'],['#nb','[data-nact="close"]'],['#noteBoard','[data-act="close"],.close']];
+   Hiện khi bảng riêng của bài (#nb) đang mở (bảng trong suốt của pu-kit không che bài nên không cần). Phím Esc cũng đóng. */
+const BOARDS=[['#nb','[data-nact="close"]'],['#noteBoard','[data-act="close"],.close']];
 function openBoardClose(){for(const [w,c] of BOARDS){const el=document.querySelector(w);if(!el||!el.getClientRects().length)continue;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)continue;const btn=el.querySelector(c);if(btn)return btn}return null}
 const FOLLOW=[['.pu-board .pu-bbar','top'],['#nb .nbt','top'],['.pu-dock','bl'],['.pu-panel','bl2']];
 function follow(){const vv=window.visualViewport;const s=vv?vv.scale:1,z=s>1.03;
@@ -527,7 +664,7 @@ async function boot(){
   try{nameSwap()}catch(e){}
   try{document.dispatchEvent(new CustomEvent('pu:ready',{detail:{mode:P.mode,name:P.name,roster:P.roster.slice()}}))}catch(e){}
   for(const s of LOAD)await loadScript(new URL(s,location.href).href);
-  dock();freshFiles();try{boardFab()}catch(e){}
+  dock();freshFiles();try{boardFab()}catch(e){}try{inkBoot()}catch(e){}
   await loadMusic();if(window.PUM){PUM.onChange(muSync);muSync();PUM.start()}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();

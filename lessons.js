@@ -477,6 +477,17 @@ window.PU_LESSONS=[
 "path": "bai/cXS9cr5SNmFZJWymp687Bz/index.html"
 },
 {
+"id": "HFwYjTcToynpJg1xTH3UYy",
+"g": 7,
+"mon": "Science",
+"loai": "Bài giảng",
+"ten": "Forces 1 + 2 · Speed, Resistance & Newton’s Laws",
+"mota": "Tốc độ, vận tốc, gia tốc, đồ thị, ma sát & lực cản · 3 định luật Newton, F = ma · 3D + lab chuyển động · Final test",
+"an": false,
+"tt": 26.6,
+"path": "bai/HFwYjTcToynpJg1xTH3UYy/index.html"
+},
+{
 "id": "1uSvUKkXEoh5NJBvyYagHE",
 "g": 8,
 "mon": "English",
@@ -978,5 +989,214 @@ window.PU_LESSONS=[
 "u": "https://msuyenclassroom.com/bai/JX4A8igSwtzJgYhw9pFVHf/De-cuong-HK1-Tieng-Anh-9_DE.pdf"
 }
 ]
+},
+{
+"id": "grs-u00",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters · Hello!",
+"mota": "Get Ready for Starters – Chào bạn! Bảng chữ cái, số đếm, màu sắc: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.4,
+"path": "bai/starters-gr/u00/index.html"
+},
+{
+"id": "grs-u01",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters Unit 1 · I love animals!",
+"mota": "Get Ready for Starters – Em yêu động vật: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.41,
+"path": "bai/starters-gr/u01/index.html"
+},
+{
+"id": "grs-u02",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters Unit 2 · At home",
+"mota": "Get Ready for Starters – Ở nhà: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.42,
+"path": "bai/starters-gr/u02/index.html"
+},
+{
+"id": "grs-u03",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters Unit 3 · Family and friends",
+"mota": "Get Ready for Starters – Gia đình và bạn bè: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.43,
+"path": "bai/starters-gr/u03/index.html"
+},
+{
+"id": "grs-u04",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters Unit 4 · Food!",
+"mota": "Get Ready for Starters – Đồ ăn: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.44,
+"path": "bai/starters-gr/u04/index.html"
+},
+{
+"id": "grs-u05",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters Unit 5 · I like clothes",
+"mota": "Get Ready for Starters – Quần áo: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.45,
+"path": "bai/starters-gr/u05/index.html"
+},
+{
+"id": "grs-u06",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters Unit 6 · Look at us!",
+"mota": "Get Ready for Starters – Cơ thể và đồ chơi: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.46,
+"path": "bai/starters-gr/u06/index.html"
+},
+{
+"id": "grs-u07",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters Unit 7 · We love school!",
+"mota": "Get Ready for Starters – Trường học: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.47,
+"path": "bai/starters-gr/u07/index.html"
+},
+{
+"id": "grs-u08",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters Unit 8 · In the playground",
+"mota": "Get Ready for Starters – Ở sân chơi: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.48,
+"path": "bai/starters-gr/u08/index.html"
+},
+{
+"id": "grs-u09",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters Unit 9 · My hobbies",
+"mota": "Get Ready for Starters – Sở thích: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.49,
+"path": "bai/starters-gr/u09/index.html"
+},
+{
+"id": "grs-u10",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters Unit 10 · Your day",
+"mota": "Get Ready for Starters – Một ngày của em: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.5,
+"path": "bai/starters-gr/u10/index.html"
+},
+{
+"id": "grs-u11",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters Unit 11 · In the street",
+"mota": "Get Ready for Starters – Trên đường phố: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.51,
+"path": "bai/starters-gr/u11/index.html"
+},
+{
+"id": "grs-u12",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters Unit 12 · Seeing your grandparents",
+"mota": "Get Ready for Starters – Thăm ông bà: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.52,
+"path": "bai/starters-gr/u12/index.html"
+},
+{
+"id": "grs-u13",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters Unit 13 · Going to the zoo",
+"mota": "Get Ready for Starters – Đi sở thú: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.53,
+"path": "bai/starters-gr/u13/index.html"
+},
+{
+"id": "grs-u14",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters Unit 14 · Happy birthday!",
+"mota": "Get Ready for Starters – Chúc mừng sinh nhật!: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.54,
+"path": "bai/starters-gr/u14/index.html"
+},
+{
+"id": "grs-u15",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters Unit 15 · At the beach",
+"mota": "Get Ready for Starters – Ở bãi biển: thẻ từ + đọc theo AI chấm, 8 game (đục lỗ, sắp chữ, lật thẻ, bóng bay, đập chuột chũi, bắn máy bay, đua xe, kho báu) có level + đồng hồ, grammar dạng game, sửa lỗi chép lại",
+"an": false,
+"tt": 0.55,
+"path": "bai/starters-gr/u15/index.html"
+},
+{
+"id": "grs-r01",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters · Revision 1",
+"mota": "Get Ready for Starters – Ôn tập Hello! – Unit 5: từ vựng ôn + đọc theo AI chấm, 8 game có level + đồng hồ, 4 phần grammar ôn tập dạng game (theo trang Revision của sách), sửa lỗi chép lại",
+"an": false,
+"tt": 0.455,
+"path": "bai/starters-gr/r01/index.html"
+},
+{
+"id": "grs-r02",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters · Revision 2",
+"mota": "Get Ready for Starters – Ôn tập Unit 6 – Unit 10: từ vựng ôn + đọc theo AI chấm, 8 game có level + đồng hồ, 4 phần grammar ôn tập dạng game (theo trang Revision của sách), sửa lỗi chép lại",
+"an": false,
+"tt": 0.505,
+"path": "bai/starters-gr/r02/index.html"
+},
+{
+"id": "grs-r03",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Starters · Revision 3",
+"mota": "Get Ready for Starters – Ôn tập Unit 11 – Unit 15: từ vựng ôn + đọc theo AI chấm, 8 game có level + đồng hồ, 4 phần grammar ôn tập dạng game (theo trang Revision của sách), sửa lỗi chép lại",
+"an": false,
+"tt": 0.555,
+"path": "bai/starters-gr/r03/index.html"
 }
 ];
