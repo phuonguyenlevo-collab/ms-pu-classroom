@@ -134,6 +134,7 @@ window.PU_LESSONS=[
 "tt": 1.35,
 "path": "bai/movers-sm/u05/index.html"
 },
+{"id":"sm3-u06","g":1,"mon":"English","loai":"Trò chơi","ten":"Super Minds 3 · Unit 6 · Gadgets","mota":"Sách Super Minds 3 (2nd ed.) – Unit 6 Gadgets (SB + WB tr.70–81): 32 từ vựng đồ công nghệ & tính từ + 8 game có level & đồng hồ, grammar (so sánh hơn, so sánh nhất, mua sắm trong cửa hàng), nghe audio gốc của sách kiểu đề Movers (có tạm dừng), truyện The cave, đọc chia đôi màn hình, nói & viết AI chấm, key chi tiết","an":false,"tt":1.36,"path":"bai/movers-sm/u06/index.html"},
 {
 "id": "ErS1ZU2zAxdemEtmuzp4DU",
 "g": 0,
