@@ -655,10 +655,28 @@ function boardFab(){
   addEventListener('keydown',e=>{if(e.key==='Escape'){const c=document.querySelector('.pu-board [data-x="close"]');if(c){c.click();setTimeout(sync,50)}}});
   new MutationObserver(()=>sync()).observe(document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['class','style']});
   setInterval(sync,600);sync()}
+/* Khoá mật khẩu mục Starters/Movers/Flyers (g 0,1,2): dùng mật khẩu giáo viên (Code.gs action=check). Mở 1 lần → nhớ trên máy (pu-yle-ok). */
+const YLE_G=[0,1,2];
+function yleLock(){return new Promise(done=>{
+  const m=lessonMeta();if(!YLE_G.includes(+m.g)||m.g===''||m.g==null)return done();
+  if(LS.get('pu-yle-ok',false)||LS.get('pu-pin',''))return done();
+  const nm={0:'Starters',1:'Movers',2:'Flyers'}[+m.g];
+  const box=el(`<div class="pu-ov"><div class="pu-card" style="text-align:center"><div style="font-size:54px;line-height:1">🔒</div><p class="pu-x">Mục ${nm}</p><h2>${esc(m.ten||document.title)}</h2>
+   <p>Bài này cần mật khẩu của cô mới mở được.</p><input class="pu-in" id="puYP" type="password" inputmode="numeric" autocomplete="off" placeholder="Mật khẩu" style="text-align:center">
+   <div class="pu-row" style="justify-content:center"><button class="pu-btn main" id="puYGo">Mở bài →</button><a class="pu-btn" href="${ROOT}">← Trang chủ</a></div><p id="puYM" style="min-height:22px;font-weight:800;color:#8f0500"></p></div></div>`);
+  document.body.appendChild(box);const inp=box.querySelector('#puYP'),msg=box.querySelector('#puYM');setTimeout(()=>inp.focus(),50);
+  const go=async()=>{const v=inp.value.trim();if(!v){msg.textContent='Nhập mật khẩu nha!';return}msg.textContent='Đang kiểm tra…';
+    const url=(window.PU_CONFIG||{}).scriptUrl;let ok=false;
+    if(!url)ok=true;else{try{const r=await fetch(url+'?action=check&pin='+encodeURIComponent(v));const j=await r.json();ok=!!j.ok}catch(e){msg.textContent='Không kiểm tra được (mạng yếu?). Thử lại nha.';return}}
+    if(!ok){msg.textContent='Sai mật khẩu rồi.';try{SFX.no&&SFX.no()}catch(e){}inp.select();return}
+    LS.set('pu-yle-ok',true);box.remove();done()};
+  box.querySelector('#puYGo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
+})}
 async function boot(){
   if(!window.PU_CONFIG)await loadScript(ROOT+'config.js');
   if(!window.PU_LESSONS)await loadScript(ROOT+'lessons.js');
   mount();noelDeco();if(toneOn())try{retone()}catch(e){}
+  await yleLock();
   await gate();
   post(row('Vào bài'));
   try{nameSwap()}catch(e){}
