@@ -62,7 +62,11 @@ function exBody(sec,ex,ei,S){const P=`${sec}|${ei}`;
   <div class="cpic">${pic(ex.img)}${ex.spots.map(s=>{const v=f[s.id];const kk=S.show&&ex.key.find(x=>x.id===s.id);return `<button class="spot ${v?'has':''}" data-exspot="${P}|${s.id}" title="${esc(s.l)}" style="left:${s.x}%;top:${s.y}%;width:${s.r*2}%;--bg:${v&&v.c?(CH[v.c]||'#999'):'transparent'}">${v&&v.w?`<b class="wtxt">${esc(v.w)}</b>`:''}${kk?`<i class="kans">${esc(kk.c||kk.w)}</i>`:''}</button>`}).join('')}</div>
   <div class="row"><button class="btn red" data-exchk="${P}">✔ Kiểm tra</button><span class="hint">Chọn màu ở trên → bấm vào đồ vật. Muốn viết chữ: gõ chữ vào ô, chọn ✏️ rồi bấm vào chỗ cần viết.</span></div>${S.v.chk?`<div class="cres">${ex.key.filter(x=>!x.ex).map(x=>`<span class="pill ${S.v.res&&S.v.res[x.id]?'okp':'nop'}">${S.v.res&&S.v.res[x.id]?'✔':'✘'} ${esc((ex.spots.find(s=>s.id===x.id)||{}).l||x.id)}</span>`).join(' ')}</div>`:''}`}
  return ''}
-function exRe(){const v=$('#view');const y=scrollY;render();scrollTo(0,y)}
+/* giữ nguyên radio (audio sách) khi vẽ lại: chọn đáp án không làm ngừng / chạy lại từ đầu */
+let KEEPAP=null;
+function exRe(){const y=scrollY;const keep={};$$('.ap').forEach(el=>{const a=el.querySelector('audio');if(a)keep[el.id]=a});KEEPAP=keep;try{render()}finally{KEEPAP=null}
+ Object.keys(keep).forEach(id=>{const el=document.getElementById(id);if(!el)return;const na=el.querySelector('audio'),oa=keep[id];if(na&&na!==oa){na.replaceWith(oa);const sp=el.querySelector('.apsp');if(sp)sp.value=String(oa.playbackRate);el.classList.toggle('on',!oa.paused)}});
+ apWire();$$('.ap').forEach(el=>{const a=el.querySelector('audio'),b=el.querySelector('.apb');if(a&&b&&a.currentTime>0)b.textContent=a.paused?'▶ Nghe tiếp':'⏸ Tạm dừng';a&&a.ontimeupdate&&a.ontimeupdate()});scrollTo(0,y)}
 function exClick(b,d){
  if(d.apl){const el=$('#ap_'+d.apl);const a=el&&el.querySelector('audio');if(!a)return true;stopVoice();if(a.paused){apStopAll(a);a.play().catch(()=>toast('Chưa phát được audio 😢'))}else a.pause();return true}
  if(d.apr){const a=$('#ap_'+d.apr+' audio');if(a)a.currentTime=Math.max(0,a.currentTime-5);return true}
