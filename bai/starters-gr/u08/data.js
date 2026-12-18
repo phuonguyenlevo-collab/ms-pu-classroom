@@ -4,7 +4,7 @@ W:[
 ['football','/ˈfʊtbɔːl/','n','bóng đá','26bd'],['basketball','/ˈbɑːskɪtbɔːl/','n','bóng rổ','1f3c0'],['tennis','/ˈtenɪs/','n','quần vợt','1f3be'],['badminton','/ˈbædmɪntən/','n','cầu lông','1f3f8'],
 ['baseball','/ˈbeɪsbɔːl/','n','bóng chày','26be'],['hockey','/ˈhɒki/','n','khúc côn cầu','1f3d1'],['table tennis','/ˈteɪbl tenɪs/','n','bóng bàn','1f3d3'],['bike','/baɪk/','n','xe đạp','1f6b2'],
 ['ball','/bɔːl/','n','quả bóng','1f3d0'],['run','/rʌn/','v','chạy','1f3c3'],['ride','/raɪd/','v','đạp (xe), cưỡi','1f6b4'],['walk','/wɔːk/','v','đi bộ','1f6b6'],
-['kick','/kɪk/','v','đá','1f94b'],['playground','/ˈpleɪɡraʊnd/','n','sân chơi','1f6dd']
+['kick','/kɪk/','v','đá','1f9b5+26bd'],['playground','/ˈpleɪɡraʊnd/','n','sân chơi','1f6dd']
 ],
 G:[
 {id:'g1',tab:'can / can’t',t:'Can you play tennis? · Yes, I can / No, I can’t',rt:'can = có thể, biết',

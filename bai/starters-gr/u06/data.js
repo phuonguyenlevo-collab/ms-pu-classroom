@@ -3,7 +3,7 @@ window.UNIT={id:'u06',no:6,title:'Look at us!',vi:'Cơ thể và đồ chơi',pa
 W:[
 ['eye','/aɪ/','n','mắt','1f441'],['ear','/ɪə/','n','tai','1f442'],['nose','/nəʊz/','n','mũi','1f443'],['mouth','/maʊθ/','n','miệng','1f444'],
 ['face','/feɪs/','n','khuôn mặt','1f642'],['hand','/hænd/','n','bàn tay','270b'],['arm','/ɑːm/','n','cánh tay','1f4aa'],['leg','/leɡ/','n','chân (cẳng chân)','1f9b5'],
-['foot','/fʊt/','n','bàn chân','1f9b6'],['hair','/heə/','n','tóc','1f9b1'],['alien','/ˈeɪliən/','n','người ngoài hành tinh','1f47d'],['monster','/ˈmɒnstə/','n','quái vật','1f47e'],
+['foot','/fʊt/','n','bàn chân','1f9b6'],['hair','/heə/','n','tóc','1f471'],['alien','/ˈeɪliən/','n','người ngoài hành tinh','1f47d'],['monster','/ˈmɒnstə/','n','quái vật','1f47e'],
 ['doll','/dɒl/','n','búp bê','1fa86'],['spider','/ˈspaɪdə/','n','con nhện','1f577'],['snake','/sneɪk/','n','con rắn','1f40d'],['monkey','/ˈmʌŋki/','n','con khỉ','1f412']
 ],
 G:[
@@ -36,7 +36,7 @@ G:[
  {t:'mc',q:'___ play monsters!',pic:'1f47e',o:['Let’s','Lets','Let','Are'],a:0,s:'Let’s play monsters!',m:['chúng ta hãy','sai chính tả','để (thiếu ’s)','là']},
  {t:'mc',q:'What’s your ___ toy? It’s my robot.',pic:'1f916',o:['favourite','like','love','good'],a:0,s:'What’s your favourite toy? It’s my robot.',m:['yêu thích','thích','yêu','tốt']},
  {t:'mc',q:'Is she ___? Yes! That’s her!',pic:'1f60a',o:['smile','smiling','smiles','to smile'],a:1,s:'Is she smiling? Yes! That’s her!',m:['cười (gốc)','đang cười','cười (ngôi 3)','để cười']},
- {t:'mc',q:'That doll’s ___!',pic:'1f47e',o:['ugly','ugli','an ugly','uglies'],a:0,s:'That doll’s ugly!',m:['xấu xí','sai','một … xấu','sai']},
+ {t:'mc',q:'That doll’s ___!',pic:'1fa86',o:['ugly','ugli','an ugly','uglies'],a:0,s:'That doll’s ugly!',m:['xấu xí','sai','một … xấu','sai']},
  {t:'tf',q:'This is a monster.',pic:'1f47e',a:true},{t:'tf',q:'This is a snake.',pic:'1f577',a:false,fix:'This is a spider.'},
  {t:'order',s:'Can you see my favourite doll?',pic:'1fa86',vi:'Bạn có thấy con búp bê yêu thích của tớ không?'},{t:'order',s:'Let’s play dolls then!',pic:'1fa86',vi:'Vậy thì chơi búp bê đi!'}
  ]}

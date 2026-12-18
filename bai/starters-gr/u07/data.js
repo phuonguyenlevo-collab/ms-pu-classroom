@@ -15,7 +15,7 @@ G:[
  {t:'mc',q:'There are a ___ of rulers.',pic:'1f4cf*6',o:['lot','lots','many','some'],a:0,s:'There are a lot of rulers.',m:['a lot of = nhiều','lots of (không có a)','nhiều (không dùng of)','một vài']},
  {t:'mc',q:'There are ___ pens. (3 cái)',pic:'1f58a*3',o:['a','an','some','a lot'],a:2,s:'There are some pens.',m:['một','một','một vài','thiếu of']},
  {t:'sort',bins:['There is','There are'],items:[['___ a computer.',0,'1f4bb'],['___ some books.',1,'1f4d6*3'],['___ a teacher.',0,'1f9d1-200d-1f3eb'],['___ lots of bags.',1,'1f392*4'],['___ a mouse.',0,'1f5b1'],['___ two rulers.',1,'1f4cf*2']]},
- {t:'order',s:'There are some pencils.',pic:'270f*3',vi:'Có vài cái bút chì.'},{t:'order',s:'There are a lot of rubbers on this desk.',pic:'1f4da',vi:'Có rất nhiều cục tẩy trên bàn này.'}
+ {t:'order',s:'There are some pencils.',pic:'270f*3',vi:'Có vài cái bút chì.'},{t:'order',s:'There are a lot of rubbers on this desk.',pic:'rubber*3',vi:'Có rất nhiều cục tẩy trên bàn này.'}
  ]},
 {id:'g2',tab:'What’s she doing?',t:'What’s she doing? · She’s picking up a book',rt:'Đang làm gì? (am/is/are + V-ing)',
  rule:'{{What’s she doing?}} → {{She’s picking up a book.}}<br>{{Two girls are writing.}} {{The teacher is showing a picture.}} {{One child is pointing at a man.}}<br>Động từ: sit → <b>sitting</b>, stand → <b>standing</b>, write → <b>writing</b>, talk → <b>talking</b>',
@@ -41,4 +41,4 @@ G:[
  ]}
 ],
 R:[{w:'Mum',s:'Hi Jill. Are you OK?'},{w:'Jill',s:'Yes, Mum.'},{w:'Mum',s:'What are you doing?'},{w:'Jill',s:'I’m making dinner and Sam is learning his words for an English test.'},{w:'Mum',s:'Oh, good! And the baby?'},
-{w:'Jill',s:'She’s sleeping!'},{w:'Mum',s:'Well done! I’m coming home now, Jill!'},{img:'1f4cf',s:'Who’s holding a ruler? Bill.'},{img:'1f4da',s:'There are a lot of rubbers on this desk and there are some pencils.'}]};
+{w:'Jill',s:'She’s sleeping!'},{w:'Mum',s:'Well done! I’m coming home now, Jill!'},{img:'1f4cf',s:'Who’s holding a ruler? Bill.'},{img:'rubber',s:'There are a lot of rubbers on this desk and there are some pencils.'}]};

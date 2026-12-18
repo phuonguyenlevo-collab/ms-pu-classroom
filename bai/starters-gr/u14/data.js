@@ -2,7 +2,7 @@
 window.UNIT={id:'u14',no:14,title:'Happy birthday!',vi:'Chúc mừng sinh nhật!',page:'tr. 92–97',
 W:[
 ['camera','/ˈkæmərə/','n','máy ảnh','1f4f7'],['watch','/wɒtʃ/','n','đồng hồ đeo tay','231a'],['guitar','/ɡɪˈtɑː/','n','đàn ghi-ta','1f3b8'],['balloon','/bəˈluːn/','n','bóng bay','1f388'],
-['cake','/keɪk/','n','bánh sinh nhật','1f382'],['chocolate','/ˈtʃɒklət/','n','sô-cô-la','1f36b'],['milk','/mɪlk/','n','sữa','1f95b'],['lemonade','/ˌleməˈneɪd/','n','nước chanh','1f379'],
+['cake','/keɪk/','n','bánh sinh nhật','1f382'],['chocolate','/ˈtʃɒklət/','n','sô-cô-la','1f36b'],['milk','/mɪlk/','n','sữa','1f95b'],['lemonade','/ˌleməˈneɪd/','n','nước chanh','1f34b+1f964'],
 ['water','/ˈwɔːtə/','n','nước','1f4a7'],['orange juice','/ˈɒrɪndʒ dʒuːs/','n','nước cam','1f9c3'],['present','/ˈpreznt/','n','món quà','1f381'],['party','/ˈpɑːti/','n','bữa tiệc','1f389'],
 ['computer','/kəmˈpjuːtə/','n','máy tính','1f4bb'],['sweets','/swiːts/','n','kẹo','1f36c']
 ],
@@ -35,7 +35,7 @@ G:[
  {t:'mc',q:'She’s ___ a big birthday cake.',pic:'1f382',o:['making','doing','eating','having'],a:0,s:'She’s making a big birthday cake.',m:['đang làm (bánh)','đang làm (việc)','đang ăn','đang có']},
  {t:'mc',q:'It’s my birthday! I’m eight years ___ today!',pic:'1f382',o:['old','age','year','older'],a:0,s:'It’s my birthday! I’m eight years old today!',m:['tuổi','tuổi (danh từ)','năm','già hơn']},
  {t:'mc',q:'Thanks for a great ___!',pic:'1f389',o:['party','present','birthday','cake'],a:0,s:'Thanks for a great party!',m:['bữa tiệc','món quà','sinh nhật','bánh']},
- {t:'tf',q:'This is lemonade.',pic:'1f379',a:true},{t:'tf',q:'This is milk.',pic:'1f9c3',a:false,fix:'This is orange juice.'},{t:'tf',q:'These are balloons.',pic:'1f388*2',a:true},
+ {t:'tf',q:'This is lemonade.',pic:'1f34b+1f964',a:true},{t:'tf',q:'This is milk.',pic:'1f9c3',a:false,fix:'This is orange juice.'},{t:'tf',q:'These are balloons.',pic:'1f388*2',a:true},
  {t:'order',s:'There are balloons on the walls.',pic:'1f388',vi:'Có những quả bóng bay trên tường.'}
  ]}
 ],
