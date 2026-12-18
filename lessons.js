@@ -107,10 +107,32 @@ window.PU_LESSONS=[
 "mon": "English",
 "loai": "Trò chơi",
 "ten": "Super Minds 3 · Unit 3 · Daily tasks",
-"mota": "Giáo trình Movers theo sách Super Minds 3 (2nd ed.): xem giờ, trạng từ tần suất, thói quen hằng ngày · game, nghe audio gốc, đọc, nói & viết AI chấm.",
+"mota": "Sách Super Minds 3 (2nd ed.) – Unit 3 Daily tasks (SB + WB tr.34–45): xem giờ, trạng từ tần suất, thói quen hằng ngày có hình + 8 game có level & đồng hồ, nghe audio gốc của sách kiểu đề Movers (có tạm dừng), truyện The shoemaker, đọc chia đôi màn hình, nói & viết AI chấm, key chi tiết",
 "an": false,
 "tt": 1.33,
 "path": "bai/movers-sm/u03/index.html"
+},
+{
+"id": "sm3-u04",
+"g": 1,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Super Minds 3 · Unit 4 · Around town",
+"mota": "Sách Super Minds 3 (2nd ed.) – Unit 4 Around town (SB + WB tr.46–57): nơi chốn trong thị trấn có hình + 8 game có level & đồng hồ, grammar (giới từ nơi chốn, be going to + to V, hỏi đường), nghe audio gốc của sách kiểu đề Movers (có tạm dừng), truyện Up high, đọc chia đôi màn hình, nói & viết AI chấm, key chi tiết",
+"an": false,
+"tt": 1.34,
+"path": "bai/movers-sm/u04/index.html"
+},
+{
+"id": "sm3-u05",
+"g": 1,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Super Minds 3 · Unit 5 · Under the sea",
+"mota": "Sách Super Minds 3 (2nd ed.) – Unit 5 Under the sea (SB + WB tr.58–69): sinh vật biển có hình + 8 game có level & đồng hồ, grammar (was/were, Was/Were …?, Where were you?), nghe audio gốc của sách kiểu đề Movers (có tạm dừng), truyện The trap & Saved by dolphins, đọc chia đôi màn hình, nói & viết AI chấm, key chi tiết",
+"an": false,
+"tt": 1.35,
+"path": "bai/movers-sm/u05/index.html"
 },
 {
 "id": "ErS1ZU2zAxdemEtmuzp4DU",

@@ -5,7 +5,14 @@
    Giọng đọc: ../audio/<djb2 base36>.mp3 (Kokoro Heart/Bella/George) – danh sách ../audio.js (window.T_AUDIO)
    ===================================================================== */
 (function(){
-const U=window.UNIT;const W=U.W.map(([w,ipa,pos,vi,img])=>({w,ipa,pos,vi,img}));
+const U=window.UNIT;
+/* trộn vị trí đáp án đúng của câu trắc nghiệm (cố định theo câu hỏi) để A/B/C/D chia đều, không đoán được */
+(function(){let n=0;const mix=it=>{if(!it||!Array.isArray(it.o)||it.o.length<2||it.keep)return;let h=0;const s=(it.q||'')+'|'+it.o.join('|');for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;
+ const L=it.o.length;const want=(Math.abs(h)+n++)%L;if(want===it.a)return;const sw=(arr)=>{if(!arr||arr.length!==L)return;const t=arr[it.a];arr[it.a]=arr[want];arr[want]=t};
+ sw(it.o);sw(it.m);it.a=want};
+ (U.G||[]).forEach(g=>(g.items||[]).forEach(it=>{if(it.t==='mc')mix(it)}));
+ (U.L||[]).concat(U.RD||[]).forEach(X=>(X.ex||[]).forEach(ex=>{if(ex.type==='mc')ex.items.forEach(mix)}))})();
+const W=U.W.map(([w,ipa,pos,vi,img])=>({w,ipa,pos,vi,img}));
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -52,7 +59,7 @@ let VV=null;function pickV(){try{const all=speechSynthesis.getVoices().filter(v=
 try{pickV();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',pickV)}catch(e){}
 function stopVoice(){try{if(curA){curA.onended=null;curA.onerror=null;curA.pause();curA=null}speechSynthesis.cancel()}catch(e){}}
 function ttsFallback(t,rate,end){try{const u=new SpeechSynthesisUtterance(akey(t));if(VV)u.voice=VV;u.lang='en-GB';u.rate=rate<1?.7:.9;u.onend=()=>end&&end();u.onerror=()=>end&&end();speechSynthesis.speak(u)}catch(e){end&&end()}}
-function speak(t,end,rate){stopVoice();rate=rate||1;const h=hsh(akey(t));
+function speak(t,end,rate){if([...document.querySelectorAll('.ap audio')].some(a=>!a.paused&&!a.ended)){end&&end();return}stopVoice();rate=rate||1;const h=hsh(akey(t));
  if(AUDS.has(h)){const a=new Audio('../audio/'+h+'.mp3');curA=a;a.playbackRate=rate;a.onended=()=>{curA=null;end&&end()};a.onerror=()=>ttsFallback(t,rate,end);a.play().catch(()=>ttsFallback(t,rate,end));return}
  ttsFallback(t,rate,end)}
 const spellText=w=>w.replace(/[^a-z]/gi,'').split('').join(', ')+'. '+w;
@@ -475,7 +482,11 @@ function exBody(sec,ex,ei,S){const P=`${sec}|${ei}`;
   <div class="cpic">${pic(ex.img)}${ex.spots.map(s=>{const v=f[s.id];const kk=S.show&&ex.key.find(x=>x.id===s.id);return `<button class="spot ${v?'has':''}" data-exspot="${P}|${s.id}" title="${esc(s.l)}" style="left:${s.x}%;top:${s.y}%;width:${s.r*2}%;--bg:${v&&v.c?(CH[v.c]||'#999'):'transparent'}">${v&&v.w?`<b class="wtxt">${esc(v.w)}</b>`:''}${kk?`<i class="kans">${esc(kk.c||kk.w)}</i>`:''}</button>`}).join('')}</div>
   <div class="row"><button class="btn red" data-exchk="${P}">✔ Kiểm tra</button><span class="hint">Chọn màu ở trên → bấm vào đồ vật. Muốn viết chữ: gõ chữ vào ô, chọn ✏️ rồi bấm vào chỗ cần viết.</span></div>${S.v.chk?`<div class="cres">${ex.key.filter(x=>!x.ex).map(x=>`<span class="pill ${S.v.res&&S.v.res[x.id]?'okp':'nop'}">${S.v.res&&S.v.res[x.id]?'✔':'✘'} ${esc((ex.spots.find(s=>s.id===x.id)||{}).l||x.id)}</span>`).join(' ')}</div>`:''}`}
  return ''}
-function exRe(){const v=$('#view');const y=scrollY;render();scrollTo(0,y)}
+/* giữ nguyên radio (audio sách) khi vẽ lại: chọn đáp án không làm ngừng / chạy lại từ đầu */
+let KEEPAP=null;
+function exRe(){const y=scrollY;const keep={};$$('.ap').forEach(el=>{const a=el.querySelector('audio');if(a)keep[el.id]=a});KEEPAP=keep;try{render()}finally{KEEPAP=null}
+ Object.keys(keep).forEach(id=>{const el=document.getElementById(id);if(!el)return;const na=el.querySelector('audio'),oa=keep[id];if(na&&na!==oa){na.replaceWith(oa);const sp=el.querySelector('.apsp');if(sp)sp.value=String(oa.playbackRate);el.classList.toggle('on',!oa.paused)}});
+ apWire();$$('.ap').forEach(el=>{const a=el.querySelector('audio'),b=el.querySelector('.apb');if(a&&b&&a.currentTime>0)b.textContent=a.paused?'▶ Nghe tiếp':'⏸ Tạm dừng';a&&a.ontimeupdate&&a.ontimeupdate()});scrollTo(0,y)}
 function exClick(b,d){
  if(d.apl){const el=$('#ap_'+d.apl);const a=el&&el.querySelector('audio');if(!a)return true;stopVoice();if(a.paused){apStopAll(a);a.play().catch(()=>toast('Chưa phát được audio 😢'))}else a.pause();return true}
  if(d.apr){const a=$('#ap_'+d.apr+' audio');if(a)a.currentTime=Math.max(0,a.currentTime-5);return true}
@@ -587,7 +598,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#aiSave');if(!b)
  YLE.setKey(p,k).then(r=>{b.textContent='Lưu khoá';if(r&&r.ok){toast('✅ Đã lưu khoá AI',3000);aiOpen()}else toast(r&&r.error==='Sai mật khẩu'?'Sai mật khẩu giáo viên':'Chưa lưu được: '+esc((r&&r.error)||'lỗi'),4000)}).catch(()=>{b.textContent='Lưu khoá';toast('Mất kết nối, thử lại nhé')})});
 
 /* ================= router ================= */
-function render(){apStopAll();tabsBar();$('#view').style.fontSize=(16*st.zoom/100)+'px';$('#zv').textContent=st.zoom+'%';$('#view').classList.toggle('nov',!st.vi);
+function render(){if(!KEEPAP)apStopAll();tabsBar();$('#view').style.fontSize=(16*st.zoom/100)+'px';$('#zv').textContent=st.zoom+'%';$('#view').classList.toggle('nov',!st.vi);
  const t=st.tab;if(SH&&SH.g!==t)stopShoot();if(t!=='whack')stopWhack();if(t!=='race'){stopRace();if(RC&&!RC.over)RC=null}tStop();const g=U.G.find(x=>x.id===t);if(g)g.items.forEach(x=>{if(!x._fin)delete x._tm});
  if(t==='words')vWords();else if(t==='miss'){if(MS&&MS.started&&!MS.timeup&&MS.cur)MS=null;vMiss()}else if(t==='order'){if(OS&&OS.started&&!OS.timeup&&OS.cur)OS=null;vOrder()}else if(t==='match'){if(MT&&MT.started&&!MT.timeup&&MT.r<MT.R.length)MT=null;vMatch()}else if(t==='shoot'||t==='pop')vArcade(t);else if(t==='whack')vWhack();else if(t==='race')vRace();else if(t==='hunt'){if(TH)TH.q.timed=0;vHunt()}
  else if(g)vGram(g);else if(LS.find(x=>x.id===t))vLis(LS.find(x=>x.id===t));else if(RS.find(x=>x.id===t))vRd(RS.find(x=>x.id===t));else if(t==='spk')vSpk();else if(t==='wri')vWri();else if(t==='read')vRead();else if(t==='fix')vFix();else if(t==='key')vKey();else{st.tab='words';vWords()}}
