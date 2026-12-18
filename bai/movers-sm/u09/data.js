@@ -167,13 +167,10 @@ L:[
  ]},
 {id:'l7',tab:'Holidays in the past',t:'Think and learn · How were seaside holidays different 100 years ago?',src:'Student’s Book tr.114 · Track 122',audio:'sb122',pic:'b:p2',
  how:'Nghe và chỉ vào các bức ảnh xưa. Chọn tên đúng cho mỗi ảnh.',
- script:'How were seaside holidays different 100 years ago?\n100 years ago, life was very different in many ways. But families still loved going to the seaside on holiday, just like we do now.\nThere are so many fun things to do at the seaside.\nToday it’s very easy to get to the beach in your own country, or far, far away. But 100 years ago, most people didn’t have a car, and there weren’t many planes. So most people travelled to the seaside in their own country, by steam train.\nIn the summer, when it was sunny, the beaches were very crowded. People wore different clothes at the beach to now. Lots of people wore hats! Some people wore ‘swimming boots’ when they went in the sea.\nChildren went on donkey rides at the beach. And sometimes they watched funny puppet shows.\nFamilies usually brought their lunch to the beach in a picnic basket. And everyone loved the ice-cream cart!\nSeaside holidays were different 100 years ago. Let’s find out more!',
+ script:'(Track 122) 1 puppet show · 2 steam train · 3 crowded beach · 4 swimming boots · 5 donkey ride · 6 picnic basket · 7 ice cream cart',
  ex:[
  {type:'pick',t:'Listen and point (Student’s Book tr.114).',opts:['puppet show','steam train','crowded beach','swimming boots','donkey ride','picnic basket','ice cream cart'],items:[
   {q:'1',img:'b:p1',a:0},{q:'2',img:'b:p2',a:1},{q:'3',img:'b:p3',a:2},{q:'4',img:'b:p4',a:3},{q:'5',img:'b:p5',a:4},{q:'6',img:'b:p6',a:5},{q:'7',img:'b:p7',a:6}]},
- {type:'tf',t:'Listen again. True or false?',items:[
-  {q:'100 years ago, most people had a car.',a:false,fix:'Most people didn’t have a car.'},{q:'Lots of people wore hats.',a:true},
-  {q:'Families brought their lunch in a picnic basket.',a:true},{q:'There were lots of planes.',a:false,fix:'There weren’t many planes.'}]}
  ]},
 {id:'l8',tab:'Let’s go on holiday',t:'Put the dialogue in order · Then listen and check',src:'Workbook tr.116 · Track 037',audio:'wb037',pic:'b:think',
  how:'Sắp xếp đoạn hội thoại theo đúng thứ tự rồi nghe để kiểm tra.',
