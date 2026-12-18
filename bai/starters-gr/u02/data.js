@@ -1,7 +1,7 @@
 /* Get Ready for Starters · Unit 2 · At home (sách tr. 12–17) */
 window.UNIT={id:'u02',no:2,title:'At home',vi:'Ở nhà',page:'tr. 12–17',
 W:[
-['television','/ˈtelɪvɪʒn/','n','ti vi','1f4fa'],['sofa','/ˈsəʊfə/','n','ghế sô-pha','1f6cb'],['armchair','/ˈɑːmtʃeə/','n','ghế bành','1fa91'],['door','/dɔː/','n','cửa ra vào','1f6aa'],
+['television','/ˈtelɪvɪʒn/','n','ti vi','1f4fa'],['sofa','/ˈsəʊfə/','n','ghế sô-pha','1f6cb'],['armchair','/ˈɑːmtʃeə/','n','ghế bành','armchair'],['door','/dɔː/','n','cửa ra vào','1f6aa'],
 ['window','/ˈwɪndəʊ/','n','cửa sổ','1fa9f'],['mirror','/ˈmɪrə/','n','cái gương','1fa9e'],['picture','/ˈpɪktʃə/','n','bức tranh','1f5bc'],['clock','/klɒk/','n','đồng hồ','1f570'],
 ['computer','/kəmˈpjuːtə/','n','máy tính','1f5a5'],['radio','/ˈreɪdiəʊ/','n','đài, radio','1f4fb'],['phone','/fəʊn/','n','điện thoại','1f4f1'],['bed','/bed/','n','cái giường','1f6cf'],
 ['bath','/bɑːθ/','n','bồn tắm','1f6c1'],['garden','/ˈɡɑːdn/','n','khu vườn','1f3e1'],['box','/bɒks/','n','cái hộp','1f4e6']
@@ -14,10 +14,10 @@ G:[
  {t:'mc',q:'The cat is ___ the door.',pic:{prep:'behind',a:'1f408',b:'1f6aa'},o:['behind','in','between','on'],a:0,s:'The cat is behind the door.',m:['phía sau','ở trong','ở giữa','ở trên']},
  {t:'mc',q:'The cat is ___ the sofa.',pic:{prep:'in front',a:'1f408',b:'1f6cb'},o:['under','between','in front of','on'],a:2,s:'The cat is in front of the sofa.',m:['ở dưới','ở giữa','phía trước','ở trên']},
  {t:'mc',q:'The cat is ___ the dogs.',pic:{prep:'between',a:'1f408',b:'1f415',c:'1f415'},o:['on','behind','under','between'],a:3,s:'The cat is between the dogs.',m:['ở trên','phía sau','ở dưới','ở giữa']},
- {t:'mc',q:'The phone is ___ the armchair.',pic:{prep:'on',a:'1f4f1',b:'1fa91'},o:['on','in','under','between'],a:0,s:'The phone is on the armchair.',m:['ở trên','ở trong','ở dưới','ở giữa']},
+ {t:'mc',q:'The phone is ___ the armchair.',pic:{prep:'on',a:'1f4f1',b:'armchair'},o:['on','in','under','between'],a:0,s:'The phone is on the armchair.',m:['ở trên','ở trong','ở dưới','ở giữa']},
  {t:'mc',q:'The dog is ___ the box.',pic:{prep:'in',a:'1f415',b:'1f4e6'},o:['behind','next to','in','under'],a:2,s:'The dog is in the box.',m:['phía sau','bên cạnh','ở trong','ở dưới']},
  {t:'mc',q:'The clock is ___ the picture.',pic:{prep:'next to',a:'1f570',b:'1f5bc'},o:['next to','under','in','behind'],a:0,s:'The clock is next to the picture.',m:['bên cạnh','ở dưới','ở trong','phía sau']},
- {t:'type',q:'The mouse is ___ the table. (dưới)',pic:{prep:'under',a:'1f401',b:'1f4e6'},ans:['under'],s:'The mouse is under the table.'},
+ {t:'type',q:'The mouse is ___ the table. (dưới)',pic:{prep:'under',a:'1f401',b:'table'},ans:['under'],s:'The mouse is under the table.'},
  {t:'order',s:'The cat is behind the door.',pic:{prep:'behind',a:'1f408',b:'1f6aa'},vi:'Con mèo ở sau cánh cửa.'},
  {t:'order',s:'It’s in front of the television.',pic:{prep:'in front',a:'1f415',b:'1f4fa'},vi:'Nó ở trước ti vi.'}
  ]},
@@ -37,7 +37,7 @@ G:[
  rule:'{{Which is the picture?}} → {{This is the picture.}}<br>{{Is this the bookcase?}} → {{Yes, it is.}}<br>{{Where’s Sam’s cat?}} → {{It’s under the bed.}}',
  items:[
  {t:'tf',q:'This is the clock.',pic:'1f570',a:true},{t:'tf',q:'This is the mirror.',pic:'1fa9e',a:true},{t:'tf',q:'This is the computer.',pic:'1f4fb',a:false,fix:'This is the radio.'},
- {t:'tf',q:'This is the window.',pic:'1fa9f',a:true},{t:'tf',q:'This is the sofa.',pic:'1fa91',a:false,fix:'This is the armchair.'},
+ {t:'tf',q:'This is the window.',pic:'1fa9f',a:true},{t:'tf',q:'This is the sofa.',pic:'armchair',a:false,fix:'This is the armchair.'},
  {t:'mc',q:'___ this the bookcase? Yes, it is.',pic:'1f4da',o:['Is','Are','Am','It'],a:0,s:'Is this the bookcase? Yes, it is.',m:['có phải (1 vật)','có phải (nhiều vật)','là (với I)','nó']},
  {t:'mc',q:'___ is the picture? This is the picture.',pic:'1f5bc',o:['What','Which','Who','How'],a:1,s:'Which is the picture? This is the picture.',m:['cái gì','cái nào','ai','thế nào']},
  {t:'order',s:'Which is the picture?',pic:'1f5bc',vi:'Bức tranh là cái nào?'},{t:'order',s:'Is this the bookcase?',pic:'1f4da',vi:'Đây có phải tủ sách không?'}

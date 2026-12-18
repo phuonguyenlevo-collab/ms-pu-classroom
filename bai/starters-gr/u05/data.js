@@ -1,10 +1,10 @@
 /* Get Ready for Starters · Unit 5 · I like clothes (sách tr. 30–35) */
 window.UNIT={id:'u05',no:5,title:'I like clothes',vi:'Quần áo',page:'tr. 30–35',
 W:[
-['shirt','/ʃɜːt/','n','áo sơ mi','1f454'],['T-shirt','/ˈtiː ʃɜːt/','n','áo phông','1f455'],['jeans','/dʒiːnz/','n','quần bò','1f456'],['dress','/dres/','n','váy liền','1f457'],
+['shirt','/ʃɜːt/','n','áo sơ mi','shirt'],['T-shirt','/ˈtiː ʃɜːt/','n','áo phông','1f455'],['jeans','/dʒiːnz/','n','quần bò','1f456'],['dress','/dres/','n','váy liền','1f457'],
 ['socks','/sɒks/','n','tất','1f9e6'],['shoes','/ʃuːz/','n','giày','1f45f'],['hat','/hæt/','n','cái mũ','1f452'],['glasses','/ˈɡlɑːsɪz/','n','kính mắt','1f453'],
 ['handbag','/ˈhændbæɡ/','n','túi xách','1f45c'],['bag','/bæɡ/','n','cặp, túi','1f392'],['jacket','/ˈdʒækɪt/','n','áo khoác','1f9e5'],['watch','/wɒtʃ/','n','đồng hồ đeo tay','231a'],
-['skirt','/skɜːt/','n','chân váy','1fa73'],['clothes','/kləʊðz/','n','quần áo','1f45a']
+['skirt','/skɜːt/','n','chân váy','skirt'],['clothes','/kləʊðz/','n','quần áo','1f45a']
 ],
 G:[
 {id:'g1',tab:'It’s / They’re + colour',t:'It’s a pink T-shirt · They’re blue socks',rt:'Màu + đồ vật',
@@ -31,7 +31,7 @@ G:[
 {id:'g3',tab:'Where’s her watch?',t:'Where’s her watch? · Where are my things?',rt:'Ở đâu? (1 vật / nhiều vật)',
  rule:'Một vật: {{Where’s her watch?}} → {{It’s on the desk.}}<br>Nhiều vật: {{Where are my things?}} → {{They’re under the bed.}}',
  items:[
- {t:'mc',q:'Where’s her watch? ___ on the desk.',pic:{prep:'on',a:'231a',b:'1f4e6'},o:['It’s','They’re','He’s','She'],a:0,s:'Where’s her watch? It’s on the desk.',m:['nó ở','chúng ở','cậu ấy','cô ấy']},
+ {t:'mc',q:'Where’s her watch? ___ on the desk.',pic:{prep:'on',a:'231a',b:'table'},o:['It’s','They’re','He’s','She'],a:0,s:'Where’s her watch? It’s on the desk.',m:['nó ở','chúng ở','cậu ấy','cô ấy']},
  {t:'mc',q:'Where are my shoes? ___ under the bed.',pic:{prep:'under',a:'1f45f',b:'1f6cf'},o:['It’s','They’re','It','Is'],a:1,s:'Where are my shoes? They’re under the bed.',m:['nó ở','chúng ở','nó','là']},
  {t:'mc',q:'___ are my socks?',pic:'1f9e6',o:['Where','What’s','Where’s','Who'],a:0,s:'Where are my socks?',m:['ở đâu','là gì','ở đâu (1 vật)','ai']},
  {t:'mc',q:'The hat is ___ the chair.',pic:{prep:'on',a:'1f452',b:'1fa91'},o:['under','in','on','between'],a:2,s:'The hat is on the chair.',m:['dưới','trong','trên','giữa']},
