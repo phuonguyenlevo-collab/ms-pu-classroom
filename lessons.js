@@ -477,6 +477,17 @@ window.PU_LESSONS=[
 "path": "bai/cXS9cr5SNmFZJWymp687Bz/index.html"
 },
 {
+"id": "HFwYjTcToynpJg1xTH3UYy",
+"g": 7,
+"mon": "Science",
+"loai": "Bài giảng",
+"ten": "Forces 1 + 2 · Speed, Resistance & Newton’s Laws",
+"mota": "Tốc độ, vận tốc, gia tốc, đồ thị, ma sát & lực cản · 3 định luật Newton, F = ma · 3D + lab chuyển động · Final test",
+"an": false,
+"tt": 26.6,
+"path": "bai/HFwYjTcToynpJg1xTH3UYy/index.html"
+},
+{
 "id": "1uSvUKkXEoh5NJBvyYagHE",
 "g": 8,
 "mon": "English",
