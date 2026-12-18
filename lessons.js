@@ -91,6 +91,28 @@ window.PU_LESSONS=[
 "path": "bai/movers-sm/u01/index.html"
 },
 {
+"id": "sm3-u02",
+"g": 1,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Super Minds 3 · Unit 2 · The picnic",
+"mota": "Sách Super Minds 3 (2nd ed.) – Unit 2 The picnic (SB + WB tr.22–33): đồ ăn thức uống có hình + 8 game có level & đồng hồ, grammar (some/any, Shall we…?/How about…?, Would you like…?), nghe audio gốc của sách kiểu đề Movers (có tạm dừng), truyện The golden apple, đọc chia đôi màn hình, nói & viết AI chấm, key chi tiết",
+"an": false,
+"tt": 1.32,
+"path": "bai/movers-sm/u02/index.html"
+},
+{
+"id": "sm3-u03",
+"g": 1,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "Super Minds 3 · Unit 3 · Daily tasks",
+"mota": "Giáo trình Movers theo sách Super Minds 3 (2nd ed.): xem giờ, trạng từ tần suất, thói quen hằng ngày · game, nghe audio gốc, đọc, nói & viết AI chấm.",
+"an": false,
+"tt": 1.33,
+"path": "bai/movers-sm/u03/index.html"
+},
+{
 "id": "ErS1ZU2zAxdemEtmuzp4DU",
 "g": 0,
 "mon": "English",
