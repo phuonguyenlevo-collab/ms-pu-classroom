@@ -5,7 +5,14 @@
    Giọng đọc: ../audio/<djb2 base36>.mp3 (Kokoro Heart/Bella/George) – danh sách ../audio.js (window.T_AUDIO)
    ===================================================================== */
 (function(){
-const U=window.UNIT;const W=U.W.map(([w,ipa,pos,vi,img])=>({w,ipa,pos,vi,img}));
+const U=window.UNIT;
+/* trộn vị trí đáp án đúng của câu trắc nghiệm (cố định theo câu hỏi) để A/B/C/D chia đều, không đoán được */
+(function(){let n=0;const mix=it=>{if(!it||!Array.isArray(it.o)||it.o.length<2||it.keep)return;let h=0;const s=(it.q||'')+'|'+it.o.join('|');for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;
+ const L=it.o.length;const want=(Math.abs(h)+n++)%L;if(want===it.a)return;const sw=(arr)=>{if(!arr||arr.length!==L)return;const t=arr[it.a];arr[it.a]=arr[want];arr[want]=t};
+ sw(it.o);sw(it.m);it.a=want};
+ (U.G||[]).forEach(g=>(g.items||[]).forEach(it=>{if(it.t==='mc')mix(it)}));
+ (U.L||[]).concat(U.RD||[]).forEach(X=>(X.ex||[]).forEach(ex=>{if(ex.type==='mc')ex.items.forEach(mix)}))})();
+const W=U.W.map(([w,ipa,pos,vi,img])=>({w,ipa,pos,vi,img}));
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
