@@ -1,0 +1,175 @@
+pollute|/pəˈluːt/|v|gây ô nhiễm
+protect|/prəˈtekt/|v|bảo vệ
+reduce|/rɪˈdjuːs/|v|giảm
+endanger|/ɪnˈdeɪndʒə(r)/|v|gây nguy hiểm
+save|/seɪv/|v|tiết kiệm; cứu
+reuse|/ˌriːˈjuːz/|v|tái sử dụng
+release|/rɪˈliːs/|v|thải ra
+turn|/tɜːn/|v|xoay, rẽ
+stop|/stɒp/|v|dừng
+plant|/plɑːnt/|v|trồng
+recycle|/ˌriːˈsaɪkl/|v|tái chế
+volunteer|/ˌvɒlənˈtɪə(r)/|v|tình nguyện
+cut|/kʌt/|v|cắt, chặt
+build|/bɪld/|v|xây; đốt (lửa trại)
+litter|/ˈlɪtə(r)/|v|xả rác
+avoid|/əˈvɔɪd/|v|tránh
+air|/eə(r)/|n|không khí
+water|/ˈwɔːtə(r)/|n|nước
+carbon|/ˈkɑːbən/|n|các-bon
+campfire|/ˈkæmpfaɪə(r)/|n|lửa trại
+carbon dioxide|/ˌkɑːbən daɪˈɒksaɪd/|n|khí CO₂
+global warming|/ˌɡləʊbl ˈwɔːmɪŋ/|n|sự nóng lên toàn cầu
+environmental protection|/ɪnˌvaɪrənˈmentl prəˈtekʃn/|n|bảo vệ môi trường
+water pollution|/ˈwɔːtə pəˈluːʃn/|n|ô nhiễm nước
+up|/ʌp/|adv|lên (pick up = nhặt)
+about|/əˈbaʊt/|prep|về
+down|/daʊn/|adv|xuống
+to|/tuː/|prep|đến, tới
+safeful|—|—|(không có từ này)
+helpful|/ˈhelpfl/|adj|hữu ích
+harmful|/ˈhɑːmfl/|adj|có hại
+hopeful|/ˈhəʊpfl/|adj|đầy hy vọng
+land|/lænd/|n|đất liền
+sand|/sænd/|n|cát
+decrease|/dɪˈkriːs/|v|giảm
+increase|/ɪnˈkriːs/|v|tăng
+be|/biː/|v|thì, là
+pollution|/pəˈluːʃn/|n|sự ô nhiễm
+polluted|/pəˈluːtɪd/|adj|bị ô nhiễm
+pollutants|/pəˈluːtənts/|n|các chất gây ô nhiễm
+polluting|/pəˈluːtɪŋ/|v-ing|đang gây ô nhiễm
+go|/ɡəʊ/|v|đi
+result|/rɪˈzʌlt/|v|dẫn đến (result in)
+cause|/kɔːz/|v|gây ra
+lead|/liːd/|v|dẫn đến (lead to)
+soil|/sɔɪl/|n|đất
+noise|/nɔɪz/|n|tiếng ồn
+cover|/ˈkʌvə(r)/|v|che phủ
+destroy|/dɪˈstrɔɪ/|v|phá huỷ
+damages|/ˈdæmɪdʒɪz/|v|làm hư hại (ngôi 3 số ít)
+visual|/ˈvɪʒuəl/|adj|thuộc thị giác
+vision|/ˈvɪʒn/|n|thị lực
+visualize|/ˈvɪʒuəlaɪz/|v|hình dung
+visible|/ˈvɪzəbl/|adj|có thể nhìn thấy
+made|/meɪd/|v3|làm (quá khứ)
+making|/ˈmeɪkɪŋ/|v-ing|làm (V-ing)
+to make|/tə meɪk/|to V|làm (to V)
+make|/meɪk/|v|làm
+with|/wɪð/|prep|với
+for|/fɔː(r)/|prep|cho, vì
+of|/ɒv/|prep|của
+in|/ɪn/|prep|trong
+at|/æt/|prep|ở, tại
+away|/əˈweɪ/|adv|đi xa (throw away = vứt đi)
+on|/ɒn/|prep|trên
+out|/aʊt/|adv|ra ngoài
+into|/ˈɪntuː/|prep|vào trong
+by|/baɪ/|prep|bởi; trước (lúc)
+from|/frɒm/|prep|từ
+poisonously|/ˈpɔɪzənəsli/|adv|một cách độc hại
+poison|/ˈpɔɪzn/|n|chất độc
+poisonous|/ˈpɔɪzənəs/|adj|độc
+poisons|/ˈpɔɪznz/|n|các chất độc
+unharmed|/ʌnˈhɑːmd/|adj|không bị tổn hại
+harmless|/ˈhɑːmləs/|adj|vô hại
+harm|/hɑːm/|n|sự tổn hại
+environment|/ɪnˈvaɪrənmənt/|n|môi trường
+environmental|/ɪnˌvaɪrənˈmentl/|adj|thuộc môi trường
+environmentalist|/ɪnˌvaɪrənˈmentəlɪst/|n|nhà môi trường học
+environmentally|/ɪnˌvaɪrənˈmentəli/|adv|về mặt môi trường
+releases|/rɪˈliːsɪz/|v|thải ra (ngôi 3 số ít)
+released|/rɪˈliːst/|v3|được thải ra
+releasing|/rɪˈliːsɪŋ/|v-ing|đang thải ra
+effective|/ɪˈfektɪv/|adj|hiệu quả
+affect|/əˈfekt/|v|ảnh hưởng
+effect|/ɪˈfekt/|n|sự ảnh hưởng
+effects|/ɪˈfekts/|n|những ảnh hưởng
+sources|/ˈsɔːsɪz/|n|các nguồn
+pollutions|—|—|(pollution không đếm được, không thêm -s)
+consumption|/kənˈsʌmpʃn/|n|sự tiêu thụ
+permission|/pəˈmɪʃn/|n|sự cho phép
+handprint|/ˈhændprɪnt/|n|dấu tay
+printer|/ˈprɪntə(r)/|n|máy in
+fingerprint|/ˈfɪŋɡəprɪnt/|n|dấu vân tay
+footprint|/ˈfʊtprɪnt/|n|dấu chân
+extinct|/ɪkˈstɪŋkt/|adj|tuyệt chủng
+exit|/ˈeksɪt/|n|lối ra
+extinction|/ɪkˈstɪŋkʃn/|n|sự tuyệt chủng
+extincted|—|—|(không có từ này)
+crucial|/ˈkruːʃl/|adj|cốt yếu, rất quan trọng
+unnecessary|/ʌnˈnesəsəri/|adj|không cần thiết
+unimportant|/ˌʌnɪmˈpɔːtnt/|adj|không quan trọng
+careful|/ˈkeəfl/|adj|cẩn thận
+dismiss|/dɪsˈmɪs/|v|gạt bỏ, sa thải
+allow|/əˈlaʊ/|v|cho phép
+throw|/θrəʊ/|v|ném
+ignore|/ɪɡˈnɔː(r)/|v|phớt lờ
+impact|/ɪmˈpækt/|v|tác động
+take part|/teɪk ˈpɑːt/|v|tham gia
+varied|/ˈveərid/|adj|đa dạng
+same|/seɪm/|adj|giống nhau
+similar|/ˈsɪmələ(r)/|adj|tương tự
+deadly|/ˈdedli/|adj|gây chết người
+natural|/ˈnætʃrəl/|adj|tự nhiên
+useful|/ˈjuːsfl/|adj|hữu ích
+store|/stɔː(r)/|v|lưu trữ
+waste|/weɪst/|v|lãng phí
+renew|/rɪˈnjuː/|v|làm mới
+keep|/kiːp/|v|giữ
+contain|/kənˈteɪn/|v|chứa
+cut down|/kʌt ˈdaʊn/|v|cắt giảm
+minimize|/ˈmɪnɪmaɪz/|v|giảm tối thiểu
+switch on|/swɪtʃ ˈɒn/|v|bật
+turn down|/tɜːn ˈdaʊn/|v|vặn nhỏ; từ chối
+go over|/ɡəʊ ˈəʊvə(r)/|v|xem lại
+go away|/ɡəʊ əˈweɪ/|v|đi khỏi
+contaminated|/kənˈtæmɪneɪtɪd/|adj|bị nhiễm bẩn
+dirty|/ˈdɜːti/|adj|bẩn
+pure|/pjʊə(r)/|adj|trong sạch, tinh khiết
+toxic|/ˈtɒksɪk/|adj|độc hại
+more|/mɔː(r)/|adv|hơn
+as|/æz/|adv|bằng (as … as)
+much|/mʌtʃ/|adv|nhiều
+only|/ˈəʊnli/|adv|chỉ
+happen|/ˈhæpən/|v|xảy ra
+occur|/əˈkɜː(r)/|v|xảy ra
+occurs|/əˈkɜːz/|v|xảy ra (ngôi 3 số ít)
+is occurred|—|—|(sai: occur không có bị động)
+wastes|/weɪsts/|v|lãng phí (ngôi 3 số ít)
+wasting|/ˈweɪstɪŋ/|v-ing|lãng phí (V-ing)
+wasteful|/ˈweɪstfl/|adj|lãng phí
+used|/juːzd/|v3|được dùng
+using|/ˈjuːzɪŋ/|v-ing|dùng (V-ing)
+is used|/ɪz juːzd/|bị động|được dùng (số ít)
+are used|/ɑː juːzd/|bị động|được dùng (số nhiều)
+very much|/ˈveri mʌtʃ/|adv|rất nhiều
+too much|/tuː mʌtʃ/|det|quá nhiều (không đếm được)
+too many|/tuː ˈmeni/|det|quá nhiều (đếm được)
+so many|/səʊ ˈmeni/|det|rất nhiều (đếm được)
+or|/ɔː(r)/|conj|hoặc
+but|/bʌt/|conj|nhưng
+and|/ænd/|conj|và
+so|/səʊ/|conj|vì vậy
+beauty|/ˈbjuːti/|n|vẻ đẹp
+beautiful|/ˈbjuːtɪfl/|adj|đẹp
+beautifully|/ˈbjuːtɪfli/|adv|một cách đẹp đẽ
+being beautiful|/ˈbiːɪŋ ˈbjuːtɪfl/|v-ing|việc đẹp
+while|/waɪl/|conj|trong khi
+if|/ɪf/|conj|nếu
+unless|/ənˈles/|conj|trừ khi
+soon|/suːn/|adv|sớm
+cleaning up|/ˈkliːnɪŋ ʌp/|v-ing|dọn sạch (V-ing)
+clean up|/kliːn ʌp/|v|dọn sạch
+cleaning off|/ˈkliːnɪŋ ɒf/|v-ing|lau sạch (V-ing)
+clean off|/kliːn ɒf/|v|lau sạch (vết bẩn)
+before|/bɪˈfɔː(r)/|conj|trước khi
+after|/ˈɑːftə(r)/|conj|sau khi
+until|/ənˈtɪl/|conj|cho đến khi
+when|/wen/|conj|khi
+off|/ɒf/|adv|tắt; rời khỏi
+to recycle|/tə ˌriːˈsaɪkl/|to V|tái chế (to V)
+recycling|/ˌriːˈsaɪklɪŋ/|v-ing|việc tái chế
+to recycling|—|—|(sai cấu trúc)
+atmosphere|/ˈætməsfɪə(r)/|n|bầu khí quyển
+onto|/ˈɒntə/|prep|lên trên
