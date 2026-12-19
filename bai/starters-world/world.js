@@ -198,7 +198,7 @@ function worldHTML(){return `<div class="mapwrap" id="mapwrap">${mapSVG()}
   <div class="title"><span><b>Road</b> <b>Map</b></span><small>Thế giới Starters của Ms.Uyên</small></div>
   <div class="start" style="left:${(CP[0][0]+2)/GW*100}%;top:${(CP[0][1]-14)/GH*100}%">START</div>
   <div class="trophy" style="left:${(CP[CP.length-1][0]-10)/GW*100}%;top:${(CP[CP.length-1][1]-3)/GH*100}%" data-st="board">${PX.pic('1f3c6')}<small>Bảng vàng</small></div>
-  ${STATIONS.map((s,i)=>{const [px,py]=at(s.f);const L=px/GW*100,T=py/GH*100;return `<button class="pin ${SW.GAMES[s.id]?'':'soon'}" data-st="${s.id}" style="left:${L}%;top:${T}%"><i class="pinic"></i><span class="sign ${s.side>0?'r':'l'} ${py<30?'dn':''}">${PX.pic(s.icon)}<span><b>${i+1}. ${esc(s.t)}</b>${SW.GAMES[s.id]?`<small class="en">${s.en}</small>`:'<small>🔒 Sắp ra mắt</small>'}</span></span></button>`}).join('')}
+  ${STATIONS.map((s,i)=>{const [px,py]=at(s.f);const L=px/GW*100,T=py/GH*100;return `<button class="pin ${SW.GAMES[s.id]?'':'soon'}" data-st="${s.id}" style="left:${L}%;top:${T}%"><i class="pinic"><b>${i+1}</b></i><span class="sign ${s.side>0?'r':'l'} ${py<30?'dn':''}">${PX.pic(s.icon)}<span><b>${i+1}. ${esc(s.t)}</b>${SW.GAMES[s.id]?`<small class="en">${s.en}</small>`:'<small>🔒 Sắp ra mắt</small>'}</span></span></button>`}).join('')}
   <img class="walker" id="walker" alt="">
  </div>
  <div class="mapfoot"><span>📚 Đang ôn: <b id="mfU"></b> · <b id="mfN"></b> từ</span><span class="note">Bấm vào cột ghim trên đường để chơi. Đổi unit ở nút 📚 phía trên.</span></div>`}

@@ -21,7 +21,7 @@ for v in vs:
         if os.path.exists(f): continue
         txt=t.replace('T-shirt','tee shirt')
         s,sr=k.create(txt,voice=VO[v][0],speed=.9,lang=VO[v][1])
-        w='/tmp/sw_'+v+'.wav';sf.write(w,s,sr)
+        w='/tmp/sw_'+v+'_'+str(os.getpid())+'.wav';sf.write(w,s,sr)
         subprocess.run(['ffmpeg','-y','-loglevel','error','-i',w,'-af','loudnorm=I=-16:TP=-1.5','-ac','1','-ar','24000','-b:a','48k',f],check=True)
         if i%100==0: print(v,i,len(L),flush=True)
 au={v:sorted(x[:-4] for x in os.listdir(R+'audio/'+v) if x.endswith('.mp3')) for v in 'hbg' if os.path.isdir(R+'audio/'+v)}

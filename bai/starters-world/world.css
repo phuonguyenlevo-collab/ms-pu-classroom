@@ -69,7 +69,7 @@ h4{margin:.9em 0 .4em}
 .pin{position:absolute;transform:translate(-50%,-100%);background:none;border:0;padding:0;z-index:6}
 .pin .pinic{display:block;width:clamp(20px,2.4vw,38px);aspect-ratio:3/4;position:relative}
 .pin .pinic:before{content:'';position:absolute;left:0;top:0;width:100%;aspect-ratio:1;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ff6b6b;border:3px solid var(--ink);box-sizing:border-box}
-.pin .pinic:after{content:'';position:absolute;left:30%;top:22%;width:40%;aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid var(--ink);box-sizing:border-box}
+.pin .pinic b{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';font-weight:800;font-size:clamp(11px,1.1vw,18px);color:#fff;text-shadow:0 1px 0 var(--ink);z-index:1}
 .pin:hover .pinic{animation:bob .6s infinite}
 .sign{position:absolute;top:-40%;display:flex;align-items:center;gap:.35em;background:#fffaf0;border:3px solid var(--ink);border-radius:16px;padding:.2em .6em .2em .35em;white-space:nowrap;box-shadow:0 4px 0 var(--ink);font-size:clamp(10px,1vw,16px);text-align:left;transition:transform .15s}
 .sign.r{left:135%}.sign.l{right:135%}.sign.dn{top:110%}.sign.up{top:auto;bottom:115%}.sign.c{left:50%;transform:translateX(-50%)}.pin:hover .sign.c{transform:translateX(-50%) scale(1.07)}
