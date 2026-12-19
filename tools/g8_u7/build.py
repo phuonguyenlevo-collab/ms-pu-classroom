@@ -2,7 +2,7 @@
 # Dựng dữ liệu Unit 7 lớp 8: xáo câu (seed cố định → PDF và web cùng thứ tự), chia đáp án đều, xuất data.js + speech.json
 import json, random, re, sys, os, copy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from c_learn import VOCAB, WF, GRAM, PRON
+from c_learn import VOCAB, WF, WFM, GRAM, PRON
 from c_ex1 import P1, P2, P3, V1, V2, V3, V3_BANK, V4, V5, V6, V7, W1, W2
 from c_ex2 import G1, G2, G3, G4, G5, G6, G6_NOTE
 from c_ex3 import L1, L2, L3, L1_SCRIPT, L2_SCRIPT, L3_SCRIPT, S1, S2_Q, S2_A, S2_KEY, R1, R2, R3, R3_G, R4_P, R4, WR1, WR2, WR3
@@ -148,7 +148,7 @@ VOC = {}
 for _, _, _, rows in VOCAB:
     for w, pos, ipa, m, em, ex in rows: VOC[w.lower()] = [ipa, pos, m]
 LEARN = dict(vocab=[dict(ic=ic, en=en, vi=vi, rows=[dict(w=w, pos=pos, ipa=ipa, m=m, em=em, ex=ex) for w, pos, ipa, m, em, ex in rows]) for ic, en, vi, rows in VOCAB],
-             wf=WF, gram=GRAM, pron=PRON)
+             wf=WF, wfm=WFM, gram=GRAM, pron=PRON)
 
 # ---------- danh sách câu cần thu âm (giống hàm speak trong app.js) ----------
 def norm_say(t):
