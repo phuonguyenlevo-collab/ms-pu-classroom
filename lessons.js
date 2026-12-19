@@ -1274,5 +1274,6 @@ window.PU_LESSONS=[
 "an": false,
 "tt": 0.555,
 "path": "bai/starters-gr/r03/index.html"
-}
+},
+{"id": "S8ktWAYL2PBzrZAmRQgcWe", "g": 8, "mon": "English", "loai": "Bài giảng", "ten": "Unit 7 · Environmental Protection", "mota": "Worksheet Ms.Uyên: 68 từ vựng có hình + audio, word form 23 họ từ, câu phức (cấu trúc ngắn), 349 câu 4 kỹ năng (nghe audio gốc), key chi tiết", "an": false, "tt": 32.8, "path": "bai/S8ktWAYL2PBzrZAmRQgcWe/", "files": [{"n": "GS8-Unit7-Environmental-Protection_DE.pdf", "u": "https://msuyenclassroom.com/bai/S8ktWAYL2PBzrZAmRQgcWe/GS8-Unit7-Environmental-Protection_DE.pdf"}]}
 ];
