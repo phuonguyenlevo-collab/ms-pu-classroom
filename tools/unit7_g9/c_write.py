@@ -1,0 +1,117 @@
+# -*- coding: utf-8 -*-
+# Bài viết câu: đáp án dạng mẫu  {a|b} = chọn 1 · [x] = có thể bỏ
+# Ex4 (gốc) Viết lại câu tường thuật: (câu trực tiếp, đầu câu, mẫu đáp án, giải thích)
+RW = [
+ ('“Do you want to explore the limestone caves in Phong Nha tomorrow, Nam?” asked Phong.', 'Phong asked Nam', 'Phong asked Nam {if|whether} he wanted to explore the limestone caves in Phong Nha {the following day|the next day}', 'Do you want → he wanted · tomorrow → the following day'),
+ ('“Are tourists allowed to camp near the waterfall tonight?” the travelers asked the ranger.', 'The travelers wanted to know', 'The travelers wanted to know {if|whether} tourists were allowed to camp near the waterfall that night', 'Are → were · tonight → that night · wanted to know KHÔNG có tân ngữ'),
+ ('“Did your team reach the snow-covered peak yesterday, David?” asked Peter.', 'Peter asked David', 'Peter asked David {if|whether} his team had reached the snow-covered peak {the day before|the previous day}', 'Did … reach → had reached · your → his · yesterday → the day before'),
+ ('“Can we dive to see the colorful coral reefs in Phu Quoc this weekend?” Mai asked the tour guide.', 'Mai asked the tour guide', 'Mai asked the tour guide {if|whether} {they|we} could dive to see the colorful coral reefs in Phu Quoc that weekend', 'Can → could · this weekend → that weekend'),
+ ('“Will you participate in the contest to preserve natural wonders next month, Lan?” asked Ba.', 'Ba asked Lan', 'Ba asked Lan {if|whether} she would participate in the contest to preserve natural wonders {the following month|the next month}', 'Will → would · next month → the following month'),
+ ('“Have scientists discovered any new animal species in this tropical jungle?” asked the reporter.', 'The reporter wanted to know', 'The reporter wanted to know {if|whether} scientists had discovered any new animal species in that tropical jungle', 'Have … discovered → had discovered · this → that'),
+ ('“Is it risky to walk down the steep slippery slope after heavy rain, Tom?” asked his mother.', 'Tom’s mother asked him', "Tom's mother asked him {if|whether} it was risky to walk down the steep slippery slope after heavy rain", 'Is it → it was'),
+ ('“Does this vast mountain range stretch across several provinces, Mr. Brown?” asked the student.', 'The student asked Mr. Brown', 'The student asked Mr. Brown {if|whether} that vast mountain range stretched across several provinces', 'Does … stretch → stretched · this → that'),
+ ('“Must visitors ask for permission before entering this protected heritage site?” asked the tourist.', 'The tourist wanted to know', 'The tourist wanted to know {if|whether} visitors had to ask for permission before entering that protected heritage site', 'Must → had to · this → that'),
+ ('“Were you taking photos of the red sand dunes at 5 PM yesterday, Jane?” asked Mark.', 'Mark asked Jane', 'Mark asked Jane {if|whether} she {had been taking|was taking} photos of the red sand dunes at 5 PM {the day before|the previous day}', 'Were you taking → had been taking (chấp nhận was taking) · yesterday → the day before'),
+ ('“Can local people earn a living from sustainable tourism here?” the environmentalist asked the officer.', 'The environmentalist asked the officer', 'The environmentalist asked the officer {if|whether} local people could earn a living from sustainable tourism there', 'Can → could · here → there'),
+ ('“Are these magnificent valleys easily accessible by bus now, David?” asked Hoa.', 'Hoa asked David', 'Hoa asked David {if|whether} those magnificent valleys were easily accessible by bus {then|at that time}', 'Are these → those … were · now → then'),
+ ('“Did you admire the glowing lava flow during your trip to the volcano last week, Tim?” asked Mary.', 'Mary wanted to know', 'Mary wanted to know {if|whether} {Tim|he} had admired the glowing lava flow during his trip to the volcano {the previous week|the week before}', 'Did you admire → he had admired · your → his · last week → the previous week'),
+ ('“Do we have to take urgent measures to protect the marine biodiversity?” the student asked the scientist.', 'The student asked the scientist', 'The student asked the scientist {if|whether} {they|we} had to take urgent measures to protect the marine biodiversity', 'Do we have to → they had to'),
+ ('“Are you going to visit Niagara Falls with your family this summer, Sarah?” asked John.', 'John asked Sarah', 'John asked Sarah {if|whether} she was going to visit Niagara Falls with her family that summer', 'Are you going to → she was going to · your → her · this summer → that summer'),
+]
+# Ex19 (gốc) Viết lại có từ cho sẵn
+RW2 = [
+ ('“Do you want to visit the Amazon rainforest this summer, Nam?” asked Phong. (IF)', 'Phong asked Nam', 'Phong asked Nam if he wanted to visit the Amazon rainforest that summer', 'Do you want → he wanted · this summer → that summer'),
+ ('“Are there any rare animals living in this national park?” the tourist asked the ranger. (WHETHER)', 'The tourist asked the ranger', 'The tourist asked the ranger whether there were any rare animals living in that national park', 'Are there → there were · this → that'),
+ ('“Did you take photos of the majestic waterfall yesterday, David?” asked Peter. (HAD)', 'Peter asked David', 'Peter asked David {if|whether} he had taken photos of the majestic waterfall {the day before|the previous day}', 'Did you take → he had taken · yesterday → the day before'),
+ ('“Can local villagers earn money from sustainable eco-tourism?” the reporter asked the guide. (COULD)', 'The reporter asked the guide', 'The reporter asked the guide {if|whether} local villagers could earn money from sustainable eco-tourism', 'Can → could'),
+ ('“Will we climb the snow-covered peak tomorrow morning, Tom?” asked Mary. (WOULD)', 'Mary asked Tom', 'Mary asked Tom {if|whether} {they|we} would climb the snow-covered peak {the following morning|the next morning}', 'Will we → they would · tomorrow morning → the following morning'),
+ ('“Is it risky to walk down the steep slippery slope after heavy rain?” the hiker asked the guide. (WAS)', 'The hiker asked the guide', 'The hiker asked the guide {if|whether} it was risky to walk down the steep slippery slope after heavy rain', 'Is it → it was'),
+ ('“Have scientists found any new marine creatures in the Great Barrier Reef?” asked Linda. (WANTED)', 'Linda', 'Linda wanted to know {if|whether} scientists had found any new marine creatures in the Great Barrier Reef', 'asked → wanted to know · Have … found → had found'),
+ ('“Are these limestone caves easily accessible by boat now?” the traveler asked the resident. (THOSE)', 'The traveler asked the resident', 'The traveler asked the resident {if|whether} those limestone caves were easily accessible by boat {then|at that time}', 'these → those · Are → were · now → then'),
+ ('“Must visitors ask for permission before setting up tents near the volcano?” asked John. (HAD)', 'John asked', 'John asked {if|whether} visitors had to ask for permission before setting up tents near the volcano', 'Must → had to'),
+ ('“Do you know how to protect the marine biodiversity of our oceans, Ba?” asked the teacher. (KNEW)', 'The teacher asked Ba', 'The teacher asked Ba {if|whether} he knew how to protect the marine biodiversity of {their|our} oceans', 'Do you know → he knew · our → their'),
+ ('“Were you taking a boat tour along the river valley at 4 PM yesterday, Sarah?” asked Mark. (BEEN)', 'Mark asked Sarah', 'Mark asked Sarah {if|whether} she had been taking a boat tour along the river valley at 4 PM {the day before|the previous day}', 'Were you taking → had been taking (QKTD → QKHTTD)'),
+ ('“Are tourists allowed to swim near the fragile coral reef or not?” asked the diver. (WHETHER)', 'The diver wanted to know', 'The diver wanted to know whether or not tourists were allowed to swim near the fragile coral reef|The diver wanted to know whether tourists were allowed to swim near the fragile coral reef or not', '“or not” → dùng WHETHER · Are → were'),
+ ('“Does the tour bus go directly to Niagara Falls today, Jane?” asked Peter. (WENT)', 'Peter asked Jane', 'Peter asked Jane {if|whether} the tour bus went directly to Niagara Falls that day', 'Does … go → went · today → that day'),
+ ('“Will you join the photo contest about natural wonders next week, Mai?” asked Hoa. (FOLLOWING)', 'Hoa asked Mai', 'Hoa asked Mai {if|whether} she would join the photo contest about natural wonders the following week', 'Will → would · next week → the following week'),
+ ('“Did they establish this protected nature reserve in the 20th century?” the student asked. (WONDERED)', 'The student', 'The student wondered {if|whether} they {had established|established} that protected nature reserve in the 20th century', 'asked → wondered · Did … establish → had established (sự kiện lịch sử có mốc thời gian nên chấp nhận cả established) · this → that'),
+]
+# Ex5 (gốc) chia & sắp xếp từ trong ngoặc: (câu có ___, gợi ý, mẫu đáp án, giải thích)
+BR = [
+ ('The tourist asked the ranger ___ any dangerous animals in the cavern.', 'there / be / whether', 'whether there were', 'Are there…? → whether there were (any + N số nhiều)'),
+ ('Peter asked Lan ___ to explore Ha Long Bay that weekend.', 'want / she / if', 'if she wanted', 'Do you want…? → if she wanted'),
+ ('Mary asked David ___ the steep rocky cliff with her.', 'climb / he / can / if', 'if he could climb', 'can → could'),
+ ('The environmentalist asked the villagers ___ plastic waste into the coral reef.', 'dump / they / whether / have', 'whether they had dumped', 'have dumped → had dumped'),
+ ('My mother wanted to know ___ the guided trek to the majestic waterfall.', 'enjoy / I / whether', 'whether I {had enjoyed|enjoyed}', 'Did you enjoy…? → whether I had enjoyed (chấp nhận enjoyed)'),
+ ('The student asked Mr. Brown ___ that vast mountain range stretched across several countries.', 'if / know / he', 'if he knew', 'Do you know…? → if he knew'),
+ ('Sarah wanted to know ___ the glowing lava flow the night before.', 'see / the tourists / whether / have', 'whether the tourists had seen', 'have seen → had seen'),
+ ('Phong asked the tour guide ___ easily accessible by bus during the rainy season.', 'the mountain valley / be / if', 'if the mountain valley was', 'Is …? → was'),
+ ('Nam asked his sister ___ her camera to take photos of the red sand dunes.', 'bring / she / have / if', 'if she had brought', 'have brought → had brought'),
+ ('The teacher asked John ___ the project on preserving biodiversity that week.', 'complete / he / must / if', 'if he had to complete', 'must → had to'),
+ ('Jane asked Peter ___ for the annual race around the national park.', 'he / whether / be / ready', 'whether he was ready', 'Are you ready…? → whether he was ready'),
+ ('The explorer wondered ___ permission before entering the deep limestone cave.', 'he / should / ask for / if', 'if he should ask for', 'should giữ nguyên'),
+ ('Tom asked Mary ___ to hike on the slippery slope after the storm.', 'it / whether / be / risky', 'whether it was risky', 'Is it risky…? → whether it was risky'),
+ ('The officer wanted to know ___ in the tropical jungle at that moment.', 'camp / the travelers / be / if', 'if the travelers were camping', 'Are … camping → were camping (at the moment → at that moment)'),
+ ('The reporter asked the scientist ___ any new endangered species in the valley the previous year.', 'discover / they / whether / have', 'whether they had discovered', 'have discovered → had discovered'),
+]
+# Ex16 (gốc) sắp xếp từ
+REO = [
+ ('Anna / Joe / if / planned / asked / climb / any / that / to / mountains / he / summer', 'Anna asked Joe if he planned to climb any mountains that summer'),
+ ('The / guide / whether / tourist / was / there / asked / a / pharmacy / the / near / there', 'The tourist asked the guide whether there was a pharmacy near there'),
+ ('Lan / if / Tom / had / visited / Phong Nha Cave / asked / day / the / he / before', 'Lan asked Tom if he had visited Phong Nha Cave the day before'),
+ ('wanted / know / if / The / environmentalist / to / were / they / protecting / the / coral reef', 'The environmentalist wanted to know if they were protecting the coral reef'),
+ ('Peter / Mary / whether / asked / she / climb / could / steep / the / rocky / cliff / with / him', 'Peter asked Mary whether she could climb the steep rocky cliff with him'),
+ ('My / asked / me / if / father / was / I / ready / explore / to / the / deep / cavern / then', 'My father asked me if I was ready to explore the deep cavern then'),
+ ('The / students / Mr. Brown / whether / asked / they / had / wear / to / helmets / the / in / cave', 'The students asked Mr. Brown whether they had to wear helmets in the cave'),
+ ('Nam / know / whether / wanted / to / David / had / seen / ever / a / live / volcano', 'Nam wanted to know whether David had ever seen a live volcano'),
+ ('The / wondered / hikers / if / mountain / the / path / was / slippery / the / after / storm', 'The hikers wondered if the mountain path was slippery after the storm'),
+ ('Sarah / John / whether / asked / would / he / join / the / eco-tour / the / following / week', 'Sarah asked John whether he would join the eco-tour the following week'),
+ ('The / asked / reporter / the / scientist / that / if / valley / was / rich / in / biodiversity', 'The reporter asked the scientist if that valley was rich in biodiversity'),
+ ('Mary / brother / her / asked / whether / or / not / he / to / wanted / visit / Niagara Falls', 'Mary asked her brother whether or not he wanted to visit Niagara Falls'),
+ ('Hoa / David / if / asked / those / dunes / sand / were / accessible / easily / by / bus', 'Hoa asked David if those sand dunes were easily accessible by bus'),
+ ('The / wanted / guide / know / to / if / travelers / the / taken / had / of / photos / the / waterfall / majestic', 'The guide wanted to know if the travelers had taken photos of the majestic waterfall'),
+ ('The / asked / teacher / Ba / if / he / how / knew / to / preserve / ancient / limestone / karsts', 'The teacher asked Ba if he knew how to preserve ancient limestone karsts'),
+]
+# Ex17 (gốc) viết câu từ gợi ý
+CUE = [
+ ('Phong / ask / Ba / if / he / want / explore / the / limestone / cave / that day', 'Phong asked Ba if he wanted to explore the limestone cave that day'),
+ ('The / tourist / ask / the / ranger / whether / there / be / any / wild / bears / in / the / forest', 'The tourist asked the ranger whether there were any wild bears in the forest'),
+ ('Lan / want / to / know / if / David / have / ever / see / Ban Gioc / Waterfall', 'Lan wanted to know if David had ever seen Ban Gioc Waterfall'),
+ ('My / father / ask / me / whether / I / be / ready / to / climb / the / steep / slope / then', 'My father asked me whether I was ready to climb the steep slope then'),
+ ('Peter / ask / Mary / if / she / can / swim / across / the / deep / river', 'Peter asked Mary if she could swim across the deep river'),
+ ('The / environmentalist / ask / the / villagers / whether / they / be / protect / the / coral / reef', 'The environmentalist asked the villagers whether they were protecting the coral reef'),
+ ('The / teacher / ask / the / students / if / they / complete / their / project / on / biodiversity / the / day / before', 'The teacher asked the students if they had completed their project on biodiversity the day before'),
+ ('Sarah / want / to / know / whether / or / not / the / flight / to / the / island / be / cancelled', 'Sarah wanted to know whether or not the flight to the island {was|had been} cancelled'),
+ ('Tom / ask / John / if / he / will / join / the / eco-tour / the / following / week', 'Tom asked John if he would join the eco-tour the following week'),
+ ('The / hikers / wonder / whether / it / be / risky / to / hike / to / the / snow-covered / peak', 'The hikers wondered whether it was risky to hike to the snow-covered peak'),
+ ('Mary / ask / her / brother / if / he / have to / ask for / permission / before / enter / the / cavern', 'Mary asked her brother if he had to ask for permission before entering the cavern'),
+ ('The / reporter / ask / the / scientist / whether / that / active / volcano / erupt / recently', 'The reporter asked the scientist whether that active volcano had erupted recently'),
+ ('Hoa / ask / David / if / those / sand / dunes / be / easily / accessible / by / car', 'Hoa asked David if those sand dunes were easily accessible by car'),
+ ('The / tour guide / want / to / know / if / the / travelers / take / plenty of / photos / of / the / valley', 'The tour guide wanted to know if the travelers had taken plenty of photos of the valley'),
+ ('Nam / ask / Ba / whether / he / know / how / to / preserve / fragile / natural / wonders', 'Nam asked Ba whether he knew how to preserve fragile natural wonders'),
+]
+# Word form gốc (Ex8) + bổ sung
+WFQ = [
+ ('Ha Long Bay is recognized as one of the most famous ___ wonders in the world.', 'NATURE', 'natural'),
+ ('Thousands of tourists stood on the high cliff and looked at the majestic landscape with great ___.', 'ADMIRE', 'admiration'),
+ ('The local authorities are taking urgent measures for the ___ of ancient limestone caves.', 'PRESERVE', 'preservation'),
+ ('Throwing plastic waste into the ocean can be very ___ to the fragile coral reefs.', 'DESTROY', 'destructive'),
+ ('Developing ___ tourism helps protect the natural landscape while supporting the local community.', 'SUSTAIN', 'sustainable'),
+ ('Cuc Phuong National Park is widely known for its rich ___ and rare plant species.', 'DIVERSE', 'diversity'),
+ ('Many wild animals in this tropical rainforest have become ___ species due to illegal hunting.', 'DANGER', 'endangered'),
+ ('Son Doong Cave attracts numerous brave ___ who want to discover its underground river.', 'EXPLORE', 'explorers'),
+ ('Thanks to the new boat service, this remote paradise island is easily ___ to visitors.', 'ACCESS', 'accessible'),
+ ('The roaring waterfall in the valley is a major tourist ___ that draws thousands of travelers each year.', 'ATTRACT', 'attraction'),
+]
+WFN = [  # bổ sung (Ms.Uyên)
+ ('The tour guide answered all our questions without any ___.', 'HESITATE', 'hesitation', 'without any + danh từ: hesitation (sự do dự).'),
+ ('Before the new road was built, the village was completely ___ in the rainy season.', 'ACCESS', 'inaccessible', 'be completely + adj; nghĩa phủ định (trước khi có đường) → inaccessible.'),
+ ('Many young volunteers are making a great ___ to cleaning up the beach.', 'CONTRIBUTE', 'contribution', 'make a great + danh từ: contribution.'),
+ ('The truck was moving ___ fast on the steep mountain road.', 'DANGER', 'dangerously', 'Bổ nghĩa cho tính từ ‘fast’ → trạng từ dangerously.'),
+ ('The ___ of the waterfall left all the visitors speechless.', 'MAGNIFICENT', 'magnificence', 'The + danh từ + of: magnificence (vẻ tráng lệ).'),
+ ('Hotels inside the national park are not ___ for most students.', 'AFFORD', 'affordable', 'be not + adj: affordable (vừa túi tiền).'),
+ ('The government understands the ___ of protecting the rainforest.', 'URGENT', 'urgency', 'the + danh từ + of: urgency (sự cấp bách).'),
+ ('Visitors must have written ___ to enter the protected area.', 'PERMIT', 'permission', 'have written + danh từ: permission (sự cho phép, giấy phép).'),
+ ('The ___ of Mount Vesuvius in AD 79 destroyed the city of Pompeii.', 'ERUPT', 'eruption', 'The + danh từ + of: eruption (sự phun trào).'),
+ ('More than half of this rainforest is still ___ by scientists.', 'EXPLORE', 'unexplored', 'be still + adj (bị động) + by scientists; nghĩa “vẫn chưa được khám phá” → unexplored.'),
+]

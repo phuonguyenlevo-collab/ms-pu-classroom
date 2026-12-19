@@ -988,6 +988,23 @@ window.PU_LESSONS=[
 ]
 },
 {
+"id": "mBZx610YdKbJXcb4V0rxbe",
+"g": 9,
+"mon": "English",
+"loai": "Ôn tập",
+"ten": "Unit 7 · Natural Wonders of the World",
+"mota": "Unit 7 Global Success 9 · 50 từ vựng có hình chia 4 nhóm, bảng họ từ, ngữ pháp câu tường thuật Yes/No + 304 câu: phát âm, từ vựng, word form, tường thuật, giao tiếp, biển báo, đọc hiểu chia đôi, 2 bài nghe",
+"an": true,
+"tt": 54.5,
+"path": "bai/mBZx610YdKbJXcb4V0rxbe/",
+"files": [
+{
+"n": "Unit7-Natural-wonders-TA9_DE.pdf",
+"u": "https://msuyenclassroom.com/bai/mBZx610YdKbJXcb4V0rxbe/Unit7-Natural-wonders-TA9_DE.pdf"
+}
+]
+},
+{
 "id": "oUvbetnUQUueUt6eqDlgIq",
 "g": 7,
 "mon": "English",
