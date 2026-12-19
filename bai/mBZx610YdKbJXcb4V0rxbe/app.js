@@ -232,9 +232,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('.blank');if(!b)r
 
 /* ================= HỌC: VOCAB · WORD FORM · GRAMMAR ================= */
 function rLearn(){
-  if(S.lsub==='wf'){const cell=x=>x==='−'?'<span class="dash">–</span>':x.split(/\s*(·|≠)\s*/).map(w=>w==='·'||w==='≠'?` <i>${w}</i> `:`<span class="wfw" data-say="${esc(w.replace(/\(.*?\)/g,'').trim())}">${esc(w)}</span>`).join('');
-    return `<div class="card sech"><span class="tg">B</span><h1>Word forms · Họ từ</h1><p class="ins">Đọc theo hàng ngang: động từ → danh từ → người → tính từ → trạng từ. Bấm vào từ để nghe. ≠ là từ trái nghĩa.</p></div>
-<div class="card wfc"><table class="wft"><tr><th>Word family</th><th>Verb</th><th>Noun (sự vật / việc)</th><th>Noun (người)</th><th>Adjective</th><th>Adverb</th></tr>${LEARN.fam.map((r,i)=>`<tr><td><b>${i+1}. ${esc(r[0])}</b></td>${r.slice(1).map(c=>`<td>${cell(c)}</td>`).join('')}</tr>`).join('')}</table></div>`}
+  if(S.lsub==='wf'){const WM=LEARN.wfm||{};const cell=(x,ci)=>x==='−'?'<span class="dash">–</span>':x.split(/\s*(·|≠)\s*/).map(w=>{if(w==='·'||w==='≠')return ` <i>${w}</i> `;const k=WM[w+'@'+ci]?w+'@'+ci:w,m=WM[k],disp=w.replace(/\s*\([^)]*[^\x00-\x7f][^)]*\)/,'');return `<span class="wfw${S.wfAll||WFO.has(k)?' on':''}" data-wk="${esc(k)}" data-say="${esc(w.replace(/\(.*?\)/g,'').trim())}">${esc(disp)}${m?`<em class="wfm">${esc(m)}</em>`:''}</span>`}).join('');
+    return `<div class="card sech"><span class="tg">B</span><h1>Word forms · Họ từ</h1><p class="ins">Đọc theo hàng ngang: động từ → danh từ → người → tính từ → trạng từ. Bấm vào từ để nghe và hiện nghĩa (bấm lần nữa để ẩn). ≠ là từ trái nghĩa.</p><div class="ctl"><button class="btn${S.wfAll?' pri':''}" data-x2="wfall">${S.wfAll?'🙈 Ẩn hết nghĩa':'👁 Hiện hết nghĩa'}</button></div></div>
+<div class="card wfc"><table class="wft"><tr><th>Word family</th><th>Verb</th><th>Noun (sự vật / việc)</th><th>Noun (người)</th><th>Adjective</th><th>Adverb</th></tr>${LEARN.fam.map((r,i)=>`<tr><td><b>${i+1}. ${esc(r[0])}</b></td>${r.slice(1).map((c,j)=>`<td>${cell(c,j+1)}</td>`).join('')}</tr>`).join('')}</table></div>`}
   if(S.lsub==='gram')return `<div class="card sech"><span class="tg">C</span><h1>Reported speech · Yes/No questions</h1><p class="ins">Câu tường thuật – câu hỏi Yes/No. Bấm 🔊 để nghe ví dụ.</p></div>
 <div class="card gbox"><div class="fm">S + <span>asked (+ O) / wanted to know / wondered</span> + <span>if / whether</span> + S + V (lùi thì)</div>
 <div class="gex"><button class="spk" data-say="Do you like hiking, Nam?">🔊</button> “Do you like hiking, Nam?” Lan asked. → <button class="spk" data-say="Lan asked Nam if he liked hiking.">🔊</button> <i>Lan asked Nam <b>if / whether he liked</b> hiking.</i></div>
@@ -247,15 +247,15 @@ function rLearn(){
   let n=0;return `<div class="card sech"><span class="tg">A</span><h1>Vocabulary · 50 từ</h1><p class="ins">Bấm thẻ để nghe từ + câu ví dụ. 📻 Radio đọc cả nhóm (từ đọc 2 lần). 🙈 Che nghĩa để HS đoán nghĩa.</p>
 <div class="ctl" style="flex-basis:100%"><button class="btn${S.hideM?' pri':''}" data-x2="hidem">${S.hideM?'👁 Hiện nghĩa':'🙈 Che nghĩa tiếng Việt'}</button><button class="btn" data-x2="hidem2">${S.hideW?'👁 Hiện từ tiếng Anh':'🙈 Che từ tiếng Anh'}</button></div></div>
 ${LEARN.groups.map(g=>`<div class="card vgrp"><h3>${esc(g.en)} <small>${esc(g.vn)} · ${g.w.length} từ</small> <button class="btn sm gr" data-lradio="${g.id}">${LRAD===g.id?'⏹ Dừng':'📻 Radio'}</button></h3><div class="vcards${S.hideM?' hm':''}${S.hideW?' hw':''}">${g.w.map(x=>{n++;return `<div class="vcard" id="vc-${g.id}-${g.w.indexOf(x)}" data-vw="${esc(x.w)}" data-vex="${esc(x.ex)}"><span class="vn">${n}</span><img src="${x.img}" alt="" loading="lazy"><div class="vt"><b class="ew">${esc(x.w)}</b> <span class="pos">${esc(x.pos)}</span><div class="ipa">${esc(x.ipa)}</div><div class="m">${esc(x.m)}</div><div class="col">→ ${esc(x.col)}</div><div class="vex">“${esc(x.ex)}”</div></div></div>`}).join('')}</div></div>`).join('')}`}
-let LRAD=null;
+let LRAD=null;const WFO=new Set();
 async function lradio(id){const g=LEARN.groups.find(x=>x.id===id);LRAD=id;renderKeep();for(let i=0;i<g.w.length&&LRAD===id;i++){const el=$(`#vc-${id}-${i}`);if(el){el.classList.add('play');el.scrollIntoView({block:'nearest',behavior:'smooth'})}
   await speak(g.w[i].w);await new Promise(r=>setTimeout(r,600));if(LRAD!==id)break;await speak(g.w[i].w);await new Promise(r=>setTimeout(r,500));if(LRAD!==id)break;await speak(g.w[i].ex);await new Promise(r=>setTimeout(r,800));if(el)el.classList.remove('play')}
   if(LRAD===id){LRAD=null;if(S.view==='learn')renderKeep()}}
 document.addEventListener('click',e=>{const r=e.target.closest('[data-lradio]');if(r){const id=r.dataset.lradio;if(LRAD===id){LRAD=null;try{if(curA)curA.pause();speechSynthesis.cancel()}catch(x){}renderKeep()}else lradio(id);return}
-  const x2=e.target.closest('[data-x2]');if(x2){if(x2.dataset.x2==='hidem')S.hideM=!S.hideM;else S.hideW=!S.hideW;save();renderKeep();return}
+  const x2=e.target.closest('[data-x2]');if(x2){if(x2.dataset.x2==='wfall'){S.wfAll=!S.wfAll;if(!S.wfAll)WFO.clear()}else if(x2.dataset.x2==='hidem')S.hideM=!S.hideM;else S.hideW=!S.hideW;save();renderKeep();return}
   const gf=e.target.closest('[data-gofix]');if(gf){S.view='fix';S.sec=gf.dataset.gofix;save();renderAll();scrollTo(0,0);return}
   const v=e.target.closest('.vcard');if(v){v.classList.add('flip');setTimeout(()=>v.classList.remove('flip'),400);speak(v.dataset.vw).then(()=>new Promise(r=>setTimeout(r,350))).then(()=>speak(v.dataset.vex));return}
-  const w=e.target.closest('.wfw[data-say]');if(w){/* handled by data-say */}});
+  const w=e.target.closest('.wfw[data-wk]');if(w){const k=w.dataset.wk;w.classList.toggle('on');w.classList.contains('on')?WFO.add(k):WFO.delete(k)}});
 
 /* ================= GỌI TÊN ================= */
 const present=()=>S.cls.filter(n=>!S.absent[n]);
