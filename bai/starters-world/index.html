@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi" data-notone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starters World · Thế giới game Starters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,600;0,800;0,900;1,800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="world.css">
+</head>
+<body>
+<header id="top">
+ <button class="pb" id="bHome" title="Về bản đồ">🗺️</button>
+ <b class="logo">STARTERS<span>WORLD</span></b>
+ <button class="pb" id="bUnits">📚 <span id="uLbl">Unit</span></button>
+ <button class="pb" id="bVoice">🔊 <span id="vLbl">Giọng</span></button>
+ <button class="pb" id="bHero"><img id="heroImg" class="pxi" alt=""> Nhân vật</button>
+ <span class="sp"></span>
+ <button class="pb turn" id="bTurn" title="Bấm để đổi lượt (random chia đều)">👤 <span id="tLbl">Lượt chơi</span></button>
+ <span class="zoom"><button class="pb" id="zm">A−</button><b id="zv">100%</b><button class="pb" id="zp">A+</button></span>
+</header>
+<main id="world"></main>
+<main id="game" hidden></main>
+<div class="ov" id="ov"><div class="box" id="ovBox"></div></div>
+<div id="toast"></div>
+<div id="fx"></div>
+<script src="px.js"></script>
+<script src="units.js"></script>
+<script src="lines.js"></script>
+<script src="audio.js"></script>
+<script src="world.js"></script>
+<script src="g-restaurant.js"></script>
+<script src="g-market.js"></script>
+<script src="g-adventure.js"></script>
+<script src="../../pu-kit.js" data-id="sw-starters"></script>
+</body>
+</html>
