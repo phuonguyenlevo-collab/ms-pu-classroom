@@ -115,9 +115,17 @@ async function post(row){const url=CFG().scriptUrl;const q=LS.get('pu-queue',[])
 function row(type,extra){const m=lessonMeta();return Object.assign({t:new Date().toISOString(),ten:P.name,id:LID,bai:m.ten||document.title,khoi:m.g!=null?m.g:'',loai:type,che_do:P.mode==='group'?'Cả lớp':'Cá nhân'},extra||{})}
 
 /* ---------- trạng thái ---------- */
-const P=window.PU={music:v=>window.PUM&&(v===undefined?PUM.toggle():PUM.set(!!v)),name:'',mode:'solo',roster:[],start:Date.now(),sfx:k=>{try{SFX[k]&&SFX[k]()}catch(e){}},
+const P=window.PU={music:v=>window.PUM&&(v===undefined?PUM.toggle():PUM.set(!!v)),name:'',mode:'solo',roster:[],cls:'',start:Date.now(),sfx:k=>{try{SFX[k]&&SFX[k]()}catch(e){}},
   report(score){return post(row('Nộp bài',score))},call:n=>n||(P.mode==='group'?'cả lớp':P.name)||DEFNAME(),
-  saveRoster(r){P.roster.splice(0,P.roster.length,...r);LS.set('pu-roster',P.roster.slice());try{sessionStorage.setItem('pu-session',JSON.stringify({name:P.name,mode:P.mode,roster:P.roster.slice()}))}catch(e){}}};
+  saveRoster(r){P.roster.splice(0,P.roster.length,...r);LS.set('pu-roster',P.roster.slice());if(P.mode==='group'&&P.cls)LS.set('pu-roster-'+P.cls,P.roster.slice());try{sessionStorage.setItem('pu-session',JSON.stringify({name:P.name,mode:P.mode,roster:P.roster.slice(),cls:P.cls}))}catch(e){}openMark()}};
+/* nhớ tiến độ theo lớp: mỗi bài ghi danh sách lớp đang học dở (pu-open-<mã bài>) cho tới khi cô bấm 🏁 Kết thúc bài */
+const OPK=()=>'pu-open-'+LID;
+function openMark(){if(!P.cls)return;const o=LS.get(OPK(),{});o[P.cls]={mode:P.mode,name:P.name,roster:P.roster.slice(),t:Date.now()};LS.set(OPK(),o)}
+function endLesson(){try{window.PU_ENDLESSON&&window.PU_ENDLESSON()}catch(e){}
+  const o=LS.get(OPK(),{});delete o[P.cls];LS.set(OPK(),o);
+  try{localStorage.removeItem(TK);localStorage.removeItem('pu-timer-'+LID)}catch(e){}
+  try{inkWipe()}catch(e){}try{sessionStorage.removeItem('pu-session')}catch(e){}}
+P.endLesson=endLesson;
 
 /* ---------- giao diện ---------- */
 const CSS=`
@@ -153,6 +161,7 @@ const CSS=`
 .pu-pick b{font:900 italic 21px/1.15 "Be Vietnam Pro"}.pu-pick small{font-size:13px;color:#4d5a4f;font-weight:600}
 .pu-ic{font-size:40px;line-height:1}
 .pu-cont{flex-direction:row;justify-content:space-between;background:#ffecc5;padding:12px 16px;margin-top:6px}.pu-cont b{font-size:17px}
+.pu-open{margin:4px 0 10px;padding:10px 12px;border:2.5px dashed #8f0500;border-radius:16px;background:#fffbe9}.pu-open small{font-weight:600;opacity:.75}.pu-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.pu-chips .pu-cont{flex:1 1 180px;margin:0}.pu-cc{padding:4px 12px;border:2px solid #3a1806;border-radius:999px;background:#ffecc5;font-weight:800;cursor:pointer}.pu-dock .pu-end{background:#044529;color:#fff}
 .pu-cnt{font-weight:800;color:#4d5a4f;font-size:14px}
 @media(max-width:480px){.pu-two{grid-template-columns:1fr}}
 .pu-link{background:none;border:0;color:#02301c;font-weight:800;text-decoration:underline;cursor:pointer;font-size:14px;padding:6px 0}
@@ -252,18 +261,24 @@ const rosterKey=()=>'pu-roster';
 const SS={get(k,d){try{const v=sessionStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function gate(){return new Promise(done=>{
   const m=lessonMeta();const last=LS.get('pu-name','');const sess=SS.get('pu-session',null);
-  const fin=(name,mode,roster)=>{P.name=name;P.mode=mode;P.roster=roster;window.PU_STUDENT=name;window.PU_MODE=mode;window.PU_ROSTER=roster;SS.set('pu-session',{name,mode,roster});box.remove();SFX.pick();done()};
+  const fin=(name,mode,roster,cls)=>{cls=String(cls||(mode==='solo'?name:'Lớp đông')).trim();P.name=name;P.mode=mode;P.roster=roster;P.cls=cls;window.PU_STUDENT=name;window.PU_MODE=mode;window.PU_ROSTER=roster;window.PU_CLASS=cls;SS.set('pu-session',{name,mode,roster,cls});openMark();box.remove();SFX.pick();done()};
+  const open=Object.entries(LS.get(OPK(),{})).sort((a,b)=>b[1].t-a[1].t);const clsL=LS.get('pu-classes',[]);
+  const ago=t=>{const d=Math.round((Date.now()-t)/864e5);return d<1?'hôm nay':d===1?'hôm qua':d+' ngày trước'};
   const box=el(`<div class="pu-ov"><div class="pu-card">
    <p class="pu-x">Merry Christmas!</p><h2>${esc(m.ten||document.title)}</h2>
    <div id="puS1"><p>Hôm nay cô dạy lớp nào?</p>
-    ${sess?`<button class="pu-pick pu-cont" data-k="cont"><b>Tiếp tục như bài trước</b><small>${sess.mode==='group'?'Lớp đông · '+sess.roster.length+' học sinh':'Lớp 1 học sinh · '+esc(sess.name)}</small></button>`:''}
+    ${open.length?`<div class="pu-open"><b>📌 Đang học dở bài này</b> <small>(bấm để vào lại đúng chỗ đang học)</small><div class="pu-chips">${open.map(([c,v],i)=>`<button class="pu-pick pu-cont" data-k="op" data-i="${i}"><b>${v.mode==='group'?'👨‍👩‍👧‍👦 ':'⭐ '}${esc(c)}</b><small>${v.mode==='group'?v.roster.length+' HS · ':''}${ago(v.t)}</small></button>`).join('')}</div></div>`:''}
+    ${sess&&!open.some(([c])=>c===sess.cls)?`<button class="pu-pick pu-cont" data-k="cont"><b>Tiếp tục như bài trước</b><small>${sess.mode==='group'?esc(sess.cls||'Lớp đông')+' · '+sess.roster.length+' học sinh':'Lớp 1 học sinh · '+esc(sess.name)}</small></button>`:''}
     <div class="pu-two"><button class="pu-pick" data-k="group"><span class="pu-ic">👨‍👩‍👧‍👦</span><b>Lớp đông</b><small>Cô nhập tên HS hôm nay · random · thi đua</small></button>
     <button class="pu-pick" data-k="solo"><span class="pu-ic">⭐</span><b>Lớp 1 học sinh</b><small>Nhập tên em đó · nộp bài cho cô</small></button></div></div>
    <div id="puS2" style="display:none"><p>Tên của em là gì?</p>
     <input class="pu-in" id="puName" maxlength="40" placeholder="Tên học sinh…" value="${esc(last)}" autocomplete="off">
     <div class="pu-row"><button class="pu-btn main" id="puGo">Vào làm bài →</button><button class="pu-link" data-k="back">← Quay lại</button></div>
     <button class="pu-link" id="puAnon">Không nhập tên (gọi là ${esc(DEFNAME())})</button></div>
-   <div id="puS3" style="display:none"><p>Danh sách học sinh hôm nay: mỗi dòng một tên, thêm bớt thoải mái.</p>
+   <div id="puS3" style="display:none"><p>Tên lớp <small>(máy nhớ tiến độ riêng từng lớp)</small></p>
+    <input class="pu-in" id="puCls" maxlength="30" placeholder="VD: 9A2, Lớp tối T3…" autocomplete="off" list="puClsL"><datalist id="puClsL">${clsL.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+    ${clsL.length?`<div class="pu-chips">${clsL.slice(0,12).map(c=>`<button class="pu-link pu-cc" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}
+    <p>Danh sách học sinh: mỗi dòng một tên, thêm bớt thoải mái.</p>
     <textarea class="pu-ta" id="puRoster" placeholder="Nguyễn Văn An&#10;Trần Bảo Ngọc&#10;…"></textarea>
     <div class="pu-row"><button class="pu-btn lime" id="puGroupGo">Bắt đầu cả lớp →</button><button class="pu-link" data-k="back">← Quay lại</button><span id="puCnt" class="pu-cnt"></span></div></div>
   </div></div>`);
@@ -271,14 +286,18 @@ function gate(){return new Promise(done=>{
   const inp=$b('#puName'),ta=$b('#puRoster');
   const cnt=()=>{$b('#puCnt').textContent=ta.value.split('\n').filter(x=>x.trim()).length+' học sinh'};ta.oninput=cnt;
   box.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(!k)return;SFX.tap();const v=k.dataset.k;
-    if(v==='cont')fin(sess.name,sess.mode,sess.roster);
+    if(v==='cont')fin(sess.name,sess.mode,sess.roster,sess.cls);
+    else if(v==='op'){const [c,o]=open[+k.dataset.i];const r=o.mode==='group'?(LS.get('pu-roster-'+c,null)||o.roster):o.roster;fin(o.name,o.mode,r,c)}
     else if(v==='solo'){show(1);setTimeout(()=>inp.focus(),30)}
-    else if(v==='group'){show(2);ta.value=LS.get(rosterKey(),[]).join('\n');cnt();setTimeout(()=>ta.focus(),30)}
+    else if(v==='group'){show(2);ta.value=LS.get(rosterKey(),[]).join('\n');cnt();setTimeout(()=>$b('#puCls').focus(),30)}
     else if(v==='back')show(0)});
   $b('#puGo').onclick=()=>{const n=inp.value.trim().replace(/\s+/g,' ');if(!n){inp.focus();inp.style.borderColor='#e63946';return}LS.set('pu-name',n);fin(n,'solo',[n])};
   inp.onkeydown=e=>{if(e.key==='Enter')$b('#puGo').click()};
   $b('#puAnon').onclick=()=>fin(DEFNAME(),'solo',[DEFNAME()]);
-  $b('#puGroupGo').onclick=()=>{const r=[...new Set(ta.value.split('\n').map(s=>s.trim().replace(/\s+/g,' ')).filter(Boolean))];if(!r.length){ta.focus();return}LS.set(rosterKey(),r);fin('Lớp đông','group',r)};
+  const ci=$b('#puCls');const loadCls=()=>{const r=LS.get('pu-roster-'+ci.value.trim(),null);if(r){ta.value=r.join('\n');cnt()}};ci.oninput=loadCls;ci.onchange=loadCls;
+  box.addEventListener('click',e=>{const c=e.target.closest('.pu-cc');if(!c)return;ci.value=c.dataset.c;loadCls();ta.focus()});
+  $b('#puGroupGo').onclick=()=>{const r=[...new Set(ta.value.split('\n').map(s=>s.trim().replace(/\s+/g,' ')).filter(Boolean))];if(!r.length){ta.focus();return}
+    const c=ci.value.trim().replace(/\s+/g,' ')||'Lớp đông';LS.set(rosterKey(),r);LS.set('pu-roster-'+c,r);LS.set('pu-classes',[c].concat(LS.get('pu-classes',[]).filter(x=>x!==c)).slice(0,30));fin('Lớp đông','group',r,c)};
 })}
 
 /* ---------- thanh công cụ ---------- */
@@ -286,19 +305,19 @@ let panel=null;const closePanel=()=>{if(panel){(panel.parentNode||panel).remove(
 document.addEventListener('pointerdown',e=>{if(!panel)return;const t=e.target;if(panel.contains(t)||(t.closest&&t.closest('.pu-dock,.pu-fab')))return;closePanel()},true);
 function openPanel(h){closePanel();panel=el(`<div class="pu-panel">${h}</div>`).firstElementChild;return panel}
 function dock(){
-  const b=[`<button class="pu-tg" data-a="min" title="Thu gọn">≡</button>`,`<button class="pu-me" data-a="me">${esc(P.mode==='group'?'Lớp đông · '+P.roster.length+' HS':P.name)}</button>`];
+  const b=[`<button class="pu-tg" data-a="min" title="Thu gọn">≡</button>`,`<button class="pu-me" data-a="me">${esc(P.mode==='group'?(P.cls&&P.cls!=='Lớp đông'?P.cls:'Lớp đông')+' · '+P.roster.length+' HS':P.name)}</button>`];
   if(TOOLS.includes('timer'))b.push('<button data-a="timer">Đồng hồ</button>');
   if(TOOLS.includes('random')&&P.mode==='group')b.push('<button data-a="random" class="pu-hot">Thi đua · Random</button>');
   if(TOOLS.includes('board'))b.push('<button data-a="board">Bảng ghi chú</button>');
   b.push(`<button data-a="music" class="pu-mu" title="Nhạc nền: bật/tắt, YouTube, âm lượng">${muLabel()}</button>`);
   if(lessonFiles().length)b.push(`<button data-a="files" class="pu-fl">📥 Tài liệu (${lessonFiles().length})</button>`);
-  b.push('<button data-a="submit">Nộp bài</button>',`<button data-a="home">Trang chủ</button>`);
+  b.push('<button data-a="submit">Nộp bài</button>');if(window.PU_ENDLESSON)b.push('<button data-a="end" class="pu-end" title="Kết thúc bài: xoá tiến độ đã nhớ của lớp này">🏁 Kết thúc bài</button>');b.push(`<button data-a="home">Trang chủ</button>`);
   const d=el(`<div class="pu-dock">${b.join('')}</div>`).firstElementChild;
   d.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;SFX.tap();const k=a.dataset.a;
     if(k==='min'){d.classList.toggle('min');closePanel()}
     else if(k==='music')musicP()
     else if(k==='files')filesP()
-    else if(k==='me')meP();else if(k==='timer')timerP();else if(k==='random')classP();else if(k==='board')board();else if(k==='submit')submit();
+    else if(k==='me')meP();else if(k==='timer')timerP();else if(k==='random')classP();else if(k==='board')board();else if(k==='submit')submit();else if(k==='end')endP();
     else if(k==='home')leaveAsk(()=>{location.href=ROOT+'index.html'})});
 }
 /* tài liệu tải về (file mềm cô tải lên ở trang chủ → Giáo viên → Sửa tên & phân loại → 📎) */
@@ -336,8 +355,8 @@ function timerP(){const p=openPanel(`<h3>Đồng hồ đếm ngược</h3><div c
 if(TM.end)setTimeout(runT,0);
 
 /* lớp đông: thi đua · random chia đều · cô tự chọn · cộng/trừ điểm */
-const TK='pu-thidua-'+LID;
-const TD=()=>{const d=LS.get(TK,null);const st=d&&d.day===new Date().toDateString()?d:{day:new Date().toDateString(),pts:{},done:[],off:[],cur:''};P.roster.forEach(n=>{if(st.pts[n]==null)st.pts[n]=0});return st};
+let TK='pu-thidua-'+LID;
+const TD=()=>{const d=LS.get(TK,null);const st=d&&(P.cls||d.day===new Date().toDateString())?d:{day:new Date().toDateString(),pts:{},done:[],off:[],cur:''};P.roster.forEach(n=>{if(st.pts[n]==null)st.pts[n]=0});return st};
 const saveTD=st=>LS.set(TK,st);
 P.points=()=>TD().pts;
 let callEl=null;
@@ -553,6 +572,11 @@ async function submit(){let sc=null;try{sc=window.PU_GETSCORE?window.PU_GETSCORE
   const ok=await post(row('Nộp bài',base));closePanel();SFX.win();
   toast(ok?'Cô đã nhận bài của '+P.call()+' rồi nha!':'Đã lưu, máy sẽ gửi cho cô khi có mạng/khi cô nối Sheet.')}}
 
+/* kết thúc bài: xoá tiến độ đã nhớ của lớp này rồi về trang chủ */
+function endP(){const who=P.mode==='group'?'lớp '+P.cls:P.name;
+  const p=openPanel(`<h3>🏁 Kết thúc bài cho ${esc(who)}?</h3><p>Máy đang nhớ chỗ học dở, đáp án đã chọn và điểm thi đua của ${esc(who)} ở bài này. Kết thúc bài sẽ <b>xoá hết</b> để lần sau học lại từ đầu.</p><p>Muốn lưu điểm về Sheet thì bấm "Nộp bài" trước nha.</p><div class="pu-row"><button class="pu-btn red" data-x="ok">🏁 Kết thúc & xoá tiến độ</button><button class="pu-btn" data-x="close">Học tiếp</button></div>`);
+  p.onclick=e=>{const x=e.target.closest('[data-x]');if(!x)return;closePanel();if(x.dataset.x!=='ok')return;endLesson();SFX.end();toast('Đã kết thúc bài cho '+who+'!');setTimeout(()=>{location.href=ROOT+'index.html'},900)}}
+
 /* ---------- khởi động ---------- */
 
 /* ---------- tone màu chung của web: Marshmallow/Ribbon/Garland/Sugar Cookie/Hot Cacao ----------
@@ -682,7 +706,8 @@ async function boot(){
   await gate();
   post(row('Vào bài'));
   try{nameSwap()}catch(e){}
-  try{document.dispatchEvent(new CustomEvent('pu:ready',{detail:{mode:P.mode,name:P.name,roster:P.roster.slice()}}))}catch(e){}
+  TK='pu-thidua-'+LID+(P.cls?'-'+P.cls:'');
+  try{document.dispatchEvent(new CustomEvent('pu:ready',{detail:{mode:P.mode,name:P.name,roster:P.roster.slice(),cls:P.cls}}))}catch(e){}
   for(const s of LOAD)await loadScript(new URL(s,location.href).href);
   dock();freshFiles();try{boardFab()}catch(e){}try{inkBoot()}catch(e){}
   await loadMusic();if(window.PUM){PUM.onChange(muSync);muSync();PUM.start()}
