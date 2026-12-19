@@ -13,7 +13,7 @@ def hsh(t):
         if h==0:break
     return s
 VO={'h':('af_heart','en-us'),'b':('af_bella','en-us'),'g':('bm_george','en-gb')}
-L=json.load(open(sys.argv[1]));vs=sys.argv[2:] or ['h','b','g']
+L=json.load(open(sys.argv[1]));vs=sys.argv[2:] or ['h','b']  # 19/12: chị bỏ giọng George, chỉ 2 giọng nữ
 for v in vs:
     os.makedirs(R+'audio/'+v,exist_ok=True)
     for i,t in enumerate(L):

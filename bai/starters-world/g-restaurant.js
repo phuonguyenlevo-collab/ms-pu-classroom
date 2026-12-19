@@ -1,13 +1,13 @@
 /* 🍔 NHÀ HÀNG CỦA MS.UYÊN – HS làm bồi bàn (L1–L3) rồi làm khách gọi món (L4) */
 (function(){
 const {$,$$,esc,shuffle,pick}=SW;
-const CAST=['pinky','cap','straw','cat','graycat','bee','frog','flower','mush','santa','bunny','bear','grandpa','grandma','princess','beanie','bow'];
-const VO={pinky:'h',cap:'g',straw:'g',cat:'b',graycat:'g',bee:'b',frog:'g',flower:'h',mush:'b',santa:'g',bunny:'b',bear:'g',grandpa:'g',grandma:'h',princess:'b',beanie:'g',bow:'h'};
+const CAST=['strawberry','tomato','apple','orange','lemon','peach','pineapple','bread','cookie','mushroom','flower','daisy','lettuce','frog','bear','bunny','cat','fox'];
+const VO={};CAST.forEach((c,i)=>VO[c]=i%2?'b':'h');
 const L=SW_LINES;
 const css=`
 .stage.restaurant{background:#f3d9a4;background-image:linear-gradient(45deg,#e9c88a 25%,transparent 25%,transparent 75%,#e9c88a 75%),linear-gradient(45deg,#e9c88a 25%,transparent 25%,transparent 75%,#e9c88a 75%);background-size:48px 48px;background-position:0 0,24px 24px;display:flex;flex-direction:column}
 .rs-wall{background:#ffe3c2;background-size:auto;border-bottom:6px solid var(--ink);padding:.6em .8em .2em;background-image:linear-gradient(#e76f51 0 14px,#fff 14px 18px,transparent 18px),repeating-linear-gradient(90deg,#ffe3c2 0 26px,#ffd3a8 26px 52px);position:relative}
-.rs-name{position:absolute;right:1em;top:.25em;font-family:'Press Start 2P',monospace;font-size:.7rem;background:#e63946;color:#fff;padding:.4em .6em;border:3px solid var(--ink);border-radius:4px;box-shadow:3px 3px 0 var(--ink)}
+.rs-name{position:absolute;right:1em;top:.25em;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:.7rem;background:#e63946;color:#fff;padding:.4em .6em;border:3px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink)}
 .rs-tables{display:flex;justify-content:space-around;gap:1em;min-height:13em;align-items:flex-end;padding-top:1.4em}
 .rs-seat{flex:1;max-width:17em;display:flex;flex-direction:column;align-items:center;cursor:pointer;position:relative}
 .rs-seat.empty{opacity:.35;cursor:default}
@@ -17,42 +17,42 @@ const css=`
 .rs-seat .bubble .qn{font-size:1.3em;color:#e63946}
 .rs-cust{width:6.5em;transition:transform .3s}
 .rs-seat.in .rs-cust{animation:walkin .6s}@keyframes walkin{from{transform:translateX(-120%)}}
-.rs-table{width:9em;height:1.6em;background:#a0522d;border:4px solid var(--ink);border-radius:4px;margin-top:-1.2em;box-shadow:0 6px 0 #6b3a1e;display:flex;justify-content:center;gap:.2em;align-items:flex-end}
+.rs-table{width:9em;height:1.6em;background:#a0522d;border:4px solid var(--ink);border-radius:16px;margin-top:-1.2em;box-shadow:0 6px 0 #6b3a1e;display:flex;justify-content:center;gap:.2em;align-items:flex-end}
 .rs-table img{width:1.8em;margin-top:-1.4em}
 .rs-seat .bar{width:8em;margin-top:.7em}
 .rs-seat:hover:not(.empty) .rs-cust{transform:scale(1.05)}
 .rs-mid{display:flex;align-items:center;gap:1em;padding:.6em 1em;flex-wrap:wrap}
 .rs-waiter{width:5.5em}
 .rs-tray{flex:1;min-height:4.6em;background:#d4d7e0;border:4px solid var(--ink);border-radius:50px;display:flex;align-items:center;gap:.4em;padding:.3em 1em;box-shadow:0 5px 0 #9aa0b0;flex-wrap:wrap}
-.rs-tray .ti{display:flex;align-items:center;gap:.1em;background:#fff;border:3px solid var(--ink);border-radius:8px;padding:.1em .3em;cursor:pointer}
+.rs-tray .ti{display:flex;align-items:center;gap:.1em;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:.1em .3em;cursor:pointer}
 .rs-tray .ti img{width:2.6em}.rs-tray .ti b{font-size:1.2em;color:#e63946}
 .rs-tray .hint{opacity:.6;font-weight:700}
 .rs-info{display:flex;flex-direction:column;gap:.3em}
 .rs-counter{margin-top:auto;background:#b5651d;border-top:6px solid var(--ink);padding:.7em;display:grid;grid-template-columns:repeat(auto-fill,minmax(6.4em,1fr));gap:.5em;background-image:linear-gradient(#c97b38 0 10px,transparent 10px)}
-.dish{background:#fff8e7;border:3px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);padding:.3em;display:flex;flex-direction:column;align-items:center;gap:.1em;position:relative}
-.dish img.px{width:2.9em}.dish .pxg{width:3em}.dish b{font-size:.95rem}.dish:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.dish{background:#fff8e7;border:3px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink);padding:.3em;display:flex;flex-direction:column;align-items:center;gap:.1em;position:relative}
+.dish img.px{width:2.9em}.dish .pxg{width:3em}.dish b{font-size:.95rem}.dish:active{transform:translate(2px,2px);box-shadow:0 1px 0 var(--ink)}
 .dish .price{position:absolute;top:-.5em;right:-.4em;background:var(--gold);border:2px solid var(--ink);border-radius:999px;padding:0 .35em;font-size:.8rem}
-.dish.bwr:after{content:'mượn';position:absolute;top:.2em;left:.2em;font-size:.6rem;background:#ddd;border-radius:4px;padding:0 .2em}
+.dish.bwr:after{content:'mượn';position:absolute;top:.2em;left:.2em;font-size:.6rem;background:#ddd;border-radius:16px;padding:0 .2em}
 .coins{display:inline-flex;align-items:center;gap:.2em}.coins img{width:1.6em}
 .heart-up{position:absolute;left:50%;top:20%;font-size:2em;animation:up 1s forwards;pointer-events:none}@keyframes up{to{transform:translateY(-60px);opacity:0}}
 /* level 4 – em là khách */
 .c4{display:grid;grid-template-columns:minmax(16em,1fr) 1.4fr;gap:1em;padding:1em;flex:1}
-.menuboard{background:#2f4f3a;border:5px solid #7a4a22;border-radius:8px;box-shadow:inset 0 0 0 3px #1d3326,5px 5px 0 var(--ink);color:#fff;padding:.8em}
-.menuboard h3{font-family:'Press Start 2P',monospace;font-size:.85rem;color:#ffe066;margin:.2em 0 .6em;text-align:center}
+.menuboard{background:#2f4f3a;border:5px solid #7a4a22;border-radius:16px;box-shadow:inset 0 0 0 3px #1d3326,5px 5px 0 var(--ink);color:#fff;padding:.8em}
+.menuboard h3{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:.85rem;color:#ffe066;margin:.2em 0 .6em;text-align:center}
 .menuboard .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.6em,1fr));gap:.45em}
 .menuboard .dish{color:var(--ink)}
 .c4 .scene{display:flex;flex-direction:column;gap:.7em}
 .c4 .talk{display:flex;align-items:flex-end;gap:.8em}.c4 .talk img{width:6em}.c4 .talk .bubble{flex:1;font-size:1.1rem}
-.mission{background:#fff;border:4px dashed var(--ink);border-radius:10px;padding:.6em .8em}
-.mission .need{display:flex;gap:.6em;flex-wrap:wrap;margin-top:.3em}.mission .need span{border:2px solid var(--ink);border-radius:6px;padding:.1em .4em;background:#eee}.mission .need span.ok{background:#b8f0a8}
-.build{background:#fff8e7;border:4px solid var(--ink);border-radius:10px;padding:.6em;box-shadow:4px 4px 0 var(--ink)}
+.mission{background:#fff;border:4px dashed var(--ink);border-radius:16px;padding:.6em .8em}
+.mission .need{display:flex;gap:.6em;flex-wrap:wrap;margin-top:.3em}.mission .need span{border:2px solid var(--ink);border-radius:16px;padding:.1em .4em;background:#eee}.mission .need span.ok{background:#b8f0a8}
+.build{background:#fff8e7;border:4px solid var(--ink);border-radius:16px;padding:.6em;box-shadow:0 4px 0 var(--ink)}
 .build .line{min-height:2.6em;border-bottom:3px dashed var(--ink);display:flex;flex-wrap:wrap;gap:.3em;align-items:center;padding:.2em;font-size:1.15rem}
-.build .line span{background:#d9f7c9;border:2px solid var(--ink);border-radius:6px;padding:.05em .4em}
-.tiles{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.6em}.tile{background:#fff;border:3px solid var(--ink);border-radius:8px;box-shadow:2px 2px 0 var(--ink);padding:.25em .6em;font-size:1.15rem;font-weight:800}.tile.used{visibility:hidden}
-.cart{background:#fff;border:4px solid var(--ink);border-radius:10px;padding:.5em .7em;display:flex;align-items:center;gap:.5em;flex-wrap:wrap;min-height:4em}
+.build .line span{background:#d9f7c9;border:2px solid var(--ink);border-radius:16px;padding:.05em .4em}
+.tiles{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.6em}.tile{background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:0 2px 0 var(--ink);padding:.25em .6em;font-size:1.15rem;font-weight:800}.tile.used{visibility:hidden}
+.cart{background:#fff;border:4px solid var(--ink);border-radius:16px;padding:.5em .7em;display:flex;align-items:center;gap:.5em;flex-wrap:wrap;min-height:4em}
 .cart img{width:2.6em}.cart .tot{margin-left:auto;font-size:1.2rem}
-.wallet{display:flex;gap:.5em;flex-wrap:wrap;align-items:center}.coin{width:3.4em;height:3.4em;border-radius:50%;background:#ffca3a;border:4px solid var(--ink);box-shadow:inset -4px -4px 0 #e0a100,3px 3px 0 var(--ink);font-family:'Press Start 2P',monospace;font-size:.7rem;display:flex;align-items:center;justify-content:center}
-.coin.note{border-radius:6px;width:4.6em;background:#9be37a;box-shadow:inset -4px -4px 0 #5fb23e,3px 3px 0 var(--ink)}
+.wallet{display:flex;gap:.5em;flex-wrap:wrap;align-items:center}.coin{width:3.4em;height:3.4em;border-radius:50%;background:#ffca3a;border:4px solid var(--ink);box-shadow:inset -4px -4px 0 #e0a100,3px 3px 0 var(--ink);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:.7rem;display:flex;align-items:center;justify-content:center}
+.coin.note{border-radius:16px;width:4.6em;background:#9be37a;box-shadow:inset -4px -4px 0 #5fb23e,3px 3px 0 var(--ink)}
 .plate{min-width:10em;min-height:3.8em;border:4px dashed var(--ink);border-radius:50px;display:flex;gap:.3em;align-items:center;justify-content:center;padding:.3em;background:#fff}
 .plate .coin{width:2.4em;height:2.4em;font-size:.55rem}
 @media(max-width:800px){.c4{grid-template-columns:1fr}}
@@ -71,7 +71,7 @@ function startWaiter(el,lv){const CFG=[{slots:1,N:6,pat:0,show:'pic'},{slots:2,N
   const items=menuItems(8);const menu=shuffle(items).slice(0,Math.min(12,Math.max(8,items.length)));
   S={lv,CFG,menu,N:CFG.N,done:0,ok:0,bad:0,coins:0,queue:CFG.N,seats:Array(CFG.slots).fill(null),tray:[],timers:[],castBag:[]};
   el.innerHTML=`<div class="rs-wall"><span class="rs-name">Ms.Uyên's Restaurant</span><div class="rs-tables">${S.seats.map((_,i)=>`<div class="rs-seat empty" data-seat="${i}"></div>`).join('')}</div></div>
-   <div class="rs-mid"><img class="pxi rs-waiter" src="${PX.chibi(Object.assign({},PX.CAST[SW.st.hero],{hold:'tray',face:'happy'}))}"><div class="rs-tray" id="tray"></div><div class="rs-info"><button class="pb sm" id="trEmpty">🗑 Đổ khay</button><button class="pb sm" id="hearAll">🔊 Nghe lại</button></div></div>
+   <div class="rs-mid"><img class="pxi rs-waiter" src="${PX.cast(SW.st.hero,'happy',{tray:1})}"><div class="rs-tray" id="tray"></div><div class="rs-info"><button class="pb sm" id="trEmpty">🗑 Đổ khay</button><button class="pb sm" id="hearAll">🔊 Nghe lại</button></div></div>
    <div class="rs-counter" id="counter">${menu.map(it=>`<button class="dish ${it.borrow?'bwr':''}" data-w="${esc(it.w)}">${SW.pic(it.img)}${CFG.show==='audio'?'':`<b>${esc(it.w)}</b>`}</button>`).join('')}</div>`;
   vTray();hud();SW.line('r_hi','g');
   el.addEventListener('click',onClick);
@@ -100,7 +100,7 @@ function onClick(e){if(!S)return;const d=e.target.closest('[data-w]'),h=e.target
   if(h){speakOrder(+h.dataset.hear);return}
   if(tj){const x=S.tray[+tj.dataset.tj];x.n--;if(!x.n)S.tray.splice(+tj.dataset.tj,1);vTray();SW.sfx('tap');return}
   if(d){const it=S.menu.find(x=>x.w===d.dataset.w);if(trayCount()>=6){SW.toast('Khay đầy rồi! Phục vụ khách trước nhé 😅');return}
-    const x=S.tray.find(t=>t.it===it);if(x)x.n++;else S.tray.push({it,n:1});SW.sfx('pop');SW.say(it.w);
+    const x=S.tray.find(t=>t.it===it);if(x)x.n++;else S.tray.push({it,n:1});SW.sfx('pop');
     SW.fly(SW.pic(it.img),d,$('#tray'),450).then(()=>{vTray();auto()});return}
   if(seat&&!seat.classList.contains('empty'))serve(+seat.dataset.seat)}
 function auto(){if(!S)return;const act=S.seats.map((c,i)=>c?i:-1).filter(i=>i>=0);if(act.length!==1)return;const c=S.seats[act[0]];const need=c.order.reduce((a,o)=>a+o.n,0);if(trayCount()>=need)serve(act[0])}

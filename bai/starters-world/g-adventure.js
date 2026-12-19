@@ -4,18 +4,18 @@ const {$,$$,esc,shuffle,pick}=SW;
 const LN=SW_LINES;
 const PLACES=[['1f332','Rừng thì thầm','#7cc95a'],['1f344','Làng nấm','#f7b2a8'],['1f309','Cầu cầu vồng','#8fd3ff'],['1f573','Hang tối','#8b8fa3'],['1f3d5','Trại nghỉ chân','#c3e88d'],['1f30b','Núi lửa','#ff9f6e'],['26f0','Đỉnh tuyết','#dfefff'],['1f3f0','Lâu đài','#c8b6ff'],['1f525','Đường lửa','#ffcf70']];
 const css=`
-.stage.adventure{background:#7cc95a;background-image:radial-gradient(#8fd66b 20%,transparent 21%),radial-gradient(#6fb94f 20%,transparent 21%);background-size:28px 28px;background-position:0 0,14px 14px}
+.stage.adventure{background:#9bd667;background-image:radial-gradient(#a8de76 18%,transparent 19%),radial-gradient(#8ccc5a 14%,transparent 15%);background-size:90px 90px,60px 60px;background-position:0 0,30px 40px}
 .av-trail{position:relative;height:calc(100vh - 200px);min-height:26em}.av-deco{position:absolute;width:2.6em;transform:translate(-50%,-50%);opacity:.95;pointer-events:none}
 .av-trail svg{position:absolute;inset:0;width:100%;height:100%}
 .av-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;z-index:3}
-.av-node .ring{width:5.4em;height:5.4em;border-radius:50%;border:5px solid var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 rgba(0,0,0,.3)}
+.av-node .ring{width:5.4em;height:5.4em;border-radius:50%;border:4px solid var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.3)}
 .av-node .ring img{width:3.6em}
-.av-node b{background:#fff;border:3px solid var(--ink);border-radius:6px;padding:.05em .4em;margin-top:.3em;font-size:.85rem;white-space:nowrap}
+.av-node b{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:.05em .4em;margin-top:.3em;font-size:.85rem;white-space:nowrap}
 .av-node.lock{filter:grayscale(.8) brightness(.9)}.av-node.done .ring{border-color:#2b9a3a}.av-node.done b:after{content:' ✔';color:#2b9a3a}
 .av-node.cur .ring{animation:bob 1s infinite;border-color:#e63946}
 .av-hero{position:absolute;width:4.2em;transform:translate(-50%,-115%);z-index:5;transition:left .9s ease-in-out,top .9s ease-in-out;pointer-events:none}
 .av-goal{position:absolute;transform:translate(-50%,-50%);z-index:3;text-align:center}.av-goal img{width:5em}
-.av-start{position:absolute;bottom:1em;left:1em;font-family:'Press Start 2P',monospace;font-size:.8rem;background:#5d8f43;color:#fff;border:3px solid var(--ink);padding:.5em;border-radius:6px;box-shadow:3px 3px 0 var(--ink)}
+.av-start{position:absolute;bottom:1em;left:1em;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:.8rem;background:#5d8f43;color:#fff;border:3px solid var(--ink);padding:.5em;border-radius:16px;box-shadow:0 3px 0 var(--ink)}
 .av-go{position:absolute;right:1em;bottom:1em;z-index:6;font-size:1.2rem}
 .hearts{letter-spacing:.1em}
 /* thẻ thử thách */
@@ -25,12 +25,12 @@ const css=`
 .qc .qbig img.px{width:7.5em}.qc .qbig .pxg{width:9em}
 .qc .qtxt{font-size:1.5rem;margin:.3em 0}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:.6em;margin-top:.6em}
-.opt{background:#fff;border:4px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);padding:.5em;font-size:1.3rem;font-weight:900;display:flex;align-items:center;justify-content:center;gap:.3em;min-height:2.6em}
+.opt{background:#fff;border:4px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink);padding:.5em;font-size:1.3rem;font-weight:900;display:flex;align-items:center;justify-content:center;gap:.3em;min-height:2.6em}
 .opt img.px{width:4.2em}.opt .pxg{width:5em}.opt.ok{background:#b8f0a8}.opt.no{background:#ffb3b3}
 .letters{display:flex;gap:.3em;justify-content:center;flex-wrap:wrap;margin:.5em 0}
-.lb{width:2.2em;height:2.4em;border:3px solid var(--ink);border-radius:6px;background:#fff;font-size:1.5rem;font-weight:900;display:flex;align-items:center;justify-content:center;text-transform:none}
+.lb{width:2.2em;height:2.4em;border:3px solid var(--ink);border-radius:16px;background:#fff;font-size:1.5rem;font-weight:900;display:flex;align-items:center;justify-content:center;text-transform:none}
 .lb.blank{background:#fff1c2;border-style:dashed}.lb.cur{outline:3px solid #e63946}
-.qc input.typ{font:inherit;font-size:1.6rem;text-align:center;border:4px solid var(--ink);border-radius:8px;padding:.3em;width:min(14em,90%)}
+.qc input.typ{font:inherit;font-size:1.6rem;text-align:center;border:4px solid var(--ink);border-radius:16px;padding:.3em;width:min(14em,90%)}
 .qtimer{margin:.4em auto 0;max-width:20em}
 .boss img.mon{width:7em;animation:bob .8s infinite}
 `;
@@ -43,10 +43,10 @@ function layout(n){const pts=[];for(let i=0;i<n;i++){const t=i/(n-1);const x=9+t
 function deco(P){let h='';const D=['1f332','1f333','1f33b','1f338','1f344','1f332'];let n=0,t=0;while(n<26&&t<500){t++;const x=3+Math.random()*94,y=5+Math.random()*90;if(P.some(p=>Math.abs(p[0]-x)<8&&Math.abs(p[1]-y)<16))continue;if(x>86&&y>25&&y<55)continue;h+=`<img class="px av-deco" data-px="${D[n%D.length]}" style="left:${x}%;top:${y}%">`;n++}return h}
 function begin(el,lv){const W=SW.words();if(W.length<4){SW.toast('Cần ít nhất 4 từ vựng, chị chọn thêm unit nhé');return}
   S={lv,C:CFG[lv],W,hp:3,coins:0,pos:0,ok:0,bad:0,bag:[]};const n=S.C.st;S.pts=layout(n);S.places=Array.from({length:n},(_,i)=>PLACES[i%PLACES.length]);
-  const P=S.pts;el.innerHTML=`<div class="av-trail" id="trail"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="4,92 ${P.map(p=>p.join(',')).join(' ')} 93,40" fill="none" stroke="#3c3f4a" stroke-width="4.2" vector-effect="non-scaling-stroke" style="stroke-width:34px"/><polyline points="4,92 ${P.map(p=>p.join(',')).join(' ')} 93,40" fill="none" stroke="#f4f1e8" stroke-dasharray="10 12" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg>
+  const P=S.pts;el.innerHTML=`<div class="av-trail" id="trail"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="4,92 ${P.map(p=>p.join(',')).join(' ')} 93,40" fill="none" stroke="#e8c78c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:44px"/><polyline points="4,92 ${P.map(p=>p.join(',')).join(' ')} 93,40" fill="none" stroke="#c99a5b" stroke-dasharray="2 18" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:7px"/></svg>
    ${P.map((p,i)=>`<button class="av-node" data-node="${i}" style="left:${p[0]}%;top:${p[1]}%"><span class="ring" style="background:${S.places[i][2]}">${SW.pic(S.places[i][0])}</span><b>${i+1}. ${S.places[i][1]}</b></button>`).join('')}
    <div class="av-goal" style="left:93%;top:40%">${S.C.boss?`<img class="pxi" src="${PX.cast('monster','angry')}" style="width:5em"><br>`:''}${SW.pic('1f4b0')}<br><b class="chip">Kho báu</b></div>
-   ${deco(P)}<div class="av-start">START</div><img class="pxi av-hero" id="avHero" src="${PX.cast(SW.st.hero==='explorer'?'explorer':SW.st.hero,'happy',{extra:'backpack'})}">
+   ${deco(P)}<div class="av-start">START</div><img class="pxi av-hero" id="avHero" src="${PX.cast(SW.st.hero,'happy',{bag:'#b5651d'})}">
    <button class="pb go av-go" id="avGo">▶ Vào trạm 1</button></div>`;
   el.addEventListener('click',click);moveHero(-1);vNodes();hud();SW.line('a_go','g')}
 function moveHero(i){const h=$('#avHero');if(!h)return;const p=i<0?[6,88]:i>=S.C.st?[93,40]:S.pts[i];h.style.left=p[0]+'%';h.style.top=p[1]+'%'}

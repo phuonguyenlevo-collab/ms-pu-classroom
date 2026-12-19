@@ -9,27 +9,27 @@ const css=`
 .stage.market{background:#eef6ff;display:grid;grid-template-columns:minmax(15em,22em) 1fr;gap:0}
 .mk-left{background:#ffe9b8;border-right:5px solid var(--ink);padding:.8em;display:flex;flex-direction:column;gap:.7em}
 .mk-mum{display:flex;align-items:flex-end;gap:.5em}.mk-mum img{width:5em}.mk-mum .bubble{flex:1;font-size:.95rem}
-.paper{background:#fffdf5;border:3px solid var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.25);padding:.7em .8em .6em 1.6em;position:relative;transform:rotate(-1.2deg);background-image:repeating-linear-gradient(transparent 0 1.9em,#bcd7ff 1.9em 2em)}
+.paper{background:#fffdf5;border:3px solid var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.25);padding:.7em .8em .6em 1.6em;position:relative;transform:rotate(-1.2deg);background-image:repeating-linear-gradient(transparent 0 1.9em,#bcd7ff 1.9em 2em)}
 .paper:before{content:'';position:absolute;top:-.7em;left:45%;width:1.2em;height:1.2em;border-radius:50%;background:#e63946;border:3px solid var(--ink)}
-.paper h4{margin:.1em 0 .4em;font-family:'Press Start 2P',monospace;font-size:.7rem}
+.paper h4{margin:.1em 0 .4em;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:.7rem}
 .li{display:flex;align-items:center;gap:.4em;min-height:2em;font-size:1.12rem;cursor:pointer}
 .li img{width:1.9em}.li.ok{color:#2b9a3a}.li.ok:after{content:'✔';margin-left:auto;font-size:1.3em}
 .li .qn{color:#e63946;font-weight:900}
 .li.hid{color:#999}
-.mk-cart{background:#fff;border:4px solid var(--ink);border-radius:10px;padding:.5em;min-height:6em}
-.mk-cart .cv{display:flex;flex-wrap:wrap;gap:.3em;margin-top:.3em}.mk-cart .ci{display:flex;align-items:center;border:2px solid var(--ink);border-radius:8px;padding:.1em .3em;background:#f3f3f3;cursor:pointer}.mk-cart .ci img{width:2.3em}.mk-cart .ci b{color:#e63946}
+.mk-cart{background:#fff;border:4px solid var(--ink);border-radius:16px;padding:.5em;min-height:6em}
+.mk-cart .cv{display:flex;flex-wrap:wrap;gap:.3em;margin-top:.3em}.mk-cart .ci{display:flex;align-items:center;border:2px solid var(--ink);border-radius:16px;padding:.1em .3em;background:#f3f3f3;cursor:pointer}.mk-cart .ci img{width:2.3em}.mk-cart .ci b{color:#e63946}
 .mk-right{display:flex;flex-direction:column}
-.mk-sign{background:#e63946;color:#fff;text-align:center;font-family:'Press Start 2P',monospace;font-size:1rem;padding:.6em;border-bottom:5px solid var(--ink);text-shadow:2px 2px 0 var(--ink);letter-spacing:2px}
+.mk-sign{background:#e63946;color:#fff;text-align:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1rem;padding:.6em;border-bottom:5px solid var(--ink);text-shadow:2px 2px 0 var(--ink);letter-spacing:2px}
 .mk-tabs{display:flex;gap:.4em;flex-wrap:wrap;padding:.6em .6em 0;background:#cfe6ff}
-.mk-tab{border:3px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0;padding:.35em .8em;font-weight:900;background:#fff}
+.mk-tab{border:3px solid var(--ink);border-bottom:0;border-radius:16px 8px 0 0;padding:.35em .8em;font-weight:900;background:#fff}
 .mk-tab.on{transform:translateY(3px);box-shadow:none}
 .mk-shelf{flex:1;border-top:5px solid var(--ink);padding:.8em;display:grid;grid-template-columns:repeat(auto-fill,minmax(7.4em,1fr));gap:1.4em .7em;align-content:start;
  background:repeating-linear-gradient(#f7efe0 0 9.1em,#a0522d 9.1em 9.7em,#6b3a1e 9.7em 10em)}
 .mk-item{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:.1em;padding:.2em;position:relative}
 .mk-item img.px{width:4.2em;transition:transform .15s}.mk-item .pxg{width:4.2em}.mk-item:hover img{transform:translateY(-4px) scale(1.05)}
-.mk-item .tag{background:#fff;border:2px solid var(--ink);border-radius:4px;padding:0 .35em;font-size:.9rem;display:flex;gap:.3em}.mk-item .tag i{font-style:normal;color:#e63946}
+.mk-item .tag{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:0 .35em;font-size:.9rem;display:flex;gap:.3em}.mk-item .tag i{font-style:normal;color:#e63946}
 .mk-foot{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;padding:.6em .8em;border-top:5px solid var(--ink);background:#fff8e7}
-.mk-pay{background:#fff8e7;border:4px solid var(--ink);border-radius:10px;padding:.8em;margin:.8em;box-shadow:4px 4px 0 var(--ink)}
+.mk-pay{background:#fff8e7;border:4px solid var(--ink);border-radius:16px;padding:.8em;margin:.8em;box-shadow:0 4px 0 var(--ink)}
 .mk-pay .rcpt{background:#fff;border:2px dashed var(--ink);padding:.5em .8em;font-family:monospace;font-size:1.05rem;max-width:22em}
 .mk-pay .rcpt div{display:flex;justify-content:space-between;gap:1em}
 @media(max-width:800px){.stage.market{grid-template-columns:1fr}.mk-left{border-right:0;border-bottom:5px solid var(--ink)}}
@@ -45,7 +45,7 @@ function begin(el,lv){const CFG=[{n:3,qty:false,show:'pic',time:0},{n:4,qty:true
   const all=Object.entries(SW_ITEMS).map(([w,m])=>Object.assign({w},m));const mine=pool.list;const shelf={};
   AISLES.forEach(a=>{const m=mine.filter(it=>a[2].includes(it.k));if(!m.length)return;const fill=shuffle(all.filter(x=>a[2].includes(x.k)&&!m.some(y=>y.w===x.w))).slice(0,Math.max(0,8-m.length));shelf[a[0]]=shuffle(m.concat(fill))});
   S={lv,CFG,mine,shelf,aisle:Object.keys(shelf)[0],R:3,r:0,err:0};
-  el.innerHTML=`<div class="mk-left"><div class="mk-mum"><img class="pxi" src="${PX.chibi(Object.assign({},MUM,{face:'happy'}))}"><div class="bubble" id="mumSay">Mẹ nhờ con đi siêu thị nhé!</div></div>
+  el.innerHTML=`<div class="mk-left"><div class="mk-mum"><img class="pxi" src="${PX.cast('mum','happy')}"><div class="bubble" id="mumSay">Mẹ nhờ con đi siêu thị nhé!</div></div>
    <div class="paper"><h4>SHOPPING LIST</h4><div id="list"></div></div><div class="mk-cart"><b>🛒 Xe đẩy của em</b><div class="cv" id="cart"></div></div></div>
    <div class="mk-right" id="mkR"></div>`;
   el.addEventListener('click',click);round()}
@@ -69,7 +69,7 @@ function click(e){if(!S)return;const t=e.target;const ai=t.closest('[data-ai]'),
   if(t.id==='mumAgain'){mumMsg();return}
   if(ai){S.aisle=ai.dataset.ai;SW.sfx('door');vShop();return}
   if(hr&&S.CFG.show!=='audio'){const x=S.L[+hr.dataset.hear];SW.say(qn(x.it,x.n),'h');return}
-  if(w&&S.stage==='shop'){const it=S.shelf[S.aisle].find(x=>x.w===w.dataset.w);SW.say(it.w);SW.sfx('pop');const c=S.cart.find(x=>x.it.w===it.w);if(c)c.n++;else S.cart.push({it,n:1});
+  if(w&&S.stage==='shop'){const it=S.shelf[S.aisle].find(x=>x.w===w.dataset.w);SW.sfx('pop');const c=S.cart.find(x=>x.it.w===it.w);if(c)c.n++;else S.cart.push({it,n:1});
     SW.fly(SW.pic(it.img),w,$('#cart'),450).then(()=>{if(!S)return;vCart();vList()});return}
   if(cj&&S.stage==='shop'){const c=S.cart[+cj.dataset.cj];c.n--;if(!c.n)S.cart.splice(+cj.dataset.cj,1);SW.sfx('tap');vCart();vList();return}
   if(t.id==='checkout'&&S.stage==='shop'){check();return}
@@ -87,7 +87,7 @@ function check(){const extra=S.cart.filter(c=>!S.L.some(x=>x.it.w===c.it.w));con
   else{k='m_many';msg=`Lấy dư rồi: <b>${more.map(x=>esc(x.it.w)).join(', ')}</b>`}
   $('#mumSay').innerHTML=msg;SW.line(k,'h');SW.toast(msg,2600)}
 function payScreen(){S.stage='pay';const T=total();
-  $('#mkR').innerHTML=`<div class="mk-sign">★ CHECKOUT ★</div><div class="mk-pay"><div class="row"><img class="pxi" style="width:5em" src="${PX.cast('beanie','happy')}"><div class="bubble">That's ${T} dollars, please.</div></div>
+  $('#mkR').innerHTML=`<div class="mk-sign">★ CHECKOUT ★</div><div class="mk-pay"><div class="row"><img class="pxi" style="width:5em" src="${PX.cast('cashier','happy')}"><div class="bubble">That's ${T} dollars, please.</div></div>
    <div class="rcpt">${S.L.map(x=>`<div><span>${esc(qn(x.it,x.n))}</span><span>${x.n} × $${x.it.p}</span></div>`).join('')}<div style="border-top:2px dashed var(--ink);margin-top:.3em"><b>TOTAL</b><b>$${T}</b></div></div>
    <p><b>💵 Bấm tiền trong ví để trả.</b> ${S.lv===2?'Có thể đưa tiền chẵn, cô thu ngân sẽ thối lại.':'Trả đúng số tiền nhé.'}</p>
    <div class="wallet">${[1,2,5,10,20].map(v=>`<button class="coin ${v>=5?'note':''}" data-coin="${v}">$${v}</button>`).join('')}</div>

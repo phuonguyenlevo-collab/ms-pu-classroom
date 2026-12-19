@@ -30,10 +30,10 @@ PX.load=function(code,n){n=n||22;const key=code+'@'+n;if(cache.has(key))return c
 /* vẽ thẳng 1 hình pixel lên canvas bản đồ (mỗi ô = 1 pixel) */
 PX.stamp=async function(ctx,code,n,x0,y0){const r=await PX.load(code,n);if(!r.grid)return;const W=r.W;
   for(let y=0;y<W;y++)for(let x=0;x<W;x++){const v=r.grid[y*W+x];if(v){ctx.fillStyle=v;ctx.fillRect(x0+x,y0+y,1,1)}}};
-PX.pic=function(code,cls){if(!code)return'';code=String(code);let k=1;const m=code.match(/\*(\d)$/);if(m){k=+m[1];code=code.replace(/\*\d$/,'')}
+PX.pic=function(code,cls){if(window.KW)return PX.stk(code,cls);if(!code)return'';code=String(code);let k=1;const m=code.match(/\*(\d)$/);if(m){k=+m[1];code=code.replace(/\*\d$/,'')}
   const parts=code.split('+');let h='';for(let i=0;i<k;i++)parts.forEach(c=>{h+=`<img class="px ${cls||''}" data-px="${c}" alt="">`});
   return parts.length>1||k>1?`<span class="pxg">${h}</span>`:h};
-function hydrate(root){(root.querySelectorAll?root:document).querySelectorAll('img[data-px]:not([data-ok])').forEach(im=>{im.dataset.ok=1;
+function hydrate(root){if(window.KW){(root.querySelectorAll?root:document).querySelectorAll('img[data-px]:not([data-ok])').forEach(im=>{im.dataset.ok=1;im.classList.add('stk');im.src=PX.src(im.dataset.px)});return}(root.querySelectorAll?root:document).querySelectorAll('img[data-px]:not([data-ok])').forEach(im=>{im.dataset.ok=1;
   PX.load(im.dataset.px).then(r=>{if(r.url)im.src=r.url})})}
 PX.hydrate=hydrate;
 new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches&&n.matches('img[data-px]'))hydrate(n.parentNode||document);else if(n.querySelector&&n.querySelector('img[data-px]'))hydrate(n)})}).observe(document.documentElement,{childList:true,subtree:true});
@@ -104,6 +104,11 @@ PX.chibi=function(o){o=Object.assign({skin:'#ffffff',shirt:'#5aa7ff',pants:'#fff
   let out=outline(g,W,H,OUT);out=shade(out,W,H,.88);
   const url=toURL(out,W,H,6);ccache.set(key,url);return url};
 
+/* ---------- phong cách mới (19/12): sticker vector dễ thương ---------- */
+PX.stk=function(code,cls){if(!code)return'';code=String(code);let k=1;const m=code.match(/\*(\d)$/);if(m){k=+m[1];code=code.replace(/\*\d$/,'')}
+  const parts=code.split('+');let h='';for(let i=0;i<k;i++)parts.forEach(c=>{h+=`<img class="px stk ${cls||''}" src="${PX.src(c)}" alt="">`});
+  return parts.length>1||k>1?`<span class="pxg">${h}</span>`:h};
+const OLD={pinky:'strawberry',cap:'cashier',straw:'orange',graycat:'cat',bee:'lemon',santa:'tomato',bow:'peach',grandpa:'bread',grandma:'daisy',princess:'flower',beanie:'cashier',mush:'mushroom'};
 /* các nhân vật có sẵn */
 PX.CAST={
  pinky:{skin:'#fff',hair:'#ff9cc2',hs:'bob',shirt:'#ff6fae'},
@@ -128,5 +133,5 @@ PX.CAST={
  explorer:{skin:'#fff',hat:'safari',shirt:'#6a994e',extra:'backpack'},
  monster:{skin:'#8e5bd6',ears:'cat',earC:'#6a3fb0',shirt:'#6a3fb0',pants:'#6a3fb0'},
 };
-PX.cast=(id,face,more)=>PX.chibi(Object.assign({},PX.CAST[id]||PX.CAST.pinky,{face:face||'ok'},more||{}));
+PX.cast=(id,face,more)=>window.KW?KW.cast(KW.CAST[id]?id:(OLD[id]||'strawberry'),face,more):PX.chibi(Object.assign({},PX.CAST[id]||PX.CAST.pinky,{face:face||'ok'},more||{}));
 })();

@@ -52,14 +52,14 @@ SW.sfx=k=>{try{SFX[k]&&SFX[k]()}catch(e){}};
 
 /* ---------- giọng đọc (mp3 Kokoro 3 giọng) ---------- */
 const AU=window.SW_AUDIO||{};const AS={};for(const v in AU)AS[v]=new Set(AU[v]);
-const VNAME={h:'Heart',b:'Bella',g:'George'};
+const VNAME={h:'Heart',b:'Bella'};if(ST&&ST.v==='g')ST.v='auto';
 const MOOD={n:{r:1,keep:true,t:'Bình thường'},fun:{r:1.1,keep:false,t:'😄 Vui tươi'},calm:{r:.9,keep:false,t:'😌 Trầm ấm'}};
 let cur=null,curEnd=null;
 SW.stop=function(){if(cur){cur.onended=cur.onerror=null;try{cur.pause()}catch(e){}cur=null}try{speechSynthesis.cancel()}catch(e){}const e=curEnd;curEnd=null;e&&e(false)};
 /* who = giọng gợi ý của nhân vật ('h'|'b'|'g') */
-SW.voiceFor=function(text,who){if(ST.v==='h'||ST.v==='b'||ST.v==='g')return ST.v;if(ST.v==='auto'&&who)return who;return 'hbg'[parseInt(hsh(text),36)%3]};
+SW.voiceFor=function(text,who){if(who==='g')who='h';if(ST.v==='h'||ST.v==='b')return ST.v;if(ST.v!=='mix'&&who)return who;return 'hb'[parseInt(hsh(text),36)%2]};
 SW.say=function(text,who){return new Promise(res=>{SW.stop();text=String(text).replace(/’/g,"'");const h=hsh(text);let v=SW.voiceFor(text,who);
-  if(!(AS[v]&&AS[v].has(h)))v=['h','b','g'].find(x=>AS[x]&&AS[x].has(h));
+  if(!(AS[v]&&AS[v].has(h)))v=['h','b'].find(x=>AS[x]&&AS[x].has(h));
   const md=MOOD[ST.mood]||MOOD.n;curEnd=res;
   if(v){const a=new Audio('audio/'+v+'/'+h+'.mp3');cur=a;a.playbackRate=ST.spd*md.r;try{a.preservesPitch=md.keep;a.mozPreservesPitch=md.keep;a.webkitPreservesPitch=md.keep}catch(e){}
     a.onended=()=>{if(cur===a){cur=null;curEnd=null;res(true)}};a.onerror=()=>{if(cur===a){cur=null;fb()}};a.play().catch(()=>{if(cur===a){cur=null;fb()}});return}
@@ -113,7 +113,7 @@ function unitsP(){const firstImg=u=>(u.W.find(w=>!/\*|\+/.test(w[1]))||u.W[0])[1
 /* ---------- bảng giọng đọc ---------- */
 function voiceP(){const card=(k,ch,t,d)=>`<button class="vc ${ST.v===k?'on':''}" data-v="${k}"><img class="pxi" src="${PX.cast(ch,'happy')}"><b>${t}</b><small>${d}</small></button>`;
   const b=SW.modal(`<div class="mh"><h3>🔊 Giọng đọc</h3><button class="pb sm" data-close>✕</button></div>
-  <div class="vgrid">${card('auto','frog','🎭 Theo nhân vật','Bạn nữ: Heart/Bella · bạn nam: George')}${card('h','pinky','Heart','Nữ · Mỹ · ấm áp')}${card('b','bow','Bella','Nữ · Mỹ · tươi vui')}${card('g','cap','George','Nam · Anh')}${card('mix','bee','🔀 Luân phiên','Đổi giọng theo từng câu')}</div>
+  <div class="vgrid">${card('auto','frog','🎭 Theo nhân vật','Mỗi nhân vật 1 giọng Heart hoặc Bella')}${card('h','strawberry','Heart','Giọng nữ · ấm áp')}${card('b','peach','Bella','Giọng nữ · tươi vui')}${card('mix','lemon','🔀 Luân phiên','Đổi Heart/Bella theo từng câu')}</div>
   <h4>Tốc độ đọc</h4><div class="seg" id="sSeg">${[[.8,'🐢 Chậm'],[.9,'Hơi chậm'],[1,'Vừa'],[1.15,'🐇 Nhanh']].map(([v,t])=>`<button data-s="${v}" class="${ST.spd==v?'on':''}">${t}</button>`).join('')}</div>
   <h4>Kiểu giọng</h4><div class="seg" id="mSeg">${Object.entries(MOOD).map(([k,m])=>`<button data-m="${k}" class="${ST.mood===k?'on':''}">${m.t}</button>`).join('')}</div>
   <p class="note">“Vui tươi” đọc cao và nhanh hơn một chút, “Trầm ấm” đọc thấp và chậm hơn (máy chỉnh cao độ, không phải cảm xúc thật).</p>
@@ -124,7 +124,7 @@ function voiceP(){const card=(k,ch,t,d)=>`<button class="vc ${ST.v===k?'on':''}"
     if(e.target.id==='vTry')SW.say("Can I have some orange juice, please?")}}
 function vLbl(){$('#vLbl').textContent=ST.v==='auto'?'Theo nhân vật':ST.v==='mix'?'Luân phiên':VNAME[ST.v]}
 /* ---------- chọn nhân vật ---------- */
-const HEROES=['pinky','cap','cat','frog','bee','bunny','bear','mush','flower','santa','beanie','bow','graycat','princess','explorer','straw'];
+const HEROES=window.KW?KW.HEROES:[];if(!HEROES.includes(ST.hero))ST.hero='strawberry';
 function heroP(){const b=SW.modal(`<div class="mh"><h3>🧒 Chọn nhân vật của em</h3><button class="pb sm" data-close>✕</button></div><div class="hgrid">${HEROES.map(h=>`<button class="hc ${ST.hero===h?'on':''}" data-h="${h}"><img class="pxi" src="${PX.cast(h)}"></button>`).join('')}</div>`);
   b.onclick=e=>{const h=e.target.closest('[data-h]');if(!h)return;ST.hero=h.dataset.h;save();SW.sfx('coin');$$('.hc',b).forEach(x=>x.classList.toggle('on',x===h));heroLbl();document.dispatchEvent(new Event('sw:hero'))}}
 function heroLbl(){$('#heroImg').src=PX.cast(ST.hero,'happy')}
@@ -134,7 +134,7 @@ $('#uLbl').textContent=SW.unitLabel();vLbl();heroLbl();
 
 /* ===================== BẢN ĐỒ PIXEL ===================== */
 const GW=240,GH=135;
-const CP=[[6,124],[40,121],[82,118],[108,106],[104,90],[72,84],[40,78],[26,62],[40,48],[76,46],[112,52],[142,64],[176,70],[204,60],[212,42],[194,28],[160,24],[180,12],[214,10],[236,10]];
+const CP=[[6,124],[40,121],[82,118],[108,106],[104,90],[72,84],[40,78],[26,62],[40,48],[76,46],[112,52],[142,64],[176,70],[204,60],[212,44],[194,32],[160,30],[178,21],[212,20],[236,20]];
 function spline(P,step){const out=[];for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||P[i+1];for(let t=0;t<1;t+=step){const t2=t*t,t3=t2*t;
   out.push([.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)])}}out.push(P[P.length-1]);return out}
 const PATH=spline(CP,.02);const LEN=[0];for(let i=1;i<PATH.length;i++)LEN.push(LEN[i-1]+Math.hypot(PATH[i][0]-PATH[i-1][0],PATH[i][1]-PATH[i-1][1]));const TOT=LEN[LEN.length-1];
@@ -153,28 +153,43 @@ const STATIONS=[
 ];
 SW.STATIONS=STATIONS;
 let heroF=LS.get('sw-heroF',0);
-async function drawMap(cv){const x=cv.getContext('2d');let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  // cỏ
-  for(let y=0;y<GH;y++)for(let i=0;i<GW;i++){const n=R();x.fillStyle=n<.08?'#5fb23e':n<.16?'#84d052':((i>>3)+(y>>3))%2?'#72c247':'#6dbd43';x.fillRect(i,y,1,1)}
-  // đường
-  const dist=(px,py)=>{let m=1e9;for(let k=0;k<PATH.length;k+=1){const d=(PATH[k][0]-px)**2+(PATH[k][1]-py)**2;if(d<m)m=d}return Math.sqrt(m)};
-  const D=new Float32Array(GW*GH);for(let y=0;y<GH;y++)for(let i=0;i<GW;i++)D[y*GW+i]=dist(i+.5,y+.5);
-  for(let y=0;y<GH;y++)for(let i=0;i<GW;i++){const d=D[y*GW+i];if(d<6.2){x.fillStyle=d>5.2?'#2b2d36':d>4.6?'#4a4e5a':'#3c3f4a';x.fillRect(i,y,1,1)}}
-  // vạch giữa đường
-  for(let k=0;k<PATH.length;k+=1){if(Math.floor(LEN[k]/4)%2)continue;x.fillStyle='#f4f1e8';x.fillRect(Math.round(PATH[k][0]),Math.round(PATH[k][1]),1,1)}
-  // trang trí: tránh đường
-  const ok=(cx,cy,r)=>{for(let y=cy-r;y<=cy+r;y++)for(let i=cx-r;i<=cx+r;i++){if(i<0||y<0||i>=GW||y>=GH)return false;if(D[y*GW+i]<8)return false}return true};
-  const deco=[['1f332',14,26],['1f333',14,10],['1f33b',9,14],['1f344',7,8],['1f338',6,10],['1f338',7,6]];const placed=[];
-  for(const [c,n,cnt] of deco){let tries=0,k=0;while(k<cnt&&tries<900){tries++;const cx=4+R()*(GW-8-n)|0,cy=14+R()*(GH-20-n)|0;if(cx<70&&cy<26)continue;if(!ok(cx+n/2|0,cy+n/2|0,n/2|0))continue;if(placed.some(p=>Math.abs(p[0]-cx)<n&&Math.abs(p[1]-cy)<n))continue;placed.push([cx,cy]);await PX.stamp(x,c,n,cx,cy);k++}}}
-function worldHTML(){return `<div class="mapwrap" id="mapwrap"><canvas id="mapcv" width="${GW}" height="${GH}"></canvas>
-  <div class="title"><img data-px="1f5fa" class="px"><span><b>ROAD</b><b>MAP</b></span></div>
-  <div class="start" style="left:${(CP[0][0]+2)/GW*100}%;top:${(CP[0][1]-12)/GH*100}%">START</div>
-  <div class="trophy" style="left:${(CP[CP.length-1][0]-10)/GW*100}%;top:${(CP[CP.length-1][1]-4)/GH*100}%" data-st="board"><img data-px="1f3c6" class="px"><small>Bảng vàng</small></div>
-  ${STATIONS.map((s,i)=>{const [px,py]=at(s.f);const L=px/GW*100,T=py/GH*100;return `<button class="pin ${s.soon?'soon':''}" data-st="${s.id}" style="left:${L}%;top:${T}%"><i class="pinic"></i><span class="sign ${s.side>0?'r':'l'} ${py<30?'dn':''}"><img data-px="${s.icon}" class="px"><span><b>${i+1}. ${esc(s.t)}</b>${s.soon?'<small>🔒 Sắp ra mắt</small>':`<small class="en">${s.en}</small>`}</span></span></button>`}).join('')}
-  <img class="pxi walker" id="walker" alt="">
-  <div class="cloud c1"><img data-px="2601" class="px"></div><div class="cloud c2"><img data-px="2601" class="px"></div>
+/* bản đồ vẽ vector: đồng cỏ, đường đất, đá, cây, hoa (phong cách dễ thương) */
+function mapSVG(){const K=1600/GW;let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;const O='#5b3a29';
+  const P=PATH.map(p=>[p[0]*K,p[1]*K]);const d='M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+  const near=(x,y,r)=>P.some(p=>(p[0]-x)**2+(p[1]-y)**2<r*r);
+  const STP=STATIONS.map(s=>{const [x,y]=at(s.f);return[x*K,y*K]});
+  const busy=(x,y)=>near(x,y,95)||STP.some(p=>Math.abs(p[0]-x)<150&&Math.abs(p[1]-y)<70)||(x<430&&y<170)||(x>1450&&y<190);
+  let g='<rect width="1600" height="900" fill="#9bd667"/>';
+  for(let i=0;i<70;i++){const x=R()*1600,y=R()*900;g+=`<ellipse cx="${x|0}" cy="${y|0}" rx="${60+R()*120|0}" ry="${30+R()*60|0}" fill="${R()<.5?'#a8de76':'#8ccc5a'}" opacity=".55"/>`}
+  for(let i=0;i<420;i++){const x=R()*1600,y=R()*900;if(near(x,y,64))continue;const c=R()<.5?'#6fae45':'#b7e588';g+=`<path d="M${x|0} ${y|0} q2 -9 4 -1 q2 -12 5 0 q2 -8 4 1" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`}
+  // đường đất
+  g+=`<path d="${d}" fill="none" stroke="#7db34f" stroke-width="126" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>`;
+  g+=`<path d="${d}" fill="none" stroke="#c99a5b" stroke-width="108" stroke-linecap="round" stroke-linejoin="round"/>`;
+  g+=`<path d="${d}" fill="none" stroke="#e8c78c" stroke-width="94" stroke-linecap="round" stroke-linejoin="round"/>`;
+  g+=`<path d="${d}" fill="none" stroke="#f1d8a6" stroke-width="50" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>`;
+  for(let k=0;k<P.length;k+=3){const [x,y]=P[k];const ox=(R()-.5)*76,oy=(R()-.5)*76;const r=4+R()*9;
+    g+=R()<.75?`<ellipse cx="${(x+ox)|0}" cy="${(y+oy)|0}" rx="${r|0}" ry="${(r*.65)|0}" fill="#d9b276" stroke="#bf935a" stroke-width="2"/>`:`<ellipse cx="${(x+ox)|0}" cy="${(y+oy)|0}" rx="${r|0}" ry="${(r*.7)|0}" fill="#cfc8bd" stroke="#968e82" stroke-width="2"/>`}
+  // các món trang trí
+  const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="36" rx="34" ry="9" fill="#000" opacity=".12"/><rect x="-7" y="6" width="14" height="30" rx="5" fill="#a86b3c" stroke="${O}" stroke-width="3"/><circle cx="-20" cy="-4" r="22" fill="#5cb85c" stroke="${O}" stroke-width="3"/><circle cx="20" cy="-4" r="22" fill="#5cb85c" stroke="${O}" stroke-width="3"/><circle cx="0" cy="-22" r="26" fill="#6cc566" stroke="${O}" stroke-width="3"/><circle cx="-8" cy="-30" r="8" fill="#9be08a"/><circle cx="10" cy="4" r="4" fill="#ff7b7b" stroke="${O}" stroke-width="1.5"/><circle cx="-18" cy="-8" r="4" fill="#ff7b7b" stroke="${O}" stroke-width="1.5"/></g>`;
+  const pine=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="40" rx="26" ry="7" fill="#000" opacity=".12"/><rect x="-6" y="24" width="12" height="16" rx="4" fill="#a86b3c" stroke="${O}" stroke-width="3"/><path d="M0 -50 L26 -8 H14 L32 26 H-32 L-14 -8 H-26Z" fill="#4fa865" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M-4 -34 l-10 18" stroke="#8fdc9a" stroke-width="4" stroke-linecap="round"/></g>`;
+  const bush=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="14" rx="34" ry="7" fill="#000" opacity=".1"/><circle cx="-18" cy="2" r="15" fill="#64bd54" stroke="${O}" stroke-width="3"/><circle cx="18" cy="2" r="15" fill="#64bd54" stroke="${O}" stroke-width="3"/><circle cx="0" cy="-6" r="19" fill="#72c860" stroke="${O}" stroke-width="3"/><circle cx="-6" cy="-12" r="5" fill="#a3e48d"/></g>`;
+  const rock=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-24 10 C-28 -6 -14 -18 0 -16 C16 -20 28 -6 24 10Z" fill="#cdc7bc" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M-12 -8 q6 -5 12 -3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+  const flower=(x,y,c)=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*6).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*6).toFixed(1)}" r="5" fill="${c}" stroke="${O}" stroke-width="1.6"/>`).join('')}<circle r="3.6" fill="#ffd84d" stroke="${O}" stroke-width="1.4"/></g>`;
+  const mush=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-5" y="-4" width="10" height="14" rx="4" fill="#fff4e0" stroke="${O}" stroke-width="2.4"/><path d="M-16 -2 C-16 -18 16 -18 16 -2Z" fill="#ff6b5a" stroke="${O}" stroke-width="2.4"/><circle cx="-6" cy="-9" r="2.6" fill="#fff"/><circle cx="6" cy="-7" r="2" fill="#fff"/></g>`;
+  // ao nước
+  g+=`<g transform="translate(1020 760)"><ellipse rx="120" ry="52" fill="#7fd0f2" stroke="${O}" stroke-width="4"/><ellipse rx="96" ry="36" fill="#9fdcf7"/><ellipse cx="-40" cy="-6" rx="18" ry="9" fill="#6cc566" stroke="${O}" stroke-width="2.4"/><ellipse cx="34" cy="10" rx="15" ry="8" fill="#6cc566" stroke="${O}" stroke-width="2.4"/>${flower(34,6,'#ff9ec0')}<path d="M-70 -14 q10 -4 20 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+  const items=[];const put=(n,fn,r)=>{let t=0,k=0;while(k<n&&t<1500){t++;const x=30+R()*1540,y=40+R()*830;if(busy(x,y))continue;if(Math.abs(x-1020)<150&&Math.abs(y-760)<70)continue;if(items.some(p=>Math.abs(p[0]-x)<r&&Math.abs(p[1]-y)<r*.8))continue;items.push([x,y,fn]);k++}};
+  put(16,(x,y)=>tree(x,y,.9+R()*.4),80);put(18,(x,y)=>pine(x,y,.8+R()*.4),60);put(16,(x,y)=>bush(x,y,.7+R()*.4),55);put(12,(x,y)=>rock(x,y,.6+R()*.5),40);put(14,(x,y)=>mush(x,y),30);
+  put(60,(x,y)=>flower(x,y,['#fff','#ff9ec0','#ffd84d','#c9a8ff','#ff8a7a'][R()*5|0]),22);
+  items.sort((a,b)=>a[1]-b[1]).forEach(([x,y,fn])=>g+=fn(x|0,y|0));
+  return `<svg id="mapsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${g}</svg>`}
+function worldHTML(){return `<div class="mapwrap" id="mapwrap">${mapSVG()}
+  <div class="title"><span><b>Road</b> <b>Map</b></span><small>Thế giới Starters của Ms.Uyên</small></div>
+  <div class="start" style="left:${(CP[0][0]+2)/GW*100}%;top:${(CP[0][1]-14)/GH*100}%">START</div>
+  <div class="trophy" style="left:${(CP[CP.length-1][0]-10)/GW*100}%;top:${(CP[CP.length-1][1]-3)/GH*100}%" data-st="board">${PX.pic('1f3c6')}<small>Bảng vàng</small></div>
+  ${STATIONS.map((s,i)=>{const [px,py]=at(s.f);const L=px/GW*100,T=py/GH*100;return `<button class="pin ${s.soon?'soon':''}" data-st="${s.id}" style="left:${L}%;top:${T}%"><i class="pinic"></i><span class="sign ${s.side>0?'r':'l'} ${py<30?'dn':''}">${PX.pic(s.icon)}<span><b>${i+1}. ${esc(s.t)}</b>${s.soon?'<small>🔒 Sắp ra mắt</small>':`<small class="en">${s.en}</small>`}</span></span></button>`}).join('')}
+  <img class="walker" id="walker" alt="">
  </div>
- <div class="bricks"></div>
  <div class="mapfoot"><span>📚 Đang ôn: <b id="mfU"></b> · <b id="mfN"></b> từ</span><span class="note">Bấm vào cột ghim trên đường để chơi. Đổi unit ở nút 📚 phía trên.</span></div>`}
 function placeWalker(f){const w=$('#walker');if(!w)return;const [px,py]=at(f);w.style.left=px/GW*100+'%';w.style.top=py/GH*100+'%'}
 function walkTo(f){return new Promise(res=>{const w=$('#walker');const a=heroF,b=f,t0=performance.now(),dur=Math.min(1600,300+Math.abs(b-a)*3000);w.classList.add('walk');
@@ -182,12 +197,21 @@ function walkTo(f){return new Promise(res=>{const w=$('#walker');const a=heroF,b
 function mapFoot(){if(!$('#mfU'))return;$('#mfU').textContent=SW.unitLabel();$('#mfN').textContent=SW.words().length}
 let mapReady=false;
 function showWorld(){SW.stop();SW.close();$('#game').hidden=true;$('#game').innerHTML='';$('#world').hidden=false;document.body.dataset.scr='world';
-  if(!mapReady){$('#world').innerHTML=worldHTML();drawMap($('#mapcv'));mapReady=true;
+  if(!mapReady){$('#world').innerHTML=worldHTML();mapReady=true;
     $('#mapwrap').addEventListener('click',async e=>{const p=e.target.closest('[data-st]');if(!p)return;const id=p.dataset.st;
       if(id==='board'){boardP();return}const s=STATIONS.find(x=>x.id===id);SW.sfx('tap');
       if(s.soon){SW.toast('🔒 <b>'+esc(s.t)+'</b> đang được xây, sắp ra mắt nha!');return}
       await walkTo(s.f);location.hash=id})}
-  $('#walker').src=SW.hero();placeWalker(heroF);mapFoot()}
+  $('#walker').src=SW.hero();placeWalker(heroF);mapFoot();requestAnimationFrame(fitSigns)}
+/* tự đặt bảng tên các trạm để không đè lên nhau */
+function fitSigns(){const W=$('#mapwrap');if(!W)return;const wr=W.getBoundingClientRect();const boxes=[];
+  const hit=(r)=>r.left<wr.left+4||r.right>wr.right-4||r.top<wr.top+4||r.bottom>wr.bottom-4||boxes.some(b=>!(r.right<b.left-4||r.left>b.right+4||r.bottom<b.top-3||r.top>b.bottom+3));
+  $$('.pin',W).forEach(p=>boxes.push(p.querySelector('.pinic').getBoundingClientRect()));
+  ['.title','.start','.trophy'].forEach(q=>{const e=$(q,W);if(e)boxes.push(e.getBoundingClientRect())});
+  const opts=['r','l','r dn','l dn','c up','c dn','r up','l up'];
+  const cost=r=>{let c=0;const ov=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));boxes.forEach(b=>c+=ov(r,b));c+=Math.max(0,wr.left-r.left)*r.height*3+Math.max(0,r.right-wr.right)*r.height*3+Math.max(0,wr.top-r.top)*r.width*3+Math.max(0,r.bottom-wr.bottom)*r.width*3;return c};
+  $$('.pin',W).forEach(p=>{const sg=p.querySelector('.sign');let best=null,bc=1e18;for(const o of opts){sg.className='sign '+o;const r=sg.getBoundingClientRect();if(!hit(r)){best=o;break}const c=cost(r);if(c<bc){bc=c;best=o}}sg.className='sign '+best;boxes.push(sg.getBoundingClientRect())})}
+window.addEventListener('resize',()=>{if(!$('#world').hidden)fitSigns()});
 document.addEventListener('sw:units',mapFoot);document.addEventListener('sw:hero',()=>{const w=$('#walker');if(w)w.src=SW.hero()});
 function boardP(){const d=LS.get(TKEY(),{pts:{}});const L=Object.entries(d.pts||{}).sort((a,b)=>b[1]-a[1]);SW.sfx('win');
   SW.modal(`<div class="mh"><h3>🏆 Bảng vàng hôm nay</h3><button class="pb sm" data-close>✕</button></div>${L.length?`<ol class="gold">${L.map(([n,p],i)=>`<li><b>${i<3?['🥇','🥈','🥉'][i]:i+1+'.'}</b> ${esc(n)} <span>${p} ⭐</span></li>`).join('')}</ol>`:`<p class="note">Chọn “Lớp đông” ở cổng vào bài để có bảng điểm cả lớp. Mỗi câu đúng, bạn đang tới lượt được +1 ⭐.</p>`}`)}
