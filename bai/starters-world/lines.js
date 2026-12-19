@@ -39,6 +39,26 @@ window.SW_LINES={
  a_lose:"Oh no! Let's try again!",
  a_yes:"Yes, it is!",
  a_nope:"No, it isn't!",
+ r_sorry:"Sorry, can you say that again?",
+ r_nothave:"Sorry, we haven't got that.",
+ r_ok:"OK! Here you are.",
+ r_howmuch:"How much is it?",
+ r_wait:"Just a moment, please!",
+ r_order:"Are you ready to order?",
+ s_buy:"Hello! What would you like to buy?",
+ s_great:"It looks great on you!",
+ s_ok:"OK. No problem!",
+ s_bye:"Thank you! Goodbye!",
+ // 19/12 tối – các game mới
+ p_help:"Help! Help! Please save me!",
+ p_thanks:"Thank you! You are my hero!",
+ d_hi:"Hello, doctor!",
+ d_matter:"What's the matter?",
+ d_thanks:"Thank you, doctor!",
+ t_hi:"Hello! Look at the picture.",
+ t_this:"What's this?",
+ t_tell:"Tell me about the picture.",
+ g_thanks:"Thank you!",
  w_start:"Choose a game and let's play!"
 };
 if(typeof module!=='undefined')module.exports=window.SW_LINES;

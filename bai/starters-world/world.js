@@ -47,6 +47,12 @@ const SFX={
  lose(){[392,349,311,262].forEach((f,i)=>beep(f,i*.16,.2,'square',.05))},
  door(){beep(200,0,.1,'square',.05);beep(260,.1,.1,'square',.05)},
  cash(){beep(1200,0,.06);beep(1600,.06,.06);beep(2000,.12,.2,'triangle',.06)},
+ ding(){beep(1568,0,.5,'triangle',.08);beep(2093,.05,.5,'sine',.05)},
+ splash(){beep(500,0,.25,'sawtooth',.03,80);beep(1200,.05,.2,'triangle',.03,300)},
+ boing(){beep(200,0,.25,'triangle',.07,700)},
+ hit(){beep(120,0,.15,'square',.08,60)},
+ moo(){beep(180,0,.5,'sawtooth',.05,140)},
+ tick(){beep(1000,0,.03,'square',.03)},
 };
 SW.sfx=k=>{try{SFX[k]&&SFX[k]()}catch(e){}};
 
@@ -140,17 +146,22 @@ function spline(P,step){const out=[];for(let i=0;i<P.length-1;i++){const p0=P[i-
 const PATH=spline(CP,.02);const LEN=[0];for(let i=1;i<PATH.length;i++)LEN.push(LEN[i-1]+Math.hypot(PATH[i][0]-PATH[i-1][0],PATH[i][1]-PATH[i-1][1]));const TOT=LEN[LEN.length-1];
 const at=f=>{const d=f*TOT;let i=LEN.findIndex(x=>x>=d);if(i<=0)return PATH[0];const k=(d-LEN[i-1])/(LEN[i]-LEN[i-1]);return[PATH[i-1][0]+(PATH[i][0]-PATH[i-1][0])*k,PATH[i-1][1]+(PATH[i][1]-PATH[i-1][1])*k]};
 const STATIONS=[
- {id:'restaurant',f:.1,icon:'1f354',t:'Nhà hàng Ms.Uyên',en:'RESTAURANT',side:1},
- {id:'market',f:.2,icon:'1f6d2',t:'Đi siêu thị',en:'SUPERMARKET',side:-1},
- {id:'adventure',f:.3,icon:'1f5fa',t:'Phiêu lưu khám phá',en:'ADVENTURE',side:1},
- {id:'princess',f:.4,icon:'1f478',t:'Giải cứu công chúa',soon:1,side:1},
- {id:'run',f:.49,icon:'1f3c3',t:'Chạy nhảy vượt ải',soon:1,side:1},
- {id:'detective',f:.58,icon:'1f575',t:'Thám tử tìm đồ',soon:1,side:-1},
- {id:'farm',f:.67,icon:'1f404',t:'Nông trại vui vẻ',soon:1,side:1},
- {id:'doctor',f:.76,icon:'1fa7a',t:'Bác sĩ nhí',soon:1,side:-1},
- {id:'bus',f:.85,icon:'1f68c',t:'Hướng dẫn viên',soon:1,side:-1},
- {id:'fashion',f:.935,icon:'1f457',t:'Tiệm thời trang',soon:1,side:1},
+ {id:'restaurant',icon:'1f354',t:'Nhà hàng Ms.Uyên',en:'RESTAURANT'},
+ {id:'market',icon:'1f6d2',t:'Đi siêu thị',en:'SUPERMARKET'},
+ {id:'adventure',icon:'1f5fa',t:'Phiêu lưu khám phá',en:'ADVENTURE'},
+ {id:'talk',icon:'1f5bc',t:'Nói theo tranh',en:'PICTURE TALK'},
+ {id:'frog',icon:'1f438',t:'Ếch nhảy lá sen',en:'FROG JUMP'},
+ {id:'princess',icon:'1f478',t:'Giải cứu công chúa',en:'RESCUE'},
+ {id:'run',icon:'1f3c3',t:'Chạy nhảy vượt ải',en:'RUN & JUMP'},
+ {id:'detective',icon:'1f575',t:'Thám tử tìm đồ',en:'DETECTIVE'},
+ {id:'farm',icon:'1f404',t:'Nông trại vui vẻ',en:'HAPPY FARM'},
+ {id:'doctor',icon:'1fa7a',t:'Bác sĩ nhí',en:'LITTLE DOCTOR'},
+ {id:'fish',icon:'1f3a3',t:'Câu cá',en:'FISHING'},
+ {id:'bus',icon:'1f68c',t:'Hướng dẫn viên',en:'CITY TOUR'},
+ {id:'fashion',icon:'1f457',t:'Tiệm thời trang',en:'FASHION SHOP'},
+ {id:'race',icon:'1f3b2',t:'Đường đua xúc xắc',en:'DICE RACE'},
 ];
+STATIONS.forEach((s,i)=>{s.f=.065+i*(.94-.065)/(STATIONS.length-1);s.side=i%2?-1:1});
 SW.STATIONS=STATIONS;
 let heroF=LS.get('sw-heroF',0);
 /* bản đồ vẽ vector: đồng cỏ, đường đất, đá, cây, hoa (phong cách dễ thương) */
@@ -187,7 +198,7 @@ function worldHTML(){return `<div class="mapwrap" id="mapwrap">${mapSVG()}
   <div class="title"><span><b>Road</b> <b>Map</b></span><small>Thế giới Starters của Ms.Uyên</small></div>
   <div class="start" style="left:${(CP[0][0]+2)/GW*100}%;top:${(CP[0][1]-14)/GH*100}%">START</div>
   <div class="trophy" style="left:${(CP[CP.length-1][0]-10)/GW*100}%;top:${(CP[CP.length-1][1]-3)/GH*100}%" data-st="board">${PX.pic('1f3c6')}<small>Bảng vàng</small></div>
-  ${STATIONS.map((s,i)=>{const [px,py]=at(s.f);const L=px/GW*100,T=py/GH*100;return `<button class="pin ${s.soon?'soon':''}" data-st="${s.id}" style="left:${L}%;top:${T}%"><i class="pinic"></i><span class="sign ${s.side>0?'r':'l'} ${py<30?'dn':''}">${PX.pic(s.icon)}<span><b>${i+1}. ${esc(s.t)}</b>${s.soon?'<small>🔒 Sắp ra mắt</small>':`<small class="en">${s.en}</small>`}</span></span></button>`}).join('')}
+  ${STATIONS.map((s,i)=>{const [px,py]=at(s.f);const L=px/GW*100,T=py/GH*100;return `<button class="pin ${SW.GAMES[s.id]?'':'soon'}" data-st="${s.id}" style="left:${L}%;top:${T}%"><i class="pinic"></i><span class="sign ${s.side>0?'r':'l'} ${py<30?'dn':''}">${PX.pic(s.icon)}<span><b>${i+1}. ${esc(s.t)}</b>${SW.GAMES[s.id]?`<small class="en">${s.en}</small>`:'<small>🔒 Sắp ra mắt</small>'}</span></span></button>`}).join('')}
   <img class="walker" id="walker" alt="">
  </div>
  <div class="mapfoot"><span>📚 Đang ôn: <b id="mfU"></b> · <b id="mfN"></b> từ</span><span class="note">Bấm vào cột ghim trên đường để chơi. Đổi unit ở nút 📚 phía trên.</span></div>`}
@@ -196,11 +207,11 @@ function walkTo(f){return new Promise(res=>{const w=$('#walker');const a=heroF,b
   const step=t=>{const k=Math.min(1,(t-t0)/dur);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;placeWalker(a+(b-a)*e);if(Math.random()<.12)SW.sfx('step');if(k<1)requestAnimationFrame(step);else{w.classList.remove('walk');heroF=f;LS.set('sw-heroF',f);res()}};requestAnimationFrame(step)})}
 function mapFoot(){if(!$('#mfU'))return;$('#mfU').textContent=SW.unitLabel();$('#mfN').textContent=SW.words().length}
 let mapReady=false;
-function showWorld(){SW.stop();SW.close();$('#game').hidden=true;$('#game').innerHTML='';$('#world').hidden=false;document.body.dataset.scr='world';
+function showWorld(){SW.endCur&&SW.endCur();SW.stop();SW.close();$('#game').hidden=true;$('#game').innerHTML='';$('#world').hidden=false;document.body.dataset.scr='world';
   if(!mapReady){$('#world').innerHTML=worldHTML();mapReady=true;
     $('#mapwrap').addEventListener('click',async e=>{const p=e.target.closest('[data-st]');if(!p)return;const id=p.dataset.st;
       if(id==='board'){boardP();return}const s=STATIONS.find(x=>x.id===id);SW.sfx('tap');
-      if(s.soon){SW.toast('🔒 <b>'+esc(s.t)+'</b> đang được xây, sắp ra mắt nha!');return}
+      if(!SW.GAMES[s.id]){SW.toast('🔒 <b>'+esc(s.t)+'</b> đang được xây, sắp ra mắt nha!');return}
       await walkTo(s.f);location.hash=id})}
   $('#walker').src=SW.hero();placeWalker(heroF);mapFoot();requestAnimationFrame(fitSigns)}
 /* tự đặt bảng tên các trạm để không đè lên nhau */
@@ -220,7 +231,8 @@ function boardP(){const d=LS.get(TKEY(),{pts:{}});const L=Object.entries(d.pts||
 SW.GAMES={};
 SW.gspd=()=>({.7:'🐢',1:'',1.4:'🐇'})[ST.gs];
 /* màn chọn level của 1 game */
-SW.intro=function(id){const G=SW.GAMES[id];if(!G){showWorld();return}SW.stop();SW.close();
+SW.endCur=function(){if(SW.cur&&SW.GAMES[SW.cur.id]){try{SW.GAMES[SW.cur.id].stop()}catch(e){}}SW.cur=null};
+SW.intro=function(id){const G=SW.GAMES[id];if(!G){showWorld();return}SW.endCur();SW.stop();SW.close();
   $('#world').hidden=true;const g=$('#game');g.hidden=false;document.body.dataset.scr='game';
   const st=STATIONS.find(s=>s.id===id);const done=LS.get('sw-done-'+id,{});
   g.innerHTML=`<div class="intro ${id}"><div class="ihead"><img class="pxi big bob" src="${PX.cast(G.host,'happy')}"><div><h1 class="ptitle">${G.en}</h1><h2>${esc(G.title)}</h2><p>${G.story}</p></div></div>
@@ -232,7 +244,7 @@ SW.intro=function(id){const G=SW.GAMES[id];if(!G){showWorld();return}SW.stop();S
   $('#iBack').onclick=()=>location.hash='';
   $('#gsSeg').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;ST.gs=+b.dataset.g;save();$$('#gsSeg button').forEach(x=>x.classList.toggle('on',x===b))};
   g.querySelector('.levels').onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;if(!SW.words().length){SW.toast('Chị chọn ít nhất 1 unit nha 📚');unitsP();return}SW.sfx('coin');SW.play(id,+b.dataset.lv)}};
-SW.play=function(id,lv){const G=SW.GAMES[id];SW.cur={id,lv};const g=$('#game');g.innerHTML=`<div class="gbar"><button class="pb sm" id="gBack">← Thoát</button><b class="ptitle sm">${G.en}</b><span class="chip">LEVEL ${lv+1} · ${esc(G.levels[lv].t)}</span><span class="sp"></span><span id="hud"></span></div><div class="stage ${id}" id="stage"></div>`;
+SW.play=function(id,lv){const G=SW.GAMES[id];SW.endCur();SW.cur={id,lv};const g=$('#game');g.innerHTML=`<div class="gbar"><button class="pb sm" id="gBack">← Thoát</button><b class="ptitle sm">${G.en}</b><span class="chip">LEVEL ${lv+1} · ${esc(G.levels[lv].t)}</span><span class="sp"></span><span id="hud"></span></div><div class="stage ${id}" id="stage"></div>`;
   $('#gBack').onclick=()=>{SW.stop();G.stop&&G.stop();SW.intro(id)};G.start($('#stage'),lv)};
 /* kết thúc level: stars 0–3 */
 SW.finish=function(stars,msg,extra){const {id,lv}=SW.cur;const G=SW.GAMES[id];const done=LS.get('sw-done-'+id,{});if(stars>(done[lv]||0)){done[lv]=stars;LS.set('sw-done-'+id,done)}
