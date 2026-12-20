@@ -20,7 +20,7 @@ const css=`
 .bs-fuel{height:1em;border:3px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden}.bs-fuel i{display:block;height:100%;background:linear-gradient(90deg,#ff6b6b,#ffd166,#7ccf5a);transition:width .3s}
 @media(max-width:760px){.stage.bus{grid-template-columns:1fr}}
 `;
-const PLACES=[['zoo','1f981'],['park','1f3de'],['beach','1f3d6'],['school','1f3eb'],['shop','1f3ec'],['house','1f3e0'],['playground','1f6dd'],['garden','1f3e1'],['flat','1f3e2']];
+const PLACES=(SW.cfg&&SW.cfg.places)||[['zoo','1f981'],['park','1f3de'],['beach','1f3d6'],['school','1f3eb'],['shop','1f3ec'],['house','1f3e0'],['playground','1f6dd'],['garden','1f3e1'],['flat','1f3e2']];
 const COLS=6,ROWS=4; // giao lộ 6×4, các nơi nằm trong ô giữa
 const say=p=>`Can you take me to the ${p}, please?`;
 let S=null;
@@ -60,7 +60,7 @@ async function pickUp(){S.busy=true;$('#bman').style.display='none';S.pax=S.want
 async function drop(){S.busy=true;S.done++;SW.good();SW.sfx('ok');SW.confetti(20);$('#bbus .pax')&&$('#bbus .pax').remove();$$('.bs-pl').forEach(x=>x.classList.remove('hl'));$('#bsay').textContent='Thank you! 😊';await SW.say(SW_LINES.g_thanks,'b');if(!S)return;S.pax=null;S.busy=false;nextPax()}
 function nextPax(){if(S.done>=S.C.N||S.done+S.miss>=S.C.N+2){const st=S.done>=S.C.N&&S.miss===0?3:S.done>=S.C.N?2:1;SW.finish(st,`Em đã chở ${S.done} vị khách đi tham quan thành phố! 🚌`,`<p>Số bước lái: ${S.moves}</p>`);stop();return}setTimeout(()=>{if(S)newMan()},600)}
 SW.GAMES.bus={title:'Hướng dẫn viên',en:'CITY TOUR',host:'lemon',
- story:'Em lái xe buýt du lịch! Lái tới đón khách 🙋, nghe khách nói <i>“Can you take me to the zoo, please?”</i> rồi chở khách tới <b>đúng nơi</b> (zoo, park, beach, school, shop…). Đỗ ở góc đường ngay cạnh nơi đó là được.',
+ story:(SW.cfg&&SW.cfg.busStory)||'Em lái xe buýt du lịch! Lái tới đón khách 🙋, nghe khách nói <i>“Can you take me to the zoo, please?”</i> rồi chở khách tới <b>đúng nơi</b> (zoo, park, beach, school, shop…). Đỗ ở góc đường ngay cạnh nơi đó là được.',
  levels:[{t:'Có biển chỉ đường',d:'Có chữ + hình, nơi cần đến sáng lên · 4 khách'},{t:'Đọc lời khách',d:'Chỉ có chữ · 5 khách'},{t:'Nghe & tiết kiệm xăng',d:'Chỉ nghe, bản đồ không có tên · có xăng giới hạn · 6 khách'}],
  start(el,lv){stop();SW.css('bs-css',css);start(el,lv)},stop};
 SW.BUS={PLACES,say};

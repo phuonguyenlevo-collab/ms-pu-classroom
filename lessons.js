@@ -80,6 +80,17 @@ window.PU_LESSONS=[
 "path": "bai/gxFtytZWy1SkVYPyMNF47S/index.html"
 },
 {
+"id": "sw-movers",
+"g": 1,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "🗺️ Movers World · Thế giới game",
+"mota": "Bản đồ 14 trò chơi nhập vai với từ vựng 9 unit Super Minds 3, chọn 1 hoặc nhiều unit để ôn: Nhà hàng (phục vụ tận bàn, nói gọi món), Siêu thị (nói khi đi mua, thử đồ, trả tiền), Phiêu lưu, Nói theo tranh, Ếch nhảy lá sen, Giải cứu công chúa, Chạy vượt ải, Thám tử tìm đồ, Nông trại, Bác sĩ ở bệnh viện (I've got a headache…), Câu cá, Xe buýt quanh thị trấn, Tiệm thời trang, Đua xúc xắc · giọng Heart/Bella",
+"an": false,
+"tt": 1.2,
+"path": "bai/movers-world/index.html"
+},
+{
 "id": "sm3-u01",
 "g": 1,
 "mon": "English",

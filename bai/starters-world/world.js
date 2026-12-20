@@ -12,12 +12,13 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 const pick=a=>a[Math.random()*a.length|0];
 function hsh(t){let h=5381;for(const ch of t)h=(((h*33)>>>0)^ch.codePointAt(0))>>>0;return h.toString(36)}
 const SW=window.SW={$,$$,esc,LS,shuffle,pick,hsh};
-const LID='sw-starters';
+const CF=window.SW_CFG||{};SW.cfg=CF;
+const LID=CF.lid||'sw-starters';const KP=CF.kp||'sw-'; /* tiền tố localStorage riêng từng cấp */
 
 /* ---------- cài đặt ---------- */
-const DEF={units:[4],v:'auto',spd:1,mood:'n',hero:'pinky',z:1,gs:1};
-const ST=SW.st=Object.assign({},DEF,LS.get('sw-set',{}));
-const save=()=>LS.set('sw-set',ST);
+const DEF={units:CF.units||[4],v:'auto',spd:1,mood:'n',hero:'pinky',z:1,gs:1};
+const ST=SW.st=Object.assign({},DEF,LS.get(KP+'set',{}));
+const save=()=>LS.set(KP+'set',ST);
 const UN=window.SW_UNITS,IT=window.SW_ITEMS,LN=window.SW_LINES;
 SW.units=()=>UN.filter(u=>ST.units.includes(u.no));
 /* từ vựng của các unit đã chọn (không trùng) */
@@ -58,6 +59,8 @@ SW.sfx=k=>{try{SFX[k]&&SFX[k]()}catch(e){}};
 
 /* ---------- giọng đọc (mp3 Kokoro 3 giọng) ---------- */
 const AU=window.SW_AUDIO||{};const AS={};for(const v in AU)AS[v]=new Set(AU[v]);
+/* bài cấp khác (Movers…) dùng lại giọng đã thu của Starters: SW_AUDIO2 + SW_CFG.au2 = thư mục audio dùng chung */
+const AU2=window.SW_AUDIO2||{};const AS2={};for(const v in AU2)AS2[v]=new Set(AU2[v]);const has=(v,h)=>(AS[v]&&AS[v].has(h))||(AS2[v]&&AS2[v].has(h));
 const VNAME={h:'Heart',b:'Bella'};if(ST&&ST.v==='g')ST.v='auto';
 const MOOD={n:{r:1,keep:true,t:'Bình thường'},fun:{r:1.1,keep:false,t:'😄 Vui tươi'},calm:{r:.9,keep:false,t:'😌 Trầm ấm'}};
 let cur=null,curEnd=null;
@@ -65,9 +68,9 @@ SW.stop=function(){if(cur){cur.onended=cur.onerror=null;try{cur.pause()}catch(e)
 /* who = giọng gợi ý của nhân vật ('h'|'b'|'g') */
 SW.voiceFor=function(text,who){if(who==='g')who='h';if(ST.v==='h'||ST.v==='b')return ST.v;if(ST.v!=='mix'&&who)return who;return 'hb'[parseInt(hsh(text),36)%2]};
 SW.say=function(text,who){return new Promise(res=>{SW.stop();text=String(text).replace(/’/g,"'");const h=hsh(text);let v=SW.voiceFor(text,who);
-  if(!(AS[v]&&AS[v].has(h)))v=['h','b'].find(x=>AS[x]&&AS[x].has(h));
+  if(!has(v,h))v=['h','b'].find(x=>has(x,h));
   const md=MOOD[ST.mood]||MOOD.n;curEnd=res;
-  if(v){const a=new Audio('audio/'+v+'/'+h+'.mp3');cur=a;a.playbackRate=ST.spd*md.r;try{a.preservesPitch=md.keep;a.mozPreservesPitch=md.keep;a.webkitPreservesPitch=md.keep}catch(e){}
+  if(v){const a=new Audio((AS[v]&&AS[v].has(h)?'':(CF.au2||''))+'audio/'+v+'/'+h+'.mp3');cur=a;a.playbackRate=ST.spd*md.r;try{a.preservesPitch=md.keep;a.mozPreservesPitch=md.keep;a.webkitPreservesPitch=md.keep}catch(e){}
     a.onended=()=>{if(cur===a){cur=null;curEnd=null;res(true)}};a.onerror=()=>{if(cur===a){cur=null;fb()}};a.play().catch(()=>{if(cur===a){cur=null;fb()}});return}
   fb();
   function fb(){try{const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.85*ST.spd;u.onend=u.onerror=()=>{if(curEnd===res){curEnd=null;res(true)}};speechSynthesis.speak(u)}catch(e){curEnd=null;res(true)}}})};
@@ -111,7 +114,7 @@ zoom();
 function unitsP(){const firstImg=u=>(u.W.find(w=>!/\*|\+/.test(w[1]))||u.W[0])[1];
   const b=SW.modal(`<div class="mh"><h3>📚 Hôm nay ôn unit nào?</h3><button class="pb sm" data-close>✕</button></div>
   <p class="note">Tick 1 hoặc nhiều unit. Mọi game trên bản đồ sẽ dùng từ vựng của các unit này.</p>
-  <div class="row"><button class="pb sm" data-q="all">Tất cả</button><button class="pb sm" data-q="none">Bỏ hết</button><button class="pb sm" data-q="0-5">Hello–U5</button><button class="pb sm" data-q="6-10">U6–U10</button><button class="pb sm" data-q="11-15">U11–U15</button></div>
+  <div class="row"><button class="pb sm" data-q="all">Tất cả</button><button class="pb sm" data-q="none">Bỏ hết</button>${(CF.presets||[['0-5','Hello–U5'],['6-10','U6–U10'],['11-15','U11–U15']]).map(p=>`<button class="pb sm" data-q="${p[0]}">${p[1]}</button>`).join('')}</div>
   <div class="ugrid">${UN.map(u=>`<label class="uc ${ST.units.includes(u.no)?'on':''}"><input type="checkbox" value="${u.no}" ${ST.units.includes(u.no)?'checked':''}>${PX.pic(firstImg(u),'ui')}<span><b>${u.no?'Unit '+u.no:'Hello!'}</b><small>${esc(u.t)}</small><i>${esc(u.vi)} · ${u.W.length} từ</i></span></label>`).join('')}</div>
   <div class="row end"><span class="note" id="uCnt"></span><button class="pb go" data-close>✔ Xong</button></div>`,'wide');
   const sync=()=>{ST.units=$$('.uc input',b).filter(i=>i.checked).map(i=>+i.value);$$('.uc',b).forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));save();$('#uLbl').textContent=SW.unitLabel();$('#uCnt').textContent=SW.words().length+' từ vựng được chọn';document.dispatchEvent(new Event('sw:units'))};
@@ -163,7 +166,7 @@ const STATIONS=[
 ];
 STATIONS.forEach((s,i)=>{s.f=.065+i*(.94-.065)/(STATIONS.length-1);s.side=i%2?-1:1});
 SW.STATIONS=STATIONS;
-let heroF=LS.get('sw-heroF',0);
+let heroF=LS.get(KP+'heroF',0);
 /* bản đồ vẽ vector: đồng cỏ, đường đất, đá, cây, hoa (phong cách dễ thương) */
 function mapSVG(){const K=1600/GW;let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;const O='#5b3a29';
   const P=PATH.map(p=>[p[0]*K,p[1]*K]);const d='M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
@@ -195,7 +198,7 @@ function mapSVG(){const K=1600/GW;let seed=11;const R=()=>(seed=(seed*16807)%214
   items.sort((a,b)=>a[1]-b[1]).forEach(([x,y,fn])=>g+=fn(x|0,y|0));
   return `<svg id="mapsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${g}</svg>`}
 function worldHTML(){return `<div class="mapwrap" id="mapwrap">${mapSVG()}
-  <div class="title"><span><b>Road</b> <b>Map</b></span><small>Thế giới Starters của Ms.Uyên</small></div>
+  <div class="title"><span><b>Road</b> <b>Map</b></span><small>${CF.sub||'Thế giới Starters của Ms.Uyên'}</small></div>
   <div class="start" style="left:${(CP[0][0]+2)/GW*100}%;top:${(CP[0][1]-14)/GH*100}%">START</div>
   <div class="trophy" style="left:${(CP[CP.length-1][0]-10)/GW*100}%;top:${(CP[CP.length-1][1]-3)/GH*100}%" data-st="board">${PX.pic('1f3c6')}<small>Bảng vàng</small></div>
   ${STATIONS.map((s,i)=>{const [px,py]=at(s.f);const L=px/GW*100,T=py/GH*100;return `<button class="pin ${SW.GAMES[s.id]?'':'soon'}" data-st="${s.id}" style="left:${L}%;top:${T}%"><i class="pinic"><b>${i+1}</b></i><span class="sign ${s.side>0?'r':'l'} ${py<30?'dn':''}">${PX.pic(s.icon)}<span><b>${i+1}. ${esc(s.t)}</b>${SW.GAMES[s.id]?`<small class="en">${s.en}</small>`:'<small>🔒 Sắp ra mắt</small>'}</span></span></button>`}).join('')}
@@ -204,7 +207,7 @@ function worldHTML(){return `<div class="mapwrap" id="mapwrap">${mapSVG()}
  <div class="mapfoot"><span>📚 Đang ôn: <b id="mfU"></b> · <b id="mfN"></b> từ</span><span class="note">Bấm vào cột ghim trên đường để chơi. Đổi unit ở nút 📚 phía trên.</span></div>`}
 function placeWalker(f){const w=$('#walker');if(!w)return;const [px,py]=at(f);w.style.left=px/GW*100+'%';w.style.top=py/GH*100+'%'}
 function walkTo(f){return new Promise(res=>{const w=$('#walker');const a=heroF,b=f,t0=performance.now(),dur=Math.min(1600,300+Math.abs(b-a)*3000);w.classList.add('walk');
-  const step=t=>{const k=Math.min(1,(t-t0)/dur);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;placeWalker(a+(b-a)*e);if(Math.random()<.12)SW.sfx('step');if(k<1)requestAnimationFrame(step);else{w.classList.remove('walk');heroF=f;LS.set('sw-heroF',f);res()}};requestAnimationFrame(step)})}
+  const step=t=>{const k=Math.min(1,(t-t0)/dur);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;placeWalker(a+(b-a)*e);if(Math.random()<.12)SW.sfx('step');if(k<1)requestAnimationFrame(step);else{w.classList.remove('walk');heroF=f;LS.set(KP+'heroF',f);res()}};requestAnimationFrame(step)})}
 function mapFoot(){if(!$('#mfU'))return;$('#mfU').textContent=SW.unitLabel();$('#mfN').textContent=SW.words().length}
 let mapReady=false;
 function showWorld(){SW.endCur&&SW.endCur();SW.stop();SW.close();$('#game').hidden=true;$('#game').innerHTML='';$('#world').hidden=false;document.body.dataset.scr='world';
@@ -234,7 +237,7 @@ SW.gspd=()=>({.7:'🐢',1:'',1.4:'🐇'})[ST.gs];
 SW.endCur=function(){if(SW.cur&&SW.GAMES[SW.cur.id]){try{SW.GAMES[SW.cur.id].stop()}catch(e){}}SW.cur=null};
 SW.intro=function(id){const G=SW.GAMES[id];if(!G){showWorld();return}SW.endCur();SW.stop();SW.close();
   $('#world').hidden=true;const g=$('#game');g.hidden=false;document.body.dataset.scr='game';
-  const st=STATIONS.find(s=>s.id===id);const done=LS.get('sw-done-'+id,{});
+  const st=STATIONS.find(s=>s.id===id);const done=LS.get(KP+'done-'+id,{});
   g.innerHTML=`<div class="intro ${id}"><div class="ihead"><img class="pxi big bob" src="${PX.cast(G.host,'happy')}"><div><h1 class="ptitle">${G.en}</h1><h2>${esc(G.title)}</h2><p>${G.story}</p></div></div>
    <div class="irow"><span class="chip">📚 ${esc(SW.unitLabel())} · ${SW.words().length} từ</span><button class="pb sm" id="iU">Đổi unit</button>
    <span class="chip">⏱ Tốc độ game:</span><div class="seg sm" id="gsSeg">${[[1.4,'🐢 Thong thả'],[1,'Vừa'],[.7,'🐇 Nhanh']].map(([v,t])=>`<button data-g="${v}" class="${ST.gs==v?'on':''}">${t}</button>`).join('')}</div></div>
@@ -247,7 +250,7 @@ SW.intro=function(id){const G=SW.GAMES[id];if(!G){showWorld();return}SW.endCur()
 SW.play=function(id,lv){const G=SW.GAMES[id];SW.endCur();SW.cur={id,lv};const g=$('#game');g.innerHTML=`<div class="gbar"><button class="pb sm" id="gBack">← Thoát</button><b class="ptitle sm">${G.en}</b><span class="chip">LEVEL ${lv+1} · ${esc(G.levels[lv].t)}</span><span class="sp"></span><span id="hud"></span></div><div class="stage ${id}" id="stage"></div>`;
   $('#gBack').onclick=()=>{SW.stop();G.stop&&G.stop();SW.intro(id)};G.start($('#stage'),lv)};
 /* kết thúc level: stars 0–3 */
-SW.finish=function(stars,msg,extra){const {id,lv}=SW.cur;const G=SW.GAMES[id];const done=LS.get('sw-done-'+id,{});if(stars>(done[lv]||0)){done[lv]=stars;LS.set('sw-done-'+id,done)}
+SW.finish=function(stars,msg,extra){const {id,lv}=SW.cur;const G=SW.GAMES[id];const done=LS.get(KP+'done-'+id,{});if(stars>(done[lv]||0)){done[lv]=stars;LS.set(KP+'done-'+id,done)}
   if(stars>0){SW.sfx('win');SW.confetti(60)}else SW.sfx('lose');
   const b=SW.modal(`<div class="win"><img class="pxi big ${stars?'bob':''}" src="${SW.hero(stars?'happy':'sad')}"><div class="bigstars">${'★'.repeat(stars)}<span>${'★'.repeat(3-stars)}</span></div><h3>${msg}</h3>${extra||''}
    <div class="row" style="justify-content:center"><button class="pb" data-w="again">↺ Chơi lại</button>${lv<G.levels.length-1?`<button class="pb go" data-w="next">Level ${lv+2} ▶</button>`:''}<button class="pb" data-w="map">🗺️ Bản đồ</button></div></div>`,'center');

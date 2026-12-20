@@ -50,7 +50,7 @@ function begin(el,lv){const CFG=[{n:3,qty:false,show:'pic',time:0},{n:4,qty:true
    <div class="mk-right" id="mkR"></div>`;
   el.addEventListener('click',click);round()}
 function round(){const C=S.CFG;let L,tot,tries=0;
-  do{L=shuffle(S.mine).slice(0,C.n).map(it=>({it,n:C.qty&&it.q.length>1?1+(Math.random()*3|0):1}));tot=L.reduce((a,x)=>a+x.it.p*x.n,0);tries++}while(tot>40&&tries<30);
+  do{L=shuffle(S.mine).slice(0,C.n).map(it=>({it,n:C.qty&&it.q.length>1?1+(Math.random()*Math.min(3,it.q.length)|0):1}));tot=L.reduce((a,x)=>a+x.it.p*x.n,0);tries++}while(tot>40&&tries<30);
   S.L=L;S.cart=[];S.stage='shop';S.paid=[];S.tm&&S.tm.stop();S.tm=null;
   if(C.time){S.tm=SW.timer(C.time,(l,T)=>{const t=$('#mkT');if(t){t.textContent='⏱ '+Math.ceil(l)+'s';t.style.background=l<20?'#ffb3b3':''}if(Math.ceil(l)===20&&!S.warn){S.warn=1;SW.line('m_close','h')}},()=>{if(!S||S.stage!=='shop')return;SW.sfx('lose');S.err+=2;SW.toast('⏰ Hết giờ! Siêu thị đóng cửa mất rồi…',2200);S.r++;setTimeout(()=>S&&(S.r>=S.R?end():round()),2200)})}
   S.warn=0;hud();vShop();vList();vCart();

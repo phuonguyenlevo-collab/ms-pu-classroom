@@ -20,7 +20,7 @@ const pl=w=>PL[w]||(/(s|sh|ch|x)$/.test(w)?w+'es':/[^aeiou]y$/.test(w)?w.slice(0
 const qWhere=w=>`Where's the ${w}?`,qMany=w=>`How many ${pl(w)} can you see?`;
 let S=null;
 function stop(){if(!S)return;S.dead=true;S=null}
-const NOPL=new Set(['jeans','shoes','socks','glasses','grapes','chips','beans','sweets','clothes','hair','rice','bread','milk','water','juice','lemonade','orange juice','chocolate','music','sand','sea','breakfast','lunch','dinner','morning','afternoon','evening','night','tennis','badminton','baseball','hockey','table tennis','football','basketball']);
+const NOPL=new Set(['jeans','shoes','socks','glasses','grapes','chips','beans','sweets','clothes','hair','rice','bread','milk','water','juice','lemonade','orange juice','chocolate','music','sand','sea','breakfast','lunch','dinner','morning','afternoon','evening','night','tennis','badminton','baseball','hockey','table tennis','football','basketball','cheese','soup','salad','peas','vegetables','homework','oil','ice','plastic','charcoal','leather','medicine','teeth','uniform','fruit','apple juice','lettuce','chicken','fish','boots','sunglasses','crutches']);
 function start(el,lv){S={lv,q:0,ok:0,miss:0};
   const ws=SW.pool(6,x=>!NOPL.has(x.w)&&!/ing$/.test(x.w)&&/^[a-z]+$/i.test(x.w),{single:1});
   // đặt đồ vào tranh (mỗi loại 1–4 cái)

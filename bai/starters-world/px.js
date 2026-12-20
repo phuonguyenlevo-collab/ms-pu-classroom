@@ -8,7 +8,8 @@
 const OUT='#241c33';
 const PX=window.PX={};
 const own=new Set(['1f335','1f50d','1f912','1fa79','1faa8','1f332','1f333','1f33b','1f344','1fab5','2601','1f3c6','1f4cd','1fa99','2764','1f511','1f6d2','1f4b5','1f37d','1f9fa','1f33f','1f338','1f3f0','1f409','1f48e','2b50','1f4dc','1f3ea','1f6aa','1f9ed','1f5fa','26f0','1f4b0','1f9fe','1f478','1f3c3','1f575','1f404','1fa7a','1f68c','1f457','1f354','1fab4','1f343','1f490','1f3d5','1f30b','1f3de','1f309','1f573','1f47e','1f525','1fa75','1f4a8','26a1','1f6a9','1f392','1f9c3','1f469-200d-1f373','1f373','1f374','1f6ce','1f964','1f3f7','1f4b2']);
-PX.src=c=>own.has(c)?'img/'+c+'.svg':'../starters-gr/img/'+c+'.svg';
+const B=(window.SW_CFG&&window.SW_CFG.base)||''; /* bài Movers chạy từ thư mục khác → đường dẫn tới starters-world/ */
+PX.src=c=>c.includes('/')?c:own.has(c)?B+'img/'+c+'.svg':'../starters-gr/img/'+c+'.svg';
 const cache=new Map();
 function hex(c){c=c.replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');return[parseInt(c.slice(0,2),16),parseInt(c.slice(2,4),16),parseInt(c.slice(4,6),16)]}
 /* lưới màu → canvas phóng to (nét pixel sắc) */

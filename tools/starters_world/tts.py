@@ -2,7 +2,7 @@
 # → bai/starters-world/audio/<h|b|g>/<djb2 base36>.mp3 + audio.js (window.SW_AUDIO = {h:[...],b:[...],g:[...]})
 import json,os,subprocess,sys,soundfile as sf
 from kokoro_onnx import Kokoro
-R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../bai/starters-world/')
+R=os.environ.get('SW_OUT') or os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../bai/starters-world/')  # SW_OUT=bai/movers-world/ cho Movers
 k=Kokoro('/home/user/kk/kokoro-v1.0.onnx','/home/user/kk/voices-v1.0.bin')
 def hsh(t):
     h=5381

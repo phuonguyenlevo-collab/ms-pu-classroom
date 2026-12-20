@@ -39,7 +39,8 @@ let S=null;
 function stop(){if(!S)return;S.dead=true;S=null}
 const CFG=[{N:5,show:'pic+text',speak:0},{N:7,show:'audio',speak:0},{N:6,show:'',speak:1}];
 const LOOK=[{sh:'#7cc4ff',pa:'#4a6fa5',hc:'#5a3a22'},{sh:'#ff9ec0',pa:'#7a5cc9',hc:'#2b1d14',sk:'#f6d0b1'},{sh:'#9be37a',pa:'#c97b38',hc:'#e0a64a'},{sh:'#ffd166',pa:'#3a86ff',hc:'#7a4a22',sk:'#e8b48a'},{sh:'#c9a8ff',pa:'#ef476f',hc:'#3b2a20'}];
-const line=p=>`My ${p} hurts!`;
+const SICK=(SW.cfg&&SW.cfg.sick)||{}; /* Movers: “I've got a headache.”… */
+const line=p=>SICK[p]||`My ${p} hurts!`;
 function start(el,lv){const C=CFG[lv];S={lv,C,i:0,ok:0,miss:0,q:shuffle(PARTS.concat(shuffle(PARTS))).slice(0,C.N)};
   el.innerHTML=`<div class="dc-room"><div class="dc-pt" id="pt"></div></div>
    <div class="dc-side"><div class="dc-doc"><img src="${SW.hero('happy')}"><div class="bub" id="dS">Hello! I'm the doctor.</div></div><div class="dc-doc" style="flex-direction:row-reverse"><img id="pImg" class="stk" src="${PX.src('1f912')}"><div class="bub" id="pS" style="background:#fff0f0">…</div></div>
@@ -50,7 +51,7 @@ async function next0(){if(!S)return;hud();const p=S.q[S.i];S.p=p;S.done=false;S.
   $('#chart').innerHTML=S.q.map((x,j)=>`<span>${j<S.i?'✅':j===S.i?'🤕':'⬜'}</span>`).join('');
   if(S.C.speak){$(`#pt [data-p="${p}"]`).classList.add('hurt');$('#pS').textContent='Ouch! 😣';$('#dS').textContent=LN.d_matter;await SW.say(LN.d_matter,'h');if(!S)return;
     const t=await SW.speak($('#dAct'),{ask:'Chỗ nào đang đỏ? Em nói tên bộ phận đó (ví dụ: “Your arm.”)',hint:'Your arm. · It\'s your leg. · Your eyes.'});hearSay(t);return}
-  $('#pS').innerHTML=S.C.show==='pic+text'?esc(line(p)):'🎧 …';await SW.say(LN.d_hi,'b');if(!S)return;await SW.say(line(p),'b');
+  $('#pS').innerHTML=S.C.show==='pic+text'?esc(line(p)):'🎧 …';await SW.say(LN.d_hi,'b');if(!S)return;await SW.say(line(p),'b');if(!S||!$('#dAct'))return;
   $('#dAct').innerHTML=`<button class="pb sm" id="dRep">🔊 Nghe lại</button> <span class="note">Bấm vào chỗ bị đau trên người bạn ấy.</span>`;$('#dRep').onclick=()=>SW.say(line(S.p),'b')}
 function tap(e){if(!S||S.done||S.C.speak)return;const g=e.target.closest('[data-p]');if(!g)return;const p=g.dataset.p;
   if(p===S.p){heal(e)}else{S.miss++;SW.bad();SW.sfx('no');hud();$('#pS').textContent='No! Not my '+p+'!';SW.toast(`Đó là <b>${p}</b>. Bạn ấy đau chỗ khác cơ!`,1800)}}
@@ -64,7 +65,7 @@ function hearSay(t){if(!S)return;const p=S.p;const ok=SW.has(t,p)||(p==='foot'&&
   setTimeout(async()=>{if(!S)return;const t2=await SW.speak($('#dAct'),{ask:'Nói lại tên bộ phận đang đỏ nhé!',hint:`Your ${p}.`});hearSay(t2)},1200)}
 function nxt(){if(!S)return;S.i++;if(S.i>=S.C.N){const st=S.miss<=1?3:S.miss<=3?2:1;SW.finish(st,'Phòng khám hôm nay chữa khỏi cho tất cả bệnh nhân! 🩺',`<p>Số lần sai: ${S.miss}</p>`);stop();return}next0()}
 SW.GAMES.doctor={title:'Bác sĩ nhí',en:'LITTLE DOCTOR',host:'bunny',
- story:'Em là bác sĩ! Bệnh nhân nói <i>“My arm hurts!”</i> – em bấm đúng <b>bộ phận cơ thể</b> để dán băng 🩹. Level 3 chỗ đau sẽ đỏ lên, em hỏi bệnh và <b>nói</b> tên bộ phận đó.',
+ story:(SW.cfg&&SW.cfg.docStory)||'Em là bác sĩ! Bệnh nhân nói <i>“My arm hurts!”</i> – em bấm đúng <b>bộ phận cơ thể</b> để dán băng 🩹. Level 3 chỗ đau sẽ đỏ lên, em hỏi bệnh và <b>nói</b> tên bộ phận đó.',
  levels:[{t:'Phòng khám nhỏ',d:'Có chữ + giọng nói · 5 bệnh nhân'},{t:'Chỉ nghe',d:'Không có chữ · 7 bệnh nhân'},{t:'🎤 Bác sĩ nói',d:'Nhìn chỗ đỏ, NÓI tên bộ phận (máy nghe) · 6 bệnh nhân'}],
  start(el,lv){stop();SW.css('dc-css',css);start(el,lv)},stop};
 SW.DOCTOR={PARTS,line};
