@@ -1067,6 +1067,17 @@ window.PU_LESSONS=[
 ]
 },
 {
+"id": "sw-starters",
+"g": 0,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "🗺️ Starters World · Thế giới game",
+"mota": "Bản đồ 14 trò chơi nhập vai, chọn 1 hoặc nhiều unit để ôn: Nhà hàng (phục vụ tận bàn, nói gọi món), Siêu thị (nói khi đi mua, thử đồ, trả tiền), Phiêu lưu, Nói theo tranh, Ếch nhảy lá sen, Giải cứu công chúa, Chạy vượt ải, Thám tử tìm đồ, Nông trại, Bác sĩ nhí, Câu cá, Xe buýt du lịch, Tiệm thời trang, Đua xúc xắc · giọng Heart/Bella",
+"an": false,
+"tt": 0.35,
+"path": "bai/starters-world/index.html"
+},
+{
 "id": "grs-u00",
 "g": 0,
 "mon": "English",
