@@ -76,7 +76,7 @@ const qn=(it,qi)=>it.q.length===1?1:qi+1;
 const lineTxt=o=>o.it.q[o.qi];
 
 /* ================= L1–L3: em là bồi bàn ================= */
-const CFG=[{T:2,N:4,pair:0,qty:0,pat:0,show:'pic'},{T:3,N:6,pair:1,qty:0,pat:75,show:'text'},{T:4,N:8,pair:1,qty:1,pat:60,show:'audio'}];
+const CFG=[{T:2,N:4,pair:0,qty:0,pat:0,show:'pic'},{T:3,N:6,pair:1,qty:1,pat:75,show:'text'},{T:4,N:8,pair:1,qty:1,pat:60,show:'audio'}];
 function startWaiter(el,lv){const C=CFG[lv];const items=foodItems(8);const menu=shuffle(items).slice(0,Math.min(12,Math.max(8,items.length)));
   S={lv,C,menu,N:C.N,spawned:0,done:0,ok:0,bad:0,coins:0,tables:Array(C.T).fill(null),pass:[],hold:null,taking:null,note:[],tm:[],castBag:[],tk:0,busy:false};
   el.innerHTML=`<div class="rs-top"><img class="px stk" src="${PX.src('1f37d')}" style="width:1.8em"><b>Phục vụ tận bàn</b><span class="note">Bàn nào có khách 🙋 giơ tay thì bấm vào để nhận order</span><b class="nm">Ms.Uyên's Restaurant</b></div>
