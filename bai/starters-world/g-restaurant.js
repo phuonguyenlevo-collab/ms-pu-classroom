@@ -83,9 +83,9 @@ const lineTxt=o=>o.it.q[o.qi];
    L1 cơ bản · L2 đồ chứa (a bowl of…) · L3 phụ bếp (I need a knife…) · L4 quầy pha chế (teaspoon/spoon) · L5 thu ngân tính tiền thối */
 const RS=window.SW_RESTO;const HARD=(SW.cfg&&SW.cfg.lid)==='sw-movers';
 const CFG=[{T:3,N:8,pair:0,qty:0,pat:0,show:'pic',mode:'basic'},
- {T:3,N:8,pair:1,qty:1,pat:95,show:'text',mode:'cont'},
- {T:3,N:8,pair:1,qty:1,pat:110,show:'text',mode:'cont',chef:1},
- {T:3,N:7,pat:110,show:'text',mode:'bar'},
+ {T:3,N:8,pair:1,qty:1,pat:160,show:'text',mode:'cont'},
+ {T:3,N:8,pair:1,qty:1,pat:190,show:'text',mode:'cont',chef:1},
+ {T:3,N:7,pat:190,show:'text',mode:'bar'},
  {T:3,N:7,pair:1,qty:1,pat:0,show:'text',mode:'cont',cash:1}];
 /* ---- hình vẽ: đồ chứa, dụng cụ bếp, nguyên liệu pha chế (tự vẽ, viền nâu như sticker) ---- */
 const L='#5b3a29',SWW=`stroke="${L}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
