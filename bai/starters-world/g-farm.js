@@ -106,31 +106,44 @@ function scene(T){const box=$('#fm3');box.innerHTML='';const cv=document.createE
   let last=0;const loop=t=>{if(!S||S.dead)return;const dt=Math.min(.05,(t-(last||t))/1000);last=t;tick(dt,t/1000);R.render(sc,cam);S.raf=requestAnimationFrame(loop)};S.raf=requestAnimationFrame(loop);
   round()}
 /* ---------- dựng con vật 3D (tự vẽ, low-poly) ---------- */
-function mkAnimal(kind,color){const T=S.T,M=S.M,add=S.add;const g=new T.Group();const body=new T.Group();g.add(body);const c=HEX[color];const legs=[];
-  const leg=(x,z,h,r,col)=>{const p=new T.Group();p.position.set(x,h,z);add(new T.Mesh(new T.CylinderGeometry(r,r*.9,h,7),M(col)),[0,-h/2,0],p);body.add(p);legs.push(p)};
-  const eyes=(par,x,y,z,s)=>[-1,1].forEach(k=>{add(new T.Mesh(new T.SphereGeometry(.07*s,8,6),M('#111')),[k*x,y,z],par)});
-  let head;
-  if(kind==='chicken'||kind==='duck'){const s=kind==='duck'?1:.95;add(new T.Mesh(new T.SphereGeometry(.38*s,14,10),M(c)),[0,.5,0],body).scale.set(1,.9,1.2);
-    head=new T.Group();head.position.set(0,.95,.25);body.add(head);add(new T.Mesh(new T.SphereGeometry(.24*s,12,10),M(c)),[0,0,0],head);eyes(head,.12,.05,.18,1);
-    if(kind==='duck'){const b=new T.Mesh(new T.BoxGeometry(.26,.08,.3),M('#ff8c1a'));add(b,[0,-.04,.28],head)}else{add(new T.Mesh(new T.ConeGeometry(.07,.18,6),M('#ff9f1c')),[0,-.02,.27],head).rotation.x=Math.PI/2;add(new T.Mesh(new T.BoxGeometry(.06,.18,.22),M('#e63946')),[0,.24,0],head);add(new T.Mesh(new T.SphereGeometry(.05,6,4),M('#e63946')),[0,-.14,.2],head)}
-    [-1,1].forEach(k=>add(new T.Mesh(new T.SphereGeometry(.2,8,6),M(c)),[k*.36,.55,-.05],body).scale.set(.4,.8,1.1));
-    [-1,1].forEach(k=>leg(k*.13,0,.28,.04,'#ff9f1c'));g.userData.sz=.7}
-  else{const D={cow:[1.5,.8,.75,.55,'#ffc2d1'],sheep:[1.1,.75,.55,.45,'#ffd7c2'],pig:[1.05,.7,.4,.5,'#ff8fab'],horse:[1.6,.75,1,.5,c],goat:[.95,.55,.6,.42,c],dog:[.9,.5,.45,.4,c]}[kind];const [L,Wd,lh,hs]=D;
-    if(kind==='sheep'){for(let i=0;i<9;i++){const p=new T.Mesh(new T.IcosahedronGeometry(.33,1),M(c));p.position.set((Math.random()-.5)*Wd*.9,lh+.32+Math.random()*.25,(i/8-.5)*L*.85);add(p,null,body)}}
-    else{const b=new T.Mesh(new T.BoxGeometry(Wd,Wd*.85,L),M(c));add(b,[0,lh+Wd*.42,0],body);if(kind==='pig'){b.geometry=new T.SphereGeometry(.5,14,10);b.scale.set(1,.85,1.2)}}
-    head=new T.Group();head.position.set(0,lh+Wd*(kind==='horse'?1.25:.85),L/2+hs*.3);body.add(head);
-    const hc=kind==='sheep'?(color==='white'?'#f3d9c4':color==='black'?'#2a2a2e':'#6c757d'):c;
-    if(kind==='horse'){add(new T.Mesh(new T.BoxGeometry(.35,.9,.4),M(c)),[0,-.3,-.25],head).rotation.x=.5;add(new T.Mesh(new T.BoxGeometry(.12,.7,.3),M('#2b2b2b')),[0,-.1,-.42],head)}
-    add(new T.Mesh(new T.BoxGeometry(hs*.9,hs*.85,hs*(kind==='horse'?1.3:1)),M(hc)),[0,0,hs*.25],head);eyes(head,hs*.3,hs*.15,hs*.72,1.1);
-    if(kind==='pig'){add(new T.Mesh(new T.CylinderGeometry(.14,.14,.1,12),M('#ff8fab')),[0,-.05,hs*.8],head).rotation.x=Math.PI/2}
-    if(kind==='cow'){add(new T.Mesh(new T.BoxGeometry(hs*.8,hs*.35,.15),M('#ffc2d1')),[0,-hs*.25,hs*.78],head);[-1,1].forEach(k=>add(new T.Mesh(new T.ConeGeometry(.06,.25,6),M('#fff3bf')),[k*hs*.38,hs*.5,hs*.1],head))}
-    if(kind==='goat'){[-1,1].forEach(k=>add(new T.Mesh(new T.ConeGeometry(.05,.3,6),M('#cfc3a8')),[k*.12,hs*.55,0],head).rotation.x=-.4);add(new T.Mesh(new T.ConeGeometry(.06,.2,5),M('#e9ecef')),[0,-hs*.55,hs*.55],head).rotation.x=Math.PI}
-    [-1,1].forEach(k=>{const e=new T.Mesh(new T.BoxGeometry(.1,kind==='dog'?.28:.14,.2),M(kind==='dog'?'#5b3a29':hc));add(e,[k*hs*.55,hs*.35,hs*.1],head);e.rotation.z=k*(kind==='dog'?.2:.9)});
-    if(kind==='dog'){add(new T.Mesh(new T.TorusGeometry(.22,.05,6,16),M('#e63946')),[0,-hs*.45,0],head).rotation.x=Math.PI/2;add(new T.Mesh(new T.BoxGeometry(.18,.1,.15),M('#222')),[0,-hs*.05,hs*.78],head)}
-    const tl=new T.Mesh(new T.BoxGeometry(.08,.08,kind==='horse'?.6:.35),M(kind==='horse'?'#2b2b2b':hc));tl.position.set(0,lh+Wd*.6,-L/2-.12);tl.rotation.x=kind==='dog'?-.8:.6;add(tl,null,body);g.userData.tail=tl;
-    const lr=kind==='horse'?.09:.08;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>leg(a*Wd*.32,b*L*.34,lh,lr,kind==='sheep'?hc:kind==='horse'||kind==='cow'?c:hc));g.userData.sz=L}
-  g.userData.legs=legs;g.userData.head=head;g.userData.body=body;g.userData.kind=kind;g.userData.color=color;g.userData.sp=kind==='horse'?1.5:kind==='dog'?3.6:1;g.userData.ph=Math.random()*6;
-  g.traverse(q=>{if(q.isMesh)q.castShadow=true});return g}
+function mkAnimal(kind,color){const T=S.T;const g=new T.Group();const body=new T.Group();g.add(body);const c=HEX[color];const legs=[];
+  const MS={};const mt=(col,ro)=>MS[col+(ro||'')]||(MS[col+(ro||'')]=new T.MeshStandardMaterial({color:col,roughness:ro||.62}));
+  const sp=(r,col,x,y,z,sx,sy,sz,par)=>{const m=new T.Mesh(new T.SphereGeometry(r,24,16),mt(col));m.position.set(x,y,z);m.scale.set(sx||1,sy||sx||1,sz||sx||1);(par||body).add(m);return m};
+  const cap=(r,l,col,x,y,z,rx,rz,par)=>{const m=new T.Mesh(new T.CapsuleGeometry(r,l,8,16),mt(col));m.position.set(x,y,z);m.rotation.set(rx||0,0,rz||0);(par||body).add(m);return m};
+  const cone=(r,h,col,x,y,z,rx,rz,par)=>{const m=new T.Mesh(new T.ConeGeometry(r,h,16),mt(col));m.position.set(x,y,z);m.rotation.set(rx||0,0,rz||0);(par||body).add(m);return m};
+  const eyes=(par,x,y,z,r)=>[-1,1].forEach(k=>{sp(r,'#ffffff',k*x,y,z,1,1,.7,par);sp(r*.62,'#1d1d1f',k*x,y,z+r*.42,1,1,.6,par);sp(r*.22,'#ffffff',k*x+r*.2,y+r*.25,z+r*.7,1,1,1,par)});
+  const leg=(x,y,z,r,l,col,hoof)=>{const p=new T.Group();p.position.set(x,y,z);cap(r,l,col,0,-l/2-r*.3,0,0,0,p);if(hoof)sp(r*1.12,hoof,0,-l-r*.55,0,1,.55,1.1,p);body.add(p);legs.push(p)};
+  const head=new T.Group();body.add(head);let tail=null;const light=color==='white'||color==='yellow'||color==='pink'||color==='grey';
+  if(kind==='cow'){cap(.42,.75,c,0,.95,0,Math.PI/2);const spot=color==='white'?'#2f2f33':'#fafaf5';[[.3,1.12,.2,.22],[-.32,1.0,-.15,.2],[.1,1.3,-.3,.18],[-.2,1.25,.32,.15]].forEach(([x,y,z,r])=>sp(r,spot,x,y,z,1,.75,1.2).lookAt(0,1,0));
+    sp(.13,'#ffb3c7',0,.58,-.15,1.3,.8,1);head.position.set(0,1.25,.78);sp(.3,c,0,0,0,1,.95,1.05,head);sp(.22,'#ffc2d1',0,-.12,.22,1.25,.85,.9,head);[-1,1].forEach(k=>sp(.035,'#8a4a5a',k*.08,-.1,.42,1,1,1,head));
+    eyes(head,.13,.1,.2,.075);[-1,1].forEach(k=>{sp(.1,c,k*.33,.08,-.02,1.5,.55,.8,head);cone(.05,.2,'#fff3d6',k*.17,.3,-.05,0,-k*.5,head)});sp(.08,color==='white'?'#2f2f33':'#fafaf5',0,.24,.12,1.4,.6,1,head);
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>leg(a*.24,.72,b*.42,.11,.42,c,'#4a3728'));tail=new T.Group();tail.position.set(0,1.1,-.8);cap(.03,.5,c,0,-.25,0,0,0,tail);sp(.07,'#3a2a20',0,-.55,0,1,1.4,1,tail);body.add(tail);g.userData.sz=1.6}
+  else if(kind==='sheep'){const face=color==='black'?'#2a2a2e':color==='grey'?'#6c757d':'#3d3d42';
+    for(let i=0;i<14;i++){const th=i/14*Math.PI*2;sp(.24,c,Math.cos(th)*.27,.82+Math.sin(i*2.3)*.12,Math.sin(th)*.38,1,1,1)}sp(.4,c,0,.88,0,1,.9,1.25);sp(.22,c,0,1.12,0,1.4,.7,1.6);
+    head.position.set(0,1.0,.55);sp(.2,face,0,0,0,.95,1.05,1.15,head);sp(.12,c,0,.17,-.02,1.4,.8,1.1,head);eyes(head,.09,.04,.15,.06);[-1,1].forEach(k=>sp(.08,face,k*.22,.02,-.02,1.6,.55,.8,head));sp(.03,'#ff9fb3',0,-.1,.21,1.4,.7,1,head);
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>leg(a*.17,.6,b*.25,.065,.38,face,'#222'));tail=new T.Group();tail.position.set(0,.95,-.5);sp(.1,c,0,0,0,1,1,1,tail);body.add(tail);g.userData.sz=1.1}
+  else if(kind==='pig'){const pc=color==='pink'?'#ffb3c7':c,ps=color==='pink'?'#ff8fab':'#6b4423';sp(.42,pc,0,.62,0,1,.9,1.3);head.position.set(0,.75,.55);sp(.27,pc,0,0,0,1,.95,.95,head);
+    const sn=new T.Mesh(new T.CylinderGeometry(.13,.14,.12,24),mt(ps));sn.rotation.x=Math.PI/2;sn.position.set(0,-.05,.27);head.add(sn);[-1,1].forEach(k=>sp(.03,'#5a2a3a',k*.05,-.05,.34,1,1,.5,head));
+    eyes(head,.11,.09,.2,.06);[-1,1].forEach(k=>{const e=cone(.1,.2,ps,k*.17,.24,.02,.6,-k*.3,head);e.scale.z=.5});sp(.08,'#ff8fab',0,.36,.05,1,1,1);
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>leg(a*.2,.4,b*.32,.09,.18,pc,'#6b4a3a'));tail=new T.Group();tail.position.set(0,.75,-.55);const tt=new T.Mesh(new T.TorusGeometry(.06,.022,8,16,Math.PI*1.6),mt(pc));tail.add(tt);body.add(tail);g.userData.sz=1.1}
+  else if(kind==='horse'){const mane=color==='black'?'#1a1a1d':color==='white'?'#d9d3c7':'#3b2414';cap(.36,.85,c,0,1.25,0,Math.PI/2);
+    const neck=cap(.17,.5,c,0,1.6,.55,-.6);head.position.set(0,1.95,.82);const hd=cap(.15,.32,c,0,0,.08,-1.15,0,head);sp(.17,c,0,-.08,.27,1,.85,1.1,head);sp(.035,'#333',.06,-.1,.42,1,1,1,head);sp(.035,'#333',-.06,-.1,.42,1,1,1,head);
+    eyes(head,.12,.08,.04,.06);[-1,1].forEach(k=>cone(.05,.16,c,k*.08,.22,-.05,-.2,0,head));for(let i=0;i<6;i++)sp(.08,mane,0,1.78+i*-.06+(i<2?.2:0),.42-i*.1+(i<2?.25:0),.6,1,1.1);for(let i=0;i<3;i++)sp(.06,mane,0,.2-i*.03,-.04+i*.03,.7,1,1,head);
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>leg(a*.2,1.05,b*.45,.09,.75,c,'#2b2b2b'));tail=new T.Group();tail.position.set(0,1.3,-.82);cap(.08,.55,mane,0,-.3,-.05,.3,0,tail);body.add(tail);g.userData.sz=1.8}
+  else if(kind==='goat'){cap(.3,.5,c,0,.85,0,Math.PI/2);head.position.set(0,1.18,.5);sp(.2,c,0,0,0,.95,1,1.2,head);sp(.12,c,0,-.08,.18,1,.85,1,head);eyes(head,.1,.07,.13,.055);
+    [-1,1].forEach(k=>{const h=new T.Mesh(new T.TorusGeometry(.12,.035,8,16,Math.PI*1.1),mt('#d8c9a3'));h.position.set(k*.08,.2,-.06);h.rotation.set(0,Math.PI/2,.4);head.add(h);sp(.07,c,k*.2,.04,-.02,1.7,.5,.8,head)});
+    cone(.05,.18,color==='white'?'#e8e3d8':'#f1ece2',0,-.24,.17,Math.PI,0,head);sp(.03,'#333',0,-.06,.3,1.4,.8,1,head);
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>leg(a*.15,.62,b*.3,.065,.4,c,'#333'));tail=new T.Group();tail.position.set(0,1.0,-.52);cone(.05,.16,c,0,.05,0,-.6,0,tail);body.add(tail);g.userData.sz=1}
+  else if(kind==='dog'){cap(.24,.5,c,0,.62,0,Math.PI/2);sp(.2,'#f5e6c8',0,.55,.25,1,.9,1);head.position.set(0,.98,.42);sp(.22,c,0,0,0,1,.95,1,head);sp(.12,'#f5e6c8',0,-.07,.18,1.1,.85,1,head);sp(.05,'#1d1d1f',0,-.02,.29,1.2,.9,1,head);
+    eyes(head,.09,.07,.16,.055);[-1,1].forEach(k=>{const e=sp(.09,'#5b3a29',k*.19,-.02,-.02,.55,1.3,.8,head);e.rotation.z=k*.3});const col=new T.Mesh(new T.TorusGeometry(.17,.035,8,20),mt('#e63946'));col.rotation.x=Math.PI/2;col.position.set(0,.82,.36);body.add(col);sp(.04,'#ffd43b',0,.72,.5,1,1,1);
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>leg(a*.14,.45,b*.27,.06,.25,c,'#f5e6c8'));tail=new T.Group();tail.position.set(0,.75,-.48);cap(.04,.25,c,0,.13,-.04,-.5,0,tail);body.add(tail);g.userData.sz=.9}
+  else{const isD=kind==='duck';const bc=c;sp(.3,bc,0,.45,0,1,.9,isD?1.4:1.15);head.position.set(0,isD?.85:.82,isD?.32:.2);sp(.18,bc,0,0,0,1,1,1,head);eyes(head,.08,.05,.13,.045);
+    if(isD){const bill=sp(.09,'#ff9f1c',0,-.04,.2,1.2,.4,1.5,head);[-1,1].forEach(k=>sp(.12,bc,k*.26,.48,-.04,.35,.75,1.2));sp(.09,bc,0,.55,-.42,1,.8,1.3).rotation.x=-.6}
+    else{cone(.05,.13,'#ffb300',0,-.02,.2,Math.PI/2,0,head);[[0,.2,0],[0,.19,-.08],[0,.18,.07]].forEach(([x,y,z])=>sp(.055,'#e63946',x,y,z,.7,1,1,head));sp(.04,'#e63946',0,-.13,.15,.8,1.3,.8,head);
+      [-1,1].forEach(k=>sp(.12,bc,k*.27,.48,-.02,.35,.8,1.2));[0,1,2].forEach(i=>{const f=sp(.09,color==='white'?'#e9ecef':'#6b3e1e',(i-1)*.07,.68,-.33,.5,1.4,.6);f.rotation.x=-.5})}
+    [-1,1].forEach(k=>leg(k*.11,.22,0,.025,.16,'#ff9f1c',isD?'#ff9f1c':null));g.userData.sz=.7}
+  g.userData.legs=legs;g.userData.head=head;g.userData.body=body;g.userData.tail=tail;g.userData.kind=kind;g.userData.color=color;g.userData.sp=kind==='horse'?1.5:kind==='dog'?3.6:1;g.userData.ph=Math.random()*6;
+  g.traverse(q=>{if(q.isMesh){q.castShadow=true}});return g}
 /* ---------- đi lại ---------- */
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function wanderTarget(a){const z=a.userData.zone?S.Z[a.userData.zone]:S.YARD;return [rnd(z.x0,z.x1),rnd(z.z0,z.z1)]}
