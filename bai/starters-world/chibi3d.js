@@ -56,6 +56,13 @@ SW.chibi3d=function(T,id,face,opt){opt=opt||{};const C=(window.KW&&KW.CAST&&KW.C
   if(C.cap){const cp=new T.Mesh(new T.SphereGeometry(.4,24,12,0,Math.PI*2,0,Math.PI/2),mt(C.cap));cp.position.set(0,.12,0);H.add(cp);sp(.18,C.cap,0,.12,.38,1.3,.15,1,H)}
   if(opt.stand){const pants=C.pants||'#5b6b8c';const legs=[];[-1,1].forEach(k=>{const L=new T.Group();L.position.set(k*.11,.12,0);cap(.085,.2,pants,0,-.16,0,0,0,L);sp(.1,'#5b3a29',0,-.33,.04,1,.6,1.3,L);g.add(L);legs.push(L)});
     g.children.forEach(ch=>{if(!legs.includes(ch))ch.position.y+=.38});legs.forEach(L=>L.position.y+=.38);g.userData.legs=legs}
+  if(opt.trolley){const tg=new T.Group();const wm=new T.MeshStandardMaterial({color:'#c3cad3',metalness:.7,roughness:.3});const bx=new T.Mesh(new T.BoxGeometry(.6,.38,.55),new T.MeshStandardMaterial({color:'#e9eef3',metalness:.4,roughness:.35,transparent:true,opacity:.55}));bx.position.y=.55;tg.add(bx);
+    const ed=new T.LineSegments(new T.EdgesGeometry(bx.geometry),new T.LineBasicMaterial({color:'#7d8794'}));ed.position.y=.55;tg.add(ed);const hd=new T.Mesh(new T.CylinderGeometry(.025,.025,.62,8),mt('#ff5d73'));hd.rotation.z=Math.PI/2;hd.position.set(0,.85,-.32);tg.add(hd);
+    [[-.24,-.2],[.24,-.2],[-.24,.2],[.24,.2]].forEach(([x,z])=>{const w=new T.Mesh(new T.CylinderGeometry(.05,.05,.04,12),mt('#333'));w.rotation.z=Math.PI/2;w.position.set(x,.05,z);tg.add(w)});
+    const pole=new T.Mesh(new T.CylinderGeometry(.02,.02,.32,6),wm);pole.position.set(0,.2,0);tg.add(pole);tg.position.set(0,0,.62);g.add(tg);g.userData.trolley=tg}
+  if(opt.crown){const cr=new T.Group();const gm=new T.MeshStandardMaterial({color:'#ffcf33',metalness:.7,roughness:.25});const ring=new T.Mesh(new T.CylinderGeometry(.2,.22,.1,20,1,true),gm);cr.add(ring);
+    for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const sp2=new T.Mesh(new T.ConeGeometry(.05,.14,6),gm);sp2.position.set(Math.cos(a)*.2,.11,Math.sin(a)*.2);cr.add(sp2);const j=new T.Mesh(new T.SphereGeometry(.025,8,6),mt(['#ff4d6d','#4dabf7','#51cf66'][i%3]));j.position.set(Math.cos(a)*.21,.0,Math.sin(a)*.21);cr.add(j)}
+    cr.position.set(0,.5,-.04);g.userData.head.add(cr)}
   if(opt.tray){const tr=new T.Group();const pl=new T.Mesh(new T.CylinderGeometry(.24,.22,.03,28),new T.MeshStandardMaterial({color:'#d9dde3',metalness:.6,roughness:.3}));tr.add(pl);tr.position.set(.36,.78,.22);g.add(tr)}
   g.traverse(q=>{if(q.isMesh)q.castShadow=true});return g};
 /* ảnh nhân vật (img) → khung 3D nhỏ cùng cỡ, đứng yên nhún nhẹ */

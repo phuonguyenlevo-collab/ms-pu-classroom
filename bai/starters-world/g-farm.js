@@ -94,7 +94,7 @@ function scene(T){const box=$('#fm3');box.innerHTML='';const cv=document.createE
   if(C.mode!=='feed'){S.dog=mkAnimal('dog','brown');S.dog.position.set(0,0,5);sc.add(S.dog);S.dog.userData.home=[0,5]}
   // nông dân
   const fm=new T.Group();add(new T.Mesh(new T.CylinderGeometry(.35,.4,1,10),M('#3a86ff')),[0,.9,0],fm);add(new T.Mesh(new T.SphereGeometry(.33,14,10),M('#ffd7b5')),[0,1.65,0],fm);const hat=new T.Mesh(new T.CylinderGeometry(.55,.55,.06,16),M('#e9c46a'));add(hat,[0,1.9,0],fm);add(new T.Mesh(new T.CylinderGeometry(.28,.3,.3,12),M('#e9c46a')),[0,2.05,0],fm);
-  [-1,1].forEach(s=>add(new T.Mesh(new T.CylinderGeometry(.11,.11,.6,6),M('#3a3a40')),[s*.17,.3,0],fm));fm.position.set(C.mode==='pen'?12:-1,0,C.mode==='pen'?.5:-5.6);fm.rotation.y=C.mode==='pen'?-.6:.3;sc.add(fm);
+  [-1,1].forEach(s=>add(new T.Mesh(new T.CylinderGeometry(.11,.11,.6,6),M('#3a3a40')),[s*.17,.3,0],fm));fm.position.set(C.mode==='pen'?12:-1,0,C.mode==='pen'?.5:-5.6);fm.rotation.y=C.mode==='pen'?-.6:.3;sc.add(fm);if(SW.chibi3d){fm.clear();const k=SW.chibi3d(T,'bear','happy',{stand:true});k.scale.setScalar(1.5);k.userData.head.rotation.x=-.25;fm.add(k)}
   const fit=()=>{const r=box.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;const far=r.width/r.height<1.3;cam.position.set(0,far?19:15,far?19:16.5);cam.lookAt(0,0,-.4);cam.updateProjectionMatrix()};fit();S.ro=new ResizeObserver(fit);S.ro.observe(box);
   // bấm
   const ray=new T.Raycaster(),v=new T.Vector2();

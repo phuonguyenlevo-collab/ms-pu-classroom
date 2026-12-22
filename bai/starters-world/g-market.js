@@ -108,7 +108,7 @@ const CFG=[{n:2,show:'pic',pay:'exact'},{n:0,show:'text',pay:'total'},{n:3,show:
 function beginShop(el,lv){const C=CFG[lv];S={role:'shop',lv,C,R:4,r:0,err:0,used:new Set(),to:[],cart:[],stage:'shop',sec:null,paid:[]};
   el.innerHTML=`<div class="mk-left"><div class="mk-mum"><img class="pxi" src="${PX.cast('mum','happy')}"><div class="bubble" id="mumSay">…</div></div>
    <div class="paper"><h4>SHOPPING LIST</h4><div id="list"></div></div><div class="mk-cart"><b>🛒 Xe đẩy của em</b><div class="cv" id="cart"></div></div></div>
-   <div class="mk-right" id="mkR"></div>`;
+   <div class="mk-right" id="mkR"></div>`;SW.chibiBox&&setTimeout(()=>SW.chibiBox(el.querySelector('.mk-mum img.pxi'),'mum','happy'),50);
   el.addEventListener('click',click);round()}
 function round(){const C=S.C;S.L=mkList(C.n);S.P=prices([]);S.cart=[];S.stage='shop';S.paid=[];S.sec=null;S.tm&&S.tm.stop();S.tm=null;
   // hàng trên kệ: đồ trong danh sách + đồ cùng khu (ưu tiên unit đã chọn)
@@ -129,7 +129,7 @@ function vStore(){const R=$('#mkR');const hasCart=S.cart.length;
    <img class="pxi shopper" src="${PX.cast('lemon','happy')}" style="animation-delay:-3s"><div class="hero" id="hero"><img class="pxi" src="${SW.hero('happy')}">${p3('1f6d2','trl')}</div></div>
    <div class="shelf2" id="shelf2">${S.sec?vShelf():'<h3>👆 Bấm vào một khu (biển tên phía trên) để đi tới kệ hàng</h3>'}</div>
    <div class="mk-foot"><button class="pb go" data-chk>🧾 Ra quầy thanh toán</button><span class="note">Bấm đồ trong xe (bên trái) để bỏ ra.</span></div>`;
-  placeHero(S.sec);S.r3d&&S.r3d.dispose();S.r3d=SW.room3d($('#store'),{kind:'market',anchors:[{sel:'.sec .rack',type:'rack',z:0,floor:1},{sel:'.chk .ctr',type:'counter',z:0,floor:1}]})}
+  placeHero(S.sec);S.r3d&&S.r3d.dispose();S.r3d=SW.room3d($('#store'),{kind:'market',anchors:[{sel:'.sec .rack',type:'rack',z:0,floor:1},{sel:'.chk .ctr',type:'counter',z:0,floor:1}],walker:[{sel:'#hero',who:()=>SW.st.hero,opt:{trolley:true},z:1.4,ax:.35,fit:1,tilt:-.05},{sel:'.shopper',who:()=>'lemon',z:.8,fit:1,tilt:-.05}]})}
 function vShelf(){const s=SECS.find(x=>x.id===S.sec);return `<h3>${p3(s.ic)} ${s.n}</h3>`+S.shelf[s.id].map(it=>`<button class="mk-item" data-w="${esc(it.w)}">${p3(it.img)}<span class="tag">${S.C.show==='audio'?'':esc(it.w)+' '}<i>$${S.P[it.w]}</i></span></button>`).join('')}
 function placeHero(id,anim){const h=$('#hero'),st=$('#store');if(!h||!st)return;const t=id==='chk'?st.querySelector('.chk'):id?st.querySelector(`[data-sec="${id}"]`):null;
   const R=st.getBoundingClientRect();const x=t?t.getBoundingClientRect().left-R.left+t.offsetWidth/2-h.offsetWidth/2:16;if(!anim){h.style.transition='none';h.style.left=x+'px';void h.offsetWidth;h.style.transition='';return Promise.resolve()}
@@ -197,7 +197,7 @@ function nextCust(){if(!S)return;const who=S.cast.shift();S.cast.push(who);const
   S.items=shuffle(need.concat(keep.length?keep.slice(0,10-need.length):pool.slice(0,10-need.length)));
   if(fresh)S.P=prices(all);
   S.cust={who,L};S.scan=[];S.step='scan';S.v='';
-  $('#cust').innerHTML=`<img class="pxi" src="${PX.cast(who,'happy')}"><div class="bubble">Hello! 🛒</div>`;
+  $('#cust').innerHTML=`<img class="pxi" src="${PX.cast(who,'happy')}"><div class="bubble">Hello! 🛒</div>`;SW.chibiBox&&SW.chibiBox($('#cust img.pxi'),who,'happy');
   $('#basket').innerHTML=L.map(x=>S.lv===3?`<div class="bi">📝 ${esc(qf(x.it,x.n))}</div>`:`<div class="bi">${p3(x.it.img)}${x.n>1?`<b style="color:#e63946">×${x.n}</b>`:''}</div>`).join('');
   $('#pnote').innerHTML=fresh?'<b class="newp" style="color:#ffd43b">🔔 Giá mới!</b>':'';vQueue();vPos();vScan();SW.sfx('pop')}
 function vPos(){$('#pgrid').innerHTML=S.items.map(w=>{const it=item(w);return `<button class="pb3" data-pw="${esc(w)}">${S.lv===3?p3(it.img):esc(w)}<span class="pr">$${S.P[w]}</span></button>`}).join('')}
@@ -221,7 +221,7 @@ function cashClick(e){const g=s=>e.target.closest(s);const pw=g('[data-pw]'),rs=
       S.paid=paid;S.step='chg';S.v='';SW.line('c_here','b');$('#cust .bubble').textContent=LN.c_here;vScan();return}
     const want=S.paid.reduce((a,b)=>a+b,0)-T;
     if(+S.v!==want){S.err++;SW.bad();SW.sfx('no');hud();SW.line('c_bad','b');SW.toast(`Lấy $${S.paid.reduce((a,b)=>a+b,0)} trừ $${T} nhé ➖`,2400);S.v='';vScan();return}
-    SW.good();SW.sfx('cash');S.coins+=T;S.done++;hud();$('#cust').innerHTML=`<img class="pxi" src="${PX.cast(S.cust.who,'happy')}"><div class="bubble">${esc(LN.c_right)} 💖</div>`;SW.line('c_right','b');S.cust=null;
+    SW.good();SW.sfx('cash');S.coins+=T;S.done++;hud();$('#cust').innerHTML=`<img class="pxi" src="${PX.cast(S.cust.who,'happy')}"><div class="bubble">${esc(LN.c_right)} 💖</div>`;SW.chibiBox&&SW.chibiBox($('#cust img.pxi'),S.cust.who,'happy');SW.line('c_right','b');S.cust=null;
     if(S.done>=S.N)later(()=>{const st=S.err<=1?3:S.err<=4?2:1;SW.finish(st,'Em làm thu ngân giỏi quá! 🧾',`<p>${S.N} khách · ✘ ${S.err} lỗi</p>`);stop()},1500);else later(nextCust,1500)}}
 function end(){const st=S.err<=1?3:S.err<=4?2:S.err<=8?1:0;SW.finish(st,st?'Mẹ khen em đi chợ giỏi quá! 🛒':'Thử lại nhé, nhớ nghe kĩ lời mẹ!');stop()}
 SW.GAMES.market={title:'Đi siêu thị',en:'SUPERMARKET',host:'beanie',

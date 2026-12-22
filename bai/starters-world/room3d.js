@@ -113,13 +113,18 @@ function build(THREE,host,o){
     const sign=new THREE.Mesh(new THREE.BoxGeometry(10,.9,.2),M('#e63946'));sign.position.set(0,9.6,-4.8);root.add(sign);
     for(let i=-3;i<=3;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(2.2,.08,.5),new THREE.MeshStandardMaterial({color:'#fff',emissive:'#fff',emissiveIntensity:1}));l.position.set(i*4,11,-1);root.add(l)}}
   shadowAll(root);floor.castShadow=false;wall.castShadow=false;
-  /* người đi lại (bồi bàn): nhân vật 3D bám theo ô HTML, chỉ vẽ lại khi nó di chuyển */
-  let wk=null,wraf=0,wlast='';
-  if(o.walker&&SW.chibi3d){const el0=host.querySelector(o.walker.sel);if(el0){wk=SW.chibi3d(THREE,o.walker.who(),'happy',{stand:true,tray:true});wk.userData.head.rotation.x=-.2;sc.add(wk);el0.style.opacity='0';
-    const wtick=t=>{if(!host.isConnected)return;const el=host.querySelector(o.walker.sel);if(el){const hr=host.getBoundingClientRect(),r=el.getBoundingClientRect();const key=(r.left|0)+','+(r.top|0)+','+(hr.width|0);
-        const moving=key!==wlast;if(moving||wk.userData.mv>0||Math.abs(wk.rotation.y)>.02){pl.set(new THREE.Vector3(0,1,0),0);const p=at(r.left-hr.left+r.width/2,r.bottom-hr.top-r.height*.08,hr.width,hr.height,pl);
-          if(p){const sc2=1.35;if(wk.position.lengthSq()&&moving){const dx=p.x-wk.position.x,dz=p.z-wk.position.z;if(Math.abs(dx)+Math.abs(dz)>.01)wk.rotation.y=Math.atan2(dx,dz)}
-            wk.position.set(p.x,0,p.z);wk.scale.setScalar(sc2);wk.userData.mv=moving?12:wk.userData.mv-1;const sw=moving?Math.sin(t/70)*.6:0;(wk.userData.legs||[]).forEach((L,i)=>L.rotation.x=i?sw:-sw);if(!moving&&wk.userData.mv<=0)wk.rotation.y*=.8;render()}wlast=key}}
-      wraf=requestAnimationFrame(wtick)};wraf=requestAnimationFrame(wtick)}}
+  /* người đi lại (bồi bàn, người mua hàng…): nhân vật 3D bám theo ô HTML, chỉ vẽ lại khi có người di chuyển */
+  let wraf=0;const WK=[];
+  if(o.walker&&SW.chibi3d){[].concat(o.walker).forEach(w=>{const el0=host.querySelector(w.sel);if(!el0)return;const k=SW.chibi3d(THREE,w.who(),'happy',Object.assign({stand:true},w.opt||{}));k.userData.head.rotation.x=w.tilt!=null?w.tilt:-.2;k.visible=false;sc.add(k);
+      (w.hide?el0.querySelectorAll(w.hide):[el0]).forEach(e=>e.style.opacity='0');WK.push({w,k,last:''})});
+    const wtick=t=>{if(!host.isConnected)return;const hr=host.getBoundingClientRect();let dirty=false;
+      WK.forEach(q=>{const {w,k}=q;const el=host.querySelector(w.sel);if(!el)return;const r=el.getBoundingClientRect();const key=(r.left|0)+','+(r.top|0)+','+(hr.width|0)+','+(hr.height|0);const moving=key!==q.last;
+        if(!(moving||k.userData.mv>0||Math.abs(k.rotation.y-(w.face||0))>.02))return;
+        let p;if(w.z!=null){pl.set(new THREE.Vector3(0,1,0),-floorY);p=at(r.left-hr.left+r.width*(w.ax||.5),r.bottom-hr.top-2,hr.width,hr.height,pl);if(p)pl.set(new THREE.Vector3(0,0,1),-p.z)}else{pl.set(new THREE.Vector3(0,1,0),0);p=at(r.left-hr.left+r.width/2,r.bottom-hr.top-r.height*.08,hr.width,hr.height,pl)}
+        if(!p)return;if(k.visible&&moving){const dx=p.x-k.position.x,dz=p.z-k.position.z;if(Math.abs(dx)+Math.abs(dz)>.01)k.rotation.y=Math.atan2(dx,dz)}
+        k.visible=true;k.position.copy(p);if(w.z==null)k.position.y=0;else k.position.y=floorY;
+        let scl=w.scale?w.scale(r,hr):1.35;if(w.fit&&w.z!=null){const p2=at(r.left-hr.left+r.width*(w.ax||.5),r.top-hr.top,hr.width,hr.height,pl);if(p2)scl=Math.max(.3,(p2.y-p.y)/1.75)}k.scale.setScalar(scl);k.userData.mv=moving?12:k.userData.mv-1;const sw=moving?Math.sin(t/70)*.6:0;(k.userData.legs||[]).forEach((L,i)=>L.rotation.x=i?sw:-sw);
+        if(!moving&&k.userData.mv<=0)k.rotation.y=(w.face||0)+(k.rotation.y-(w.face||0))*.8;q.last=key;dirty=true});
+      if(dirty)render();wraf=requestAnimationFrame(wtick)};wraf=requestAnimationFrame(wtick)}
   return{relayout,render,dispose(){ro.disconnect();clearInterval(iv);cancelAnimationFrame(wraf);tm.forEach(clearTimeout);R.dispose();cv.remove();host.classList.remove('r3d-host')}}}
 })();

@@ -60,7 +60,16 @@ function build(T,wrap,o){
   put(16,p=>tree(p,.9+Rn()*.4),80);put(18,p=>pine(p,.8+Rn()*.4),60);put(16,p=>bush(p,.7+Rn()*.4),55);put(12,p=>rock(p,.6+Rn()*.5),40);put(14,mush,30);put(60,flower,22);
   // cờ ở các trạm (cột gỗ nhỏ dưới ghim để ghim như cắm xuống đất)
   o.STP.forEach(([x,y])=>{const p=G(x,y);const s=new T.Mesh(new T.CylinderGeometry(14,16,4,18),M('#bf935a'));p.y=4;add(s,p)});
-  const fit=()=>{const r=wrap.getBoundingClientRect();if(!r.width)return;R.setSize(r.width,r.height,false);R.render(sc,cam)};fit();
+  // nhân vật trên bản đồ: chibi 3D đi theo ô #walker
+  let wk=null,wl='',raf=0,heroId='';const mkW=()=>{if(wk)sc.remove(wk);heroId=(SW.st&&SW.st.hero)||'strawberry';wk=SW.chibi3d(T,heroId,'happy',{stand:true});wk.scale.setScalar(80);wk.userData.head.rotation.x=-.2;wk.traverse(q=>q.isMesh&&(q.castShadow=true));sc.add(wk)};
+  if(SW.chibi3d)mkW();
+  const wt=t=>{if(!wrap.isConnected)return;const el=wrap.querySelector('#walker');if(wk&&el){el.style.opacity='0';const r=el.getBoundingClientRect(),wr=wrap.getBoundingClientRect();const key=(r.left|0)+','+(r.top|0)+','+(wr.width|0);
+      if(((SW.st&&SW.st.hero)||'strawberry')!==heroId){mkW();wl=''}
+      if(key!==wl||wk.userData.mv>0){const mv=key!==wl;const x=(r.left+r.width/2-wr.left)/wr.width*1600,y=(r.bottom-wr.top-r.height*.06)/wr.height*900;const p=G(x,y);
+        if(mv&&wk.userData.px!=null){const dx=p.x-wk.position.x,dz=p.z-wk.position.z;if(Math.abs(dx)+Math.abs(dz)>.5)wk.rotation.y=Math.atan2(dx,dz)}wk.position.set(p.x,4,p.z);wk.userData.px=1;
+        wk.userData.mv=mv?14:wk.userData.mv-1;const sw=mv?Math.sin(t/70)*.6:0;(wk.userData.legs||[]).forEach((L,i)=>L.rotation.x=i?sw:-sw);if(!mv)wk.rotation.y*=.75;wl=key;R.render(sc,cam)}}
+    raf=requestAnimationFrame(wt)};
+  const fit=()=>{const r=wrap.getBoundingClientRect();if(!r.width)return;R.setSize(r.width,r.height,false);R.render(sc,cam)};fit();raf=requestAnimationFrame(wt);
   const ro=new ResizeObserver(fit);ro.observe(wrap);if(svg)svg.style.visibility='hidden';
-  return{dispose(){ro.disconnect();R.dispose();cv.remove();if(svg)svg.style.visibility=''}}}
+  return{dispose(){ro.disconnect();cancelAnimationFrame(raf);R.dispose();cv.remove();if(svg)svg.style.visibility=''}}}
 })();

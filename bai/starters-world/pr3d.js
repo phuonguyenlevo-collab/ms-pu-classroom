@@ -69,7 +69,7 @@ S.map.ent.forEach(e=>{let m=null;const x=e.x/T,y=wy(e.y);
   else if(e.t==='plat'){m=new THREE.Mesh(new THREE.BoxGeometry(e.w/T,.45,2.2),[mat('#7b8cde'),mat('#7b8cde'),mat('#a5b4fc'),mat('#5c6bc0'),mat('#7b8cde'),mat('#7b8cde')]);m.castShadow=m.receiveShadow=true}
   else if(e.t==='cage'){m=new THREE.Group();const base=new THREE.Mesh(new THREE.BoxGeometry(2.6,.25,2),mat('#7a4a22'));base.position.y=.12;const top=base.clone();top.position.y=2.5;m.add(base,top);
     const bm=new THREE.MeshStandardMaterial({color:0x777777,metalness:.8,roughness:.3});for(let i=0;i<8;i++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2.4,6),bm);b.position.set(-1.15+i*.33,1.3,.9);m.add(b)}
-    const pr=sprite(B3+'1f478.webp',1.7,1.7);pr.position.set(0,1.1,0);m.add(pr);m.userData.pr=pr;
+    let pr;if(SW.chibi3d){pr=SW.chibi3d(THREE,'peach','sad',{stand:true,crown:true});pr.scale.setScalar(1.25);pr.position.set(0,.25,0);pr.traverse(q=>q.isMesh&&(q.castShadow=true))}else{pr=sprite(B3+'1f478.webp',1.7,1.7);pr.position.set(0,1.1,0)}m.add(pr);m.userData.pr=pr;
     const lock=new THREE.Mesh(new THREE.BoxGeometry(.4,.4,.2),gold);lock.position.set(0,1.2,1);m.add(lock);m.userData.lock=lock;
     // lâu đài khối
     const cs=new THREE.Group();const wall=new THREE.Mesh(new THREE.BoxGeometry(4,3,1.5),mat(L===2?'#8d93ab':'#f1e3c8'));wall.position.y=1.5;cs.add(wall);
@@ -78,7 +78,9 @@ S.map.ent.forEach(e=>{let m=null;const x=e.x/T,y=wy(e.y);
     m.position.set(x+1.5,2,0)}
   if(m){sc.add(m);ents.push({e,m})}});
 /* ---- nhân vật (hình giấy kiểu sticker trong thế giới 3D) ---- */
-const hero=sprite(heroSrc,1.62,1.62);sc.add(hero);const heroT2=ctex(heroSad);const heroT1=hero.material.map;
+const mk3=f=>{const k=SW.chibi3d(THREE,(SW.st&&SW.st.hero)||'strawberry',f,{stand:true});k.scale.setScalar(1.15);sc.add(k);return k};
+const hero=SW.chibi3d?null:sprite(heroSrc,1.62,1.62);if(hero)sc.add(hero);const heroT2=hero&&ctex(heroSad);const heroT1=hero&&hero.material.map;
+const hk=SW.chibi3d?[mk3('happy'),mk3('sad')]:null;
 const hs=new THREE.Mesh(new THREE.CircleGeometry(.45,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.25}));hs.rotation.x=-Math.PI/2;sc.add(hs);
 const hsw=swordMesh();hsw.scale.setScalar(.75);sc.add(hsw);
 function resize(){const r=canvas.parentElement.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix()}
@@ -88,8 +90,9 @@ function draw(t){const h=S.hero;const hx=(h.x+h.w/2)/T,hy=H-(h.y+h.h)/T;
   cx=cx==null?hx:cx+(hx-cx)*.08;cam.position.set(cx+2.2,H-3.2,13.5);cam.lookAt(cx+2.6,H-5.6,0);
   sun.position.set(cx-6,H+10,10);sun.target.position.set(cx+2,H-6,0);
   hills.position.x=cx*.35;if(S._moon)S._moon.position.x=cx+8;
-  const blink=h.inv>0&&Math.floor(t/90)%2;hero.visible=!blink;hero.material.map=h.inv>0?heroT2:heroT1;
-  const sq=h.on&&h.vx?1+Math.sin(t/60)*.05:1;hero.scale.set(h.face<0?-1:1,sq,1);hero.position.set(hx,hy+.81*sq,.3);
+  const blink=h.inv>0&&Math.floor(t/90)%2;const sq=h.on&&h.vx?1+Math.sin(t/60)*.05:1;
+  if(hero){hero.visible=!blink;hero.material.map=h.inv>0?heroT2:heroT1;hero.scale.set(h.face<0?-1:1,sq,1);hero.position.set(hx,hy+.81*sq,.3)}
+  else hk.forEach((k,i)=>{k.visible=!blink&&(i===1)===(h.inv>0);k.position.set(hx,hy,.3);k.rotation.y=h.face>0?1.05:-1.05;const run=h.on&&h.vx?Math.sin(t/55)*.8:0;(k.userData.legs||[]).forEach((L,j)=>L.rotation.x=h.on?(j?run:-run):(j?.6:-.3));k.scale.set(1.15,1.15*sq,1.15)});
   let gy=hy;for(let r=Math.floor((h.y+h.h)/T);r<H;r++){const c=Math.floor((h.x+h.w/2)/T);if(cols[c]&&(cols[c][r]==='#'||cols[c][r]==='=')){gy=H-r;break}}
   hs.position.set(hx,gy+.02,.3);hs.scale.setScalar(Math.max(.3,1-(gy<hy?(hy-gy)*.15:0)));
   hsw.visible=S.sword&&!blink;hsw.position.set(hx+h.face*.55,hy+.7,.45);hsw.rotation.z=h.face*-.6;
@@ -99,7 +102,7 @@ function draw(t){const h=S.hero;const hx=(h.x+h.w/2)/T,hy=H-(h.y+h.h)/T;
     else if(e.t==='sword'){m.rotation.y=t/400;m.position.y=wy(e.y)-.9+bob}
     else if(e.t==='mon'){m.position.x=e.x/T+.5;m.position.y=wy(e.y)-1+Math.abs(Math.sin(t/160))*.15;m.rotation.y=e.d>0?.6:-.6}
     else if(e.t==='plat'){m.position.set(e.x/T+e.w/T/2,wy(e.y)-.22,0)}
-    else if(e.t==='cage'){m.userData.pr.position.y=1.1+Math.sin(t/250)*.08;m.userData.lock.visible=S.keyN<S.keyT}});
+    else if(e.t==='cage'){m.userData.pr.position.y=(SW.chibi3d?.25:1.1)+Math.abs(Math.sin(t/250))*.1;m.userData.lock.visible=S.keyN<S.keyT}});
   R.render(sc,cam)}
 function dispose(){R.dispose();sc.traverse(m=>{m.geometry&&m.geometry.dispose()})}
 return{draw,resize,dispose}};
