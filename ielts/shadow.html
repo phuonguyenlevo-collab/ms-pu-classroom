@@ -160,19 +160,21 @@ const LS={get(k,d){try{const v=localStorage.getItem('sh-'+k);return v==null?d:JS
 
 /* Clip có sẵn: chỉ chứa mốc thời gian (ms.số từ + mã kiểm tra 2 ký tự), không chứa lời thoại */
 const PRE=[{id:'RcGyVTAoXEU',title:'How to make stress your friend',by:'Kelly McGonigal · TED',off:12,end:868,
- ted:'https://www.ted.com/talks/kelly_mcgonigal_how_to_make_stress_your_friend?language=en&view=transcript',
+ ted:1,
  T:'841.6zr 4968.12ro 11779.12gp 14557.6x9 17971.193 20604.7hp 23840.7fu 26441.358 28849.671 30997.4uc 32782.5wp 34803.114c 39699.8bn 42926.11hu 47254.763 49826.10p2 52853.107f 55748.37x 58134.73i 62383.8kw 65095.78z 69010.10rj 71390.56t 74004.12zb 78663.666 81190.10xq 85088.36k 86652.10hx 92430.12u9 96010.1n5 97215.1s9 99037.4sz 101211.11df 104636.8vm 108612.8kp 112395.1020 116056.1n5 118840.7lf 121140.7r0 123104.62h 124805.9iv 128372.5rj 129696.7cf 132896.9ww 135540.47k 137134.4iv 140334.306 141796.106c 145001.1n5 146257.70b 149931.693 152759.9sf 155022.12vm 159117.9n2 165172.1n5 167311.9m2 170136.9ka 174209.6bi 177090.6j5 178786.100n 182882.6z2 184726.79y 186808.8va 190084.6ez 192441.101h 195322.8ux 197929.6q4 200613.5g4 202667.7nq 204662.84m 209301.12uw 212958.8ir 214840.10t2 217811.4a1 219294.1n5 220476.6tc 223380.6wb 227096.2tk 233334.197 234359.1n5 237264.5un 239356.79z 242156.4ni 244257.10j5 248285.88b 250659.5n6 252404.2qe 253451.1s9 254492.1n5 255723.9si 259746.4s2 261138.7ab 262766.5be 264774.3bl 266890.1ct 267952.2sy 269333.46b 272146.4yi 273536.2sy 274598.4md 276114.5p3 277544.103g 279766.1n5 280791.8t5 283027.6yo 284501.7qx 286340.77y 288286.5xy 289825.11y3 293229.912 297825.113b 301142.7a0 303015.7ur 305362.74w 309064.8z2 311650.7te 314596.89n 317417.10ru 320623.8bi 324408.7ed 326761.7ky 329846.96j 332543.5k8 334780.10g9 338287.715 340380.7iu 343906.6z0 345655.5lj 347471.7vc 352343.10bu 354950.60s 357809.121v 361518.4jb 362630.8uk 365661.7as 369176.5me 370977.84u 373728.8g1 376383.6nr 381391.6ya 383935.4xy 387125.48t 388429.8vf 391433.6fs 394356.11bp 397441.7ay 401197.9rv 404110.10xy 406272.8jz 409230.7gl 411935.7hj 413483.10ff 415552.6pq 417395.11nr 420946.6n5 422793.7lb 424955.1053 430129.8lh 432468.42o 434525.6fy 438204.11os 442380.44e 444354.93l 446964.5d5 448092.1121 451987.5s2 453846.4fg 457266.666 459050.8zp 461917.15lg 466865.109z 470204.7jx 472890.13r5 477572.4u8 479870.6zd 483978.6tw 485975.4oj 489486.114f 494334.4ws 495920.10zb 498628.55w 501672.9hn 507179.6wr 511340.9tm 516164.44m 519130.7ru 522248.6tf 523796.907 526047.83i 530271.9rl 532969.741 536330.45c 538383.9dj 541926.5d1 544306.9p5 547410.8go 549729.7ff 552299.4x3 553983.8sg 558594.6za 561158.148m 565686.8cl 568271.65o 570662.9pj 572861.11ae 577956.4dw 580524.106u 583969.12a2 587366.7zy 591328.6we 594806.64x 598774.6qh 603591.117l 606857.10ve 611907.9t5 614826.9p2 618099.695 620107.5dh 622369.731 625658.41k 627801.8gv 631729.3ln 634634.6gv 639174.11ki 642398.111n 646651.10s8 649930.9ch 654093.7q3 656362.10xq 660779.36k 662304.10zd 666963.4yr 670133.114k 672908.5xl 675531.6xa 678212.6lb 681171.6g8 684220.99d 688451.11tv 692445.6k4 694876.7df 698538.7lx 703065.187 704738.38w 708233.65w 709716.9j1 712354.305 714578.794 717038.6z7 720998.10pz 725936.6cz 730547.10l8 733988.46z 737606.12dj 743160.12ln 749237.7df 753897.8j5 757580.4l5 759118.67z 762680.9mm 767945.10cs 771288.7qz 773800.7x8 777627.112p 783928.11cr 789659.2z2 790733.1gq 800014.11wr 803086.10r9 807017.9rb 811500.608 813726.8vb 815893.9hc 819772.7w4 822453.98j 824982.13ii 827919.9lj 830203.9t0 832611.5yf 834215.13fw 837287.12w7 840034.102r 843758.9q3 846154.1gq'}];
 
 /* ---------- xử lý script ---------- */
 const nz=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const h2=s=>{let x=5381;for(const c of s)x=(x*33^c.charCodeAt(0))>>>0;return (x%1296).toString(36).padStart(2,'0')};
 const isT=s=>/^\d{1,2}(:\d\d){1,2}$/.test(s);
+/* YouTube chép ra dạng "0:1212 giâyLời thoại": bỏ mốc giờ, phần đọc giờ và tên phân cảnh */
+const unstamp=s=>s.replace(/\u00a0/g,' ').replace(/^\s*(phân cảnh|chapter)\s*\d+\s*:.*$/gim,'').replace(/^\s*(?:\d{1,2}:)?\d{1,2}:\d\d(?=\D|$|\d+ (?:giờ|phút|giây|hour|minute|second))\s*(?:\d+ (?:giờ|hours?),?\s*)?(?:\d+ (?:phút|minutes?),?\s*)?(?:\d+ (?:giây|seconds?))?/gim,' ');
 const toks=s=>s.replace(/\u00a0/g,' ').split(/\s+/).filter(x=>nz(x)&&!isT(x));
 const readT=T=>T.split(' ').map(x=>{const [a,b]=x.split('.');return {t:a/1000,n:+b.slice(0,-2),h:b.slice(-2)}});
 
 /* Script chép từ TED (không có mốc giờ) + mốc thời gian có sẵn */
 function alignTiming(txt,cues){
-  const w=toks(txt),hit=(c,p)=>p+c.n<=w.length&&h2(nz(w.slice(p,p+c.n).join('')))===c.h;
+  const w=toks(unstamp(txt)),hit=(c,p)=>p+c.n<=w.length&&h2(nz(w.slice(p,p+c.n).join('')))===c.h;
   let p=-1;
   for(let i=0;i<w.length;i++){let q=i,ok=0;for(let k=0;k<4&&k<cues.length;k++){if(hit(cues[k],q))ok++;q+=cues[k].n}if(ok>=4){p=i;break}}
   if(p<0)return null;
@@ -222,9 +224,9 @@ function openClip(id){
   build();cur=Math.min(S.at||0,Math.max(0,U.length-1));onlyWrong=false;
   if(ready)player.cueVideoById({videoId:clip.id,startSeconds:U[cur]?st(U[cur]):0});
   $('#src').innerHTML='Video: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+clip.id+'">'+esc(clip.title)+'</a>'+(clip.by?' · '+esc(clip.by):'')+(clip.ted?' · Lời thoại © TED, <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>':'');
-  $('#how').innerHTML=clip.ted?
-   '<ol><li>Mở <a target="_blank" rel="noopener" href="'+clip.ted+'"><b>trang script của TED</b></a>.</li><li>Bấm vào chỗ trống trên trang đó, nhấn <kbd>Ctrl</kbd>+<kbd>A</kbd> rồi <kbd>Ctrl</kbd>+<kbd>C</kbd> để chép cả trang.</li><li>Quay lại đây, dán vào ô dưới. Máy tự lọc lấy phần lời và ghép đúng từng câu.</li></ol>':
-   '<ol><li>Mở <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+clip.id+'"><b>video trên YouTube</b></a>, bấm “…thêm” dưới tên video rồi chọn <b>Hiện bản chép lời</b>.</li><li>Bôi đen toàn bộ phần chữ có mốc giờ, nhấn <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li><li>Dán vào ô dưới. File phụ đề .srt hoặc .vtt cũng dán được.</li></ol>';
+  const yt='https://www.youtube.com/watch?v='+clip.id+'&hl=en';
+  $('#how').innerHTML='<ol><li>Bấm <button class="btn sm" id="bCopy">Chép link video</button>, mở cửa sổ ẩn danh (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>) rồi dán link vào. Mở ẩn danh thì YouTube hiện script tiếng Anh thay vì tiếng Việt.</li><li>Dưới tên video bấm <b>...more</b>, kéo xuống bấm <b>Show transcript</b>.</li><li>Bôi đen từ câu đầu đến câu cuối của khung script, nhấn <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li><li>Dán vào ô dưới. File phụ đề .srt hoặc .vtt cũng dán được.</li></ol>';
+  $('#bCopy').onclick=e=>navigator.clipboard.writeText(yt).then(()=>{e.target.textContent='Đã chép link'},()=>prompt('Chị chép link này:',yt));
   view();
 }
 function build(){
@@ -406,8 +408,9 @@ $('#bAns').onclick=()=>{const u=U[cur];if(!u)return;solved=true;$('#tx').innerHT
 let ctl=false;$('#inp').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();check()}ctl=e.key==='Control'};
 $('#inp').onkeyup=e=>{if(e.key==='Control'&&ctl){ctl=false;playUnit()}};
 $('#bPaste').onclick=()=>{const v=$('#pt').value;if(!v.trim()){$('#pmsg').textContent='Ô này còn trống, chị dán script vào trước nhé.';return}
+  if((v.match(/[ăđơưạảấầẩậắằặẹẻẽếềểệỉịọỏốồổộớờởợụủứừửữựỳỵỷỹ]/gi)||[]).length>v.length*.04){$('#pmsg').textContent='Đây là bản tiếng Việt. Chị mở video trong cửa sổ ẩn danh theo bước 1 để lấy bản tiếng Anh nhé.';return}
   let c=clip.T?alignTiming(v,readT(clip.T)):null,o=clip.off||0;if(!c){c=parseStamped(v);o=0}
-  if(!c){$('#pmsg').textContent=clip.ted?'Chưa thấy lời thoại tiếng Anh trong phần vừa dán. Chị kiểm tra trang TED đang mở phần “Transcript” tiếng Anh rồi chép lại giúp em.':'Chưa thấy mốc giờ trong phần vừa dán. Chị chép cả mốc giờ (0:12, 0:23…) giúp em.';return}
+  if(!c){$('#pmsg').textContent='Chưa thấy mốc giờ trong phần vừa dán. Chị chép cả mốc giờ (0:12, 0:23…) giúp em.';return}
   S.cues=c;S.off=o;S.done={};S.bad={};save();$('#pt').value='';$('#pmsg').textContent='';build();cur=0;snd('ok');view()};
 let z=LS.get('z',100);const zoom=d=>{z=Math.max(80,Math.min(210,z+d));LS.set('z',z);document.documentElement.style.setProperty('--z',z/100);$('#zV').textContent=z+'%';$('#app').classList.toggle('one',innerWidth/(z/100)<900)};
 $('#zO').onclick=()=>zoom(-10);$('#zI').onclick=()=>zoom(10);addEventListener('resize',()=>zoom(0));zoom(0);
