@@ -17,6 +17,8 @@ const item=w=>Object.assign({w},SW_ITEMS[w]);
 const qf=(it,n)=>it.q[Math.min(n,it.q.length)-1];
 const ASK=ph=>`Can you buy ${ph.length===3?ph[0]+', '+ph[1]+' and '+ph[2]:ph[0]+' and '+ph[1]} please?`;
 const css=`
+.r3d-host.store{background:none}.r3d-host .sec .rack{background:none!important;border-color:transparent;box-shadow:none}.r3d-host .sec .tier{border-bottom-color:transparent}
+.r3d-host .chk .ctr{background:none;border-color:transparent}.r3d-host.mk-right .screen{box-shadow:0 8px 18px rgba(0,0,0,.35),0 5px 0 var(--ink)}
 .stage.market{background:#f1f8ff;display:grid;grid-template-columns:minmax(14em,19em) 1fr;gap:0}
 .mk-left{background:linear-gradient(#fff3d6,#ffe8b0);border-right:5px solid var(--ink);padding:.7em;display:flex;flex-direction:column;gap:.6em}
 .mk-mum{display:flex;align-items:flex-end;gap:.4em}.mk-mum img{width:4.6em}.mk-mum .bubble{flex:1;font-size:.95rem}
@@ -91,7 +93,7 @@ const css=`
 @media(max-width:820px){.stage.market{grid-template-columns:1fr}.mk-left{border-right:0;border-bottom:5px solid var(--ink)}.pos{grid-template-columns:1fr}}
 `;
 let S=null;
-function stop(){if(!S)return;S.dead=true;S.tm&&S.tm.stop();(S.to||[]).forEach(clearTimeout);S=null}
+function stop(){if(!S)return;S.dead=true;S.r3d&&S.r3d.dispose();S.tm&&S.tm.stop();(S.to||[]).forEach(clearTimeout);S=null}
 const later=(f,ms)=>{if(!S)return;const s=S;s.to.push(setTimeout(()=>{if(S===s)f()},ms))};
 function prices(list){const lo=HARD?5:2,hi=HARD?45:20;const pool=shuffle(Array.from({length:hi-lo+1},(_,i)=>lo+i));const P={};list.forEach((w,i)=>P[w]=pool[i%pool.length]);return P}
 const AH=new Set([...((window.SW_AUDIO||{}).h||[]),...((window.SW_AUDIO2||{}).h||[])]);const rec=s=>AH.has(SW.hsh(s));
@@ -127,7 +129,7 @@ function vStore(){const R=$('#mkR');const hasCart=S.cart.length;
    <img class="pxi shopper" src="${PX.cast('lemon','happy')}" style="animation-delay:-3s"><div class="hero" id="hero"><img class="pxi" src="${SW.hero('happy')}">${p3('1f6d2','trl')}</div></div>
    <div class="shelf2" id="shelf2">${S.sec?vShelf():'<h3>👆 Bấm vào một khu (biển tên phía trên) để đi tới kệ hàng</h3>'}</div>
    <div class="mk-foot"><button class="pb go" data-chk>🧾 Ra quầy thanh toán</button><span class="note">Bấm đồ trong xe (bên trái) để bỏ ra.</span></div>`;
-  placeHero(S.sec)}
+  placeHero(S.sec);S.r3d&&S.r3d.dispose();S.r3d=SW.room3d($('#store'),{kind:'market',anchors:[{sel:'.sec .rack',type:'rack',z:0,floor:1},{sel:'.chk .ctr',type:'counter',z:0,floor:1}]})}
 function vShelf(){const s=SECS.find(x=>x.id===S.sec);return `<h3>${p3(s.ic)} ${s.n}</h3>`+S.shelf[s.id].map(it=>`<button class="mk-item" data-w="${esc(it.w)}">${p3(it.img)}<span class="tag">${S.C.show==='audio'?'':esc(it.w)+' '}<i>$${S.P[it.w]}</i></span></button>`).join('')}
 function placeHero(id,anim){const h=$('#hero'),st=$('#store');if(!h||!st)return;const t=id==='chk'?st.querySelector('.chk'):id?st.querySelector(`[data-sec="${id}"]`):null;
   const R=st.getBoundingClientRect();const x=t?t.getBoundingClientRect().left-R.left+t.offsetWidth/2-h.offsetWidth/2:16;if(!anim){h.style.transition='none';h.style.left=x+'px';void h.offsetWidth;h.style.transition='';return Promise.resolve()}
@@ -185,7 +187,7 @@ function beginCash(el,lv){S={role:'cash',lv,N:8,done:0,err:0,coins:0,to:[],used:
    <div class="cust" id="cust"></div><div class="basket" id="basket"></div><p class="note">${lv===3?'Giỏ của khách ghi bằng <b>chữ</b> → em bấm <b>hình</b> trên máy tính tiền.':'Giỏ của khách là <b>hình</b> → em bấm <b>chữ</b> trên máy tính tiền.'}</p></div>
    <div class="mk-right"><div class="pos"><div class="screen"><h4><span>🖥️ MÁY TÍNH TIỀN</span><span id="pnote"></span></h4><div class="pgrid" id="pgrid"></div></div>
    <div><div class="scan" id="scan"></div><div id="cAct" style="margin-top:.5em"></div></div></div></div>`;
-  el.addEventListener('click',click);later(nextCust,500)}
+  el.addEventListener('click',click);later(nextCust,500);S.r3d=SW.room3d($('.mk-right',el),{kind:'market',deco:1})}
 function vQueue(){const n=S.N-S.done-1;$('#queue').innerHTML=S.cast.slice(0,Math.max(0,Math.min(5,n))).map(c=>`<img class="pxi" src="${PX.cast(c,'happy')}">`).join('')+(n>0?` <b>${n}</b>`:'')}
 function nextCust(){if(!S)return;const who=S.cast.shift();S.cast.push(who);const L=mkList(0);
   if(S.done%2===0){S.items=null}// đổi giá & mặt hàng 2 khách 1 lần
