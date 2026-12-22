@@ -86,8 +86,9 @@ function build(THREE,host,o){
       if(a.type==='table'){let w=1.6;for(let k=0;k<2;k++){pl.set(new THREE.Vector3(0,1,0),-w*.42);const L=at(x0,(y0+y1)/2,W,Hh,pl),Rr=at(x1,(y0+y1)/2,W,Hh,pl);if(!L||!Rr)return;w=L.distanceTo(Rr)*1.05}
         pl.set(new THREE.Vector3(0,1,0),-w*.42);const c=at((x0+x1)/2,(y0+y1)/2,W,Hh,pl);if(!c)return;const g=P.table(w);g.position.set(c.x,0,c.z);props.add(g);
         const cu=a.who&&el.closest(a.who[0])&&el.closest(a.who[0]).querySelector(a.who[1]);
-        if(cu&&cu.getAttribute('src')&&cu.style.visibility!=='hidden'){const tw=w*.62,sh=tw*1.25;const sp=new THREE.Mesh(new THREE.PlaneGeometry(sh,sh),new THREE.MeshBasicMaterial({map:texOf(cu.src),transparent:true,alphaTest:.15}));
-          sp.scale.y=1.12;sp.position.set(c.x,g.userData.h*.4+sh*.56,c.z-tw*.5);props.add(sp)}}
+        if(cu&&cu.getAttribute('src')&&cu.style.visibility!=='hidden'){const tw=w*.62;
+          if(cu.dataset.who&&SW.chibi3d){const k=SW.chibi3d(THREE,cu.dataset.who,cu.dataset.face);k.scale.setScalar(tw*.95);k.userData.head.rotation.x=-.28;k.position.set(c.x,g.userData.h*.48,c.z-tw*.55);k.traverse(q=>{if(q.isMesh)q.castShadow=true});props.add(k)}
+          else{const sh=tw*1.25;const sp=new THREE.Mesh(new THREE.PlaneGeometry(sh,sh),new THREE.MeshBasicMaterial({map:texOf(cu.src),transparent:true,alphaTest:.15}));sp.scale.y=1.12;sp.position.set(c.x,g.userData.h*.4+sh*.56,c.z-tw*.5);props.add(sp)}}}
       else{let z=a.z!=null?a.z:0;if(a.ground){pl.set(new THREE.Vector3(0,1,0),0);const q=at((x0+x1)/2,y1,W,Hh,pl);if(q)z=q.z}pl.set(new THREE.Vector3(0,0,1),-z);const tl=at(x0,y0,W,Hh,pl),br=at(x1,y1,W,Hh,pl);if(!tl||!br)return;const w=br.x-tl.x,h=tl.y-br.y;
         const g=P[a.type](w,a.hw?w*a.hw:h*(a.k||1));g.position.set((tl.x+br.x)/2,a.hw?0:br.y,z);props.add(g);if(a.floor)floorY=Math.min(floorY,br.y)}}));
     floor.position.y=floorY;shadowAll(props);render()}

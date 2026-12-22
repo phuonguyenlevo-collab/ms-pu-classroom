@@ -183,7 +183,7 @@ function spawn(){if(!S)return;const i=S.tables.findIndex(x=>!x);if(i<0||S.spawne
   S.tables[i]={who,v:VO[who],o:od.o,s:od.s,st:'hand',t0:Date.now(),pat:S.C.pat?S.C.pat*SW.st.gs*1000:0,face:'ok'};drawT(i,true);SW.sfx('pop');vQueue()}
 function drawT(i,isNew){const c=S.tables[i];const el=$(`[data-t="${i}"]`);if(!el)return;const cu=el.querySelector('.cu'),bb=el.querySelector('.bb'),tbl=el.querySelector('.tbl');
   if(!c){el.className='tb empty';cu.style.visibility='hidden';bb.innerHTML='';bb.className='bb bub';tbl.innerHTML='';return}
-  el.className='tb'+(isNew?' in':'');cu.style.visibility='visible';cu.src=PX.cast(c.who,c.face);
+  el.className='tb'+(isNew?' in':'');cu.style.visibility='visible';cu.dataset.who=c.who;cu.dataset.face=c.face;cu.src=PX.cast(c.who,c.face);
   let b='',cls='bb bub';const sh=S.C.show;
   if(c.st==='hand'){b='🙋 Excuse me!';cls+=' hand'}
   else if(c.st==='taking'){b=sh==='pic'?c.o.map(o=>SW.pic(o.it.img)).join('')+'<span>'+esc(c.s)+'</span>':sh==='text'?'<span>'+esc(c.s)+'</span> 🔊':'🔊 <span>(nghe khách gọi)</span>'}
