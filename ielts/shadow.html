@@ -103,7 +103,7 @@ select{border:2px solid var(--coc);border-radius:10px;background:#fff;padding:6p
 <body>
 <header>
   <h1>Shadowing &amp; Dictation</h1>
-  <button id="bLib">Clip của chị</button>
+  <button id="bLib">Chọn clip</button>
   <button id="bWords">Từ đã lưu</button>
   <span class="zoom"><button id="zO" aria-label="Chữ nhỏ hơn">A−</button><span id="zV">100%</span><button id="zI" aria-label="Chữ lớn hơn">A+</button></span>
 </header>
@@ -163,7 +163,7 @@ select{border:2px solid var(--coc);border-radius:10px;background:#fff;padding:6p
       <textarea class="paste" id="pt" placeholder="Bấm vào ô này rồi nhấn Ctrl + V"></textarea>
       <div class="bar"><button class="btn grn" id="bPaste">Ghép script vào video</button></div>
       <div class="msg b" id="pmsg" role="status"></div>
-      <p class="src">Script chỉ lưu trên máy này, chị dán một lần là lần sau mở ra có sẵn.</p>
+      <p class="src">Dán xong chị bấm <b>Lưu cho mọi người</b> và nhập mật khẩu giáo viên. Từ đó ai mở clip cũng có sẵn script, không cần dán.</p>
     </div>
     <div class="sh" id="sh">
       <div class="bar"><b id="cnt"></b><span class="pg"><i id="pgi"></i></span></div>
@@ -175,6 +175,7 @@ select{border:2px solid var(--coc);border-radius:10px;background:#fff;padding:6p
       <div class="bar" title="Dùng khi chữ và tiếng lệch nhau"><span class="src" style="margin:0">Khớp tiếng</span>
         <button class="btn sm" id="oM">Sớm hơn</button><span id="oV"></span><button class="btn sm" id="oP">Trễ hơn</button>
         <button class="btn sm" id="bRe">Dán lại script</button>
+        <button class="btn sm grn" id="bShare">Lưu cho mọi người</button>
       </div>
     </div>
     <div class="warn" id="warn" hidden></div>
@@ -183,7 +184,7 @@ select{border:2px solid var(--coc);border-radius:10px;background:#fff;padding:6p
 </div>
 <div id="pop" hidden></div>
 <dialog id="dlg"></dialog>
-<script src="shadow-voc.js"></script><script src="shadow-audio.js"></script><script defer src="shadow-ipa.js"></script>
+<script src="../config.js"></script><script src="shadow-voc.js"></script><script src="shadow-audio.js"></script><script defer src="shadow-ipa.js"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -248,7 +249,28 @@ function parseStamped(txt){
 /* ---------- trạng thái ---------- */
 let lib=LS.get('lib',[]),clip,U=[],cur=0,mode=LS.get('mode','shadow'),unit=LS.get('unit','short'),mask=LS.get('mask',false),
  onlyWrong=false,loop=false,rate=LS.get('rate',1),stopAt=null,player=null,ready=false,S={},hintN=0,solved=false;
-const all=()=>[...PRE,...lib];
+/* clip chung trên Google Sheet của cô: dán 1 lần, ai mở cũng có */
+const API=(window.PU_CONFIG||{}).scriptUrl||'';let cloud=LS.get('cloud',[]),cloudOk=null;
+const all=()=>{const a=[...PRE];[...cloud,...lib].forEach(c=>{if(!a.some(x=>x.id===c.id))a.push(c)});return a};
+const get=q=>fetch(API+'?'+q).then(r=>r.json());
+async function pullCloud(){if(!API)return;try{const j=await get('action=clips');cloudOk=!!j.clips;if(j.clips){cloud=j.clips;LS.set('cloud',cloud)}}catch(e){cloudOk=null}
+  await pullClip()}
+async function pullClip(){const c=cloud.find(x=>x.id===clip.id),id=clip.id;if(!c||S.local||S.upd===c.upd)return;
+  $('#pmsg').textContent='Đang tải script…';
+  try{const j=await get('action=clip&id='+encodeURIComponent(id));if(!j.clip||clip.id!==id)return;
+    S.cues=j.clip.cues.map(a=>({t:+a[0],x:String(a[1])}));S.off=j.clip.off;S.voc=j.clip.voc||[];S.upd=j.clip.upd;save();if(!playing()){loadV();build();cur=Math.min(cur,U.length-1);view()}else{loadV();build();view()}}catch(e){}
+  $('#pmsg').textContent=''}
+function askPin(title,note,fn){dlg.innerHTML='<h2>'+title+'</h2><p>'+note+'</p><label for="pin">Mật khẩu giáo viên</label><input id="pin" type="password" autocomplete="off"><div class="msg b" id="pinm"></div><div class="bar"><button class="btn grn" data-ok>Đồng ý</button><button class="btn" data-x>Đóng</button></div>';
+  if(!dlg.open)dlg.showModal();const ok=async()=>{const b=dlg.querySelector('[data-ok]'),m=$('#pinm');b.disabled=true;m.textContent='Đang gửi…';
+    try{const j=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(fn($('#pin').value))}).then(r=>r.json());
+      if(j.ok){dlg.close();return done(j)}m.textContent=j.error==='Không hiểu yêu cầu'?'Google Apps Script của chị chưa có bản mới. Chị dán Code.gs mới rồi Triển khai phiên bản mới giúp em nhé.':(j.error||'Chưa lưu được.')}
+    catch(e){m.textContent='Chưa nối được với Google Sheet, chị thử lại nhé.'}b.disabled=false};
+  let done=()=>{};dlg.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('x'in b.dataset)dlg.close();if('ok'in b.dataset)ok()};
+  $('#pin').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}};$('#pin').focus();return new Promise(r=>done=r)}
+async function share(){if(clip.T&&!S.exact){say('Script này chưa phải lời gốc nên chưa lưu chung được. Chị dán lại bản đúng trước nhé.','b');return}
+  const c={id:clip.id,title:clip.title,by:clip.by||'',off:S.off,cues:S.cues.map(q=>[q.t,q.x]),voc:V.filter(v=>v.own&&v.vi).map(v=>({w:v.w,vi:v.vi,k:Math.round(v.t*1000)}))};
+  const j=await askPin('Lưu script cho mọi người','Sau khi lưu, ai mở clip này cũng có sẵn script'+(c.voc.length?' và '+c.voc.length+' từ chị đã lưu':'')+', không cần dán.',pin=>({action:'saveClip',pin,clip:c}));
+  S.local=false;S.upd=j.upd;save();cloud=[{id:c.id,title:c.title,by:c.by,upd:j.upd},...cloud.filter(x=>x.id!==c.id)];LS.set('cloud',cloud);view();snd('ok');say('Đã lưu chung. Ai mở clip này cũng có sẵn script.','g')}
 let stops=LS.get('stops','has'),autoSay=LS.get('auto',true),cont=LS.get('cont',false),passed=-1,V=[];
 const save=()=>LS.set('c-'+clip.id,S);
 function openClip(id){
@@ -259,7 +281,7 @@ function openClip(id){
   $('#src').innerHTML='Video: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+clip.id+'">'+esc(clip.title)+'</a>'+(clip.by?' · '+esc(clip.by):'')+(clip.ted?' · Lời thoại © TED, <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>':'');
   const yt='https://www.youtube.com/watch?v='+clip.id+'&hl=en';
   $('#how').innerHTML='<ol><li>Mở <a target="_blank" rel="noopener" href="'+yt+'"><b>video trên YouTube</b></a>. Bấm ảnh đại diện (hoặc dấu ⋮), chọn <b>Ngôn ngữ</b> → <b>English (US)</b>.</li><li>Nếu Chrome hiện khung Google Dịch thì chọn <b>English</b> để tắt dịch. Nếu bật dịch thì lời sẽ bị đổi, không còn là lời gốc.</li><li>Dưới tên kênh bấm <b>...more</b>, kéo xuống bấm <b>Show transcript</b>.'+(clip.T?' Câu đầu tiên phải là <b>“I have a confession to make.”</b>':'')+'</li><li>Bôi đen từ câu đầu đến câu cuối, nhấn <kbd>Ctrl</kbd>+<kbd>C</kbd>, rồi dán vào ô dưới. File phụ đề .srt hoặc .vtt cũng dán được.</li></ol>';
-  view();
+  view();if(cloudOk)pullClip();
 }
 /* ---------- từ & cụm ---------- */
 const PTS=[[0,'Phần 1 · mở đầu'],[81,'Phần 2 · nghiên cứu về stress'],[176,'Phần 3 · đổi cách phản ứng'],[458,'Phần 4 · stress và kết nối'],[658,'Phần 5 · sức bật và hỏi đáp']];
@@ -270,6 +292,7 @@ const sayOf=w=>w.replace(/sth \/ sb|sb \/ sth/,'something').replace(/for \/ to/,
 function loadV(){
   const T=clip.T?readT(clip.T):[],raw=(window.SHADOW_VOC||{})[clip.id];
   V=raw?raw.trim().split('\n').map(l=>{const a=l.split('|');return{t:T[+a[0]].t,f:a[1]||a[2],w:a[2],i:a[3],p:a[4],vi:a[5],x:a[6]}}):[];
+  (S.voc||[]).forEach(o=>{if(!V.some(v=>v.w.toLowerCase()===o.w))V.push({t:o.k/1000,f:o.w,w:o.w,i:ipaOf(o.w),p:'từ của cô',vi:o.vi,x:'',own:1})});
   store().forEach(o=>{if(o.c===clip.id&&!V.some(v=>v.w.toLowerCase()===o.w))V.push({t:o.k/1000,f:o.f||o.w,w:o.w,i:ipaOf(o.w),p:'từ chị lưu',vi:o.vi||'',x:'',own:1})});
 }
 /* gắn từ vào câu: ưu tiên câu có chứa đúng từ đó gần mốc giờ nhất */
@@ -333,6 +356,7 @@ function view(){
   $('#bMask').textContent=mask?'Hiện script':'Che script';
   $('#bWrong').textContent=onlyWrong?'Xem tất cả':'Câu cần luyện lại ('+Object.keys(S.bad).length+')';
   $('#oV').textContent=(S.off>=0?'+':'')+S.off.toFixed(1)+'s';
+  $('#bShare').hidden=!API||(!!S.upd&&!S.local);
   drawList();show();
 }
 function drawList(){
@@ -497,10 +521,11 @@ function words2(){const l=store();dlg.innerHTML='<h2>Từ đã lưu</h2>'+(l.map
   if(!dlg.open)dlg.showModal();dlg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
    if('x'in D)dlg.close();if(D.v)voice(l[D.v].w);if(D.d){l.splice(D.d,1);LS.set('words',l);loadV();placeV();view();words2()}
    if(D.j){const x=l[D.j];dlg.close();if(clip.id!==x.c)openClip(x.c);const i=U.findIndex((u,j)=>u.k<=x.k&&(!U[j+1]||U[j+1].k>x.k));if(i>=0)go(i,false)}}}
-function libs(){dlg.innerHTML='<h2>Clip của chị</h2>'+all().map(c=>'<div class="clip"><span><b>'+esc(c.title)+'</b><br><small>'+esc(c.by||'YouTube')+'</small></span><button class="btn sm grn" data-o="'+c.id+'">Mở</button>'+(PRE.some(p=>p.id===c.id)?'':'<button class="btn sm" data-d="'+c.id+'">Xoá</button>')+'</div>').join('')+
+function libs(){dlg.innerHTML='<h2>Chọn clip</h2>'+all().map(c=>'<div class="clip"><span><b>'+esc(c.title)+'</b><br><small>'+esc(c.by||'YouTube')+'</small></span><button class="btn sm grn" data-o="'+c.id+'">Mở</button>'+(cloud.some(p=>p.id===c.id)?'<button class="btn sm" data-u="'+c.id+'">Gỡ khỏi web</button>':PRE.some(p=>p.id===c.id)?'':'<button class="btn sm" data-d="'+c.id+'">Xoá</button>')+'</div>').join('')+
   '<h2 style="margin-top:18px">Thêm clip YouTube khác</h2><label for="nu">Link YouTube</label><input id="nu" inputmode="url" placeholder="https://www.youtube.com/watch?v=…"><label for="nt">Tên clip</label><input id="nt"><div class="msg b" id="nm"></div><div class="bar"><button class="btn grn" data-add>Thêm clip</button><button class="btn" data-x>Đóng</button></div>';
   if(!dlg.open)dlg.showModal();dlg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
    if('x'in D)dlg.close();if(D.o){dlg.close();openClip(D.o)}
+   if(D.u){askPin('Gỡ script khỏi web','Người khác sẽ không còn thấy script chung của clip này nữa.',pin=>({action:'delClip',pin,clip:{id:D.u}})).then(()=>{cloud=cloud.filter(x=>x.id!==D.u);LS.set('cloud',cloud);if(clip.id===D.u){S.local=true;S.upd='';save();view()}libs()});return}
    if(D.d){if(b.textContent==='Xoá'){b.textContent='Bấm lần nữa để xoá';return}lib=lib.filter(c=>c.id!==D.d);LS.set('lib',lib);localStorage.removeItem('sh-c-'+D.d);if(clip.id===D.d)openClip(PRE[0].id);libs()}
    if('add'in D){const m=$('#nu').value.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);if(!m){$('#nm').textContent='Link chưa đúng, chị chép nguyên link video YouTube nhé.';return}
     if(!all().some(c=>c.id===m[1])){lib.push({id:m[1],title:$('#nt').value.trim()||'Clip '+(lib.length+1)});LS.set('lib',lib)}dlg.close();openClip(m[1])}}}
@@ -523,9 +548,9 @@ $('#bCont').onclick=()=>{cont=!cont;LS.set('cont',cont);stopAt=playing()&&!flow(
 $('#bGo').onclick=()=>{if(U[cur+1])go(cur+1,true)};
 $('#bWrong').onclick=()=>{onlyWrong=!onlyWrong;view()};
 $('#bUnit').onclick=()=>{const k=U[cur]?U[cur].k:0;unit=unit==='short'?'long':'short';LS.set('unit',unit);build();cur=Math.max(0,U.findIndex((u,j)=>u.k<=k&&(!U[j+1]||U[j+1].k>k)));view()};
-const off=d=>{S.off=Math.round((S.off+d)*10)/10;save();view();playUnit()};$('#oM').onclick=()=>off(-.2);$('#oP').onclick=()=>off(.2);
+const off=d=>{S.off=Math.round((S.off+d)*10)/10;S.local=true;save();view();playUnit()};$('#oM').onclick=()=>off(-.2);$('#oP').onclick=()=>off(.2);
 $('#bRe').onclick=()=>{$('#paste').hidden=false;$('#list').hidden=true;$('#pt').focus()};
-$('#bChk').onclick=check;$('#bHint').onclick=hint;
+$('#bShare').onclick=share;$('#bChk').onclick=check;$('#bHint').onclick=hint;
 $('#bAns').onclick=()=>{const u=U[cur];if(!u)return;solved=true;cards();$('#tx').innerHTML=words(u.p);mark(false);say('Câu này đã vào mục “Câu cần luyện lại”.')};
 let ctl=false;$('#inp').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();check()}ctl=e.key==='Control'};
 $('#inp').onkeyup=e=>{if(e.key==='Control'&&ctl){ctl=false;playUnit()}};
@@ -534,11 +559,11 @@ $('#bPaste').onclick=()=>{const v=$('#pt').value;if(!v.trim()){$('#pmsg').textCo
   let c=clip.T?alignTiming(v,readT(clip.T)):null,o=clip.off||0;if(!c&&clip.T){$('#pmsg').textContent='Bản này không khớp lời gốc của video. Thường là do trình duyệt đang tự dịch trang, hoặc YouTube còn hiện script tiếng Việt. Chị xem lại bước 1 và 2 nhé.';return}
   if(!c){c=parseStamped(v);o=0}
   if(!c){$('#pmsg').textContent='Chưa thấy mốc giờ trong phần vừa dán. Chị chép cả mốc giờ (0:12, 0:23…) giúp em.';return}
-  S.cues=c;S.off=o;S.done={};S.bad={};save();$('#pt').value='';$('#pmsg').textContent='';build();cur=0;snd('ok');view()};
+  S.cues=c;S.off=o;S.local=true;S.done={};S.bad={};save();$('#pt').value='';$('#pmsg').textContent='';build();cur=0;snd('ok');view()};
 let z=LS.get('z',100);const zoom=d=>{z=Math.max(80,Math.min(210,z+d));LS.set('z',z);document.documentElement.style.setProperty('--z',z/100);$('#zV').textContent=z+'%';$('#app').classList.toggle('one',innerWidth/(z/100)<900)};
 $('#zO').onclick=()=>zoom(-10);$('#zI').onclick=()=>zoom(10);addEventListener('resize',()=>zoom(0));zoom(0);
 
-openClip(LS.get('last',PRE[0].id));
+openClip(new URLSearchParams(location.search).get('clip')||LS.get('last',PRE[0].id));pullCloud();
 const y=document.createElement('script');y.src='https://www.youtube.com/iframe_api';document.head.append(y);
 </script>
 </body>
