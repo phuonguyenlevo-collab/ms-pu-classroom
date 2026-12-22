@@ -59,6 +59,14 @@ window.SW_LINES={
  t_this:"What's this?",
  t_tell:"Tell me about the picture.",
  g_thanks:"Thank you!",
- w_start:"Choose a game and let's play!"
+ w_start:"Choose a game and let's play!",
+ // Nhà hàng bản 3: phụ bếp, pha chế, thu ngân
+ k_help:"Can you help me, please?",
+ k_thanks:"Thank you! That's great!",
+ k_wrong:"Oh no! Not that one.",
+ c_here:"Here you are.",
+ c_right:"That's right! Thank you!",
+ c_bad:"Hmm, that's not right.",
+ b_mix:"One drink, coming up!"
 };
 if(typeof module!=='undefined')module.exports=window.SW_LINES;

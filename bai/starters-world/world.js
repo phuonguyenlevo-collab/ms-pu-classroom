@@ -215,7 +215,9 @@ function showWorld(){SW.endCur&&SW.endCur();SW.stop();SW.close();$('#game').hidd
     $('#mapwrap').addEventListener('click',async e=>{const p=e.target.closest('[data-st]');if(!p)return;const id=p.dataset.st;
       if(id==='board'){boardP();return}const s=STATIONS.find(x=>x.id===id);SW.sfx('tap');
       if(!SW.GAMES[s.id]){SW.toast('🔒 <b>'+esc(s.t)+'</b> đang được xây, sắp ra mắt nha!');return}
-      await walkTo(s.f);location.hash=id})}
+      await walkTo(s.f);location.hash=id})
+    const m3=()=>{const K=1600/GW;SW.map3d&&SW.map3d($('#mapwrap'),{P:PATH.map(p=>[p[0]*K,p[1]*K]),STP:STATIONS.map(s=>{const [x,y]=at(s.f);return[x*K,y*K]})})};
+    if(document.readyState==='complete')m3();else addEventListener('load',m3,{once:true})}
   $('#walker').src=SW.hero();placeWalker(heroF);mapFoot();requestAnimationFrame(fitSigns)}
 /* tự đặt bảng tên các trạm để không đè lên nhau */
 function fitSigns(){const W=$('#mapwrap');if(!W)return;const wr=W.getBoundingClientRect();const boxes=[];
