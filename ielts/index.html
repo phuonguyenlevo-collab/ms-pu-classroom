@@ -665,9 +665,9 @@ const CI=(k,c)=>`<img class="cic ${c||''}" src="cat/${k}.webp" alt="" loading="l
 function renderSide3(){const T=k=>D.mods.filter(o=>o.task===k);
  const a=(h,ic,t,s)=>`<a href="#${h}" data-id="${h}">${CI(ic)}<span>${t}</span><span class="dn">${s||''}</span></a>`;
  $('#side').innerHTML=`<div class="sec">Bắt đầu</div>${a('home','home','Lộ trình 8 tuần')}
+ <div class="sec">Speaking &amp; Listening</div><a href="shadow.html"><span aria-hidden="true" style="font-size:1.5rem;width:34px;text-align:center">🎧</span><span>Shadowing &amp; Dictation</span><span class="dn">video</span></a>
  <div class="sec">${CI('line','sm')} Task 1 · theo dạng biểu đồ</div>${T(1).map(o=>a('m-'+o.id,o.id,esc(o.n),mdone(o)?mdone(o)+'%':'')).join('')}
  <div class="sec">${CI('discuss','sm')} Task 2 · theo dạng đề</div>${T(2).map(o=>a('m-'+o.id,o.id,esc(o.n),(amOf(o).length+o.samples.length+o.mine.length)+' bài')).join('')}
- <div class="sec">Speaking &amp; Listening</div><a href="shadow.html"><span aria-hidden="true" style="font-size:1.5rem;width:34px;text-align:center">🎧</span><span>Shadowing &amp; Dictation</span><span class="dn">video</span></a>
  <div class="sec">${CI('tools','sm')} Công cụ</div>${a('plan','plan','Luyện theo chủ đề (32 bài)')}${a('find','find','Tra cụm từ')}${a('grade','grade','AI chấm cả bài')}${a('bands','bands','Band descriptors')}${a('mywrong','mywrong','Cụm hay quên')}`}
 function navId(id){if(/^m-/.test(id)||['home','plan','find','grade','bands','mywrong'].includes(id))return id;
  if(/^L\d+/.test(id))return 'plan';const am=id.match(/^am(\d+)$/);if(am&&BE[am[1]])return 'm-'+AMMOD[BE[am[1]].type];if(MODOF[id])return 'm-'+MODOF[id];return id}
