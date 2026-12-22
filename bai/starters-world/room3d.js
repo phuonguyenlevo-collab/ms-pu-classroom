@@ -16,7 +16,7 @@ function build(THREE,host,o){
   R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
   const sc=new THREE.Scene();sc.background=new THREE.Color(K==='resto'?'#f7dcb4':'#e7f3ff');
   const cam=new THREE.PerspectiveCamera(K==='resto'?42:30,1,.1,200);
-  if(K==='resto'){cam.position.set(0,9.5,9.5);cam.lookAt(0,0,-.6)}else{cam.position.set(0,3.4,17);cam.lookAt(0,2.6,0)}
+  if(K==='resto'){cam.position.set(0,6.2,12);cam.lookAt(0,.4,-1.5)}else{cam.position.set(0,3.4,17);cam.lookAt(0,2.6,0)}
   sc.add(new THREE.HemisphereLight(0xffffff,0x9a7a5a,2.2));
   const sun=new THREE.DirectionalLight(0xfff1dc,2.6);sun.position.set(-5,12,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
   Object.assign(sun.shadow.camera,{left:-16,right:16,top:14,bottom:-10,near:1,far:50});sun.shadow.bias=-.0005;sc.add(sun);
@@ -46,11 +46,11 @@ function build(THREE,host,o){
   /* ---------- đồ vật 3D ---------- */
   const wood=M('#a8693a'),wood2=M('#7d4a26'),white=M('#ffffff'),cloth=M('#ff8f8f'),metal=new THREE.MeshStandardMaterial({color:'#c9d1d9',metalness:.7,roughness:.3});
   const P={
-    table(w){w*=.78;const g=new THREE.Group();const r=w/2,h=w*.42;
+    table(w){w*=.72;const g=new THREE.Group();const r=w/2,h=w*.42;
       const top=new THREE.Mesh(new THREE.CylinderGeometry(r,r,w*.05,40),white);top.position.y=h;
       const cl=new THREE.Mesh(new THREE.CylinderGeometry(r*1.02,r*1.08,w*.12,40,1,true),cloth);cl.position.y=h-w*.06;
       const leg=new THREE.Mesh(new THREE.CylinderGeometry(w*.04,w*.05,h,12),wood2);leg.position.y=h/2;const base=new THREE.Mesh(new THREE.CylinderGeometry(w*.2,w*.22,w*.04,24),wood2);base.position.y=w*.02;
-      g.add(top,cl,leg,base);[-1,1].forEach(s=>{const c=P.chair(w*.3);c.position.set(s*r*.95,0,-r*.55);c.rotation.y=s*.6;g.add(c)});
+      g.add(top,cl,leg,base);const c=P.chair(w*.55);c.position.set(0,0,-r*1.55);g.add(c);
       g.userData.h=h;return g},
     chair(w){const g=new THREE.Group();const sh=w*.9;const seat=new THREE.Mesh(new THREE.BoxGeometry(w,w*.12,w),wood);seat.position.y=sh;
       const back=new THREE.Mesh(new THREE.BoxGeometry(w,w*1.1,w*.12),wood);back.position.set(0,sh+w*.6,-w*.45);g.add(seat,back);
@@ -78,12 +78,16 @@ function build(THREE,host,o){
   /* ---------- đặt đồ vật theo vị trí ô HTML ---------- */
   const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),pl=new THREE.Plane(),hit=new THREE.Vector3();
   const at=(x,y,W,Hh,plane)=>{v2.set(x/W*2-1,-(y/Hh)*2+1);ray.setFromCamera(v2,cam);return ray.ray.intersectPlane(plane,hit)?hit.clone():null};
-  let floorY=0;
+  let floorY=0;const TX={};const texOf=src=>{if(TX[src])return TX[src];const cv2=document.createElement('canvas');cv2.width=cv2.height=256;const t=new THREE.CanvasTexture(cv2);t.colorSpace=THREE.SRGBColorSpace;
+    const im=new Image();im.onload=()=>{const k=Math.min(256/(im.naturalWidth||256),256/(im.naturalHeight||256)),w=(im.naturalWidth||256)*k,h=(im.naturalHeight||256)*k;cv2.getContext('2d').drawImage(im,(256-w)/2,256-h,w,h);t.needsUpdate=true;render()};im.src=src;return TX[src]=t};
   function relayout(){const hr=host.getBoundingClientRect();const W=hr.width,Hh=hr.height;if(!W||!Hh)return;R.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix();cam.updateMatrixWorld();
     props.clear();floorY=0;
     (o.anchors||[]).forEach(a=>host.querySelectorAll(a.sel).forEach(el=>{if(el.offsetParent===null)return;const r=el.getBoundingClientRect();const x0=r.left-hr.left,x1=r.right-hr.left,y0=r.top-hr.top,y1=r.bottom-hr.top;
       if(a.type==='table'){let w=1.6;for(let k=0;k<2;k++){pl.set(new THREE.Vector3(0,1,0),-w*.42);const L=at(x0,(y0+y1)/2,W,Hh,pl),Rr=at(x1,(y0+y1)/2,W,Hh,pl);if(!L||!Rr)return;w=L.distanceTo(Rr)*1.05}
-        pl.set(new THREE.Vector3(0,1,0),-w*.42);const c=at((x0+x1)/2,(y0+y1)/2,W,Hh,pl);if(!c)return;const g=P.table(w);g.position.set(c.x,0,c.z);props.add(g)}
+        pl.set(new THREE.Vector3(0,1,0),-w*.42);const c=at((x0+x1)/2,(y0+y1)/2,W,Hh,pl);if(!c)return;const g=P.table(w);g.position.set(c.x,0,c.z);props.add(g);
+        const cu=a.who&&el.closest(a.who[0])&&el.closest(a.who[0]).querySelector(a.who[1]);
+        if(cu&&cu.getAttribute('src')&&cu.style.visibility!=='hidden'){const tw=w*.62,sh=tw*1.25;const sp=new THREE.Mesh(new THREE.PlaneGeometry(sh,sh),new THREE.MeshBasicMaterial({map:texOf(cu.src),transparent:true,alphaTest:.15}));
+          sp.scale.y=1.12;sp.position.set(c.x,g.userData.h*.4+sh*.56,c.z-tw*.5);props.add(sp)}}
       else{let z=a.z!=null?a.z:0;if(a.ground){pl.set(new THREE.Vector3(0,1,0),0);const q=at((x0+x1)/2,y1,W,Hh,pl);if(q)z=q.z}pl.set(new THREE.Vector3(0,0,1),-z);const tl=at(x0,y0,W,Hh,pl),br=at(x1,y1,W,Hh,pl);if(!tl||!br)return;const w=br.x-tl.x,h=tl.y-br.y;
         const g=P[a.type](w,a.hw?w*a.hw:h*(a.k||1));g.position.set((tl.x+br.x)/2,a.hw?0:br.y,z);props.add(g);if(a.floor)floorY=Math.min(floorY,br.y)}}));
     floor.position.y=floorY;shadowAll(props);render()}
@@ -91,7 +95,7 @@ function build(THREE,host,o){
   const ro=new ResizeObserver(()=>relayout());ro.observe(host);
   const tm=[setTimeout(relayout,60),setTimeout(relayout,500)];
   // ô HTML xê dịch (thêm hàng, đổi chữ…) mà khung không đổi cỡ → kiểm tra mỗi 0,5s, có lệch thì đặt lại
-  let sig='';const sigOf=()=>(o.anchors||[]).map(a=>[...host.querySelectorAll(a.sel)].map(e=>{const r=e.getBoundingClientRect();return (r.left|0)+','+(r.top|0)+','+(r.width|0)}).join(';')).join('|');
+  let sig='';const sigOf=()=>(o.anchors||[]).map(a=>[...host.querySelectorAll(a.sel)].map(e=>{const r=e.getBoundingClientRect();const q=a.who&&e.closest(a.who[0])&&e.closest(a.who[0]).querySelector(a.who[1]);return (r.left|0)+','+(r.top|0)+','+(r.width|0)+(q?q.getAttribute('src')+q.style.visibility:'')}).join(';')).join('|');
   const iv=setInterval(()=>{if(!host.isConnected){clearInterval(iv);return}const s2=sigOf();if(s2!==sig){sig=s2;relayout()}},500);
   /* chỉ vẽ lại khi cần; đèn treo đung đưa nhẹ ở nhà hàng */
   if(K==='resto'){for(let i=-2;i<=2;i++){const g=new THREE.Group();const cord=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,3,6),M('#333'));cord.position.y=1.5;

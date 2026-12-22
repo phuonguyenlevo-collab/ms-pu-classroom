@@ -9,8 +9,9 @@ const LN=SW_LINES;const ORDER=window.SW_ORDER;
 const AH=new Set([...((window.SW_AUDIO||{}).h||[]),...((window.SW_AUDIO||{}).b||[]),...((window.SW_AUDIO2||{}).h||[])]);
 const rec=s=>AH.has(SW.hsh(s.replace(/’/g,"'")));
 const css=`
-.r3d-host.rs-room{background:none}.r3d-host .tb .tbl{background:none;border-color:transparent;box-shadow:none}.r3d-host .tb .cu{clip-path:inset(0 0 16% 0)}.r3d-host .tb:hover{background:rgba(255,255,255,.18)}
-.r3d-host .rs-kit{background:rgba(255,255,255,.3);backdrop-filter:blur(1px);background-image:none}
+.pl .pxg{width:3.8em}.tk .pxg{width:3em}.dsh .pxg{width:3.6em}.tbl .pxg{width:4em}.bb .pxg{width:3.8em}.pm .pxg{width:5em}.wt-hold .pxg{width:3.2em}.pass .pxg{width:3.4em}
+.r3d-host.rs-room{background:none}.r3d-host .tb .tbl{background:none;border-color:transparent;box-shadow:none}.r3d-host .tb .cu{opacity:0}.r3d-host .tb:hover{background:rgba(255,255,255,.18)}
+.r3d-host .rs-kit{background:rgba(255,255,255,.9);backdrop-filter:blur(1px);background-image:none}
 .stage.restaurant{background:#fbe3b8;display:flex;flex-direction:column}
 .rs-top{background:#ffe3c2;border-bottom:5px solid var(--ink);padding:.3em .8em;display:flex;align-items:center;gap:.6em;background-image:linear-gradient(#ff7b6b 0 12px,#fff 12px 16px,transparent 16px),repeating-linear-gradient(90deg,#ffe3c2 0 26px,#ffd3a8 26px 52px)}
 .rs-top b.nm{margin-left:auto;font-family:'Baloo 2';font-size:.9rem;background:#ff6b6b;color:#fff;padding:.2em .7em;border:3px solid var(--ink);border-radius:14px;box-shadow:0 3px 0 var(--ink)}
@@ -154,7 +155,7 @@ function startWaiter(el,lv){const C=CFG[lv];let items=foodItems(8);
     <img class="pxi wt" id="wt" src="${PX.cast(SW.st.hero,'happy',{tray:1})}"><div class="wt-hold" id="hold"></div></div>
    <div class="rs-pad" id="pad"></div>`;
   el.addEventListener('click',onClick);vPad();hud();vQueue();vMix();SW.line('r_hi');
-  S.r3d=SW.room3d($('#room'),{kind:'resto',anchors:[{sel:'.tb .tbl',type:'table'},{sel:'#kit',type:'kitchen',ground:1,hw:.62}]});
+  S.r3d=SW.room3d($('#room'),{kind:'resto',anchors:[{sel:'.tb .tbl',type:'table',who:['.tb','.cu']}]});
   for(let i=0;i<C.T;i++)later(spawn,700+i*1700);
   S.iv=setInterval(tick,250)}
 function hud(){if(!S)return;$('#hud').innerHTML=`<span class="chip">🙂 ${S.done}/${S.N} khách</span><span class="chip coins"><img class="px stk" src="${PX.src('1fa99')}"> ${S.coins}</span><span class="chip">✔ ${S.ok} · ✘ ${S.bad}</span>`}
