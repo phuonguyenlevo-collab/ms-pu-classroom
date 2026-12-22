@@ -4,7 +4,7 @@
 const SW=window.SW;
 const HOOD={strawberry:'#ff4d6d',tomato:'#ff5a4e',apple:'#e63946',orange:'#ff9f1c',lemon:'#ffd93d',peach:'#ffb4a2',pineapple:'#ffc93c',bread:'#e9b872',cookie:'#d9a066',
   mushroom:'#fff4e0',flower:'#ff8fb1',daisy:'#ffffff',lettuce:'#8fd16a',frog:'#7bd36b',bear:'#b07a4f',bunny:'#f3e8ff',cat:'#c9ccd6',fox:'#ff8c42',penguin:'#2f3542',chef:'#ffffff',none:null,monster:'#8e5bd6'};
-SW.chibi3d=function(T,id,face){const C=(window.KW&&KW.CAST&&KW.CAST[id])||{hood:id,shirt:'#ffe27a'};const hood=C.hood||id;face=face||'ok';
+SW.chibi3d=function(T,id,face,opt){opt=opt||{};const C=(window.KW&&KW.CAST&&KW.CAST[id])||{hood:id,shirt:'#ffe27a'};const hood=C.hood||id;face=face||'ok';
   const MS={};const mt=(c,r)=>MS[c+(r||'')]||(MS[c+(r||'')]=new T.MeshStandardMaterial({color:c,roughness:r||.55}));
   const g=new T.Group();
   const sp=(r,c,x,y,z,sx,sy,sz,par)=>{const m=new T.Mesh(new T.SphereGeometry(r,28,20),mt(c));m.position.set(x,y,z);m.scale.set(sx||1,sy||sx||1,sz||sx||1);(par||g).add(m);return m};
@@ -54,5 +54,15 @@ SW.chibi3d=function(T,id,face){const C=(window.KW&&KW.CAST&&KW.CAST[id])||{hood:
     case 'chef':{const t=cap(.3,.2,'#ffffff',0,.5,-.06,0,0,H);sp(.22,'#ffffff',-.15,.72,-.06,1,1,1,H);sp(.22,'#ffffff',.15,.72,-.06,1,1,1,H);sp(.24,'#ffffff',0,.8,-.06,1,1,1,H);break}
   }
   if(C.cap){const cp=new T.Mesh(new T.SphereGeometry(.4,24,12,0,Math.PI*2,0,Math.PI/2),mt(C.cap));cp.position.set(0,.12,0);H.add(cp);sp(.18,C.cap,0,.12,.38,1.3,.15,1,H)}
+  if(opt.stand){const pants=C.pants||'#5b6b8c';const legs=[];[-1,1].forEach(k=>{const L=new T.Group();L.position.set(k*.11,.12,0);cap(.085,.2,pants,0,-.16,0,0,0,L);sp(.1,'#5b3a29',0,-.33,.04,1,.6,1.3,L);g.add(L);legs.push(L)});
+    g.children.forEach(ch=>{if(!legs.includes(ch))ch.position.y+=.38});legs.forEach(L=>L.position.y+=.38);g.userData.legs=legs}
+  if(opt.tray){const tr=new T.Group();const pl=new T.Mesh(new T.CylinderGeometry(.24,.22,.03,28),new T.MeshStandardMaterial({color:'#d9dde3',metalness:.6,roughness:.3}));tr.add(pl);tr.position.set(.36,.78,.22);g.add(tr)}
   g.traverse(q=>{if(q.isMesh)q.castShadow=true});return g};
+/* ảnh nhân vật (img) → khung 3D nhỏ cùng cỡ, đứng yên nhún nhẹ */
+SW.chibiBox=function(img,id,face,opt){if(!SW.three||!img)return;SW.three().then(T=>{if(!img.isConnected)return;try{const r=img.getBoundingClientRect();const W=Math.max(60,r.width),Hh=Math.max(70,r.height);
+  const cv=document.createElement('canvas');cv.className=img.className;cv.style.cssText=`width:${W}px;height:${Hh*1.05}px;display:block;margin:0 auto`;img.replaceWith(cv);
+  const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(W,Hh*1.05,false);R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;
+  const sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x9a7a5a,2.3));const d=new T.DirectionalLight(0xffffff,2.2);d.position.set(-2,4,5);sc.add(d);
+  const k=SW.chibi3d(T,id,face,Object.assign({stand:true},opt||{}));sc.add(k);const cam=new T.PerspectiveCamera(30,W/(Hh*1.05),.1,50);cam.position.set(0,1.25,4);cam.lookAt(0,1.0,0);
+  let t0=performance.now();const loop=t=>{if(!cv.isConnected){R.dispose();return}k.rotation.y=Math.sin((t-t0)/900)*.35;k.position.y=Math.abs(Math.sin((t-t0)/400))*.04;R.render(sc,cam);setTimeout(()=>requestAnimationFrame(loop),40)};requestAnimationFrame(loop)}catch(e){console.warn(e)}})};
 })();

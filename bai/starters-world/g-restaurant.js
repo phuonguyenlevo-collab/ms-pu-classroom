@@ -155,7 +155,7 @@ function startWaiter(el,lv){const C=CFG[lv];let items=foodItems(8);
     <img class="pxi wt" id="wt" src="${PX.cast(SW.st.hero,'happy',{tray:1})}"><div class="wt-hold" id="hold"></div></div>
    <div class="rs-pad" id="pad"></div>`;
   el.addEventListener('click',onClick);vPad();hud();vQueue();vMix();SW.line('r_hi');
-  S.r3d=SW.room3d($('#room'),{kind:'resto',anchors:[{sel:'.tb .tbl',type:'table',who:['.tb','.cu']}]});
+  S.r3d=SW.room3d($('#room'),{kind:'resto',anchors:[{sel:'.tb .tbl',type:'table',who:['.tb','.cu']}],walker:{sel:'#wt',who:()=>SW.st.hero}});SW.chibiBox&&SW.chibiBox($('.rs-kit .chef'),'chef','happy');
   for(let i=0;i<C.T;i++)later(spawn,700+i*1700);
   S.iv=setInterval(tick,250)}
 function hud(){if(!S)return;$('#hud').innerHTML=`<span class="chip">🙂 ${S.done}/${S.N} khách</span><span class="chip coins"><img class="px stk" src="${PX.src('1fa99')}"> ${S.coins}</span><span class="chip">✔ ${S.ok} · ✘ ${S.bad}</span>`}
