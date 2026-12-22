@@ -11,6 +11,8 @@ const SHEET_KQ = 'Kết quả';
 const SHEET_BAI = 'Danh sách bài';
 const COT_KQ = ['Thời gian', 'Tên học sinh', 'Mã bài', 'Tên bài', 'Khối', 'Hoạt động', 'Chế độ', 'Điểm đúng', 'Tổng câu', 'Số phút'];
 const COT_BAI = ['Mã bài', 'Khối', 'Môn', 'Loại', 'Tên bài', 'Mô tả', 'Ẩn', 'Thứ tự', 'Đường dẫn', 'Ôn tập/Dạy học', 'Tài liệu tải về'];
+const SHEET_CLIP = 'Clip luyện nói';
+const COT_CLIP = ['Mã video', 'Tên clip', 'Nguồn', 'Cập nhật', 'Script 1', 'Script 2', 'Script 3', 'Script 4'];
 const THU_MUC = 'Ms.Pu Classroom · Tài liệu cho học sinh';
 
 function ss_() {
@@ -56,6 +58,15 @@ function doGet(e) {
     const rows = v.slice(-5000).map(r => ({ t: r[0] instanceof Date ? r[0].toISOString() : String(r[0]), ten: r[1], id: r[2], bai: r[3], khoi: r[4], loai: r[5], che_do: r[6], diem: r[7], tong: r[8], phut: r[9] }));
     return out_({ rows });
   }
+  // Clip luyện shadowing/dictation: cô dán script 1 lần, ai mở cũng có sẵn
+  if (p.action === 'clips') {
+    const v = sheet_(SHEET_CLIP, COT_CLIP).getDataRange().getValues().slice(1).filter(r => r[0]);
+    return out_({ clips: v.map(r => ({ id: String(r[0]), title: String(r[1]), by: String(r[2]), upd: String(r[3]) })) });
+  }
+  if (p.action === 'clip') {
+    const r = sheet_(SHEET_CLIP, COT_CLIP).getDataRange().getValues().slice(1).find(r => String(r[0]) === p.id);
+    return out_(r ? { clip: Object.assign(JSON.parse(r.slice(4).join('')), { id: String(r[0]), upd: String(r[3]) }) } : { clip: null });
+  }
   if (p.action === 'check') return out_({ ok: p.pin === MAT_KHAU });
   return out_({ ok: true, hello: 'Ms.Uyên (Pu) Classroom' });
 }
@@ -90,6 +101,21 @@ function doPost(e) {
       const rows = (d.lessons || []).map(l => [l.id, l.g, l.mon, l.loai, l.ten, l.mota, l.an ? 'x' : '', l.tt, l.path, l.kieu || '', (l.files && l.files.length) ? JSON.stringify(l.files) : '']);
       if (rows.length) sh.getRange(2, 1, rows.length, COT_BAI.length).setValues(rows);
       return out_({ ok: true, n: rows.length, v: 3 });
+    }
+    if (d.action === 'saveClip' || d.action === 'delClip') {
+      if (d.pin !== MAT_KHAU) return out_({ error: 'Sai mật khẩu' });
+      const c = d.clip || {}, id = String(c.id || '');
+      if (!/^[\w-]{11}$/.test(id)) return out_({ error: 'Mã video chưa đúng' });
+      const sh = sheet_(SHEET_CLIP, COT_CLIP), N = COT_CLIP.length;
+      sh.getRange(1, 1, sh.getMaxRows(), N).setNumberFormat('@'); // giữ nguyên chữ, không tự đổi thành số/ngày
+      const at = sh.getDataRange().getValues().findIndex((r, i) => i && String(r[0]) === id);
+      if (d.action === 'delClip') { if (at > 0) sh.deleteRow(at + 1); return out_({ ok: true }); }
+      const js = JSON.stringify({ off: Number(c.off) || 0, cues: c.cues || [], voc: c.voc || [] });
+      if (js.length > 180000) return out_({ error: 'Script dài quá, chị chọn clip ngắn hơn nhé' });
+      const upd = new Date().toISOString(), row = [id, String(c.title || '').slice(0, 200), String(c.by || '').slice(0, 200), upd];
+      for (let i = 0; i < 4; i++) row.push(js.slice(i * 45000, (i + 1) * 45000));
+      sh.getRange(at > 0 ? at + 1 : sh.getLastRow() + 1, 1, 1, N).setValues([row]);
+      return out_({ ok: true, upd });
     }
     if (d.action === 'upload') {
       // Cô tải file mềm lên: lưu vào thư mục Drive riêng, ai có link đều tải được
