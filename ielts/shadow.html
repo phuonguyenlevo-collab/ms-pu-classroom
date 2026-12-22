@@ -280,7 +280,7 @@ function openClip(id){
   if(ready)player.cueVideoById({videoId:clip.id,startSeconds:U[cur]?st(U[cur]):0});
   $('#src').innerHTML='Video: <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+clip.id+'">'+esc(clip.title)+'</a>'+(clip.by?' · '+esc(clip.by):'')+(clip.ted?' · Lời thoại © TED, <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>':'');
   const yt='https://www.youtube.com/watch?v='+clip.id+'&hl=en';
-  $('#how').innerHTML='<ol><li>Mở <a target="_blank" rel="noopener" href="'+yt+'"><b>video trên YouTube</b></a>. Bấm ảnh đại diện (hoặc dấu ⋮), chọn <b>Ngôn ngữ</b> → <b>English (US)</b>.</li><li>Nếu Chrome hiện khung Google Dịch thì chọn <b>English</b> để tắt dịch. Nếu bật dịch thì lời sẽ bị đổi, không còn là lời gốc.</li><li>Dưới tên kênh bấm <b>...more</b>, kéo xuống bấm <b>Show transcript</b>.'+(clip.T?' Câu đầu tiên phải là <b>“I have a confession to make.”</b>':'')+'</li><li>Bôi đen từ câu đầu đến câu cuối, nhấn <kbd>Ctrl</kbd>+<kbd>C</kbd>, rồi dán vào ô dưới. File phụ đề .srt hoặc .vtt cũng dán được.</li></ol>';
+  $('#how').innerHTML='<ol><li>Mở <a target="_blank" rel="noopener" href="'+yt+'"><b>video trên YouTube</b></a>. Bấm ảnh đại diện (hoặc dấu ⋮), chọn <b>Ngôn ngữ</b> → <b>English (US)</b>.</li><li>Không dùng Google Dịch cho trang này. Đúng khi ô tìm kiếm ghi <b>Search</b>'+(clip.T?' và tên video là <b>How to Make Stress Your Friend</b>':'')+'.</li><li>Dưới tên kênh bấm <b>...more</b>, kéo xuống bấm <b>Show transcript</b>.'+(clip.T?' Câu đầu tiên phải là <b>“I have a confession to make.”</b>':'')+'</li><li>Bôi đen từ câu đầu đến câu cuối, nhấn <kbd>Ctrl</kbd>+<kbd>C</kbd>, rồi dán vào ô dưới. File phụ đề .srt hoặc .vtt cũng dán được.</li></ol>';
   view();if(cloudOk)pullClip();
 }
 /* ---------- từ & cụm ---------- */
@@ -556,7 +556,7 @@ let ctl=false;$('#inp').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComp
 $('#inp').onkeyup=e=>{if(e.key==='Control'&&ctl){ctl=false;playUnit()}};
 $('#bPaste').onclick=()=>{const v=$('#pt').value;if(!v.trim()){$('#pmsg').textContent='Ô này còn trống, chị dán script vào trước nhé.';return}
   if((v.match(/[ăđơưạảấầẩậắằặẹẻẽếềểệỉịọỏốồổộớờởợụủứừửữựỳỵỷỹ]/gi)||[]).length>v.length*.04){$('#pmsg').textContent='Đây là bản tiếng Việt. Chị mở video trong cửa sổ ẩn danh theo bước 1 để lấy bản tiếng Anh nhé.';return}
-  let c=clip.T?alignTiming(v,readT(clip.T)):null,o=clip.off||0;if(!c&&clip.T){$('#pmsg').textContent='Bản này không khớp lời gốc của video. Thường là do trình duyệt đang tự dịch trang, hoặc YouTube còn hiện script tiếng Việt. Chị xem lại bước 1 và 2 nhé.';return}
+  let c=clip.T?alignTiming(v,readT(clip.T)):null,o=clip.off||0;if(!c&&clip.T){$('#pmsg').textContent='Đây là bản tiếng Việt được Google Dịch sang tiếng Anh, không phải lời gốc. Chị tắt Google Dịch, đổi ngôn ngữ của YouTube ở bước 1 rồi chép lại nhé.';return}
   if(!c){c=parseStamped(v);o=0}
   if(!c){$('#pmsg').textContent='Chưa thấy mốc giờ trong phần vừa dán. Chị chép cả mốc giờ (0:12, 0:23…) giúp em.';return}
   S.cues=c;S.off=o;S.local=true;S.done={};S.bad={};save();$('#pt').value='';$('#pmsg').textContent='';build();cur=0;snd('ok');view()};
