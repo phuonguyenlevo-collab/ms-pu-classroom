@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tủ đồ · Tạo nhân vật của em</title>
+<style>
+:root{--k:#1f1a17;--bg:#fff6dc;--pk:#ff5d8f;--yl:#ffd23f;--gr:#3fb68b;--bl:#3a8bff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(#ffe3a3 2px,transparent 2.5px) 0 0/22px 22px;font-family:'Be Vietnam Pro','Segoe UI',sans-serif;color:var(--k);min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px}
+header h1{margin:0;font-size:28px;font-weight:900;font-style:italic;background:var(--yl);border:3.5px solid var(--k);border-radius:14px;padding:2px 16px;box-shadow:4px 4px 0 var(--k)}
+header p{margin:0;font-weight:700}
+.wrap{display:grid;grid-template-columns:380px 1fr;gap:18px;padding:0 20px 20px}
+.left{background:#fff;border:4px solid var(--k);border-radius:22px;box-shadow:6px 6px 0 var(--k);padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;align-self:start;position:sticky;top:10px}
+.stage{width:100%;height:420px;border:3.5px solid var(--k);border-radius:18px;background:linear-gradient(#9fe0ff 0 62%,#7bd86a 62%);display:flex;align-items:flex-end;justify-content:center;position:relative;overflow:hidden}
+.stage::before{content:'';position:absolute;bottom:34px;left:50%;width:170px;height:26px;margin-left:-85px;border-radius:50%;background:rgba(0,0,0,.15)}
+.stage img{height:390px;position:relative;margin-bottom:12px;transition:transform .25s}
+.stage img.pop{transform:scale(1.04) translateY(-6px)}
+.name{font-weight:900;font-size:20px;border:3px solid var(--k);border-radius:12px;padding:4px 12px;width:100%;text-align:center;font-family:inherit}
+.btns{display:flex;gap:8px;width:100%}
+.btn{flex:1;font-family:inherit;font-weight:800;font-size:16px;border:3px solid var(--k);border-radius:12px;padding:9px 6px;cursor:pointer;box-shadow:3px 3px 0 var(--k);background:#fff}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--k)}
+.btn.go{background:var(--gr);color:#fff}.btn.rd{background:var(--yl)}
+.right{background:#fff;border:4px solid var(--k);border-radius:22px;box-shadow:6px 6px 0 var(--k);overflow:hidden}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:4px solid var(--k);background:#ffefb8}
+.tab{font-family:inherit;font-weight:800;font-size:16px;border:3px solid var(--k);border-radius:999px;padding:6px 14px;background:#fff;cursor:pointer}
+.tab.on{background:var(--pk);color:#fff;box-shadow:2px 2px 0 var(--k)}
+.pane{padding:14px 16px 18px}
+.lbl{font-weight:900;font-size:17px;margin:4px 0 8px}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sw b{width:38px;height:38px;border-radius:50%;border:3px solid var(--k);cursor:pointer;position:relative}
+.sw b.on::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font-size:20px;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-bottom:12px}
+.it{border:3px solid var(--k);border-radius:14px;background:#fffaf0;cursor:pointer;padding:4px 4px 6px;text-align:center;font-weight:800;font-size:14px;transition:transform .12s}
+.it:hover{transform:translateY(-3px)}
+.it img{width:100%;aspect-ratio:1;display:block;border-radius:10px;background:#e9f7ff}
+.it.full img{aspect-ratio:.8;object-fit:contain}
+.it.on{background:var(--yl);box-shadow:3px 3px 0 var(--k)}
+.done{position:fixed;inset:0;background:rgba(31,26,23,.55);display:none;place-items:center;z-index:9}
+.done.show{display:grid}
+.done .card{background:#fff;border:4px solid var(--k);border-radius:22px;padding:18px 26px;text-align:center;box-shadow:6px 6px 0 var(--k)}
+.done img{height:200px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.left{position:static}.stage{height:330px}.stage img{height:300px}}
+</style></head><body>
+<header><h1>👕 Tủ đồ của em</h1><p>Chọn khuôn mặt, tóc, quần áo để tạo nhân vật của riêng em!</p></header>
+<div class="wrap">
+ <div class="left">
+  <div class="stage"><img id="pv" alt=""></div>
+  <input class="name" id="nm" placeholder="Tên nhân vật…" maxlength="16">
+  <div class="btns"><button class="btn rd" id="rnd">🎲 Ngẫu nhiên</button><button class="btn" id="rst">↺ Làm lại</button></div>
+  <button class="btn go" id="ok" style="width:100%;font-size:19px">✅ Xong · Vào game!</button>
+ </div>
+ <div class="right"><div class="tabs" id="tabs"></div><div class="pane" id="pane"></div></div>
+</div>
+<div class="done" id="done"><div class="card"><img id="dimg" alt=""><h2 id="dtx" style="margin:6px 0"></h2><p>Nhân vật đã được lưu, em dùng cho tất cả các game nha!</p><button class="btn go" id="dok">OK</button></div></div>
+<script src="avatar.js"></script>
+<script>
+const O=GZ.OPT;let A=Object.assign({},GZ.DEF,{hair:'pig',hairC:'#1f1a17',top:'stripe',topC:'#ffffff',top2:'#e8453c',bottom:'skirt',pantsC:'#3567c9',shoe:'#ff8fb3',face:'happy',acc:['clip']},GZ.load()||{});
+const TABS=[['face','😊 Khuôn mặt'],['hair','💇 Tóc'],['hat','🧢 Mũ'],['top','👕 Áo'],['bottom','👖 Quần · Váy'],['shoe','👟 Giày'],['acc','🕶️ Phụ kiện']];
+let tab='face';
+const $=s=>document.querySelector(s);
+const tick=()=>{try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=880;o.frequency.exponentialRampToValueAtTime(1320,a.currentTime+.08);g.gain.value=.12;g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.18);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.2)}catch(e){}};
+function draw(){const pv=$('#pv');pv.src=GZ.url(A,'full');pv.classList.remove('pop');void pv.offsetWidth;pv.classList.add('pop');GZ.save(A)}
+function swatch(key,list,label){const cur=A[key];return`<div class="lbl">${label}</div><div class="sw">${list.map(c=>{c=Array.isArray(c)?c[0]:c;return`<b data-k="${key}" data-v="${c}" style="background:${c}" class="${cur===c?'on':''}"></b>`}).join('')}</div>`}
+function items(key,list,view,label){return`<div class="lbl">${label}</div><div class="grid">${list.map(([v,n])=>{const t=Object.assign({},A,{[key]:v});if(view==='torso'||view==='legs')t.hat='';const on=key==='acc'?A.acc.includes(v):A[key]===v;
+  if(key==='acc'){t.acc=on?A.acc:[...A.acc,v]}return`<div class="it ${view==='full'?'full':''} ${on?'on':''}" data-k="${key}" data-v="${v}"><img src="${GZ.url(t,view)}" loading="lazy">${n}</div>`}).join('')}</div>`}
+function pane(){let h='';
+  if(tab==='face')h=swatch('skin',O.skin,'Màu da')+items('face',O.face,'head','Nét mặt');
+  if(tab==='hair')h=swatch('hairC',O.hairC,'Màu tóc')+items('hair',O.hair,'bust','Kiểu tóc');
+  if(tab==='hat')h=swatch('hatC',O.topC,'Màu mũ')+items('hat',O.hat,'bust','Kiểu mũ');
+  if(tab==='top')h=swatch('topC',O.topC,'Màu áo')+swatch('top2',O.top2,'Màu phụ (sọc, cổ áo, cà vạt…)')+items('top',O.top,'torso','Kiểu áo');
+  if(tab==='bottom')h=swatch('pantsC',O.pantsC,'Màu quần / váy')+items('bottom',O.bottom,'legs','Kiểu');
+  if(tab==='shoe')h=swatch('shoe',O.shoe,'Màu giày')+swatch('socks',['','#ffffff','#e8453c','#ffd23f','#1f1a17'].map(c=>c),'Tất (ô đầu = không mang)');
+  if(tab==='acc')h=items('acc',O.acc,'bust','Bấm để đeo / tháo (đeo được nhiều món)');
+  $('#pane').innerHTML=h;
+  $('#pane').querySelectorAll('.sw b[data-v=""]').forEach(b=>{b.style.background='repeating-linear-gradient(45deg,#fff 0 5px,#ddd 5px 10px)'});}
+function tabs(){$('#tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab ${k===tab?'on':''}" data-t="${k}">${n}</button>`).join('')}
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.t;tick();tabs();pane()};
+$('#pane').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,v=b.dataset.v;
+  if(k==='acc'){A.acc=A.acc.includes(v)?A.acc.filter(x=>x!==v):[...A.acc.filter(x=>!(v.includes('glasses')&&x.includes('glasses'))),v]}
+  else{A[k]=v;if(k==='socks'&&!v)delete A.socks;if(k==='hat'&&v==='helmet'&&A.hair==='pony')A.hair='bob'}tick();draw();pane()};
+$('#rnd').onclick=()=>{A=GZ.rand();tick();draw();pane()};
+$('#rst').onclick=()=>{A=Object.assign({},GZ.DEF);tick();draw();pane()};
+$('#nm').value=localStorage.getItem('sw-avatar-name')||'';$('#nm').oninput=e=>localStorage.setItem('sw-avatar-name',e.target.value);
+$('#ok').onclick=()=>{GZ.save(A);$('#dimg').src=GZ.url(Object.assign({},A,{face:'laugh'}),'full');$('#dtx').textContent=($('#nm').value||'Nhân vật của em')+' đã sẵn sàng! 🎉';$('#done').classList.add('show');
+  try{const a=new AudioContext();[523,659,784,1047].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.12;g.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.1+.3);o.connect(g).connect(a.destination);o.start(a.currentTime+i*.1);o.stop(a.currentTime+i*.1+.3)})}catch(e){}};
+$('#dok').onclick=()=>$('#done').classList.remove('show');
+tabs();pane();draw();document.body.dataset.ok=1;
+</script></body></html>

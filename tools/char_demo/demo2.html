@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Nhân vật Gen-Z</title><style>
+body{margin:0;background:#fff8e7;font-family:'Baloo 2','Be Vietnam Pro',sans-serif;color:#1f1a17;width:1400px}
+h1{text-align:center;margin:20px 0 2px;font-size:34px}h2{margin:18px 30px 8px;font-size:24px}
+.sub{text-align:center;margin:0 0 6px;font-size:17px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding:0 30px}
+.tile{border:4px solid #1f1a17;border-radius:16px;overflow:hidden;aspect-ratio:1;display:flex;align-items:flex-end;justify-content:center}
+.tile img{width:100%;display:block}
+.scene{margin:0 30px;border:4px solid #1f1a17;border-radius:18px;height:330px;background:linear-gradient(#8fd8ff 0 55%,#6fd34f 55%);display:flex;align-items:flex-end;justify-content:space-around;padding:0 10px 18px;box-sizing:border-box;position:relative}
+.scene figure{margin:0;text-align:center}.scene img{height:250px;display:block;filter:drop-shadow(0 6px 0 rgba(0,0,0,.18))}
+.scene figcaption{font-weight:800;background:#fff;border:3px solid #1f1a17;border-radius:10px;padding:0 8px;margin-top:4px;font-size:15px}
+.emo{display:flex;gap:14px;padding:0 30px 26px}.emo figure{margin:0;flex:1;background:#fff;border:4px solid #1f1a17;border-radius:16px;text-align:center;padding:6px}
+.emo img{height:150px}.emo figcaption{font-weight:800}
+</style></head><body>
+<h1>Nhân vật kiểu viền đen · màu phẳng · má hồng</h1>
+<p class="sub">Em tự vẽ theo phong cách 2 hình mẫu của chị: tóc, áo, mũ, kính, khuyên tai… đổi được cho từng bé</p>
+<h2>① Chân dung (dùng cho khung thoại, thẻ chọn nhân vật)</h2><div class="tiles" id="t"></div>
+<h2>② Toàn thân đứng trong game</h2><div class="scene" id="f"></div>
+<h2>③ Biểu cảm (đúng / sai / ngạc nhiên…)</h2><div class="emo" id="e"></div>
+<script src="genz.js"></script><script>
+const U=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+const B=[
+ ['#ffc93c',{hair:'wavy',hairC:'#2b211c',hat:'cap',hatC:'#24324a',top:'jacket',topC:'#3567c9',top2:'#ff8fa3',earring:'#ffd23f'}],
+ ['#ff6b9a',{hair:'bob',hairC:'#2b211c',top:'check',topC:'#fff',earring:'#c9ced6'}],
+ ['#3fb68b',{hair:'boy',hairC:'#f2c14e',hat:'cap',hatC:'#ff8a2b',top:'jacket',topC:'#2f6fd6',top2:'#fff'}],
+ ['#2fa8ff',{hair:'curly',hairC:'#8a5a32',top:'overall',topC:'#1f1a17',top2:'#b48cf2',earring:'#ffd23f'}],
+ ['#a7b4c2',{hair:'boy',hairC:'#2b211c',hat:'beanie',hatC:'#24477a',top:'jacket',topC:'#3f9a54',top2:'#fff'}],
+ ['#7a9a5a',{hair:'bun',hairC:'#3a2a20',top:'stripe',topC:'#ffb02e',top2:'#ff7a2b',bag:'#5a3a26',earring:'#ffd23f',face:'happy'}],
+ ['#ff8a2b',{hair:'bob',hairC:'#1f1a17',top:'sweater',topC:'#ff8fa3',top2:'#fff',earring:'#fff',face:'wink'}],
+ ['#e8453c',{hair:'side',hairC:'#4a3326',glasses:1,top:'stripe',topC:'#8fd3ff',top2:'#fff'}],
+ ['#8a6a5a',{hair:'bob',hairC:'#1f1a17',top:'hoodie',topC:'#ff6b3d',earring:'#fff'}],
+ ['#ffd23f',{hair:'spiky',hairC:'#1f1a17',top:'sweater',topC:'#1f1a17',top2:'#fff'}],
+ ['#5bc0eb',{hair:'pig',hairC:'#1f1a17',clip:'#ffd23f',top:'stripe',topC:'#fff',top2:'#e8453c',earring:'#ffd23f',face:'happy'}],
+ ['#f78fb3',{hair:'wavy',hairC:'#6b4226',hat:'beanie',hatC:'#ff5d4d',top:'tee',topC:'#ff5d4d'}]];
+B.forEach(([bg,o])=>{const d=document.createElement('div');d.className='tile';d.style.background=bg;d.innerHTML=`<img src="${U(GZ.svg(o,'bust'))}">`;t.appendChild(d)});
+const F=[['Em (HS)',{hair:'pig',hairC:'#1f1a17',clip:'#ffd23f',top:'stripe',topC:'#fff',top2:'#e8453c',pants:'#3567c9',shoe:'#ff5d73',face:'happy'}],
+ ['Bạn trai',{hair:'boy',hairC:'#f2c14e',hat:'cap',hatC:'#ff8a2b',top:'hoodie',topC:'#3fb68b',pants:'#24324a',shoe:'#fff'}],
+ ['Đầu bếp',{hair:'side',hairC:'#2b211c',hat:'chef',top:'chef',topC:'#fff',pants:'#1f1a17',shoe:'#1f1a17'}],
+ ['Bồi bàn',{hair:'bob',hairC:'#4a3326',top:'apron',topC:'#ffd23f',top2:'#e8453c',pants:'#1f1a17',shoe:'#5a3a26',earring:'#fff'}],
+ ['Nông dân',{hair:'boy',hairC:'#6b4226',hat:'straw',hatC:'#e8453c',top:'overall',topC:'#e8453c',top2:'#3567c9',pants:'#3567c9',shoe:'#5a3a26',face:'happy'}],
+ ['Công chúa',{hair:'wavy',hairC:'#f2c14e',hat:'crown',top:'sweater',topC:'#ff8fb3',top2:'#fff',dress:'#ff5fa2',shoe:'#ffd23f'}],
+ ['Thu ngân',{hair:'bun',hairC:'#1f1a17',top:'jacket',topC:'#e8453c',top2:'#fff',pants:'#24324a',shoe:'#1f1a17',glasses:1}]];
+F.forEach(([n,o])=>{f.insertAdjacentHTML('beforeend',`<figure><img src="${U(GZ.svg(o,'full'))}"><figcaption>${n}</figcaption></figure>`)});
+const E0={hair:'bob',hairC:'#1f1a17',top:'stripe',topC:'#fff',top2:'#3fb68b',earring:'#ffd23f'};
+[['ok','Bình thường'],['happy','Vui (đúng)'],['wink','Nháy mắt'],['wow','Ngạc nhiên'],['sad','Buồn (sai)']].forEach(([fc,n])=>e.insertAdjacentHTML('beforeend',`<figure><img src="${U(GZ.svg(Object.assign({},E0,{face:fc}),'bust'))}"><figcaption>${n}</figcaption></figure>`));
+document.body.dataset.ok=1;
+</script></body></html>
