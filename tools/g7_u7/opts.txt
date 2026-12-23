@@ -1,0 +1,213 @@
+seatbelt|/ˈsiːtbelt/|n|dây an toàn
+helmet|/ˈhelmɪt/|n|mũ bảo hiểm
+handlebar|/ˈhændlbɑː(r)/|n|tay lái (xe đạp, xe máy)
+signal|/ˈsɪɡnəl/|n|tín hiệu; ra hiệu
+cross|/krɒs/|v|băng qua
+fine|/faɪn/|v|phạt tiền
+obey|/əˈbeɪ/|v|tuân theo
+get off|/ɡet ɒf/|v|xuống xe
+get on|/ɡet ɒn/|v|lên xe
+get to|/ˈɡet tə/|v|đến (nơi nào)
+get around|/ɡet əˈraʊnd/|v|đi lại loanh quanh
+go cycling|/ɡəʊ ˈsaɪklɪŋ/|v|đi đạp xe
+wait for|/ˈweɪt fə(r)/|v|chờ, đợi
+keep to|/ˈkiːp tə/|v|đi về phía (bên phải / trái)
+on|/ɒn/|prep|trên, ở trên
+by|/baɪ/|prep|bằng (phương tiện)
+in|/ɪn/|prep|trong, ở
+from|/frəm/|prep|từ
+at|/æt/|prep|tại, ở (một điểm)
+to|/tə/|prep|đến
+of|/əv/|prep|của
+for|/fə(r)/|prep|cho; dành cho
+must|/mʌst/|v|phải (bắt buộc)
+might|/maɪt/|v|có thể, có lẽ
+can|/kæn/|v|có thể; được phép
+would|/wʊd/|v|sẽ (giả định)
+should|/ʃʊd/|v|nên
+shouldn't|/ˈʃʊdnt/|v|không nên
+should to|—|—|sai dạng (sau should không có “to”)
+do should|—|—|sai dạng (should không đi với do)
+are allowed to|/ɑː əˈlaʊd tə/|v|được phép
+have to|/ˈhæv tə/|v|phải
+want to|/ˈwɒnt tə/|v|muốn
+plan to|/ˈplæn tə/|v|dự định
+motorist|/ˈməʊtərɪst/|n|người lái ô tô
+passenger|/ˈpæsɪndʒə(r)/|n|hành khách
+vehicle|/ˈviːəkl/|n|phương tiện, xe cộ
+pedestrian|/pəˈdestriən/|n|người đi bộ
+cyclist|/ˈsaɪklɪst/|n|người đi xe đạp
+fasten|/ˈfɑːsn/|v|cài, thắt
+heavy traffic|/ˌhevi ˈtræfɪk/|n|giao thông đông đúc
+road safety|/ˌrəʊd ˈseɪfti/|n|an toàn giao thông
+safe distance|/ˌseɪf ˈdɪstəns/|n|khoảng cách an toàn
+traffic rules|/ˈtræfɪk ruːlz/|n|luật giao thông
+traffic rule|/ˈtræfɪk ruːl/|n|quy tắc giao thông
+traffic problem|/ˈtræfɪk ˌprɒbləm/|n|vấn đề giao thông
+traffic jam|/ˈtræfɪk dʒæm/|n|tắc đường
+traffic jams|/ˈtræfɪk dʒæmz/|n|tình trạng tắc đường
+traffic light|/ˈtræfɪk laɪt/|n|đèn giao thông
+road sign|/ˈrəʊd saɪn/|n|biển báo
+road user|/ˈrəʊd ˌjuːzə(r)/|n|người tham gia giao thông
+rush hour|/ˈrʌʃ aʊə(r)/|n|giờ cao điểm
+cycle lane|/ˈsaɪkl leɪn/|n|làn xe đạp
+zebra crossing|/ˌzebrə ˈkrɒsɪŋ/|n|vạch qua đường
+means of transport|/ˌmiːnz əv ˈtrænspɔːt/|n|phương tiện giao thông
+pavement|/ˈpeɪvmənt/|n|vỉa hè
+crossroads|/ˈkrɒsrəʊdz/|n|ngã tư
+by foot|—|—|sai giới từ
+with foot|—|—|sai giới từ
+in foot|—|—|sai giới từ
+on foot|/ɒn fʊt/|phr|đi bộ
+allowing to|—|—|sai dạng (V-ing)
+allowed for|—|—|sai giới từ
+allowed to|/əˈlaʊd tə/|v|được phép (làm gì)
+allow to|—|—|sai dạng (thiếu -ed)
+safe|/seɪf/|adj|an toàn
+modern|/ˈmɒdn/|adj|hiện đại
+quiet|/ˈkwaɪət/|adj|yên tĩnh
+bumpy|/ˈbʌmpi/|adj|gồ ghề, xóc
+narrow|/ˈnærəʊ/|adj|hẹp
+busy|/ˈbɪzi/|adj|đông đúc, bận rộn
+wide|/waɪd/|adj|rộng
+empty|/ˈempti/|adj|trống, vắng
+crowded|/ˈkraʊdɪd/|adj|đông đúc
+open|/ˈəʊpən/|adj|mở, thông thoáng
+noisy|/ˈnɔɪzi/|adj|ồn ào
+quick|/kwɪk/|adj|nhanh
+ready|/ˈredi/|adj|sẵn sàng
+patient|/ˈpeɪʃnt/|adj|kiên nhẫn
+friendly|/ˈfrendli/|adj|thân thiện
+careless|/ˈkeələs/|adj|bất cẩn
+careful|/ˈkeəfl/|adj|cẩn thận
+care|/keə(r)/|n|sự cẩn thận, sự chăm sóc
+carefully|/ˈkeəfəli/|adv|một cách cẩn thận
+dangerous|/ˈdeɪndʒərəs/|adj|nguy hiểm
+hidden|/ˈhɪdn/|adj|bị che khuất
+clear|/klɪə(r)/|adj|rõ ràng
+hold|/həʊld/|v|cầm, giữ
+make|/meɪk/|v|làm, tạo ra
+wear|/weə(r)/|v|đội, mặc, đeo
+take|/teɪk/|v|lấy; mất (thời gian)
+cost|/kɒst/|v|tốn (tiền)
+spend|/spend/|v|dành, tiêu (người làm chủ ngữ)
+use|/juːz/|v|dùng, sử dụng
+using|/ˈjuːzɪŋ/|v-ing|dùng (V-ing)
+used|/juːzd/|v-ed|đã dùng (V2/V3)
+to use|/tə juːz/|to V|để dùng, dùng (to V)
+leave|/liːv/|v|rời khỏi
+block|/blɒk/|v|chặn, cản
+in time for|/ɪn ˈtaɪm fə(r)/|phr|kịp giờ cho
+on time at|—|—|sai cụm (on time = đúng giờ)
+at time for|—|—|sai giới từ
+in time at|—|—|sai giới từ
+in front of|/ɪn ˈfrʌnt əv/|prep|ở phía trước
+on the way to|/ɒn ðə ˈweɪ tə/|phr|trên đường đến
+at the end of|/ət ði ˈend əv/|phr|ở cuối
+reduce|/rɪˈdjuːs/|v|giảm
+create|/kriˈeɪt/|v|tạo ra
+ignore|/ɪɡˈnɔː(r)/|v|phớt lờ
+follow|/ˈfɒləʊ/|v|làm theo, đi theo
+ride|/raɪd/|v|đi, cưỡi (xe)
+slow down|/sləʊ daʊn/|v|đi chậm lại (nguyên mẫu)
+slowing down|/ˈsləʊɪŋ daʊn/|v-ing|đi chậm lại (V-ing)
+slowed down|/sləʊd daʊn/|v-ed|đã đi chậm lại (quá khứ)
+to slow down|/tə sləʊ daʊn/|to V|đi chậm lại (to V)
+distance|/ˈdɪstəns/|n|khoảng cách
+traffic|/ˈtræfɪk/|n|giao thông
+change|/tʃeɪndʒ/|v|thay đổi
+paint|/peɪnt/|v|sơn (nguyên mẫu)
+painted|/ˈpeɪntɪd/|v-ed|đã sơn (quá khứ đơn)
+are painting|/ɑː ˈpeɪntɪŋ/|v|đang sơn (hiện tại tiếp diễn)
+will paint|/wɪl peɪnt/|v|sẽ sơn (tương lai đơn)
+wait|/weɪt/|v|chờ
+travel|/ˈtrævl/|v|đi lại
+sail|/seɪl/|v|đi thuyền
+allows|/əˈlaʊz/|v|cho phép
+bans|/bænz/|v|cấm
+advises|/ədˈvaɪzɪz/|v|khuyên
+shows|/ʃəʊz/|v|chỉ ra, cho thấy
+guides|/ɡaɪdz/|v|hướng dẫn
+forbids|/fəˈbɪdz/|v|cấm
+warns|/wɔːnz/|v|cảnh báo
+moving|/ˈmuːvɪŋ/|adj|đang chuyển động
+waiting|/ˈweɪtɪŋ/|adj|đang chờ
+standing|/ˈstændɪŋ/|adj|đang đứng
+stopping|/ˈstɒpɪŋ/|adj|đang dừng
+control|/kənˈtrəʊl/|v|kiểm soát
+measure|/ˈmeʒə(r)/|v|đo lường
+improve|/ɪmˈpruːv/|v|cải thiện
+how old|/haʊ ˈəʊld/|wh|bao nhiêu tuổi
+how much|/haʊ ˈmʌtʃ/|wh|bao nhiêu (tiền, không đếm được)
+how many|/haʊ ˈmeni/|wh|bao nhiêu (đếm được)
+how far|/haʊ ˈfɑː(r)/|wh|bao xa
+are|/ɑː(r)/|be|thì, là (chủ ngữ số nhiều)
+is|/ɪz/|be|thì, là (chủ ngữ số ít)
+do|/duː/|aux|trợ động từ (chủ ngữ số nhiều)
+does|/dʌz/|aux|trợ động từ (chủ ngữ số ít)
+be|/bi/|v|thì, là (nguyên mẫu)
+being|/ˈbiːɪŋ/|v-ing|thì, là (V-ing)
+to be|/tə bi/|to V|thì, là (to V)
+about 600 metres|/əˈbaʊt sɪks ˈhʌndrəd ˈmiːtəz/|phr|khoảng 600 mét
+about 600 metre|—|—|sai: số nhiều phải là metres
+about 600 metres to|—|—|sai: thừa “to”
+about 600 metres at|—|—|sai: thừa “at”
+it is about one kilometre.|—|—|Nó (cách) khoảng một ki-lô-mét.
+it is ten minutes.|—|—|Là mười phút.
+i go there every day.|—|—|Mình đến đó mỗi ngày.
+i am at school.|—|—|Mình đang ở trường.
+it is|—|—|trật tự câu kể
+is it|—|—|đảo “is” lên trước → câu hỏi
+does it|—|—|sai: sau far không dùng does
+it does|—|—|sai trật tự và trợ động từ
+keeping|/ˈkiːpɪŋ/|v-ing|giữ (V-ing)
+keeps|/kiːps/|v-s|giữ (V-s)
+keep|/kiːp/|v|giữ (nguyên mẫu)
+kept|/kept/|v-ed|đã giữ (quá khứ)
+plays|/pleɪz/|v-s|chơi (V-s)
+playing|/ˈpleɪɪŋ/|v-ing|chơi (V-ing)
+to play|/tə pleɪ/|to V|chơi (to V)
+play|/pleɪ/|v|chơi (nguyên mẫu)
+no, we shouldn't.|—|—|Không, chúng ta không nên.
+no, we should.|—|—|sai: “No” phải đi với shouldn't
+yes, we are.|—|—|sai: trả lời cho câu hỏi với “Are…?”
+yes, we do.|—|—|sai: trả lời cho câu hỏi với “Do…?”
+safely|/ˈseɪfli/|adv|một cách an toàn
+safer|/ˈseɪfə(r)/|adj|an toàn hơn
+safety|/ˈseɪfti/|n|sự an toàn
+attention|/əˈtenʃn/|n|sự chú ý
+interest|/ˈɪntrəst/|n|sự quan tâm, sở thích
+notice|/ˈnəʊtɪs/|n|thông báo
+follow cyclists signals|—|—|sai trật tự từ
+signals cyclists follow|—|—|sai trật tự từ
+cyclists follow signals|—|—|người đi xe đạp làm theo tín hiệu (S + V + O)
+cyclists signals follow|—|—|sai trật tự từ
+rarely|/ˈreəli/|adv|hiếm khi
+already|/ɔːlˈredi/|adv|đã… rồi
+still|/stɪl/|adv|vẫn
+soon|/suːn/|adv|chẳng bao lâu
+but|/bʌt/|conj|nhưng
+so|/səʊ/|conj|vì vậy, nên
+or|/ɔː(r)/|conj|hoặc
+because|/bɪˈkɒz/|conj|bởi vì
+the|/ðə/|art|mạo từ xác định (đã biết)
+a|/ə/|art|một (trước phụ âm)
+an|/ən/|art|một (trước nguyên âm)
+ø|—|—|không dùng mạo từ
+goes cycling|/ɡəʊz ˈsaɪklɪŋ/|v|đi đạp xe
+waits for|/ˈweɪts fə(r)/|v|chờ
+gets off|/ɡets ɒf/|v|xuống xe
+gets on|/ɡets ɒn/|v|lên xe
+many|/ˈmeni/|det|nhiều (đếm được)
+much|/mʌtʃ/|det|nhiều (không đếm được)
+little|/ˈlɪtl/|det|ít (không đếm được)
+any|/ˈeni/|det|nào (câu phủ định, câu hỏi)
+rule|/ruːl/|n|quy tắc
+jam|/dʒæm/|n|sự tắc nghẽn
+sign|/saɪn/|n|biển báo
+light|/laɪt/|n|đèn
+user|/ˈjuːzə(r)/|n|người dùng
+rides|/raɪdz/|v|đi xe (hiện tại đơn)
+is riding|/ɪz ˈraɪdɪŋ/|v|đang đi xe (hiện tại tiếp diễn)
+rode|/rəʊd/|v|đã đi xe (quá khứ đơn)
+will ride|/wɪl raɪd/|v|sẽ đi xe (tương lai đơn)
