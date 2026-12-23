@@ -114,7 +114,7 @@ function skirt(o){const p=o.pantsC||'#ff8fb3';if(o.bottom==='skirt')return`<path
   if(o.bottom==='dress')return`<path d="M72 206 L56 252 Q100 264 144 252 L128 206Z" fill="${o.pantsC||'#ff8fb3'}" ${st}/><path d="M60 244 Q100 256 140 244" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>`;return''}
 
 GZ.DEF={skin:'#ffe2cc',hair:'boy',hairC:'#2b211c',face:'ok',top:'tee',topC:'#ffd23f',top2:'#fff',bottom:'pants',pantsC:'#3d5a98',shoe:'#ffffff',hat:'',hatC:'#ff5d4d',acc:[]};
-GZ.svg=function(o,view){o=Object.assign({},GZ.DEF,o||{});const A=new Set(o.acc||[]);if(A.has('earring'))o.earring='#ffd23f';const id=++uid;const full=view==='full'||view==='torso'||view==='legs';
+GZ.svg=function(o,view){o=Object.assign({},GZ.DEF,o||{});const A=new Set(o.acc||[]);if(A.has('earring'))o.earring='#ffd23f';const id=++uid;const card=view==='card';if(card)view='full';const full=view==='full'||view==='torso'||view==='legs';
   let s='';
   const BS={small:[.92,.82],tall:[1,1.2],big:[1.28,1.06],adult:[1.05,1.14]}[o.build]||[1,1];const tf=`transform="translate(100 142) scale(${BS[0]} ${BS[1]}) translate(-100 -142)"`;
   if(full){s+=`<g ${tf}>`+legs(o);if(A.has('backpack'))s+=`<path d="M56 160 H144 V214 H56Z" fill="${o.bagC||'#3fb68b'}" ${st}/>`;s+=arms(o)+'</g>'}
@@ -136,7 +136,7 @@ GZ.svg=function(o,view){o=Object.assign({},GZ.DEF,o||{});const A=new Set(o.acc||
   if(A.has('glasses'))s+=`<circle cx="83" cy="98" r="12" fill="rgba(255,255,255,.25)" ${S(3)}/><circle cx="117" cy="98" r="12" fill="rgba(255,255,255,.25)" ${S(3)}/><path d="M95 98 H105 M71 96 L58 92 M129 96 L142 92" fill="none" ${S(3)}/>`;
   if(A.has('sunglasses'))s+=`<path d="M68 90 H96 Q96 108 84 108 Q70 108 68 90Z M104 90 H132 Q130 108 116 108 Q104 108 104 90Z" fill="#1f1a17" ${S(3)}/><path d="M74 94 l6 0 M110 94 l6 0" stroke="#7fd1ff" stroke-width="2.4" stroke-linecap="round"/><path d="M96 92 H104 M68 92 L58 90 M132 92 L142 90" ${S(3)}/>`;
   s+=hat(o);
-  const vb=view==='torso'?'22 56 156 170':view==='legs'?'34 150 132 132':full?(BS[0]!==1||BS[1]!==1?`${100-80*Math.max(1,BS[0])} 6 ${160*Math.max(1,BS[0])} ${136+140*BS[1]}`:'20 6 160 276'):view==='head'?'34 14 132 132':'18 8 164 164';
+  const f=Math.max(1,BS[0],BS[1]);const vb=card?`${100-100*f} ${142+140*BS[1]-276*f} ${200*f} ${276*f}`:view==='torso'?'22 56 156 170':view==='legs'?'34 150 132 132':full?(BS[0]!==1||BS[1]!==1?`${100-80*Math.max(1,BS[0])} 6 ${160*Math.max(1,BS[0])} ${136+140*BS[1]}`:'20 6 160 276'):view==='head'?'34 14 132 132':'18 8 164 164';
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${s}</svg>`};
 GZ.url=(o,v)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(GZ.svg(o,v));
 
@@ -155,9 +155,9 @@ GZ.OPT={
  shoe:['#ffffff','#1f1a17','#e8453c','#ffd23f','#3567c9','#8a5a32','#ff8fb3'],
  acc:[['glasses','Kính tròn'],['sunglasses','Kính râm'],['earring','Khuyên tai'],['clip','Kẹp tóc'],['necklace','Vòng cổ'],['bag','Túi đeo chéo'],['backpack','Ba lô']]
 };
-GZ.rand=function(){const p=a=>a[Math.random()*a.length|0];const v=a=>{const x=p(a);return Array.isArray(x)?x[0]:x};const O=GZ.OPT;
-  const o={skin:v(O.skin),face:p(['ok','happy','grin','wink']),hair:v(O.hair),hairC:v(O.hairC.slice(0,5)),hat:Math.random()<.4?v(O.hat.slice(1,9)):'',hatC:v(O.topC),top:v(O.top.slice(0,13)),topC:v(O.topC),top2:v(O.top2),bottom:v(O.bottom),pantsC:v(O.pantsC),shoe:v(O.shoe),acc:[]};
-  if(Math.random()<.3)o.acc.push(p(['glasses','sunglasses']));if(Math.random()<.4)o.acc.push('earring');if(Math.random()<.25)o.acc.push(p(['bag','necklace','clip']));if(o.top2===o.topC)o.top2=o.topC==='#ffffff'?'#1f1a17':'#ffffff';return o};
+GZ.rand=function(rng){const Rn=rng||Math.random;const p=a=>a[Rn()*a.length|0];const v=a=>{const x=p(a);return Array.isArray(x)?x[0]:x};const O=GZ.OPT;
+  const o={skin:v(O.skin),face:p(['ok','happy','grin','wink']),hair:v(O.hair),hairC:v(O.hairC.slice(0,5)),hat:Rn()<.4?v(O.hat.slice(1,9)):'',hatC:v(O.topC),top:v(O.top.slice(0,13)),topC:v(O.topC),top2:v(O.top2),bottom:v(O.bottom),pantsC:v(O.pantsC),shoe:v(O.shoe),acc:[]};
+  if(Rn()<.3)o.acc.push(p(['glasses','sunglasses']));if(Rn()<.4)o.acc.push('earring');if(Rn()<.25)o.acc.push(p(['bag','necklace','clip']));if(o.top2===o.topC)o.top2=o.topC==='#ffffff'?'#1f1a17':'#ffffff';return o};
 GZ.load=key=>{try{return JSON.parse(localStorage.getItem(key||'sw-avatar'))}catch(e){return null}};
 GZ.save=(o,key)=>localStorage.setItem(key||'sw-avatar',JSON.stringify(o));
 })();

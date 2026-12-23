@@ -133,13 +133,15 @@ function voiceP(){const card=(k,ch,t,d)=>`<button class="vc ${ST.v===k?'on':''}"
     if(e.target.id==='vTry')SW.say("Can I have some orange juice, please?")}}
 function vLbl(){$('#vLbl').textContent=ST.v==='auto'?'Theo nhân vật':ST.v==='mix'?'Luân phiên':VNAME[ST.v]}
 /* ---------- chọn nhân vật ---------- */
-const HEROES=window.KW?KW.HEROES:[];if(!HEROES.includes(ST.hero))ST.hero='strawberry';
-function heroP(){const b=SW.modal(`<div class="mh"><h3>🧒 Chọn nhân vật của em</h3><button class="pb sm" data-close>✕</button></div><div class="hgrid">${HEROES.map(h=>`<button class="hc ${ST.hero===h?'on':''}" data-h="${h}"><img class="pxi" src="${PX.cast(h)}"></button>`).join('')}</div>`);
-  b.onclick=e=>{const h=e.target.closest('[data-h]');if(!h)return;ST.hero=h.dataset.h;save();SW.sfx('coin');$$('.hc',b).forEach(x=>x.classList.toggle('on',x===h));heroLbl();document.dispatchEvent(new Event('sw:hero'))}}
+ST.hero='me';
+/* tủ đồ: HS tự build nhân vật + đặt tên (tên quán, siêu thị, thị trấn) */
+function heroP(){SW.modal(`<div class="mh"><h3>👕 Tủ đồ · Nhân vật của em</h3><button class="pb sm" data-close>✕</button></div><iframe class="wardrobe" src="${(CF.base||'')}tu-do.html"></iframe>`,'wide wd')}
+window.addEventListener('message',e=>{if(e.data&&e.data.sw==='avatar'){SW.close();heroLbl();mapReady=false;if(!$('#world').hidden)showWorld();document.dispatchEvent(new Event('sw:hero'))}});
+const firstWD=()=>{if(!localStorage.getItem('sw-avatar'))setTimeout(()=>{if(!$('#ov').classList.contains('on'))heroP()},600)};
 function heroLbl(){$('#heroImg').src=PX.cast(ST.hero,'happy')}
 $('#bUnits').onclick=unitsP;$('#bVoice').onclick=voiceP;$('#bHero').onclick=heroP;$('#bTurn').onclick=()=>{if(RO.mode==='group')nextTurn()};
 $('#bHome').onclick=()=>{location.hash=''};
-$('#uLbl').textContent=SW.unitLabel();vLbl();heroLbl();
+$('#uLbl').textContent=SW.unitLabel();vLbl();heroLbl();addEventListener('load',()=>setTimeout(firstWD,900));
 
 /* ===================== BẢN ĐỒ PIXEL ===================== */
 const GW=240,GH=135;
@@ -197,28 +199,20 @@ function mapSVG(){const K=1600/GW;let seed=11;const R=()=>(seed=(seed*16807)%214
   put(60,(x,y)=>flower(x,y,['#fff','#ff9ec0','#ffd84d','#c9a8ff','#ff8a7a'][R()*5|0]),22);
   items.sort((a,b)=>a[1]-b[1]).forEach(([x,y,fn])=>g+=fn(x|0,y|0));
   return `<svg id="mapsvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${g}</svg>`}
-function worldHTML(){return `<div class="mapwrap" id="mapwrap">${mapSVG()}
-  <div class="title"><span><b>Road</b> <b>Map</b></span><small>${CF.sub||'Thế giới Starters của Ms.Uyên'}</small></div>
-  <div class="start" style="left:${(CP[0][0]+2)/GW*100}%;top:${(CP[0][1]-14)/GH*100}%">START</div>
-  <div class="trophy" style="left:${(CP[CP.length-1][0]-10)/GW*100}%;top:${(CP[CP.length-1][1]-3)/GH*100}%" data-st="board">${PX.pic('1f3c6')}<small>Bảng vàng</small></div>
-  ${STATIONS.map((s,i)=>{const [px,py]=at(s.f);const L=px/GW*100,T=py/GH*100;return `<button class="pin ${SW.GAMES[s.id]?'':'soon'}" data-st="${s.id}" style="left:${L}%;top:${T}%"><i class="pinic"><b>${i+1}</b></i><span class="sign ${s.side>0?'r':'l'} ${py<30?'dn':''}">${PX.pic(s.icon)}<span><b>${i+1}. ${esc(s.t)}</b>${SW.GAMES[s.id]?`<small class="en">${s.en}</small>`:'<small>🔒 Sắp ra mắt</small>'}</span></span></button>`}).join('')}
-  <img class="walker" id="walker" alt="">
- </div>
- <div class="mapfoot"><span>📚 Đang ôn: <b id="mfU"></b> · <b id="mfN"></b> từ</span><span class="note">Bấm vào cột ghim trên đường để chơi. Đổi unit ở nút 📚 phía trên.</span></div>`}
+function worldHTML(){return `<div class="mapwrap town" id="mapwrap">${SW.town2d(SW.isNight(),STATIONS)}</div>
+ <div class="mapfoot"><span>📚 Đang ôn: <b id="mfU"></b> · <b id="mfN"></b> từ</span><span class="note">Bấm vào một ngôi nhà trên phố để chơi. Đổi unit ở nút 📚 phía trên.</span></div>`}
 function placeWalker(f){const w=$('#walker');if(!w)return;const [px,py]=at(f);w.style.left=px/GW*100+'%';w.style.top=py/GH*100+'%'}
 function walkTo(f){return new Promise(res=>{const w=$('#walker');const a=heroF,b=f,t0=performance.now(),dur=Math.min(1600,300+Math.abs(b-a)*3000);w.classList.add('walk');
   const step=t=>{const k=Math.min(1,(t-t0)/dur);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;placeWalker(a+(b-a)*e);if(Math.random()<.12)SW.sfx('step');if(k<1)requestAnimationFrame(step);else{w.classList.remove('walk');heroF=f;LS.set(KP+'heroF',f);res()}};requestAnimationFrame(step)})}
 function mapFoot(){if(!$('#mfU'))return;$('#mfU').textContent=SW.unitLabel();$('#mfN').textContent=SW.words().length}
 let mapReady=false;
 function showWorld(){SW.endCur&&SW.endCur();SW.stop();SW.close();$('#game').hidden=true;$('#game').innerHTML='';$('#world').hidden=false;document.body.dataset.scr='world';
-  if(!mapReady){$('#world').innerHTML=worldHTML();mapReady=true;
+  const nt=SW.isNight();if(mapReady!==(nt?'n':'d')){$('#world').innerHTML=worldHTML();mapReady=nt?'n':'d';SW.townAnimate($('#mapsvg'));
     $('#mapwrap').addEventListener('click',async e=>{const p=e.target.closest('[data-st]');if(!p)return;const id=p.dataset.st;
       if(id==='board'){boardP();return}const s=STATIONS.find(x=>x.id===id);SW.sfx('tap');
       if(!SW.GAMES[s.id]){SW.toast('🔒 <b>'+esc(s.t)+'</b> đang được xây, sắp ra mắt nha!');return}
-      await walkTo(s.f);location.hash=id})
-    const m3=()=>{const K=1600/GW;SW.map3d&&SW.map3d($('#mapwrap'),{P:PATH.map(p=>[p[0]*K,p[1]*K]),STP:STATIONS.map(s=>{const [x,y]=at(s.f);return[x*K,y*K]})})};
-    if(document.readyState==='complete')m3();else addEventListener('load',m3,{once:true})}
-  $('#walker').src=SW.hero();placeWalker(heroF);mapFoot();requestAnimationFrame(fitSigns)}
+      p.animate([{opacity:1},{opacity:.6},{opacity:1}],{duration:260});setTimeout(()=>location.hash=id,240)})}
+  const me=$('#twMe');if(me)me.setAttribute('href',PX.cast('me','laugh'));mapFoot()}
 /* tự đặt bảng tên các trạm để không đè lên nhau */
 function fitSigns(){const W=$('#mapwrap');if(!W)return;const wr=W.getBoundingClientRect();const boxes=[];
   const hit=(r)=>r.left<wr.left+4||r.right>wr.right-4||r.top<wr.top+4||r.bottom>wr.bottom-4||boxes.some(b=>!(r.right<b.left-4||r.left>b.right+4||r.bottom<b.top-3||r.top>b.bottom+3));

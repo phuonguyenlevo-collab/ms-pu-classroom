@@ -73,3 +73,10 @@ SW.chibiBox=function(img,id,face,opt){if(!SW.three||!img)return;SW.three().then(
   const k=SW.chibi3d(T,id,face,Object.assign({stand:true},opt||{}));sc.add(k);const cam=new T.PerspectiveCamera(30,W/(Hh*1.05),.1,50);cam.position.set(0,1.25,4);cam.lookAt(0,1.0,0);
   let t0=performance.now();const loop=t=>{if(!cv.isConnected){R.dispose();return}k.rotation.y=Math.sin((t-t0)/900)*.35;k.position.y=Math.abs(Math.sin((t-t0)/400))*.04;R.render(sc,cam);setTimeout(()=>requestAnimationFrame(loop),40)};requestAnimationFrame(loop)}catch(e){console.warn(e)}})};
 })();
+/* 23/12: chị chốt nhân vật 2D viền đậm → trong cảnh 3D (công chúa, nông trại) nhân vật là tấm hình GZ luôn quay về phía camera */
+(function(){const SW=window.SW;const TX={};
+SW.chibi3d=function(T,id,face,opt){opt=opt||{};const g=new T.Group();const key=id+'|'+face+(opt.crown?'|c':'');
+  let tex=TX[key];if(!tex){const cv=document.createElement('canvas');cv.width=400;cv.height=552;tex=TX[key]=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;const im=new Image();im.onload=()=>{cv.getContext('2d').drawImage(im,0,0,400,552);tex.needsUpdate=true};im.src=PX.cast(opt.crown?'peach':id,face)}
+  const sp=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true,alphaTest:.05}));sp.center.set(.5,0);const H=opt.stand?1.5:1.25;sp.scale.set(H*200/276,H,1);sp.position.y=opt.stand?0:-.25;g.add(sp);
+  const head=new T.Object3D();head.position.y=1.1;g.add(head);g.userData.head=head;g.userData.legs=[];return g};
+SW.chibiBox=function(){};})();

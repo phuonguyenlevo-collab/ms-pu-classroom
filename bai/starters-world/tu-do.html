@@ -33,6 +33,7 @@ header p{margin:0;font-weight:700}
 .it img{width:100%;aspect-ratio:1;display:block;border-radius:10px;background:#e9f7ff}
 .it.full img{aspect-ratio:.8;object-fit:contain}
 .it.on{background:var(--yl);box-shadow:3px 3px 0 var(--k)}
+.nmL{font-weight:800;font-size:14px;text-align:center}.shops{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.shops b{background:#fff;border:3px solid var(--k);border-radius:10px;padding:2px 8px;font-size:13px}.shops b:nth-child(1){background:#ffe0dc}.shops b:nth-child(2){background:#dcebff}.shops b:nth-child(3){background:#ddf5e6}
 .done{position:fixed;inset:0;background:rgba(31,26,23,.55);display:none;place-items:center;z-index:9}
 .done.show{display:grid}
 .done .card{background:#fff;border:4px solid var(--k);border-radius:22px;padding:18px 26px;text-align:center;box-shadow:6px 6px 0 var(--k)}
@@ -43,7 +44,7 @@ header p{margin:0;font-weight:700}
 <div class="wrap">
  <div class="left">
   <div class="stage"><img id="pv" alt=""></div>
-  <input class="name" id="nm" placeholder="Tên nhân vật…" maxlength="16">
+  <label class="nmL">✏️ Tên của em (dùng đặt tên quán, siêu thị, thị trấn)</label><input class="name" id="nm" placeholder="VD: Mai" maxlength="12"><div class="shops" id="shops"></div>
   <div class="btns"><button class="btn rd" id="rnd">🎲 Ngẫu nhiên</button><button class="btn" id="rst">↺ Làm lại</button></div>
   <button class="btn go" id="ok" style="width:100%;font-size:19px">✅ Xong · Vào game!</button>
  </div>
@@ -78,9 +79,11 @@ $('#pane').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k
   else{A[k]=v;if(k==='socks'&&!v)delete A.socks;if(k==='hat'&&v==='helmet'&&A.hair==='pony')A.hair='bob'}tick();draw();pane()};
 $('#rnd').onclick=()=>{A=GZ.rand();tick();draw();pane()};
 $('#rst').onclick=()=>{A=Object.assign({},GZ.DEF);tick();draw();pane()};
-$('#nm').value=localStorage.getItem('sw-avatar-name')||'';$('#nm').oninput=e=>localStorage.setItem('sw-avatar-name',e.target.value);
+const shops=()=>{const n=($('#nm').value.trim()||'MY').toUpperCase().replace(/[<>&"]/g,'');const t=n==='MY'?'MY':n+"'S";$('#shops').innerHTML=`<b>🍔 ${t} KITCHEN</b><b>🛒 ${t} MART</b><b>🏙️ ${t} TOWN</b>`};
+$('#nm').value=localStorage.getItem('sw-avatar-name')||'';$('#nm').oninput=e=>{localStorage.setItem('sw-avatar-name',e.target.value.trim());shops()};shops();
+const EMB=parent!==window;if(EMB)document.body.classList.add('emb');
 $('#ok').onclick=()=>{GZ.save(A);$('#dimg').src=GZ.url(Object.assign({},A,{face:'laugh'}),'full');$('#dtx').textContent=($('#nm').value||'Nhân vật của em')+' đã sẵn sàng! 🎉';$('#done').classList.add('show');
   try{const a=new AudioContext();[523,659,784,1047].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.12;g.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.1+.3);o.connect(g).connect(a.destination);o.start(a.currentTime+i*.1);o.stop(a.currentTime+i*.1+.3)})}catch(e){}};
-$('#dok').onclick=()=>$('#done').classList.remove('show');
+$('#dok').onclick=()=>{$('#done').classList.remove('show');if(EMB)parent.postMessage({sw:'avatar'},'*')};
 tabs();pane();draw();document.body.dataset.ok=1;
 </script></body></html>

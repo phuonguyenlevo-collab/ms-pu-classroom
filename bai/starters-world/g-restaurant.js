@@ -149,13 +149,13 @@ function startWaiter(el,lv){const C=CFG[lv];let items=foodItems(8);
   S={lv,C,menu,N:C.N,spawned:0,done:0,ok:0,bad:0,coins:0,tables:Array(C.T).fill(null),pass:[],hold:null,taking:null,note:[],selC:null,tm:[],castBag:[],tk:0,busy:false,tks:[],req:null,mix:{b:null,a:[0,0,0,0]},bill:null};
   const kit=C.mode==='bar'?`<h4>🍹 BAR</h4><div class="mixg" id="mixg"></div><div class="pass" id="pass"><small>Đồ uống pha xong · bấm để bưng</small></div>`
    :`<h4>🍳 KITCHEN</h4><img class="pxi chef" src="${PX.cast('chef','happy')}"><div class="chefq" id="chefq"></div>${C.chef?`<div class="shelf" id="shelf">${RS.TOOLS.map((t,j)=>`<button class="tl ${t.sz==='small'?'sm':''}" data-tool="${j}">${im(TOOLART[t.id])}${esc(t.t)}</button>`).join('')}</div>`:''}<div class="stove" id="stove"></div><div class="pass" id="pass"><small>Món đã xong · bấm để bưng</small></div>`;
-  el.innerHTML=`<div class="rs-top"><img class="px stk" src="${PX.src('1f37d')}" style="width:1.8em"><b>${['Phục vụ tận bàn','Đồ chứa: a bowl of…','Phụ bếp','Quầy pha chế','Thu ngân'][lv]}</b><span class="q" id="queue"></span><span class="note">${C.cash?'Khách ăn xong gọi 💵 thì bấm vào bàn để tính tiền':'Bàn nào có khách 🙋 giơ tay thì bấm vào để nhận order'}</span><b class="nm">Ms.Uyên's Restaurant</b></div>
+  el.innerHTML=`<div class="rs-top"><img class="px stk" src="${PX.src('1f37d')}" style="width:1.8em"><b>${['Phục vụ tận bàn','Đồ chứa: a bowl of…','Phụ bếp','Quầy pha chế','Thu ngân'][lv]}</b><span class="q" id="queue"></span><span class="note">${C.cash?'Khách ăn xong gọi 💵 thì bấm vào bàn để tính tiền':'Bàn nào có khách 🙋 giơ tay thì bấm vào để nhận order'}</span><b class="nm">${SW.shopName('KITCHEN')}</b></div>
    <div class="rs-room" id="room"><div class="rs-floor">${S.tables.map((_,i)=>`<div class="tb empty" data-t="${i}"><span class="no">${i+1}</span><div class="bb bub"></div><img class="pxi cu" src="" style="visibility:hidden"><div class="tbl"></div>${C.pat?'<div class="pat"><i style="width:100%"></i></div>':''}</div>`).join('')}</div>
     <div class="rs-kit" id="kit">${kit}</div>
     <img class="pxi wt" id="wt" src="${PX.cast(SW.st.hero,'happy',{tray:1})}"><div class="wt-hold" id="hold"></div></div>
    <div class="rs-pad" id="pad"></div>`;
   el.addEventListener('click',onClick);vPad();hud();vQueue();vMix();SW.line('r_hi');
-  S.r3d=SW.room3d($('#room'),{kind:'resto',anchors:[{sel:'.tb .tbl',type:'table',who:['.tb','.cu']}],walker:{sel:'#wt',who:()=>SW.st.hero,opt:{tray:true}}});SW.chibiBox&&SW.chibiBox($('.rs-kit .chef'),'chef','happy');
+  S.r3d=SW.room3d($('#room'),{kind:'resto',anchors:[{sel:'.tb .tbl',type:'table',who:['.tb','.cu']}],walker:{sel:'#wt',who:()=>SW.st.hero,opt:{tray:true}}});
   for(let i=0;i<C.T;i++)later(spawn,700+i*1700);
   S.iv=setInterval(tick,250)}
 function hud(){if(!S)return;$('#hud').innerHTML=`<span class="chip">🙂 ${S.done}/${S.N} khách</span><span class="chip coins"><img class="px stk" src="${PX.src('1fa99')}"> ${S.coins}</span><span class="chip">✔ ${S.ok} · ✘ ${S.bad}</span>`}
@@ -268,7 +268,7 @@ function openBill(i){const c=S.tables[i];const tot=c.o.reduce((a,o)=>a+pr(o.it.w
   if(!HARD&&give-tot<=0)give+=20;
   S.bill={i,c,tot,paid,sum:paid.reduce((a,b)=>a+b,0),step:'tot',v:''};c.st='pay';drawT(i);vPad()}
 function vBill(){const B=S.bill,c=B.c;const p=$('#pad');
-  p.innerHTML=`<h4>💵 Tính tiền bàn ${B.i+1}</h4><div class="cashbox"><div class="bill"><div class="ln"><span>MS.UYÊN'S RESTAURANT</span></div><hr>${c.o.map(o=>`<div class="ln"><span>${esc(cText(o))}</span><span>${o.n>1?o.n+' × ':''}$${pr(o.it.w)}</span></div>`).join('')}<hr>
+  p.innerHTML=`<h4>💵 Tính tiền bàn ${B.i+1}</h4><div class="cashbox"><div class="bill"><div class="ln"><span>${SW.shopName('KITCHEN')}</span></div><hr>${c.o.map(o=>`<div class="ln"><span>${esc(cText(o))}</span><span>${o.n>1?o.n+' × ':''}$${pr(o.it.w)}</span></div>`).join('')}<hr>
    <div class="ln"><span>TOTAL</span><span>${B.step==='tot'?'$ ?':'$'+B.tot}</span></div>${B.step==='chg'?`<div class="ln"><span>CUSTOMER PAID</span><span>$${B.sum}</span></div><div class="ln"><span>CHANGE</span><span>$ ?</span></div>`:''}</div>
    <div><p style="margin:.1em 0 .3em"><b>${B.step==='tot'?'1️⃣ Cộng tổng tiền khách phải trả:':'2️⃣ Khách đưa '+B.paid.map(v=>'$'+v).join(' + ')+' – em thối lại bao nhiêu?'}</b></p>
     ${B.step==='chg'?`<div class="money">${B.paid.map(v=>`<span class="coin ${v>=5?'note':''}">$${v}</span>`).join('')}</div>`:''}
@@ -310,12 +310,12 @@ function startGuest(el){const items=foodItems(10);const all=Object.entries(SW_IT
   const need=(k,n)=>{const have=items.filter(it=>k==='drink'?it.k==='drink':it.k!=='drink').length;if(have<n)shuffle(all.filter(x=>(k==='drink'?x.k==='drink':['food','fruit'].includes(x.k))&&!items.some(y=>y.w===x.w))).slice(0,n-have).forEach(x=>items.push(x))};need('food',6);need('drink',3);
   const fo=shuffle(items.filter(x=>x.k!=='drink')).slice(0,9),dr=shuffle(items.filter(x=>x.k==='drink')).slice(0,4);
   S={lv:5,menu:fo.concat(dr),tray:[],sorry:0,step:'',tm:[],paid:[],gotFood:false,gotDrink:false};
-  el.innerHTML=`<div class="rs-top"><b>🎤 Em là khách</b><span class="note">Nói bằng tiếng Anh để gọi món. Nói đủ câu lịch sự thì mới được phục vụ!</span><b class="nm">Ms.Uyên's Restaurant</b></div>
+  el.innerHTML=`<div class="rs-top"><b>🎤 Em là khách</b><span class="note">Nói bằng tiếng Anh để gọi món. Nói đủ câu lịch sự thì mới được phục vụ!</span><b class="nm">${SW.shopName('KITCHEN')}</b></div>
   <div class="c4"><div class="menuboard"><h3>~ MENU ~</h3><h5>🍽️ FOOD</h5><div class="mgrid">${fo.map(mi).join('')}</div><h5>🥤 DRINKS</h5><div class="mgrid">${dr.map(mi).join('')}</div></div>
    <div class="sc"><div class="talk"><img class="pxi" src="${PX.cast('waiter','happy')}"><div class="bub" id="wsay">…</div></div>
     <div class="talk me"><img class="pxi" src="${SW.hero('happy')}"><div class="bub" id="msay" style="background:#e8f7ff">…</div></div>
     <div id="act"></div><div><b>🍽️ Bàn của em</b><div class="cart" id="cart"></div></div></div></div>`;
-  el.addEventListener('click',payClick);vCart();hud4();
+  el.addEventListener('click',payClick);vCart();hud4();S.r3d=SW.room3d($('.c4',el),{kind:'resto'});
   (async()=>{await W(LN.r_menu);ask('eat')})()}
 const mi=it=>`<div class="mi" data-say="${esc(it.w)}">${SW.pic(it.img)}<b>${esc(it.w)}</b><span class="pr">$${it.p}</span></div>`;
 function hud4(){$('#hud').innerHTML=`<span class="chip">🙉 Nói lại: ${S.sorry}</span><span class="chip">🍽️ ${S.tray.length} món</span>`}
@@ -351,8 +351,8 @@ function payClick(e){if(!S)return;const sy=e.target.closest('[data-say]');if(sy)
     if(sum===T){S.step='done';SW.good();SW.sfx('cash');SW.confetti(30);W(LN.r_bye);const st=S.sorry<=1?3:S.sorry<=3?2:1;later(()=>{SW.finish(st,'Em gọi món bằng tiếng Anh giỏi quá! 🍽️',`<p>Số lần phải nói lại: <b>${S.sorry}</b></p>`);stop()},2000)}
     else{SW.sfx('no');SW.toast(sum<T?`Chưa đủ! Còn thiếu $${T-sum}`:`Dư rồi! Bớt $${sum-T} nhé`)}}}
 
-SW.GAMES.restaurant={title:'Nhà hàng của Ms.Uyên',en:'RESTAURANT',host:'chef',
- story:'Ms.Uyên mở nhà hàng, khách vào liên tục! Em là bồi bàn: khách giơ tay thì tới bàn nhận order, ghi sổ, gửi bếp rồi bưng ra <b>đúng bàn</b>. Lên level em sẽ gọi đúng <b>đồ chứa</b> (a bowl of…), <b>phụ bếp</b> đưa dụng cụ, <b>pha chế</b> đồ uống và làm <b>thu ngân</b> tính tiền thối. Level cuối em đổi vai làm khách và <b>nói</b> để gọi món.',
+SW.GAMES.restaurant={title:'Nhà hàng của em',en:'RESTAURANT',host:'chef',
+ story:'Em mở nhà hàng mang tên của mình, khách vào liên tục! Em là bồi bàn: khách giơ tay thì tới bàn nhận order, ghi sổ, gửi bếp rồi bưng ra <b>đúng bàn</b>. Lên level em sẽ gọi đúng <b>đồ chứa</b> (a bowl of…), <b>phụ bếp</b> đưa dụng cụ, <b>pha chế</b> đồ uống và làm <b>thu ngân</b> tính tiền thối. Level cuối em đổi vai làm khách và <b>nói</b> để gọi món.',
  levels:[
   {t:'Phục vụ 3 bàn',d:'Khách vào liên tục · gọi 1 món · lời gọi có hình + chữ'},
   {t:'Đồ chứa',d:'“a bowl of soup and two glasses of milk” · chọn đúng bottle / cup / glass / plate / bowl / slice'},
