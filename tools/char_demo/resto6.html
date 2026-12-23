@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>6 map nhà hàng</title>
+<style>body{margin:0;background:#fff6dc;font-family:'Be Vietnam Pro',sans-serif}.sc{width:1200px;margin:18px auto;border:5px solid #1f1a17;border-radius:24px;overflow:hidden;box-shadow:7px 7px 0 #1f1a17;background:#fff}svg{display:block}</style></head><body>
+<div class="sc" id="L1"></div><div class="sc" id="L2"></div><div class="sc" id="L3"></div><div class="sc" id="L4"></div><div class="sc" id="L5"></div><div class="sc" id="L6"></div>
+<script src="../../bai/starters-world/avatar.js"></script><script src="resto-art.js"></script>
+<script>
+const NAME='MAI';
+const ME={hair:'pig',hairC:'#1f1a17',top:'apron',topC:'#fff',top2:'#e8453c',bottom:'skirt',pantsC:'#3567c9',shoe:'#ff8fb3',face:'happy',acc:['clip']};
+const MEc=Object.assign({},ME,{top:'stripe',topC:'#fff',top2:'#e8453c',face:'grin'});
+const KIT=NAME+"'S KITCHEN";
+const out=(id,s)=>document.getElementById(id).insertAdjacentHTML('beforeend',`<svg viewBox="0 0 1200 700" width="1200" height="700">${s}</svg>`);
+
+/* L1 · Phục vụ 3 bàn — quán ấm cúng */
+(()=>{let s=room('#ffe9c2','#ffd9a0','#c9743b','#e8a96a');
+ s+=R(420,60,360,230,'#fff',14)+sign(600,60,360,KIT)+R(440,140,320,140,'#ffe2a8',6,3.5)+IMG(ppl(chef,'bust'),470,120,150)+IMG(ppl(chef2,'bust'),600,124,146);
+ s+=R(400,262,400,40,'#8a5a32',6)+plate(470,250,'soup')+plate(560,250,'burger')+plate(650,250,'pizza')+plate(735,250,'cake');
+ s+=R(70,60,220,200,'#2d3a33',12,5)+T(180,100,'MENU',30,'#ffd23f')+['soup . . . $5','burger . . $7','pizza . . . $8','cake . . . . $4','juice . . . $3'].map((t,i)=>T(100,135+i*26,t,19,'#fff','start',700)).join('');
+ s+=plant(330,290,.8)+win(880,70,240,170,'#ff8fb3')+R(850,262,300,14,'#8a5a32',4,3.5)+[0,1,2,3,4].map(i=>R(866+i*56,228,34,34,['#ffd23f','#ff8fb3','#5bc0eb','#3fb68b','#ff8a2b'][i],6,3)).join('');
+ s+=lamp(370,30)+lamp(820,30,'#ff8fb3');
+ s+=table(220,520,{guests:[G[0],G[1]],food:['burger','juice']})+table(600,560,{guests:[G[2]],food:['pizza'],cloth:'#3567c9',chair:'#3fb68b'})+table(980,520,{guests:[G[3],G[4]],food:['soup','cake'],cloth:'#3fb68b',chair:'#ff8fb3'});
+ s+=bubble(70,330,'Can I have…?',170)+W2(ME,732,372,118,'icecream')+plant(1165,700,1.1,'#ffd23f');
+ s+=levelTag('1','Phục vụ 3 bàn');out('L1',s)})();
+
+/* L2 · Đồ chứa — quán súp & mì, kệ bát/ly/chai */
+(()=>{let s=room('#e3f4ea','#cdebd9','#3fb68b','#f0c27b');
+ s+=sign(600,24,320,KIT,'#3fb68b');
+ s+=shelf(60,150,330,[0,1,2,3,4,5].map(i=>BOWL(90+i*52,148,['#5bc0eb','#ff8fb3','#ffd23f'][i%3])).join(''))+T(225,185,'bowls',18,K,'middle',800);
+ s+=shelf(60,250,330,[0,1,2,3,4,5,6,7].map(i=>GLASS(84+i*40,248,['#fff','#ffb02e','#ff8fb3'][i%3])).join(''))+T(225,285,'glasses',18,K,'middle',800);
+ s+=shelf(810,150,330,[0,1,2,3,4,5,6].map(i=>BOTTLE(840+i*46,148,['#3fb68b','#5bc0eb','#e8453c'][i%3])).join(''))+T(975,185,'bottles',18,K,'middle',800);
+ s+=shelf(810,250,330,[0,1,2,3,4,5,6].map(i=>CUP(842+i*46,248,['#fff','#ffd23f','#ff8fb3'][i%3])).join(''))+T(975,285,'cups',18,K,'middle',800);
+ s+=R(450,100,300,190,'#fff',14)+IMG(ppl(chef2,'bust'),520,110,160)+R(430,262,340,40,'#8a5a32',6)+FOOD.soup(500,250)+BOWL(580,262,'#fff')+FOOD.soup(680,250);
+ s+=lantern(430,120)+lantern(770,120,'#ffd23f');
+ s+=table(200,530,{guests:[G[6],G[7]],food:['soup','juice'],cloth:'#3fb68b',chair:'#ffd23f'})+table(980,530,{guests:[G[5],G[0]],food:['soup','cake'],cloth:'#ff8a2b',chair:'#5bc0eb'});
+ s+=bubble(380,330,'a bowl of soup!',180)+W2(ME,560,400,118,'soup')+plant(1165,420,.8,'#3567c9');
+ s+=levelTag('2','Đồ chứa');out('L2',s)})();
+
+/* L3 · Phụ bếp — vào trong bếp lớn */
+(()=>{let s=R(-5,-5,1210,420,'#fff',0);for(let x=0;x<1200;x+=40)for(let y=0;y<300;y+=40)s+=R(x,y,40,40,(x+y)%80?'#eef6ff':'#dcecff',0,1.5);
+ s+=R(-5,300,1210,115,'#5bc0eb',0)+R(-5,294,1210,14,'#3567c9',0)+R(-5,412,1210,300,'#d9dde3',0);for(let x=0;x<1200;x+=60)for(let y=412;y<700;y+=60)s+=R(x,y,60,60,(x+y)%120?'#e8ebef':'#cfd5dc',0,2);
+ s+=sign(600,20,320,KIT,'#e8453c');
+ s+=stove(80,190)+R(70,300,220,110,'#9aa3ad',6)+knives(330,120)+shelf(330,250,200,[0,1,2].map(i=>P(`M${350+i*64} 248 h40 v-30 h-40z`,['#e8453c','#ffd23f','#3fb68b'][i],3)).join(''));
+ s+=R(560,110,260,190,'#fff',10)+T(690,140,'ORDERS',22,'#e8453c')+[0,1,2].map(i=>R(580+i*80,154,66,90,'#fff8c4',4,3)+P(`M${590+i*80} 176 h44 M${590+i*80} 192 h34 M${590+i*80} 208 h40`,undefined,2.4)).join('');
+ s+=R(850,140,300,170,'#d9dde3',10)+R(866,160,268,130,'#fff',6,3)+T(1000,235,'🧊 FRIDGE',20);
+ s+=R(300,430,600,40,'#8a5a32',6)+R(310,470,580,150,'#c9743b',6)+P('M360 470 V620 M840 470 V620',undefined,3);
+ s+=IMG(ppl(chef,'full'),200,330,120,207)+bubble(330,330,'I need a knife!',180);
+ s+=plate(440,420,'pizza')+BOWL(560,428,'#fff')+PLATEs(660,428)+FOOD.cake(760,416);
+ s+=W2(Object.assign({},ME,{hat:'chef'}),900,380,118,'');
+ s+=levelTag('3','Phụ bếp');out('L3',s)})();
+
+/* L4 · Quầy pha chế */
+(()=>{let s=room('#fbe3ef','#f8cfe1','#b48cf2','#e8a96a');
+ s+=sign(600,24,320,KIT,'#b48cf2');
+ s+=shelf(140,160,300,[0,1,2,3,4,5].map(i=>BOTTLE(165+i*52,158,['#ff8a2b','#5bc0eb','#3fb68b','#e8453c'][i%4])).join(''))+shelf(140,250,300,[0,1,2,3,4,5].map(i=>CUP(165+i*52,248,['#fff','#ff8fb3','#ffd23f'][i%3])).join(''));
+ s+=R(760,90,330,180,'#2d3a33',12,5)+T(925,128,'DRINKS',28,'#ffd23f')+['tea . . . . . . . $2','milk . . . . . . $2','orange juice . $3','lemonade . . . $3'].map((t,i)=>T(790,162+i*26,t,19,'#fff','start',700)).join('');
+ s+=lamp(470,140,'#ffd23f');
+ s+=R(120,380,960,60,'#8a5a32',8)+R(140,440,920,150,'#b48cf2',8)+[0,1,2,3,4,5].map(i=>P(`M${190+i*160} 450 v120`,undefined,2.5)).join('');
+ s+=IMG(ppl(MEc,'bust'),540,250,140)+blender(470,380)+fruitBasket(720,380)+CUP(800,378,'#fff')+P('M800 350 q-4 -8 0 -16',undefined,2.4)+GLASS(860,380,'#ffb02e');
+ s+=[230,470,730,970].map(x=>stool(x,600)).join('');
+ s+=IMG(ppl(G[4],'bust'),170,330,120)+IMG(ppl(G[3],'bust'),910,330,120)+GLASS(290,392,'#ff8fb3')+CUP(890,388,'#fff');
+ s+=bubble(220,300,'Tea with 2 teaspoons of sugar!',300);
+ s+=plant(1160,420,.9,'#ffd23f');
+ s+=levelTag('4','Quầy pha chế');out('L4',s)})();
+
+/* L5 · Thu ngân — quầy tính tiền + tủ bánh */
+(()=>{let s=room('#fff1c9','#ffe39a','#e8743b','#e8a96a');
+ s+=sign(600,24,320,KIT,'#e8743b');
+ s+=showcase(80,150,330)+T(245,140,'CAKES & ICE CREAM',20,K);
+ s+=R(800,80,320,190,'#fff',12)+T(960,116,'BILL',26,'#e8453c')+['2 burgers . . . $14','1 juice . . . . . $3','1 cake . . . . . $4'].map((t,i)=>T(830,150+i*30,t,20,K,'start',700)).join('')+P('M830 236 H1090',undefined,2.5)+T(1090,262,'TOTAL: $21',22,'#e8453c','end');
+ s+=R(420,330,400,90,'#8a5a32',8)+R(440,420,360,170,'#e8743b',8)+register(560,262);
+ s+=IMG(ppl(MEc,'bust'),450,214,130);
+ s+=[0,1,2].map(i=>IMG(ppl(G[[5,6,1][i]],'full'),860+i*105,330+i*20,104,180)).join('');
+ s+=bubble(880,290,'How much is it?',190);
+ s+=table(200,560,{guests:[G[2],G[7]],food:['cake','icecream'],cloth:'#ff8a2b',chair:'#ffd23f'});
+ s+=lamp(330,20,'#ffd23f');
+ s+=levelTag('5','Thu ngân');out('L5',s)})();
+
+/* L6 · Em là khách — nhà hàng sân vườn buổi tối */
+(()=>{let s=`<rect x="0" y="0" width="1200" height="700" fill="#2d3a6b"/>`+C(1080,90,40,'#fff3b0',4)+[[150,70],[300,120],[520,60],[700,110],[880,50],[980,150]].map(([x,y])=>`<path d="M${x} ${y-8} l2.5 6 6 .5 -4.5 4 1.5 6 -5.5 -3 -5.5 3 1.5 -6 -4.5 -4 6 -.5z" fill="#ffd23f"/>`).join('');
+ for(let i=0;i<8;i++)s+=C(80+i*160,300,70,i%2?'#2f8f5a':'#3fa66a',4);
+ s+=R(-5,300,1210,420,'#4a8f4a',0)+R(-5,400,1210,300,'#e6c99a',0);for(let i=0;i<20;i++)for(let j=0;j<6;j++)s+=R(i*64+(j%2)*32-10,410+j*48,58,42,'#d9b984',8,2.5);
+ for(let x=0;x<1200;x+=40)s+=P(`M${x+6} 400 V330 l14 -14 l14 14 V400Z`,'#fff',3.5);s+=R(-5,346,1210,14,'#fff',3,3.5);
+ s+=P('M0 40 Q300 140 600 40 Q900 140 1200 40',undefined,3)+[60,140,220,300,380,460,540,660,740,820,900,980,1060,1140].map((x,i)=>{const y=40+100*(1-Math.pow(((x%600)-300)/300,2))*.75;return C(x,y+12,10,['#ffd23f','#ff8fb3','#5bc0eb','#3fb68b'][i%4],3)}).join('');
+ s+=R(760,150,380,230,'#e8743b',20)+sign(950,120,400,KIT,'#e8453c')+R(800,200,300,120,'#fff3c4',8)+IMG(ppl(chef2,'bust'),870,186,140)+R(780,300,340,24,'#fff',6);
+ const umb=(x,y,c)=>P(`M${x} ${y-260} V${y}`,undefined,6)+P(`M${x-130} ${y-200} Q${x} ${y-300} ${x+130} ${y-200}Z`,c)+[0,1,2,3].map(i=>P(`M${x-130+i*65} ${y-200} q32 22 65 0`,i%2?'#fff':c,3.5)).join('');
+ s+=umb(330,560,'#e8453c')+table(330,560,{guests:[MEc,G[3]],food:[],cloth:'#ffd23f',chair:'#fff'});
+ s+=R(240,540,90,60,'#fff',6,3)+T(285,576,'MENU',16);
+ s+=W2(Object.assign({},waiter2,{face:'happy'}),520,380,120,'juice');
+ s+=bubble(660,420,'What would you like?',210)+bubble(60,330,'🎤 Can I have…',180);
+ s+=bush(60,700,1.1)+bush(1140,700,1.1);
+ s+=levelTag('6','🎤 Em là khách');out('L6',s)})();
+document.body.dataset.ok=1;
+</script></body></html>
