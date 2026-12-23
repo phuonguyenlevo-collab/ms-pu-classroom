@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Siêu thị mới</title>
+<style>body{margin:0;background:#fff6dc;font-family:'Be Vietnam Pro',sans-serif}.sc{width:1200px;margin:18px auto;border:5px solid #1f1a17;border-radius:24px;overflow:hidden;box-shadow:7px 7px 0 #1f1a17;background:#fff}svg{display:block}</style></head><body>
+<div class="sc" id="C0"></div><div class="sc" id="L1"></div><div class="sc" id="L2"></div><div class="sc" id="L3"></div><div class="sc" id="L4"></div><div class="sc" id="L5"></div><div class="sc" id="L6"></div>
+<script src="../../bai/starters-world/avatar.js"></script><script src="resto-art.js"></script><script src="market-art.js"></script>
+<script>
+const NAME='MAI',MART=NAME+"'S MART";
+const BSm={small:[.92,.82],tall:[1,1.2],big:[1.28,1.06],adult:[1.05,1.14]};
+const person=(o,x,fy,k=.82)=>{const b=BSm[o.build]||[1,1];const w=160*Math.max(1,b[0])*k,h=(o.build?136+140*b[1]:276)*k;return IMG(GZ.url(o,'full'),x-w/2,fy-h,w,h)};
+const STAFF={hair:'pig',hairC:'#1f1a17',top:'apron',topC:'#fff',top2:'#3fb68b',bottom:'pants',pantsC:'#1f1a17',shoe:'#1f1a17',face:'happy',acc:['clip']};
+const badge=(x,y)=>R(x-26,y,52,20,'#ffd23f',5,2.6)+T(x,y+15,NAME,12,K);
+const staff=(x,fy,k=.82,face)=>person(Object.assign({},STAFF,face?{face}:{}),x,fy,k)+badge(x+10*k/.82,fy-150*k/.82);
+const CU={
+ kid:{build:'small',hair:'spiky',hairC:'#4a3326',top:'tee',topC:'#5bc0eb',bottom:'shorts',pantsC:'#ff8a2b',shoe:'#fff',face:'grin'},
+ tall:{build:'tall',hair:'messy',hairC:'#1f1a17',top:'jacket',topC:'#3567c9',top2:'#fff',bottom:'jeans',pantsC:'#3d5a98',shoe:'#1f1a17',face:'ok',acc:['glasses']},
+ big:{build:'big',hair:'curly',hairC:'#8a5a32',top:'tee',topC:'#ff8fb3',bottom:'pants',pantsC:'#7a9a5a',shoe:'#fff',face:'happy',acc:['earring']},
+ mom:{build:'adult',hair:'long',hairC:'#4a3326',top:'cardigan',topC:'#ffd23f',top2:'#fff',bottom:'skirt',pantsC:'#b48cf2',shoe:'#e8453c',face:'happy',acc:['bag']},
+ grandpa:{build:'adult',hair:'side',hairC:'#d9dde3',top:'sweater',topC:'#8a5a32',top2:'#fff',bottom:'pants',pantsC:'#1f1a17',shoe:'#8a5a32',face:'ok',acc:['glasses'],skin:'#f8d1b0'},
+ teen:{hair:'bob',hairC:'#1f1a17',hat:'beanie',hatC:'#ff5d4d',top:'hoodie',topC:'#3fb68b',bottom:'jeans',pantsC:'#3d5a98',shoe:'#fff',face:'wink'}};
+const out=(id,s)=>document.getElementById(id).insertAdjacentHTML('beforeend',`<svg viewBox="0 0 1200 700" width="1200" height="700">${s}</svg>`);
+const martRoom=(wall='#e8f6ff',stripe='#d6ecfb',wood='#5bc0eb',floor='#f3e7d3')=>room(wall,stripe,wood,floor);
+const label=(x,y,t,c='#fff')=>R(x-t.length*5.5-14,y,t.length*11+28,30,c,10,3)+T(x,y+21,t,15,K,'middle',800);
+
+/* ===== DEMO NHÂN VẬT ===== */
+(()=>{let s=martRoom('#fff1c9','#ffe39a','#3fb68b','#f3e7d3');
+ s+=sign(600,24,300,MART,'#3fb68b');
+ s+=shelf(60,170,300,['apple','orange','banana','tomato','carrot','grapes'].map((f,i)=>IT[f](84+i*50,150,.9)).join(''))+shelf(840,170,300,['milk','juice','bread','eggs'].map((f,i)=>IT[f](870+i*72,150,.9)).join(''));
+ const L=[['staff','Em · nhân viên',null],['kid','Khách nhí (nhỏ)','kid'],['big','Khách to','big'],['tall','Khách cao','tall'],['mom','Mẹ','mom'],['grandpa','Ông','grandpa'],['teen','Bạn teen','teen']];
+ L.forEach(([k,n,c],i)=>{const x=95+i*168,fy=600;s+=(k==='staff'?staff(x,fy,.95):person(CU[c],x,fy,.95))+label(x,612,n,k==='staff'?'#ffd23f':'#fff')});
+ s+=bubble(250,230,'Hello! Can I help you?',220)+bubble(620,250,"It doesn't fit me!",200)+bubble(930,250,'How much is it?',180);
+ s+=R(20,640,0,0,'#fff');
+ out('C0',s)})();
+
+/* ===== L1 · Fruit & Veg: em tự lấy đồ cho khách ===== */
+(()=>{let s=martRoom('#fff1c9','#ffe39a','#e8743b','#f3e7d3');
+ s+=sign(600,24,300,MART,'#e8743b')+T(600,128,'FRUIT & VEG',22,'#e8743b');
+ s+=crate(140,170,'apple')+crate(290,170,'banana',4)+crate(440,170,'orange')+crate(760,170,'tomato')+crate(910,170,'carrot')+crate(1060,170,'grapes',4);
+ s+=crate(140,270,'orange')+crate(290,270,'apple')+crate(910,270,'tomato')+crate(1060,270,'banana',4);
+ [['apples',140],['bananas',290],['oranges',440],['tomatoes',760],['carrots',910],['grapes',1060]].forEach(([t,x])=>s+=label(x,108,t));
+ s+=R(300,420,600,40,'#8a5a32',8)+R(320,460,560,150,'#e8743b',8);
+ s+=staff(600,440,.8)+R(330,380,80,40,'#d9dde3',6,3.5)+T(370,408,'0.5 kg',14)+P('M440 420 L430 380 H500 L490 420Z','#e7c59a',3.5)+IT.apple(452,372,.7)+IT.apple(476,370,.7)+IT.banana(466,356,.6);
+ s+=person(CU.mom,1000,640,.82)+bubble(700,330,'Can I have three apples and two bananas, please?',480);
+ s+=levelTag('1','Quầy rau quả');out('L1',s)})();
+
+/* ===== L2 · Shopping cart + Cashier ===== */
+(()=>{let s=martRoom('#e8f6ff','#d6ecfb','#3567c9','#f3e7d3');
+ s+=sign(600,24,300,MART,'#3567c9');
+ // kệ hàng phía sau
+ s+=shelf(380,150,440,['milk','juice','milk','bread','eggs','juice','milk'].map((f,i)=>IT[f](410+i*62,130,.8)).join(''))+shelf(380,260,440,['apple','orange','bread','banana','grapes','tomato','carrot'].map((f,i)=>IT[f](410+i*62,240,.8)).join(''))+label(600,80,'aisle 1');
+ // chỗ để xe đẩy
+ s+=R(30,300,300,10,'#9aa3ad',3,3)+cart(110,450,.9)+cart(150,450,.9)+cart(190,450,.9)+basket(270,440,1)+basket(270,410,1)+label(160,250,'shopping carts')+label(270,350,'baskets');
+ s+=staff(330,620,.8)+cart(440,620,.9)+bubble(220,470,"Here's a shopping cart!",230);
+ s+=person(CU.grandpa,560,640,.82);
+ // quầy thu ngân
+ s+=conveyor(840,400,330)+register(1050,330)+IT.milk(880,388,.8)+IT.bread(930,392,.8)+IT.apple(980,392,.8)+person(CU.big,780,650,.74)+cart(720,650,.7,IT.juice(0,-30,.8));
+ s+=bubble(880,250,'That’s $12, please.',200);
+ s+=levelTag('2','Xe đẩy + thu ngân');out('L2',s)})();
+
+/* ===== L3 · Clothes: chọn đồ + màu ===== */
+(()=>{let s=martRoom('#fbe3ef','#f8cfe1','#ff5d8f','#f3e7d3');
+ s+=sign(600,24,300,MART,'#ff5d8f')+T(600,128,'CLOTHES',22,'#ff5d8f');
+ s+=rack(60,330,330,[0,1,2,3,4].map(i=>hanger(100+i*60,175)+IT.tshirt(100+i*60,210,['#e8453c','#3567c9','#ffd23f','#3fb68b','#fff'][i],.95)).join(''))+label(225,340,'T-shirts');
+ s+=rack(440,330,330,[0,1,2,3,4].map(i=>hanger(480+i*60,175)+(i%2?IT.dress(480+i*60,214,['#b48cf2','#ff8fb3','#5bc0eb'][i%3],.9):IT.skirt(480+i*60,208,['#ff8fb3','#ffd23f','#e8453c'][i%3],.9))).join(''))+label(605,340,'skirts & dresses');
+ s+=shelf(830,190,320,[0,1,2].map(i=>IT.shoes(870+i*100,176,['#e8453c','#1f1a17','#5bc0eb'][i],.9)).join(''))+label(990,200,'a pair of shoes');
+ s+=shelf(830,290,320,[0,1,2].map(i=>IT.socks(870+i*100,262,['#ff8a2b','#fff','#3fb68b'][i],.9)).join(''))+label(990,300,'a pair of socks');
+ s+=staff(560,640,.8)+IT.tshirt(640,500,'#e8453c',1.1);
+ s+=person(CU.teen,880,650,.82)+bubble(700,400,"I'd like a red T-shirt, please.",270);
+ s+=[...'#e8453c,#ff8a2b,#ffd23f,#3fb68b,#3567c9,#b48cf2,#ff8fb3,#fff,#1f1a17'.split(',')].map((c,i)=>C(60+i*44,620,17,c,3)).join('')+T(236,592,'colours',16,K,'middle',800);
+ s+=levelTag('3','Chọn đồ + màu');out('L3',s)})();
+
+/* ===== L4 · Fitting room: size ===== */
+(()=>{let s=martRoom('#efe6ff','#e2d4ff','#b48cf2','#f3e7d3');
+ s+=sign(600,24,300,MART,'#b48cf2')+T(600,128,'FITTING ROOM',22,'#7a4fc9');
+ s+=fitroom(140,420,'#ff8fb3')+fitroom(330,420,'#5bc0eb');
+ s+=R(460,140,280,150,'#fff',12)+T(600,172,'SIZES',22,'#e8453c')+['S','M','L','XL'].map((t,i)=>sizeTag(510+i*60,220,t,'#ffd23f',i===2)).join('')+T(600,272,'small · medium · large',15,K,'middle',700);
+ s+=person(Object.assign({},CU.big,{face:'sad'}),540,640,.8)+IT.tshirt(610,520,'#ffd23f',.7)+bubble(220,300,"It doesn't fit me. I need a bigger one!",360);
+ s+=staff(760,640,.8)+IT.tshirt(830,500,'#ffd23f',1.15)+sizeTag(830,470,'L','#3fb68b',1);
+ s+=person(Object.assign({},CU.tall,{face:'sad'}),1040,650,.8)+bubble(860,300,'These trousers are too short!',280);
+ s+=levelTag('4','Thử đồ · chọn size');out('L4',s)})();
+
+/* ===== L5 · Stylist: phối đồ ===== */
+(()=>{let s=martRoom('#e6fbf3','#d0f2e4','#3fb68b','#f3e7d3');
+ s+=sign(600,24,300,MART,'#3fb68b')+T(600,128,'STYLE CORNER',22,'#2f8f5a');
+ s+=mannequin(140,560,IT.tshirt(140,388,'#5bc0eb',1.4),IT.shorts(140,452,'#ffd23f',1.4),IT.sunhat(140,338,'#f6c453',1.1))+label(140,580,'beach');
+ s+=mannequin(320,560,IT.jacket(320,390,'#e8453c',1.35),IT.trousers(320,470,'#1f1a17',1.2),IT.cap(320,330,'#3567c9',1))+label(320,580,'winter');
+ s+=mannequin(500,560,IT.dress(500,420,'#ff8fb3',1.6),'',`<g>${P('M486 330 l14 -8 14 8 -14 8z','#ffd23f',3)}</g>`)+label(500,580,'party');
+ s+=mirror(1100,600);
+ s+=person(CU.mom,880,650,.8)+bubble(600,250,"I'm going to the beach. What should I wear?",420);
+ s+=staff(680,650,.8)+R(600,410,0,0,'#fff');
+ s+=R(560,440,0,0,'#fff')+[IT.sunhat(760,440,'#f6c453',.8),IT.tshirt(760,500,'#5bc0eb',.8),IT.shorts(760,556,'#ffd23f',.8)].join('');
+ s+=levelTag('5','Phối đồ cho khách');out('L5',s)})();
+
+/* ===== L6 · 🎤 Em là khách ===== */
+(()=>{let s=martRoom('#fff1c9','#ffe39a','#ff8a2b','#f3e7d3');
+ s+=sign(600,24,320,"TOM'S MALL",'#ff8a2b');
+ s+=rack(60,320,300,[0,1,2,3].map(i=>hanger(100+i*70,165)+IT.shirt(100+i*70,200,['#5bc0eb','#fff','#ff8fb3','#3fb68b'][i],.95)).join(''))+shelf(840,170,300,['apple','banana','milk','bread','juice'].map((f,i)=>IT[f](870+i*58,150,.9)).join(''))+shelf(840,270,300,[IT.shoes(890,256,'#e8453c',.8),IT.socks(990,240,'#ffd23f',.8),IT.cap(1090,250,'#3567c9',.8)].join(''));
+ s+=person(Object.assign({},CU.teen,{face:'happy'}),280,640,.82)+label(280,400,'Em (khách)','#ffd23f');
+ s+=person(Object.assign({},STAFF,{top:'polo',topC:'#ff8a2b',hair:'boy',hairC:'#4a3326',acc:[]}),620,640,.82);
+ s+=bubble(480,300,'Can I help you? What size are you?',320)+bubble(60,310,'🎤 Medium, please!',190);
+ s+=conveyor(820,430,300)+register(1000,360)+bubble(820,300,'🎤 How much is it?',190);
+ s+=levelTag('6','🎤 Em là khách');out('L6',s)})();
+document.body.dataset.ok=1;
+</script></body></html>

@@ -116,15 +116,17 @@ function skirt(o){const p=o.pantsC||'#ff8fb3';if(o.bottom==='skirt')return`<path
 GZ.DEF={skin:'#ffe2cc',hair:'boy',hairC:'#2b211c',face:'ok',top:'tee',topC:'#ffd23f',top2:'#fff',bottom:'pants',pantsC:'#3d5a98',shoe:'#ffffff',hat:'',hatC:'#ff5d4d',acc:[]};
 GZ.svg=function(o,view){o=Object.assign({},GZ.DEF,o||{});const A=new Set(o.acc||[]);if(A.has('earring'))o.earring='#ffd23f';const id=++uid;const full=view==='full'||view==='torso'||view==='legs';
   let s='';
-  if(full){s+=legs(o);if(A.has('backpack'))s+=`<path d="M56 160 H144 V214 H56Z" fill="${o.bagC||'#3fb68b'}" ${st}/>`;s+=arms(o)}
+  const BS={small:[.92,.82],tall:[1,1.2],big:[1.28,1.06],adult:[1.05,1.14]}[o.build]||[1,1];const tf=`transform="translate(100 142) scale(${BS[0]} ${BS[1]}) translate(-100 -142)"`;
+  if(full){s+=`<g ${tf}>`+legs(o);if(A.has('backpack'))s+=`<path d="M56 160 H144 V214 H56Z" fill="${o.bagC||'#3fb68b'}" ${st}/>`;s+=arms(o)+'</g>'}
   s+=hairBack(o);
   s+=`<path d="M90 126 V146 H110 V126Z" fill="${o.skin}" ${st}/>`;
-  s+=top(o,id,full);
+  s+=`<g ${full?tf:''}>`+top(o,id,full);
   if(['tee','heart','stripe','check','apron','sweater'].includes(o.top))s+=`<path d="M90 140 Q100 150 110 140" fill="${o.skin}" stroke="none"/>`;
   if(full)s+=skirt(o);
   if(A.has('necklace'))s+=`<path d="M86 144 Q100 166 114 144" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="100" cy="162" r="3.6" fill="#ffd23f" ${S(1.8)}/>`;
   if(A.has('bag'))s+=`<path d="M62 148 L138 206" stroke="${K}" stroke-width="10" stroke-linecap="round"/><path d="M62 148 L138 206" stroke="${o.bagC||'#8a5a32'}" stroke-width="5.5" stroke-linecap="round"/>`+(full?`<rect x="128" y="200" width="24" height="20" rx="5" fill="${o.bagC||'#8a5a32'}" ${st}/>`:'');
   if(A.has('backpack'))s+=`<path d="M70 146 V200 M130 146 V200" stroke="${K}" stroke-width="10" stroke-linecap="round"/><path d="M70 146 V200 M130 146 V200" stroke="${o.bagC||'#3fb68b'}" stroke-width="5.5" stroke-linecap="round"/>`;
+  s+='</g>';
   s+=`<ellipse cx="56" cy="102" rx="9" ry="11" fill="${o.skin}" ${st}/><ellipse cx="144" cy="102" rx="9" ry="11" fill="${o.skin}" ${st}/>`;
   if(o.earring)s+=`<circle cx="56" cy="118" r="5" fill="none" stroke="${o.earring}" stroke-width="3"/><circle cx="144" cy="118" r="5" fill="none" stroke="${o.earring}" stroke-width="3"/>`;
   s+=`<path d="M100 48 C126 48 146 66 146 96 C146 124 126 136 100 136 C74 136 54 124 54 96 C54 66 74 48 100 48Z" fill="${o.skin}" ${st}/>`;
@@ -134,7 +136,7 @@ GZ.svg=function(o,view){o=Object.assign({},GZ.DEF,o||{});const A=new Set(o.acc||
   if(A.has('glasses'))s+=`<circle cx="83" cy="98" r="12" fill="rgba(255,255,255,.25)" ${S(3)}/><circle cx="117" cy="98" r="12" fill="rgba(255,255,255,.25)" ${S(3)}/><path d="M95 98 H105 M71 96 L58 92 M129 96 L142 92" fill="none" ${S(3)}/>`;
   if(A.has('sunglasses'))s+=`<path d="M68 90 H96 Q96 108 84 108 Q70 108 68 90Z M104 90 H132 Q130 108 116 108 Q104 108 104 90Z" fill="#1f1a17" ${S(3)}/><path d="M74 94 l6 0 M110 94 l6 0" stroke="#7fd1ff" stroke-width="2.4" stroke-linecap="round"/><path d="M96 92 H104 M68 92 L58 90 M132 92 L142 90" ${S(3)}/>`;
   s+=hat(o);
-  const vb=view==='torso'?'22 56 156 170':view==='legs'?'34 150 132 132':full?'20 6 160 276':view==='head'?'34 14 132 132':'18 8 164 164';
+  const vb=view==='torso'?'22 56 156 170':view==='legs'?'34 150 132 132':full?(BS[0]!==1||BS[1]!==1?`${100-80*Math.max(1,BS[0])} 6 ${160*Math.max(1,BS[0])} ${136+140*BS[1]}`:'20 6 160 276'):view==='head'?'34 14 132 132':'18 8 164 164';
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${s}</svg>`};
 GZ.url=(o,v)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(GZ.svg(o,v));
 
