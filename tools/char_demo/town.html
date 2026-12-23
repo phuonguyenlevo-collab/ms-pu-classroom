@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>My Town</title>
+<style>body{margin:0;background:#fff6dc;font-family:'Be Vietnam Pro',sans-serif}.sc{width:1600px;margin:18px auto;border:5px solid #1f1a17;border-radius:26px;overflow:hidden;box-shadow:8px 8px 0 #1f1a17;background:#fff}svg{display:block}</style></head><body>
+<div class="sc" id="D"></div><div class="sc" id="N"></div>
+<script src="../../bai/starters-world/avatar.js"></script><script src="resto-art.js"></script><script src="map-art.js"></script>
+<script>
+const NAME='MAI';
+const EN=['RESTAURANT','SUPERMARKET','ADVENTURE CAMP','PICTURE GALLERY','FROG POND','PRINCESS CASTLE','RUN & JUMP','DETECTIVE HOUSE','HAPPY FARM','LITTLE DOCTOR','FISHING PIER','CITY TOUR','FASHION SHOP','DICE RACE'];
+const HT={shop:150,tent:135,museum:155,castle:190,arch:150,house:155,barn:150,clinic:130,busstop:110,tower:160,pond:70,dock:70};
+const board=(x,y,n,t,c,night)=>{const w=t.length*11.5+66;const px=x;x=Math.max(w/2+12,Math.min(1588-w/2,x));return`<g>${P(`M${px} ${y+44} v14`,undefined,4)}${R(x-w/2,y,w,46,night?'#fff8d6':'#fff',23,4)}${C(x-w/2+23,y+23,17,c,3)}${T(x-w/2+23,y+30,n,17,'#fff')}${T(x+16,y+30,t,17,K,'middle',900)}</g>`};
+const car=(x,y,c,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-1:1} 1)">${P('M-60 0 V-26 Q-58 -34 -46 -36 L-30 -58 H24 L44 -36 Q58 -34 60 -24 V0Z',c)}${P('M-24 -52 H-2 V-38 H-36Z M4 -52 H20 L34 -38 H4Z','#bfe9ff',3)}${C(-34,0,13,K,3)}${C(-34,0,5,'#d9dde3',2)}${C(34,0,13,K,3)}${C(34,0,5,'#d9dde3',2)}${C(54,-22,5,'#ffd23f',2.4)}</g>`;
+const bus=(x,y,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-1:1} 1)">${R(-110,-90,220,90,'#ffd23f',16)}${[0,1,2,3].map(i=>R(-96+i*48,-76,38,30,'#bfe9ff',5,3)).join('')}${R(-110,-34,220,10,'#e8453c',0,3)}${C(-66,0,16,K,3)}${C(-66,0,6,'#d9dde3',2)}${C(66,0,16,K,3)}${C(66,0,6,'#d9dde3',2)}${T(0,-42,'SCHOOL',0)}</g>`;
+const streetlamp=(x,y,night)=>R(x-4,y-150,8,150,'#3d5a6b',3,3)+P(`M${x} ${y-150} q0 -16 18 -16`,undefined,4)+E(x+20,y-160,14,9,night?'#fff2a0':'#ffd23f',3)+(night?`<circle cx="${x+20}" cy="${y-150}" r="40" fill="#ffd23f" opacity=".22"/>`:'');
+const bench=(x,y)=>R(x-34,y-26,68,10,'#c9743b',3,3)+R(x-34,y-40,68,8,'#c9743b',3,3)+R(x-28,y-16,6,16,K,1,2)+R(x+22,y-16,6,16,K,1,2);
+const bunting=(x1,x2,y,sag)=>{let s=P(`M${x1} ${y} Q${(x1+x2)/2} ${y+sag} ${x2} ${y}`,undefined,2.5);const n=Math.floor((x2-x1)/42);for(let i=1;i<n;i++){const t=i/n,x=x1+(x2-x1)*t,yy=y+2*sag*t*(1-t);s+=P(`M${x-12} ${yy} L${x+12} ${yy} L${x} ${yy+24}Z`,['#e8453c','#ffd23f','#3fb68b','#5bc0eb','#ff8fb3','#b48cf2'][i%6],2.5)}return s};
+const walker=(o,x,y,h)=>IMG(GZ.url(o,'full'),x-h*.29,y-h,h*.58,h);
+const PEO=[{hair:'boy',hairC:'#4a3326',hat:'cap',hatC:'#3567c9',top:'hoodie',topC:'#3fb68b',pantsC:'#1f1a17',face:'grin'},{hair:'bun',hairC:'#1f1a17',top:'cardigan',topC:'#ff8fb3',bottom:'skirt',pantsC:'#b48cf2',face:'happy',acc:['bag']},
+ {hair:'curly',hairC:'#8a5a32',top:'overall',topC:'#fff',top2:'#3567c9',bottom:'shorts',pantsC:'#3567c9',face:'wink'},{hair:'spiky',hairC:'#f2c14e',top:'track',topC:'#e8453c',pantsC:'#1f1a17',face:'cool',acc:['sunglasses']},{hair:'long',hairC:'#4a3326',hat:'beret',hatC:'#ffd23f',top:'sweater',topC:'#5bc0eb',bottom:'dress',pantsC:'#ff8fb3',face:'happy'}];
+const ME0={hair:'pig',hairC:'#1f1a17',top:'stripe',topC:'#fff',top2:'#e8453c',bottom:'skirt',pantsC:'#3567c9',shoe:'#ff8fb3',face:'laugh',acc:['clip']};
+
+function town(id,night){let s='';
+ const sky=night?['#26305e','#2d3a6b']:['#8fd8ff','#9fe0ff'];
+ s+=`<rect width="1600" height="1000" fill="${sky[0]}"/>`;for(let y=0;y<300;y+=40)s+=`<rect x="0" y="${y}" width="1600" height="20" fill="${sky[1]}"/>`;
+ if(night){s+=C(1300,90,44,'#fff3b0',4)+C(1318,80,40,sky[0],0);[[300,60],[520,120],[700,50],[900,110],[1100,60],[1250,150],[180,160],[620,200]].forEach(([x,y])=>s+=`<path d="M${x} ${y-9} l2.6 6.4 6.4 .6 -4.8 4.2 1.6 6.4 -5.8 -3.4 -5.8 3.4 1.6 -6.4 -4.8 -4.2 6.4 -.6z" fill="#ffd23f"/>`)}
+ else s+=C(1300,90,46,'#ffd23f',4)+[0,1,2,3,4,5,6,7].map(i=>P(`M${1300+Math.cos(i*.785)*58} ${90+Math.sin(i*.785)*58} L${1300+Math.cos(i*.785)*76} ${90+Math.sin(i*.785)*76}`,undefined,4)).join('')+cloud(620,70,.8)+cloud(1000,110,.6)+cloud(250,190,.5);
+ // núi + phố xa
+ const hc=night?['#3c4f7a','#4a5f8c']:['#b6e8a0','#9fdc86'];
+ s+=P('M-10 330 Q150 200 320 300 Q480 190 650 300 Q820 210 1000 300 Q1180 200 1360 300 Q1500 230 1620 290 V340 H-10Z',hc[0],3.5);
+ [[60,90],[150,130],[240,70],[1180,110],[1270,150],[1360,90],[1440,120],[1530,80]].forEach(([x,h],i)=>{s+=R(x-36,330-h,72,h,night?'#55688f':['#ffd1df','#d6c4ff','#c4ecff','#ffe6a8'][i%4],6,3);for(let j=0;j<Math.floor(h/30);j++)s+=R(x-20,340-h+j*28,14,12,night?'#ffe27a':'#fff',2,2)+R(x+6,340-h+j*28,14,12,night?'#ffe27a':'#fff',2,2)});
+ // title marquee
+ s+=`<g>${R(30,22,470,110,'#e8453c',22,5)}${R(42,34,446,86,'none',16,3)}${[...Array(13)].map((_,i)=>C(54+i*35,28,5,'#ffd23f',2)+C(54+i*35,126,5,'#ffd23f',2)).join('')}${T(265,92,NAME+"'S TOWN",50,'#fff')}</g>`+R(150,132,230,34,'#fff',12,3.5)+T(265,156,'Pick a place to play!',18,K,'middle',800);
+ const row=(base,items,off)=>{let t='';
+  t+=R(-5,base,1610,36,night?'#9aa3ad':'#e3e6ea',0,4);for(let x=0;x<1600;x+=60)t+=P(`M${x} ${base} v36`,undefined,2);
+  t+=R(-5,base+36,1610,84,night?'#4b4f58':'#6b6f78',0,4);for(let x=20;x<1600;x+=90)t+=`<rect x="${x}" y="${base+74}" width="50" height="7" fill="#fff"/>`;
+  items.forEach(([gid,vn,en,c,k],i)=>{const x=115+i*228,sc=1.22,top=base-HT[k]*sc;
+    t+=bld(k,c,x,base,sc,gid)+board(x,base-262,off+i+1,EN[off+i],c,night);
+    if(i<items.length-1)t+=i%2?streetlamp(x+114,base+4,night):tree(x+114,base+4,.7,i%3?'#4cc27a':'#5fd08a');});
+  return t};
+ s+=row(450,GM.slice(0,7),0);
+ s+=bunting(540,1420,132,26);
+ s+=car(380,560,'#ff8fb3')+bus(1100,560,true);
+ s+=walker(PEO[0],330,476,78)+walker(PEO[1],800,476,78)+bench(1240,486)+walker(PEO[2],1240,476,72);
+ s+=row(860,GM.slice(7),7);
+ s+=car(620,970,'#5bc0eb',true)+car(1380,970,'#ffd23f');
+ s+=walker(PEO[3],560,886,80)+walker(PEO[4],1010,886,80);
+ s+=walker(ME0,90,520,120)+R(140,468,130,44,'#ffd23f',14,4)+T(205,498,'START',22,K);
+ s+=`<g>${R(1440,22,140,110,'#fff',18,4)}${ic('cup',1510,66,56)}${T(1510,118,'TROPHY',16,'#e8453c')}</g>`;
+ document.getElementById(id).insertAdjacentHTML('beforeend',`<svg viewBox="0 0 1600 1000" width="1600" height="1000">${s}</svg>`)}
+town('D',false);town('N',true);
+document.body.dataset.ok=1;
+</script></body></html>
