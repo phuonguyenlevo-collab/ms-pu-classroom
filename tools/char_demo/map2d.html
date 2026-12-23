@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Bản đồ tổng 2D</title>
+<style>body{margin:0;background:#fff6dc;font-family:'Be Vietnam Pro',sans-serif}.sc{width:1600px;margin:18px auto;border:5px solid #1f1a17;border-radius:26px;overflow:hidden;box-shadow:8px 8px 0 #1f1a17;background:#fff}svg{display:block}</style></head><body>
+<div class="sc" id="A"></div><div class="sc" id="B"></div><div class="sc" id="C"></div>
+<script src="../../bai/starters-world/avatar.js"></script><script src="resto-art.js"></script>
+<script>
+const IC={restaurant:'ErS1ZU2zAxdemEtmuzp4DU/img/1f354',market:'gxFtytZWy1SkVYPyMNF47S/img/1f6d2',adventure:'PW2XeyM2eDRzWN1AdM7ZMB/img/1f5fa',talk:'JXorr4H2KgUrYR7sbaPEHR/img/1f5bc',frog:'ErS1ZU2zAxdemEtmuzp4DU/img/1f438',princess:'PW2XeyM2eDRzWN1AdM7ZMB/img/1f478',run:'ErS1ZU2zAxdemEtmuzp4DU/img/1f3c3',detective:'starters-world/img/1f575',farm:'aqGT8xj8Ex6bg5ifDD996m/img/1f404',doctor:'starters-world/img/1fa7a',fish:'ErS1ZU2zAxdemEtmuzp4DU/img/1f3a3',bus:'JXorr4H2KgUrYR7sbaPEHR/img/1f68c',fashion:'ErS1ZU2zAxdemEtmuzp4DU/img/1f457',race:'JXorr4H2KgUrYR7sbaPEHR/img/1f3b2',cup:'ErS1ZU2zAxdemEtmuzp4DU/img/1f3c6'};
+const ic=(id,x,y,s)=>IMG('../../bai/'+IC[id]+'.svg',x-s/2,y-s/2,s);
+const GM=[['restaurant','Nhà hàng','RESTAURANT','#e8453c','shop'],['market','Siêu thị','SUPERMARKET','#3567c9','shop'],['adventure','Phiêu lưu','ADVENTURE','#3fb68b','tent'],['talk','Nói theo tranh','PICTURE TALK','#b48cf2','museum'],
+ ['frog','Ếch nhảy lá sen','FROG JUMP','#3fb68b','pond'],['princess','Giải cứu công chúa','RESCUE','#ff8fb3','castle'],['run','Chạy vượt ải','RUN & JUMP','#ff8a2b','arch'],['detective','Thám tử','DETECTIVE','#8a5a32','house'],
+ ['farm','Nông trại','HAPPY FARM','#e8453c','barn'],['doctor','Bác sĩ nhí','DOCTOR','#5bc0eb','clinic'],['fish','Câu cá','FISHING','#3567c9','dock'],['bus','Hướng dẫn viên','CITY TOUR','#ffd23f','busstop'],
+ ['fashion','Tiệm thời trang','FASHION','#ff5d8f','shop'],['race','Đua xúc xắc','DICE RACE','#ff8a2b','tower']];
+/* tòa nhà: gốc (x,y) = giữa chân tường; s = tỉ lệ */
+function bld(kind,c,x,y,s,id){let g='';const w=150,h=110;
+ const aw=(yy,ww)=>[...Array(6)].map((_,i)=>P(`M${-ww/2+i*ww/6} ${yy} h${ww/6} v18 a${ww/12} ${ww/12} 0 0 1 -${ww/6} 0z`,i%2?'#fff':c,3)).join('');
+ const door=(dx=0)=>R(dx-18,-58,36,58,'#8a5a32',8,3.5)+C(dx+10,-28,3,'#ffd23f',2);
+ const wins=(xx)=>R(xx-20,-84,40,34,'#9fe0ff',6,3.5)+P(`M${xx} -84 V-50`,undefined,2.5);
+ switch(kind){
+  case 'shop':g=R(-w/2,-h,w,h,'#fff4df',4)+P(`M${-w/2-10} ${-h} L${-w/2+6} ${-h-34} H${w/2-6} L${w/2+10} ${-h}Z`,c)+aw(-h,w+4)+door(-28)+R(14,-80,48,44,'#9fe0ff',6,3.5)+ic(id,38,-58,34);break;
+  case 'tent':g=P(`M${-w/2} 0 L0 ${-h-20} L${w/2} 0Z`,c)+P(`M-26 0 L0 -60 L26 0Z`,'#1f1a17',3)+P(`M0 ${-h-20} V${-h-50} l26 10 -26 10`,'#ffd23f',3)+P(`M${-w/2} 0 L0 ${-h-20} M${w/2} 0 L0 ${-h-20}`,undefined,3)+P(`M-50 -20 L0 ${-h-20} L50 -20`,undefined,2,);break;
+  case 'museum':g=P(`M${-w/2-8} ${-h} L0 ${-h-40} L${w/2+8} ${-h}Z`,c)+R(-w/2,-h,w,h,'#fff4df',4)+[-54,-18,18,54].map(xx=>R(xx-8,-h+10,16,h-16,'#fff',3,3)).join('')+R(-w/2-8,-10,w+16,12,'#d9dde3',3,3)+R(-28,-h+16,56,40,c,4,3)+ic(id,0,-h+36,30);break;
+  case 'castle':g=R(-55,-h,110,h,c,4)+[-55,-15,25].map(xx=>R(xx,-h-16,30,18,c,2,3)).join('')+R(-w/2-10,-h-30,40,h+30,c,4)+R(w/2-30,-h-30,40,h+30,c,4)+P(`M${-w/2-16} ${-h-30} L${-w/2+10} ${-h-70} L${-w/2+36} ${-h-30}Z`,'#b48cf2')+P(`M${w/2-36} ${-h-30} L${w/2-10} ${-h-70} L${w/2+16} ${-h-30}Z`,'#b48cf2')+P(`M-22 0 V-40 A22 22 0 0 1 22 -40 V0Z`,'#8a5a32',3.5)+P(`M${-w/2+10} ${-h-70} v-24 l18 7 -18 7`,'#ffd23f',3);break;
+  case 'arch':g=P(`M${-w/2} 0 V${-h} H${w/2} V0 H${w/2-30} V${-h+40} A${w/2-30} 40 0 0 0 ${-w/2+30} ${-h+40} V0Z`,c)+R(-w/2-6,-h-26,w+12,30,'#fff',6)+T(0,-h-4,'GO!',22,'#e8453c')+[...Array(5)].map((_,i)=>P(`M${-60+i*30} ${-h-26} v-30 l14 6 -14 6`,['#e8453c','#ffd23f','#3fb68b','#5bc0eb','#ff8fb3'][i],2.5)).join('');break;
+  case 'house':g=R(-w/2+10,-h+10,w-20,h-10,'#ffe2a8',4)+P(`M${-w/2-6} ${-h+14} L0 ${-h-40} L${w/2+6} ${-h+14}Z`,c)+door(-26)+wins(32)+C(44,-h-10,16,'#d4f1ff',4)+P(`M56 ${-h+2} l14 14`,undefined,6);break;
+  case 'barn':g=P(`M${-w/2} 0 V${-h+20} L${-w/2+20} ${-h-10} L0 ${-h-34} L${w/2-20} ${-h-10} L${w/2} ${-h+20} V0Z`,c)+P(`M${-w/2-6} ${-h+22} L${-w/2+18} ${-h-14} L0 ${-h-40} L${w/2-18} ${-h-14} L${w/2+6} ${-h+22}`,'none',8)+R(-30,-70,60,70,'#fff',3,3.5)+P('M-30 -70 L30 0 M30 -70 L-30 0',undefined,3)+R(-16,-h+6,32,26,'#fff',3,3);break;
+  case 'clinic':g=R(-w/2,-h,w,h,'#fff',4)+R(-w/2-6,-h-14,w+12,18,c,4)+R(-14,-h+12,28,40,'#e8453c',3,3)+R(-26,-h+24,52,16,'#e8453c',3,3)+door(0)+wins(-48)+wins(48);break;
+  case 'busstop':g=R(-w/2,-h+30,12,h-30,'#9aa3ad',3,3)+R(w/2-12,-h+30,12,h-30,'#9aa3ad',3,3)+R(-w/2-10,-h+18,w+20,20,c,6)+R(-50,-46,100,12,'#8a5a32',4,3)+C(w/2+20,-h+10,18,'#fff',3.5)+T(w/2+20,-h+17,'B',20,'#3567c9');break;
+  case 'tower':g=R(-40,-h-20,80,h+20,c,6)+[[-24,-h+2],[8,-h+30],[-20,-50]].map(([a,b])=>R(a,b,26,26,'#fff',5,3)+C(a+13,b+13,3.5,K,0)).join('')+P(`M-50 ${-h-20} H50 L40 ${-h-44} H-40Z`,'#fff')+door(0);break;
+  case 'pond':g=E(0,-24,w/2+10,40,'#5bc0eb')+E(-30,-30,20,9,'#3fb68b',3)+E(26,-18,18,8,'#3fb68b',3)+E(40,-38,14,6,'#3fb68b',3);break;
+  case 'dock':g=E(0,-24,w/2+10,40,'#5bc0eb')+R(-70,-44,80,16,'#c9743b',3,3)+R(-60,-28,8,26,'#8a5a32',2,3)+R(-10,-28,8,26,'#8a5a32',2,3)+P('M20 -40 q30 -10 40 10',undefined,2)+C(60,-28,5,'#e8453c',2.5);break;}
+ if(kind==='pond'||kind==='dock')g+=ic(id,0,-30,46);else if(!['shop','museum'].includes(kind))g+=`<g>${C(w/2-4,-h-4,22,'#fff',3.5)}${ic(id,w/2-4,-h-4,30)}</g>`;
+ return`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="4" rx="${w/2+14}" ry="10" fill="rgba(0,0,0,.12)"/>${g}</g>`}
+/* nhãn tên trạm */
+const tag=(x,y,n,vn,en,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${R(-112,0,224,52,'#fff',14,3.5)}${C(-88,26,18,c,3)}${T(-88,33,n,18,'#fff')}${T(12,24,vn,17,K,'middle',900)}${T(12,43,en,12,c,'middle',800)}</g>`;
+const tree=(x,y,s=1,c='#4cc27a')=>`<g transform="translate(${x} ${y}) scale(${s})">${R(-8,-30,16,32,'#8a5a32',3,3)}${C(0,-52,30,c,3.5)}${C(-18,-38,18,c,3.5)}${C(18,-38,18,c,3.5)}</g>`;
+const pine=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${R(-6,-16,12,18,'#8a5a32',3,3)}${P('M-28 -14 L0 -70 L28 -14Z','#2f9e6a',3.5)}${P('M-22 -40 L0 -86 L22 -40Z','#3fb68b',3.5)}</g>`;
+const flowers=(x,y,c='#ff8fb3')=>[0,1,2,3,4].map(i=>E(x+Math.cos(i*1.26)*8,y+Math.sin(i*1.26)*8,6,6,c,2.2)).join('')+C(x,y,4,'#ffd23f',2);
+const cloud=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${E(0,0,60,22,'#fff',3.5)}${E(-30,-12,30,20,'#fff',3.5)}${E(20,-18,34,24,'#fff',3.5)}${E(0,2,58,18,'#fff',0)}</g>`;
+const me=(x,y,h)=>IMG(GZ.url({hair:'pig',hairC:'#1f1a17',top:'stripe',topC:'#fff',top2:'#e8453c',bottom:'skirt',pantsC:'#3567c9',shoe:'#ff8fb3',face:'happy',acc:['clip']},'full'),x-h*.29,y-h,h*.58,h);
+const title=(t,sub)=>R(30,24,420,92,'#fff',20,4.5)+T(240,70,t,40,'#e8453c')+T(240,100,sub,17,K,'middle',800);
+const out=(id,s)=>document.getElementById(id).insertAdjacentHTML('beforeend',`<svg viewBox="0 0 1600 900" width="1600" height="900">${s}</svg>`);
+
+/* ===== A · THỊ TRẤN ĐƯỜNG CONG ===== */
+(()=>{let s=`<rect width="1600" height="900" fill="#9be07a"/>`;
+ for(let y=0;y<900;y+=60)s+=`<rect x="0" y="${y}" width="1600" height="30" fill="#a8e688"/>`;
+ const path='M90 830 C300 830 420 760 520 720 C700 650 900 760 1100 720 C1350 670 1480 600 1420 500 C1360 400 1100 470 900 450 C680 430 500 520 300 470 C140 430 100 330 220 280 C360 220 600 300 800 250 C1000 200 1200 260 1380 200 C1460 170 1500 120 1520 90';
+ s+=`<path d="${path}" fill="none" stroke="${K}" stroke-width="78" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#f6dcae" stroke-width="70" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="22 20" stroke-linecap="round"/>`;
+ s+=E(1250,820,130,50,'#5bc0eb',4)+E(1210,810,22,9,'#3fb68b',3)+E(1290,830,20,8,'#3fb68b',3);
+ const pos=[[300,780],[600,640],[900,800],[1180,650],[1300,450],[1000,420],[700,410],[420,500],[180,400],[370,240],[640,240],[920,200],[1180,190],[1400,190]];
+ const el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',path);
+ GM.forEach(([id,vn,en,c,k],i)=>{const [x,y]=pos[i];s+=bld(k,c,x,y-20,.72,id)+tag(x,y-6,i+1,vn,en,c,.8)});
+ [[60,180],[120,620],[520,120],[760,560],[1060,560],[1540,330],[1560,700],[820,90],[1080,320],[260,620]].forEach(([x,y],i)=>s+=(i%2?pine(x,y,.9):tree(x,y,.9)));
+ [[150,520],[480,360],[1000,880],[1500,860],[700,860],[1300,300]].forEach(([x,y],i)=>s+=flowers(x,y,['#ff8fb3','#ffd23f','#fff'][i%3])+flowers(x+22,y+10,['#ffd23f','#ff8fb3','#e8453c'][i%3]));
+ s+=R(30,786,120,52,'#ffd23f',14,4)+T(90,822,'START',24,K)+me(140,800,120)+`<g>${C(1530,90,40,'#ffd23f',4)}${ic('cup',1530,86,48)}</g>`;
+ s+=title('Starters World','Bấm vào ngôi nhà để chơi');out('A',s)})();
+
+/* ===== B · PHỐ ẤM CÚNG 2 DÃY ===== */
+(()=>{let s=`<rect width="1600" height="900" fill="#ffe9c2"/>`+cloud(1250,70,.9)+cloud(700,60,.7);
+ for(let x=0;x<1600;x+=70)s+=`<path d="M${x} 130 V900" stroke="#ffdfab" stroke-width="26"/>`;
+ const row=(y0,items,off)=>{let t=R(-5,y0+10,1610,40,'#d9dde3',0,4)+R(-5,y0+50,1610,70,'#6b6f78',0,4);for(let x=20;x<1600;x+=80)t+=`<rect x="${x}" y="${y0+82}" width="44" height="6" fill="#fff"/>`;
+   items.forEach(([id,vn,en,c,k],i)=>{const x=120+i*226;t+=bld(k,c,x,y0+10,1.05,id)+tag(x,y0+16,off+i+1,vn,en,c,.9);if(i<items.length-1)t+=tree(x+113,y0+10,.6,i%2?'#4cc27a':'#5fd08a')});return t};
+ s+=row(330,GM.slice(0,7),0)+row(740,GM.slice(7),7);
+ s+=me(60,470,110)+R(1440,30,140,60,'#fff',14,4)+ic('cup',1475,60,40)+T(1530,68,'Cúp',20,K);
+ s+=title('Phố của em','2 dãy phố · 14 cửa hàng trò chơi');out('B',s)})();
+
+/* ===== C · ĐẢO BẢNG TRÒ CHƠI ===== */
+(()=>{let s=`<rect width="1600" height="900" fill="#7fd3f5"/>`;for(let y=40;y<900;y+=70)s+=P(`M0 ${y} q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0`,'none',0)+`<path d="M${(y*7)%300} ${y} h60 M${(y*7)%300+500} ${y+20} h50 M${(y*7)%300+1000} ${y} h70" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>`;
+ const pos=[];[[0,5,700],[1,4,460],[2,5,220]].forEach(([r,n,y])=>{for(let i=0;i<n;i++){const x=n===5?200+i*300:350+i*300;pos.push([r%2?1600-x:x,y])}});
+ pos.splice(14);
+ for(let i=0;i<13;i++){const [a,b]=pos[i],[c2,d]=pos[i+1];s+=`<path d="M${a} ${b} L${c2} ${d}" stroke="${K}" stroke-width="30"/><path d="M${a} ${b} L${c2} ${d}" stroke="#e2a055" stroke-width="22" stroke-dasharray="10 6"/>`}
+ GM.forEach(([id,vn,en,c,k],i)=>{const [x,y]=pos[i];s+=E(x,y+10,120,52,'#f6dcae',4.5)+E(x,y-6,110,44,'#8fdc6a',4)+bld(k,c,x,y+6,.62,id)+tag(x,y+36,i+1,vn,en,c,.78)});
+ s+=pine(60,300,.8)+tree(1540,560,.8)+E(1500,120,70,30,'#f6dcae',4)+`<g>${ic('cup',1500,96,56)}</g>`+me(40,890,100)+R(80,840,110,44,'#ffd23f',12,4)+T(135,870,'START',20,K);
+ s+=title('Đảo trò chơi','Đi qua cầu từ đảo 1 → 14');out('C',s)})();
+document.body.dataset.ok=1;
+</script></body></html>
