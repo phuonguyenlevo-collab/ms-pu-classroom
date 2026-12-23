@@ -27,7 +27,7 @@ function table(x,y,{cloth='#e8453c',top='#c9743b',guests=[],food=[],chair='#ff8a
   guests.forEach((g,i)=>{const gx=x+(guests.length===1?0:(i?60:-60));s+=R(gx-36,y-120,72,110,chair,14)+IMG(ppl(g,'bust'),gx-64,y-166,128,128)});
   s+=P(`M${x-120} ${y} H${x+120} L${x+112} ${y+70} H${x-112}Z`,top);
   s+=`<defs><clipPath id="cp${x}${y}"><path d="M${x-120} ${y} H${x+120} L${x+112} ${y+70} H${x-112}Z"/></clipPath></defs>`;
-  if(check){let q='';for(let i=0;i<12;i++)for(let j=0;j<4;j++)if((i+j)%2)q+=`<rect x="${x-120+i*20}" y="${y+j*18}" width="20" height="18" fill="${cloth}" opacity=".9"/>`;s+=`<g clip-path="url(#cp${x}${y})"><rect x="${x-120}" y="${y}" width="240" height="72" fill="#fff"/>${q}</g>`+P(`M${x-120} ${y} H${x+120} L${x+112} ${y+70} H${x-112}Z`)}
+  if(check){s+=`<g clip-path="url(#cp${x}${y})"><rect x="${x-120}" y="${y}" width="240" height="72" fill="${cloth}"/><rect x="${x-120}" y="${y+50}" width="240" height="8" fill="#fff" opacity=".85"/></g>`+P(`M${x-120} ${y} H${x+120} L${x+112} ${y+70} H${x-112}Z`)}
   s+=R(x-100,y+70,16,44,'#8a5a32',3,3.5)+R(x+84,y+70,16,44,'#8a5a32',3,3.5);
   food.forEach((f,i)=>{s+=plate(x+(food.length===1?0:(i?55:-55)),y-10,f)});
   return s}
@@ -42,7 +42,7 @@ const G=[
  {hair:'bun',hairC:'#4a3326',top:'cardigan',topC:'#ff8fb3',top2:'#fff',face:'shy'},
  {hair:'spiky',hairC:'#f2c14e',top:'track',topC:'#1f1a17',top2:'#fff',face:'cool',acc:['sunglasses']},
  {hair:'long',hairC:'#1f1a17',hat:'beret',hatC:'#e8453c',top:'sweater',topC:'#b48cf2',top2:'#fff',face:'happy'},
- {hair:'bowl',hairC:'#4a3326',top:'check',topC:'#fff',top2:'#3567c9',face:'ok',skin:'#e8b48c'}];
+ {hair:'bowl',hairC:'#4a3326',top:'stripe',topC:'#fff',top2:'#3567c9',face:'ok',skin:'#e8b48c'}];
 const waiter={hair:'side',hairC:'#1f1a17',top:'apron',topC:'#fff',top2:'#1f1a17',bottom:'pants',pantsC:'#1f1a17',shoe:'#1f1a17',face:'happy',acc:['necklace']};
 const waiter2={hair:'pony',hairC:'#4a3326',top:'apron',topC:'#ffd23f',top2:'#e8453c',bottom:'skirt',pantsC:'#1f1a17',shoe:'#1f1a17',face:'grin'};
 const chef={hair:'boy',hairC:'#1f1a17',hat:'chef',top:'chef',topC:'#fff',face:'happy'};
@@ -54,7 +54,7 @@ const svg=(id,body)=>document.getElementById(id).insertAdjacentHTML('beforeend',
 /* ---- đồ thêm cho 6 map ---- */
 const room=(wall,stripe,wood,floor)=>{let s=R(-5,-5,1210,420,wall,0);for(let x=0;x<1200;x+=60)s+=`<path d="M${x} 0 V300" stroke="${stripe}" stroke-width="22"/>`;
  s+=R(-5,300,1210,115,wood,0);for(let x=0;x<1200;x+=50)s+=P(`M${x} 304 V412`,undefined,2.5);s+=R(-5,294,1210,14,'#8a5a32',0);
- s+=R(-5,412,1210,300,floor,0);for(let y=440;y<700;y+=46)s+=P(`M0 ${y} H1200`,undefined,2.5);for(let i=0;i<30;i++)s+=P(`M${(i*173)%1200} ${440+((i*3)%6)*46} v46`,undefined,2.5);return s};
+ s+=R(-5,412,1210,300,floor,0);for(let y=440;y<700;y+=46)s+=P(`M0 ${y} H1200`,undefined,2.5);return s};
 const sign=(x,y,w,t,c='#e8453c')=>R(x-w/2,y,w,48,c,14)+T(x,y+34,t,24,'#fff')+[...Array(Math.floor(w/40))].map((_,i)=>P(`M${x-w/2+10+i*40} ${y+48} h20 v14 a10 10 0 0 1 -20 0z`,i%2?'#fff':c,2.5)).join('');
 const shelf=(x,y,w,items)=>R(x,y,w,14,'#8a5a32',4,3.5)+items;
 const BOWL=(x,y,c='#5bc0eb')=>P(`M${x-20} ${y-14} H${x+20} Q${x+18} ${y} ${x} ${y} Q${x-18} ${y} ${x-20} ${y-14}Z`,c,3);
