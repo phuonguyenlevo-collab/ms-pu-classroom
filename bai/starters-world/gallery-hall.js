@@ -1,25 +1,31 @@
-/* PHÒNG TRANH – không gian có chiều sâu thật (CSS 3D): 5 bức tường, sàn, trần, khách tham quan. HALL.go(i) đi tới tranh i, HALL.home() về giữa phòng */
+/* PHÒNG TRANH – không gian có chiều sâu thật (CSS 3D): 5 bức tường, sàn, trần, khách tham quan; 3 phòng cùng kích thước, khác màu + khác tranh, nối nhau bằng cổng vòm. HALL.go(i) đi tới tranh i, HALL.home() về giữa phòng */
 (function(){
 const{K,S,R,P,C,E,T,G,A,fig,wrap,SC,glow,grad,hi}=GA;const FLOOR=400,TOP=-440,H=840;
 const many=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join('');
 const url=GA.url,rad=a=>a*Math.PI/180;
 /* tường: A→B từ trái sang phải khi đứng trong phòng */
-const WALLS=[{a:[-1650,1500],b:[-1650,-750],p:[[1500,'market']]},{a:[-1650,-750],b:[-1000,-1400],p:[[460,'xmas']]},{a:[-1000,-1400],b:[1000,-1400],p:[[430,'dogs'],[1570,'odd']]},{a:[1000,-1400],b:[1650,-750],p:[[460,'captain']]},{a:[1650,-750],b:[1650,1500],p:[[750,'egg']]},{a:[1650,1500],b:[-1650,1500],p:[],door:1}];
-const COL=[['#2f8f86','#38a096'],['#2b857d','#349389'],['#33998f','#3daa9f'],['#2b857d','#349389'],['#2f8f86','#38a096'],['#2f8f86','#38a096']];
-WALLS.forEach((w,i)=>{const dx=w.b[0]-w.a[0],dz=w.b[1]-w.a[1];w.L=Math.hypot(dx,dz);w.th=Math.atan2(-dz,dx)*180/Math.PI;w.u=[dx/w.L,dz/w.L];w.n=[Math.sin(rad(w.th)),Math.cos(rad(w.th))];w.c=COL[i]});
-function wallSvg(w){const L=w.L,[c1,c2]=w.c;let s=`<rect width="${L}" height="${H}" fill="${c1}"/>`;for(let x=20;x<L;x+=84)s+=`<rect x="${x}" y="70" width="42" height="560" fill="${c2}"/>`;
+const WALLS=[{a:[-1650,1500],b:[-1650,-750],p:[[1500,0]]},{a:[-1650,-750],b:[-1000,-1400],p:[[460,1]]},{a:[-1000,-1400],b:[1000,-1400],p:[[430,2],[1570,3]]},{a:[1000,-1400],b:[1650,-750],p:[[460,4]]},{a:[1650,-750],b:[1650,1500],p:[[750,5]]},{a:[1650,1500],b:[-1650,1500],p:[],door:1}];
+/* màu từng phòng: 3 cặp sọc tường, ván chân tường [nền, chân, ô, viền], thảm [đậm, sáng], sàn [2 màu, vạch] */
+const THEME={1:{w:['#2f8f86','#38a096','#2b857d','#349389','#33998f','#3daa9f'],b:['#0f4f49','#0a3b37','#14635b','#3aa59a'],r:['#c0281f','#d93a30'],f:['#c98a52','#e3ad74','#8d5a30']},
+ 2:{w:['#d9574a','#e4685a','#cf4c40','#dc5f52','#e06355','#ea7567'],b:['#6e1a14','#4f100c','#8a251d','#e08a7e'],r:['#22457f','#3567c9'],f:['#d9a066','#efc48d','#a36c3a']},
+ 3:{w:['#5a63b8','#6a74c9','#525aab','#626bbd','#626cc2','#737dd2'],b:['#262c66','#1a1f4d','#343b80','#8f98e0'],r:['#1d7a62','#3fb68b'],f:['#b97d4a','#d49a63','#7d4f29']}};
+let RM=1,TH=THEME[1];
+WALLS.forEach((w,i)=>{const dx=w.b[0]-w.a[0],dz=w.b[1]-w.a[1];w.L=Math.hypot(dx,dz);w.th=Math.atan2(-dz,dx)*180/Math.PI;w.u=[dx/w.L,dz/w.L];w.n=[Math.sin(rad(w.th)),Math.cos(rad(w.th))];w.c=[0,1,2,1,0,0][i]*2});
+function wallSvg(w){const L=w.L,c1=TH.w[w.c],c2=TH.w[w.c+1],[b1,b2,b3,b4]=TH.b;let s=`<rect width="${L}" height="${H}" fill="${c1}"/>`;for(let x=20;x<L;x+=84)s+=`<rect x="${x}" y="70" width="42" height="560" fill="${c2}"/>`;
  // phào trần, thanh treo tranh, chân tường ốp gỗ
  s+=R(-10,-10,L+20,60,'#fff4da',0,6)+R(-10,50,L+20,16,'#ffd23f',0,5)+many(Math.floor(L/60),i=>R(14+i*60,14,30,24,'#f3dfb4',4,3));
- s+=R(-10,640,L+20,210,'#0f4f49',0,6)+R(-10,628,L+20,20,'#ffd23f',0,5)+R(-10,796,L+20,60,'#0a3b37',0,5);const n=Math.round(L/190),pw=L/n;s+=many(n,i=>R(i*pw+18,668,pw-36,108,'#14635b',8,4)+`<path d="M${i*pw+30} 764 V682 H${(i+1)*pw-34}" fill="none" stroke="#3aa59a" stroke-width="4" opacity=".6"/>`);
+ s+=R(-10,640,L+20,210,b1,0,6)+R(-10,628,L+20,20,'#ffd23f',0,5)+R(-10,796,L+20,60,b2,0,5);const n=Math.round(L/190),pw=L/n;s+=many(n,i=>R(i*pw+18,668,pw-36,108,b3,8,4)+`<path d="M${i*pw+30} 764 V682 H${(i+1)*pw-34}" fill="none" stroke="${b4}" stroke-width="4" opacity=".6"/>`);
  // đèn rọi tranh
  w.p.forEach(([x])=>{s+=`<defs><linearGradient id="lt${x}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c9" stop-opacity=".85"/><stop offset="1" stop-color="#fff6c9" stop-opacity="0"/></linearGradient></defs><path d="M${x-70} 82 L${x-400} 640 H${x+400} L${x+70} 82Z" fill="url(#lt${x})"/>`+P(`M${x-46} 66 V74 M${x+46} 66 V74`,undefined,7)+R(x-80,70,160,24,'#d9a441',10,5)+`<rect x="${x-66}" y="88" width="132" height="8" rx="4" fill="#fffbe0"/>`});
  if(w.L===2000){s+='<g transform="translate(200 0)">';/* hốc tường + tượng cún đá cẩm thạch */
-  s+=P('M690 800 V330 Q690 200 800 200 Q910 200 910 330 V800Z','#0f4f49',7)+P('M712 800 V336 Q712 222 800 222 Q888 222 888 336 V800Z','#1b6f67',4)+glow(800,440,170,'#fff3c4',.6)+R(728,610,144,190,'#f4efe4',4,5)+R(714,590,172,26,'#fffaf0',5,5)+R(744,650,112,54,'#ffd23f',6,4)+T(800,688,'MAX',34)+G(792,590,1.02,A.dog(0,0,1,{c:'#f3f1ec',d:'#dcd8cf'}).replaceAll('#a86a32','#cfcabf').replaceAll('#fff3df','#ffffff').replaceAll('#ff7d8a','#e4dfd5').replaceAll('#e8453c','#ffd23f'))+
-   R(630,96,340,84,'#fff',18,6)+T(800,132,'__NAME',30,'#c0281f')+T(800,166,'ART GALLERY',32)+'</g>'}
+  /* cổng vòm sang phòng kế: thấy hành lang, tượng cún và một góc phòng bên */
+  const N=THEME[RM%3+1];s+=P('M640 800 V350 Q640 190 800 190 Q960 190 960 350 V800Z','#fff4da',7)+`<clipPath id="ar"><path d="M664 800 V354 Q664 214 800 214 Q936 214 936 354 V800Z"/></clipPath><g clip-path="url(#ar)"><rect x="660" y="200" width="280" height="600" fill="${N.w[4]}"/>`+many(7,i=>`<rect x="${668+i*42}" y="200" width="20" height="420" fill="${N.w[5]}"/>`)+R(650,560,300,60,N.b[0],0,4)+P('M650 800 L720 620 H880 L950 800Z',N.f[1],4)+P('M730 800 L766 620 H834 L870 800Z',N.r[0],4)+P('M664 214 H706 V620 L664 740Z',N.b[2],4)+P('M936 214 H894 V620 L936 740Z',N.b[2],4)+
+   R(746,300,108,84,'#ffd23f',4,4)+R(756,310,88,64,'#8fd8ff',0,3)+P('M756 374 l26 -30 20 18 16 -24 26 36Z','#4cc27a',3)+C(828,326,8,'#ffd23f',2.6)+glow(800,480,130,'#fff3c4',.7)+R(764,560,72,84,'#f4efe4',4,4)+R(754,548,92,18,'#fffaf0',4,4)+G(796,548,.56,A.dog(0,0,1,{c:'#f3f1ec',d:'#dcd8cf'}).replaceAll('#a86a32','#cfcabf').replaceAll('#fff3df','#ffffff').replaceAll('#ff7d8a','#e4dfd5').replaceAll('#e8453c','#ffd23f'))+'</g>'+P('M664 800 V354 Q664 214 800 214 Q936 214 936 354 V800',undefined,6)+R(694,232,212,54,'#ffd23f',14,6)+T(800,271,'ROOM '+(RM%3+1)+' ➜',36)+
+   R(630,82,340,84,'#fff',18,6)+T(800,118,'__NAME',30,'#c0281f')+T(800,152,'ART GALLERY · '+RM,28)+'</g>'}
  if(w.door)s+='<g transform="translate(150 0)">'+P('M1230 800 V300 Q1230 170 1500 170 Q1770 170 1770 300 V800Z','#7a3b2a',8)+P('M1500 176 V800',undefined,7)+C(1470,540,12,'#ffd23f')+C(1530,540,12,'#ffd23f')+R(1390,90,220,64,'#e8453c',12,5)+T(1500,136,'EXIT',44,'#fff')+'</g>';
  return wrap(s,L,H)}
-function floorSvg(){const W=3400,D=2900;const[d,f]=grad('#c98a52','#e3ad74');let s=`<defs>${d}</defs><rect width="${W}" height="${D}" fill="${f}"/>`;for(let x=0;x<W;x+=120)s+=`<path d="M${x} 0 V${D}" stroke="#8d5a30" stroke-width="7"/><path d="M${x+60} 0 V${D}" stroke="#fff" stroke-width="26" opacity=".07"/>`+many(6,i=>`<path d="M${x} ${(i*520+(x*7)%480)} h120" stroke="#8d5a30" stroke-width="6"/>`);
- s+='<g transform="translate(200 0)">'+E(1500,1360,900,620,'#0f4f49',14)+E(1500,1360,840,566,'none',6)+E(1500,1360,800,532,'#c0281f',8)+`<ellipse cx="1500" cy="1360" rx="720" ry="470" fill="none" stroke="#ffd23f" stroke-width="22" stroke-dasharray="2 54" stroke-linecap="round"/>`+E(1500,1360,560,356,'#d93a30',7)+many(10,i=>`<ellipse cx="1500" cy="1150" rx="66" ry="150" fill="#ffd23f" ${S(7)} transform="rotate(${i*36} 1500 1360)"/>`)+C(1500,1360,88,'#fff4da',7)+`<path d="M1260 1960 H1740 V2900 H1260Z" fill="#c0281f" ${S(12)}/><path d="M1300 1960 V2900 M1700 1960 V2900" stroke="#ffd23f" stroke-width="16"/></g>`;
+function floorSvg(){const W=3400,D=2900,[r1,r2]=TH.r,ln=TH.f[2];const[d,f]=grad(TH.f[0],TH.f[1]);let s=`<defs>${d}</defs><rect width="${W}" height="${D}" fill="${f}"/>`;for(let x=0;x<W;x+=120)s+=`<path d="M${x} 0 V${D}" stroke="${ln}" stroke-width="7"/><path d="M${x+60} 0 V${D}" stroke="#fff" stroke-width="26" opacity=".07"/>`+many(6,i=>`<path d="M${x} ${(i*520+(x*7)%480)} h120" stroke="${ln}" stroke-width="6"/>`);
+ s+='<g transform="translate(200 0)">'+E(1500,1360,900,620,TH.b[0],14)+E(1500,1360,840,566,'none',6)+E(1500,1360,800,532,r1,8)+`<ellipse cx="1500" cy="1360" rx="720" ry="470" fill="none" stroke="#ffd23f" stroke-width="22" stroke-dasharray="2 54" stroke-linecap="round"/>`+E(1500,1360,560,356,r2,7)+many(10,i=>`<ellipse cx="1500" cy="1150" rx="66" ry="150" fill="#ffd23f" ${S(7)} transform="rotate(${i*36} 1500 1360)"/>`)+C(1500,1360,88,'#fff4da',7)+`<path d="M1260 1960 H1740 V2900 H1260Z" fill="${r1}" ${S(12)}/><path d="M1300 1960 V2900 M1700 1960 V2900" stroke="#ffd23f" stroke-width="16"/></g>`;
  return wrap(s,W,D)}
 function ceilSvg(){const W=3400,D=2900;let s=`<rect width="${W}" height="${D}" fill="#fff0cf"/>`;for(let y=0;y<D;y+=290)s+=R(-20,y,W+40,56,'#f0d49a',0,8);s+='<g transform="translate(200 0)">'+R(780,340,1440,1500,'#8fd8ff',30,16)+many(3,i=>A.cloud(1080+i*420,640+(i%2)*600,3.4))+many(3,i=>P(`M${1140+i*360} 340 V1840`,undefined,22))+many(3,i=>P(`M780 ${715+i*375} H2220`,undefined,22))+many(3,i=>`<path d="M${1140+i*360} 340 V1840 M780 ${715+i*375} H2220" stroke="#fff4da" stroke-width="10"/>`);return wrap(s+'</g>',W,D)}
 /* khung tranh 720×520, lòng 600×400 tại (60,60) */
@@ -35,27 +41,31 @@ const V=[{o:{hair:'long',hairC:'#4a3326',top:'sweater',topC:'#b48cf2',bottom:'sk
  {o:{hair:'curly',hairC:'#c98a4a',top:'overall',topC:'#ff8fb3',top2:'#3567c9',bottom:'pants',pantsC:'#3567c9',shoe:'#fff',face:'star'},x:1190,z:-470,h:330,l:'cheek',r:'wave'},
  {o:{hair:'bun',hairC:'#1f1a17',top:'cardigan',topC:'#e8453c',top2:'#fff',bottom:'dress',pantsC:'#ffd23f',shoe:'#1f1a17',face:'happy',build:'adult',acc:['earring']},x:-1330,z:-430,h:430,l:'hold',r:'side'},
  {o:{hair:'bob',hairC:'#1f1a17',top:'track',topC:'#5bc0eb',bottom:'pants',pantsC:'#1f1a17',shoe:'#fff',acc:['backpack'],bagC:'#ff8a2b'},x:1220,z:330,h:350,back:1}];
+/* đổi trang phục khách theo phòng cho đỡ trùng */
+const LOOK={1:[{},{},{},{},{},{}],2:[{hair:'bun',topC:'#ffd23f'},{hair:'curly',skin:'#c98d62',topC:'#fff',top2:'#3fb68b'},{hat:'cap',hatC:'#3567c9',topC:'#8a5a32'},{hair:'pig',topC:'#fff',top2:'#b48cf2',pantsC:'#b48cf2'},{hair:'wavy',topC:'#3fb68b',pantsC:'#fff'},{hair:'spiky',topC:'#ff8a2b',bagC:'#3567c9'}],
+ 3:[{hair:'pony',hairC:'#c98a4a',topC:'#e8453c'},{hair:'bowl',hairC:'#1f1a17',topC:'#ffd23f',top2:'#fff'},{hat:'newsboy',hatC:'#8a5a32',topC:'#3fb68b'},{hair:'braids',hairC:'#8a5a32',topC:'#fff',top2:'#ff8a2b',pantsC:'#ff8a2b'},{hair:'bob',topC:'#5bc0eb',pantsC:'#ff8fb3'},{hair:'boy',skin:'#e8b48c',topC:'#e8453c',bagC:'#ffd23f'}]};
 const bench=()=>wrap(G(200,170,1.7,A.bench(0,0,1,'#e8453c')),400,190),rope=()=>wrap(P('M40 40 Q200 150 360 40',undefined,22)+`<path d="M40 40 Q200 150 360 40" fill="none" stroke="#c0281f" stroke-width="13"/>`+[40,360].map(x=>R(x-7,40,14,170,'#ffd23f',4,5)+C(x,32,17,'#ffe27a',5)+E(x,212,34,12,'#d9a441',5)).join(''),400,230),
  plant=()=>wrap([[-60,-150,-34],[60,-150,34],[-30,-200,-14],[30,-200,14],[0,-225,0],[-78,-92,-58],[78,-92,58]].map(([a,b,r])=>`<ellipse cx="${a+120}" cy="${b+300}" rx="28" ry="66" transform="rotate(${r} ${a+120} ${b+300})" fill="#3fb68b" ${S(6)}/><path d="M${a+120} ${b+250} v96" ${S(3)} opacity=".4" transform="rotate(${r} ${a+120} ${b+300})"/>`).join('')+P('M66 244 L80 370 H160 L174 244Z','#fff4da',7)+R(56,228,128,30,'#ffd23f',8,6)+P('M76 300 H164',undefined,4),240,380);
 const HALL=window.HALL={cam:{x:0,z:1500,yaw:0},me:{x:0,z:900}};let room,scene,PP=600,meEl,tick=0,bbs=[];
 const css=(el,o)=>Object.assign(el.style,o);
 function add(html,w,h){const d=document.createElement('div');d.innerHTML=html;css(d,{width:w+'px',height:h+'px'});room.appendChild(d);return d}
 const person=(o,opt,h)=>{const vh=h,vw=h*.86;return{u:url(wrap(fig(o,vw/2,vh-12,vh*.93,opt),vw,vh)),w:vw,h:vh}};
-HALL.wallPos=id=>{for(const w of WALLS)for(const[s,k]of w.p)if(k===id){const x=w.a[0]+w.u[0]*s,z=w.a[1]+w.u[1]*s;return{w,x,z,yaw:w.th,at:d=>({x:x+w.n[0]*d,z:z+w.n[1]*d})}}};
-HALL.build=function(o){scene=o.scene;room=o.room;room.innerHTML='';bbs=[];meEl=null;
+HALL.wallPos=id=>{const no=GA_DATA.filter(d=>d.room===RM).findIndex(d=>d.id===id);for(const w of WALLS)for(const[s,k]of w.p)if(k===no){const x=w.a[0]+w.u[0]*s,z=w.a[1]+w.u[1]*s;return{w,x,z,yaw:w.th,at:d=>({x:x+w.n[0]*d,z:z+w.n[1]*d})}}};
+HALL.build=function(o){RM=o.rm||1;TH=THEME[RM];const DD=GA_DATA.filter(d=>d.room===RM);scene=o.scene;scene.style.background=`linear-gradient(#fff0cf 0 24%,${TH.w[0]} 24% 62%,${TH.b[0]} 62% 78%,${TH.f[1]} 78%)`;room=o.room;room.innerHTML='';bbs=[];meEl=null;
  /* cắt sàn, trần, tường thành miếng nhỏ để trình duyệt vẽ đủ, không bị mất mảng khi quay góc */
  const tiles=(u,W,Hh,tw,th,mat)=>{for(let y=0;y<Hh;y+=th)for(let x=0;x<W;x+=tw){const w=Math.min(tw+1,W-x),h=Math.min(th+1,Hh-y),d=add('',w,h);d.className='tl';d.style.cssText+=`;background:url(${u}) -${x}px -${y}px/${W}px ${Hh}px no-repeat;transform:${mat(x,y)}`}};
  tiles(url(floorSvg()),3400,2900,680,580,(x,y)=>`matrix3d(1,0,0,0, 0,0,1,0, 0,-1,0,0, ${-1700+x},${FLOOR},${-1400+y},1)`);
  tiles(url(ceilSvg()),3400,2900,680,580,(x,y)=>`matrix3d(1,0,0,0, 0,0,1,0, 0,-1,0,0, ${-1700+x},${TOP},${-1400+y},1)`);
- WALLS.forEach(w=>{const n=Math.ceil(w.L/330);tiles(url(wallSvg(w).replace('__NAME',o.name+"'S")),w.L,H,w.L/n,H,x=>`translate3d(${w.a[0]+w.u[0]*x}px,${TOP}px,${w.a[1]+w.u[1]*x}px) rotateY(${w.th}deg)`);
-  w.p.forEach(([s,id])=>{const D=GA_DATA.find(x=>x.id===id);const p=add(`<img class="art" src="${o.thumb(id)}"><img class="fr" src="${url(frameSvg(D.frame))}" width="720" height="520"><span class="no">${D.no}</span><div class="plq"><small>${D.tag}</small>${D.title}</div>`,720,520);p.className='pt'+(o.done(id)?' done':'');p.dataset.id=id;
+ WALLS.forEach(w=>{const n=Math.ceil(w.L/330);tiles(url(wallSvg(w).replace('__NAME',o.name.toUpperCase()+"'S")),w.L,H,w.L/n,H,x=>`translate3d(${w.a[0]+w.u[0]*x}px,${TOP}px,${w.a[1]+w.u[1]*x}px) rotateY(${w.th}deg)`);
+  w.p.forEach(([s,k])=>{const D=DD[k],id=D.id;const p=add(`<img class="art" src="${o.thumb(id)}"><img class="fr" src="${url(frameSvg(D.frame))}" width="720" height="520"><span class="no">${D.no}</span><div class="plq"><small>${D.tag}</small>${D.title}</div>`,720,520);p.className='pt'+(o.done(id)?' done':'');p.dataset.id=id;
    const x=w.a[0]+w.u[0]*(s-360)+w.n[0]*14,z=w.a[1]+w.u[1]*(s-360)+w.n[1]*14;p.style.transform=`translate3d(${x}px,${TOP+76}px,${z}px) rotateY(${w.th}deg)`;p.onclick=()=>o.open(id);
    // dây chắn
    const r=add(`<img src="${url(rope())}" width="500" height="288">`,500,288);r.className='bb';const rx=w.a[0]+w.u[0]*(s-250)+w.n[0]*250,rz=w.a[1]+w.u[1]*(s-250)+w.n[1]*250;r.style.transform=`translate3d(${rx}px,${FLOOR-272}px,${rz}px) rotateY(${w.th}deg)`})});
+ const ar=add('<button class="arch" aria-label="Sang phòng kế"></button>',300,620);ar.className='archw';ar.style.transform=`translate3d(-150px,${TOP+190}px,-1392px)`;ar.firstChild.onclick=()=>o.next();
  const sprite=(u,w,h,x,z,cls='')=>{const d=add(`<div class="bob"><img src="${u}" width="${w}" height="${h}"></div>`,w,h);d.className='bb '+cls;const b={el:d,x,z,w,h};bbs.push(b);return b};
  [[-1490,-660],[1490,-660],[-900,-1230],[900,-1230]].forEach(([x,z])=>sprite(url(plant()),240,380,x,z).el.firstChild.classList.remove('bob'));
  [[-1270,640],[1270,640]].forEach(([x,z])=>sprite(url(bench()),430,204,x,z).el.firstChild.classList.remove('bob'));
- HALL.vis=V.map((v,i)=>{const p=person(v.o,{l:v.l,r:v.r,back:v.back},v.h);const b=sprite(p.u,p.w,p.h,v.x,v.z);b.v=1;b.el.firstChild.style.animationDelay=-i*.7+'s';b.el.insertAdjacentHTML('beforeend','<div class="say"></div>');return b});
+ HALL.vis=V.map((v,i)=>{const p=person(Object.assign({},v.o,LOOK[RM][i]),{l:v.l,r:v.r,back:v.back},v.h);const b=sprite(p.u,p.w,p.h,v.x,v.z);b.v=1;b.el.firstChild.style.animationDelay=-i*.7+'s';b.el.insertAdjacentHTML('beforeend','<div class="say"></div>');return b});
  HALL.setMe(o.me,o.name)};
 HALL.setMe=function(me,name){const f=person(me,{},370),b=person(me,{back:1},370);HALL.img={f:f.u,b:b.u};if(!meEl){const d=add(`<div class="bob"><img width="${f.w}" height="${f.h}"></div><div class="nm"></div>`,f.w,f.h);d.className='bb';meEl={el:d,x:0,z:0,w:f.w,h:f.h};bbs.push(meEl)}meEl.el.querySelector('img').src=b.u;meEl.el.querySelector('.nm').textContent=name;HALL.draw()};
 HALL.size=()=>{const r=scene.getBoundingClientRect();PP=Math.max(r.width*.5,r.height*.74);scene.style.perspective=PP+'px';HALL.draw()};
@@ -67,6 +77,7 @@ HALL.to=function(cam,me,ms){const id=++run,c0=Object.assign({y:0},HALL.cam),m0=O
 const HOME={x:0,z:720,yaw:0},MEH={x:-70,z:-430};
 HALL.home=(ms=1500)=>HALL.to(HOME,MEH,ms);
 HALL.enter=async()=>{HALL.cam={x:0,z:1480,yaw:0,y:0};HALL.me={x:0,z:700};HALL.draw();await HALL.to(HOME,MEH,3000)};
+HALL.arch=()=>HALL.to({x:0,z:-900,yaw:0,y:0},{x:0,z:-1290},1500);
 HALL.look=k=>{const y=Math.max(-90,Math.min(90,Math.round((HALL.cam.yaw+k*45)/45)*45));const r=rad(y);return HALL.to({x:Math.sin(r)*620,z:Math.cos(r)*720,yaw:y},{x:-Math.sin(r)*430,z:-Math.cos(r)*430},900)};
 HALL.go=async id=>{const p=HALL.wallPos(id),c=p.at(1180),m=p.at(470);const side=[p.w.u[0]*-215,p.w.u[1]*-215];const ok=await HALL.to({x:c.x,z:c.z,yaw:p.yaw},{x:m.x+side[0],z:m.z+side[1]},1500);if(!ok)return false;await new Promise(r=>setTimeout(r,350));const n=p.at(430);return HALL.to({x:n.x,z:n.z,yaw:p.yaw,y:TOP+76+260},null,650)};
 HALL.chat=(i,t)=>{const s=HALL.vis[i].el.querySelector('.say');s.textContent=t;s.classList.add('on');setTimeout(()=>s.classList.remove('on'),3200)};

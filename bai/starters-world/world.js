@@ -154,7 +154,7 @@ const STATIONS=[
  {id:'restaurant',icon:'1f354',t:'Nhà hàng Ms.Uyên',en:'RESTAURANT'},
  {id:'market',icon:'1f6d2',t:'Đi siêu thị',en:'SUPERMARKET'},
  {id:'adventure',icon:'1f3d5',t:'Cắm trại phiêu lưu',en:'ADVENTURE CAMP'},
- {id:'talk',icon:'1f5bc',t:'Nói theo tranh',en:'PICTURE TALK'},
+ {id:'talk',icon:'1f5bc',t:'Phòng tranh · luyện nói',en:'PICTURE GALLERY'},
  {id:'frog',icon:'1f438',t:'Ếch nhảy lá sen',en:'FROG JUMP'},
  {id:'princess',icon:'1f478',t:'Giải cứu công chúa',en:'RESCUE'},
  {id:'run',icon:'1f3c3',t:'Chạy nhảy vượt ải',en:'RUN & JUMP'},
@@ -231,7 +231,7 @@ SW.GAMES={};
 SW.gspd=()=>({.7:'🐢',1:'',1.4:'🐇'})[ST.gs];
 /* màn chọn level của 1 game */
 SW.endCur=function(){if(SW.cur&&SW.GAMES[SW.cur.id]){try{SW.GAMES[SW.cur.id].stop()}catch(e){}}SW.cur=null};
-SW.intro=function(id){const G=SW.GAMES[id];if(!G){showWorld();return}SW.endCur();SW.stop();SW.close();
+SW.intro=function(id){const G=SW.GAMES[id];if(!G){showWorld();return}if(G.href){location.replace(G.href);return}SW.endCur();SW.stop();SW.close();
   $('#world').hidden=true;const g=$('#game');g.hidden=false;document.body.dataset.scr='game';
   const st=STATIONS.find(s=>s.id===id);const done=LS.get(KP+'done-'+id,{});
   g.innerHTML=`<div class="intro ${id}"><div class="ihead"><img class="pxi big bob" src="${PX.cast(G.host,'happy')}"><div><h1 class="ptitle">${G.en}</h1><h2>${esc(G.title)}</h2><p>${G.story}</p></div></div>

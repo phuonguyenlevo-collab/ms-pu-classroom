@@ -1,5 +1,5 @@
 # Thu giọng Art Gallery: Heart/Bella luân phiên theo mã câu ('hb'[int(mã,36)%2]) → bai/starters-world/gallery-audio/<mã>.mp3 + gallery-audio.js
-# node -e "global.window=global;require('./bai/starters-world/gallery-data.js');require('fs').writeFileSync('/tmp/ga.json',JSON.stringify(GA_SPEECH()))"; python3 tools/starters_world/gallery_tts.py /tmp/ga.json
+# node -e "global.window=global;const fs=require('fs');for(const f of ['','2'])(0,eval)(fs.readFileSync('bai/starters-world/gallery-data'+f+'.js','utf8'));fs.writeFileSync('/tmp/ga.json',JSON.stringify(GA_SPEECH()))"; python3 tools/starters_world/gallery_tts.py /tmp/ga.json
 import json,os,subprocess,sys
 here=os.path.dirname(os.path.abspath(__file__));D=os.path.join(here,'../../bai/starters-world/');O=D+'gallery-audio/'
 def hsh(t):
