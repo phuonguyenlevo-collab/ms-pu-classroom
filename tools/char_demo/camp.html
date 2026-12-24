@@ -14,7 +14,7 @@
 .snk{transform-box:fill-box;transform-origin:20% 90%;animation:snk 1.6s ease-in-out infinite}@keyframes snk{50%{transform:rotate(-6deg) translateX(-6px)}}
 .cloud{animation:cl 30s linear infinite}@keyframes cl{to{transform:translateX(140px)}}
 .smoke{animation:sm 3s ease-in-out infinite;transform-box:fill-box}@keyframes sm{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}</style></head><body>
-<div class="sc" id="L1"></div><div class="sc" id="L2"></div><div class="sc" id="L1f"></div><div class="sc" id="L1h"></div><div class="sc" id="L2f"></div><div class="sc" id="L3"></div><div class="sc" id="L4"></div>
+<div class="sc" id="L1"></div><div class="sc" id="L2"></div><div class="sc" id="L1f"></div><div class="sc" id="L1h"></div><div class="sc" id="L2f"></div><div class="sc" id="L3"></div><div class="sc" id="L4"></div><div class="sc" id="L5"></div><div class="sc" id="L6"></div>
 <script src="../../bai/starters-world/avatar.js"></script><script src="../../bai/starters-world/art2d.js"></script>
 <script>
 const {K,R,P,C,E,T,IMG}=A2;const S=(w=4)=>`stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -49,7 +49,7 @@ const card=(x,y,w,h,title,rows,c='#fff')=>R(x,y,w,h,c,16,4)+T(x+w/2,y+30,title,1
 const out=(id,s)=>document.getElementById(id).innerHTML=`<svg viewBox="0 0 1200 700" width="1200" height="700"><defs><radialGradient id="tg"><stop offset="0" stop-color="#ffd23f" stop-opacity=".9"/><stop offset=".5" stop-color="#ff8a2b" stop-opacity=".35"/><stop offset="1" stop-color="#ff8a2b" stop-opacity="0"/></radialGradient>
 <radialGradient id="dark" cx="38%" cy="70%" r="62%"><stop offset=".35" stop-color="#0b1330" stop-opacity="0"/><stop offset="1" stop-color="#0b1330" stop-opacity=".62"/></radialGradient>
 <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c4ff" stop-opacity="0"/><stop offset="1" stop-color="#a9c4ff" stop-opacity=".35"/></linearGradient>
-<radialGradient id="hole"><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5bc8f0"/><stop offset="1" stop-color="#2f8fd8"/></linearGradient></defs>${s}</svg>`;
+<radialGradient id="hole"><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><radialGradient id="gg"><stop offset=".4" stop-color="#bfe6ff" stop-opacity=".55"/><stop offset="1" stop-color="#bfe6ff" stop-opacity="0"/></radialGradient><linearGradient id="beam" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff6b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff6b0" stop-opacity="0"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5bc8f0"/><stop offset="1" stop-color="#2f8fd8"/></linearGradient></defs>${s}</svg>`;
 
 /* ===================== LEVEL 1 · KHU RỪNG BAN ĐÊM ===================== */
 (()=>{let s=`<rect width="1200" height="700" fill="#24305e"/>`;for(let y=0;y<260;y+=36)s+=`<rect y="${y}" width="1200" height="18" fill="#2a3768"/>`;
@@ -304,6 +304,68 @@ const FARMER={build:'adult',hair:'side',hairC:'#8a5a32',hat:'straw',top:'check',
  s+=bag(20,600,[(x,y)=>hammer(x-6,y+6,.55),(x,y)=>nails(x,y,.9),(x,y)=>bucket(x,y+4,.75),(x,y)=>`<path d="M${x-20} ${y+10} q20 -30 40 0" stroke="#4f9a3e" stroke-width="7" fill="none"/>`]);
  s+=R(20,14,260,44,'#fff',16,4)+T(40,44,'⏰ Rain in 1:30!',17,'#e8453c','start',900);
  out('L4',s)})();
+
+
+/* ============ LEVEL 5 · TRƯỜNG CŨ · phòng nhạc có ma ============ */
+const ghost=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="bob"><circle r="90" fill="url(#gg)"/>${P('M-50 40 V-20 C-50 -70 50 -70 50 -20 V40 L35 28 L20 42 L5 28 L-10 42 L-25 28 L-40 42Z','#f4f8ff',4)}${E(-18,-18,7,10,K,0)}${E(18,-18,7,10,K,0)}${C(-15,-22,2.5,'#fff',0)}${C(21,-22,2.5,'#fff',0)}${P('M-10 6 q10 -8 20 0','none',3.5)}<path d="M-26 -4 q2 10 0 16" stroke="#5bc0eb" stroke-width="5" fill="none" stroke-linecap="round"/>${E(-30,-2,8,4,'#ffc2d6',0)}${E(30,-2,8,4,'#ffc2d6',0)}</g></g>`;
+const teddy=(x,y,k,f='#b07a4a',o=K,sw=3.5)=>`<g transform="translate(${x} ${y}) scale(${k})"><g stroke="${o}" stroke-width="${sw}"><circle cx="-14" cy="-34" r="8" fill="${f}"/><circle cx="14" cy="-34" r="8" fill="${f}"/><ellipse cx="0" cy="8" rx="20" ry="22" fill="${f}"/><circle cx="0" cy="-22" r="17" fill="${f}"/><ellipse cx="0" cy="-17" rx="7" ry="5" fill="#e8c9a0"/></g><circle cx="-6" cy="-25" r="2.4" fill="${K}"/><circle cx="6" cy="-25" r="2.4" fill="${K}"/></g>`;
+const flash=(x,y,ang,len=360)=>`<path d="M${x} ${y} L${x+len*Math.cos(ang-.22)} ${y+len*Math.sin(ang-.22)} A${len} ${len} 0 0 1 ${x+len*Math.cos(ang+.22)} ${y+len*Math.sin(ang+.22)}Z" fill="url(#beam)" opacity=".75"/>`;
+(()=>{let s=`<rect width="1200" height="700" fill="#3a3550"/>`;for(let x=0;x<1200;x+=50)s+=`<rect x="${x}" y="0" width="25" height="470" fill="#413c5a"/>`;
+ // cửa sổ trăng + mạng nhện
+ s+=R(470,70,200,160,'#1d2340',8,5)+P('M570 70 V230 M470 150 H670','none',5)+C(620,112,24,'#fff3b0',0)+C(632,104,22,'#1d2340',0);
+ s+=P('M1200 0 L1120 0 M1200 0 L1200 80 M1200 0 L1130 70 M1150 0 Q1170 30 1200 30 M1130 0 Q1160 50 1200 60','none',2).replace(`stroke="${K}"`,'stroke="#c8c4d8"');
+ // bảng đen + nốt nhạc phấn + chữ bí ẩn
+ s+=R(80,90,330,190,'#2f4a3a',8,5)+R(70,280,350,14,'#8a5a32',3,4)+T(245,150,'♪  ♫  ♪',40,'#f4f8ff')+T(245,200,'C – E – G – C',26,'#ffe873')+T(245,248,'Play me to open the door!',16,'#dfe8e0','middle',700);
+ // đàn piano + khung ảnh lệch + tủ đồ
+ s+=R(720,250,330,190,'#1f1a17',10,4)+R(740,330,290,40,'#fff',2,3)+[...Array(13)].map((_,i)=>P(`M${762+i*22} 330 V370`,'none',2)).join('')+[...Array(10)].map((_,i)=>i%7==2||i%7==6?'':R(754+i*28,330,14,24,K,2,0)).join('')+R(760,270,90,40,'#f6e7c1',2,3)+P('M770 282 H840 M770 296 H826','none',2);
+ s+=`<g transform="rotate(-12 940 150)">${R(880,100,120,100,'#c9a27a',6,5)+R(894,114,92,72,'#dfe8f5',3,3)+C(940,140,14,'#bbb',2.5)+R(922,156,36,26,'#bbb',4,2.5)}</g>`+T(1010,215,'?',30,'#ffe873');
+ // sàn gỗ
+ s+=`<rect y="470" width="1200" height="240" fill="#6b5442"/>`;for(let y=470;y<710;y+=34)s+=P(`M0 ${y} H1200`,'none',2.5).replace(`stroke="${K}"`,'stroke="#4b3a2e"');
+ // bàn học cũ + gấu bông lẫn sau rèm/ghế
+ s+=R(480,420,200,22,'#8a5a32',4,4)+P('M496 442 V520 M664 442 V520','none',6)+R(170,500,150,18,'#8a5a32',4,4)+P('M184 518 V580 M306 518 V580','none',6);
+ s+=teddy(1060,450,.5,'#4b3a40','#2c2530',2.4)+R(150,470,190,20,'#6b5442',0,0).replace('fill="#6b5442"','fill="#6b5442" opacity="0"');
+ // bóng tối + đèn pin
+ s+=`<rect width="1200" height="700" fill="#090718" opacity=".45"/>`+flash(560,560,-0.62,520);
+ s+=ghost(980,200,1.05);
+ // nhân vật
+ [[120,690],[195,686]].forEach(([x,y],i)=>s+=person(KIDS[i+3],x,y,122,false,'walk',-i*.2));
+ s+=person(ME,560,690,160,false,'walk',0)+R(490,668,140,26,'#ffd23f',12,3.5)+T(560,687,NAME+' · LEADER',13,K);
+ s+=R(588,566,30,14,'#ffd23f',4,3)+person(GUIDE,400,686,168,false,'walk',-.3);
+ s+=bubble(700,60,'Boo-hoo! I lost my teddy bear…',330,'#f4f8ff','r');
+ s+=R(760,470,420,74,'#e9f7ff',16,4)+T(780,498,'🎤 Don’t run! Ask the ghost:',15,'#3567c9','start',900)+T(780,528,'“What’s the matter? Can we help you?”',15,K,'start',800);
+ s+=quest(20,288,320,'🏫 OLD SCHOOL QUEST',['Find the key to the music room','Read the clue on the board','Say hello to the ghost','Find the ghost’s teddy bear','Play C–E–G–C on the piano','Put the photo back on the wall'],2);
+ s+=R(475,14,250,44,'#fff',16,4)+T(600,44,'LEVEL 5 · OLD SCHOOL',18,K);
+ s+=bag(20,14,[(x,y)=>keyI(x+4,y,.8),(x,y)=>`<g>${R(x-20,y-16,40,32,'#f6e7c1',3,3)}${P(`M${x-12} ${y-6} H${x+12} M${x-12} ${y+4} H${x+6}`,'none',2)}</g>`],'🎒 Bag');
+ out('L5',s)})();
+
+/* ============ LEVEL 6 · VŨ TRỤ · bay tới hành tinh tím ============ */
+const crystal=(x,y,k,c,o=K,sw=3.5)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 -40 L16 -14 L10 20 H-10 L-16 -14Z" fill="${c}" stroke="${o}" stroke-width="${sw}" stroke-linejoin="round"/><path d="M0 -40 L0 20 M-16 -14 H16" fill="none" stroke="${o}" stroke-width="${sw*.6}"/></g>`;
+const alien=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="walk">${E(0,0,40,8,'rgba(0,0,0,.25)',0)}${P('M-16 -10 V-50 M16 -10 V-50','none',8)}${E(0,-80,36,40,'#7ee07a',4)}${P('M-14 -150 L-24 -180 M14 -150 L24 -180','none',4)}${C(-24,-184,7,'#ffd23f',3)}${C(24,-184,7,'#ffd23f',3)}${E(0,-140,42,34,'#7ee07a',4)}${C(-14,-146,10,'#fff',3)}${C(14,-146,10,'#fff',3)}${C(0,-160,8,'#fff',3)}${C(-14,-145,4.5,K,0)}${C(14,-145,4.5,K,0)}${C(0,-159,3.5,K,0)}${P('M-12 -124 q12 10 24 0','none',3.5)}${P('M-36 -84 L-58 -110 M36 -84 L58 -60','none',8)}${C(-60,-114,8,'#7ee07a',3.5)}</g></g>`;
+const rocket=(x,y,k,broken)=>`<g transform="translate(${x} ${y}) scale(${k})">${P('M-40 0 L-70 40 H-36Z M40 0 L70 40 H36Z','#e8453c',4)}${P('M-40 40 V-80 C-40 -150 0 -190 0 -190 C0 -190 40 -150 40 -80 V40Z','#f4f8ff',4)}${C(0,-90,20,'#5bc0eb',4)}${R(-40,10,80,30,'#e8453c',2,4)}${broken?P('M-10 -40 l10 14 l-8 10 l12 14','none',3.5)+R(-30,42,60,10,'#555',2,3)+`<g opacity=".7">${C(-18,62,8,'#bbb',0)}${C(4,70,10,'#ccc',0)}</g>`:''}</g>`;
+(()=>{let s=`<rect width="1200" height="700" fill="#1b1442"/>`;for(let y=0;y<380;y+=36)s+=`<rect y="${y}" width="1200" height="18" fill="#22195a"/>`;
+ for(let i=0;i<60;i++)s+=`<circle cx="${(i*211)%1200}" cy="${(i*97)%360}" r="${1+i%3}" fill="#fff" ${i%4?'':'class="glow"'}/>`;
+ s+=C(400,110,50,'#ff8fb3',4)+E(400,110,80,16,'none',4)+P('M350 100 q50 16 100 0','none',3)+C(180,90,26,'#ffd23f',4);
+ // mặt hành tinh tím + đá + hố
+ s+=`<path d="M-10 380 C200 340 420 370 640 350 C860 330 1020 360 1210 340 V710 H-10Z" fill="#8a6ad8" ${S(4)}/>`+`<path d="M-10 470 C300 440 600 470 900 450 C1050 440 1150 455 1210 450 V710 H-10Z" fill="#9b7de6" ${S(4)}/>`;
+ [[200,520,60],[700,620,80],[1000,560,50],[420,430,40]].forEach(([x,y,r])=>s+=E(x,y,r,r*.3,'#7a5ac8',3.5));
+ const rockP=(x,y,w,h)=>P(`M${x-w} ${y} C${x-w} ${y-h} ${x-w*.2} ${y-h*1.2} ${x+w*.2} ${y-h} C${x+w*.6} ${y-h*1.1} ${x+w} ${y-h*.6} ${x+w} ${y}Z`,'#6c4fb8',4);
+ // pha lê tím lẫn giữa đá tím + 1 pha lê xanh lẫn sau cây ngoài hành tinh
+ s+=rockP(560,520,70,60)+crystal(586,500,.5,'#9b7de6','#5e44a8',2.4)+rockP(640,540,50,44)+rockP(470,640,60,40)+crystal(500,622,.42,'#a98aef','#6c4fb8',2.4)+rockP(452,646,30,22);
+ const plantA=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="sway">${P('M0 0 C-6 -40 6 -80 0 -110','none',8).replace(`stroke="${K}"`,'stroke="#3fb68b"')}${C(0,-120,22,'#ff8fb3',4)}${C(-26,-70,14,'#5bc0eb',3.5)}${C(24,-56,12,'#5bc0eb',3.5)}</g></g>`;
+ s+=plantA(140,470,1)+plantA(860,470,.8)+crystal(846,412,.42,'#5bc0eb','#3d8fb8',2.4)+plantA(1150,520,1.1);
+ // tên lửa của đoàn + tên lửa hỏng của bạn ngoài hành tinh
+ s+=rocket(560,430,.6,false)+rocket(960,460,.85,true);
+ s+=alien(1080,640,.9);
+ // nhân vật đội mũ bảo hiểm
+ [[230,690],[300,686]].forEach(([x,y],i)=>s+=person(Object.assign({},KIDS[i],{hat:'helmet',hatC:'#f4f8ff'}),x,y,122,false,'walk',-i*.2));
+ s+=person(Object.assign({},GUIDE,{hat:'helmet',hatC:'#f4f8ff'}),420,686,168,false,'walk',-.3);
+ s+=person(Object.assign({},ME,{hat:'helmet',hatC:'#ffd23f'}),760,680,160,false,'walk',0)+R(690,658,140,26,'#ffd23f',12,3.5)+T(760,677,NAME+' · LEADER',13,K);
+ s+=bubble2(700,180,'Hello! My rocket is broken. Can you find','three purple crystals and one blue crystal?',430,'#e9ffe6');
+ s+=R(20,460,0,0,'#fff',0,0)+R(20,300,0,0,'#fff',0,0);
+ s+=quest(20,150,320,'🚀 SPACE QUEST',['Put on your space suit','Count down: 10 … 1, blast off!','Fly up, down, left, right — no rocks!','Land and meet a new friend','Find 4 crystals','Fix the rocket & take a photo'],4);
+ s+=R(475,14,250,44,'#fff',16,4)+T(600,44,'LEVEL 6 · SPACE',18,K);
+ s+=R(870,14,310,96,'#fff',16,4)+T(890,44,'💎 CRYSTALS',16,'#e8453c','start',900)+crystal(910,92,.45,'#9b7de6')+T(935,88,'0/3',16,K,'start',800)+crystal(1010,92,.45,'#5bc0eb')+T(1035,88,'0/1',16,K,'start',800)+hintBtn(1080,62,false,'').replace(/<rect[^>]*>/,'')+T(1120,88,'💡 3',16,K,'start',900);
+ out('L6',s)})();
 
 document.body.dataset.ok=1;
 </script></body></html>
