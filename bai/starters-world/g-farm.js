@@ -26,8 +26,8 @@ const PL={sheep:'sheep'};const pl=w=>PL[w]||w+'s';
 const PLACES=['barn','pond','field'];const PENS=['red','blue','green','yellow'];const PENC={red:'#e63946',blue:'#3a86ff',green:'#2b9348',yellow:'#ffbe0b'};
 const okPlace=(k,p)=>k==='duck'?p==='pond':p!=='pond';
 const nm=(c,k)=>`the ${c} ${k}`;
-const feedS=(c,k)=>`Feed the ${c} ${k}.`;
-const putS=(n,c,k,p)=>`Put ${n===1?'the '+c+' '+k:SW.n2w(n)+' '+c+' '+pl(k)} in the ${p}${PENS.includes(p)?' pen':''}.`;
+const feedS=(c,k)=>SW.cfg.feedS?SW.cfg.feedS(c,k):`Feed the ${c} ${k}.`;
+const putS=(n,c,k,p)=>SW.cfg.putS?SW.cfg.putS(n===1?'the '+c+' '+k:SW.n2w(n)+' '+c+' '+pl(k),p+(PENS.includes(p)?' pen':'')):`Put ${n===1?'the '+c+' '+k:SW.n2w(n)+' '+c+' '+pl(k)} in the ${p}${PENS.includes(p)?' pen':''}.`;
 const CFG=[{mode:'feed',R:8,show:'pic+text'},{mode:'herd',R:6,show:'text',zones:PLACES},{mode:'pen',R:5,show:'audio',zones:PENS,t:50}];
 let S=null;
 function stop(){if(!S)return;S.dead=true;S.tm&&S.tm.stop();(S.to||[]).forEach(clearTimeout);cancelAnimationFrame(S.raf);S.ro&&S.ro.disconnect();if(S.R3){S.R3.dispose()}S=null}

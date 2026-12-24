@@ -26,7 +26,7 @@ const SPOT=[['on','bed',17,37,0],['under','bed',24,70,1],['on','table',50,50,0],
 let S=null;
 function stop(){if(!S)return;S.dead=true;S.tm&&S.tm.stop();S=null}
 const be=it=>(it.c==='m'&&/s$/.test(it.w))||it.w==='glasses'?'are':'is';
-const clue=(it,sp)=>`The ${it.w} ${be(it)} ${sp[0]} the ${sp[1]}.`;
+const clue=(it,sp)=>SW.cfg.clue?SW.cfg.clue(it.w,sp[0],sp[1],be(it)):`The ${it.w} ${be(it)} ${sp[0]} the ${sp[1]}.`;
 const CFG=[{R:6,n:4,dup:0,txt:1,cover:0},{R:6,n:6,dup:1,txt:0,cover:0},{R:6,n:6,dup:1,txt:0,cover:1,t:25}];
 function start(el,lv){const C=CFG[lv];const r=SW.items(['toy','school','home','clothes','pet'],8);if(r.borrowed)SW.toast(`Unit đã chọn ít đồ vật, thám tử mượn thêm ${r.borrowed} đồ của unit khác 🔍`,2400);
   S={lv,C,items:r.list.filter(x=>!/[*+]/.test(x.img)),r:0,ok:0,miss:0};

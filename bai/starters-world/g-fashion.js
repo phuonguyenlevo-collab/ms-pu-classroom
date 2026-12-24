@@ -25,7 +25,7 @@ const COL={red:'#ef4444',blue:'#3b82f6',green:'#22c55e',yellow:'#facc15',pink:'#
 // món đồ: vùng trên người mẫu + hình
 const IT={'T-shirt':{z:'top',img:'1f455'},shirt:{z:'top',img:'shirt'},dress:{z:'top',img:'1f457'},jacket:{z:'coat',img:'1f9e5'},jeans:{z:'bot',img:'1f456'},skirt:{z:'bot',img:'skirt'},shoes:{z:'shoe',img:'1f45f'},socks:{z:'sock',img:'1f9e6'},hat:{z:'hat',img:'1f452'},bag:{z:'bag',img:'1f45c'},glasses:{z:'gl',img:'1f453'}};
 const PLUR=new Set(['jeans','shoes','socks','glasses']);
-const req=(c,w)=>`I want ${PLUR.has(w)?'':'a '}${c} ${w}.`;
+const req=(c,w)=>SW.cfg.req?SW.cfg.req((PLUR.has(w)?'':'a ')+c+' '+w):`I want ${PLUR.has(w)?'':'a '}${c} ${w}.`;
 function model(W){const L='#5b3a29',sw=`stroke="${L}" stroke-width="4" stroke-linejoin="round"`;const sk='#ffe0c7';const g=z=>W[z];
   const top=g('top'),bot=g('bot'),coat=g('coat'),shoe=g('shoe'),sock=g('sock'),hat=g('hat'),bag=g('bag'),gl=g('gl');
   let s=`<svg viewBox="0 0 200 330">`;

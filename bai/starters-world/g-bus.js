@@ -22,7 +22,7 @@ const css=`
 `;
 const PLACES=(SW.cfg&&SW.cfg.places)||[['zoo','1f981'],['park','1f3de'],['beach','1f3d6'],['school','1f3eb'],['shop','1f3ec'],['house','1f3e0'],['playground','1f6dd'],['garden','1f3e1'],['flat','1f3e2']];
 const COLS=6,ROWS=4; // giao lộ 6×4, các nơi nằm trong ô giữa
-const say=p=>`Can you take me to the ${p}, please?`;
+const say=p=>SW.cfg.busLine?SW.cfg.busLine(p):`Can you take me to the ${p}, please?`;
 let S=null;
 function stop(){if(!S)return;S.dead=true;document.removeEventListener('keydown',S.key);S.tm&&S.tm.stop();S=null}
 const CFG=[{N:4,show:'pic+word',fuel:0},{N:5,show:'word',fuel:0},{N:6,show:'audio',fuel:1}];

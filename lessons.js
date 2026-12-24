@@ -161,6 +161,17 @@ window.PU_LESSONS=[
 "path": "bai/ErS1ZU2zAxdemEtmuzp4DU/index.html"
 },
 {
+"id": "sw-flyers",
+"g": 2,
+"mon": "English",
+"loai": "Trò chơi",
+"ten": "🗺️ Flyers World · Thế giới game",
+"mota": "Bản đồ 14 trò chơi nhập vai với từ vựng Cambridge A2 Flyers theo 12 chủ đề (động vật, quần áo, đồ ăn, sức khoẻ, nơi chốn, nghề nghiệp, thời tiết…), câu thoại theo ngữ pháp Flyers (quá khứ đơn/tiếp diễn, hiện tại hoàn thành, be going to, should/might, so sánh nhất, câu if): Nhà hàng, Siêu thị, Adventure Camp 6 level, Picture Gallery, Ếch nhảy lá sen, Giải cứu công chúa, Chạy vượt ải, Thám tử, Nông trại, Bác sĩ, Câu cá, Xe buýt quanh thành phố, Tiệm thời trang, Đua xúc xắc · giọng Heart/Bella",
+"an": false,
+"tt": 2.05,
+"path": "bai/flyers-world/index.html"
+},
+{
 "id": "PW2XeyM2eDRzWN1AdM7ZMB",
 "g": 2,
 "mon": "English",

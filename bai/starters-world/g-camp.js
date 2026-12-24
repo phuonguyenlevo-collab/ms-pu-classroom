@@ -5,7 +5,9 @@
 (function(){
 const {$,$$,esc,shuffle,pick}=SW;const CA=window.CA;if(!CA)return;
 const {K,R,P,C,E,T,S:SK}=CA;
-const HARD=(SW.cfg&&SW.cfg.lid)==='sw-movers';
+const HARD=/sw-(movers|flyers)/.test((SW.cfg&&SW.cfg.lid)||'');
+/* Flyers: câu thoại nâng cấp (bai/flyers-world/fly.js → SW_CFG.camp) */
+const FLY=SW.cfg&&SW.cfg.camp;const TF=x=>{if(!FLY||x==null||typeof x!=='string')return x;return FLY.map[x.replace(/’/g,"'")]||x};
 const css=`
 .stage.adventure{background:#fff6dc;display:flex;flex-direction:column}
 .cp-q{display:flex;gap:.35em;flex-wrap:wrap;padding:.4em .7em;background:#fff;border-bottom:4px solid var(--ink)}
@@ -319,6 +321,9 @@ const LV=[
    GL('What an amazing trip to space!')]}
 ];
 
+if(FLY)LV.forEach(L=>{for(const k in L.hint||{})L.hint[k]=TF(L.hint[k]);L.steps.forEach(st=>{['g','t','win','intro','wrong'].forEach(k=>st[k]=TF(st[k]));if(typeof st.after==='string')st.after=TF(st.after);
+ st.then&&(st.then.g=TF(st.then.g));(st.more||[]).forEach(m=>m.g=TF(m.g));(st.opts||[]).forEach(o=>o.t=TF(o.t));
+ if(st.type==='place')st.list.forEach(x=>{x.r=TF(x.t.replace(/^Put/,'I put'));x.t=TF(x.t)});if(st.type==='qa'&&FLY.qa)st.list=FLY.qa})});
 /* ---------- khung chơi ---------- */
 function frame(el){el.innerHTML=`<div class="cp-q" id="cpQ"></div><div class="cp-main"><div class="cp-wrap"><div class="cp-sc" id="cpSc"></div><div class="cp-b" id="cpB"></div><div class="cp-m" id="cpM"></div></div><div class="cp-a" id="cpA"></div></div>`;
  const sc=$('#cpSc');sc.innerHTML=S.L.scene();S.sc=sc;const svg=sc.querySelector('svg');
@@ -330,7 +335,7 @@ function frame(el){el.innerHTML=`<div class="cp-q" id="cpQ"></div><div class="cp
 function vQ(){$('#cpQ').innerHTML=S.L.steps.filter(x=>x.q).map((x,i)=>`<span class="${i<S.qi?'d':i===S.qi?'c':''}"><i>${i<S.qi?'✓':i+1}</i>${esc(x.q)}</span>`).join('')}
 function hud(){$('#hud').innerHTML=`<span class="chip">✔ ${S.ok}</span><span class="chip">✘ ${S.err}</span><span class="chip">💡 ${S.hl}</span>`}
 /* nói: who = emoji người nói · giọng: thầy/bạn gái Heart, nhân vật khác Bella */
-function say(t,who,cls){if(!S)return Promise.resolve();who=who||'🧑‍🏫';S.bT=t;S.bV=who==='🧑‍🏫'?'h':'b';const b=$('#cpB');b.className='cp-b '+(cls||'');b.innerHTML=`<span class="who">${who}</span><span>${esc(t)}</span><button class="rp" data-rp title="Nghe lại">🔊</button>`;return SW.say(t,S.bV)}
+function say(t,who,cls){if(!S)return Promise.resolve();t=TF(t);who=who||'🧑‍🏫';S.bT=t;S.bV=who==='🧑‍🏫'?'h':'b';const b=$('#cpB');b.className='cp-b '+(cls||'');b.innerHTML=`<span class="who">${who}</span><span>${esc(t)}</span><button class="rp" data-rp title="Nghe lại">🔊</button>`;return SW.say(t,S.bV)}
 const act=h=>{$('#cpA').innerHTML=h};
 const q$=s=>S.sc.querySelector(s);
 const show=sel=>sel&&sel.split(',').forEach(x=>{const e=q$(x);e&&e.classList.remove('hide')});
@@ -411,7 +416,7 @@ STEP.place=async st=>{const s=S;for(const it of st.list){if(!alive(s))return;
   [...S.sc.querySelectorAll('.cp-s')].forEach(x=>{if(!x.classList.contains('full'))x.classList.add('pulse')});say(it.t);
   await new Promise(res=>{S.onAct=e=>{if(e.target.closest('[data-again]'))say(it.t)};
    S.onTap=t=>{if(!t||!t.classList.contains('cp-s')||t.classList.contains('full'))return;
-    if(t.dataset.s===it.s){S.onTap=null;t.classList.add('full');t.classList.remove('pulse');t.querySelector('.fill').classList.remove('hide');good();say(it.t.replace(/^Put/,'I put'),'🙋','alt');setTimeout(res,1400)}
+    if(t.dataset.s===it.s){S.onTap=null;t.classList.add('full');t.classList.remove('pulse');t.querySelector('.fill').classList.remove('hide');good();say(it.r||it.t.replace(/^Put/,'I put'),'🙋','alt');setTimeout(res,1400)}
     else{t.classList.add('shake');setTimeout(()=>t.classList.remove('shake'),400);bad('Chưa đúng chỗ, nghe lại nhé!');say(it.t)}}})}
  [...S.sc.querySelectorAll('.cp-s')].forEach(x=>x.classList.remove('pulse'))};
 STEP.tap=async st=>{const s=S;show(st.show);let n=st.n||1,tm=null;
@@ -447,9 +452,9 @@ SW.GAMES.adventure={title:'Adventure Camp',en:'ADVENTURE CAMP',host:'explorer',
  start(el,lv){stop();SW.css('cp-css',css);S={L:LV[lv],lv,to:[],ok:0,err:0,hl:0,qi:0};frame(el);hud();play()},stop};
 /* danh sách câu để thu giọng: node -e "…require camp…; SW_CAMP.all()" */
 window.__cpS=()=>S;
-window.SW_CAMP={LV,dirLine,all(){const out=new Set();const add=t=>t&&out.add(String(t).replace(/’/g,"'"));
+window.SW_CAMP={LV,dirLine,all(){const out=new Set();const add=t=>t&&out.add(String(TF(t)).replace(/’/g,"'"));
  LV.forEach(L=>{Object.values(L.hint||{}).forEach(add);L.steps.forEach(st=>{add(st.g);add(st.t);add(st.win);add(st.intro);typeof st.after==='string'&&add(st.after);st.then&&add(st.then.g);
-  (st.list||[]).forEach(x=>{add(x.t);add(x.g);x.t&&add(x.t.replace(/^Put/,'I put'))});(st.more||[]).forEach(m=>add(m.g));
+  (st.list||[]).forEach(x=>{add(x.t);add(x.g);x.t&&add(x.r||x.t.replace(/^Put/,'I put'))});(st.more||[]).forEach(m=>add(m.g));
   (st.opts||[]).forEach(o=>{if(o.t&&o.ok&&st.type==='choose')add(/[.!?]$/.test(o.t)?o.t:o.t+'!')});(st.all||[]).forEach(x=>add(x+'!'));
   if(st.type==='dir')st.rounds.forEach(r=>add(dirLine(r)));if(st.type==='clean')st.items.forEach(i=>add(`Let's clean the ${i}.`))})});
  Object.values(NAMEK).forEach(n=>add((/^[aeiou]/.test(n)?'An ':'A ')+n+'!'));

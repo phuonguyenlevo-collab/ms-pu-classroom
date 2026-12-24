@@ -7,7 +7,7 @@
    L6 🎤 Em là khách: NÓI để mua đồ, nói size, hỏi giá, trả tiền */
 (function(){
 const {$,$$,esc,shuffle,pick}=SW;const M=window.SW_MART;if(!M)return;
-const HARD=(SW.cfg&&SW.cfg.lid)==='sw-movers';
+const HARD=/sw-(movers|flyers)/.test((SW.cfg&&SW.cfg.lid)||'');
 const css=`
 .stage.market{display:flex;flex-direction:column;background:#fff6dc}
 .mt-top{display:flex;align-items:center;gap:.6em;padding:.35em .8em;border-bottom:5px solid var(--ink);background:#fff;flex-wrap:wrap}

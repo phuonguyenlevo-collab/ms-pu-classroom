@@ -4,7 +4,7 @@
    (L6 nói – g-shop.js) · hình 3D Fluent Emoji (MIT) */
 (function(){
 const {$,$$,esc,shuffle,pick}=SW;const LN=SW_LINES;
-const HARD=(SW.cfg&&SW.cfg.lid)==='sw-movers';
+const HARD=/sw-(movers|flyers)/.test((SW.cfg&&SW.cfg.lid)||'');
 const B3=((SW.cfg&&SW.cfg.base)||'')+'img3d/';const H3=new Set(window.SW_3D||[]);
 const p3=(code,cls)=>{const [c,k]=String(code).split('*');return Array(+k||1).fill(c.split('+').map(x=>H3.has(x)?`<img class="p3 ${cls||''}" src="${B3+x}.webp" alt="">`:SW.pic(x,cls)).join('')).join('')};
 SW.pic3=p3;
