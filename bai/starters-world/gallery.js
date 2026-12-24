@@ -1,6 +1,6 @@
 /* MS.UYÊN ART GALLERY – luồng chơi: vào cửa → đi dạo → bấm tranh → nhiệm vụ nói */
 (function(){
-const W=/[?&]w=movers/.test(location.search)?'movers':'starters',MV=W==='movers';
+const W=(location.search.match(/[?&]w=(movers|flyers)/)||[])[1]||'starters',MV=W!=='starters',FL=W==='flyers';/* MV = bậc cao hơn Starters, FL = Flyers */
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],{SC,A,wrap,url}=GA,L=GA_LINES;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pick=a=>a[Math.random()*a.length|0],shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -25,7 +25,7 @@ function pairSvg(id){const f=(v,x)=>`<svg x="${x}" y="8" width="588" height="784
 /* ---- người chơi, lượt, tiến độ ---- */
 const ME={hair:'pig',hairC:'#1f1a17',top:'hoodie',topC:'#ff8a2b',bottom:'shorts',pantsC:'#3d5a98',shoe:'#ffffff',face:'grin',acc:['backpack','clip'],bagC:'#3fb68b'};
 const me=()=>Object.assign({},ME,GZ.load()||{}),HOST={hair:'side',hairC:'#4a3326',top:'blazer',topC:'#1d5a55',top2:'#e8453c',face:'happy',acc:['glasses'],build:'adult'};const hostImg=GZ.url(HOST,'bust');
-let RO={mode:'solo',name:'',roster:[],cls:''},bag=[],turn='',PG={};const pkey=()=>(MV?'ga-prog-m-':'ga-prog-')+(RO.mode||'solo')+'-'+(RO.cls||RO.name||'');
+let RO={mode:'solo',name:'',roster:[],cls:''},bag=[],turn='',PG={};const pkey=()=>({movers:'ga-prog-m-',flyers:'ga-prog-f-'}[W]||'ga-prog-')+(RO.mode||'solo')+'-'+(RO.cls||RO.name||'');
 const name=()=>(localStorage.getItem('sw-avatar-name')||(RO.mode==='solo'&&RO.name&&RO.name!=='Cục Dàng'?RO.name:'')||'PU').trim().slice(0,12);
 function nextTurn(){const R=(RO.roster||[]).filter(Boolean);if(!R.length)return;if(!bag.length)bag=shuffle(R.filter(n=>n!==turn));if(!bag.length)bag=R.slice();turn=bag.shift();lbl();sfx('pick');toast('🎤 Mời bạn <b>'+esc(turn)+'</b>!')}
 const lbl=()=>{$('#bTurn').hidden=RO.mode!=='group';$('#tLbl').textContent=turn||'Gọi tên'};
@@ -90,8 +90,8 @@ function ask(host,o){host.innerHTML=`<div class="card">${o.label?`<span class="t
  <div class="row"><button class="mic" data-b="mic">🎤 Bấm rồi nói</button><input class="inp" placeholder="⌨️ hoặc gõ câu trả lời…"><button class="pb go" data-b="go">Gửi</button></div><div data-r></div></div>`;
  const g=s=>host.querySelector(s),tog=s=>{g(s).hidden=!g(s).hidden};let tries=0,lock=false;
  const judge=async t=>{if(lock||!t||!t.trim())return;lock=true;stop();const ses=S;g('[data-r]').innerHTML=`<div class="res">🗣️ “${esc(t)}” · đang chấm…</div>`;tries++;
-  let r;if(o.check){const ok=o.check(t);r={score:ok?10:3,corrected:ok?'':o.a}}else r=await YLE.grade({q:o.q,ans:t,level:GAL.world==='movers'?'Movers':'Starters',model_answer:o.a,keywords:o.k,context:S.d.title,free:!!o.free});if(S!==ses||!host.isConnected)return;lock=false;
-  const n=norm(t).split(' ').length,sh=MV&&!o.check&&n<(o.free?25:5),sc=Math.min(+r.score||0,sh?6:10);if(sh&&sc>=5)r.tip_vi='Đúng ý rồi! Bậc Movers thì em nói dài hơn nhé, thêm because, so hoặc and.';const st=sc>=8?3:sc>=5?2:1,ok=sc>=5;sfx(ok?'ok':'no');if(ok)party();const fb=pick(L.ok);
+  let r;if(o.check){const ok=o.check(t);r={score:ok?10:3,corrected:ok?'':o.a}}else r=await YLE.grade({q:o.q,ans:t,level:W[0].toUpperCase()+W.slice(1),model_answer:o.a,keywords:o.k,context:S.d.title,free:!!o.free});if(S!==ses||!host.isConnected)return;lock=false;
+  const n=norm(t).split(' ').length,sh=MV&&!o.check&&n<(FL?o.free?40:7:o.free?25:5),sc=Math.min(+r.score||0,sh?6:10);if(sh&&sc>=5)r.tip_vi=FL?'Đúng ý rồi! Bậc Flyers thì em nói dài hơn nhé, thêm because, although, if hoặc which.':'Đúng ý rồi! Bậc Movers thì em nói dài hơn nhé, thêm because, so hoặc and.';const st=sc>=8?3:sc>=5?2:1,ok=sc>=5;sfx(ok?'ok':'no');if(ok)party();const fb=pick(L.ok);
   g('[data-r]').innerHTML=`<div class="res ${ok?'ok':''}"><div class="st">${'⭐'.repeat(st)}</div>🗣️ “${esc(t)}”${r.corrected&&norm(r.corrected)!==norm(t)?`<div>✍️ ${ok?'Câu hay hơn':'Em thử nói'}: <b>${esc(r.corrected)}</b></div>`:''}${r.tip_vi?`<div class="vi">${esc(r.tip_vi)}</div>`:''}<div class="row">${ok||tries>1?'<button class="pb go big" data-b="nx">Tiếp ▶</button>':''}<button class="pb" data-b="re">🔁 Nói lại</button></div></div>`;g('[data-r]').scrollIntoView({block:'nearest',behavior:'smooth'});
   host.st=st;o.after?await o.after(ok,t):say(ok?fb:L.near)};
  host.onclick=async e=>{const b=e.target.closest('[data-b]');if(!b)return;const k=b.dataset.b;if(k==='q')say(o.q);if(k==='v')tog('[data-v]');if(k==='h')tog('[data-h2]');if(k==='k')tog('[data-k]');if(k==='ks')say(o.a);if(k==='go')judge(g('.inp').value);if(k==='mic'){const t=await hear(b);t&&judge(t)}if(k==='re'){g('[data-r]').innerHTML='';g('.inp').value=''}if(k==='nx'){stop();o.done(host.st||1)}};
@@ -142,6 +142,6 @@ function key(){const d=S.d,R=[];(d.hs||[]).forEach((h,i)=>R.push([`${i+1}. ${h[2
  $('#pn').innerHTML=`<div class="card"><h3>🔑 Đáp án chi tiết</h3><button class="pb red" id="ka">👁️ Hiện / ẩn tất cả</button>${R.map((r,i)=>`<div style="border-top:2px dashed #ccc;margin-top:.5rem;padding-top:.4rem"><b>${esc(r[0])}</b> <button class="pb" data-t1="${i}">👁️</button><button class="pb" data-t2="${i}">🔊</button><div class="key" data-t3="${i}" hidden>${esc(r[1])}<div class="vi">${esc(r[2]||'')}</div></div></div>`).join('')}</div>`;
  $('#ka').onclick=()=>{const h=$$('[data-t3]').some(x=>x.hidden);$$('[data-t3]').forEach(x=>x.hidden=!h)};$$('[data-t1]').forEach(b=>b.onclick=()=>{const x=$(`[data-t3="${b.dataset.t1}"]`);x.hidden=!x.hidden});$$('[data-t2]').forEach(b=>b.onclick=()=>say(R[+b.dataset.t2][1]))}
 zoom(0);lbl();front();refresh();HALL.cam={x:0,z:1480,yaw:0,y:0};HALL.draw();
-if(W==='movers')$('#bTown').href='../movers-world/index.html';
+if(MV)$('#bTown').href='../'+W+'-world/index.html';
 window.GAL={world:W,open,back,show,tab,goRoom,get S(){return S}};
 })();

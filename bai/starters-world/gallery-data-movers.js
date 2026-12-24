@@ -1,7 +1,7 @@
 /* MS.UYÊN ART GALLERY – BẢN MOVERS: cùng 18 tranh, cùng dạng bài, tiếng Anh cao hơn Starters 1 bậc
-   (quá khứ đơn, so sánh hơn / nhất, because / so / when, câu dài 2 vế, đoán + nêu lý do). Chỉ chạy khi mở gallery.html?w=movers.
+   (quá khứ đơn, so sánh hơn / nhất, because / so / when, câu dài 2 vế, đoán + nêu lý do). Chạy khi mở gallery.html?w=movers (và làm nền cho bản Flyers: gallery-data-flyers.js ghi đè tiếp lên trên).
    say = câu tả mới cho từng điểm bấm (đúng thứ tự hs)  ·  add = điểm bấm thêm  ·  dif = [câu mẫu, [nhóm từ bắt buộc của A, của B]]  ·  phần còn lại ghi đè lên tranh cùng id */
-if(/[?&]w=movers/.test(location.search))(()=>{const M={
+if(/[?&]w=(movers|flyers)/.test(location.search))(()=>{const M={
 /* ================= ROOM 1 ================= */
 market:{intro:'Something went wrong in the supermarket today! Look carefully. What happened, and why?',introVi:'Hôm nay siêu thị có chuyện rồi! Em nhìn kỹ nhé. Chuyện gì đã xảy ra, và vì sao?',
  say:['The mum is smiling because she found everything she wanted.','The little girl is sitting in the trolley because she is tired of walking.','There is some milk, a pineapple and a long loaf of bread in the trolley.','The man in the blue hoodie is crying because he had a bad day.','The eggs broke when they fell on the floor.','The paper bag was too weak, so it broke.','The naughty cat took a fish when nobody was looking.','The shop assistant is putting boxes on the shelf behind the fruit.','The apples are cheaper than the oranges.','You can find the coldest drinks in this fridge.','The bread at the bakery is fresh every morning.','The clock says half past five, so people are buying food for dinner.'],
