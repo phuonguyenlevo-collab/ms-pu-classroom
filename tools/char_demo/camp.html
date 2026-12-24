@@ -13,8 +13,8 @@
 .bob{animation:bb 2.4s ease-in-out infinite}@keyframes bb{50%{transform:translateY(-6px) rotate(1.5deg)}}
 .snk{transform-box:fill-box;transform-origin:20% 90%;animation:snk 1.6s ease-in-out infinite}@keyframes snk{50%{transform:rotate(-6deg) translateX(-6px)}}
 .cloud{animation:cl 30s linear infinite}@keyframes cl{to{transform:translateX(140px)}}
-</style></head><body>
-<div class="sc" id="L1"></div><div class="sc" id="L2"></div><div class="sc" id="L1f"></div><div class="sc" id="L1h"></div>
+.smoke{animation:sm 3s ease-in-out infinite;transform-box:fill-box}@keyframes sm{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}</style></head><body>
+<div class="sc" id="L1"></div><div class="sc" id="L2"></div><div class="sc" id="L1f"></div><div class="sc" id="L1h"></div><div class="sc" id="L2f"></div><div class="sc" id="L3"></div><div class="sc" id="L4"></div>
 <script src="../../bai/starters-world/avatar.js"></script><script src="../../bai/starters-world/art2d.js"></script>
 <script>
 const {K,R,P,C,E,T,IMG}=A2;const S=(w=4)=>`stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -171,5 +171,139 @@ findScene('L1f',false);findScene('L1h',true);
  s+=R(20,20,360,92,'#fff',16,4)+T(40,52,'Step 1 · Put up the tent!',17,'#e8453c','start',900)+T(40,82,'🎤 “Let’s put up the tent.”',17,K,'start',800);
  s+=R(495,20,210,48,'#fff',16,4)+T(600,52,'LEVEL 2 · ISLAND',19,K);
  out('L2',s)})();
+const crab=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="bob">${P('M-30 6 l-14 10 M-26 14 l-12 14 M30 6 l14 10 M26 14 l12 14','none',3.5)}${E(0,6,32,20,'#ff6b4a',4)}${C(-40,-18,12,'#ff6b4a',3.5)}${C(40,-18,12,'#ff6b4a',3.5)}${P('M-10 -12 V-24 M10 -12 V-24','none',3.5)}${C(-10,-28,6,'#fff',3)}${C(10,-28,6,'#fff',3)}${C(-10,-28,2.4,K,0)}${C(10,-28,2.4,K,0)}${P('M-8 14 q8 6 16 0','none',3)}</g></g>`;
+const star=(x,y,s,c='#ffb02e')=>`<g transform="translate(${x} ${y}) scale(${s})">${P('M0 -30 L9 -10 L30 -8 L14 6 L19 28 L0 16 L-19 28 L-14 6 L-30 -8 L-9 -10Z',c,3.5)}${C(-6,-4,2.5,K,0)}${C(6,-4,2.5,K,0)}</g>`;
+const turtle=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${E(-30,14,12,8,'#7bd86a',3.5)}${E(30,14,12,8,'#7bd86a',3.5)}${C(48,-6,14,'#7bd86a',3.5)}${C(52,-10,3,K,0)}${P('M-40 10 C-40 -40 40 -40 40 10Z','#3f9a5a',4)}${P('M-20 -14 L0 -24 L20 -14 L14 4 H-14Z','#56c07a',3)}</g>`;
+/* ============ Dùng chung cho level 2–4 bản mới ============ */
+const palmG=(x,y,s,cls)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}"><path d="M0 0 C10 -80 -10 -160 20 -230" fill="none" stroke="${K}" stroke-width="24" stroke-linecap="round"/><path d="M0 0 C10 -80 -10 -160 20 -230" fill="none" stroke="#c9743b" stroke-width="16" stroke-linecap="round"/>${[[-130,-190],[-100,-290],[30,-330],[150,-270],[140,-180]].map(([a,b])=>{const mx=(20+a)/2,my=(-230+b)/2,dx=a-20,dy=b+230,L=Math.hypot(dx,dy),px=-dy/L*26,py=dx/L*26;return `<path d="M20 -230 Q${mx+px} ${my+py-20} ${a} ${b} Q${mx-px} ${my-py+10} 20 -230Z" fill="#3fb68b" ${S(3.5)}/>`}).join('')}${C(10,-222,11,'#8a5a32',3)}${C(30,-218,11,'#8a5a32',3)}</g></g>`;
+const quest=(x,y,w,title,steps,cur)=>{const h=52+steps.length*38;let s=R(x,y,w,h,'#fff',16,4)+T(x+16,y+32,title,17,'#e8453c','start',900);
+ steps.forEach((t,i)=>{const yy=y+62+i*38,d=i<cur,c=i===cur;s+=C(x+30,yy-6,12,d?'#3fb68b':c?'#ffd23f':'#eee',3)+T(x+30,yy-1,d?'✓':String(i+1),13,d?'#fff':K)+T(x+52,yy,t,14,c?K:d?'#7a7a7a':'#555','start',c?900:600)});return s};
+const bag=(x,y,items,lab='🎒 My bag')=>{const w=60+items.length*78;let s=R(x,y,w,86,'#fff8e6',18,4)+T(x+18,y+26,lab,14,K,'start',900);items.forEach((f,i)=>{s+=R(x+16+i*78,y+34,66,44,'#fff',10,3)+f(x+49+i*78,y+58)});return s};
+const lens=(x,y,r=90)=>`<g>${C(x,y,r,'rgba(255,255,255,.14)',6)}<circle cx="${x}" cy="${y}" r="${r-8}" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>${P(`M${x+r*.7} ${y+r*.7} L${x+r*1.25} ${y+r*1.25}`,'none',22).replace(`stroke-width="22"`,'stroke-width="22"')}<path d="M${x+r*.72} ${y+r*.72} L${x+r*1.22} ${y+r*1.22}" stroke="#8a5a32" stroke-width="13" stroke-linecap="round"/></g>`;
+const hintBtn=(x,y,on,t)=>R(x,y,250,52,on?'#ffe873':'#fff',26,4)+T(x+125,y+33,t,17,K);
+
+/* ============ LEVEL 2 · ĐẢO · tìm con vật (giấu khéo) ============ */
+(()=>{let s=`<rect width="1200" height="700" fill="#8fd8ff"/>`;for(let y=0;y<220;y+=36)s+=`<rect y="${y}" width="1200" height="18" fill="#9fe0ff"/>`;
+ s+=C(150,80,40,'#ffd23f',4)+`<g class="cloud">${A2.cloud(420,70,.7)+A2.cloud(760,110,.55)}</g>`;
+ s+=`<rect y="210" width="1200" height="500" fill="url(#sea)"/>`+P('M-10 210 H1210','none',4)+P('M860 215 Q930 160 1000 195 Q1050 170 1110 215Z','#6cc566',3.5);
+ for(let i=0;i<3;i++)s+=`<g class="wave ${i%2?'b':''}">`+[...Array(9)].map((_,k)=>P(`M${k*150-40+i*40} ${240+i*36} q20 -12 40 0 q20 12 40 0`,'none',3.5).replace(`stroke="${K}"`,'stroke="#fff"')).join('')+'</g>';
+ // vùng nước nông + san hô cam (sao biển 1 lẫn trong san hô)
+ const coral=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="leaf">${P('M0 0 C-4 -30 -24 -40 -22 -60 M0 0 C2 -36 0 -50 8 -72 M0 0 C6 -24 26 -34 28 -54 M8 -40 C16 -48 20 -54 18 -62 M-12 -34 C-20 -40 -28 -42 -34 -40','none',14).replace(`stroke="${K}"`,`stroke="${c}"`)}</g></g>`;
+ s+=`<path d="M560 300 C700 280 860 300 960 330 C900 370 700 380 560 360Z" fill="#7fd3e8" opacity=".7"/>`;
+ [[640,350,'#ff9d4a'],[690,340,'#ffb35c'],[735,352,'#ff9d4a'],[780,342,'#ffb35c'],[830,352,'#ff9d4a']].forEach(([x,y,c])=>s+=coral(x,y,.8,c));
+ const starC=(x,y,k,c,o,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M0 -30 L9 -10 L30 -8 L14 6 L19 28 L0 16 L-19 28 L-14 6 L-30 -8 L-9 -10Z" fill="${c}" stroke="${o}" stroke-width="2.4" stroke-linejoin="round"/>${[[-8,-6],[6,-2],[0,8],[-10,10],[10,12]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2" fill="${o}"/>`).join('')}</g>`;
+ s+=starC(712,326,.5,'#ffa24f','#d9762a',20);
+ // cát
+ s+=`<path d="M-10 400 C200 360 420 380 620 370 C820 360 1000 380 1210 350 V710 H-10Z" fill="#f6dc9a" ${S(4)}/>`;
+ for(let i=0;i<40;i++)s+=`<circle cx="${(i*197)%1200}" cy="${420+(i*67)%270}" r="${2+i%3}" fill="#e3c27a"/>`;
+ s+=`<path d="M-10 410 C200 370 420 390 620 380 C820 370 1000 390 1210 360" fill="none" stroke="#fff" stroke-width="10" opacity=".8" class="wave"/>`;
+ s+=palmG(70,520,1,'sway')+palmG(1130,500,.95,'sway b');
+ // đá rêu (rùa lẫn giữa đá)
+ const rock=(x,y,w,h,c='#8f9a8a')=>P(`M${x-w} ${y} C${x-w} ${y-h} ${x-w*.3} ${y-h*1.1} ${x} ${y-h} C${x+w*.5} ${y-h*1.1} ${x+w} ${y-h*.6} ${x+w} ${y}Z`,c,4)+P(`M${x-w*.5} ${y-h*.55} q${w*.3} -${h*.2} ${w*.6} 0`,'none',2.5);
+ const turtleC=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" stroke="#4f5b46" stroke-width="2.4"><ellipse cx="44" cy="2" rx="11" ry="9" fill="#8f9a6a"/><circle cx="47" cy="-1" r="2" fill="#2c2c2c" stroke="none"/><path d="M-40 10 C-40 -40 40 -40 40 10Z" fill="#7d8a72"/><path d="M-20 -14 L0 -24 L20 -14 L14 4 H-14Z" fill="#8f9a8a"/><path d="M-30 -2 l10 -4 M24 -4 l8 6" fill="none"/></g>`;
+ s+=rock(930,480,70,60)+rock(1060,486,60,52,'#7f8a7a')+turtleC(992,480,.6)+rock(1010,492,26,20,'#8f9a8a')+`<path d="M915 445 q20 -10 40 0 M1040 452 q14 -8 30 0" stroke="#6fa35c" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+ // đống vỏ sò + cua cát lẫn màu cát (chỉ ló mắt)
+ const shellP=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})">${P('M0 -24 C26 -20 32 10 20 20 H-20 C-32 10 -26 -20 0 -24Z',c,3)}${P('M0 -22 V20 M-12 -16 L-10 20 M12 -16 L10 20','none',2)}</g>`;
+ [[460,580,'#ffd0c2'],[490,595,'#f7e6c4'],[515,575,'#ffc2b3'],[545,592,'#f2dcb4'],[478,610,'#ffd0c2'],[530,615,'#f7e6c4']].forEach(([x,y,c])=>s+=shellP(x,y,.6,c));
+ s+=starC(506,620,.42,'#f2c98a','#c99a55',-10);
+ const crabS=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" stroke="#c49a55" stroke-width="2.4"><ellipse cx="0" cy="8" rx="34" ry="12" fill="#ecd08f"/><path d="M-10 -4 V-16 M10 -4 V-16" fill="none"/><circle cx="-10" cy="-19" r="5" fill="#fff"/><circle cx="10" cy="-19" r="5" fill="#fff"/><circle cx="-10" cy="-19" r="2.2" fill="#333" stroke="none"/><circle cx="10" cy="-19" r="2.2" fill="#333" stroke="none"/><ellipse cx="-36" cy="2" rx="9" ry="6" fill="#ecd08f"/><ellipse cx="36" cy="2" rx="9" ry="6" fill="#ecd08f"/></g>`;
+ s+=crabS(640,520,.7)+`<path d="M600 528 q40 -8 80 0" stroke="#f6dc9a" stroke-width="10" fill="none"/>`;
+ // cua 2 nấp dưới đám rong biển
+ s+=crabS(810,630,.6)+`<g class="leaf">${[-30,-12,6,24].map(a=>`<path d="M${810+a} 640 q${a*.3} -30 ${a*.6+6} -54" stroke="#4f8a4a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M${810+a} 640 q${a*.3} -30 ${a*.6+6} -54" stroke="#6fbf62" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+ // đoàn + thầy (góc trái dưới)
+ [[60,690],[125,686]].forEach(([x,y],i)=>s+=person(Object.assign({},KIDS[i+1],{hat:'bucket'}),x,y,118,false,'walk',-i*.2));
+ s+=person(Object.assign({},ME,{hat:'straw',top:'tee',topC:'#ffd23f'}),205,688,140,false,'walk',0)+R(140,668,130,26,'#ffd23f',12,3.5)+T(205,687,NAME+' · LEADER',13,K);
+ s+=person(Object.assign({},GUIDE,{hat:'straw'}),320,684,160,false,'walk',-.3);
+ s+=lens(996,468,78)+sparkle(996,468,.75);
+ s+=bubble2(470,96,'The turtle is between the two big rocks,','on the right, near the sea.',430);
+ s+=card(910,20,270,206,'🏝️ MISSION',[(x,y)=>crab(x+22,y,.45)+T(x+60,y+8,'crab  1/2',17,K,'start',800),(x,y)=>star(x+22,y,.5)+T(x+60,y+8,'starfish  0/2',17,K,'start',800),(x,y)=>turtle(x+22,y+4,.42)+T(x+60,y+8,'turtle  0/1',17,K,'start',800)]);
+ s+=R(20,20,420,92,'#fff',16,4)+T(40,52,'Step 3 · Find the sea animals! 🔍',17,'#e8453c','start',900)+T(40,82,'Move the magnifier. Tap when you see one.',16,K,'start',700);
+ s+=hintBtn(20,126,true,'💡 Hint · 1 left')+R(495,20,210,48,'#fff',16,4)+T(600,52,'LEVEL 2 · ISLAND',19,K);
+ out('L2f',s)})();
+
+/* ============ LEVEL 3 · ĐỀN CỔ · tìm đồ cổ → lau → đặt đúng chỗ → mở hộp → thắp nhang ============ */
+const vase=(x,y,k,c='#3567c9',p='#fff')=>`<g transform="translate(${x} ${y}) scale(${k})">${P('M-10 -60 H10 V-50 C30 -40 34 -10 20 0 H-20 C-34 -10 -30 -40 -10 -50Z',c,3.5)}${P('M-22 -30 C-10 -24 10 -24 22 -30 M-24 -16 C-10 -10 10 -10 24 -16','none',2.5).replace(`stroke="${K}"`,`stroke="${p}"`)}${R(-14,-66,28,8,c,3,3)}</g>`;
+const bell=(x,y,k,c='#e0a92e')=>`<g transform="translate(${x} ${y}) scale(${k})">${P('M-22 0 C-22 -30 -16 -46 0 -46 C16 -46 22 -30 22 0Z',c,3.5)}${R(-26,-4,52,8,c,4,3)}${C(0,-50,5,c,3)}${P('M-14 -20 H14 M-12 -30 H12','none',2.4)}</g>`;
+const fan=(x,y,k,c='#e8453c')=>`<g transform="translate(${x} ${y}) scale(${k})">${P('M0 0 L-38 -30 A48 48 0 0 1 38 -30Z',c,3.5)}${P('M0 0 L-20 -42 M0 0 L0 -48 M0 0 L20 -42','none',2.4)}${C(8,-26,6,'#fff',0)}${C(0,0,4,'#8a5a32',2.4)}</g>`;
+const scroll=(x,y,k,c='#f6e7c1')=>`<g transform="translate(${x} ${y}) scale(${k})">${R(-30,-14,60,28,c,4,3.5)}${R(-36,-18,8,36,'#8a5a32',3,3)}${R(28,-18,8,36,'#8a5a32',3,3)}${P('M-18 -4 H18 M-18 4 H10','none',2.4)}</g>`;
+const coin=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${C(0,0,18,'#ffd23f',3.5)}${R(-6,-6,12,12,'#fff3b0',1,3)}</g>`;
+const keyI=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${C(-16,0,11,'#ffd23f',3.5)}${C(-16,0,4,'#fff8e6',2.4)}${P('M-5 0 H24 V9 M14 0 V8','none',5).replace(`stroke="${K}"`,'stroke="#ffd23f"')}${P('M-5 0 H24 V9 M14 0 V8','none',1.5)}</g>`;
+const lanternR=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="sway">${P('M0 -40 V-26','none',3)}${E(0,0,26,28,'#e8453c',3.5)}${R(-14,-30,28,6,'#ffd23f',2,3)}${R(-14,24,28,6,'#ffd23f',2,3)}${P('M-10 -24 C-16 0 -16 0 -10 24 M10 -24 C16 0 16 0 10 24','none',2.2)}${P('M0 30 V46','none',2.5).replace(`stroke="${K}"`,'stroke="#ffd23f"')}</g></g>`;
+const box=(x,y,open)=>R(x-46,y-40,92,40,'#8a3b2a',6,4)+(open?P(`M${x-46} ${y-40} L${x-40} ${y-78} H${x+52} L${x+46} ${y-40}Z`,'#a8503a',4)+`<circle cx="${x}" cy="${y-50}" r="40" fill="url(#tg)" class="glow"/>`+scroll(x,y-56,.55,'#ffe873'):R(x-50,y-56,100,18,'#a8503a',6,4))+R(x-8,y-32,16,14,'#ffd23f',2,3);
+const incense=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${P('M-34 0 C-34 -24 34 -24 34 0Z','#b08a3e',4)}${R(-40,-4,80,10,'#8a6a2e',4,3.5)}${[-10,0,10].map(a=>P(`M${a} -16 V-62`,'none',3).replace(`stroke="${K}"`,'stroke="#8a3b2a"')+`<circle cx="${a}" cy="-63" r="2.5" fill="#ff8a2b"/>`).join('')}<path class="smoke" d="M0 -66 C-10 -80 10 -92 0 -108 C-8 -120 8 -130 0 -144" fill="none" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/></g>`;
+const KEEPER={build:'adult',hair:'bun',hairC:'#d9d4cc',top:'cardigan',topC:'#8a5a32',top2:'#ffd23f',bottom:'pants',pantsC:'#4a3326',shoe:'#1f1a17',face:'happy',acc:['glasses']};
+(()=>{let s=`<rect width="1200" height="700" fill="#7a2f22"/>`;
+ for(let x=0;x<1200;x+=60)s+=`<rect x="${x}" y="70" width="30" height="400" fill="#843528"/>`;
+ // mái cong + xà
+ s+=P('M-10 0 H1210 V70 C1100 70 1080 100 1040 110 H160 C120 100 100 70 -10 70Z','#2d3b36',4)+P('M160 110 H1040 V128 H160Z','#e0a92e',4);
+ for(let x=180;x<1040;x+=40)s+=P(`M${x} 70 V104`,'none',2.5).replace(`stroke="${K}"`,'stroke="#4b5c55"');
+ // cột đỏ
+ s+=R(40,110,56,380,'#c8322a',4,4)+R(1104,110,56,380,'#c8322a',4,4)+R(30,470,76,24,'#e0a92e',4,4)+R(1094,470,76,24,'#e0a92e',4,4);
+ s+=lanternR(380,175,.9)+lanternR(790,190,.8);
+ // bàn thờ giữa: lư hương + nến
+ s+=R(440,330,320,24,'#5a2a1e',4,4)+R(460,354,280,110,'#6b3224',4,4)+P('M480 380 H720 M480 410 H720','none',2.5);
+ s+=incense(600,330,1.1)+R(480,280,16,50,'#fff3e0',3,3)+`<g class="fl"><path d="M488 262 C496 270 496 278 488 282 C480 278 480 270 488 262Z" fill="#ffb02e" ${S(2.5)}/></g>`+R(704,280,16,50,'#fff3e0',3,3)+`<g class="fl"><path d="M712 262 C720 270 720 278 712 282 C704 278 704 270 712 262Z" fill="#ffb02e" ${S(2.5)}/></g>`;
+ s+=box(600,470,false);
+ // kệ gỗ bên phải: 3 tầng, chỗ trống có hình mờ
+ s+=R(810,170,270,300,'#8a5a32',8,4);[250,340,430].forEach(y=>s+=R(822,y,246,14,'#6b4a2f',3,3));
+ const ghost=(svg)=>`<g opacity=".28">${svg}</g>`;
+ s+=bell(870,250,.7)+ghost(vase(1010,250,.6,'#bbb','#bbb'))+`<rect x="975" y="200" width="70" height="50" rx="8" fill="none" stroke="#ffe873" stroke-width="3" stroke-dasharray="6 6" class="glow"/>`;
+ s+=ghost(fan(880,340,.6,'#bbb'))+ghost(coin(1010,320,.8))+ghost(scroll(940,418,.7,'#bbb'));
+ s+=T(1040,232,'?',22,'#ffe873');
+ // sàn gỗ
+ s+=`<rect y="490" width="1200" height="220" fill="#b07a4a"/>`;for(let y=490;y<710;y+=34)s+=P(`M0 ${y} H1200`,'none',2.5);
+ s+=`<rect x="330" y="500" width="540" height="200" rx="10" fill="#c8322a" opacity=".85" ${S(3)}/><rect x="350" y="515" width="500" height="170" rx="6" fill="none" stroke="#e0a92e" stroke-width="4"/>`;
+ // nhân vật: leader cầm bình đi tới kệ, thầy + bà giữ đền
+ [[150,690],[230,686],[300,682]].forEach(([x,y],i)=>s+=person(KIDS[i],x,y,128,false,'walk',-i*.2));
+ s+=person(ME,760,660,160,false,'walk',0)+vase(805,600,.55)+R(690,664,140,26,'#ffd23f',12,3.5)+T(760,683,NAME+' · LEADER',13,K);
+ s+=person(GUIDE,430,672,172,false,'walk',-.3)+person(KEEPER,1150,690,170,false,'walk',-.5);
+ s+=bubble2(440,150,'Put the vase on the top shelf,','next to the bell.',300);
+ s+=R(20,446,300,74,'#e9f7ff',16,4)+T(40,474,'🎤 Say it!',15,'#3567c9','start',900)+T(40,502,'“I put the vase on the top shelf.”',15,K,'start',800);
+ // HUD
+ s+=quest(20,150,300,'🏯 TEMPLE QUEST',['Find 4 old things','Clean them','Put them in the right place','Open the old box','Give the scroll to the keeper','Light the incense'],2);
+ s+=R(495,14,210,44,'#fff',16,4)+T(600,44,'LEVEL 3 · TEMPLE',18,K);
+ s+=bag(870,62,[(x,y)=>vase(x,y+20,.36),(x,y)=>fan(x,y+12,.5),(x,y)=>coin(x,y,.8)],'🎒 Cleaned ✨').replace('','');
+ out('L3',s)})();
+
+/* ============ LEVEL 4 · THẢO NGUYÊN · tìm cừu lạc → dẫn về chuồng → cho ăn → sửa hàng rào → mưa tới cất rơm ============ */
+const lamb=(x,y,k,f=1)=>`<g transform="translate(${x} ${y}) scale(${k*f} ${k})">${P('M-18 10 V30 M-6 12 V32 M8 12 V32 M20 10 V30','none',5)}${[[-20,-6],[-4,-14],[12,-10],[24,0],[8,6],[-12,6]].map(([a,b])=>C(a,b,14,'#fff',3)).join('')}${E(-34,-8,12,14,'#3a3a3a',3)}${C(-38,-11,2.4,'#fff',0)}${E(-40,-20,8,4,'#3a3a3a',0)}</g>`;
+const lambC=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${[[-20,-6],[-4,-14],[12,-10],[24,0],[8,6],[-12,6]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="14" fill="#fffaf0" stroke="#d8d2c2" stroke-width="2.2"/>`).join('')}<ellipse cx="-34" cy="-8" rx="11" ry="13" fill="#f3ead6" stroke="#cfc4a8" stroke-width="2.2"/><circle cx="-38" cy="-11" r="2" fill="#555"/></g>`;
+const daisy=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${[0,60,120,180,240,300].map(a=>`<ellipse cx="0" cy="-10" rx="6" ry="10" transform="rotate(${a})" fill="#fff" stroke="#d8d2c2" stroke-width="2"/>`).join('')}<circle r="6" fill="#ffd23f" stroke="#d8a92e" stroke-width="2"/></g>`;
+const hay=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${P('M-60 0 C-64 -50 -30 -80 0 -80 C30 -80 64 -50 60 0Z','#f2c75c',4)}${P('M-40 -20 q10 -10 20 0 M0 -50 q10 -10 20 0 M20 -16 q10 -10 20 0 M-30 -54 q8 -8 16 0','none',2.5)}</g>`;
+const hammer=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k}) rotate(-30)">${R(-4,-6,8,50,'#c9743b',3,3)}${R(-20,-18,40,16,'#8f9aa8',4,3.5)}</g>`;
+const nails=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${[-10,0,10].map(a=>P(`M${a-5} -16 H${a+5} M${a} -16 V14`,'none',3)).join('')}</g>`;
+const bucket=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${P('M-18 -20 H18 L14 14 H-14Z','#5bc0eb',3.5)}${P('M-18 -20 C-18 -40 18 -40 18 -20','none',3)}${E(0,-20,18,5,'#9fe0ff',3)}</g>`;
+const FARMER={build:'adult',hair:'side',hairC:'#8a5a32',hat:'straw',top:'check',topC:'#e8453c',top2:'#fff',bottom:'overall',pantsC:'#3567c9',face:'happy',acc:[]};
+(()=>{let s=`<rect width="1200" height="700" fill="#9fe0ff"/>`;for(let y=0;y<240;y+=36)s+=`<rect y="${y}" width="1200" height="18" fill="#aee6ff"/>`;
+ // mây đen kéo tới bên phải
+ s+=`<g class="cloud">${A2.cloud(300,70,.6)}</g>`+P('M760 120 C760 70 820 50 860 80 C880 30 980 30 1000 80 C1040 50 1120 70 1110 120Z','#6f7a8e',4)+P('M900 120 l-14 30 h16 l-12 30','none',4).replace(`stroke="${K}"`,'stroke="#ffd23f"')+[820,880,960,1040].map(a=>P(`M${a} 132 l-8 18`,'none',3).replace(`stroke="${K}"`,'stroke="#5b8fd8"')).join('');
+ // đồi xa → gần
+ s+=P('M-10 300 C200 220 420 260 600 240 C820 220 1000 270 1210 230 V710 H-10Z','#8fd36a',4)+P('M-10 380 C260 330 520 370 760 340 C960 320 1100 350 1210 330 V710 H-10Z','#6fbf55',4);
+ // sông + cầu
+ s+=`<path d="M-10 470 C200 440 360 500 560 470 C760 440 900 480 1210 450 V500 C900 530 760 490 560 520 C360 550 200 490 -10 520Z" fill="#5bc8f0" ${S(4)}/>`;
+ s+=R(280,440,80,96,'#b07a4a',6,4)+[460,476,492,508,524].map(y=>P(`M280 ${y} H360`,'none',2.5)).join('')+P('M276 436 V540 M364 436 V540','none',5);
+ // chuồng + hàng rào bị gãy
+ s+=R(880,200,200,150,'#d0463a',6,4)+P('M870 205 L980 140 L1090 205Z','#7a2f22',4)+R(950,270,60,80,'#fff3e0',4,4)+P('M950 270 L1010 350 M1010 270 L950 350','none',4);
+ for(let x=660;x<880;x+=36)s+=R(x,300,12,60,'#fff3e0',3,3);s+=P('M660 318 H760 M660 342 H760 M800 318 H880 M800 342 H880','none',5).replace(/stroke="#1f1a17"/,'stroke="#1f1a17"');
+ s+=P('M772 360 L786 318 M790 360 L776 330','none',5)+`<circle cx="780" cy="330" r="46" fill="none" stroke="#ffe873" stroke-width="4" stroke-dasharray="8 8" class="glow"/>`;
+ s+=lamb(720,290,.6)+lamb(840,292,.55,-1);
+ // rơm + hoa cúc (cừu lẫn trong hoa cúc / sau đống rơm)
+ s+=hay(440,420,.7)+hay(510,410,.5);
+ [[600,580],[660,620],[720,570],[760,640],[640,670],[700,690],[560,640],[790,590]].forEach(([x,y])=>s+=daisy(x,y,.8));
+ s+=lamb(640,560,.5)+lamb(700,600,.5,-1)+lamb(760,560,.45);
+ 
+ // nhân vật
+ s+=person(FARMER,1000,500,180,false,'walk',-.4)+bucket(1060,490,.8);
+ [[470,690],[545,686]].forEach(([x,y],i)=>s+=person(Object.assign({},KIDS[i+2],{hat:'cap'}),x,y,128,false,'walk',-i*.2));
+ s+=person(Object.assign({},ME,{hat:'cap',hatC:'#3fb68b'}),860,520,160,false,'walk',0)+hammer(905,470,.8)+R(790,526,140,26,'#ffd23f',12,3.5)+T(860,545,NAME+' · LEADER',13,K);
+ s+=person(GUIDE,620,520,168,false,'walk',-.3);
+ s+=bubble2(470,140,'The fence is broken! Can you pass me','the hammer and the nails, please?',400);
+ s+=bubble(880,560,'🎤 “Here you are!”',220,'#e9f7ff','l');
+ s+=quest(20,150,320,'🌾 FARM QUEST',['Find 5 lost lambs','Take them home over the bridge','Give them grass and water','Fix the broken fence','Rain! Put the hay in the barn','Have a picnic & say thank you'],3);
+ s+=R(475,14,250,44,'#fff',16,4)+T(600,44,'LEVEL 4 · GRASSLAND',18,K);
+ s+=bag(20,600,[(x,y)=>hammer(x-6,y+6,.55),(x,y)=>nails(x,y,.9),(x,y)=>bucket(x,y+4,.75),(x,y)=>`<path d="M${x-20} ${y+10} q20 -30 40 0" stroke="#4f9a3e" stroke-width="7" fill="none"/>`]);
+ s+=R(20,14,260,44,'#fff',16,4)+T(40,44,'⏰ Rain in 1:30!',17,'#e8453c','start',900);
+ out('L4',s)})();
+
 document.body.dataset.ok=1;
 </script></body></html>
