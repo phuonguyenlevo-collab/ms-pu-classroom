@@ -153,7 +153,7 @@ const at=f=>{const d=f*TOT;let i=LEN.findIndex(x=>x>=d);if(i<=0)return PATH[0];c
 const STATIONS=[
  {id:'restaurant',icon:'1f354',t:'Nhà hàng Ms.Uyên',en:'RESTAURANT'},
  {id:'market',icon:'1f6d2',t:'Đi siêu thị',en:'SUPERMARKET'},
- {id:'adventure',icon:'1f5fa',t:'Phiêu lưu khám phá',en:'ADVENTURE'},
+ {id:'adventure',icon:'1f3d5',t:'Cắm trại phiêu lưu',en:'ADVENTURE CAMP'},
  {id:'talk',icon:'1f5bc',t:'Nói theo tranh',en:'PICTURE TALK'},
  {id:'frog',icon:'1f438',t:'Ếch nhảy lá sen',en:'FROG JUMP'},
  {id:'princess',icon:'1f478',t:'Giải cứu công chúa',en:'RESCUE'},
