@@ -116,8 +116,8 @@ GA_DATA.push(
  thanks:'Thank you! You found it!',
  big:{q:"Tell me about Sue's bedroom. Where are her things?",vi:'Em kể về phòng của Sue nhé. Đồ của bạn ấy ở đâu?',plan:[['🛏️ The bed','The teddy bear is … The trainers are …'],['🖥️ The desk','The cat is … The lamp is …'],['🚪 The wardrobe','The basketball is … The dresses are …'],['💬 Your room','My bedroom is …']],a:"Sue's bedroom is very messy. Her teddy bear is on the bed, and her trainers are under the bed. The cat is under the desk. The basketball is on the wardrobe, and the dresses are in the wardrobe. My bedroom is tidy!",k:['bedroom','messy','teddy','on','under','bed','cat','desk','wardrobe','basketball','trainers','robot','in']}}
 );
-const GA_TOTAL=n=>`That's ${['','one','two','three','four','five','six','seven','eight','nine','ten'][n]} dollars, please.`;
+const GA_TOTAL=n=>`That's ${['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','twenty-one'][n]} dollars, please.`;
 window.GA_SPEECH=function(){const S=new Set(),add=t=>t&&S.add(t);Object.values(GA_LINES).flat().forEach(add);
  GA_DATA.forEach(d=>{[d.intro,d.title,d.hello,d.huh,d.thanks].forEach(add);(d.hs||[]).forEach(h=>{add(h[2]);add(h[5])});(d.qs||[]).concat(d.frames||[]).forEach(q=>{add(q.q);add(q.a[0])});(d.diff||[]).forEach(x=>{add(x[4]);add(x[6])});(d.rounds||[]).forEach(r=>{r.w.forEach(add);add(r.a)});(d.cards||[]).forEach(c=>{add(c.q);add(c.a);add(c.n)});
-  (d.items||[]).forEach(t=>{add(t.w);add(t.q);add(t.a)});(d.turns||[]).forEach(t=>{add(t.say);add(t.no);add(t.a)});if(d.prices)[4,5,6,7,8,9,10].forEach(n=>add(GA_TOTAL(n)));
-  if(d.end){add(d.end.q);add(d.end.a);d.end.opts.forEach(o=>{add(o[1]);add(d.end.f.replace('{}',o[1]))})}if(d.big){add(d.big.q);add(d.big.a)}});return[...S]};
+  (d.items||[]).forEach(t=>{add(t.w);add(t.q);add(t.a)});(d.turns||[]).forEach(t=>{add(t.say);add(t.no);add(t.a)});if(d.prices)[...Array(18)].map((_,i)=>i+4).forEach(n=>add(GA_TOTAL(n)));
+  if(d.end){add(d.end.q);add(d.end.a);d.end.opts.forEach(o=>{add(o[1]);add(d.end.f.replace('{}',o[1]).replace('{r}',o[3]))})}if(d.big){add(d.big.q);add(d.big.a)}});return[...S]};
