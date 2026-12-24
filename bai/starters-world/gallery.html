@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi" data-notone data-noswap>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art Gallery · Ms.Uyên (Pu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gallery.css?v=1">
+</head>
+<body>
+<header id="top">
+ <a class="pb" href="index.html" title="Về My Town">🏘️</a><b class="logo">ART <span>GALLERY</span></b>
+ <button class="pb" id="bHero"><img id="heroImg" alt=""> Nhân vật</button>
+ <span class="sp"></span><span id="stamps"></span>
+ <button class="pb turn" id="bTurn" title="Đổi lượt, random chia đều">🎲 <span id="tLbl"></span></button>
+ <span class="zoom"><button class="pb" id="zm">A−</button><b id="zv">100%</b><button class="pb" id="zp">A+</button></span>
+</header>
+<main id="stage">
+ <div id="scene"><div id="room"></div></div>
+ <div id="hallUi"><button class="arr" id="aL" aria-label="Quay trái">◀</button><button class="arr" id="aR" aria-label="Quay phải">▶</button><div id="guide"></div><div id="strip"></div></div>
+ <div id="intro"></div>
+ <section id="task" hidden></section>
+</main>
+<div class="ov" id="ov"><div class="box" id="ovBox"></div></div><div id="fx"></div><div id="toast"></div>
+<script src="avatar.js?v=1"></script><script src="gallery-pics.js?v=1"></script><script src="gallery-kit.js?v=1"></script><script src="gallery-art.js?v=1"></script>
+<script src="gallery-data.js?v=1"></script><script src="gallery-audio.js?v=1"></script><script src="../../yle-kit.js"></script>
+<script src="gallery-hall.js?v=1"></script><script src="gallery.js?v=1"></script>
+<script src="../../pu-kit.js" data-id="sw-gallery"></script>
+</body></html>
