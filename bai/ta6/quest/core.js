@@ -36,7 +36,7 @@ AQ.sfx=k=>{try{FX[k]()}catch(e){}};
 const DIR=window.AQ_DIR={};(window.G6AL||[]).forEach(([d,l])=>(l||[]).forEach(h=>DIR[h]=d));(window.GN_AUDIO||[]).forEach(h=>DIR[h]=DIR[h]||'../../nen-tang/audio/');
 const norm=t=>String(t).replace(/<[^>]+>/g,'').replace(/’/g,"'").replace(/\s+/g,' ').trim();
 let cur=null,end=null;AQ.stop=()=>{if(cur){cur.onended=cur.onerror=null;try{cur.pause()}catch(e){}cur=null}try{speechSynthesis.cancel()}catch(e){}const e=end;end=null;e&&e(false)};
-AQ.keyOf=t=>{const a=norm(t),gn=String(t).replace(/<[^>]+>/g,'').replace(/ – /g,' ').replace(/ …/g,'').trim();for(const x of [a,gn,gn.replace(/'/g,'’'),a.replace(/ – /g,' ')]){const h=hsh(x);if(DIR[h]||(window.AQB&&AQB[h]))return h}return''};
+AQ.keyOf=t=>{t=String(t).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]|·(?=[ ·])/gu,'').trim();const a=norm(t),gn=String(t).replace(/<[^>]+>/g,'').replace(/ – /g,' ').replace(/ …/g,'').trim();for(const x of [a,gn,gn.replace(/'/g,'’'),a.replace(/ – /g,' ')]){const h=hsh(x);if(DIR[h]||(window.AQB&&AQB[h]))return h}return''};
 AQ.say=function(t){AQ.stop();return new Promise(res=>{end=res;const h=AQ.keyOf(t),fin=()=>{if(end===res){end=null;cur=null;res(true)}};
  if(h){const a=cur=new Audio(window.AQU?AQU(h):DIR[h]+h+'.mp3');a.onended=fin;a.onerror=()=>{if(cur===a)tts()};a.play().catch(fin)}else tts();
  function tts(){(AQ.noMp3=AQ.noMp3||[]).push(norm(t));try{const u=new SpeechSynthesisUtterance(norm(t).replace(/[“”]/g,''));u.lang='en-GB';u.rate=.88;u.onend=u.onerror=fin;speechSynthesis.speak(u);setTimeout(()=>speechSynthesis.speaking||fin(),1500)}catch(e){fin()}}})};
@@ -115,8 +115,8 @@ AQ.finish=function(n,title,extra){const {id,lv}=AQ.cur,g=AQ.G[id];AQ.stop();cons
 const relics=()=>Object.keys(AQ.G).filter(k=>P.x['relic-'+k]).length;AQ.relics=relics;
 
 /* ---------- bản đồ thế giới ---------- */
-AQ.map=function(){leave();document.body.dataset.scr='world';$('#main').innerHTML=`<div id="map">${AQ.mapSVG(P)}</div><div class="mapbar"><button class="btn go pk">📚 ${P.u.length===6?'Units 7–12':'Unit '+P.u.join(', ')}</button><button class="btn cp">🧭 Golden Compass ${relics()}/4</button><button class="btn op">🔑 Open levels</button></div><div class="toast" id="toast"></div>`;
- $('.pk').onclick=pickP;$('.cp').onclick=compass;$('.op').onclick=openP;
+AQ.map=function(){leave();document.body.dataset.scr='world';$('#main').innerHTML=`<div id="map">${AQ.mapSVG(P)}</div><div class="mapbar"><button class="btn go pk">📚 ${P.u.length===6?'Units 7–12':'Unit '+P.u.join(', ')}</button><button class="btn cp">🧭 Golden Compass ${relics()}/4</button><button class="btn oplv">🔑 Open levels</button></div><div class="toast" id="toast"></div>`;
+ $('.pk').onclick=pickP;$('.cp').onclick=compass;$('.oplv').onclick=openP;
  const go=id=>{const L=AQ.LAND[id],m=$('#mapMe');if(m.dataset.go)return;m.dataset.go=1;AQ.sfx('tap');const x0=+m.dataset.x,y0=+m.dataset.y,d=Math.hypot(L.x-x0,L.y-y0),T=Math.min(1500,d*3.2),t0=performance.now(),f=L.x<x0;let ls=0;
   const st=t=>{if(!m.isConnected)return;const k=Math.min(1,(t-t0)/Math.max(T,1)),s=(t/130|0)%2;if(s!==ls){ls=s;AQ.sfx('step')}$('.a',m).style.display=s?'':'none';$('.b',m).style.display=s?'none':'';m.setAttribute('transform',`translate(${x0+(L.x-x0)*k} ${y0+(L.y-y0)*k}) scale(${f?-1:1} 1)`);if(k<1)requestAnimationFrame(st);else{P.x.at=id;AQ.save();AQ.levels(id)}};requestAnimationFrame(st)};
  $$('.land').forEach(l=>{l.onclick=()=>go(l.dataset.id);l.onkeydown=e=>{if(e.key==='Enter')go(l.dataset.id)}})};
