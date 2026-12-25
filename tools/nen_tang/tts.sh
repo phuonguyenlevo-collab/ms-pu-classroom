@@ -5,8 +5,11 @@ python3 - <<'P'
 import json,os
 # chỉ 2 giọng nữ Heart / Bella (chị dặn 25/12)
 V=lambda h:(lambda n:'hb'[n%3] if n%3<2 else 'hb'[n//3%2])(int(h,36))
+# read quá khứ đọc là /red/: chữ hiện trên web giữ nguyên, chỉ đổi chữ đưa cho máy đọc
+R={'read, read':'read, red','He read this book last month.':'He red this book last month.'}
+D=lambda t:R.get(t,t.replace('He read a book under','He red a book under'))
 o='bai/nen-tang/audio';L=json.load(open('/tmp/speech.json'))
-json.dump([[f'{o}/{h}.mp3',t,V(h)] for h,t in L if not os.path.exists(f'{o}/{h}.mp3')],open('/tmp/gn-jobs.json','w'))
+json.dump([[f'{o}/{h}.mp3',D(t),V(h)] for h,t in L if not os.path.exists(f'{o}/{h}.mp3')],open('/tmp/gn-jobs.json','w'))
 P
 for i in 0 1; do OMP_NUM_THREADS=2 python3 tools/giong/gen.py /tmp/gn-jobs.json $i 2 & done; wait
 for f in bai/nen-tang/audio/*.new; do [ -e "$f" ] && mv "$f" "${f%.new}"; done

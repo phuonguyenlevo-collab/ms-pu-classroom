@@ -23,7 +23,7 @@ const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8
 const spk=t=>`<button class="spk" data-say="${esc(plain(t))}" aria-label="Nghe">${SPK}</button>`;
 
 /* ---- tiện ích câu hỏi ---- */
-const nrm=s=>plain(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\bdon't\b|\bdont\b/g,'do not').replace(/\bdoesn't\b|\bdoesnt\b/g,'does not').replace(/\bisn't\b/g,'is not').replace(/\baren't\b/g,'are not').replace(/\bcan't\b/g,'cannot').replace(/\bmust n[o']t\b|\bmustn't\b|\bmustnt\b/g,'must not').replace(/\bshouldn't\b|\bshouldnt\b/g,'should not').replace(/\b(has|have)n't\b/g,'$1 not').replace(/\bi'm\b/g,'i am').replace(/\b(he|she|it|that|there|what|where|who|how)'s\b/g,'$1 is').replace(/\b(we|you|they)'re\b/g,'$1 are').replace(/o'clock\b/g,'').replace(/\b6(:00)?\b/g,'six').replace(/[.,!?;:"]/g,' ').replace(/\s+/g,' ').trim();
+const nrm=s=>plain(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\bdon't\b|\bdont\b/g,'do not').replace(/\bdoesn't\b|\bdoesnt\b/g,'does not').replace(/\bisn't\b/g,'is not').replace(/\baren't\b/g,'are not').replace(/\bcan't\b/g,'cannot').replace(/\bmust n[o']t\b|\bmustn't\b|\bmustnt\b/g,'must not').replace(/\bdidn't\b|\bdidnt\b/g,'did not').replace(/\b(was|were)n't\b|\b(was|were)nt\b/g,'$1$2 not').replace(/\bshouldn't\b|\bshouldnt\b/g,'should not').replace(/\b(has|have)n't\b/g,'$1 not').replace(/\bi'm\b/g,'i am').replace(/\b(he|she|it|that|there|what|where|who|how)'s\b/g,'$1 is').replace(/\b(we|you|they)'re\b/g,'$1 are').replace(/o'clock\b/g,'').replace(/\b6(:00)?\b/g,'six').replace(/[.,!?;:"]/g,' ').replace(/\s+/g,' ').trim();
 function perm(n,seed){const a=[...Array(n).keys()];let h=parseInt(hsh(seed),36)||1;for(let i=n-1;i>0;i--){h=(Math.imul(h,1103515245)+12345)>>>0;const j=(h>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const LET=['A','B','C','D'];
 /* đáp án A B C D chia đều: vị trí đúng xoay vòng theo thứ tự câu trong chặng */
@@ -75,7 +75,7 @@ function after(){const w=$('.lock');if(w){const ms=+w.dataset.ms;timer=setTimeou
 
 /* ---- bản đồ ---- */
 const P=[[330,800],[590,790],[850,800],[1110,785],[1370,745],[1210,625],[950,640],[690,625],[455,600],[590,465],[830,480],[1070,460],[940,325],[690,330],[800,205],[800,62]];
-const pi=i=>Math.round(i*(P.length-1)/(MS.length-1)),pos=i=>(TH.P||P)[pi(i)],at=i=>TH.at?TH.at(pi(i)):`transform:translate(${pos(i)[0]+52}px,${pos(i)[1]-20}px)`;
+const pi=i=>Math.round(i*((TH.P||P).length-1)/(MS.length-1)),pos=i=>(TH.P||P)[pi(i)],at=i=>TH.at?TH.at(pi(i)):`transform:translate(${pos(i)[0]+52}px,${pos(i)[1]-20}px)`;
 const stars=i=>(S.st[i]&&S.st[i].stars)||0,next=()=>{const i=MS.findIndex((s,i)=>!stars(i));return i<0?MS.length-1:i};
 function curve(){let d=`M150 845 Q230 800 ${P[0]}`;for(let i=1;i<MS.length;i++){const a=pos(i-1),b=pos(i),dy=b[1]-a[1];d+=Math.abs(dy)>70?` C${a[0]+(a[0]>b[0]?1:-1)*(i===4||i===8?110:60)*(Math.abs(b[0]-a[0])<20?0:1)} ${a[1]+dy*.35} ${b[0]+(a[0]>b[0]?1:-1)*110} ${b[1]-dy*.1} ${b}`:` Q${(a[0]+b[0])/2} ${(a[1]+b[1])/2-22} ${b}`}return d}
 const pine=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M0-92l25 40H13l21 32H18l22 20H-40l22-20h-16l21-32h-12z"/><rect x="-5" width="10" height="13" fill="#562400"/></g>`;
