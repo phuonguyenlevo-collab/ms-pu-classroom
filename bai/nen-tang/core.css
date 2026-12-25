@@ -120,3 +120,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
  .sl{grid-template-columns:1fr}.pg{max-height:38vh}}
 @media(max-width:640px){.run{padding-bottom:190px}.hd{padding:0 8px}.hd .sp{display:none}.hd .z b{display:none}:root{--fs:1}.q{font-size:1.45rem}.op{font-size:1.1rem;padding:.55rem .7rem}.ops.c3{grid-template-columns:1fr}.mt{gap:.5rem}.mt .op{font-size:1rem}.tw{grid-template-columns:1fr}.fb{grid-template-columns:1fr}.fb .nx{grid-row:auto;grid-column:1}.br div{grid-template-columns:2rem 5.5rem 1fr;}.br div span{grid-column:2/4}.rb .st{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.cf{display:none}.wait i{animation-duration:var(--w)!important}}
+/* cảnh chèo thuyền vượt thác (scenes.js) */
+:root.river{--g:#0b4f6c;--okb:#dbeff6;--line:#d5dfcf}
+.river .rope{margin-left:26px}.river .map{background:#cdeef6}.river .rope svg{width:52px;height:38px;margin-left:-26px;top:-5px}.river .rope i{background:#cfe6ec}.river .rope u{background:#3fa3c2}
+.fl,.fw{animation:flw 1s linear infinite}.fw{animation-duration:4s}.fl{animation-name:fll}@keyframes fll{to{stroke-dashoffset:-165}}@keyframes flw{to{stroke-dashoffset:-260}}
+.fo{animation:foa 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes foa{50%{transform:scale(.72)}}
+.pd{animation:pad 1.5s ease-in-out infinite;transform-origin:0 -5px}@keyframes pad{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-46deg)}}
+.cl{animation:cld 24s ease-in-out infinite alternate}@keyframes cld{to{transform:translateX(90px)}}
+.fi path,.fi circle{animation:fis 5s ease-in-out infinite}@keyframes fis{0%,70%,100%{transform:translateY(0) rotate(0);opacity:0}76%{opacity:1}84%{transform:translateY(-62px) rotate(-24deg);opacity:1}93%{transform:translateY(0) rotate(26deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.fl,.fw,.fo,.pd,.cl,.fi *{animation:none}}
