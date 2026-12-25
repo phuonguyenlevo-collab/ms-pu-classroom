@@ -196,7 +196,7 @@ function enter(c){c.seen=true;S.cur=c;hud();
  if(c.t==='spell'){say(c.w.w);taskSeq(c)}
  else if(c.t==='bridge'){say(c.s.t);taskSeq(c)}
  else if(c.t==='steps')stepAsk(c,true);
- else if(c.t==='pads')padAsk(c);
+ else if(c.t==='pads'){SW.toast('Nhảy lên bục có đáp án đúng rồi <b>đứng yên</b> 1 chút nhé!',2600);padAsk(c)}
  else if(c.t==='find'){say(N.help);taskFind(c)}
  else if(c.t==='mon'){say(N.mon);task(`<span class="tl">⚔️ MONSTER</span> Chạm vào quái vật để đấu!`)}
  else if(c.t==='key')task(`<span class="tl">🗝️ TREASURE CHEST</span> Chạm vào rương để mở!`);
