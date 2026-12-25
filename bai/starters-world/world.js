@@ -160,7 +160,7 @@ const STATIONS=[
  {id:'run',icon:'1f3c3',t:'Run & Jump',en:'RUN & JUMP'},
  {id:'detective',icon:'1f575',t:'Detective House',en:'DETECTIVE'},
  {id:'farm',icon:'1f404',t:'Happy Farm',en:'HAPPY FARM'},
- {id:'doctor',icon:'1fa7a',t:'Little Doctor',en:'LITTLE DOCTOR'},
+ {id:'doctor',icon:'1fa7a',t:'My Hospital',en:'MY HOSPITAL'},
  {id:'fish',icon:'1f3a3',t:'Fishing Pier',en:'FISHING'},
  {id:'bus',icon:'1f68c',t:'City Tour',en:'CITY TOUR'},
  {id:'fashion',icon:'1f457',t:'Fashion Shop',en:'FASHION SHOP'},
