@@ -2,6 +2,7 @@
 window.BC_DATA={
 "id": "g9u7",
 "title": "Tiếng Anh 9 · Unit 7 · Natural Wonders",
+"lesson": "g9-u7-natural-wonders",
 "back": "../mBZx610YdKbJXcb4V0rxbe/",
 "audio": "../mBZx610YdKbJXcb4V0rxbe/audio/",
 "fam": [
