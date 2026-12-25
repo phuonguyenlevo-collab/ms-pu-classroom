@@ -107,6 +107,30 @@ XU['u11'] = lambda: {
  'x-instead': rect(0, 0, 96, 96, '#fff6df', 14) + pbag(2, 26, .62) + path('M6 32L38 78M38 32L6 78', s='#e0261d', w=5) + tote(50, 22, .66) + em('check-mark-button', 70, 68, 24),
  'x-norubbish': rect(0, 0, 96, 96, '#cfeaf7', 14) + path('M0 60Q12 54 24 60T48 60T72 60T96 60V96H0Z', '#4aa9d8') + em('fish', 8, 64, 26) + pbottle(56, 20, .42) + can(34, 26, 20) + '<circle cx="48" cy="44" r="36" fill="none" stroke="#e0261d" stroke-width="7"/>' + path('M23 19L73 69', s='#e0261d', w=7),
 }
+def can_(x, y, k=1): # bình tưới
+    return f'<g transform="translate({x} {y}) scale({k})">' + path('M44 22Q66 18 62 44', s='#1d6b3c', w=6) + path('M18 40L0 18', s='#2c9a55', w=8) + path('M-8 20L6 10', s='#1d6b3c', w=5) + path('M16 22H50L54 62H12Z', '#2c9a55') + rect(16, 18, 34, 6, '#1d6b3c', 2) + ''.join(circ(x_, y_, 2.6, '#4aa9d8') for x_, y_ in ((-10, 30), (-4, 38), (-14, 42), (-8, 52))) + '</g>'
+def iron_(x, y, k=1): # bàn ủi
+    return f'<g transform="translate({x} {y}) scale({k})">' + path('M4 52Q8 22 44 22H66L72 52Z', '#2f7fd6') + path('M26 24Q28 6 48 6H64V22', s='#23405c', w=7) + rect(2, 52, 74, 9, '#c9d3dc', 3) + circ(54, 38, 6, '#fffdf4') + '</g>'
+XU['u12'] = lambda: {
+ 'x-dishes': rect(0, 0, 96, 96, '#cfeaf7', 14) + rect(6, 52, 84, 38, '#c9d3dc', 8) + rect(12, 58, 72, 26, '#8fd3f0', 6) + circ(34, 44, 24, '#fffdf4', '#2f7fd6', 3) + circ(34, 44, 13, '#e6f1ff') + circ(62, 48, 18, '#fffdf4', '#c8321e', 3) + ''.join(circ(x, y, r, '#fff', '#8fb9cf', 1) for x, y, r in ((18, 66, 7), (32, 70, 9), (48, 67, 8), (64, 71, 9), (78, 66, 6), (26, 78, 5))) + em('sponge', 54, 2, 36),
+ 'x-washing': rect(0, 0, 96, 96, '#e6f1ff', 14) + rect(8, 14, 56, 76, '#fffdf4', 6, stroke='#8fa1b3', stroke_width=3) + rect(8, 14, 56, 14, '#cfd9e3', 5) + circ(17, 21, 3.5, '#2f7fd6') + rect(36, 18, 20, 6, '#23405c', 2) + circ(36, 58, 23, '#8fa1b3') + circ(36, 58, 18, '#4aa9d8') + em('t-shirt', 24, 46, 24) + em('socks', 62, 56, 32) + em('jeans', 64, 16, 32),
+ 'x-iron': rect(0, 0, 96, 96, '#ffecc5', 14) + rect(2, 72, 92, 8, '#8a5526', 4) + path('M24 80L38 96M72 80L58 96', s='#8a5526', w=4) + em('t-shirt', 2, 32, 48) + iron_(34, 14, .78) + path('M44 8Q48 2 44 -2M58 8Q62 2 58 -2', s='#fff', w=3),
+ 'x-putaway': rect(0, 0, 96, 96, '#fff6df', 14) + em('teddy-bear', 8, 10, 42) + em('soccer-ball', 50, 18, 28) + path('M8 48H88L82 90H14Z', '#2f7fd6') + rect(4, 44, 88, 9, '#1f5aa0', 4) + txt(48, 76, 'TOYS', 20, '#fff'),
+ 'x-repair': em('gear', 2, 20, 60) + em('wrench', 38, 34, 54) + em('robot', 50, 0, 38),
+ 'x-water': rect(0, 0, 96, 96, '#d9f0dd', 14) + rect(0, 80, 96, 16, '#8a5526') + em('tulip', 2, 44, 40) + can_(38, 8, .8) .replace('#4aa9d8', '#2f9fd6'),
+ 'x-pick': em('deciduous-tree', 0, 0, 82) + em('red-apple', 18, 16, 18) + em('red-apple', 42, 26, 18) + em('basket', 54, 54, 42) + em('red-apple', 62, 46, 22),
+ 'x-broken': rect(12, 6, 72, 84, '#c9d3dc', 10) .replace('#c9d3dc', '#23303c') + rect(18, 14, 60, 62, '#8fd3f0', 4) + path('M48 14L40 34L56 42L38 76M40 34L18 44M56 42L78 34M52 56L78 68', s='#23303c', w=3) + circ(48, 83, 4, '#8fa1b3') + em('collision', 56, 0, 38),
+ 'x-move': rect(0, 0, 96, 96, '#ffecc5', 14) + em('robot', 2, 36, 46) + em('package', 40, 34, 50) + em('package', 48, 4, 38) + path('M6 90H72M62 83L73 90L62 97', s='#8f0500', w=5),
+ 'x-understand': rect(0, 0, 96, 96, '#e6f1ff', 14) + em('robot', 2, 40, 52) + em('thought-balloon', 36, 0, 58) + em('light-bulb', 52, 12, 26),
+ 'x-height': rect(0, 0, 96, 96, '#e2f3e6', 14) + em('person-standing', 30, 6, 84) .replace('<g', '<g', 1) + rect(12, 6, 16, 84, '#ffd257', 3, stroke='#8a5526', stroke_width=2) + ''.join(path(f'M12 {14 + i * 9}H{22 if i % 2 else 18}', s='#8a5526', w=2) for i in range(9)) + path('M78 10V88M71 18L78 9L85 18M71 80L78 89L85 80', s='#8f0500', w=4),
+ 'x-price': '<g transform="rotate(-10 48 48)">' + path('M6 48L30 20H88Q92 20 92 24V72Q92 76 88 76H30Z', '#ffd257', s='#8a5526', w=3) + circ(26, 48, 6, '#fffdf4', '#8a5526', 2.5) + txt(62, 58, '$200', 22, '#8f0500') + '</g>',
+ 'x-choice': rect(0, 0, 96, 96, '#fff6df', 14) + em('person-shrugging', 24, 34, 52) + em('red-apple', 2, 6, 34) + em('banana', 60, 6, 34) + txt(48, 32, '?', 30, '#8f0500'),
+ 'x-feelings': em('grinning-face-with-smiling-eyes', 0, 0, 46) + em('crying-face', 50, 0, 46) + em('angry-face', 0, 50, 46) + em('smiling-face-with-heart-eyes', 50, 50, 46),
+ 'x-heavy': rect(0, 0, 96, 96, '#f1e6d2', 14) + path('M30 34H66L82 88H14Z', '#3a4650') + path('M38 34V24Q48 8 58 24V34', s='#3a4650', w=7) + txt(48, 72, '100 kg', 17, '#ffd257'),
+ 'x-talk': rect(0, 0, 96, 96, '#e2f3e6', 14) + em('robot', 0, 42, 48) + em('girl', 48, 42, 48) + em('speech-balloon', 16, 4, 38) + '<g transform="translate(92 8) scale(-1 1)">' + em('speech-balloon', 0, 0, 34) + '</g>',
+ 'x-garden': rect(0, 0, 96, 96, '#cfeaf7', 14) + rect(0, 74, 96, 22, '#8a5526') + em('woman-farmer', 0, 20, 58) + em('sunflower', 48, 46, 32) + em('tulip', 70, 50, 28) + can_(60, 6, .5),
+ 'x-robotbike': rect(0, 0, 96, 96, '#cfeaf7', 14) + rect(0, 82, 96, 14, '#9aa3ad') + em('bicycle', 6, 32, 62) .replace('<g', '<g', 1) + em('robot', 26, 4, 42),
+}
 X = XU.get(UID, dict)()
 need = {r[5] for s in C.SETS for r in s['rows']} | {it['pic'] for s in C.SECS for it in s.get('items', []) if it.get('pic')} | {'star'}
 os.makedirs(OUT, exist_ok=True)
