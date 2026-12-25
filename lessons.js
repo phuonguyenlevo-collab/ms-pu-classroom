@@ -981,6 +981,7 @@ window.PU_LESSONS=[
 {"id": "gn-this-there", "g": 100, "mon": "English", "loai": "Ôn tập", "ten": "This, that · There is, there are", "mota": "Ngữ pháp nền tảng: 16 ga ngắn từ dễ tới khó (số nhiều, this / that / these / those, there is / are, a / an / some / any, How many) + Phòng luyện gần 300 câu nhiều dạng; audio và key chi tiết", "an": false, "tt": 62, "path": "bai/nen-tang/this-there/"},
 {"id": "gn-have-must", "g": 100, "mon": "English", "loai": "Ôn tập", "ten": "have, has, have to, must, should", "mota": "Ngữ pháp nền tảng: 16 chặng ngắn từ dễ tới khó (có, không có, phải, không cần, cấm, nên) + Phòng luyện hơn 330 câu nhiều dạng; audio và key chi tiết", "an": false, "tt": 63, "path": "bai/nen-tang/have-must/"},
 {"id": "gn-past-simple", "g": 100, "mon": "English", "loai": "Ôn tập", "ten": "Quá khứ đơn · Past Simple", "mota": "Ngữ pháp nền tảng: 17 chặng ngắn từ dễ tới khó (was / were, thêm -ed, đọc đuôi -ed, động từ đặc biệt, didn’t, Did …?, phân biệt với hiện tại đơn) + Phòng luyện hơn 380 câu nhiều dạng; audio và key chi tiết", "an": false, "tt": 64, "path": "bai/nen-tang/past-simple/"},
+{"id": "gn-nouns", "g": 100, "mon": "English", "loai": "Ôn tập", "ten": "Danh từ · a, an, some, any, much, many", "mota": "Ngữ pháp nền tảng: 17 chặng ngắn từ dễ tới khó (đếm được hay không, số nhiều, a / an / some / any, much / many, How much / How many, a few / a little, a glass of…) + Phòng luyện 300 câu nhiều dạng; audio và key chi tiết", "an": false, "tt": 65, "path": "bai/nen-tang/nouns/"},
 {
 "id": "TRa2rdhizMRDGwCaFmxpdi",
 "g": 100,
