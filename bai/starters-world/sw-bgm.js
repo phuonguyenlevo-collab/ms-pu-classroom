@@ -169,6 +169,6 @@ function hook(){const SW=window.SW;if(!SW||SW.__bgm)return;SW.__bgm=1;
  const obs=()=>{const s=document.body.dataset.scr;if(s==='world')play('town')};new MutationObserver(obs).observe(document.body,{attributes:true,attributeFilter:['data-scr']});
  const go=()=>{document.removeEventListener('pointerdown',go,true);if(!cur){if(document.body.dataset.scr==='world'||!SW.cur)play('town')}else if(!timer)play(cur)};document.addEventListener('pointerdown',go,true);
  document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():ac.resume()})}
-window.SW_BGM={play,stop,render,THEMES:T,GAME,setMode,setOn,setVolume,get mode(){return on?'on':'tat'},get volume(){return vol}};
+window.SW_BGM={play,stop,render,THEMES:T,GAME,setMode,setOn,setVolume,setDuck,pop,get mode(){return on?'on':'tat'},get volume(){return vol}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hook);else setTimeout(hook,0);
 })();
