@@ -59,40 +59,8 @@ function ho(t0,f,d){d=d||.24;const o=AC.createOscillator(),lp=AC.createBiquadFil
 
 const rn=n=>Math.floor(Math.random()*n);
 function chimes(t0,n){for(let i=0;i<n;i++)bell([1568,1760,2093,2349,2637,3136,3520][i%7],t0+i*.045,.06)}
-function sfx(k){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
-  if(k==='ok'){/* ĐÚNG: 6 đoạn nhạc Noel ngẫu nhiên + 3 kiểu đuôi lấp lánh */
-    const q=.13,v=rn(6);
-    const M=[[[659,0],[659,1],[659,2.2],[659,3.4],[659,4.4],[659,5.6]], /* Jingle Bells */
-      [[587,0],[784,1],[784,1.6],[880,2.2],[784,2.8],[740,3.4],[659,4],[659,5]], /* We Wish You a Merry Christmas */
-      [[784,0],[698,1.4],[659,2],[587,2.6],[523,3.2],[587,4.2],[659,4.8],[523,5.4]], /* Deck the Halls */
-      [[1047,0],[988,1.5],[880,2],[784,3],[698,4],[659,5],[587,6],[523,7]], /* Joy to the World */
-      [[587,0],[784,1],[784,1.75],[784,2],[880,3],[988,4],[988,4.75],[988,5]], /* O Christmas Tree */
-      [[523,0],[659,1],[784,2],[1047,3],[784,4],[1047,5.2]]][v]; /* kèn chiến thắng Noel */
-    if(v%2===0)sleigh(0,1.1);else chimes(0,6);
-    M.forEach(([f,b])=>{tone(f,b*q,.28,'triangle',.2);bell(f*2,b*q,.07)});
-    const e=M[M.length-1][1]*q+.15,t=rn(3);
-    if(t===0){bell(2093,e,.13);bell(2637,e+.12,.1)}else if(t===1)chimes(e,8);else{sleigh(e,.5);bell(3136,e+.2,.1)}}
-  else if(k==='bad'){/* SAI: 5 kiểu "toang" mùa Noel */
-    const v=rn(5);
-    if(v===0){ho(0,150);ho(.3,138);ho(.6,120,.5);tone(392,1.05,.5,'triangle',.12,262);bell(330,1.1,.1);noise(1.08,.15,.25,300,120)} /* ông già Noel cười Ho ho ho */
-    else if(v===1){[[392,370],[370,349],[349,330]].forEach(([a,b],i)=>tone(a,i*.32,.3,'sawtooth',.09,b));tone(330,.96,.75,'sawtooth',.1,247);noise(0,.5,.04,7000,5000)} /* kèn buồn wah wah wah */
-    else if(v===2){tone(988,0,.9,'sine',.16,196);[1319,988,659,494].forEach((f,i)=>bell(f,.2+i*.22,.08));noise(1.05,.2,.25,260,90)} /* người tuyết tan chảy */
-    else if(v===3){[[659,0],[659,.3],[630,.62],[590,1],[520,1.5],[440,2.1]].forEach(([f,t])=>{tone(f,t,.3,'triangle',.13,f*.97);bell(f*2*.97,t,.05)})} /* hộp nhạc Jingle Bells hết dây cót */
-    else{noise(0,.35,.2,500,150);tone(220,.05,.35,'sine',.22,90);ho(.45,135,.35);bell(262,.5,.09)}} /* tuyết rơi trúng đầu "bịch" */
-  else if(k==='combo'){/* COMBO: 2 bài đầy đủ hơn */
-    const q=.15;sleigh(0,2.6);let m;
-    if(rn(2)===0){const E=659,G=784,C=523,D=587;m=[[E,0],[E,1],[E,2],[E,4],[E,5],[E,6],[E,8],[G,9],[C,10],[D,11],[E,12]]}
-    else m=[[587,0],[784,1],[784,1.5],[880,2],[784,2.5],[740,3],[659,4],[659,5],[587,6],[587,6.5],[659,7],[880,8],[740,9],[784,10.5]];
-    m.forEach(([f,b])=>{tone(f,b*q,.3,'triangle',.2);bell(f*2,b*q,.07)});const e=m[m.length-1][1]*q;
-    [1568,2093,2637,3136].forEach((f,i)=>bell(f,e+.2+i*.08,.12))}
-  else if(k==='sel'){/* CHỌN đáp án: 5 kiểu tiếng chuông Noel nhỏ */
-    const v=rn(5),P=[1568,1760,2093,2349,2637,3136];
-    if(v===0){bell(P[rn(6)],0,.12);bell(P[rn(6)],.07,.08)}
-    else if(v===1)sleigh(0,.25);
-    else if(v===2){[1568,2093,2637].forEach((f,i)=>bell(f,i*.05,.09))}
-    else if(v===3){tone(420,0,.08,'sine',.2,950);bell(2093,.06,.1)}
-    else{tone(1319,0,.12,'triangle',.12);bell(2637,.04,.08);noise(0,.06,.06,8000,6000)}}
-  else if(k==='drop'){tone(1400,0,.45,'sine',.14,220);noise(.42,.12,.3,180,90);bell(1319,.48,.18);bell(1760,.6,.14)}
+function sfx(k){if(!S.snd)return;const T0={ok:'ok',bad:'no',combo:'win',jingle:'end',sel:'tap',tap:'tap',start:'pick',pick:'pick',warn:'warn'}[k];if(T0&&window.PU&&PU.sfx){PU.sfx(T0);return}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  if(k==='drop'){tone(1400,0,.45,'sine',.14,220);noise(.42,.12,.3,180,90);bell(1319,.48,.18);bell(1760,.6,.14)}
   else if(k==='popin'){tone(300,0,.12,'sine',.25,900);[1047,1319,1568,2093].forEach((f,i)=>bell(f,.12+i*.06,.1))}
   else if(k==='spin'){noise(0,.5,.16,500,4000);[784,988,1175,1568].forEach((f,i)=>tone(f,.3+i*.06,.2,'triangle',.14))}
   else if(k==='pick'){tone(660,0,.1,'sine',.18);tone(990,.06,.14,'sine',.12)}
@@ -102,9 +70,7 @@ function sfx(k){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webk
   else if(k==='coin'){tone(988,0,.08,'square',.1);tone(1319,.08,.3,'square',.1)}
   else if(k==='tick'){tone(1200,0,.05,'square',.06)}
   else if(k==='start'){[784,988,1175,1568].forEach((f,i)=>bell(f,i*.12,.14))}
-  else if(k==='warn'){[1568,1319,1568,1319].forEach((f,i)=>bell(f,i*.25,.16))}
-  else if(k==='jingle'){const E=659,G=784,C=523,D=587,F=698,q=.22;const m=[[E,0],[E,1],[E,2],[E,4],[E,5],[E,6],[E,8],[G,9],[C,10],[D,11],[E,12],[F,16],[F,17],[F,18],[F,19.5],[F,20],[E,21],[E,22],[E,23],[E,23.5],[D,24],[D,25],[E,26],[D,27],[G,28]];
-    m.forEach(([f,b])=>{tone(f,b*q,q*1.6,'triangle',.2);bell(f*2,b*q,.05)});[0,2,4,6,8,10,12,14,16,18,20,22,24,26,28].forEach(b=>noise(b*q,.08,.08,7000,5000))}}catch(e){}}
+  else if(k==='warn'){[1568,1319,1568,1319].forEach((f,i)=>bell(f,i*.25,.16))}}catch(e){}}
 document.addEventListener('click',e=>{const t=e.target.closest('button,.vw,.blank');if(!t||t.disabled)return;
   if(t.matches('[data-say],[data-x="chk"],[data-x="chkall"],[data-x="ovr"],#callBtn,#who,[data-call],[data-pickname],[data-pt],[data-cb],.chs button'))return;
   if(t.matches('[data-view],#sub .chip,[data-x="go"]'))sfx('whoosh');
@@ -120,12 +86,12 @@ const OKE=["🥇","🤩","😎","✨","🔥"],NOE=["😳","🫠","😭","🙈"];
 let tt=null;
 function toast(ok,sub,award=true){const nm=award&&S.cur&&S.cls.includes(S.cur)?S.cur:null,el=$('#toast');let sb=sub||'';
   const i=Math.floor(Math.random()*(ok?OKN.length:NON.length));const msg=nm?(ok?OKN:NON)[i](nm):(ok?OK0:NO0)[i];
-  if(award){if(ok){S.combo=(S.combo||0)+1;if(nm){S.pts[nm]=(S.pts[nm]||0)+1;sb=(sb?sb+' · ':'')+'+1 điểm 🎁'}}else S.combo=0;
+  if(award){if(ok){S.combo=(S.combo||0)+1;if(nm){S.pts[nm]=(S.pts[nm]||0)+1;sb=(sb?sb+' · ':'')+'+1 điểm 🧧'}}else S.combo=0;
     if(ok&&S.combo>=3)sb=`🔥 Combo x${S.combo}! `+sb;updWho();save()}
   el.className=ok?'ok':'bad';el.innerHTML=`<span class="em">${ok?OKE[i]:NOE[i%NOE.length]}</span>${esc(msg)}${sb?`<small>${esc(sb)}</small>`:''}`;
   void el.offsetWidth;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),1800);
-  if(ok&&award&&S.combo>=3&&S.combo%3===0){sfx('combo');fall(70,['❄️','⭐','🎁','🎄'])}else{sfx(ok?'ok':'bad');if(ok)fall(26,['❄️','⭐','✨'])}}
-function fall(n,em){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<n;i++){const c=document.createElement('span');c.className='fall';c.textContent=rnd(em);c.style.left=Math.random()*100+'vw';c.style.fontSize=(16+Math.random()*22)+'px';c.style.animationDuration=(1.3+Math.random()*1.2)+'s';c.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
+  if(ok&&award&&S.combo>=3&&S.combo%3===0){sfx('combo');fall(70)}else{sfx(ok?'ok':'bad');if(ok)fall(26)}}
+function fall(n){if(window.PU&&PU.lixi)PU.lixi(n)}
 
 /* ================= header ================= */
 function applyFS(){document.documentElement.style.setProperty('--fs',S.fs);$('#fsv').textContent=Math.round(S.fs*100)+'%';document.body.classList.toggle('nou',!S.ul);$('#ulBtn').classList.toggle('off',!S.ul);$('#sndBtn').textContent=S.snd?'🔔':'🔕'}
@@ -145,39 +111,29 @@ function renderAll(){renderTabs();$('#app').innerHTML=S.view==='timer'?rTimer():
 function renderKeep(){const y=scrollY;renderAll();scrollTo(0,y)}
 
 /* ================= ĐỒNG HỒ 35' ================= */
-const NL=35;let LIGHTS=null;
-function treeSVG(){if(!LIGHTS){LIGHTS=[];const rows=[[3,130,95],[5,175,155],[6,215,215],[7,250,275],[8,285,335],[6,300,390]];let k=0;
-    rows.forEach(([n,w,y])=>{for(let i=0;i<n&&k<NL;i++,k++){LIGHTS.push([200-w/2+((i+.5)/n)*w+(Math.random()*10-5),y+(Math.random()*14-7),['#FF5A5F','#FFD166','#4CC9F0','#F72585','#90E0EF','#FFB703'][k%6]])}})}
-  return `<svg class="tree" viewBox="0 0 400 520" role="img" aria-label="Cây thông sáng đèn theo thời gian">
-<defs><radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6C9"/><stop offset="1" stop-color="#FFF6C9" stop-opacity="0"/></radialGradient></defs>
-<ellipse cx="200" cy="482" rx="170" ry="24" fill="#fff" opacity=".9"/>
-<rect x="178" y="420" width="44" height="52" rx="6" fill="#7A4A2A"/>
-<polygon points="200,60 330,250 70,250" fill="#1F8A57"/><polygon points="200,130 355,345 45,345" fill="#18774A"/><polygon points="200,210 380,430 20,430" fill="#13663F"/>
-<path d="M88 236 Q200 280 316 228 M66 330 Q200 380 338 322 M44 416 Q200 466 360 410" stroke="#F2B33D" stroke-width="5" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
-${LIGHTS.map((l,i)=>`<circle class="lt" data-l="${i}" cx="${l[0].toFixed(1)}" cy="${l[1].toFixed(1)}" r="9" fill="#5b6b62" style="color:${l[2]}"/>`).join('')}
-<g id="star"><circle cx="200" cy="52" r="46" fill="url(#gl)" opacity="0" id="glow"/><polygon points="200,18 210,44 238,44 216,60 224,86 200,70 176,86 184,60 162,44 190,44" fill="#F2B33D" stroke="#fff" stroke-width="3"/></g>
-<g font-size="34"><text x="40" y="478">🎁</text><text x="318" y="482">🎁</text><text x="250" y="492">⛄</text></g></svg>`}
-function rTimer(){return `<section class="card clock"><div class="snow">${Array.from({length:34},(_,i)=>`<i style="left:${(i*37)%100}%;font-size:${10+(i*7)%18}px;animation-duration:${6+(i*13)%9}s;animation-delay:-${(i*11)%9}s">❄</i>`).join('')}</div>
-<div style="position:relative"><h1 class="xmas">Merry Test-mas, ${esc(clsName())}! 🎅</h1><div class="sub">Tiếng Anh ${TEST.grade} · Cuối kì 1 · Test ${TEST.no} · 40 câu · thời gian trôi tới đâu cây thông sáng đèn tới đó ✨</div>
-<div class="digits" id="dg">${TEST.min}:00</div><div class="cane"><i id="cn" style="width:0"></i></div><div class="sleigh"><span id="sl" style="left:0%">🛷🎅</span></div>
+const NL=35;
+function treeSVG(){return window.TET?TET.tree(NL):'<svg class="tree"><g id="glow"></g></svg>'}
+function rTimer(){return `<section class="card clock"><div class="snow">${Array.from({length:34},(_,i)=>`<i style="left:${(i*37)%100}%;font-size:${10+(i*7)%18}px;animation-duration:${6+(i*13)%9}s;animation-delay:-${(i*11)%9}s"><svg class="tt-e" aria-hidden="true"><use href="#tt-mai"/></svg></i>`).join('')}</div>
+<div style="position:relative"><h1 class="xmas">Chúc Mừng Năm Mới, ${esc(clsName())}! 🐐</h1><div class="sub">Tiếng Anh ${TEST.grade} · Cuối kì 1 · Test ${TEST.no} · 40 câu · thời gian trôi tới đâu hoa mai nở tới đó ✨</div>
+<div class="digits" id="dg">${TEST.min}:00</div><div class="cane"><i id="cn" style="width:0"></i></div><div class="sleigh"><span id="sl" style="left:0%"><svg aria-hidden="true" style="width:1.5em;height:1.9em;display:block"><use href="#tt-de"/></svg></span></div>
 <div class="cbtns"><button class="cb main" data-cb="go" id="goBtn">▶ Bắt đầu</button><button class="cb" data-cb="reset">↺ Đặt lại ${TEST.min}'</button><button class="cb" data-cb="minus">− 1 phút</button><button class="cb" data-cb="plus">+ 1 phút</button><button class="cb" data-cb="fix">📝 Hết giờ → Sửa bài</button></div>
 <div class="cmsg" id="cm"></div></div><div style="position:relative;text-align:center">${treeSVG()}</div></section>`}
 function leftNow(){const T=S.tm;return T.end?Math.max(0,Math.round((T.end-Date.now())/1000)):T.left}
 let lastLeft=null;
 function tickUI(){const dg=$('#dg');const left=leftNow(),T=S.tm;
-  if(T.end&&left<=0){T.end=null;T.left=0;save();sfx('jingle');fall(90,['❄️','🎁','⭐','🎄','🔔']);}
+  if(T.end&&left<=0){T.end=null;T.left=0;save();sfx('jingle');fall(90);}
   if(T.end&&left<=300&&!T.warned){T.warned=true;save();sfx('warn');const cm=$('#cm');if(cm)cm.textContent='🔔 Còn 5 phút nữa thôi! Kiểm tra lại bài nhé!'}
   if(T.end&&left<=10&&left>0&&left!==lastLeft)sfx('tick');lastLeft=left;
   if(!dg)return;const m=Math.floor(left/60),s=left%60;dg.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
   dg.className='digits'+(left===0?' end':left<=300?' warn':'');
   const done=1-left/T.dur;$('#cn').style.width=(done*100)+'%';$('#sl').style.left=Math.min(96,Math.max(4,done*100))+'%';
-  const on=Math.min(NL,Math.floor((T.dur-left)/(T.dur/NL)));$$('.lt').forEach((c,i)=>{const lit=i<on||left===0;c.classList.toggle('on',lit);c.setAttribute('fill',lit?getComputedStyle(c).color:'#5b6b62')});
+  const on=left===0?NL:Math.min(NL,Math.floor(NL*done));$$('.lt').forEach((c,i)=>c.classList.toggle('on',i<on));
   $('#glow').setAttribute('opacity',left===0?1:on/NL*.6);
   $('#goBtn').textContent=T.end?'⏸ Tạm dừng':left===0?'🎉 Hết giờ':(left<T.dur?'▶ Tiếp tục':'▶ Bắt đầu');
-  const cm=$('#cm');if(cm&&left===0)cm.textContent='⏰ Hết giờ! Bỏ bút xuống nào – cùng sửa bài với cô nha 🎄';else if(cm&&!T.end&&left===T.dur)cm.textContent='Sẵn sàng chưa các em? Cô bấm ▶ là bắt đầu nha!'}
+  const cm=$('#cm');if(cm&&left===0)cm.textContent='⏰ Hết giờ! Bỏ bút xuống nào – cùng sửa bài với cô nha 🌼';else if(cm&&!T.end&&left===T.dur)cm.textContent='Sẵn sàng chưa các em? Cô bấm ▶ là bắt đầu nha!'}
 setInterval(tickUI,500);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cb]');if(!b)return;const k=b.dataset.cb,T=S.tm;
-  if(k==='go'){if(T.end){T.left=leftNow();T.end=null;sfx('pick')}else if(T.left>0){T.end=Date.now()+T.left*1000;sfx('start');if(T.left===T.dur)fall(30,['❄️','⭐'])}}
+  if(k==='go'){if(T.end){T.left=leftNow();T.end=null;sfx('pick')}else if(T.left>0){T.end=Date.now()+T.left*1000;sfx('start');if(T.left===T.dur)fall(30)}}
   else if(k==='reset'){S.tm={dur:DUR,left:DUR,end:null,warned:false};sfx('whoosh')}
   else if(k==='plus'||k==='minus'){const d=k==='plus'?60:-60;const l=Math.max(0,leftNow()+d);if(T.end)T.end=Date.now()+l*1000;else T.left=l;T.dur=Math.max(T.dur,l);if(l>300)T.warned=false;sfx('tap')}
   else if(k==='fix'){S.view='fix';save();renderAll();scrollTo(0,0);sfx('whoosh');return}
@@ -260,8 +216,8 @@ function fairPick(){const P=present();if(!P.length)return null;let pool=P.filter
   if(pool.length>1&&S.cur){const f=pool.filter(n=>n!==S.cur);if(f.length)pool=f}const min=Math.min(...pool.map(n=>S.calls[n]||0));return rnd(pool.filter(n=>(S.calls[n]||0)===min))}
 let callT=null;
 function setCur(n,anim){S.cur=n;if(!S.round.includes(n))S.round.push(n);S.calls[n]=(S.calls[n]||0)+1;save();updWho();
-  const ov=$('#callov');const a=anim||rnd(['drop','popin','spin']);ov.innerHTML=`<div class="cname ${a}"><small>🎄 Mời bạn…</small>${esc(n)}</div>`;ov.classList.remove('hidden');sfx(a);
-  setTimeout(()=>fall(28,['❄️','⭐','✨','🎁']),a==='drop'?450:200);clearTimeout(callT);callT=setTimeout(()=>ov.classList.add('hidden'),2300);if(S.view==='board')renderKeep()}
+  const ov=$('#callov');const a=anim||rnd(['drop','popin','spin']);ov.innerHTML=`<div class="cname ${a}"><small>🌼 Mời bạn…</small>${esc(n)}</div>`;ov.classList.remove('hidden');sfx(a);
+  setTimeout(()=>fall(28),a==='drop'?450:200);clearTimeout(callT);callT=setTimeout(()=>ov.classList.add('hidden'),2300);if(S.view==='board')renderKeep()}
 function randomCall(){const n=fairPick();if(!n){openChoose();return}setCur(n)}
 $('#callov').onclick=()=>{clearTimeout(callT);$('#callov').classList.add('hidden')};
 $('#callBtn').onclick=randomCall;

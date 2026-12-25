@@ -40,7 +40,7 @@ const core=x=>x.replace(/[.,!?]$/,'');
 const sayT=it=>full(it).replace(/ – /g,' ').replace(/ …/g,'');
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const isS=it=>it.t!=='so'&&it.t!=='ma'&&!( (it.t==='mc')&&/= \?$/.test(it.q));
-function mean(o){const k=plain(o).toLowerCase().replace(/’/g,"'"),D=L.D||(L.D=Object.fromEntries(Object.entries(L.DIC).map(([a,b])=>[a.toLowerCase().replace(/’/g,"'"),b])));if(D[k])return D[k];
+function mean(o){const k=plain(o).toLowerCase().replace(/’/g,"'"),D=L.D||(L.D=Object.fromEntries(Object.entries(L.DIC).map(([a,b])=>[a.toLowerCase().replace(/’/g,"'"),b])));if(D[k])return D[k];if(L.mean){const m=L.mean(k);if(m)return m}
  const W=L.VERBS.concat(L.MORE||[]),vb=x=>W.find(v=>v[0]===x),vs=x=>W.find(v=>v[1]===x);if(vb(k))return vb(k)[3]+(L.VOC?'':' (V nguyên mẫu)');if(vs(k))return vs(k)[3]+' (đi với he/she/it)';
  let m=k.match(/^(don't|doesn't|isn't|aren't|am not) (.+)$/);if(m){if(/^(is|are|am)/.test(m[1]))return 'sai: '+m[1]+' không đi với V nguyên mẫu';if(vb(m[2]))return 'không '+vb(m[2])[3]+(m[1]==="don't"?' (I/you/we/they)':' (he/she/it)');return 'sai: sau '+m[1]+' là V nguyên mẫu'}
  m=k.match(/^(do|does|is|are|don't|doesn't|isn't) … (.+)$/);if(m){if(/^(is|are)/.test(m[1]))return 'sai: '+m[1]+' không đi với V nguyên mẫu';if(vb(m[2]))return /n't/.test(m[1])?'không … '+vb(m[2])[3]:'câu hỏi: … có '+vb(m[2])[3]+' không?';return 'sai: phải là V nguyên mẫu'}

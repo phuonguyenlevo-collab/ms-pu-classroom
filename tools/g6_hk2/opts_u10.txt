@@ -114,3 +114,47 @@ solar|/ˈsəʊlə(r)/|adj|thuộc về mặt trời
 surf|/sɜːf/|v|lướt (mạng, sóng)
 an electric fan|/ən ɪˌlektrɪk ˈfæn/|n|một cái quạt điện
 a ufo|/ə ˌjuː ef ˈəʊ/|n|một chiếc đĩa bay
+am|/æm/|v|thì, là, ở (với I)
+are|/ɑː/|v|thì, là, ở (số nhiều)
+back|/bæk/|adv, n|trở lại; phía sau
+bedrooms|/ˈbedruːmz/|n|những phòng ngủ
+busy|/ˈbɪzi/|adj|bận rộn
+children|/ˈtʃɪldrən/|n|trẻ em
+cleans|/kliːnz/|v|lau dọn (he, she, it)
+comes|/kʌmz/|v|đến (he, she, it)
+did|/dɪd/|v|đã làm; trợ động từ quá khứ
+do|/duː/|v|làm; trợ động từ hiện tại
+does|/dʌz/|v|làm (he, she, it)
+dream|/driːm/|n, v|giấc mơ; mơ
+farmer|/ˈfɑːmə/|n|nông dân
+father|/ˈfɑːðə/|n|bố
+flowers|/ˈflaʊəz/|n|những bông hoa
+front|/frʌnt/|n|phía trước
+future|/ˈfjuːtʃə/|n|tương lai
+garage|/ˈɡærɑːʒ/|n|nhà để xe
+girl|/ɡɜːl/|n|cô bé
+have|/hæv/|v|có
+help|/help/|v|giúp đỡ
+homework|/ˈhəʊmwɜːk/|n|bài tập về nhà
+hotel|/həʊˈtel/|n|khách sạn
+is|/ɪz/|v|thì, là, ở (số ít)
+linda|/ˈlɪndə/|n|Linda (tên riêng)
+machine|/məˈʃiːn/|n|máy móc
+might|/maɪt/|modal|có thể (không chắc)
+mother|/ˈmʌðə/|n|mẹ
+mountains|/ˈmaʊntənz/|n|những ngọn núi
+must|/mʌst/|modal|phải
+nick|/nɪk/|n|Nick (tên riêng)
+object|/ˈɒbdʒɪkt/|n|đồ vật
+of|/əv/|prep|của
+painting|/ˈpeɪntɪŋ/|n|bức tranh vẽ
+palace|/ˈpæləs/|n|cung điện
+picture|/ˈpɪktʃə/|n|bức tranh, bức ảnh
+pretty|/ˈprɪti/|adj|xinh đẹp
+project|/ˈprɒdʒekt/|n|dự án
+should|/ʃʊd/|modal|nên
+standard|/ˈstændəd/|n|tiêu chuẩn
+the|/ðə/|art|(cái, con…) đó; duy nhất
+tomorrow|/təˈmɒrəʊ/|adv|ngày mai
+two|/tuː/|num|hai
+will|/wɪl/|modal|sẽ

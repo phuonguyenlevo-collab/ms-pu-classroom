@@ -434,7 +434,7 @@ function board(){const B=$('#boardBody');$$('#modeSeg button').forEach(x=>x.clas
  B.innerHTML=`${cls.roster.length?'':'<p>Chưa có danh sách. Thêm tên bên dưới nhé.</p>'}${cls.roster.map((s,i)=>`<div class="stu ${s.off?'off':''}"><b>${rk.indexOf(s)<3&&s.p>0?['🥇','🥈','🥉'][rk.indexOf(s)]+' ':''}${esc(s.n)}</b><button data-pt="${i}" data-v="-1">−</button><span class="pt">${s.p}</span><button data-pt="${i}" data-v="1">+</button><button data-off="${i}">${s.off?'Có mặt':'Vắng'}</button><button data-ren="${i}">✏️</button><button data-del="${i}">✕</button></div>`).join('')}
  <div class="row" style="margin-top:.6em"><input class="inp" id="addName" placeholder="Thêm tên (nhiều tên: cách nhau dấu phẩy)" style="flex:1"><button class="btn" id="addBtn">Thêm</button></div>${cls.roster.length?'<p><button class="btn ghost sm" id="ptZero">Đưa điểm về 0</button></p>':''}`}
 function head(){$('#bClass').textContent=cls.mode==='solo'?'👤 '+(cls.solo||DEF):'👥 Lớp'+(cls.cur?' · '+cls.cur:'')}
-function showName(n){const el=$('#drop');el.textContent='🎁 '+n;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');sfx('pick');confetti(30);clearTimeout(showName.t);showName.t=setTimeout(()=>el.classList.remove('on'),1900);cls.cur=n;save();head()}
+function showName(n){const el=$('#drop');el.textContent='🧧 '+n;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');sfx('pick');confetti(30);clearTimeout(showName.t);showName.t=setTimeout(()=>el.classList.remove('on'),1900);cls.cur=n;save();head()}
 function initChrome(){
  $('#bClass').onclick=$('#bBoard').onclick=()=>{board();$('#ovBoard').classList.add('on')};
  $('#modeSeg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;cls.mode=b.dataset.m;save();board();head()};
@@ -448,7 +448,7 @@ function initChrome(){
  $('#ovBoard').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='addName')$('#addBtn').click()});
  $('#bRand').onclick=()=>{if(cls.mode==='solo'){showName(cls.solo||DEF);return}const L=live().map(s=>s.n);if(!L.length){toast('Thêm danh sách lớp trước nha!');board();$('#ovBoard').classList.add('on');return}
   let pool=L.filter(n=>!cls.called.includes(n));if(!pool.length){cls.called=[];pool=L}const n=rnd(pool);cls.called.push(n);let k=0;const el=$('#drop');
-  const spin=()=>{el.textContent='🎁 '+rnd(L);el.classList.add('on');sfx('tap');if(++k<9)setTimeout(spin,90+k*12);else showName(n)};spin()};
+  const spin=()=>{el.textContent='🧧 '+rnd(L);el.classList.add('on');sfx('tap');if(++k<9)setTimeout(spin,90+k*12);else showName(n)};spin()};
  $('#bPick').onclick=()=>{const L=cls.mode==='solo'?[cls.solo||DEF]:live().map(s=>s.n);$('#pickList').innerHTML=L.length?L.map(n=>`<button class="btn ghost" data-pk="${esc(n)}">${esc(n)}</button>`).join(''):'<p>Chưa có danh sách lớp.</p>';$('#ovPick').classList.add('on')};
  $('#pickList').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;$('#ovPick').classList.remove('on');showName(b.dataset.pk)};
  $('#plus').onclick=()=>{const s=cls.roster.find(x=>x.n===cls.cur);if(s){s.p++;save();sfx('ok');confetti(20);toast(`⭐ ${s.n}: ${s.p} điểm`)}$('#plus').classList.remove('on')};
