@@ -975,6 +975,7 @@ window.PU_LESSONS=[
 "tt": 9,
 "path": "bai/10b88f04-1872-445f-a18a-06a1902e2d0e/"
 },
+{"id": "gn-to-be", "g": 100, "mon": "English", "loai": "Ôn tập", "ten": "am, is, are · Động từ be", "mota": "Ngữ pháp nền tảng: 16 chặng ngắn từ dễ tới khó (viết tắt, phủ định, câu hỏi, a / an, it’s và its, be hay do) + Phòng luyện hơn 330 câu nhiều dạng; audio và key chi tiết", "an": false, "tt": 59, "path": "bai/nen-tang/to-be/"},
 {"id": "gn-present-simple", "g": 100, "mon": "English", "loai": "Ôn tập", "ten": "Present Simple · Thì hiện tại đơn", "mota": "Ngữ pháp nền tảng: 16 chặng ngắn từ dễ tới khó + Phòng luyện chia thì, điền từ, sắp xếp câu, matching, viết lại, tìm lỗi, dịch, test; audio và key chi tiết", "an": false, "tt": 60, "path": "bai/nen-tang/present-simple/"},
 {
 "id": "TRa2rdhizMRDGwCaFmxpdi",
