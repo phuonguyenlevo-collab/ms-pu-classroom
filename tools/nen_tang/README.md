@@ -1,0 +1,5 @@
+# Ngữ pháp nền tảng (mục Grammar)
+Engine chung `bai/nen-tang/core.js` + `core.css`; mỗi chủ điểm 1 thư mục: `index.html`, `data.js` (các chặng học), `practice.js` (Phòng luyện theo dạng bài).
+Đáp án đúng của `mc`/`two` luôn viết đầu tiên, máy tự xáo và chia đều A B C D. Khung từ tự xáo khác thứ tự câu.
+1. `node tools/nen_tang/speech.js <bài> /tmp/speech.json` → soát lỗi + gom câu cần đọc (thêm tham số 1 để in hết câu đúng).
+2. `bash tools/nen_tang/tts.sh` → thu 3 giọng Heart/Bella/George vào `bai/nen-tang/audio/`, cập nhật `audio.js` (file chung cho mọi bài).
