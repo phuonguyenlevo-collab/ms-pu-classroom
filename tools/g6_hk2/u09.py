@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Tiếng Anh 6 (Global Success) tập 2 · UNIT 9 CITIES OF THE WORLD + Review 3 + Test Yourself 3 — toàn bộ nội dung + key. SGK tr.26–37, SBT tr.16–25, Glossary tr.70–71.
 from kit import *
-UNIT = dict(id='ta6-u09', dir='u09', no=9, name='Cities of the World', vi='Các thành phố trên thế giới', icon='🗽', gt='🔑😮', og='chủ ngữ + động từ + phần còn lại', suf=['ful', 'or', 'ship', 'ist', 'ism', 'ily', 'ous'], ns=['helping', 'crowding', 'touring', 'cultures'])
+UNIT = dict(id='ta6-u09', dir='u09', no=9, name='Cities of the World', vi='Các thành phố trên thế giới', icon='🗽', gram='../../nen-tang/possessives/', gt='🔑😮', og='chủ ngữ + động từ + phần còn lại', suf=['ful', 'or', 'ship', 'ist', 'ism', 'ily', 'ous'], ns=['helping', 'crowding', 'touring', 'cultures'])
 
 SETS = [
  dict(ic='🗼', en='Landmarks', vi='Địa danh, công trình', rows=[
