@@ -18,7 +18,7 @@ const sfx=k=>{if(window.PU&&S.snd)PU.sfx(k)};
 const AU=new Set(window.GN_AUDIO||[]),AB=new URL('../audio/',location.href).href;let au=null,radio=0;
 function say(t){t=plain(t);if(!t)return Promise.resolve();try{if(au){au.onended=null;au.pause()}window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
  const h=hsh(t);return new Promise(r=>{const tts=()=>{if(!window.speechSynthesis)return r();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;u.onend=u.onerror=()=>r();speechSynthesis.speak(u)};
-  if(AU.has(h)){au=new Audio(AB+h+'.mp3');au.onended=()=>r();au.onerror=tts;au.play().catch(()=>r())}else tts()})}
+  if(AU.has(h)){au=new Audio(AB+h+'.mp3?v=2');au.onended=()=>r();au.onerror=tts;au.play().catch(()=>r())}else tts()})}
 const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5zm-2-7.6v2.1a6 6 0 0 1 0 11v2.1a8 8 0 0 0 0-15.2z"/></svg>';
 const spk=t=>`<button class="spk" data-say="${esc(plain(t))}" aria-label="Nghe">${SPK}</button>`;
 
