@@ -126,7 +126,8 @@ function schedule(th,I,t0,from,to,step){ // lên lịch các nốt trong khoản
 let ac=null,G=null,cur=null,timer=null,pos=0,t0=0,duck=1;
 const KP=(window.SW_CFG&&window.SW_CFG.kp)||'sw-';
 let on=localStorage.getItem(KP+'bgm')!=='tat';let vol=+(localStorage.getItem(KP+'bgm-vol')||(localStorage.getItem(KP+'bgm')==='nho'?30:60));if(!(vol>=0&&vol<=100))vol=60;
-const gainNow=()=>on?(vol/100)*.9*duck:0;
+/* 25/12: chị thấy vẫn lớn → âm lượng theo đường cong (kéo nhỏ là nhỏ hẳn), 100% chỉ còn ≈ mức 40% cũ */
+const gainNow=()=>on?Math.pow(vol/100,2)*.38*duck:0;
 function ensure(){if(ac)return true;try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return false}G=build(ac,ac.destination);G.master.gain.value=0;return true}
 function tick(){if(!cur||!ac)return;const th=T[cur],step=60/th.bpm/4;const ahead=ac.currentTime+.35;
  while(t0+pos*step<ahead){schedule(th,G.I,t0,pos,pos+1,step);pos++}}
@@ -137,7 +138,7 @@ function stop(keep){clearInterval(timer);timer=null;if(ac&&G){const now=ac.curre
  if(!keep)cur=null;
  /* tạo đồ thị mới cho bản sau để nốt cũ không chồng lên */
  if(ac&&G){const old=G;setTimeout(()=>{try{old.master.disconnect()}catch(e){}},600);G=build(ac,ac.destination);G.master.gain.value=0}}
-function setDuck(on){duck=on?.35:1;if(ac&&G&&timer){const now=ac.currentTime;G.master.gain.cancelScheduledValues(now);G.master.gain.setTargetAtTime(gainNow(),now,.15)}}
+function setDuck(on){duck=on?.25:1;if(ac&&G&&timer){const now=ac.currentTime;G.master.gain.cancelScheduledValues(now);G.master.gain.setTargetAtTime(gainNow(),now,.15)}}
 function ramp(){if(ac&&G&&timer){const now=ac.currentTime;G.master.gain.cancelScheduledValues(now);G.master.gain.setTargetAtTime(Math.max(gainNow(),.0001),now,.08)}}
 function setOn(b){on=!!b;localStorage.setItem(KP+'bgm',on?'on':'tat');const id=cur;if(!on){stop(true)}else if(id){if(timer)ramp();else{cur=null;play(id)}}label()}
 function setVolume(v){vol=Math.max(0,Math.min(100,Math.round(v)));localStorage.setItem(KP+'bgm-vol',vol);if(!on&&vol>0){setOn(true);return}ramp();label()}
