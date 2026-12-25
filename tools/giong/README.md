@@ -20,3 +20,6 @@ Làm danh sách `[[mã, câu], ...]` như trước rồi: `python3 tools/giong/t
 
 ## Thu lại bài cũ
 `recover.py` / `harv.js` / `nrec.js` tìm lại câu gốc của từng file mp3 (so mã) để thu lại bằng 3 giọng.
+
+## Từ 25/12/2026
+`voice/<mã bài>/` chỉ còn list.js; mp3 nằm chung ở `voice/chung/` (xem `tools/nen_audio/`). finalize.py chỉ dùng cho bài mới, chạy xong thì chạy `python3 tools/nen_audio/ap_dung.py gom`.

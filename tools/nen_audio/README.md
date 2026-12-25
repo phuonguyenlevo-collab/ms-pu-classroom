@@ -17,3 +17,9 @@ Cho máy (Whisper base.en, sherpa-onnx) chép lại câu trước/sau khi nén 3
 - Dự kiến web còn ~760 MB.
 Khi áp dụng thật: chép lại TỪNG câu Heart/Bella trước và sau; câu nào khác thì giữ bản gốc.
 Gợi ý dọn thêm: `voice/` có một ít file thu nhầm mã lệnh ("prefers reduced motion reduce", "td cell"…).
+
+## ĐÃ ÁP DỤNG 25/12/2026 (web 971 MB → khoảng 807 MB)
+- Bản gốc 48 kbps trước khi nén: lịch sử git, commit cha của commit "Nén nhẹ web". Lấy lại 1 file: `git checkout <commit cha> -- <đường dẫn>`.
+- 27.979 câu Heart/Bella được máy (Moonshine base, sherpa-onnx) chép lại trước và sau; 1.938 câu chép khác (đa số chỉ khác cách ghi số, dấu nháy) giữ 48 kbps. George và từ lẻ giữ nguyên tiếng.
+- Lưu ý khi so: đường dẫn bản gốc phải là tuyệt đối (lần đầu so nhầm bản nén với chính nó).
+- **Bài mới**: thu xong chạy `nen <tạm> <danh sách file mới>` rồi so, rồi `thay <tạm>`. Bài dùng pu-kit data-voice: sau finalize.py chạy `gom`.

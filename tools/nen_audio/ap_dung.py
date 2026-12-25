@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Làm nhẹ giọng đọc của web (chị chốt 25/12/2026). Chạy ở gốc repo:
   python3 tools/nen_audio/ap_dung.py gom          bỏ file trùng: voice/<mã bài>/ → voice/chung/, Movers/Flyers World dùng lại file của Starters World
-  python3 tools/nen_audio/ap_dung.py nen <tạm>    tạo bản 32k cho câu dài giọng nữ vào <tạm>/, chưa thay gì; ghi <tạm>/list.json
+  python3 tools/nen_audio/ap_dung.py nen <tạm> [danh sách file]   tạo bản 32k cho câu dài giọng nữ vào <tạm>/, chưa thay gì; ghi <tạm>/list.json
   (cho máy chép lại hai bản, ghi các đường dẫn chép khác vào <tạm>/giu.json)
   python3 tools/nen_audio/ap_dung.py thay <tạm>   thay file bằng bản nén, trừ các file trong giu.json; file còn lại chỉ xếp gọn, không đụng tiếng
 """
@@ -15,7 +15,7 @@ from repack import repack
 
 md5 = lambda p: hashlib.md5(open(p, 'rb').read()).hexdigest()
 # audio gốc của sách, nhạc, tiếng hiệu ứng: không đụng tới
-BO = re.compile(r'^(assets/|bai/movers-sm/u\d+/a/|bai/bat-coc/|bai/ta6/u\d+/audio/x-|.*/media/)')
+BO = re.compile(r'^(assets/|bai/movers-sm/u\d+/a/|bai/bat-coc/|ielts/audio/|bai/ta6/u\d+/audio/x-|.*/media/)')
 
 
 def gom():
@@ -69,7 +69,7 @@ def mp3s():
 
 
 def cao_do(a):
-    """Cao độ giữa (Hz) của giọng: nam khoảng 110, nữ khoảng 180 trở lên."""
+    """Cao độ giữa (Hz) của giọng: George 133–178, Heart và Bella từ 186 (đo 300 câu)."""
     a = a[::3]; n = 320; r = []                        # 8 kHz, khung 40 ms
     e = np.sqrt((a[:len(a) // n * n].reshape(-1, n) ** 2).mean(1))
     for i in np.where(e > e.max() * .3)[0][:60]:
@@ -94,7 +94,7 @@ def nen1(a):
     if abs(len(b) * 8 / (len(s) / 24000) / 48000 - 1) > .15 or not 1.3 <= len(s) / 24000 < 60:
         return None
     f0 = cao_do(s)
-    if f0 < 150:
+    if f0 < 182:
         return [p, None, round(f0)]
     o = os.path.join(T, p); os.makedirs(os.path.dirname(o), exist_ok=True)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', p, '-c:a', 'libmp3lame', '-ar', '24000', '-ac', '1', '-b:a', '32k',
@@ -104,9 +104,9 @@ def nen1(a):
     return [p, o, round(f0)]
 
 
-def nen(T):
+def nen(T, ds=None):
     with Pool(os.cpu_count()) as P:
-        R = [x for x in P.imap_unordered(nen1, [(p, T) for p in mp3s()], chunksize=40) if x]
+        R = [x for x in P.imap_unordered(nen1, [(p, T) for p in (mp3s() if not ds else [p for p in open(ds).read().split() if os.path.exists(p) and not BO.match(p)])], chunksize=40) if x]
     json.dump(R, open(T + '/list.json', 'w'))
     print('nén', sum(1 for x in R if x[1]), 'giữ (giọng nam/không rõ)', sum(1 for x in R if not x[1]))
 
@@ -119,7 +119,7 @@ def gon1(p):
 def thay(T):
     giu = set(json.load(open(T + '/giu.json'))); n = 0
     for p, o, _ in json.load(open(T + '/list.json')):
-        if o and p not in giu and os.path.getsize(o) < os.path.getsize(p):
+        if o and p not in giu and os.path.exists(p) and os.path.getsize(o) < os.path.getsize(p):
             shutil.copyfile(o, p); n += 1
     with Pool(os.cpu_count()) as P: P.map(gon1, mp3s(), chunksize=200)
     print('đã thay', n, 'câu, giữ bản gốc', len(giu), 'câu')
