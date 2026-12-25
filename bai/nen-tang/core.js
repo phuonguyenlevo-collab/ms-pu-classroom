@@ -23,7 +23,7 @@ const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8
 const spk=t=>`<button class="spk" data-say="${esc(plain(t))}" aria-label="Nghe">${SPK}</button>`;
 
 /* ---- tiện ích câu hỏi ---- */
-const nrm=s=>plain(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\bdon't\b|\bdont\b/g,'do not').replace(/\bdoesn't\b|\bdoesnt\b/g,'does not').replace(/\bisn't\b/g,'is not').replace(/\baren't\b/g,'are not').replace(/\bcan't\b/g,'cannot').replace(/\bi'm\b/g,'i am').replace(/\b(he|she|it|that|there|what|where|who|how)'s\b/g,'$1 is').replace(/\b(we|you|they)'re\b/g,'$1 are').replace(/o'clock\b/g,'').replace(/\b6(:00)?\b/g,'six').replace(/[.,!?;:"]/g,' ').replace(/\s+/g,' ').trim();
+const nrm=s=>plain(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\bdon't\b|\bdont\b/g,'do not').replace(/\bdoesn't\b|\bdoesnt\b/g,'does not').replace(/\bisn't\b/g,'is not').replace(/\baren't\b/g,'are not').replace(/\bcan't\b/g,'cannot').replace(/\bmust n[o']t\b|\bmustn't\b|\bmustnt\b/g,'must not').replace(/\bshouldn't\b|\bshouldnt\b/g,'should not').replace(/\b(has|have)n't\b/g,'$1 not').replace(/\bi'm\b/g,'i am').replace(/\b(he|she|it|that|there|what|where|who|how)'s\b/g,'$1 is').replace(/\b(we|you|they)'re\b/g,'$1 are').replace(/o'clock\b/g,'').replace(/\b6(:00)?\b/g,'six').replace(/[.,!?;:"]/g,' ').replace(/\s+/g,' ').trim();
 function perm(n,seed){const a=[...Array(n).keys()];let h=parseInt(hsh(seed),36)||1;for(let i=n-1;i>0;i--){h=(Math.imul(h,1103515245)+12345)>>>0;const j=(h>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const LET=['A','B','C','D'];
 /* đáp án A B C D chia đều: vị trí đúng xoay vòng theo thứ tự câu trong chặng */
