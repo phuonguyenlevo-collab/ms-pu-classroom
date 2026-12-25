@@ -327,3 +327,27 @@ coffee break|/ˈkɒfi breɪk/|n|giờ nghỉ uống cà phê
 *present|/ˈpreznt/|n|món quà
 *skateboarding|/ˈskeɪtbɔːdɪŋ/|n|trượt ván
 *skiing|/ˈskiːɪŋ/|n|trượt tuyết
+at|/æt/|prep|ở, lúc
+big|/bɪɡ/|adj|to, lớn
+food|/fuːd/|n|thức ăn
+for|/fɔː/|prep|cho, để
+had|/hæd/|v|đã có
+has|/hæz/|v|có (he, she, it)
+have|/hæv/|v|có
+house|/haʊs/|n|ngôi nhà
+much|/mʌtʃ/|det|nhiều (không đếm được)
+new|/njuː/|adj|mới
+old|/əʊld/|adj|cũ, già
+people|/ˈpiːpl/|n|người, mọi người
+plays|/pleɪz/|v|chơi (he, she, it)
+small|/smɔːl/|adj|nhỏ
+such|/sʌtʃ/|det|thật là, như thế
+this|/ðɪs/|det|này, cái này
+us|/ʌs/|pron|chúng tôi, chúng ta (tân ngữ)
+we|/wiː/|pron|chúng tôi, chúng ta (chủ ngữ)
+weather|/ˈweðə/|n|thời tiết
+when|/wen/|adv|khi nào
+where|/weə/|adv|ở đâu
+which|/wɪtʃ/|det|cái nào
+who|/huː/|pron|ai
+you|/juː/|pron|bạn, các bạn

@@ -16,3 +16,19 @@ SBT = lambda p, b='': ('SBT', p, b)
 J = lambda q, w, a, g: I(q + (f' <b class="vb">{w}</b>' if w else ''), a, g, wide=True)
 def N(q, o, a, g): return M(q, o, a, g, keep=1) # tìm lỗi sai: giữ thứ tự gạch chân
 W = lambda q, a, g='', lead='', **kw: I(q, a, g, wide=True, **({'lead': lead} if lead else {}), **kw) # viết cả câu
+def QP(pic, q, opts, letter, g=''): return Q(f'<img src="img/{pic}.svg" alt="" style="height:110px;vertical-align:middle;margin-right:14px">{q}', opts, letter, g, pic=pic) # trắc nghiệm có hình
+def CD(t, *vs): # câu điều kiện 2 chỗ chia: {1}, {2}; vs = (động từ gốc, [đáp án], là mệnh đề if?)
+    out = []
+    for i, (w, a, isif) in enumerate(vs):
+        a = [a] if isinstance(a, str) else a
+        if a[0].startswith('will '): a = a + ["'ll " + a[0][5:]]
+        if a[0].startswith("won't "): a = a + ['will not ' + a[0][6:]]
+        if a[0] in ("isn't", "aren't", "don't have", "don't waste", "don't hurry"): a = a + [a[0].replace("n't", ' not')]
+        q = t
+        for j, (w2, a2, _) in enumerate(vs):
+            b = a2 if isinstance(a2, str) else a2[0]
+            q = q.replace('{%d}' % (j + 1), '@@' if j == i else (f'<b>{b}</b>' if j < i else f'… <i>({w2})</i>'))
+        full = t
+        for j, (_, a2, _) in enumerate(vs): full = full.replace('{%d}' % (j + 1), a2 if isinstance(a2, str) else a2[0])
+        out.append(I(q, a, 'mệnh đề có if → hiện tại đơn' if isif else 'mệnh đề chính → will / won\'t + V nguyên mẫu', w=w, say=full))
+    return out
