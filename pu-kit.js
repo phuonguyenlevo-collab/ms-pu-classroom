@@ -627,7 +627,7 @@ const SANTA_SVG=`<svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg">
 const SPLAT=`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="puSg" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".75" stop-color="#f4f8f6"/><stop offset="1" stop-color="#dfe9e4"/></radialGradient></defs>
  <path fill="url(#puSg)" stroke="rgba(4,69,41,.18)" stroke-width="2" d="M100 22c12 0 14 18 26 20s22-12 30-2-6 22 2 32 24 4 24 18-18 14-20 26 12 22 2 30-22-4-30 4-4 28-18 30-16-16-28-16-18 18-30 10 2-24-8-32-28 2-30-12 16-16 14-28-18-14-10-26 24-2 30-12-8-26 4-32 18 8 28 2 6-28 14-28z"/>
  <circle cx="40" cy="40" r="9" fill="#fff"/><circle cx="168" cy="52" r="7" fill="#fff"/><circle cx="30" cy="150" r="8" fill="#fff"/><circle cx="170" cy="160" r="10" fill="#fff"/><circle cx="100" cy="186" r="6" fill="#fff"/></svg>`;
-const santaOn=()=>LS.get('pu-santa',true);
+const santaOn=()=>!('nosanta' in document.documentElement.dataset)&&LS.get('pu-santa',true);
 let santaBusy=false,lastTap=0;
 addEventListener('pointerdown',()=>{lastTap=Date.now()},true);
 function whoosh(t){const c=ac();if(!c)return;const n=Math.floor(c.sampleRate*.45),b=c.createBuffer(1,n,c.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='bandpass';f.frequency.setValueAtTime(400,c.currentTime+t);f.frequency.exponentialRampToValueAtTime(2500,c.currentTime+t+.4);g.gain.value=.25;s.connect(f);f.connect(g);g.connect(c.destination);s.start(c.currentTime+t)}
