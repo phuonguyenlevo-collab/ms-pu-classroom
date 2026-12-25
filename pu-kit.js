@@ -309,7 +309,7 @@ function dock(){
   if(TOOLS.includes('timer'))b.push('<button data-a="timer">Đồng hồ</button>');
   if(TOOLS.includes('random')&&P.mode==='group')b.push('<button data-a="random" class="pu-hot">Thi đua · Random</button>');
   if(TOOLS.includes('board'))b.push('<button data-a="board">Bảng ghi chú</button>');
-  b.push(`<button data-a="music" class="pu-mu" title="Nhạc nền: bật/tắt, YouTube, âm lượng">${muLabel()}</button>`);
+  if(!window.PU_GAMEMUSIC)b.push(`<button data-a="music" class="pu-mu" title="Nhạc nền: bật/tắt, YouTube, âm lượng">${muLabel()}</button>`);
   if(lessonFiles().length)b.push(`<button data-a="files" class="pu-fl">📥 Tài liệu (${lessonFiles().length})</button>`);
   b.push('<button data-a="submit">Nộp bài</button>');if(window.PU_ENDLESSON)b.push('<button data-a="end" class="pu-end" title="Kết thúc bài: xoá tiến độ đã nhớ của lớp này">🏁 Kết thúc bài</button>');b.push(`<button data-a="home">Trang chủ</button>`);
   const d=el(`<div class="pu-dock">${b.join('')}</div>`).firstElementChild;
@@ -710,7 +710,7 @@ async function boot(){
   try{document.dispatchEvent(new CustomEvent('pu:ready',{detail:{mode:P.mode,name:P.name,roster:P.roster.slice(),cls:P.cls}}))}catch(e){}
   for(const s of LOAD)await loadScript(new URL(s,location.href).href);
   dock();freshFiles();try{boardFab()}catch(e){}try{inkBoot()}catch(e){}
-  await loadMusic();if(window.PUM){PUM.onChange(muSync);muSync();PUM.start()}
+  if(!window.PU_GAMEMUSIC){await loadMusic();if(window.PUM){PUM.onChange(muSync);muSync();PUM.start()}} /* thế giới game có nhạc riêng (sw-bgm.js) */
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
