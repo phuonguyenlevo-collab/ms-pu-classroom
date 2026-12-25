@@ -12,7 +12,7 @@ SW.shopName=kind=>{const n=SW.myName();return xs((n?n+"'S ":'MY ')+kind)};
 SW.isNight=()=>{const h=new Date().getHours();return h<6||h>=18};
 
 /* ===================== BẢN ĐỒ MY TOWN ===================== */
-const EN=['RESTAURANT','SUPERMARKET','ADVENTURE CAMP','PICTURE GALLERY','FROG POND','PRINCESS CASTLE','RUN & JUMP','DETECTIVE HOUSE','HAPPY FARM','LITTLE DOCTOR','FISHING PIER','CITY TOUR','FASHION SHOP','DICE RACE'];
+const EN=['RESTAURANT','SUPERMARKET','ADVENTURE CAMP','PICTURE GALLERY','FROG POND','PRINCESS CASTLE','RUN & JUMP','DETECTIVE HOUSE','HAPPY FARM','MY HOSPITAL','FISHING PIER','CITY TOUR','FASHION SHOP','DICE RACE'];
 const board=(x,y,n,t,c,night)=>{const w=t.length*11.5+66;const px=x;x=Math.max(w/2+12,Math.min(1588-w/2,x));return`<g>${P(`M${px} ${y+44} v14`,undefined,4)}${R(x-w/2,y,w,46,night?'#fff8d6':'#fff',23,4)}${C(x-w/2+23,y+23,17,c,3)}${T(x-w/2+23,y+30,n,17,'#fff')}${T(x+16,y+30,xs(t),17,K,'middle',900)}</g>`};
 const car=(c,flip)=>`<g transform="scale(${flip?-1:1} 1)">${P('M-60 0 V-26 Q-58 -34 -46 -36 L-30 -58 H24 L44 -36 Q58 -34 60 -24 V0Z',c)}${P('M-24 -52 H-2 V-38 H-36Z M4 -52 H20 L34 -38 H4Z','#bfe9ff',3)}${C(-34,0,13,K,3)}${C(-34,0,5,'#d9dde3',2)}${C(34,0,13,K,3)}${C(34,0,5,'#d9dde3',2)}${C(54,-22,5,'#ffd23f',2.4)}</g>`;
 const bus=flip=>`<g transform="scale(${flip?-1:1} 1)">${R(-110,-90,220,90,'#ffd23f',16)}${[0,1,2,3].map(i=>R(-96+i*48,-76,38,30,'#bfe9ff',5,3)).join('')}${R(-110,-34,220,10,'#e8453c',0,3)}${C(-66,0,16,K,3)}${C(-66,0,6,'#d9dde3',2)}${C(66,0,16,K,3)}${C(66,0,6,'#d9dde3',2)}</g>`;
