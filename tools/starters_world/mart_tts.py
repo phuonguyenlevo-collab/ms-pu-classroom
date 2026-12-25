@@ -15,7 +15,9 @@ def hsh(t):
     return s,h
 VO={'h':'af_heart','b':'af_bella'}
 L=json.load(open(sys.argv[1]))
+PART=(int(sys.argv[2]),int(sys.argv[3])) if len(sys.argv)>3 else (0,1)  # chạy song song: <json> <phần> <tổng>
 for i,t in enumerate(L):
+    if i%PART[1]!=PART[0]: continue
     hs,_=hsh(t)
     if any(os.path.exists(R+'audio/'+v+'/'+hs+'.mp3') for v in 'hb'): continue
     v='hb'[int(hs,36)%2]
