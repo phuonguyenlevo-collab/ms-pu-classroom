@@ -11,7 +11,7 @@ SW.pool=function(n,filter,opt){opt=opt||{};let A=SW.words().filter(x=>x.img&&(op
   A=shuffle(A);if(A.length>=n)return A.slice(0,n);
   const seen=new Set(A.map(x=>x.w));const more=[];
   (window.SW_UNITS||[]).forEach(u=>u.W.forEach(([w,img,vi])=>{if(seen.has(w))return;const x={w,img,vi,u:u.no,borrow:1};if(!x.img||(!opt.combo&&!simple(x))||(filter&&!filter(x)))return;if(opt.single&&(/\s/.test(w)||/-/.test(w)))return;seen.add(w);more.push(x)}));
-  const out=A.concat(shuffle(more).slice(0,n-A.length));if(out.length>A.length&&!opt.quiet)SW.toast(`Unit đã chọn hơi ít từ, game mượn thêm ${out.length-A.length} từ của unit khác nha 📚`,2400);return out};
+  const out=A.concat(shuffle(more).slice(0,n-A.length));if(out.length>A.length&&!opt.quiet)SW.toast(`Your units don’t have many words, so the game borrowed ${out.length-A.length} words from other units 📚`,2400);return out};
 SW.n2w=n=>['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'][n]||String(n);
 const NUMW={a:1,an:1,one:1,two:2,to:2,too:2,three:3,tree:3,four:4,for:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,some:1,'1':1,'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'10':10};
 SW.norm=t=>String(t||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/t-shirt/g,'tshirt').replace(/tee shirt/g,'tshirt').replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
@@ -36,16 +36,16 @@ SW.canMic=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
 SW.mic=function(){if(window.YLE&&YLE.mic)return YLE.mic('en-US');return new Promise((res,rej)=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return rej(new Error('nomic'));const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=1;let got='';r.onresult=e=>{got=[...e.results].map(x=>x[0].transcript).join(' ')};r.onerror=e=>rej(new Error(e.error||'mic'));r.onend=()=>res(got);try{r.start()}catch(e){rej(e)}})};
 /* khung nói: host = phần tử chứa · o.hint = câu mẫu gợi ý (ẩn tới khi bấm 💡) · trả Promise<string> */
 SW.speak=function(host,o){o=o||{};return new Promise(res=>{const id='sk'+Math.random().toString(36).slice(2,7);
-  host.innerHTML=`<div class="spk" id="${id}"><button class="mic" data-k="mic"><span>🎤</span><b>${SW.canMic?'Bấm rồi nói':'Máy này chưa nghe được'}</b></button>
-   <div class="spk-r"><div class="spk-said" data-k="said">${esc(o.ask||'Em hãy nói bằng tiếng Anh nhé!')}</div>
-   <div class="spk-t"><input data-k="in" placeholder="⌨️ hoặc gõ câu trả lời ở đây…" autocomplete="off"><button class="pb sm go" data-k="send">Gửi</button>${o.hint?`<button class="pb sm" data-k="hint">💡 Gợi ý</button>`:''}</div>
+  host.innerHTML=`<div class="spk" id="${id}"><button class="mic" data-k="mic"><span>🎤</span><b>${SW.canMic?'Tap and speak':'This device can’t listen'}</b></button>
+   <div class="spk-r"><div class="spk-said" data-k="said">${esc(o.ask||'Please speak in English!')}</div>
+   <div class="spk-t"><input data-k="in" placeholder="⌨️ or type your answer here…" autocomplete="off"><button class="pb sm go" data-k="send">Send</button>${o.hint?`<button class="pb sm" data-k="hint">💡 Hint</button>`:''}</div>
    ${o.hint?`<div class="spk-h" data-k="hb" hidden>💡 ${o.hint}</div>`:''}</div></div>`;
   const box=$('#'+id);const g=k=>box.querySelector(`[data-k="${k}"]`);let done=false;
-  const fin=t=>{if(done||!t||!t.trim())return;done=true;g('said').innerHTML='🗣️ Em nói: <b>“'+esc(t)+'”</b>';box.classList.add('got');res(t)};
-  g('mic').onclick=async()=>{if(done)return;if(!SW.canMic){g('in').focus();SW.toast('Máy/trình duyệt này chưa nghe được giọng nói. Em gõ câu trả lời nhé (Chrome/Edge nghe tốt nhất).',3200);return}
-    SW.stop();g('mic').classList.add('on');g('mic').querySelector('b').textContent='Đang nghe…';
-    try{const t=await SW.mic();g('mic').classList.remove('on');g('mic').querySelector('b').textContent='Bấm rồi nói';if(t&&t.trim())fin(t);else{g('said').textContent='🙉 Chưa nghe rõ, em bấm micro nói lại to hơn nhé!';SW.sfx('no')}}
-    catch(e){g('mic').classList.remove('on');g('mic').querySelector('b').textContent='Bấm rồi nói';g('said').textContent=/not-allowed|denied/.test(e.message)?'🔒 Chị cho phép trình duyệt dùng micro (biểu tượng ổ khoá cạnh địa chỉ web) hoặc gõ câu trả lời nhé.':'🙉 Chưa nghe được, em thử lại hoặc gõ câu trả lời nhé.'}};
+  const fin=t=>{if(done||!t||!t.trim())return;done=true;g('said').innerHTML='🗣️ You said: <b>“'+esc(t)+'”</b>';box.classList.add('got');res(t)};
+  g('mic').onclick=async()=>{if(done)return;if(!SW.canMic){g('in').focus();SW.toast('This device or browser can’t hear your voice. Type your answer (Chrome/Edge work best).',3200);return}
+    SW.stop();g('mic').classList.add('on');g('mic').querySelector('b').textContent='Listening…';
+    try{const t=await SW.mic();g('mic').classList.remove('on');g('mic').querySelector('b').textContent='Tap and speak';if(t&&t.trim())fin(t);else{g('said').textContent='🙉 I didn’t catch that. Tap the mic and speak louder!';SW.sfx('no')}}
+    catch(e){g('mic').classList.remove('on');g('mic').querySelector('b').textContent='Tap and speak';g('said').textContent=/not-allowed|denied/.test(e.message)?'🔒 Allow the browser to use the mic (the lock icon next to the web address) or type your answer.':'🙉 I couldn’t hear you. Try again or type your answer.'}};
   g('send').onclick=()=>fin(g('in').value);g('in').onkeydown=e=>{if(e.key==='Enter')fin(g('in').value)};
   if(o.hint)g('hint').onclick=()=>{g('hb').hidden=!g('hb').hidden};
   if(!SW.canMic)setTimeout(()=>{try{g('in').focus()}catch(e){}},100)})};

@@ -44,29 +44,29 @@ const line=p=>SICK[p]||(SW.cfg.hurt?SW.cfg.hurt(p):`My ${p} hurts!`);
 function start(el,lv){const C=CFG[lv];S={lv,C,i:0,ok:0,miss:0,q:shuffle(PARTS.concat(shuffle(PARTS))).slice(0,C.N)};
   el.innerHTML=`<div class="dc-room"><div class="dc-pt" id="pt"></div></div>
    <div class="dc-side"><div class="dc-doc"><img src="${SW.hero('happy')}"><div class="bub" id="dS">Hello! I'm the doctor.</div></div><div class="dc-doc" style="flex-direction:row-reverse"><img id="pImg" class="stk" src="${PX.src('1f912')}"><div class="bub" id="pS" style="background:#fff0f0">…</div></div>
-    <div id="dAct"></div><div class="dc-chart"><b>📋 Hồ sơ bệnh nhân</b><div class="row2" id="chart"></div></div></div>`;
+    <div id="dAct"></div><div class="dc-chart"><b>📋 Patient notes</b><div class="row2" id="chart"></div></div></div>`;
   $('#pt').onclick=tap;next0()}
-function hud(){$('#hud').innerHTML=`<span class="chip">🩺 Bệnh nhân ${Math.min(S.i+1,S.C.N)}/${S.C.N}</span><span class="chip">✔ ${S.ok} · ✘ ${S.miss}</span>`}
+function hud(){$('#hud').innerHTML=`<span class="chip">🩺 Patient ${Math.min(S.i+1,S.C.N)}/${S.C.N}</span><span class="chip">✔ ${S.ok} · ✘ ${S.miss}</span>`}
 async function next0(){if(!S)return;hud();const p=S.q[S.i];S.p=p;S.done=false;S.look=LOOK[S.i%LOOK.length];$('#pt').innerHTML=patient(Object.assign({sad:1},S.look))+'<div class="dc-bed"></div>';$('#dAct').innerHTML='';
   $('#chart').innerHTML=S.q.map((x,j)=>`<span>${j<S.i?'✅':j===S.i?'🤕':'⬜'}</span>`).join('');
   if(S.C.speak){$(`#pt [data-p="${p}"]`).classList.add('hurt');$('#pS').textContent='Ouch! 😣';$('#dS').textContent=LN.d_matter;await SW.say(LN.d_matter,'h');if(!S)return;
-    const t=await SW.speak($('#dAct'),{ask:'Chỗ nào đang đỏ? Em nói tên bộ phận đó (ví dụ: “Your arm.”)',hint:'Your arm. · It\'s your leg. · Your eyes.'});hearSay(t);return}
+    const t=await SW.speak($('#dAct'),{ask:'What’s red? Say the body part (for example: “Your arm.”)',hint:'Your arm. · It\'s your leg. · Your eyes.'});hearSay(t);return}
   $('#pS').innerHTML=S.C.show==='pic+text'?esc(line(p)):'🎧 …';await SW.say(LN.d_hi,'b');if(!S)return;await SW.say(line(p),'b');if(!S||!$('#dAct'))return;
-  $('#dAct').innerHTML=`<button class="pb sm" id="dRep">🔊 Nghe lại</button> <span class="note">Bấm vào chỗ bị đau trên người bạn ấy.</span>`;$('#dRep').onclick=()=>SW.say(line(S.p),'b')}
+  $('#dAct').innerHTML=`<button class="pb sm" id="dRep">🔊 Listen again</button> <span class="note">Tap where it hurts.</span>`;$('#dRep').onclick=()=>SW.say(line(S.p),'b')}
 function tap(e){if(!S||S.done||S.C.speak)return;const g=e.target.closest('[data-p]');if(!g)return;const p=g.dataset.p;
-  if(p===S.p){heal(e)}else{S.miss++;SW.bad();SW.sfx('no');hud();$('#pS').textContent='No! Not my '+p+'!';SW.toast(`Đó là <b>${p}</b>. Bạn ấy đau chỗ khác cơ!`,1800)}}
+  if(p===S.p){heal(e)}else{S.miss++;SW.bad();SW.sfx('no');hud();$('#pS').textContent='No! Not my '+p+'!';SW.toast(`That’s <b>${p}</b>. It hurts somewhere else!`,1800)}}
 function heal(e){S.done=true;S.ok++;SW.good();SW.sfx('ok');const R=$('#pt').getBoundingClientRect();let x,y;
   if(e){x=e.clientX-R.left;y=e.clientY-R.top}else{const b=$(`#pt [data-p="${S.p}"]`).getBoundingClientRect();x=b.left-R.left+b.width*.25;y=b.top-R.top+b.height/2}
   $('#pt').insertAdjacentHTML('beforeend',`<img class="plaster stk" src="${PX.src('1fa79')}" style="left:${x}px;top:${y}px">`);
   setTimeout(()=>{if(!S)return;$('#pt svg').outerHTML=patient(Object.assign({},S.look));$$('#pt .hurt').forEach(x=>x.classList.remove('hurt'));$('#pS').textContent=LN.d_thanks;SW.say(LN.d_thanks,'b');setTimeout(nxt,1600)},500)}
 function hearSay(t){if(!S)return;const p=S.p;const ok=SW.has(t,p)||(p==='foot'&&SW.has(t,'feet'));
   if(ok){heal(null);return}
-  S.miss++;SW.bad();SW.sfx('no');hud();SW.toast(`Chưa đúng rồi! Chỗ đỏ là <b>${p}</b>. Em nói lại nhé.`,2200);SW.say(p);
-  setTimeout(async()=>{if(!S)return;const t2=await SW.speak($('#dAct'),{ask:'Nói lại tên bộ phận đang đỏ nhé!',hint:`Your ${p}.`});hearSay(t2)},1200)}
-function nxt(){if(!S)return;S.i++;if(S.i>=S.C.N){const st=S.miss<=1?3:S.miss<=3?2:1;SW.finish(st,'Phòng khám hôm nay chữa khỏi cho tất cả bệnh nhân! 🩺',`<p>Số lần sai: ${S.miss}</p>`);stop();return}next0()}
-SW.GAMES.doctor={title:'Bác sĩ nhí',en:'LITTLE DOCTOR',host:'bunny',
- story:(SW.cfg&&SW.cfg.docStory)||'Em là bác sĩ! Bệnh nhân nói <i>“My arm hurts!”</i> – em bấm đúng <b>bộ phận cơ thể</b> để dán băng 🩹. Level 3 chỗ đau sẽ đỏ lên, em hỏi bệnh và <b>nói</b> tên bộ phận đó.',
- levels:[{t:'Phòng khám nhỏ',d:'Có chữ + giọng nói · 5 bệnh nhân'},{t:'Chỉ nghe',d:'Không có chữ · 7 bệnh nhân'},{t:'🎤 Bác sĩ nói',d:'Nhìn chỗ đỏ, NÓI tên bộ phận (máy nghe) · 6 bệnh nhân'}],
+  S.miss++;SW.bad();SW.sfx('no');hud();SW.toast(`Not quite! The red part is <b>${p}</b>. Say it again.`,2200);SW.say(p);
+  setTimeout(async()=>{if(!S)return;const t2=await SW.speak($('#dAct'),{ask:'Say the red body part again!',hint:`Your ${p}.`});hearSay(t2)},1200)}
+function nxt(){if(!S)return;S.i++;if(S.i>=S.C.N){const st=S.miss<=1?3:S.miss<=3?2:1;SW.finish(st,'The clinic helped every patient today! 🩺',`<p>Mistakes: ${S.miss}</p>`);stop();return}next0()}
+SW.GAMES.doctor={title:'Little Doctor',en:'LITTLE DOCTOR',host:'bunny',
+ story:(SW.cfg&&SW.cfg.docStory)||'You are the doctor! The patient says <i>“My arm hurts!”</i> – tap the right <b>body part</b> to put on a plaster 🩹. In level 3 the sore part turns red: ask and <b>say</b> the name of the body part.',
+ levels:[{t:'Little clinic',d:'Words + voice · 5 patients'},{t:'Listen only',d:'No words · 7 patients'},{t:'🎤 Doctor talk',d:'Look at the red part and SAY its name · 6 patients'}],
  start(el,lv){stop();SW.css('dc-css',css);start(el,lv)},stop};
 SW.DOCTOR={PARTS,line};
 })();

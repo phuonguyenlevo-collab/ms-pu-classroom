@@ -42,7 +42,7 @@ function place(){const h=$('#rh');if(h)h.style.top=laneY(S.lane)+'px'}
 function hud(){$('#hud').innerHTML=`<span class="chip">🚩 ${Math.min(S.gates,S.C.G)}/${S.C.G}</span><span class="chip hearts">${'❤️'.repeat(S.hearts)}${'🤍'.repeat(3-S.hearts)}</span><span class="chip coins"><img class="stk" src="${PX.src('1fa99')}"> ${S.coins}</span>`}
 function spawnGate(){const C=S.C;const w=S.ws[S.gates%S.ws.length];const others=shuffle(S.ws.filter(x=>x.w!==w.w)).slice(0,2);const set=shuffle([w,...others]);const el=$('#stage');
   set.forEach((x,l)=>{const d=document.createElement('div');d.className='rn-obj rn-gate';d.innerHTML=C.gate==='word'?`<b>${esc(x.w)}</b>`:C.gate==='pic'?SW.pic(x.img):SW.pic(x.img)+`<b>${esc(x.w)}</b>`;el.appendChild(d);S.objs.push({el:d,x:108,l,kind:'gate',ok:x===w,g:S.gates})});
-  S.cur=w;$('#rsay').innerHTML=`<div class="bub">${C.tgt==='audio'?'🎧 Nghe!':C.tgt==='pic'?SW.pic(w.img):SW.pic(w.img)+esc(w.w)}<button class="pb sm" id="rH">🔊</button></div>`;$('#rH').onclick=()=>SW.say(w.w);SW.say(w.w);S.gates++}
+  S.cur=w;$('#rsay').innerHTML=`<div class="bub">${C.tgt==='audio'?'🎧 Listen!':C.tgt==='pic'?SW.pic(w.img):SW.pic(w.img)+esc(w.w)}<button class="pb sm" id="rH">🔊</button></div>`;$('#rH').onclick=()=>SW.say(w.w);SW.say(w.w);S.gates++}
 function spawnBits(){const el=$('#stage');const l=Math.random()*3|0;const rock=Math.random()<S.C.rocks;const d=document.createElement('div');d.className='rn-obj '+(rock?'rn-rock':'rn-coin');d.innerHTML=`<img class="stk" src="${PX.src(rock?pick(['1faa8','1fab5','1f335']):'1fa99')}">`;el.appendChild(d);S.objs.push({el:d,x:108,l,kind:rock?'rock':'coin'})}
 function loop(now){if(!S)return;const dt=Math.min(.05,(now-S.last)/1000);S.last=now;S.t+=dt;const sp=S.C.sp/SW.st.gs;
   S.next-=dt;if(S.next<=0){const gateDue=!S.objs.some(o=>o.kind==='gate');if(gateDue&&S.gates<S.C.G&&S.sinceGate>1.6){spawnGate();S.sinceGate=0;S.next=1.6}else{spawnBits();S.next=.9+Math.random()*.8}}
@@ -58,11 +58,11 @@ function loop(now){if(!S)return;const dt=Math.min(.05,(now-S.last)/1000);S.last=
   // bỏ lỡ cổng đúng (đứng sai làn mà không chạm cổng nào): tính là sai
   S.raf=requestAnimationFrame(loop)}
 function hit(gate){if(!S)return;S.hearts--;SW.sfx('hit');const h=$('#rh');h.classList.remove('hit');void h.offsetWidth;h.classList.add('hit');h.querySelector('img').src=SW.hero('sad');setTimeout(()=>{if(S)h.querySelector('img').src=SW.hero('happy')},900);hud();
-  if(gate)SW.toast('Ôi sai cổng! Từ đúng là <b>'+esc(S.cur.w)+'</b>',1800);
-  if(S.hearts<=0){cancelAnimationFrame(S.raf);setTimeout(()=>{if(!S)return;SW.finish(0,`Em vượt được ${S.ok} cổng. Thử lại nha!`);stop()},600)}}
-function end(){const r=S.ok/S.C.G;const st=r>=.9&&S.hearts>=2?3:r>=.7?2:1;SW.finish(st,`Về đích! Đúng ${S.ok}/${S.C.G} cổng · nhặt ${S.coins} xu 🏁`);stop()}
-SW.GAMES.run={title:'Chạy nhảy vượt ải',en:'RUN & JUMP',host:'fox',
- story:'Em chạy trên đường 3 làn! Nghe từ (hoặc nhìn hình) rồi bấm <b>▲ ▼</b> (hoặc phím mũi tên, vuốt, chạm vào làn) để chuyển làn và <b>chui qua đúng cổng</b>. Né đá và xương rồng, nhặt thật nhiều xu 💰!',
- levels:[{t:'Chạy chậm',d:'Cổng có hình + chữ · 8 cổng'},{t:'Chạy nhanh',d:'Cổng chỉ có chữ, đề là hình · 10 cổng · nhiều đá hơn'},{t:'Siêu tốc',d:'Chỉ nghe · cổng là hình · 12 cổng · rất nhanh'}],
+  if(gate)SW.toast('Oh no, wrong gate! The word is <b>'+esc(S.cur.w)+'</b>',1800);
+  if(S.hearts<=0){cancelAnimationFrame(S.raf);setTimeout(()=>{if(!S)return;SW.finish(0,`You got through ${S.ok} gates. Try again!`);stop()},600)}}
+function end(){const r=S.ok/S.C.G;const st=r>=.9&&S.hearts>=2?3:r>=.7?2:1;SW.finish(st,`Finish! ${S.ok}/${S.C.G} gates · ${S.coins} xu 🏁`);stop()}
+SW.GAMES.run={title:'Run & Jump',en:'RUN & JUMP',host:'fox',
+ story:'You run on a 3-lane road! Listen to the word (or look at the picture) and tap <b>▲ ▼</b> (or the arrow keys, swipe, or tap a lane) to change lanes and <b>go through the right gate</b>. Dodge rocks and cactuses and collect lots of coins 💰!',
+ levels:[{t:'Slow run',d:'Gates with pictures + words · 8 gates'},{t:'Fast run',d:'Gates with words, picture clues · 10 gates · more rocks'},{t:'Super fast',d:'Listen only · picture gates · 12 gates · very fast'}],
  start(el,lv){stop();SW.css('rn-css',css);start(el,lv)},stop};
 })();

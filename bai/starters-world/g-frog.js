@@ -62,12 +62,12 @@ const T={
  hooray:"Hooray! We did it! Thank you!",wet:"Oh no! I'm wet!",slow:"Too slow! Try again!",look:"Look at the pictures!",snow:"Here comes the snow!",move:"They are moving! Watch carefully!",
  croc:"Oh no! The crocodile!",yummy:"Yummy! Thank you!",see:"Stop! What can you see?",many:"Stop! How many can you see?",go:"That's right! You can go!",sorry:"Sorry! Try again, please.",
  hb:"Happy birthday, Mama Frog!",love:"Thank you, my little frogs! I love you!"};
-const VN=['Bấm chọn 1 lá sen (có <b>3 đường</b> để đi, lá ⭐ từ dài hơn được thêm điểm). Gõ đúng tên thứ đang ngủ trên lá thì nó mới rời đi cho ếch nhảy qua.',
- 'Nhìn hình (hoặc nghe) rồi canh lá sen: chữ trên lá <b>chớp nháy và biến thành chữ khác</b>. Đúng chữ là bấm nhảy ngay!',
- 'Lá sen trôi theo dòng, mỗi làn 1 chữ cái. Bấm lá ở <b>làn gần nhất</b> có chữ cái tiếp theo. Coi chừng chữ trên lưng cá sấu 🐊!',
- 'Nhớ hình trên từng tảng băng. Tuyết phủ kín, <b>băng còn đổi chỗ</b>. Nghe từ rồi nhảy lên đúng tảng băng có hình đó.',
- 'Bấm vào con bọ mang chữ cái tiếp theo để ếch <b>phóng lưỡi</b> bắt. Đánh vần chậm là cá sấu bơi tới gần!',
- 'Lính gác hỏi bằng tiếng Anh, em <b>nói</b> (hoặc gõ) câu trả lời. Đúng thì lính gác nhường đường vào tiệc sinh nhật!'];
+const VN=['Choose a lily pad (there are <b>3 paths</b> to go, ⭐ pads have longer words and more points). Type the name of the thing sleeping on the pad so it moves away and the frog can jump.',
+ 'Look at the picture (or listen) and watch the pads: the words <b>flash and change into other words</b>. When you see the right word, jump!',
+ 'The pads float down the river, one letter in each lane. Tap the pad in the <b>nearest lane</b> with the next letter. Watch out for letters on the crocodile 🐊!',
+ 'Remember the picture on each ice block. Snow covers them and <b>the ice moves around</b>. Listen to the word and jump onto the ice with that picture.',
+ 'Tap the bug with the next letter so the frog can <b>shoot its tongue</b> and catch it. Spell slowly and the crocodile swims closer!',
+ 'The guard asks in English. You <b>say</b> (or type) the answer. Get it right and the guard lets you into the birthday party!'];
 
 /* ---------- từ vựng ---------- */
 const SKIP=new Set(['big','small','funny','animal','hobby','game','clothes','beautiful','ugly','clean','dirty','story','lift','face']);
@@ -103,7 +103,7 @@ const WHO=()=>'hb'[S.lv%2];
 const CF=[{n:8,H0:436},{n:8,H0:545},{n:HARD?6:5,H0:548},{n:9,H0:548},{n:HARD?7:6,H0:540},{n:6,H0:420}];
 function start(el,lv){
  S={lv,C:CF[lv],H0:CF[lv].H0,i:0,hearts:3,ok:0,t:0,last:0,tws:[],log:new Map(),busy:true,frog:FA.FROGS[lv],dead:false,bub:0};const me=S;
- try{const B=window.SW_BGM;if(B){B.THEMES.frice=B.THEMES.frice||{n:'Hồ băng',bpm:100,rev:.45,ch:'C Em F G',tr:[{i:'bell',k:'arp',o:5,v:.6,p:'0 . 2 . 1 . 2 . 0 . 2 . 4 . 2 .'},{i:'pad',k:'comp',o:3,v:.6,dur:.95,p:'x . . . . . . . . . . . . . . .'},{i:'pizz',k:'bass',o:2,p:'R . . . 5 . . . 8 . . . 5 . . .'}]};B.GAME.frog=['island','forest','action','frice','detective','town']}}catch(e){}
+ try{const B=window.SW_BGM;if(B){B.THEMES.frice=B.THEMES.frice||{n:'Ice Pond',bpm:100,rev:.45,ch:'C Em F G',tr:[{i:'bell',k:'arp',o:5,v:.6,p:'0 . 2 . 1 . 2 . 0 . 2 . 4 . 2 .'},{i:'pad',k:'comp',o:3,v:.6,dur:.95,p:'x . . . . . . . . . . . . . . .'},{i:'pizz',k:'bass',o:2,p:'R . . . 5 . . . 8 . . . 5 . . .'}]};B.GAME.frog=['island','forest','action','frice','detective','town']}}catch(e){}
  el.innerHTML=`<div class="fr-wrap" id="frW"><svg class="fr-sv" id="frS" viewBox="0 0 1200 620"><g>${FA.bg(lv)}</g><g id="fgD"></g><g id="fgA"></g><g id="fgP"></g><g id="fgF"></g><g id="fgX"></g></svg><div class="fr-top" id="frTop"></div><div class="fr-dock" id="frDock" hidden></div></div>`;
  S.L={dec:$('#fgD'),amb:$('#fgA'),pads:$('#fgP'),frog:$('#fgF'),fx:$('#fgX')};S.svg=$('#frS');
  // cây cỏ hai bên
@@ -117,7 +117,7 @@ function start(el,lv){
  hud();S.last=performance.now();S.raf=requestAnimationFrame(loop);
  intro()}
 function intro(){const lv=S.lv,me=S;const d=document.createElement('div');d.className='fr-intro';
- d.innerHTML=`<div class="c"><svg viewBox="-90 -195 180 215">${FA.frog(S.frog)}</svg><div><div class="en">“${esc(T.i[lv])}”</div><p>${VN[lv]}</p><div class="row"><button class="pb go" data-go>▶ Bắt đầu nhảy!</button><button class="pb sm" data-re>🔊 Nghe lại</button></div></div></div>`;
+ d.innerHTML=`<div class="c"><svg viewBox="-90 -195 180 215">${FA.frog(S.frog)}</svg><div><div class="en">“${esc(T.i[lv])}”</div><p>${VN[lv]}</p><div class="row"><button class="pb go" data-go>▶ Start jumping!</button><button class="pb sm" data-re>🔊 Listen again</button></div></div></div>`;
  $('#frW').appendChild(d);say(T.i[lv],WHO());
  d.onclick=e=>{if(!alive(me))return;if(e.target.closest('[data-re]'))say(T.i[lv],WHO());if(e.target.closest('[data-go]')){SW.stop();SW.sfx('coin');d.remove();S.busy=false;PLAY[lv]()}}}
 function hud(){const h=$('#hud');if(!h)return;h.innerHTML=`<span class="chip">🐸 ${S.frog.n}</span><span class="chip">🪷 ${Math.min(S.i,S.C.n)}/${S.C.n}</span>${S.bub?`<span class="chip">⭐ ${S.bub}</span>`:''}<span class="chip hearts">${'❤️'.repeat(S.hearts)}${'🤍'.repeat(3-S.hearts)}</span>`}
@@ -154,8 +154,8 @@ async function splash(back,line){const me=S,f=S.fp;S.on=null;SW.sfx('splash');dr
  f.s=back.fs||back.s||1;S.on=back;f.x=back.x;f.y=back.y;await tw(260,k=>{S.fr.setAttribute('opacity',k);f.sq=.7+.3*k})}
 function heart(){S.hearts--;hud();const s=$('#stage');if(s){s.classList.add('shk2');setTimeout(()=>s.classList.remove('shk2'),450)}}
 function flat0(){S.typ=null;S.upd=null;$('#frDock').hidden=true;$('#frTop').innerHTML=''}
-function recap(){const a=[...S.log.entries()];if(!a.length)return'';return `<div class="fr-rec" onclick="var b=event.target.closest('button[data-w]');b&&SW.say(b.dataset.w)">${a.map(([w,o])=>`<button data-w="${esc(w)}" class="${o.bad?'w':''}">${SW.pic(o.x.img)}${esc(w)}<i>${esc(o.x.vi||'')}</i> 🔊</button>`).join('')}</div><div class="row" style="justify-content:center"><button class="pb sm" onclick="this.closest('.win').querySelector('.fr-rec').classList.toggle('vi')">🇻🇳 Hiện / ẩn nghĩa</button></div><p class="note">Bấm vào từ để nghe lại${a.some(([,o])=>o.bad)?', từ nền đỏ là từ em bị sai':''}.</p>`}
-function over(){const me=S,n=S.C.n,ok=S.i;const st=ok>=n*.6?1:0;const rc=recap();stop();SW.finish(st,`${me.frog.n} đã nhảy được ${ok}/${n} lá sen. Thử lại nhé!`,rc)}
+function recap(){const a=[...S.log.entries()];if(!a.length)return'';return `<div class="fr-rec" onclick="var b=event.target.closest('button[data-w]');b&&SW.say(b.dataset.w)">${a.map(([w,o])=>`<button data-w="${esc(w)}" class="${o.bad?'w':''}">${SW.pic(o.x.img)}${esc(w)}<i>${esc(o.x.vi||'')}</i> 🔊</button>`).join('')}</div><div class="row" style="justify-content:center"><button class="pb sm" onclick="this.closest('.win').querySelector('.fr-rec').classList.toggle('vi')">🇻🇳 Show / hide meaning</button></div><p class="note">Tap a word to hear it again${a.some(([,o])=>o.bad)?', red words are the ones you missed':''}.</p>`}
+function over(){const me=S,n=S.C.n,ok=S.i;const st=ok>=n*.6?1:0;const rc=recap();stop();SW.finish(st,`${me.frog.n} jumped ${ok}/${n} lily pads. Try again!`,rc)}
 function mark(x,bad){const o=S.log.get(x.w)||{x,bad:0};if(bad)o.bad++;S.log.set(x.w,o)}
 /* chữ từ vừa đúng bay lên */
 function flash(w){const g=G(`<g><rect x="${-w.length*15-28}" y="-34" width="${w.length*30+56}" height="62" rx="31" fill="#fff" stroke="${O}" stroke-width="5"/><text y="15" font-size="42" style="fill:#2b8a3e">${esc(w)}</text></g>`,'',S.L.fx);const x=Math.max(200,Math.min(1000,S.fp.x)),y=S.fp.y-190*S.fp.s;tw(1300,k=>{at(g,x,Math.max(70,y)-k*24,k<.15?k/.15:1);g.setAttribute('opacity',k>.8?(1-k)*5:1)}).then(()=>g.remove())}
@@ -171,17 +171,17 @@ async function goal(){const me=S;S.busy=true;flat0();const c=FA.PCOL[S.lv];const
  S.L.pads.insertBefore(g,S.L.pads.firstChild);await tw(700,k=>{const e=ease(k);isl.y=160+(S.H0-190-160)*e;at(g,isl.x,isl.y,.6+.35*e);g.setAttribute('opacity',Math.min(1,k*2))});if(!alive(me))return;
  await hop(isl,{ms:560,h:150});if(!alive(me))return;SW.confetti(50);SW.sfx('win');say(T.hooray,WHO());for(let i=0;i<3;i++){await tw(330,k=>{S.fp.up=Math.sin(Math.PI*k)*46;S.fg.classList.toggle('up',k>.1&&k<.9)});if(!alive(me))return}
  await wait(900);if(!alive(me))return;done()}
-function done(){const f=S.frog,st=Math.max(1,S.hearts),rc=recap(),lv=S.lv;stop();SW.finish(st,lv===5?'🎂 Cả 6 chú ếch đã về dự sinh nhật Mama Frog!':`${f.n} đã qua hồ và mang quà về cho Mama Frog! 🎁`,rc)}
+function done(){const f=S.frog,st=Math.max(1,S.hearts),rc=recap(),lv=S.lv;stop();SW.finish(st,lv===5?'🎂 All 6 little frogs made it to Mama Frog’s birthday!':`${f.n} crossed the pond and brought a present for Mama Frog! 🎁`,rc)}
 /* bảng từ mục tiêu ở trên */
 const picB=(x,txt)=>`<div class="fr-pic">${x?SW.pic(x.img):''}${txt||''}</div>`;
-const btns=(x)=>`<button class="pb sm" data-h>🔊 Nghe</button><button class="pb sm" data-v>🇻🇳 Nghĩa</button>`;
-function bindTop(el,x,hint){el.onclick=e=>{if(!S)return;if(e.target.closest('[data-h]'))say(x.w);const v=e.target.closest('[data-v]');if(v)v.textContent=/Nghĩa/.test(v.textContent)?'🇻🇳 '+(x.vi||'—'):'🇻🇳 Nghĩa';if(e.target.closest('[data-hint]')&&hint)hint();const k=e.target.closest('[data-k]');if(k&&S.typ)typeK(k.dataset.k,k)}}
+const btns=(x)=>`<button class="pb sm" data-h>🔊 Listen</button><button class="pb sm" data-v>🇻🇳 Meaning</button>`;
+function bindTop(el,x,hint){el.onclick=e=>{if(!S)return;if(e.target.closest('[data-h]'))say(x.w);const v=e.target.closest('[data-v]');if(v)v.textContent=/Meaning/.test(v.textContent)?'🇻🇳 '+(x.vi||'—'):'🇻🇳 Meaning';if(e.target.closest('[data-hint]')&&hint)hint();const k=e.target.closest('[data-k]');if(k&&S.typ)typeK(k.dataset.k,k)}}
 const slots=(w,pos)=>`<div class="fr-slots">${[...w].map((c,i)=>/[ -]/.test(c)?`<span class="sp">${c==='-'?'-':''}</span>`:`<span class="${i<pos?'f':i===pos?'now':''}">${i<pos?esc(c):''}</span>`).join('')}</div>`;
 
 /* ================= L1 · gõ tên thứ nằm trên lá ================= */
 const FLY=new Set('bird,plane,helicopter,bee,butterfly,kite,balloon,eagle,bat,rocket,insect,cloud,sun,moon,star,planet,beetle'.split(','));
 const DIVE=new Set('fish,duck,frog,crocodile,dolphin,seal,turtle,octopus,shark,seahorse,whale,penguin,hippo,swan,starfish,shell,ship,boat,anchor'.split(','));
-function row1(){const me=S;S.typ=null;S.busy=false;$('#frDock').hidden=true;$('#frTop').innerHTML='<div class="fr-pic">👆 Chọn 1 lá sen để nhảy</div>';
+function row1(){const me=S;S.typ=null;S.busy=false;$('#frDock').hidden=true;$('#frTop').innerHTML='<div class="fr-pic">👆 Choose a lily pad to jump to</div>';
  const ws=[];for(let i=0;i<3;i++)ws.push(S.bag.next(ws.concat(S.lastW||[])));const long=ws.reduce((a,b)=>b.w.length>a.w.length?b:a);
  S.pads=ws.map((w,i)=>{const x=300+i*300,y=258+(i===1?-22:8);const p=mkPad(x,y,.98,`<g class="ring"><ellipse cx="0" cy="-2" rx="98" ry="54" fill="none" stroke="#ffe03a" stroke-width="9" stroke-dasharray="16 11"/></g><g class="it">${img(w,88,0,-46)}</g><text class="zz" x="56" y="-82" font-size="30" style="fill:#fff;stroke:${O};stroke-width:5px;paint-order:stroke">z Z</text>${w===long&&w.w.length>4?`<text x="-62" y="-64" font-size="36">⭐</text>`:''}`,sel1);p.w=w;p.star=w===long&&w.w.length>4;p.ph=i*2;p.x0=x;p.y0=y;return p});
  S.pads.forEach((p,i)=>{p.g.setAttribute('opacity',0);tw(260+i*110,k=>p.g.setAttribute('opacity',k))});
@@ -192,11 +192,11 @@ function sel1(p){if(S.typ&&S.typ.p===p)return;S.pads.forEach(q=>q.g.classList.to
  const need=[...new Set(w.replace(/[^a-z]/g,''))];const ex=shuffle('abcdefghijklmnopqrstuvwxyz'.split('').filter(c=>!need.includes(c))).slice(0,Math.max(3,(HARD?14:10)-need.length));S.typ.keys=shuffle(need.concat(ex));skip1();
  $('#frTop').innerHTML='';const d=$('#frDock');d.hidden=false;dock1()}
 const skip1=()=>{const T1=S.typ;while(T1.pos<T1.w.length&&/[ -]/.test(T1.w[T1.pos]))T1.pos++};
-function dock1(){const t=S.typ,d=$('#frDock');d.innerHTML=`<div class="fr-l">${SW.pic(t.x.img).replace('<img','<img style="height:2.6em;width:auto"')}${slots(t.x.w,t.pos)}${btns()}<button class="pb sm" data-hint>💡 1 chữ</button></div><div class="fr-keys">${t.keys.map(c=>`<button data-k="${c}">${c}</button>`).join('')}</div>`;
+function dock1(){const t=S.typ,d=$('#frDock');d.innerHTML=`<div class="fr-l">${SW.pic(t.x.img).replace('<img','<img style="height:2.6em;width:auto"')}${slots(t.x.w,t.pos)}${btns()}<button class="pb sm" data-hint>💡 1 letter</button></div><div class="fr-keys">${t.keys.map(c=>`<button data-k="${c}">${c}</button>`).join('')}</div>`;
  bindTop(d,t.x,()=>{t.hint=1;typeK(t.w[t.pos])})}
 function typeK(c,b){const t=S.typ;if(!t||S.busy||!c)return;if(c===t.w[t.pos]){t.pos++;skip1();SW.sfx('tap');if(t.pos>=t.w.length){dock1();win1();return}
   const v=$('#frDock [data-v]').textContent;dock1();$('#frDock [data-v]').textContent=v;return}
- b=b||$(`#frDock [data-k="${c}"]`);if(b){b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}SW.sfx('no');t.miss++;mark(t.x,1);if(t.miss===3){t.miss=0;SW.bad();heart();if(S.hearts<=0){S.busy=true;setTimeout(()=>S&&over(),600);return}SW.toast('💡 Nghe lại rồi gõ tiếp nhé!');say(t.x.w)}}
+ b=b||$(`#frDock [data-k="${c}"]`);if(b){b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}SW.sfx('no');t.miss++;mark(t.x,1);if(t.miss===3){t.miss=0;SW.bad();heart();if(S.hearts<=0){S.busy=true;setTimeout(()=>S&&over(),600);return}SW.toast('💡 Listen again and keep typing!');say(t.x.w)}}
 async function win1(){const me=S,t=S.typ,p=t.p;S.busy=true;S.typ=null;mark(t.x);SW.good(p.star?2:1);if(p.star)S.bub+=2;else S.bub++;SW.sfx('ok');say(t.x.w);
  /* thứ trên lá thức dậy rồi rời đi */
  p.hold=1;const it=p.inn.querySelector('.it');p.inn.querySelectorAll('text,.ring').forEach(z=>z.remove());p.g.classList.remove('sel');
@@ -211,7 +211,7 @@ async function win1(){const me=S,t=S.typ,p=t.p;S.busy=true;S.typ=null;mark(t.x);
 function scram(w){const a=[...w];if(a.length<4)return null;for(let k=0;k<20;k++){const i=1+(Math.random()*(a.length-2)|0);if(a[i]!==a[i+1]&&/[a-z]/i.test(a[i])&&/[a-z]/i.test(a[i+1])){[a[i],a[i+1]]=[a[i+1],a[i]];return a.join('')}}return null}
 const sign2=w=>{const L=Math.max(80,w.length*24+34);return `<rect x="${-L/2}" y="-46" width="${L}" height="62" rx="20" fill="#fffbe0" stroke="${O}" stroke-width="5"/><text class="L" y="${0}" style="font-size:calc(40px * min(var(--z),1.2))">${esc(w)}</text>`};
 function row2(){const me=S;const x=S.x=S.bag.next(S.lastW);S.lastW=[x];S.busy=false;S.seen=0;S.sk=0;
- const top=$('#frTop');top.innerHTML=picB(x,'<i>Tìm chữ này!</i>')+btns();bindTop(top,x);say(x.w);
+ const top=$('#frTop');top.innerHTML=picB(x,'<i>Find this word!</i>')+btns();bindTop(top,x);say(x.w);
  const sp=1+S.i*.07;const fast=(HARD?1.9:2.7)*SW.st.gs/sp;const N=HARD?5:4;
  S.pads=[...Array(N)].map((_,i)=>{const p=mkPad(HX,280,.9,'<g class="wd"></g>',tap2);p.a=i/N*Math.PI*2;p.cd=.6+i*.55;p.word='';p.wd=p.inn.firstChild;return p});
  const pool=others(x,8).map(y=>y.w);const scr=[1,2,3].map(()=>scram(x.w)).filter(w=>w&&w!==x.w);
@@ -232,13 +232,13 @@ function let3(p,c,cr){p.c=c;p.croc=cr;p.g.querySelector('.pb0').innerHTML=cr?FA.
 function lane3(k){const n=S.ln=(S.ln||0)+1;const v=(n%2?1:-1)*(HARD?92:62)*(1+S.i*.06)*(.85+Math.random()*.4)/SW.st.gs;const L={k,off:Math.random()*240,v,it:[]};for(let i=0;i<6;i++){const p=mkPad(0,0,1,'',tap3);p.lane=L;p.i=i;S.L.pads.insertBefore(p.g,S.L.pads.firstChild);L.it.push(p)}return L}
 function fill3(L,idx){const need=S.w3[idx];const r=Math.random()*3|0;const ds=shuffle(ABC.filter(c=>c!==need));const ci=S.i>0||HARD?(r+1+(Math.random()*2|0))%6:-1;L.it.forEach((p,i)=>let3(p,need?(i%3===r?need:ds[i]):'',need&&i===ci))}
 function word3(){const x=S.x=S.bag.next(S.lastW);S.lastW=[x];S.w3=flat(x.w);S.pos=0;S.lanes.forEach((L,i)=>fill3(L,i));top3();S.busy=false;say(x.w)}
-function top3(){const x=S.x,t=$('#frTop');t.innerHTML=picB(x)+slots(x.w,S.pos)+btns()+'<button class="pb sm" data-hint>💡 Xem chữ</button>';bindTop(t,x,()=>{const s=t.querySelector('.fr-slots');s.outerHTML=slots(x.w,99);setTimeout(()=>S&&S.x===x&&top3(),1300)})}
+function top3(){const x=S.x,t=$('#frTop');t.innerHTML=picB(x)+slots(x.w,S.pos)+btns()+'<button class="pb sm" data-hint>💡 Show the word</button>';bindTop(t,x,()=>{const s=t.querySelector('.fr-slots');s.outerHTML=slots(x.w,99);setTimeout(()=>S&&S.x===x&&top3(),1300)})}
 function play3(){S.lanes=[1,2,3,4].map(lane3);S.ks=0;S.home.v=0;S.raft=S.home;
  S.upd=(dt)=>{S.lanes.forEach(L=>{const k=L.k-S.ks;L.off+=L.v*dt;const y=Y(k),s=SC(k)*.98;L.it.forEach(p=>{if(p===S.raft)return;p.x=((p.i*240+L.off)%1440+1440)%1440-120;p.y=y;p.s=s;if(p.dive>0){p.dive-=dt;p.g.setAttribute('opacity',p.dive>0?.12:1)}p.g.style.opacity=k>1.6?.72:1;at(p.g,p.x,y,s)})});
   const r=S.raft;if(r&&r.k!=null){const k=r.k-S.ks;r.x+=r.v*dt;r.y=Y(k);r.s=SC(k);r.fs=r.s;at(r.g,r.x,r.y,r.s);if(k>.5)return;
    if((r.x<70&&r.v<0)||(r.x>1130&&r.v>0)){if(!HARD){r.v=-r.v}else if(!S.busy){S.busy=true;const me=S;r.v=0;splash(r).then(()=>{if(!alive(me))return;r.x=HX;S.busy=false})}}}};
  word3()}
-async function tap3(p){const me=S;if(p.dive>0||p===S.raft)return;if(Math.abs(p.lane.k-1)>.01){SW.toast('Nhảy lên làn gần ếch nhất trước nha! 🐸');return}
+async function tap3(p){const me=S;if(p.dive>0||p===S.raft)return;if(Math.abs(p.lane.k-1)>.01){SW.toast('Jump to the lane nearest the frog first! 🐸');return}
  if(p.x<30||p.x>1170)return;S.busy=true;const ok=p.c&&p.c===S.w3[S.pos]&&!p.croc;await hop(p,{ms:360});if(!alive(me))return;
  if(!ok){mark(S.x,1);if(p.croc){SW.sfx('hit');say(T.croc,WHO())}p.dive=2.5;const need=S.w3[S.pos];await splash(S.raft,!p.croc);if(!alive(me))return;let3(p,p.c||'',p.croc);S.busy=false;return}
  S.pos++;top3();SW.sfx('ok');const old=S.raft,L=p.lane;p.k=1;p.v=Math.abs(L.v)*.4*(p.x<340?1:p.x>860?-1:Math.sign(L.v));S.raft=p;p.inn.innerHTML='';p.g.classList.remove('tap');L.it=L.it.filter(q=>q!==p);const nl=lane3(5);fill3(nl,S.pos+3);S.lanes.push(nl);const oy=old.y;S.home=null;let lk=0;
@@ -255,16 +255,16 @@ async function round4(){const me=S;S.busy=true;const N=HARD?8:6,c=N/2;const ws=[
  const cx=i=>HARD?225+(i%4)*250:300+(i%3)*300,cy=i=>i<c?245:392;
  S.pads=ws.map((w,i)=>{const p=mkPad(cx(i),cy(i),i<c?.86:.98,`<g class="it">${img(w,84,0,-42)}</g><g class="sn" opacity="0">${SNOWCAP}</g>`,tap4);p.w=w;p.x0=cx(i);p.y0=cy(i);p.sn=p.inn.querySelector('.sn');p.ph=i;return p});
  S.upd=(dt,t)=>S.pads.forEach(p=>{if(p.hold)return;p.x=p.x0;p.y=p.y0+Math.sin(t*1.4+p.ph)*4;at(p.g,p.x,p.y,p.s)});
- const top=$('#frTop');const sec=(HARD?6:7)*SW.st.gs;top.innerHTML=`<div class="fr-pic">👀 Nhớ hình! <i id="cd4"></i></div>`;say(T.look,WHO());
+ const top=$('#frTop');const sec=(HARD?6:7)*SW.st.gs;top.innerHTML=`<div class="fr-pic">👀 Remember the pictures! <i id="cd4"></i></div>`;say(T.look,WHO());
  await tw(sec*1000,k=>{const e=$('#cd4');if(e)e.textContent='❄️ '+Math.ceil(sec*(1-k))});if(!alive(me))return;
  say(T.snow,WHO());SW.sfx('whoosh');await Promise.all(S.pads.map(p=>snow4(p,true)));if(!alive(me))return;
  const rd=Math.floor(S.i/3),sw=rd===0?(HARD?1:0):rd+(HARD?2:1);
- if(sw){top.innerHTML='<div class="fr-pic">👀 Băng đang đổi chỗ!</div>';await wait(900);if(!alive(me))return;say(T.move,WHO());for(let j=0;j<sw;j++){const [a,b]=shuffle(S.pads).slice(0,2);a.hold=b.hold=1;const A=[a.x0,a.y0,a.s],B=[b.x0,b.y0,b.s];SW.sfx('whoosh');
+ if(sw){top.innerHTML='<div class="fr-pic">👀 The ice is moving!</div>';await wait(900);if(!alive(me))return;say(T.move,WHO());for(let j=0;j<sw;j++){const [a,b]=shuffle(S.pads).slice(0,2);a.hold=b.hold=1;const A=[a.x0,a.y0,a.s],B=[b.x0,b.y0,b.s];SW.sfx('whoosh');
    await tw((HARD?800:1100)*SW.st.gs,k=>{const e=ease(k),q=Math.sin(Math.PI*k)*46;a.x=A[0]+(B[0]-A[0])*e;a.y=A[1]+(B[1]-A[1])*e-q;a.s=A[2]+(B[2]-A[2])*e;b.x=B[0]+(A[0]-B[0])*e;b.y=B[1]+(A[1]-B[1])*e+q;b.s=B[2]+(A[2]-B[2])*e;at(a.g,a.x,a.y,a.s);at(b.g,b.x,b.y,b.s)});if(!alive(me))return;
    [a.x0,a.y0,b.x0,b.y0]=[B[0],B[1],A[0],A[1]];a.hold=b.hold=0}}
  S.todo=shuffle(S.pads).slice(0,3);ask4()}
-function ask4(){const p=S.goalP=S.todo[0],x=p.w;const t=$('#frTop');t.innerHTML=picB(null,'🎧 Nghe và nhảy!')+btns()+'<button class="pb sm" data-hint>💡 Xem chữ</button>';bindTop(t,x,()=>{const b=t.querySelector('[data-hint]');b.textContent='💡 '+x.w});S.busy=false;say(x.w)}
-async function tap4(p){const me=S;if(p===S.on)return;if(p.open){SW.toast('Tảng băng này nhảy rồi nha!');return}S.busy=true;await hop(p);if(!alive(me))return;const ok=p===S.goalP,x=S.goalP.w;
+function ask4(){const p=S.goalP=S.todo[0],x=p.w;const t=$('#frTop');t.innerHTML=picB(null,'🎧 Listen and jump!')+btns()+'<button class="pb sm" data-hint>💡 Show the word</button>';bindTop(t,x,()=>{const b=t.querySelector('[data-hint]');b.textContent='💡 '+x.w});S.busy=false;say(x.w)}
+async function tap4(p){const me=S;if(p===S.on)return;if(p.open){SW.toast('You already jumped on this one!');return}S.busy=true;await hop(p);if(!alive(me))return;const ok=p===S.goalP,x=S.goalP.w;
  SW.sfx('pop');drops(p.x,p.y-50,'#fff');await snow4(p,false);if(!alive(me))return;
  if(ok){p.open=1;const it=p.inn.querySelector('.it');it.setAttribute('transform','translate(58 -34) scale(.72)');mark(x);SW.good();S.i++;S.bub++;hud();SW.sfx('ok');flash(x.w);await Promise.all([say(x.w),wait(800)]);if(!alive(me))return;S.todo.shift();S.safe=p;
   if(S.todo.length)ask4();else{S.upd=null;S.safe=null;$('#frTop').innerHTML='';await advance(p,S.pads);if(!alive(me))return;S.i>=S.C.n?goal():round4()}}
@@ -292,7 +292,7 @@ async function tap5(b){const me=S;S.busy=true;b.hold=1;const f=S.fp,mx=f.x,my=f.
    const p=mkPad(pick([420,600,780]),330,.7);S.L.pads.insertBefore(p.g,S.L.pads.firstChild);const c0=S.cp;tw(500,k=>S.cp=c0*(1-k));await hop(p);if(!alive(me))return;await advance(p,[],1.6);if(!alive(me))return;b.hold=0;b.g.setAttribute('opacity',1);
    if(S.i>=S.C.n){S.bugs.forEach(z=>z.g.remove());S.cr.remove();goal();return}word5();return}
   const rest=S.w3.slice(S.pos);setBug(b,pick(ABC.filter(c=>c!==S.w3[S.pos]&&!S.bugs.some(z=>z!==b&&z.c===c))));b.f+=2.3;b.hold=0;tw(300,k=>b.g.setAttribute('opacity',k));need5();S.busy=false}
- else{mark(S.x,1);S.miss++;S.cp=Math.min(.98,S.cp+.08);b.hold=0;setTimeout(()=>b.g.classList.remove('shk'),400);if(S.miss%2===0){SW.bad();heart();if(S.hearts<=0){over();return}}else SW.toast('Ụa! 🤢 Không phải chữ này, sai thêm 1 lần là mất tim đó!');S.busy=false}}
+ else{mark(S.x,1);S.miss++;S.cp=Math.min(.98,S.cp+.08);b.hold=0;setTimeout(()=>b.g.classList.remove('shk'),400);if(S.miss%2===0){SW.bad();heart();if(S.hearts<=0){over();return}}else SW.toast('Yuck! 🤢 Wrong letter. One more mistake and you lose a heart!');S.busy=false}}
 
 /* ================= L6 · nói chuyện với lính gác ================= */
 const GD=[()=>FA.duck(),()=>FA.turtle(),()=>FA.penguin(),()=>FA.duck(),()=>FA.turtle(),()=>`<g transform="translate(30 0)">${FA.croc(false)}</g>`];
@@ -306,8 +306,8 @@ async function row6(){const me=S;S.busy=true;const j=S.i,x=S.x=S.bag.next(S.last
  await tw(350,k=>{p.g.setAttribute('opacity',k);sg.setAttribute('opacity',k)});if(!alive(me))return;S.try=0;ask6()}
 async function ask6(){const me=S,x=S.x,k=S.kind;const q=k==='see'?T.see:k==='many'?T.many:isL(S.alt.w);
  const hint=k==='see'?`I can see ${an(x.w)}.`:k==='many'?`I can see ${SW.n2w(S.n)} ${plural(x.w)}.`:S.yes?'Yes, it is.':`No, it isn't. It's ${an(x.w)}.`;
- const top=$('#frTop');top.innerHTML=`<div class="fr-pic fr-ask">💬 “${esc(q)}”</div><button class="pb sm" data-q>🔊 Nghe</button>`;top.onclick=e=>{if(e.target.closest('[data-q]'))say(q,'hb'[S.i%2])};say(q,'hb'[S.i%2]);
- const d=$('#frDock');d.hidden=false;const said=await SW.speak(d,{ask:'Em trả lời lính gác bằng tiếng Anh nhé!',hint:esc(hint)});if(!alive(me))return;
+ const top=$('#frTop');top.innerHTML=`<div class="fr-pic fr-ask">💬 “${esc(q)}”</div><button class="pb sm" data-q>🔊 Listen</button>`;top.onclick=e=>{if(e.target.closest('[data-q]'))say(q,'hb'[S.i%2])};say(q,'hb'[S.i%2]);
+ const d=$('#frDock');d.hidden=false;const said=await SW.speak(d,{ask:'Answer the guard in English!',hint:esc(hint)});if(!alive(me))return;
  const nm=SW.norm(said);let ok;if(k==='see')ok=SW.has(said,x.w);else if(k==='many'){const f=SW.find(said,[{w:x.w,pl:plural(x.w)}])[0];ok=!!f&&f.n===S.n}else ok=S.yes?/\b(yes|yeah|yep|it is)\b/.test(nm)&&!SW.no(said):(/\b(no|isn't|not)\b/.test(nm)&&!/\byes\b/.test(nm));
  if(ok){mark(x);SW.good();S.i++;S.bub++;SW.sfx('ok');hud();await say(T.go,'hb'[S.i%2]);if(!alive(me))return;d.hidden=true;top.innerHTML='';const p=S.gp,gd=p.inn.firstChild,sg=S.sg;SW.sfx('splash');
   await tw(750,z=>{gd.setAttribute('transform',`translate(${-z*430} ${-8+z*24+Math.sin(z*9)*6})`);gd.setAttribute('opacity',1-z*z);sg.setAttribute('opacity',1-z)});if(!alive(me))return;sg.remove();p.inn.innerHTML='';await hop(p);if(!alive(me))return;S.upd=null;flash(k==='many'?SW.n2w(S.n)+' '+plural(x.w):x.w);await advance(p,[]);if(!alive(me))return;S.i>=S.C.n?party():row6();return}
@@ -324,9 +324,9 @@ async function party(){const me=S;S.busy=true;flat0();S.home.g.remove();S.home=n
 const PLAY=[row1,row2,play3,round4,play5,row6];
 SW.FROG={get S(){return S},step,
  lines(){const a=new Set([...T.i,...Object.entries(T).filter(([k])=>k!=='i').map(([,v])=>v)]);(window.SW_UNITS||[]).forEach(u=>u.W.forEach(([w,img])=>{if(cntb({w,img}))a.add(isL(w))}));return[...a]}};
-SW.GAMES.frog={title:'Ếch nhảy lá sen',en:'FROG JUMP',host:'frog',
- story:'Hôm nay là sinh nhật <b>Mama Frog</b> 🎂! Sáu chú ếch con sống ở 6 cái hồ khác nhau, chú nào cũng muốn mang quà về dự tiệc. Mỗi hồ một thử thách riêng, em giúp từng chú nhảy qua hồ nhé!',
- levels:[{t:'Lime · Hồ sen buổi sáng',d:'⌨️ Gõ đúng tên thứ nằm trên lá sen để nó rời đi'},{t:'Skye · Hồ đom đóm',d:'✨ Chữ chớp nháy, biến thành chữ khác, nhảy cho kịp'},{t:'Mango · Sông rừng chảy xiết',d:'🌊 Lá trôi nhiều làn, nhảy theo từng chữ cái, né cá sấu'},{t:'Berry · Hồ băng',d:'❄️ Nhớ hình, tuyết phủ, băng đổi chỗ, nghe rồi nhảy'},{t:'Plum · Đầm lầy cá sấu',d:'👅 Phóng lưỡi bắt bọ chữ cái trước khi cá sấu tới'},{t:'Goldie · Hồ hoàng gia',d:'🎤 Nói tiếng Anh với lính gác, vào tiệc sinh nhật'}],
+SW.GAMES.frog={title:'Frog Pond',en:'FROG JUMP',host:'frog',
+ story:'Today is the birthday of <b>Mama Frog</b> 🎂! Six little frogs live in 6 different ponds, and they all want to bring a present to the party. Each pond has its own challenge. Help each frog jump across!',
+ levels:[{t:'Lime · Morning Lily Pond',d:'⌨️ Type the name of the thing on the pad to make it move'},{t:'Skye · Firefly Pond',d:'✨ Words flash and change, jump in time'},{t:'Mango · Jungle River',d:'🌊 Pads float in lanes, jump letter by letter, dodge the crocodile'},{t:'Berry · Ice Pond',d:'❄️ Remember, snow covers, ice moves, listen and jump'},{t:'Plum · Crocodile Swamp',d:'👅 Catch the letter bugs before the crocodile comes'},{t:'Goldie · Royal Pond',d:'🎤 Talk to the guard in English and go to the party'}],
  start(el,lv){stop();start(el,lv)},stop};
 SW.css('fr-css',css);
 /* màn giới thiệu: Mama Frog + mỗi level 1 chú ếch */

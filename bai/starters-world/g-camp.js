@@ -263,7 +263,7 @@ function scSpace(){const {crystal,alien,rocket,rockP,plantA}=CA;
 /* =================== LEVEL =================== */
 const GL=t=>({type:'fx',t});
 const LV=[
- {t:'Khu rừng ban đêm',d:'Đốt đuốc · nghe thầy chỉ đường · tìm côn trùng giấu trong rừng tối · đuổi rắn',map:'FOREST',scene:scForest,
+ {t:'Night Forest',d:'Light the torch · follow the guide · find insects hiding in the dark · scare the snake',map:'FOREST',scene:scForest,
   hint:{g0:'Look up! A grasshopper is in the big tree on the left.',g1:'There is a grasshopper in the bush in the middle, near the path.',b0:'Look at the big tree on the right. A beetle is on it.',b1:'Look at the log. There is a beetle on it.',f0:'The butterfly is in the pink flowers, under the tree on the right.'},
   steps:[
    {q:'Light the torch',type:'say',g:"It's dark! Let's light the torch.",t:"Let's light the torch.",vi:'Mình đốt đuốc nào!',fx:sc=>sc.querySelector('#cpParty').classList.remove('unlit'),pre:sc=>sc.querySelector('#cpParty').classList.add('unlit')},
@@ -271,7 +271,7 @@ const LV=[
    {q:'Find the insects',type:'find',light:true,g:'Find two grasshoppers, two beetles and one butterfly!',need:{grasshopper:2,beetle:2,butterfly:1}},
    {q:'Snake!',type:'quiz',n:HARD?4:3,show:'#cpSnake',g:"Look! A snake! It's very dangerous! Answer the questions to scare it away!",win:"Hooray! The snake is gone!",foe:'#cpSnake'},
    GL('Well done! We found all the insects. Let’s go back to the camp.')]},
- {t:'Hòn đảo',d:'Dựng lều · nhóm lửa trại · đi theo la bàn · tìm con vật biển · cảnh báo sứa',map:'ISLAND',scene:scIsland,
+ {t:'The Island',d:'Put up the tents · make a campfire · follow the compass · find sea animals · watch out for jellyfish',map:'ISLAND',scene:scIsland,
   hint:{s0:'Look in the sea. A starfish is in the orange coral.',s1:'A starfish is in the shells, near the teacher.',c0:'A crab is in the sand, in the middle of the beach. Look for its eyes!',c1:'A crab is under the green seaweed.',t0:'The turtle is between the two big rocks, on the right, near the sea.'},
   steps:[
    {q:'Put up the tent',type:'say',g:"We're on the island! Let's put up the tent.",t:"Let's put up the tent.",vi:'Mình dựng lều nào!',fx:sc=>{sc.querySelector('#cpTentBag').classList.add('hide');sc.querySelector('#cpTents').classList.remove('hide')}},
@@ -281,7 +281,7 @@ const LV=[
    {q:'Jellyfish!',type:'choose',show:'#cpJelly,#cpRunner',who:'🧒',g:'Oh no! Your friend is running into the sea. There are jellyfish! What do you say?',opts:[{t:"Don't swim here! It's dangerous!",ok:1},{t:"Let's swim! It's fun!"},{t:'Look at the turtle!'}],after:sc=>sc.querySelector('#cpRunner').classList.add('hide')},
    {q:'Quiz',type:'quiz',n:HARD?3:2,g:'Good! Now answer the jellyfish questions to keep them away!',win:'Great! The jellyfish swim away.',foe:'#cpJelly'},
    GL("Fantastic! Let's sit by the campfire and sing a song.")]},
- {t:'Đền cổ châu Á',d:'Tìm 4 đồ cổ · lau sạch · đặt đúng chỗ trên kệ (giới từ) · mở hộp cổ · đưa cuộn giấy · thắp nhang',map:'TEMPLE',scene:scTemple,
+ {t:'Old Temple',d:'Find 4 old things · clean them · put them on the right shelf (prepositions) · open the old box · give the scroll · light the incense',map:'TEMPLE',scene:scTemple,
   hint:{va:'The old vase is with the flower pots, on the right.',fa:'The red fan is on the red pillar, on the left.',be:'Look up! The bell is on the roof, above the lantern on the left.',co:'The coin is on the red carpet, in the corner, near the shelf.'},
   steps:[
    {q:'Find 4 old things',type:'find',g:'Welcome to the old temple! Find the old vase, the fan, the bell and the coin.',need:{vase:1,fan:1,bell:1,coin:1}},
@@ -291,7 +291,7 @@ const LV=[
    {q:'Give the scroll',type:'tap',o:'keeper',hold:'scroll',g:'Give the scroll to the keeper, please.',wrong:'Listen again. Who is the keeper?'},
    {q:'Light the incense',type:'say',who:'👵',g:'Thank you, children! Now, light the incense with me.',t:"Let's light the incense.",vi:'Mình thắp nhang nào!',fx:sc=>{sc.querySelector('#cpInc').innerHTML=CA.incense(600,330,1.1)+'<circle cx="600" cy="270" r="80" fill="url(#tg)" class="glow"/>'}},
    GL('Wonderful! The temple is beautiful again. Thank you for your help!')]},
- {t:'Thảo nguyên',d:'Tìm 5 chú cừu lạc · dẫn về chuồng · cho ăn đúng · sửa hàng rào · mưa tới cất rơm, đóng cửa',map:'GRASSLAND',scene:scFarm,
+ {t:'The Meadow',d:'Find 5 lost lambs · take them home · feed them · fix the fence · rain is coming: put the hay away and close the door',map:'GRASSLAND',scene:scFarm,
   hint:{l0:'A lamb is on the hill, with the white rocks.',l1:'Look at the haystacks on the left. A lamb is behind them.',l2:'A lamb is in the white flowers, in the middle.',l3:'A lamb is in the long grass, in the corner on the right.',l4:'Look at the hill near the clouds. A small lamb is there.'},
   steps:[
    {q:'Find 5 lost lambs',type:'find',who:'👨‍🌾',g:'Help! My five lambs are lost. Can you find them?',need:{lamb:5}},
@@ -302,7 +302,7 @@ const LV=[
    {q:'Rain is coming!',type:'tap',o:'hay',n:3,timer:HARD?20:30,show:'#cpStorm',g:'Oh no! Rain is coming! Put the hay in the barn, quick!',then:{o:'door',g:'Now close the barn door!'}},
    {q:'Say thank you',type:'say',show:'#cpPicnic',who:'👨‍🌾',g:"Thank you, children! Let's have a picnic.",t:'Thank you very much!',vi:'Cảm ơn bác nhiều ạ!'},
    GL('What a great day on the farm!')]},
- {t:'Ngôi trường cũ',d:'Tìm chìa khoá · đọc mật mã · gặp chú ma · tìm gấu bông · đánh đàn C–E–G–C · treo lại ảnh',map:'OLD SCHOOL',scene:scSchool,
+ {t:'The Old School',d:'Find the key · read the code · meet the ghost · find the teddy bear · play C–E–G–C · hang the picture back',map:'OLD SCHOOL',scene:scSchool,
   hint:{k0:'The old key is on the desk in the middle.',td:'The teddy bear is next to the piano, in the dark corner.'},
   steps:[
    {q:'Find the key',type:'find',light:true,g:'This is our old school. Find the old key to the music room.',need:{key:1}},
@@ -312,7 +312,7 @@ const LV=[
    {q:'Play the piano',type:'seq',g:'Now play the piano: C, E, G, C!',keys:['C','D','E','F','G','A','B'],order:['C','E','G','C']},
    {q:'Put the photo back',type:'place',list:[{i:'photo',s:'above-piano',t:'Put the old photo on the wall, above the piano.'}]},
    GL('Thank you! You are my best friends! Here is a time capsule for you.')]},
- {t:'Du hành vũ trụ',d:'Mặc đồ phi hành gia · đếm ngược · lái tránh thiên thạch · làm quen bạn ngoài hành tinh · tìm pha lê sửa tên lửa',map:'SPACE',scene:scSpace,
+ {t:'Space Trip',d:'Put on space suits · count down · fly past the rocks · meet an alien friend · find crystals to fix the rocket',map:'SPACE',scene:scSpace,
   hint:{p0:'A purple crystal is on the big rock, in the middle.',p1:'A purple crystal is on the small rocks, at the bottom.',p2:'A purple crystal is on the rock on the left, near the pink plant.',u0:'The blue crystal is on the plant, next to the broken rocket.'},
   steps:[
    {q:'Put on your space suit',type:'choose',seq:1,g:'We are going to space! Put on your helmet.',opts:[{i:'helmet',t:'helmet',ok:1},{i:'scarf',t:'scarf'},{i:'sunglasses',t:'sunglasses'}],more:[{g:'Put on your boots.',ok:'boots'},{g:'Put on your gloves.',ok:'gloves'}],all:['helmet','boots','gloves','scarf','sunglasses']},
@@ -339,7 +339,7 @@ function frame(el){el.innerHTML=`<div class="cp-q" id="cpQ"></div><div class="cp
 function vQ(){$('#cpQ').innerHTML=S.L.steps.filter(x=>x.q).map((x,i)=>`<span class="${i<S.qi?'d':i===S.qi?'c':''}"><i>${i<S.qi?'✓':i+1}</i>${esc(x.q)}</span>`).join('')}
 function hud(){$('#hud').innerHTML=`<span class="chip">✔ ${S.ok}</span><span class="chip">✘ ${S.err}</span><span class="chip">💡 ${S.hl}</span>`}
 /* nói: who = emoji người nói · giọng: thầy/bạn gái Heart, nhân vật khác Bella */
-function say(t,who,cls){if(!S)return Promise.resolve();t=TF(t);who=who||'🧑‍🏫';S.bT=t;S.bV=who==='🧑‍🏫'?'h':'b';const b=$('#cpB');b.className='cp-b '+(cls||'');b.innerHTML=`<span class="who">${who}</span><span>${esc(t)}</span><button class="rp" data-rp title="Nghe lại">🔊</button>`;return SW.say(t,S.bV)}
+function say(t,who,cls){if(!S)return Promise.resolve();t=TF(t);who=who||'🧑‍🏫';S.bT=t;S.bV=who==='🧑‍🏫'?'h':'b';const b=$('#cpB');b.className='cp-b '+(cls||'');b.innerHTML=`<span class="who">${who}</span><span>${esc(t)}</span><button class="rp" data-rp title="Listen again">🔊</button>`;return SW.say(t,S.bV)}
 const act=h=>{$('#cpA').innerHTML=h};
 const q$=s=>S.sc.querySelector(s);
 const show=sel=>sel&&sel.split(',').forEach(x=>{const e=q$(x);e&&e.classList.remove('hide')});
@@ -348,14 +348,14 @@ function bad(msg){S.err++;SW.bad();SW.sfx('no');if(msg)SW.toast(msg,2200);hud()}
 
 /* ---------- các loại bước ---------- */
 const STEP={};
-STEP.fx=async st=>{const s=S;await say(st.t,'🧑‍🏫');if(!alive(s))return;act(`<button class="pb go" data-go>Tiếp ▶</button>`);await new Promise(r=>{S.onAct=e=>{if(e.target.closest('[data-go]'))r()}});};
+STEP.fx=async st=>{const s=S;await say(st.t,'🧑‍🏫');if(!alive(s))return;act(`<button class="pb go" data-go>Next ▶</button>`);await new Promise(r=>{S.onAct=e=>{if(e.target.closest('[data-go]'))r()}});};
 STEP.say=async st=>{const s=S;show(st.show);st.pre&&st.pre(S.sc);if(st.g)await say(st.g,st.who);if(!alive(s))return;
- const box=()=>{act(`<div class="big">🎤 “${esc(st.t)}” <button class="pb blue sm" data-hear>🔊</button></div><div class="vi">${esc(st.vi||'')}</div><div id="cpSpk" style="width:100%;display:flex;justify-content:center"></div><button class="pb sm" data-class>👏 Cả lớp đã đọc to</button>`)};
+ const box=()=>{act(`<div class="big">🎤 “${esc(st.t)}” <button class="pb blue sm" data-hear>🔊</button></div>${st.vi?`<div class="vi"><button class="pb sm" onclick="this.outerHTML=this.dataset.v" data-v="🇻🇳 ${esc(st.vi)}">🇻🇳 Meaning</button></div>`:''}<div id="cpSpk" style="width:100%;display:flex;justify-content:center"></div><button class="pb sm" data-class>👏 The class said it</button>`)};
  box();let done=false;
  const ok=async()=>{if(done)return;done=true;good();st.fx&&st.fx(S.sc);await say(st.t,'🙋',"alt");};
  await new Promise(r=>{S.onAct=async e=>{if(e.target.closest('[data-hear]'))SW.say(st.t,'b');if(e.target.closest('[data-class]')){await ok();r()}};
-  const loop=async()=>{const sp=$('#cpSpk');if(!sp)return;const said=await SW.speak(sp,{ask:'Bấm micro rồi nói câu trên nhé!',hint:esc(st.t)});if(!alive(s)||done)return;
-   if(SW.sim(said,st.t)>=.6){await ok();r()}else{bad('Gần đúng rồi! Nghe mẫu rồi nói lại nhé 💪');SW.say(st.t,'b');setTimeout(()=>{if(alive(s)&&!done)loop()},1200)}};loop()});
+  const loop=async()=>{const sp=$('#cpSpk');if(!sp)return;const said=await SW.speak(sp,{ask:'Tap the mic and say the sentence!',hint:esc(st.t)});if(!alive(s)||done)return;
+   if(SW.sim(said,st.t)>=.6){await ok();r()}else{bad('Almost! Listen and say it again 💪');SW.say(st.t,'b');setTimeout(()=>{if(alive(s)&&!done)loop()},1200)}};loop()});
  await wait(500)};
 /* ---------- đoàn đi thật theo lời thầy (25/12 chị góp ý): đi thẳng / rẽ trái / rẽ phải → cả đoàn bước đi, cảnh chuyển sang khu mới ---------- */
 const VAR=['scale(1.22) translateX(7%)','scale(1.18) translateX(-8%) translateY(-3%)','scale(1.3) translateX(-2%)','scale(1.15) translateX(9%) translateY(-4%)'];const VFX=['hue-rotate(-14deg) brightness(1.05)','hue-rotate(16deg) saturate(1.15)','brightness(.92) hue-rotate(8deg)','saturate(1.2) hue-rotate(-24deg)'];
@@ -409,25 +409,25 @@ async function fade(cur,nxt){const pt=nxt.parentNode.querySelector('.pt');nxt.pa
 STEP.dir=async st=>{const s=S;const btn=k=>`<button class="cp-arw" data-k="${k}">${ARW[k]}</button>`;
  if(st.intro)await say(st.intro);
  for(let ri=0;ri<st.rounds.length;ri++){if(!alive(s))return;const r=st.rounds[ri];const line=dirLine(r);let k=0;
-  act(`<div class="vi">Nghe thầy nói rồi bấm nút theo đúng thứ tự (${ri+1}/${st.rounds.length})</div><div class="cp-trail" id="cpTr">${r.map(()=>'⬜').join('')}</div><div class="cp-row">${st.keys.map(btn).join('')}</div><button class="pb sm blue" data-again>🔊 Nghe lại</button>`);
+  act(`<div class="vi">Listen to the guide and tap the buttons in order (${ri+1}/${st.rounds.length})</div><div class="cp-trail" id="cpTr">${r.map(()=>'⬜').join('')}</div><div class="cp-row">${st.keys.map(btn).join('')}</div><button class="pb sm blue" data-again>🔊 Listen again</button>`);
   say(line);
   await new Promise(res=>{S.onAct=e=>{if(e.target.closest('[data-again]')){say(line);return}const b=e.target.closest('[data-k]');if(!b)return;
    if(S.mv)return;if(b.dataset.k===r[k]){k++;SW.sfx('tap');$('#cpTr').innerHTML=r.map((x,i)=>i<k?ARW[x]:'⬜').join('');const done=k>=r.length,last=done&&ri===st.rounds.length-1;S.mv=1;$$('.cp-arw').forEach(x=>x.disabled=true);travel(r[k-1],last).then(()=>{if(!alive(s))return;S.mv=0;$$('.cp-arw').forEach(x=>x.disabled=false);if(done){good();setTimeout(res,300)}})}
-   else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400);bad('Nghe lại nhé: “'+esc(line)+'”');k=0;$('#cpTr').innerHTML=r.map(()=>'⬜').join('');say(line)}}})}
+   else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400);bad('Listen again: “'+esc(line)+'”');k=0;$('#cpTr').innerHTML=r.map(()=>'⬜').join('');say(line)}}})}
  st.after&&st.after(S.sc);await say(HARD?'Great! You are a good leader.':'Great job, leader!');};
 STEP.find=async st=>{const s=S;show(st.show);const need=Object.assign({},st.need);const got={};Object.keys(need).forEach(k=>got[k]=0);
  if(st.light){q$('#cpDark')&&q$('#cpDark').classList.remove('hide')}
  const mis=()=>{$('#cpM').innerHTML=Object.keys(need).map(k=>`<span class="${got[k]>=need[k]?'ok':''}">${ICON[k]}${got[k]}/${need[k]}</span>`).join('')};mis();
  const hintMax=HARD?2:3;let hl=hintMax;const used={};
- const panel=()=>act(`<div class="vi">${st.light?'Rê đèn để soi, ':''}Nhìn thật kỹ rồi bấm vào con vật / đồ vật cần tìm.</div><div class="cp-row"><button class="pb ${hl?'':'dim'}" data-hint>💡 Xin thầy gợi ý (${hl})</button><button class="pb sm blue" data-again>🔊 Nghe lại nhiệm vụ</button></div><div class="vi" style="font-size:.85rem">Khi xin gợi ý, em nói: “Can you help me, please?”</div>`);
+ const panel=()=>act(`<div class="vi">${st.light?'Move the light to look, ':''}Look carefully and tap what you need to find.</div><div class="cp-row"><button class="pb ${hl?'':'dim'}" data-hint>💡 Ask for a hint (${hl})</button><button class="pb sm blue" data-again>🔊 Hear the task again</button></div><div class="vi" style="font-size:.85rem">To get a hint, say: “Can you help me, please?”</div>`);
  panel();await say(st.g,st.who);if(!alive(s))return;
  await new Promise(res=>{
   S.onTap=t=>{if(!t||!t.classList.contains('cp-t')||t.classList.contains('found'))return;const k=t.dataset.k;if(!(k in need))return;
-   if(got[k]>=need[k]){SW.toast('Đủ '+NAMEK[k]+' rồi, tìm con khác nhé!');return}
+   if(got[k]>=need[k]){SW.toast('You’ve got all '+NAMEK[k]+' now. Find something else!');return}
    t.classList.add('found');got[k]++;good();mis();SW.say((/^[aeiou]/.test(NAMEK[k])?'An ':'A ')+NAMEK[k]+'!','b');
    if(Object.keys(need).every(x=>got[x]>=need[x])){S.onTap=null;$('#cpM').innerHTML='';setTimeout(res,900)}};
   S.onAct=async e=>{if(e.target.closest('[data-again]')){say(st.g,st.who);return}
-   if(!e.target.closest('[data-hint]'))return;if(!hl){SW.toast('Hết lượt gợi ý rồi, em tìm thêm nhé!');return}
+   if(!e.target.closest('[data-hint]'))return;if(!hl){SW.toast('No more hints. Keep looking!');return}
    const t=[...S.sc.querySelectorAll('.cp-t:not(.found)')].find(x=>x.dataset.k in need&&got[x.dataset.k]<need[x.dataset.k]);if(!t)return;
    hl--;S.hl++;hud();panel();const id=t.dataset.id;
    await say('Can you help me, please?','🙋','alt');if(!alive(s))return;
@@ -436,49 +436,49 @@ STEP.find=async st=>{const s=S;show(st.show);const need=Object.assign({},st.need
 STEP.quiz=async st=>{const s=S;show(st.show);if(st.g)await say(st.g,st.who,'warn');if(!alive(s))return;
  const W=SW.pool(st.n*3,null,{quiet:1});let ok=0,qi=0;const foe=st.foe&&q$(st.foe);
  while(ok<st.n){if(!alive(s))return;const w=W[qi%W.length];qi++;const opts=shuffle([w].concat(shuffle(W.filter(x=>x!==w)).slice(0,2)));const type=qi%2?'p2w':'w2p';
-  act(`<div class="vi">Trả lời đúng ${st.n} câu (${ok}/${st.n}) ${'⭐'.repeat(ok)}</div>`+(type==='p2w'?`<div class="qbig">${SW.pic(w.img)}</div><div class="cp-row">${opts.map((o,i)=>`<button class="cp-op" data-o="${i}">${esc(o.w)}</button>`).join('')}</div>`
-   :`<div class="big">🔊 Nghe và chọn hình <button class="pb blue sm" data-hear>🔊</button></div><div class="cp-row">${opts.map((o,i)=>`<button class="cp-op" data-o="${i}">${SW.pic(o.img)}</button>`).join('')}</div>`));
+  act(`<div class="vi">Answer ${st.n} questions (${ok}/${st.n}) ${'⭐'.repeat(ok)}</div>`+(type==='p2w'?`<div class="qbig">${SW.pic(w.img)}</div><div class="cp-row">${opts.map((o,i)=>`<button class="cp-op" data-o="${i}">${esc(o.w)}</button>`).join('')}</div>`
+   :`<div class="big">🔊 Listen and choose the picture <button class="pb blue sm" data-hear>🔊</button></div><div class="cp-row">${opts.map((o,i)=>`<button class="cp-op" data-o="${i}">${SW.pic(o.img)}</button>`).join('')}</div>`));
   if(type==='w2p')SW.say(w.w);
   const r=await new Promise(res=>{S.onAct=e=>{if(e.target.closest('[data-hear]')){SW.say(w.w);return}const b=e.target.closest('[data-o]');if(!b)return;S.onAct=null;const right=opts[+b.dataset.o]===w;b.classList.add(right?'ok':'no');res(right)}});
-  if(r){ok++;good();SW.say(w.w);foe&&(foe.classList.remove('shake'),void foe.getBBox(),foe.classList.add('shake'))}else{bad('Đáp án: <b>'+esc(w.w)+'</b>');SW.say(w.w)}
+  if(r){ok++;good();SW.say(w.w);foe&&(foe.classList.remove('shake'),void foe.getBBox(),foe.classList.add('shake'))}else{bad('Answer: <b>'+esc(w.w)+'</b>');SW.say(w.w)}
   await wait(r?900:1700)}
  st.after&&st.after(S.sc);if(foe)foe.classList.add('hide');if(st.win)await say(st.win,st.who);await wait(300)};
 STEP.choose=async st=>{const s=S;show(st.show);
  const rounds=[{g:st.g,ok:st.opts.filter(o=>o.ok).map(o=>o.i||o.t)}].concat((st.more||[]).map(m=>({g:m.g,ok:[m.ok]})));
  const pool=st.all?st.all.map(i=>({i,t:i})):st.opts;
  for(const rd of rounds){if(!alive(s))return;const opts=st.all?shuffle(pool.slice()):(st.multi?shuffle(pool.slice()):shuffle(pool.slice()));const need=rd.ok.length;const pickd=new Set();
-  act(`<div class="vi">${need>1?'Chọn đủ '+need+' thứ rồi bấm ✔':'Chọn đáp án đúng'}</div><div class="cp-row">${opts.map((o,k)=>`<button class="cp-op" data-o="${k}">${o.i&&ICON[o.i]?ICON[o.i]:''}${esc(o.t)}</button>`).join('')}</div>${need>1?'<button class="pb go" data-done>✔ Xong</button>':''}<button class="pb sm blue" data-again>🔊 Nghe lại</button>`);
+  act(`<div class="vi">${need>1?'Choose '+need+' things, then tap ✔':'Choose the right answer'}</div><div class="cp-row">${opts.map((o,k)=>`<button class="cp-op" data-o="${k}">${o.i&&ICON[o.i]?ICON[o.i]:''}${esc(o.t)}</button>`).join('')}</div>${need>1?'<button class="pb go" data-done>✔ Done</button>':''}<button class="pb sm blue" data-again>🔊 Listen again</button>`);
   say(rd.g,st.who||'🧑‍🏫');
   await new Promise(res=>{S.onAct=e=>{if(e.target.closest('[data-again]')){say(rd.g,st.who);return}
    const b=e.target.closest('[data-o]');if(b){const o=opts[+b.dataset.o];const key=o.i||o.t;
-    if(need===1){if(rd.ok.includes(key)){b.classList.add('ok');good();say(o.t.match(/[.!?]$/)?o.t:o.t+'!','🙋','alt');S.onAct=null;setTimeout(res,1100)}else{b.classList.add('no');bad('Nghe lại nhé!');setTimeout(()=>b.classList.remove('no'),500)}return}
+    if(need===1){if(rd.ok.includes(key)){b.classList.add('ok');good();say(o.t.match(/[.!?]$/)?o.t:o.t+'!','🙋','alt');S.onAct=null;setTimeout(res,1100)}else{b.classList.add('no');bad('Listen again!');setTimeout(()=>b.classList.remove('no'),500)}return}
     b.classList.toggle('on');pickd.has(key)?pickd.delete(key):pickd.add(key);SW.sfx('tap');return}
-   if(e.target.closest('[data-done]')){const okAll=pickd.size===need&&rd.ok.every(k=>pickd.has(k));if(okAll){good();S.onAct=null;$$('.cp-op.on').forEach(x=>x.classList.add('ok'));setTimeout(res,900)}else{bad('Chưa đúng, nghe lại nhé!');say(rd.g,st.who)}}}})}
+   if(e.target.closest('[data-done]')){const okAll=pickd.size===need&&rd.ok.every(k=>pickd.has(k));if(okAll){good();S.onAct=null;$$('.cp-op.on').forEach(x=>x.classList.add('ok'));setTimeout(res,900)}else{bad('Not quite. Listen again!');say(rd.g,st.who)}}}})}
  st.after&&st.after(S.sc)};
 STEP.qa=async st=>{const s=S;show(st.show);for(const it of st.list){if(!alive(s))return;
-  act(`<div class="vi">Bạn ngoài hành tinh hỏi gì? Chọn câu trả lời đúng</div><div class="cp-row" style="flex-direction:column">${it.opts.map((o,k)=>`<button class="cp-op" data-o="${k}">${esc(o.replace('{NAME}',cap(myName().toLowerCase())))}</button>`).join('')}</div><button class="pb sm blue" data-again>🔊 Nghe lại</button>`);
+  act(`<div class="vi">What does the alien ask? Choose the right answer</div><div class="cp-row" style="flex-direction:column">${it.opts.map((o,k)=>`<button class="cp-op" data-o="${k}">${esc(o.replace('{NAME}',cap(myName().toLowerCase())))}</button>`).join('')}</div><button class="pb sm blue" data-again>🔊 Listen again</button>`);
   say(it.g,st.who);
   await new Promise(res=>{S.onAct=e=>{if(e.target.closest('[data-again]')){say(it.g,st.who);return}const b=e.target.closest('[data-o]');if(!b)return;
-   if(+b.dataset.o===it.ok){b.classList.add('ok');good();S.onAct=null;setTimeout(res,1000)}else{b.classList.add('no');bad('Chưa hợp, đọc lại câu hỏi nhé!')}}})}};
+   if(+b.dataset.o===it.ok){b.classList.add('ok');good();S.onAct=null;setTimeout(res,1000)}else{b.classList.add('no');bad('That doesn’t fit. Read the question again!')}}})}};
 STEP.clean=async st=>{const s=S;await say(st.g);if(!alive(s))return;const left=new Set(st.items);
- act(`<div class="vi">Bấm vào từng món để lau sạch</div><div class="cp-row">${st.items.map(i=>`<button class="cp-op" data-i="${i}" style="filter:grayscale(.85) brightness(.8)">${ICON[i]}${i}</button>`).join('')}</div><div class="cp-hold">${ICON.cloth} cloth</div>`);
+ act(`<div class="vi">Tap each thing to clean it</div><div class="cp-row">${st.items.map(i=>`<button class="cp-op" data-i="${i}" style="filter:grayscale(.85) brightness(.8)">${ICON[i]}${i}</button>`).join('')}</div><div class="cp-hold">${ICON.cloth} cloth</div>`);
  await new Promise(res=>{S.onAct=async e=>{const b=e.target.closest('[data-i]');if(!b||!left.has(b.dataset.i))return;left.delete(b.dataset.i);b.style.filter='';b.classList.add('ok','done');good();SW.sfx('pop');
   await say(`Let's clean the ${b.dataset.i}.`,'🙋','alt');if(!left.size)setTimeout(res,600)}});};
 STEP.place=async st=>{const s=S;for(const it of st.list){if(!alive(s))return;
-  act(`<div class="cp-hold">Em đang cầm: ${ICON[it.i]} <b>${it.i}</b></div><div class="vi">Nghe thầy rồi bấm vào đúng chỗ trong tranh</div><button class="pb sm blue" data-again>🔊 Nghe lại</button>`);
+  act(`<div class="cp-hold">You’re holding: ${ICON[it.i]} <b>${it.i}</b></div><div class="vi">Listen and tap the right place in the picture</div><button class="pb sm blue" data-again>🔊 Listen again</button>`);
   [...S.sc.querySelectorAll('.cp-s')].forEach(x=>{if(!x.classList.contains('full'))x.classList.add('pulse')});say(it.t);
   await new Promise(res=>{S.onAct=e=>{if(e.target.closest('[data-again]'))say(it.t)};
    S.onTap=t=>{if(!t||!t.classList.contains('cp-s')||t.classList.contains('full'))return;
     if(t.dataset.s===it.s){S.onTap=null;t.classList.add('full');t.classList.remove('pulse');t.querySelector('.fill').classList.remove('hide');good();say(it.r||it.t.replace(/^Put/,'I put'),'🙋','alt');setTimeout(res,1400)}
-    else{t.classList.add('shake');setTimeout(()=>t.classList.remove('shake'),400);bad('Chưa đúng chỗ, nghe lại nhé!');say(it.t)}}})}
+    else{t.classList.add('shake');setTimeout(()=>t.classList.remove('shake'),400);bad('Wrong place. Listen again!');say(it.t)}}})}
  [...S.sc.querySelectorAll('.cp-s')].forEach(x=>x.classList.remove('pulse'))};
 STEP.tap=async st=>{const s=S;show(st.show);let n=st.n||1,tm=null;
- act(`${st.hold?`<div class="cp-hold">Em đang cầm: ${ICON[st.hold]} <b>${st.hold}</b></div>`:''}<div class="vi">Bấm vào đúng chỗ trong tranh</div>${st.timer?'<div class="cp-tm" id="cpTm"></div>':''}<button class="pb sm blue" data-again>🔊 Nghe lại</button>`);
+ act(`${st.hold?`<div class="cp-hold">You’re holding: ${ICON[st.hold]} <b>${st.hold}</b></div>`:''}<div class="vi">Tap the right place in the picture</div>${st.timer?'<div class="cp-tm" id="cpTm"></div>':''}<button class="pb sm blue" data-again>🔊 Listen again</button>`);
  say(st.g,st.who,st.timer?'warn':'');
  const run=(o,need)=>new Promise(res=>{let k=0;S.onAct=e=>{if(e.target.closest('[data-again]'))say(st.g,st.who)};
   S.onTap=t=>{if(!t||!t.classList.contains('cp-o'))return;if(t.dataset.o===o){k++;good();if(o==='hay'){t.classList.add('fly')}else t.classList.add('on');if(k>=need){S.onTap=null;setTimeout(res,600)}}
-   else{bad(st.wrong||'Chưa đúng, nghe lại nhé!');}}});
- if(st.timer){q$('#cpRain').classList.remove('hide');let late=false;tm=SW.timer(st.timer,l=>{const e=$('#cpTm');if(e)e.textContent='⏰ '+Math.ceil(l)+' s'},()=>{late=true;SW.toast('Mưa ướt hết rồi! Nhanh lên nào ☔',2000);S&&(S.err+=2,hud())});S.tm=tm}
+   else{bad(st.wrong||'Not quite. Listen again!');}}});
+ if(st.timer){q$('#cpRain').classList.remove('hide');let late=false;tm=SW.timer(st.timer,l=>{const e=$('#cpTm');if(e)e.textContent='⏰ '+Math.ceil(l)+' s'},()=>{late=true;SW.toast('Everything is wet! Hurry up ☔',2000);S&&(S.err+=2,hud())});S.tm=tm}
  await run(st.o,n);if(!alive(s))return;
  if(st.then){await say(st.then.g,st.who);await run(st.then.o,1);if(!alive(s))return;q$('#cpDoorC')&&q$('#cpDoorC').classList.remove('hide')}
  tm&&tm.stop();if(st.timer){q$('#cpRain').classList.add('hide');q$('#cpStorm').classList.add('hide')}
@@ -490,17 +490,17 @@ STEP.seq=async st=>{const s=S;show(st.show);await say(st.g,st.who);if(!alive(s))
   if(!st.num)SW.sfx('pick');
   if(b.dataset.k===st.order[k]){k++;if(st.num){b.classList.add('done');SW.say(SW.n2w(+b.dataset.k))}else{b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),200)}
    $('#cpTr').innerHTML=st.order.map((x,i)=>i<k?x:'⬜').join(' ');if(k>=st.order.length){good();S.onAct=null;setTimeout(res,700)}}
-  else{bad(st.num?'Đếm ngược từ 10 nhé!':'Sai nốt rồi, đàn lại từ đầu nhé: C – E – G – C');k=0;if(st.num)$$('.cp-num').forEach(x=>x.classList.remove('done'));$('#cpTr').innerHTML=st.order.map(()=>'⬜').join(' ')}}});
+  else{bad(st.num?'Count down from 10!':'Wrong note! Play again from the start: C – E – G – C');k=0;if(st.num)$$('.cp-num').forEach(x=>x.classList.remove('done'));$('#cpTr').innerHTML=st.order.map(()=>'⬜').join(' ')}}});
  if(st.after)await say(st.after,st.who)};
 
 async function play(){const s=S;for(let i=0;i<S.L.steps.length;i++){if(!alive(s))return;const st=S.L.steps[i];S.i=i;S.onTap=null;S.onAct=null;$('#cpM').innerHTML='';
   if(st.q){S.qi=S.L.steps.filter(x=>x.q).indexOf(st);vQ()}else{S.qi=99;vQ()}
   await STEP[st.type](st)}
  if(!alive(s))return;const pen=S.err+S.hl*.5;const stars=pen<=1?3:pen<=4?2:1;
- SW.line&&0;SW.finish(stars,'Nhiệm vụ hoàn thành! Em là leader giỏi lắm ⛺',`<p>✔ ${S.ok} · ✘ ${S.err} · 💡 ${S.hl}</p>`);stop()}
+ SW.line&&0;SW.finish(stars,'Mission complete! You’re a great leader ⛺',`<p>✔ ${S.ok} · ✘ ${S.err} · 💡 ${S.hl}</p>`);stop()}
 
 SW.GAMES.adventure={title:'Adventure Camp',en:'ADVENTURE CAMP',host:'explorer',
- story:'Cả lớp đi dã ngoại! Em là LEADER dẫn đầu đoàn, thầy hướng dẫn đi cùng nói tiếng Anh. Mỗi level là một nơi mới (rừng đêm, hòn đảo, đền cổ, thảo nguyên, trường cũ, vũ trụ) với nhiều nhiệm vụ nối nhau: nói câu hành động, nghe chỉ đường, tìm đồ vật giấu thật kỹ (bí thì 💡 xin thầy gợi ý), đặt đồ đúng chỗ, giúp bạn… Gặp nguy hiểm thì trả lời câu hỏi từ vựng của unit đã chọn.',
+ story:'School trip! You are the LEADER of the group, and the guide speaks English. Each level is a new place (night forest, island, old temple, meadow, old school, space) with many missions: say action sentences, follow directions, find well-hidden things (stuck? 💡 ask for a hint), put things in the right place, help friends… When there’s danger, answer vocabulary questions from your units.',
  levels:LV.map(L=>({t:L.t,d:L.d})),
  start(el,lv){stop();SW.css('cp-css',css);S={L:LV[lv],lv,to:[],ok:0,err:0,hl:0,qi:0};frame(el);hud();play()},stop};
 /* danh sách câu để thu giọng: node -e "…require camp…; SW_CAMP.all()" */

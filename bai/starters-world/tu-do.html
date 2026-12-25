@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tủ đồ · Tạo nhân vật của em</title>
+<title>Wardrobe · Make your character</title>
 <style>
 :root{--k:#1f1a17;--bg:#fff6dc;--pk:#ff5d8f;--yl:#ffd23f;--gr:#3fb68b;--bl:#3a8bff}
 *{box-sizing:border-box}
@@ -40,21 +40,21 @@ header p{margin:0;font-weight:700}
 .done img{height:200px}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}.left{position:static}.stage{height:330px}.stage img{height:300px}}
 </style></head><body>
-<header><h1>👕 Tủ đồ của em</h1><p>Chọn khuôn mặt, tóc, quần áo để tạo nhân vật của riêng em!</p></header>
+<header><h1>👕 My wardrobe</h1><p>Choose a face, hair and clothes to make your own character!</p></header>
 <div class="wrap">
  <div class="left">
   <div class="stage"><img id="pv" alt=""></div>
-  <label class="nmL">✏️ Tên của em (dùng đặt tên quán, siêu thị, thị trấn)</label><input class="name" id="nm" placeholder="VD: Mai" maxlength="12"><div class="shops" id="shops"></div>
-  <div class="btns"><button class="btn rd" id="rnd">🎲 Ngẫu nhiên</button><button class="btn" id="rst">↺ Làm lại</button></div>
-  <button class="btn go" id="ok" style="width:100%;font-size:19px">✅ Xong · Vào game!</button>
+  <label class="nmL">✏️ Your name (for your restaurant, shop and town)</label><input class="name" id="nm" placeholder="VD: Mai" maxlength="12"><div class="shops" id="shops"></div>
+  <div class="btns"><button class="btn rd" id="rnd">🎲 Random</button><button class="btn" id="rst">↺ Reset</button></div>
+  <button class="btn go" id="ok" style="width:100%;font-size:19px">✅ Done · Play!</button>
  </div>
  <div class="right"><div class="tabs" id="tabs"></div><div class="pane" id="pane"></div></div>
 </div>
-<div class="done" id="done"><div class="card"><img id="dimg" alt=""><h2 id="dtx" style="margin:6px 0"></h2><p>Nhân vật đã được lưu, em dùng cho tất cả các game nha!</p><button class="btn go" id="dok">OK</button></div></div>
+<div class="done" id="done"><div class="card"><img id="dimg" alt=""><h2 id="dtx" style="margin:6px 0"></h2><p>Your character is saved for all the games!</p><button class="btn go" id="dok">OK</button></div></div>
 <script src="avatar.js"></script>
 <script>
 const O=GZ.OPT;let A=Object.assign({},GZ.DEF,{hair:'pig',hairC:'#1f1a17',top:'stripe',topC:'#ffffff',top2:'#e8453c',bottom:'skirt',pantsC:'#3567c9',shoe:'#ff8fb3',face:'happy',acc:['clip']},GZ.load()||{});
-const TABS=[['face','😊 Khuôn mặt'],['hair','💇 Tóc'],['hat','🧢 Mũ'],['top','👕 Áo'],['bottom','👖 Quần · Váy'],['shoe','👟 Giày'],['acc','🕶️ Phụ kiện']];
+const TABS=[['face','😊 Face'],['hair','💇 Hair'],['hat','🧢 Hat'],['top','👕 Top'],['bottom','👖 Bottoms'],['shoe','👟 Shoes'],['acc','🕶️ Extras']];
 let tab='face';
 const $=s=>document.querySelector(s);
 const tick=()=>{try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=880;o.frequency.exponentialRampToValueAtTime(1320,a.currentTime+.08);g.gain.value=.12;g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.18);o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+.2)}catch(e){}};
@@ -63,13 +63,13 @@ function swatch(key,list,label){const cur=A[key];return`<div class="lbl">${label
 function items(key,list,view,label){return`<div class="lbl">${label}</div><div class="grid">${list.map(([v,n])=>{const t=Object.assign({},A,{[key]:v});if(view==='torso'||view==='legs')t.hat='';const on=key==='acc'?A.acc.includes(v):A[key]===v;
   if(key==='acc'){t.acc=on?A.acc:[...A.acc,v]}return`<div class="it ${view==='full'?'full':''} ${on?'on':''}" data-k="${key}" data-v="${v}"><img src="${GZ.url(t,view)}" loading="lazy">${n}</div>`}).join('')}</div>`}
 function pane(){let h='';
-  if(tab==='face')h=swatch('skin',O.skin,'Màu da')+items('face',O.face,'head','Nét mặt');
-  if(tab==='hair')h=swatch('hairC',O.hairC,'Màu tóc')+items('hair',O.hair,'bust','Kiểu tóc');
-  if(tab==='hat')h=swatch('hatC',O.topC,'Màu mũ')+items('hat',O.hat,'bust','Kiểu mũ');
-  if(tab==='top')h=swatch('topC',O.topC,'Màu áo')+swatch('top2',O.top2,'Màu phụ (sọc, cổ áo, cà vạt…)')+items('top',O.top,'torso','Kiểu áo');
-  if(tab==='bottom')h=swatch('pantsC',O.pantsC,'Màu quần / váy')+items('bottom',O.bottom,'legs','Kiểu');
-  if(tab==='shoe')h=swatch('shoe',O.shoe,'Màu giày')+swatch('socks',['','#ffffff','#e8453c','#ffd23f','#1f1a17'].map(c=>c),'Tất (ô đầu = không mang)');
-  if(tab==='acc')h=items('acc',O.acc,'bust','Bấm để đeo / tháo (đeo được nhiều món)');
+  if(tab==='face')h=swatch('skin',O.skin,'Skin')+items('face',O.face,'head','Face');
+  if(tab==='hair')h=swatch('hairC',O.hairC,'Hair colour')+items('hair',O.hair,'bust','Hairstyle');
+  if(tab==='hat')h=swatch('hatC',O.topC,'Hat colour')+items('hat',O.hat,'bust','Hat');
+  if(tab==='top')h=swatch('topC',O.topC,'Top colour')+swatch('top2',O.top2,'Second colour (stripes, collar, tie…)')+items('top',O.top,'torso','Top');
+  if(tab==='bottom')h=swatch('pantsC',O.pantsC,'Bottoms colour')+items('bottom',O.bottom,'legs','Style');
+  if(tab==='shoe')h=swatch('shoe',O.shoe,'Shoe colour')+swatch('socks',['','#ffffff','#e8453c','#ffd23f','#1f1a17'].map(c=>c),'Socks (first box = = no socks)');
+  if(tab==='acc')h=items('acc',O.acc,'bust','Tap to put on / take off (you can wear several)');
   $('#pane').innerHTML=h;
   $('#pane').querySelectorAll('.sw b[data-v=""]').forEach(b=>{b.style.background='repeating-linear-gradient(45deg,#fff 0 5px,#ddd 5px 10px)'});}
 function tabs(){$('#tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab ${k===tab?'on':''}" data-t="${k}">${n}</button>`).join('')}
@@ -82,7 +82,7 @@ $('#rst').onclick=()=>{A=Object.assign({},GZ.DEF);tick();draw();pane()};
 const shops=()=>{const n=($('#nm').value.trim()||'MY').toUpperCase().replace(/[<>&"]/g,'');const t=n==='MY'?'MY':n+"'S";$('#shops').innerHTML=`<b>🍔 ${t} KITCHEN</b><b>🛒 ${t} MART</b><b>🏙️ ${t} TOWN</b>`};
 $('#nm').value=localStorage.getItem('sw-avatar-name')||'';$('#nm').oninput=e=>{localStorage.setItem('sw-avatar-name',e.target.value.trim());shops()};shops();
 const EMB=parent!==window;if(EMB)document.body.classList.add('emb');
-$('#ok').onclick=()=>{GZ.save(A);$('#dimg').src=GZ.url(Object.assign({},A,{face:'laugh'}),'full');$('#dtx').textContent=($('#nm').value||'Nhân vật của em')+' đã sẵn sàng! 🎉';$('#done').classList.add('show');
+$('#ok').onclick=()=>{GZ.save(A);$('#dimg').src=GZ.url(Object.assign({},A,{face:'laugh'}),'full');$('#dtx').textContent=($('#nm').value||'Your character')+' is ready! 🎉';$('#done').classList.add('show');
   try{const a=new AudioContext();[523,659,784,1047].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.12;g.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.1+.3);o.connect(g).connect(a.destination);o.start(a.currentTime+i*.1);o.stop(a.currentTime+i*.1+.3)})}catch(e){}};
 $('#dok').onclick=()=>{$('#done').classList.remove('show');if(EMB)parent.postMessage({sw:'avatar'},'*')};
 tabs();pane();draw();document.body.dataset.ok=1;

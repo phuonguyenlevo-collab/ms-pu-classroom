@@ -142,18 +142,18 @@ GZ.url=(o,v)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(GZ.svg(o,v)
 
 /* ---------- TỦ ĐỒ ---------- */
 GZ.OPT={
- skin:[['#ffe2cc','Sáng'],['#f8d1b0','Hồng'],['#e8b48c','Bánh mật'],['#c98d62','Nâu']],
- face:[['ok','Mỉm cười'],['happy','Vui'],['grin','Cười tươi'],['laugh','Cười lớn'],['wink','Nháy mắt'],['shy','Thẹn'],['cool','Ngầu'],['star','Mắt sao'],['wow','Ngạc nhiên'],['sad','Buồn']],
- hair:[['boy','Ngắn'],['messy','Rối'],['curtain','Rẽ ngôi'],['side','Mái lệch'],['spiky','Dựng'],['bowl','Úp tô'],['bob','Bob'],['long','Dài'],['wavy','Gợn sóng'],['curly','Xoăn'],['pony','Đuôi ngựa'],['pig','Buộc 2 bên'],['braids','Tết 2 bên'],['bun','Búi']],
- hairC:[['#1f1a17','Đen'],['#4a3326','Nâu đậm'],['#8a5a32','Nâu'],['#c98a4a','Nâu sáng'],['#f2c14e','Vàng'],['#ff9eb5','Hồng'],['#8fb8ff','Xanh'],['#b48cf2','Tím']],
- hat:[['','Không'],['cap','Lưỡi trai'],['beanie','Mũ len'],['bucket','Mũ tai bèo'],['beret','Nồi'],['newsboy','Mũ bánh tiêu'],['bow','Nơ'],['band','Băng đô'],['helmet','Mũ bảo hiểm'],['straw','Mũ rơm'],['crown','Vương miện'],['chef','Đầu bếp']],
- top:[['tee','Áo thun'],['heart','Áo tim'],['stripe','Áo sọc'],['check','Áo ca rô'],['polo','Áo polo'],['sweater','Áo len'],['cardigan','Cardigan'],['hoodie','Hoodie'],['jacket','Áo khoác'],['track','Áo thể thao'],['blazer','Vest cà vạt'],['vest','Gi-lê'],['sailor','Thuỷ thủ'],['overall','Quần yếm'],['apron','Tạp dề'],['chef','Áo đầu bếp']],
+ skin:[['#ffe2cc','Light'],['#f8d1b0','Pink'],['#e8b48c','Tan'],['#c98d62','Brown']],
+ face:[['ok','Smile'],['happy','Big smile'],['grin','Happy'],['laugh','Laugh'],['wink','Wink'],['shy','Shy'],['cool','Cool'],['star','Star eyes'],['wow','Surprised'],['sad','Sad']],
+ hair:[['boy','Short'],['messy','Messy'],['curtain','Side part'],['side','Side fringe'],['spiky','Spiky'],['bowl','Bowl cut'],['bob','Bob'],['long','Long'],['wavy','Wavy'],['curly','Curly'],['pony','Ponytail'],['pig','Pigtails'],['braids','Braids'],['bun','Bun']],
+ hairC:[['#1f1a17','Black'],['#4a3326','Dark brown'],['#8a5a32','Brown'],['#c98a4a','Light brown'],['#f2c14e','Yellow'],['#ff9eb5','Pink'],['#8fb8ff','Blue'],['#b48cf2','Purple']],
+ hat:[['','None'],['cap','Cap'],['beanie','Beanie'],['bucket','Bucket hat'],['beret','Beret'],['newsboy','Party hat'],['bow','Bow'],['band','Headband'],['helmet','Helmet'],['straw','Straw hat'],['crown','Crown'],['chef','Chef']],
+ top:[['tee','T-shirt'],['heart','Heart top'],['stripe','Striped top'],['check','Checked shirt'],['polo','Polo shirt'],['sweater','Sweater'],['cardigan','Cardigan'],['hoodie','Hoodie'],['jacket','Jacket'],['track','Sports top'],['blazer','Suit and tie'],['vest','Vest'],['sailor','Sailor top'],['overall','Overalls'],['apron','Apron'],['chef','Chef’s jacket']],
  topC:['#ffd23f','#ff8a2b','#e8453c','#ff8fb3','#b48cf2','#3567c9','#5bc0eb','#3fb68b','#7a9a5a','#c9a27a','#ffffff','#1f1a17'],
  top2:['#ffffff','#1f1a17','#e8453c','#ffd23f','#3567c9','#ff8fb3','#3fb68b','#b48cf2'],
- bottom:[['pants','Quần dài'],['jeans','Quần jean'],['shorts','Quần short'],['skirt','Chân váy'],['dress','Váy liền']],
+ bottom:[['pants','Trousers'],['jeans','Jeans'],['shorts','Shorts'],['skirt','Skirt'],['dress','Dress']],
  pantsC:['#3d5a98','#1f1a17','#8a5a32','#c9a27a','#7a9a5a','#ff8fb3','#e8453c','#b48cf2','#ffffff'],
  shoe:['#ffffff','#1f1a17','#e8453c','#ffd23f','#3567c9','#8a5a32','#ff8fb3'],
- acc:[['glasses','Kính tròn'],['sunglasses','Kính râm'],['earring','Khuyên tai'],['clip','Kẹp tóc'],['necklace','Vòng cổ'],['bag','Túi đeo chéo'],['backpack','Ba lô']]
+ acc:[['glasses','Round glasses'],['sunglasses','Sunglasses'],['earring','Earrings'],['clip','Hair clip'],['necklace','Necklace'],['bag','Bag'],['backpack','Backpack']]
 };
 GZ.rand=function(rng){const Rn=rng||Math.random;const p=a=>a[Rn()*a.length|0];const v=a=>{const x=p(a);return Array.isArray(x)?x[0]:x};const O=GZ.OPT;
   const o={skin:v(O.skin),face:p(['ok','happy','grin','wink']),hair:v(O.hair),hairC:v(O.hairC.slice(0,5)),hat:Rn()<.4?v(O.hat.slice(1,9)):'',hatC:v(O.topC),top:v(O.top.slice(0,13)),topC:v(O.topC),top2:v(O.top2),bottom:v(O.bottom),pantsC:v(O.pantsC),shoe:v(O.shoe),acc:[]};

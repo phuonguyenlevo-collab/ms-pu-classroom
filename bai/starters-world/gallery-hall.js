@@ -61,7 +61,7 @@ HALL.build=function(o){RM=o.rm||1;TH=THEME[RM];const DD=GA_DATA.filter(d=>d.room
    const x=w.a[0]+w.u[0]*(s-360)+w.n[0]*14,z=w.a[1]+w.u[1]*(s-360)+w.n[1]*14;p.style.transform=`translate3d(${x}px,${TOP+76}px,${z}px) rotateY(${w.th}deg)`;p.onclick=()=>o.open(id);
    // dây chắn
    const r=add(`<img src="${url(rope())}" width="500" height="288">`,500,288);r.className='bb';const rx=w.a[0]+w.u[0]*(s-250)+w.n[0]*250,rz=w.a[1]+w.u[1]*(s-250)+w.n[1]*250;r.style.transform=`translate3d(${rx}px,${FLOOR-272}px,${rz}px) rotateY(${w.th}deg)`})});
- const ar=add('<button class="arch" aria-label="Sang phòng kế"></button>',300,620);ar.className='archw';ar.style.transform=`translate3d(-150px,${TOP+190}px,-1392px)`;ar.firstChild.onclick=()=>o.next();
+ const ar=add('<button class="arch" aria-label="Next room"></button>',300,620);ar.className='archw';ar.style.transform=`translate3d(-150px,${TOP+190}px,-1392px)`;ar.firstChild.onclick=()=>o.next();
  const sprite=(u,w,h,x,z,cls='')=>{const d=add(`<div class="bob"><img src="${u}" width="${w}" height="${h}"></div>`,w,h);d.className='bb '+cls;const b={el:d,x,z,w,h};bbs.push(b);return b};
  [[-1490,-660],[1490,-660],[-900,-1230],[900,-1230]].forEach(([x,z])=>sprite(url(plant()),240,380,x,z).el.firstChild.classList.remove('bob'));
  [[-1270,640],[1270,640]].forEach(([x,z])=>sprite(url(bench()),430,204,x,z).el.firstChild.classList.remove('bob'));

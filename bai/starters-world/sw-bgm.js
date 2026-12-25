@@ -55,50 +55,50 @@ function mkInst(ac,out,rev,noise){
 /* ---------------- các bản nhạc ----------------
    ch: hợp âm mỗi ô nhịp · tr: các bè {i nhạc cụ, k kiểu (mel|bass|comp|arp|hit|rand), p mẫu 16 nốt/ô nhịp (. = nghỉ), o quãng tám, v âm lượng} */
 const T={
- town:{n:'Thị trấn · vui tươi',bpm:116,rev:.18,ch:'C G Am F C G Am F',tr:[
+ town:{n:'Town · happy',bpm:116,rev:.18,ch:'C G Am F C G Am F',tr:[
   {i:'bell',k:'mel',v:.9,p:'E5 . G5 . C6 . G5 . E5 . . . D5 . E5 . D5 . . . B4 . D5 . G5 . . . F5 . D5 . C5 . E5 . A5 . G5 . E5 . . . C5 . D5 . F5 . E5 . D5 . C5 . A4 . . . . . . . E5 . G5 . C6 . D6 . E6 . . . D6 . C6 . B5 . . . G5 . A5 . B5 . . . A5 . G5 . A5 . G5 . E5 . C5 . D5 . E5 . G5 . . . F5 . A5 . G5 . F5 . E5 . D5 . C5 . . .'},
   {i:'bass',k:'bass',o:2,p:'R . . . 5 . . . R . . . 5 . 8 .'},{i:'uke',k:'comp',o:4,p:'. . x . . . x . . . x . . . x x'},
   {i:'kick',k:'hit',p:'x . . . . . . . x . . . . . . .'},{i:'clap',k:'hit',p:'. . . . x . . . . . . . x . . .'},{i:'shaker',k:'hit',p:'. x . x . x . x . x . x . x . x'}]},
- resto:{n:'Nhà hàng · tươi sáng',bpm:98,rev:.2,ch:'F Dm Gm C F Dm Gm C',tr:[
+ resto:{n:'Restaurant · bright',bpm:98,rev:.2,ch:'F Dm Gm C F Dm Gm C',tr:[
   {i:'mallet',k:'mel',v:.95,p:'A5 . . C6 . A5 . F5 . . G5 . A5 . . . F5 . . A5 . F5 . D5 . . E5 . F5 . . . D5 . G5 . A#5 . A5 . G5 . F5 . D5 . . . E5 . G5 . C6 . A#5 . G5 . E5 . C5 . . . A5 . . C6 . D6 . C6 . . A5 . F5 . . . F5 . . A5 . D6 . A5 . . F5 . D5 . . . D5 . G5 . A#5 . D6 . C6 . A#5 . A5 . . . G5 . E5 . C5 . E5 . G5 . . . . . . .'},
   {i:'bass',k:'bass',o:2,p:'R . . . 3 . . . 5 . . . 3 . . .'},{i:'pluck',k:'comp',o:4,v:.7,p:'. . x . . x . . . . x . . x . .'},
   {i:'hat',k:'hit',p:'. . x . . . x x . . x . . . x .'},{i:'kick',k:'hit',v:.6,p:'x . . . . . . . x . . . . . . .'},{i:'snare',k:'hit',v:.5,p:'. . . . x . . . . . . . x . . .'}]},
- mart:{n:'Siêu thị · sôi động',bpm:124,rev:.15,ch:'G Em C D',tr:[
+ mart:{n:'Supermarket · lively',bpm:124,rev:.15,ch:'G Em C D',tr:[
   {i:'lead',k:'mel',p:'B4 . D5 . G5 . D5 . B4 . D5 . G5 . A5 . B5 . . . G5 . E5 . G5 . . . E5 . D5 . E5 . G5 . C6 . G5 . E5 . G5 . A5 . G5 . F#5 . . . A5 . . . D6 . C6 . A5 . F#5 .'},
   {i:'bass',k:'bass',o:2,p:'R . R . 5 . R . R . R . 5 . 8 .'},{i:'uke',k:'comp',o:4,v:.8,p:'. . x . . . x . . . x . . . x .'},
   {i:'kick',k:'hit',p:'x . . . x . . . x . . . x . . .'},{i:'clap',k:'hit',p:'. . . . x . . . . . . . x . . .'},{i:'hat',k:'hit',p:'. . x . . . x . . . x . . . x .'}]},
- island:{n:'Hòn đảo · nhạc biển',bpm:104,rev:.22,ch:'D A Bm G',tr:[
+ island:{n:'Island · beach',bpm:104,rev:.22,ch:'D A Bm G',tr:[
   {i:'steel',k:'mel',p:'F#5 . A5 . D6 . . A5 . F#5 . A5 . . . . E5 . A5 . C#6 . . A5 . E5 . C#5 . . . . D5 . F#5 . B5 . . F#5 . D5 . F#5 . A5 . B5 . . . G5 . B5 . A5 . F#5 . E5 . . .'},
   {i:'bass',k:'bass',o:2,p:'R . . . . . R . R . . . 5 . . .'},{i:'mallet',k:'comp',o:4,v:.6,p:'. . x . . . x . . . x . . . x .'},
   {i:'shaker',k:'hit',p:'x x x x x x x x x x x x x x x x'},{i:'wood',k:'hit',v:.6,p:'. . . . . . . x . . . . . . . .'},{i:'kick',k:'hit',v:.5,p:'x . . . . . . . x . . . . . . .'}]},
- farm:{n:'Nông trại · đồng quê',bpm:118,rev:.15,ch:'G C G D',tr:[
+ farm:{n:'Farm · country',bpm:118,rev:.15,ch:'G C G D',tr:[
   {i:'whistle',k:'mel',p:'D5 . . . G5 . . . B5 . A5 . G5 . . . E5 . . . G5 . . . C6 . B5 . A5 . . . B5 . . . D6 . B5 . A5 . G5 . A5 . . . F#5 . . . A5 . . . D5 . . . . . . .'},
   {i:'pluck',k:'arp',o:4,v:.7,p:'0 1 2 0 1 2 0 1 0 1 2 0 1 2 0 1'},{i:'bass',k:'bass',o:2,p:'R . . . 5 . . . R . . . 5 . . .'},
   {i:'snare',k:'hit',v:.4,p:'. . . . x . . . . . . . x . . .'},{i:'shaker',k:'hit',p:'. . x . . . x . . . x . . . x .'}]},
- temple:{n:'Đền cổ · Á Đông',bpm:72,rev:.45,ch:'D Bm G Asus',tr:[
+ temple:{n:'Temple · Asian',bpm:72,rev:.45,ch:'D Bm G Asus',tr:[
   {i:'whistle',k:'mel',v:.8,p:'A5 . . . . . . . B5 . A5 . F#5 . . . E5 . . . . . . . D5 . . . . . . . F#5 . . . A5 . . . B5 . . . D6 . . . B5 . . . A5 . . . . . . . . . . .'},
   {i:'koto',k:'arp',o:4,p:'0 . 1 . 2 . 4 . 3 . 2 . 1 . . .'},{i:'gong',k:'hit',o:2,n:'D2',every:4,p:'x . . . . . . . . . . . . . . .'},
   {i:'wood',k:'hit',v:.5,p:'. . . . . . . . x . . . . . x .'}]},
- forest:{n:'Rừng đêm · rùng rợn',bpm:66,rev:.6,ch:'Dm Bb Gm A',tr:[
+ forest:{n:'Night forest · spooky',bpm:66,rev:.6,ch:'Dm Bb Gm A',tr:[
   {i:'drone',k:'hit',n:'D2',every:2,dur:8,p:'x . . . . . . . . . . . . . . .'},{i:'pad',k:'comp',o:3,v:.8,dur:.95,p:'x . . . . . . . . . . . . . . .'},
   {i:'box',k:'rand',set:'D5 F5 G5 A5 C6 D6 F6',prob:.16,step:2},{i:'wind',k:'hit',every:2,dur:5,p:'. . . . . . . . x . . . . . . .'},
   {i:'owl',k:'hit',every:4,p:'. . . . . . x . . . . . . . . .'},{i:'cricket',k:'rand',set:'A5',prob:.12,step:1}]},
- ghost:{n:'Trường cũ có ma · hộp nhạc ma',bpm:80,rev:.65,ch:'Em Am B7 Em',tr:[
+ ghost:{n:'Haunted school · ghost music box',bpm:80,rev:.65,ch:'Em Am B7 Em',tr:[
   {i:'box',k:'mel',p:'E5 . . G5 . . B5 . . A5 . . G5 . . . C6 . . B5 . . A5 . . E5 . . . . . . D#5 . . F#5 . . A5 . . B5 . . A5 . . F#5 G5 . . F#5 . . E5 . . . . . . . . .'},
   {i:'heart',k:'hit',v:.8,p:'x . . . . . . . x . . . . . . .'},{i:'drone',k:'hit',n:'E2',every:2,dur:8,p:'x . . . . . . . . . . . . . . .'},
   {i:'wind',k:'hit',every:4,dur:6,p:'. . . . x . . . . . . . . . . .'},{i:'creak',k:'hit',every:4,p:'. . . . . . . . . . . . x . . .'}]},
- space:{n:'Vũ trụ · huyền ảo',bpm:88,rev:.55,ch:'Am F C G',tr:[
+ space:{n:'Space · dreamy',bpm:88,rev:.55,ch:'Am F C G',tr:[
   {i:'pad',k:'comp',o:3,dur:.95,p:'x . . . . . . . . . . . . . . .'},{i:'bell',k:'arp',o:4,v:.55,p:'0 1 2 4 2 1 0 1 0 1 2 4 5 4 2 1'},
   {i:'bass',k:'bass',o:1,dur:8,p:'R . . . . . . . . . . . . . . .'},{i:'box',k:'rand',set:'E6 G6 A6 C7 D7',prob:.08,step:2},
   {i:'whoosh',k:'hit',every:4,dur:3,p:'x . . . . . . . . . . . . . . .'}]},
- action:{n:'Phiêu lưu · hành động',bpm:140,rev:.1,ch:'C Ab Bb C',tr:[
+ action:{n:'Adventure · action',bpm:140,rev:.1,ch:'C Ab Bb C',tr:[
   {i:'chip',k:'mel',p:'C5 . C5 . G5 . . . E5 . G5 . C6 . . . C6 . . . G#5 . . . D#5 . G#5 . C6 . . . D6 . . . A#5 . F5 . D5 . F5 . A#5 . D6 . E6 . . . C6 . G5 . E5 . G5 . C6 . . .'},
   {i:'bass',k:'bass',o:2,p:'R . R . R . R . R . R . 5 . 8 .'},{i:'kick',k:'hit',p:'x . . . x . . . x . . . x . . .'},
   {i:'snare',k:'hit',p:'. . . . x . . . . . . . x . x .'},{i:'hat',k:'hit',p:'x . x . x . x . x . x . x . x .'}]},
- detective:{n:'Thám tử · rón rén',bpm:92,rev:.25,ch:'Am Am Dm E',tr:[
+ detective:{n:'Detective · sneaky',bpm:92,rev:.25,ch:'Am Am Dm E',tr:[
   {i:'pizz',k:'mel',p:'A4 . . C5 . . E5 . D#5 . E5 . . . . . A4 . . C5 . . E5 . F5 . E5 . C5 . . . D5 . . F5 . . A5 . G#5 . A5 . . . . . B4 . . D5 . . E5 . F5 . E5 . D5 . B4 .'},
   {i:'bass',k:'bass',o:2,p:'R . . . 3 . . . 5 . . . 3 . . .'},{i:'hat',k:'hit',v:.7,p:'. . x . . . x . . . x . . . x .'},{i:'clap',k:'hit',v:.5,p:'. . . . x . . . . . . . x . . .'}]},
- calm:{n:'Bệnh viện · nhẹ nhàng',bpm:88,rev:.4,ch:'C Am F G',tr:[
+ calm:{n:'Hospital · gentle',bpm:88,rev:.4,ch:'C Am F G',tr:[
   {i:'bell',k:'arp',o:4,v:.7,p:'0 . 1 . 2 . 1 . 0 . 1 . 2 . 4 .'},{i:'pad',k:'comp',o:3,v:.7,dur:.95,p:'x . . . . . . . . . . . . . . .'},
   {i:'bass',k:'bass',o:2,dur:4,p:'R . . . . . . . 5 . . . . . . .'}]}
 };
@@ -149,22 +149,22 @@ async function render(id,sec){const th=T[id];const oac=new OfflineAudioContext(2
 
 /* ---------------- nút trên thanh + nối vào thế giới game ---------------- */
 const EN=!!(window.SW_CFG&&SW_CFG.en); /* game toàn tiếng Anh (Bắt cóc word form) */
-function label(){const b=document.getElementById('bBgm');if(b)b.textContent=on?(vol>0?(EN?'🎵 Music ':'🎵 Nhạc ')+vol+'%':(EN?'🔈 Music 0%':'🔈 Nhạc 0%')):(EN?'🔇 Music off':'🔇 Nhạc tắt');const q=document.getElementById('bgmPop');if(q){q.querySelector('[data-on]').textContent=on?(EN?'🔇 Turn off':'🔇 Tắt nhạc'):(EN?'🎵 Turn on':'🎵 Bật nhạc');q.querySelector('b').textContent=vol+'%';q.querySelector('input').value=vol}}
+function label(){const b=document.getElementById('bBgm');if(b)b.textContent=on?(vol>0?(EN?'🎵 Music ':'🎵 Music ')+vol+'%':(EN?'🔈 Music 0%':'🔈 Music 0%')):(EN?'🔇 Music off':'🔇 Music off');const q=document.getElementById('bgmPop');if(q){q.querySelector('[data-on]').textContent=on?(EN?'🔇 Turn off':'🔇 Music off'):(EN?'🎵 Turn on':'🎵 Music on');q.querySelector('b').textContent=vol+'%';q.querySelector('input').value=vol}}
 function pop(b){let q=document.getElementById('bgmPop');if(q){q.parentNode.removeChild(q);return}
  q=document.createElement('div');q.id='bgmPop';const r=b.getBoundingClientRect();
  q.style.cssText=`position:fixed;z-index:9999;top:${r.bottom+8}px;left:${Math.max(8,Math.min(innerWidth-298,r.left+r.width/2-145))}px;width:290px;box-sizing:border-box;background:#fffbe9;border:4px solid #3a1f12;border-radius:18px;box-shadow:5px 6px 0 #3a1f12;padding:12px 14px;font:700 15px 'Be Vietnam Pro',system-ui,sans-serif;color:#3a1f12`;
- q.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span>${EN?'🎵 Game music':'🎵 Nhạc nền game'}</span><button data-x style="border:0;background:none;font-size:20px;cursor:pointer">✕</button></div>`+
+ q.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span>${EN?'🎵 Game music':'🎵 Game music'}</span><button data-x style="border:0;background:none;font-size:20px;cursor:pointer">✕</button></div>`+
   `<div style="display:flex;align-items:center;gap:8px"><span>🔈</span><input type="range" min="0" max="100" step="5" style="flex:1;accent-color:#e8590c;height:28px"><span>🔊</span><b style="min-width:44px;text-align:right"></b></div>`+
   `<div style="display:flex;gap:6px;margin-top:8px">${[25,50,75,100].map(v=>`<button data-v="${v}" style="flex:1;border:3px solid #3a1f12;border-radius:10px;background:#ffecc5;font:800 13px inherit;padding:5px 0;cursor:pointer">${v}%</button>`).join('')}</div>`+
   `<button data-on style="width:100%;margin-top:8px;border:3px solid #3a1f12;border-radius:12px;background:#ffd23f;font:800 14px inherit;padding:7px;cursor:pointer"></button>`+
-  `<div style="font-weight:500;font-size:12px;margin-top:6px;opacity:.75">${EN?'The music gets quieter when someone speaks.':'Nhân vật nói thì nhạc tự nhỏ lại.'}</div>`;
+  `<div style="font-weight:500;font-size:12px;margin-top:6px;opacity:.75">${EN?'The music gets quieter when someone speaks.':'The music gets quieter when characters talk.'}</div>`;
  document.body.appendChild(q);const inp=q.querySelector('input');inp.oninput=()=>setVolume(+inp.value);
  q.onclick=e=>{const t=e.target;if(t.closest('[data-x]'))q.parentNode.removeChild(q);else if(t.dataset.v)setVolume(+t.dataset.v);else if(t.closest('[data-on]'))setOn(!on)};
  const away=e=>{if(!document.getElementById('bgmPop')){document.removeEventListener('pointerdown',away,true);return}if(!q.contains(e.target)&&e.target!==b){q.parentNode&&q.parentNode.removeChild(q);document.removeEventListener('pointerdown',away,true)}};
  setTimeout(()=>document.addEventListener('pointerdown',away,true),0);label()}
 function themeFor(id,lv){const g=GAME[id];return Array.isArray(g)?g[lv]||g[0]:g||'town'}
 function hook(){const SW=window.SW;if(!SW||SW.__bgm)return;SW.__bgm=1;
- const top=document.getElementById('bVoice');if(top&&!document.getElementById('bBgm')){const b=document.createElement('button');b.className='pb';b.id='bBgm';b.title='Nhạc nền của game: chỉnh to nhỏ';top.after(b);label();
+ const top=document.getElementById('bVoice');if(top&&!document.getElementById('bBgm')){const b=document.createElement('button');b.className='pb';b.id='bBgm';b.title='Game music volume';top.after(b);label();
   b.onclick=()=>pop(b)}
  const P=SW.play;if(P)SW.play=function(id,lv){const r=P.apply(this,arguments);play(themeFor(id,lv||0));return r};
  const Y=SW.say;if(Y)SW.say=function(){setDuck(true);const p=Y.apply(this,arguments);Promise.resolve(p).then(()=>setDuck(false),()=>setDuck(false));return p};

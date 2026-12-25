@@ -58,30 +58,30 @@ const CFG=[{R:4,k:2,cols:['red','blue','green','yellow','pink'],show:'pic+text'}
 function start(el,lv){const C=CFG[lv];S={lv,C,r:0,ok:0,miss:0,W:{},sel:null};
   // ưu tiên đồ của unit đã chọn
   const mine=SW.words().map(x=>x.w).filter(w=>IT[w]);S.items=mine.length>=4?mine:Object.keys(IT);
-  el.innerHTML=`<div class="fa-cust"><div class="who"><img id="faC" src=""><div class="bub" id="faS">Hello!</div></div><div class="fa-ord"><b>🧾 Khách đặt:</b> <button class="pb sm" id="faH">🔊</button><div id="faO"></div></div><div class="row"><button class="pb" id="faClr">🧽 Cởi hết</button><button class="pb go" id="faOk">✔ Xong rồi!</button></div></div>
+  el.innerHTML=`<div class="fa-cust"><div class="who"><img id="faC" src=""><div class="bub" id="faS">Hello!</div></div><div class="fa-ord"><b>🧾 The customer wants:</b> <button class="pb sm" id="faH">🔊</button><div id="faO"></div></div><div class="row"><button class="pb" id="faClr">🧽 Take it all off</button><button class="pb go" id="faOk">✔ Done!</button></div></div>
    <div class="fa-stage" id="faM"></div>
-   <div class="fa-ward"><b>1️⃣ Chọn món đồ</b><div class="fa-items">${Object.entries(IT).map(([w,o])=>`<button class="fa-it" data-it="${w}">${SW.pic(o.img)}<b>${w}</b></button>`).join('')}</div>
-    <b>2️⃣ Chọn màu</b><div class="fa-cols">${Object.entries(COL).map(([c,h])=>`<button class="fa-c" data-c="${c}" style="background:${h}"><span>${c}</span></button>`).join('')}</div></div>`;
+   <div class="fa-ward"><b>1️⃣ Choose clothes</b><div class="fa-items">${Object.entries(IT).map(([w,o])=>`<button class="fa-it" data-it="${w}">${SW.pic(o.img)}<b>${w}</b></button>`).join('')}</div>
+    <b>2️⃣ Choose a colour</b><div class="fa-cols">${Object.entries(COL).map(([c,h])=>`<button class="fa-c" data-c="${c}" style="background:${h}"><span>${c}</span></button>`).join('')}</div></div>`;
   el.onclick=click;$('#faH').onclick=()=>SW.sayAll(S.ord.map(o=>req(o.c,o.w)),S.v,250);round()}
-function hud(){$('#hud').innerHTML=`<span class="chip">👗 Khách ${S.r+1}/${S.C.R}</span><span class="chip">✔ ${S.ok} · ✘ ${S.miss}</span>${S.C.t?'<span class="chip" id="faT"></span>':''}`}
+function hud(){$('#hud').innerHTML=`<span class="chip">👗 Customer ${S.r+1}/${S.C.R}</span><span class="chip">✔ ${S.ok} · ✘ ${S.miss}</span>${S.C.t?'<span class="chip" id="faT"></span>':''}`}
 function round(){const C=S.C;hud();S.W={};S.sel=null;const zs=new Set();const its=shuffle(S.items).filter(w=>{const z=IT[w].z;if(zs.has(z))return false;zs.add(z);return true}).slice(0,C.k);
   S.ord=its.map(w=>({w,c:pick(C.cols)}));const who=pick(['peach','flower','bunny','cat','strawberry','lemon']);S.v=SW.voiceFor('x',null)==='h'?'b':'h';
   $('#faC').src=PX.cast(who,'happy');vOrd();vM();$('#faS').textContent='Hello! Can you help me?';SW.sayAll(S.ord.map(o=>req(o.c,o.w)),'b',250);
-  if(C.t){S.tm&&S.tm.stop();S.tm=SW.timer(C.t,l=>{const t=$('#faT');if(t)t.textContent='⏱ '+Math.ceil(l)},()=>{if(!S)return;S.miss++;SW.sfx('no');SW.toast('Khách đợi lâu quá nên đi mất rồi 😢');next()})}}
+  if(C.t){S.tm&&S.tm.stop();S.tm=SW.timer(C.t,l=>{const t=$('#faT');if(t)t.textContent='⏱ '+Math.ceil(l)},()=>{if(!S)return;S.miss++;SW.sfx('no');SW.toast('The customer waited too long and left 😢');next()})}}
 const has=o=>{const x=S.W[IT[o.w].z];return x&&x.w===o.w&&x.c===o.c};
 function vOrd(){$('#faO').innerHTML=S.ord.map(o=>`<div class="ln ${has(o)?'ok':''}">${S.C.show==='audio'?'🎧 …':(S.C.show==='pic+text'?`<span class="sw" style="background:${COL[o.c]}"></span>${SW.pic(IT[o.w].img)}`:'')+esc(req(o.c,o.w))}</div>`).join('')}
 function vM(){$('#faM').innerHTML=model(S.W)}
 function click(e){if(!S)return;const it=e.target.closest('[data-it]'),c=e.target.closest('[data-c]');
   if(it){S.sel=it.dataset.it;$$('.fa-it').forEach(x=>x.classList.toggle('sel',x===it));SW.say(S.sel);return}
-  if(c){if(!S.sel){SW.toast('Chọn món đồ trước rồi mới chọn màu nhé 👕');return}const z=IT[S.sel].z;if(S.sel==='dress')delete S.W.bot;if(z==='bot'&&S.W.top&&S.W.top.w==='dress')delete S.W.top;S.W[z]={w:S.sel,c:c.dataset.c};SW.sfx('pop');SW.say(c.dataset.c);vM();vOrd();return}
+  if(c){if(!S.sel){SW.toast('Choose the clothes first, then the colour 👕');return}const z=IT[S.sel].z;if(S.sel==='dress')delete S.W.bot;if(z==='bot'&&S.W.top&&S.W.top.w==='dress')delete S.W.top;S.W[z]={w:S.sel,c:c.dataset.c};SW.sfx('pop');SW.say(c.dataset.c);vM();vOrd();return}
   if(e.target.id==='faClr'){S.W={};vM();vOrd();return}
   if(e.target.id==='faOk'){const ok=S.ord.every(has)&&Object.keys(S.W).length===S.ord.length;
     if(ok){S.ok++;SW.good();SW.sfx('ok');SW.confetti(30);S.tm&&S.tm.stop();$('#faS').textContent=SW_LINES.s_great;SW.say(SW_LINES.s_great,'b');setTimeout(next,1600)}
-    else{S.miss++;SW.bad();SW.sfx('no');hud();const o=S.ord.find(x=>!has(x));$('#faS').textContent=o?'Hmm… that\'s not right.':'Too many clothes!';SW.toast(o?`Khách muốn: <b>${esc(req(o.c,o.w))}</b>`:'Em mặc thừa đồ khách không đặt rồi!',2600)}}}
-function next(){if(!S)return;S.r++;if(S.r>=S.C.R){const st=S.miss<=1?3:S.miss<=3?2:1;SW.finish(st,'Tiệm thời trang của em đông khách quá! 👗✨',`<p>Số lần sai: ${S.miss}</p>`);stop();return}round()}
-SW.GAMES.fashion={title:'Tiệm thời trang',en:'FASHION SHOP',host:'flower',
- story:'Em là nhà thiết kế thời trang! Khách nói <i>“I want a red T-shirt.”</i> – em chọn <b>đúng món đồ</b> rồi chọn <b>đúng màu</b> để mặc cho người mẫu. Ôn quần áo + màu sắc.',
- levels:[{t:'Tiệm nhỏ',d:'2 món · có hình + chữ · 5 màu'},{t:'Tiệm đông khách',d:'3 món · chỉ có chữ · 10 màu'},{t:'Nghe khách đặt',d:'3 món · chỉ nghe · mỗi khách 60 giây'}],
+    else{S.miss++;SW.bad();SW.sfx('no');hud();const o=S.ord.find(x=>!has(x));$('#faS').textContent=o?'Hmm… that\'s not right.':'Too many clothes!';SW.toast(o?`The customer wants: <b>${esc(req(o.c,o.w))}</b>`:'That’s something the customer didn’t ask for!',2600)}}}
+function next(){if(!S)return;S.r++;if(S.r>=S.C.R){const st=S.miss<=1?3:S.miss<=3?2:1;SW.finish(st,'Your fashion shop is so busy! 👗✨',`<p>Mistakes: ${S.miss}</p>`);stop();return}round()}
+SW.GAMES.fashion={title:'Fashion Shop',en:'FASHION SHOP',host:'flower',
+ story:'You are a fashion designer! The customer says <i>“I want a red T-shirt.”</i> – choose <b>the right clothes</b> and <b>the right colour</b> for the model. Practise clothes + colours.',
+ levels:[{t:'Little shop',d:'2 things · pictures + words · 5 colours'},{t:'Busy shop',d:'3 things · words only · 10 colours'},{t:'Listen to the order',d:'3 things · listen only · 60 seconds a customer'}],
  start(el,lv){stop();SW.css('fa-css',css);start(el,lv)},stop};
 SW.FASHION={COL,IT,req};
 })();

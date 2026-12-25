@@ -115,10 +115,10 @@ const mannequin=(x,y,top,bot,hat)=>R(x-4,y-200,8,200,'#9aa3ad',2,3)+E(x,y,30,8,'
 /* ---- map-art.js ---- */
 const IC={restaurant:'ErS1ZU2zAxdemEtmuzp4DU/img/1f354',market:'gxFtytZWy1SkVYPyMNF47S/img/1f6d2',adventure:'PW2XeyM2eDRzWN1AdM7ZMB/img/1f5fa',talk:'JXorr4H2KgUrYR7sbaPEHR/img/1f5bc',frog:'ErS1ZU2zAxdemEtmuzp4DU/img/1f438',princess:'PW2XeyM2eDRzWN1AdM7ZMB/img/1f478',run:'ErS1ZU2zAxdemEtmuzp4DU/img/1f3c3',detective:'starters-world/img/1f575',farm:'aqGT8xj8Ex6bg5ifDD996m/img/1f404',doctor:'starters-world/img/1fa7a',fish:'ErS1ZU2zAxdemEtmuzp4DU/img/1f3a3',bus:'JXorr4H2KgUrYR7sbaPEHR/img/1f68c',fashion:'ErS1ZU2zAxdemEtmuzp4DU/img/1f457',race:'JXorr4H2KgUrYR7sbaPEHR/img/1f3b2',cup:'ErS1ZU2zAxdemEtmuzp4DU/img/1f3c6'};
 const ic=(id,x,y,s)=>IMG('../'+IC[id]+'.svg',x-s/2,y-s/2,s);
-const GM=[['restaurant','Nhà hàng','RESTAURANT','#e8453c','shop'],['market','Siêu thị','SUPERMARKET','#3567c9','shop'],['adventure','Cắm trại','ADVENTURE CAMP','#3fb68b','tent'],['talk','Nói theo tranh','PICTURE TALK','#b48cf2','museum'],
- ['frog','Ếch nhảy lá sen','FROG JUMP','#3fb68b','pond'],['princess','Giải cứu công chúa','RESCUE','#ff8fb3','castle'],['run','Chạy vượt ải','RUN & JUMP','#ff8a2b','arch'],['detective','Thám tử','DETECTIVE','#8a5a32','house'],
- ['farm','Nông trại','HAPPY FARM','#e8453c','barn'],['doctor','Bác sĩ nhí','DOCTOR','#5bc0eb','clinic'],['fish','Câu cá','FISHING','#3567c9','dock'],['bus','Hướng dẫn viên','CITY TOUR','#ffd23f','busstop'],
- ['fashion','Tiệm thời trang','FASHION','#ff5d8f','shop'],['race','Đua xúc xắc','DICE RACE','#ff8a2b','tower']];
+const GM=[['restaurant','Restaurant','RESTAURANT','#e8453c','shop'],['market','Supermarket','SUPERMARKET','#3567c9','shop'],['adventure','Camp','ADVENTURE CAMP','#3fb68b','tent'],['talk','Picture Talk','PICTURE TALK','#b48cf2','museum'],
+ ['frog','Frog Pond','FROG JUMP','#3fb68b','pond'],['princess','Princess Castle','RESCUE','#ff8fb3','castle'],['run','Run & Jump','RUN & JUMP','#ff8a2b','arch'],['detective','Detective','DETECTIVE','#8a5a32','house'],
+ ['farm','Farm','HAPPY FARM','#e8453c','barn'],['doctor','Little Doctor','DOCTOR','#5bc0eb','clinic'],['fish','Fishing Pier','FISHING','#3567c9','dock'],['bus','City Tour','CITY TOUR','#ffd23f','busstop'],
+ ['fashion','Fashion Shop','FASHION','#ff5d8f','shop'],['race','Dice Race','DICE RACE','#ff8a2b','tower']];
 /* tòa nhà: gốc (x,y) = giữa chân tường; s = tỉ lệ */
 function bld(kind,c,x,y,s,id){let g='';const w=150,h=110;
  const aw=(yy,ww)=>[...Array(6)].map((_,i)=>P(`M${-ww/2+i*ww/6} ${yy} h${ww/6} v18 a${ww/12} ${ww/12} 0 0 1 -${ww/6} 0z`,i%2?'#fff':c,3)).join('');

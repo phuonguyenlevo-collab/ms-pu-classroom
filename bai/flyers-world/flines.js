@@ -22,15 +22,15 @@ const HURT={
  foot:"I've walked a long way today, and now my foot hurts."};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 window.SW_CFG={lid:'sw-flyers',kp:'fw-',base:'../starters-world/',au2:'../starters-world/',units:[1,3],
- sub:'Thế giới Flyers của Ms.Uyên',
- presets:[['1-4','Chủ đề 1–4'],['5-8','Chủ đề 5–8'],['9-12','Chủ đề 9–12']],
+ sub:'Ms. Uyen’s Flyers World',
+ presets:[['1-4','Topics 1–4'],['5-8','Topics 5–8'],['9-12','Topics 9–12']],
  sick:{hair:"I've had a terrible headache since this morning.",ear:"I've had an earache for two days.",
   mouth:"I ate too many sweets, and now I've got a toothache.",nose:"I've got a bad cold. I've been ill since Monday."},
  hurt:p=>HURT[p]||`I hurt my ${p} yesterday.`,
- docStory:'Em là bác sĩ ở bệnh viện! Bệnh nhân kể <i>“I\'ve had a terrible headache since this morning.”</i> hoặc <i>“I hurt my leg when I was skiing last weekend.”</i> – em nghe hiểu cả câu rồi bấm đúng <b>chỗ đau</b> (headache → đầu, earache → tai, toothache → miệng, a cold → mũi). Level 3 chỗ đau đỏ lên, em <b>nói</b> tên bộ phận đó.',
+ docStory:'You are a hospital doctor! The patient says <i>“I\'ve had a terrible headache since this morning.”</i> or <i>“I hurt my leg when I was skiing last weekend.”</i> – understand the whole sentence and tap the right <b>where it hurts</b> (headache → head, earache → ear, toothache → mouth, a cold → nose). In level 3 the sore part turns red and you <b>say</b> the name of the body part.',
  places:[['airport','1f6eb'],['museum','1f3db'],['post office','1f3e4'],['police station','1f693'],['hotel','1f3e8'],['theatre','1f3ad'],['university','1f393'],['factory','1f3ed'],['fire station','1f692']],
  busLine:p=>BUS[p]||`Could you take me to the ${p}, please?`,
- busStory:'Em lái xe buýt quanh thành phố! Lái tới đón khách 🙋, nghe khách kể <i>“Could you take me to the post office? I need to send this letter.”</i> rồi chở khách tới <b>đúng nơi</b> (airport, museum, post office, police station, hotel, theatre…). Đỗ ở góc đường ngay cạnh nơi đó là được.',
+ busStory:'You drive a bus around the city! Pick up passengers 🙋, listen to them say <i>“Could you take me to the post office? I need to send this letter.”</i> and take them to <b>the right place</b> (airport, museum, post office, police station, hotel, theatre…). Park at the corner right next to it.',
  /* thám tử: quá khứ đơn + hiện tại hoàn thành */
  clue:(w,p,f,be,k)=>{k=k||((window.SW_ITEMS||{})[w]||{}).k;return k==='pet'?`My ${w} has run away! I think it's hiding ${p} the ${f}.`:`I've lost my ${w}! I think I left ${be==='are'?'them':'it'} ${p} the ${f}.`},
  /* nông trại: hiện tại hoàn thành (yet, has run away) */

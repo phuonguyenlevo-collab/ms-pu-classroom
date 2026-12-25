@@ -312,6 +312,8 @@ function dock(){
   if(!window.PU_GAMEMUSIC)b.push(`<button data-a="music" class="pu-mu" title="Nhạc nền: bật/tắt, YouTube, âm lượng">${muLabel()}</button>`);
   if(lessonFiles().length)b.push(`<button data-a="files" class="pu-fl">📥 Tài liệu (${lessonFiles().length})</button>`);
   b.push('<button data-a="submit">Nộp bài</button>');if(window.PU_ENDLESSON)b.push('<button data-a="end" class="pu-end" title="Kết thúc bài: xoá tiến độ đã nhớ của lớp này">🏁 Kết thúc bài</button>');b.push(`<button data-a="home">Trang chủ</button>`);
+  /* 25/12: trang game (PU_GAMEMUSIC) để chữ tiếng Anh */
+  if(window.PU_GAMEMUSIC){const EN={'Đồng hồ':'Timer','Bảng ghi chú':'Notes','Nộp bài':'Submit','Trang chủ':'Home','Thi đua · Random':'Points · Random','🏁 Kết thúc bài':'🏁 End game'};for(let i=0;i<b.length;i++)b[i]=b[i].replace(/>([^<>]+)<\/button>$/,(m,t)=>'>'+(EN[t]||t)+'</button>')}
   const d=el(`<div class="pu-dock">${b.join('')}</div>`).firstElementChild;
   d.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;SFX.tap();const k=a.dataset.a;
     if(k==='min'){d.classList.toggle('min');closePanel()}

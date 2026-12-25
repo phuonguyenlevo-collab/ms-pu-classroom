@@ -33,11 +33,11 @@ let S=null;
 function stop(){if(!S)return;S.dead=true;S.tm&&S.tm.stop();(S.to||[]).forEach(clearTimeout);cancelAnimationFrame(S.raf);S.ro&&S.ro.disconnect();if(S.R3){S.R3.dispose()}S=null}
 const later=(f,ms)=>{const t=setTimeout(()=>{if(S)f()},ms);S.to.push(t)};
 function start(el,lv){const C=CFG[lv];S={lv,C,r:0,ok:0,miss:0,to:[],anims:[],busy:false,tasks:[]};
-  el.innerHTML=`<div class="fm-left"><div class="fm-task"><div class="who"><img class="pxi" src="${PX.cast('bear','happy',{cap:'#3a86ff'})}"><b>👨‍🌾 Bác nông dân nhờ:</b></div><button class="pb sm" id="fmH">🔊 Nghe lại</button><div id="fmT"></div></div>
-    <div class="fm-help">${C.mode==='feed'?'🥕 Nghe bác nhờ rồi <b>bấm đúng con vật</b> (đúng màu!) để cho nó ăn.':C.mode==='herd'?'🐕 Bấm <b>con vật</b> → chú chó chạy tới → bấm <b>nơi cần lùa vào</b> (barn · pond · field).':'🎧 Chỉ nghe! Lùa <b>đúng số con, đúng màu</b> vào <b>chuồng màu</b> bác nói. Nhanh lên trước khi hết giờ!'}</div></div>
-   <div class="fm-3d" id="fm3"><div class="fm-load">🚜 Đang mở nông trại…</div></div>`;
+  el.innerHTML=`<div class="fm-left"><div class="fm-task"><div class="who"><img class="pxi" src="${PX.cast('bear','happy',{cap:'#3a86ff'})}"><b>👨‍🌾 The farmer says:</b></div><button class="pb sm" id="fmH">🔊 Listen again</button><div id="fmT"></div></div>
+    <div class="fm-help">${C.mode==='feed'?'🥕 Listen to the farmer and <b>tap the right animal</b> (right colour!) to feed it.':C.mode==='herd'?'🐕 Tap the <b>animal</b> → the dog runs to it → tap <b>where it should go</b> (barn · pond · field).':'🎧 Listen only! Put <b>the right number and colour</b> into <b>the coloured pen</b> the farmer says. Hurry before time runs out!'}</div></div>
+   <div class="fm-3d" id="fm3"><div class="fm-load">🚜 Opening the farm…</div></div>`;
   $('#fmH').onclick=()=>say();
-  SW.three().then(T=>{if(!S||S.dead)return;try{scene(T)}catch(e){console.warn(e);$('#fm3').innerHTML='<div class="fm-load">Máy này chưa chạy được 3D 😢</div>'}}).catch(()=>{$('#fm3').innerHTML='<div class="fm-load">Máy này chưa chạy được 3D 😢</div>'})}
+  SW.three().then(T=>{if(!S||S.dead)return;try{scene(T)}catch(e){console.warn(e);$('#fm3').innerHTML='<div class="fm-load">This device can’t show 3D 😢</div>'}}).catch(()=>{$('#fm3').innerHTML='<div class="fm-load">This device can’t show 3D 😢</div>'})}
 function hud(){$('#hud').innerHTML=`<span class="chip">🐄 ${S.r+1}/${S.C.R}</span><span class="chip">✔ ${S.ok} · ✘ ${S.miss}</span>${S.C.t?'<span class="chip" id="fmTm"></span>':''}`}
 const say=()=>SW.sayAll(S.tasks.map(t=>t.s),'h',300);
 /* ================= cảnh 3D ================= */
@@ -177,32 +177,32 @@ function round(){const C=S.C;hud();S.sel=null;S.busy=false;
   else if(C.mode==='herd'){const cand=combos().filter(([k,c])=>have(k,c));const [k,c]=pick(cand);const p=pick(PLACES.filter(p=>okPlace(k,p)));tasks=[{k,c,n:1,p,s:putS(1,c,k,p)}]}
   else{const [k,c]=pick(combos().filter(([k])=>k!=='duck'));const n=1+(Math.random()*3|0);const need=n-have(k,c);if(need>0)spawn(Array(need).fill([k,c]));const p=pick(PENS);tasks=[{k,c,n,p,s:putS(n,c,k,p)}]}
   tasks.forEach(t=>t.got=0);S.tasks=tasks;vTask();say();
-  if(C.t){S.tm&&S.tm.stop();S.tm=SW.timer(C.t,l=>{const e=$('#fmTm');if(e)e.textContent='⏱ '+Math.ceil(l)},()=>{if(!S)return;S.miss++;SW.sfx('no');SW.toast('Hết giờ rồi! ⏰');next()})}}
-function vTask(){const C=S.C;$('#fmT').innerHTML=S.tasks.map(t=>{const done=t.got>=t.n;return `<div class="ln ${done?'ok':''}">${C.show==='audio'&&!done?'🎧 Nghe bác nói…':(C.show==='pic+text'?`<i class="sw" style="background:${HEX[t.c]}"></i>`:'')+esc(t.s)}${t.n>1&&!done?`<span class="cnt">${t.got}/${t.n}</span>`:''}</div>`}).join('')}
+  if(C.t){S.tm&&S.tm.stop();S.tm=SW.timer(C.t,l=>{const e=$('#fmTm');if(e)e.textContent='⏱ '+Math.ceil(l)},()=>{if(!S)return;S.miss++;SW.sfx('no');SW.toast('Time’s up! ⏰');next()})}}
+function vTask(){const C=S.C;$('#fmT').innerHTML=S.tasks.map(t=>{const done=t.got>=t.n;return `<div class="ln ${done?'ok':''}">${C.show==='audio'&&!done?'🎧 Listen to the farmer…':(C.show==='pic+text'?`<i class="sw" style="background:${HEX[t.c]}"></i>`:'')+esc(t.s)}${t.n>1&&!done?`<span class="cnt">${t.got}/${t.n}</span>`:''}</div>`}).join('')}
 /* ---------- bấm con vật / nơi ---------- */
 function tapAnimal(a){const u=a.userData;if(S.done)return;
   if(S.C.mode==='feed'){const t=S.tasks[0];if(u.kind===t.k&&u.color===t.c){u.path=null;u.eat=1.6;u.wait=1.6;heart(a.position.x,a.position.z);heart(a.position.x+.4,a.position.z,'🥕');SW.sfx(u.kind==='cow'?'moo':'ok');t.got=1;vTask();win()}
-    else{u.shake=.6;u.path=null;u.wait=.8;miss(`Đây là <b>${esc(nm(u.color,u.kind))}</b>, chưa đúng con bác nhờ!`);SW.say(nm(u.color,u.kind))}return}
-  if(u.zone){SW.toast('Con này đã vào chuồng rồi 🙂');return}
-  if(S.busy){SW.toast('Chú chó đang lùa, đợi chút nhé 🐕');return}
+    else{u.shake=.6;u.path=null;u.wait=.8;miss(`This is <b>${esc(nm(u.color,u.kind))}</b>, not the one the farmer wants!`);SW.say(nm(u.color,u.kind))}return}
+  if(u.zone){SW.toast('This one is already in 🙂');return}
+  if(S.busy){SW.toast('The dog is busy, wait a moment 🐕');return}
   S.sel=a;SW.sfx('pick');SW.say(nm(u.color,u.kind));u.path=null;u.wait=30;u.hold=true;
   const d=S.dog;d.userData.fast=4.2;d.userData.path=[[a.position.x-.9,a.position.z+.6]];d.userData.done=()=>{d.userData.wait=99}}
-function tapZone(z){if(S.C.mode==='feed'||S.done)return;const a=S.sel;if(!a){SW.toast('Bấm chọn một con vật trước nhé 🐑');return}if(S.busy)return;
+function tapZone(z){if(S.C.mode==='feed'||S.done)return;const a=S.sel;if(!a){SW.toast('Tap an animal first 🐑');return}if(S.busy)return;
   const u=a.userData;const t=S.tasks.find(t=>t.p===z&&t.k===u.kind&&t.c===u.color&&t.got<t.n);
   if(!t){u.shake=.6;u.wait=.8;u.hold=false;S.sel=null;const d=S.dog;d.userData.path=[d.userData.home];
-    miss(!okPlace(u.kind,z)?`${esc(pl(u.kind))} ${u.kind==='duck'?'thích ở pond':'không ở pond'} đâu!`:`Đây là <b>${esc(nm(u.color,u.kind))}</b> – bác đâu có nhờ lùa con này vào <b>${esc(z)}</b>!`);return}
+    miss(!okPlace(u.kind,z)?`${esc(pl(u.kind))} ${u.kind==='duck'?'like the pond':'don’t live in the pond'}!`:`This is <b>${esc(nm(u.color,u.kind))}</b> – the farmer didn’t ask for this one in <b>${esc(z)}</b>!`);return}
   // lùa: chó đi sau, con vật chạy tới cổng rồi vào trong
   S.busy=true;S.sel=null;SW.sfx('boing');const Zn=S.Z[z];const tgt=[rnd(Zn.x0,Zn.x1),rnd(Zn.z0,Zn.z1)];
   u.hold=true;u.fast=2.6;u.path=[Zn.gate,tgt];const d=S.dog;d.userData.fast=2.6;d.userData.path=[[(a.position.x+Zn.gate[0])/2,(a.position.z+Zn.gate[1])/2+1],[Zn.gate[0],Zn.gate[1]+1.2]];
   u.done=()=>{if(!S)return;u.zone=z;u.hold=false;u.fast=0;u.hop=.6;heart(a.position.x,a.position.z);SW.sfx(u.kind==='cow'?'moo':'pop');t.got++;vTask();S.busy=false;d.userData.path=[d.userData.home];if(S.tasks.every(x=>x.got>=x.n))win();else SW.sfx('ok')}}
 function miss(msg){S.miss++;SW.bad();SW.sfx('no');hud();SW.toast(msg,2400)}
 function win(){S.ok++;SW.good();S.tm&&S.tm.stop();S.done=true;setTimeout(()=>SW.sfx('ok'),250);SW.confetti(18);later(()=>{SW.say(SW_LINES.a_well)},400);later(next,1700)}
-function next(){S.done=false;S.r++;if(S.r>=S.C.R){const st=S.miss<=1?3:S.miss<=3?2:1;SW.finish(st,'Nông trại vui quá! Cảm ơn em 🐄🌾',`<p>✔ ${S.ok} · ✘ ${S.miss}</p>`);stop();return}round()}
+function next(){S.done=false;S.r++;if(S.r>=S.C.R){const st=S.miss<=1?3:S.miss<=3?2:1;SW.finish(st,'What a happy farm! Thank you 🐄🌾',`<p>✔ ${S.ok} · ✘ ${S.miss}</p>`);stop();return}round()}
 if(/prtest/.test(location.search))window.__fm=()=>S;
 SW.FARM_IMG={cow:'1f404',sheep:'1f411',goat:'1f410',horse:'1f40e',chicken:'1f414',duck:'1f986',pig:'1f416'};
-SW.GAMES.farm={title:'Nông trại vui vẻ',en:'HAPPY FARM',host:'bear',
- story:'Nông trại 3D của bác nông dân! Các con vật đang đi lại khắp nơi. Nghe bác nhờ: <i>“Feed the brown cow.”</i> thì bấm đúng con bò nâu để cho ăn. Có chú <b>chó chăn cừu</b> giúp em lùa con vật vào <b>barn, pond, field</b> hay vào <b>chuồng màu</b>. Luyện tên con vật, màu sắc và số đếm.',
- levels:[{t:'Cho ăn',d:'Nghe + đọc · bấm đúng con vật, đúng màu để cho ăn'},{t:'Chó chăn cừu',d:'Chỉ có chữ · lùa con vật vào barn / pond / field'},{t:'Chuồng màu',d:'Chỉ nghe · đúng số con, đúng màu, đúng chuồng · 50 giây'}],
+SW.GAMES.farm={title:'Happy Farm',en:'HAPPY FARM',host:'bear',
+ story:'The farmer’s 3D farm! Animals are walking everywhere. Listen to the farmer: <i>“Feed the brown cow.”</i> then tap the brown cow to feed it. A <b>sheepdog</b> helps you put animals in the <b>barn, pond, field</b> or the <b>the coloured pen</b>. Practise animals, colours and numbers.',
+ levels:[{t:'Feeding time',d:'Listen + read · tap the right animal and colour to feed it'},{t:'Sheepdog',d:'Words only · put animals in the barn / pond / field'},{t:'Coloured pens',d:'Listen only · right number, colour and pen · 50 seconds'}],
  start(el,lv){stop();SW.css('fm2-css',css);start(el,lv)},stop};
 SW.FARM={KINDS,feedS,putS,PLACES,PENS,okPlace,nm,pl};
 })();

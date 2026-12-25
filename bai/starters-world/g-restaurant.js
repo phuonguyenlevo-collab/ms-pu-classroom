@@ -74,7 +74,7 @@ const css=`
 let S=null;
 function stop(){if(!S)return;S.dead=true;S.r3d&&S.r3d.dispose();(S.tm||[]).forEach(t=>clearTimeout(t));clearInterval(S.iv);S=null}
 const later=(f,ms)=>{if(!S)return;const s=S;const t=setTimeout(()=>{if(S===s&&!s.dead)f()},ms);s.tm.push(t)};
-function foodItems(n){const r=SW.items(['fruit','veg','food','drink'],n);if(r.borrowed)SW.toast(`Unit đã chọn ít đồ ăn, nhà hàng mượn thêm ${r.borrowed} món từ unit khác 🍽️`,2600);return r.list}
+function foodItems(n){const r=SW.items(['fruit','veg','food','drink'],n);if(r.borrowed)SW.toast(`Your units don’t have much food, so the restaurant borrowed ${r.borrowed} dishes from other units 🍽️`,2600);return r.list}
 const qn=(it,qi)=>it.q.length===1?1:qi+1;
 const lineTxt=o=>o.it.q[o.qi];
 
@@ -147,9 +147,9 @@ function startWaiter(el,lv){const C=CFG[lv];let items=foodItems(8);
   if(C.mode==='cont'&&items.length<5){const more=Object.entries(SW_ITEMS).map(([w,m])=>Object.assign({w},m)).filter(x=>RS.opts(x.w)&&!items.some(y=>y.w===x.w));items=items.concat(shuffle(more).slice(0,6-items.length))}
   const menu=shuffle(items).slice(0,Math.min(12,Math.max(8,items.length)));setPrices(menu);
   S={lv,C,menu,N:C.N,spawned:0,done:0,ok:0,bad:0,coins:0,tables:Array(C.T).fill(null),pass:[],hold:null,taking:null,note:[],selC:null,tm:[],castBag:[],tk:0,busy:false,tks:[],req:null,mix:{b:null,a:[0,0,0,0]},bill:null};
-  const kit=C.mode==='bar'?`<h4>🍹 BAR</h4><div class="mixg" id="mixg"></div><div class="pass" id="pass"><small>Đồ uống pha xong · bấm để bưng</small></div>`
-   :`<h4>🍳 KITCHEN</h4><img class="pxi chef" src="${PX.cast('chef','happy')}"><div class="chefq" id="chefq"></div>${C.chef?`<div class="shelf" id="shelf">${RS.TOOLS.map((t,j)=>`<button class="tl ${t.sz==='small'?'sm':''}" data-tool="${j}">${im(TOOLART[t.id])}${esc(t.t)}</button>`).join('')}</div>`:''}<div class="stove" id="stove"></div><div class="pass" id="pass"><small>Món đã xong · bấm để bưng</small></div>`;
-  el.innerHTML=`<div class="rs-top"><img class="px stk" src="${PX.src('1f37d')}" style="width:1.8em"><b>${['Phục vụ tận bàn','Đồ chứa: a bowl of…','Phụ bếp','Quầy pha chế','Thu ngân'][lv]}</b><span class="q" id="queue"></span><span class="note">${C.cash?'Khách ăn xong gọi 💵 thì bấm vào bàn để tính tiền':'Bàn nào có khách 🙋 giơ tay thì bấm vào để nhận order'}</span><b class="nm">${SW.shopName('KITCHEN')}</b></div>
+  const kit=C.mode==='bar'?`<h4>🍹 BAR</h4><div class="mixg" id="mixg"></div><div class="pass" id="pass"><small>Drink ready · tap to carry</small></div>`
+   :`<h4>🍳 KITCHEN</h4><img class="pxi chef" src="${PX.cast('chef','happy')}"><div class="chefq" id="chefq"></div>${C.chef?`<div class="shelf" id="shelf">${RS.TOOLS.map((t,j)=>`<button class="tl ${t.sz==='small'?'sm':''}" data-tool="${j}">${im(TOOLART[t.id])}${esc(t.t)}</button>`).join('')}</div>`:''}<div class="stove" id="stove"></div><div class="pass" id="pass"><small>Food ready · tap to carry</small></div>`;
+  el.innerHTML=`<div class="rs-top"><img class="px stk" src="${PX.src('1f37d')}" style="width:1.8em"><b>${['Table service','Containers: a bowl of…','Kitchen helper','Drinks bar','Cashier'][lv]}</b><span class="q" id="queue"></span><span class="note">${C.cash?'When a customer shows 💵, tap the table to take the money':'Tap a table when a customer 🙋 puts a hand up to take the order'}</span><b class="nm">${SW.shopName('KITCHEN')}</b></div>
    <div class="rs-room" id="room"><div class="rs-floor">${S.tables.map((_,i)=>`<div class="tb empty" data-t="${i}"><span class="no">${i+1}</span><div class="bb bub"></div><img class="pxi cu" src="" style="visibility:hidden"><div class="tbl"></div>${C.pat?'<div class="pat"><i style="width:100%"></i></div>':''}</div>`).join('')}</div>
     <div class="rs-kit" id="kit">${kit}</div>
     <img class="pxi wt" id="wt" src="${PX.cast(SW.st.hero,'happy',{tray:1})}"><div class="wt-hold" id="hold"></div></div>
@@ -158,9 +158,9 @@ function startWaiter(el,lv){const C=CFG[lv];let items=foodItems(8);
   S.r3d=SW.room3d($('#room'),{kind:'resto',anchors:[{sel:'.tb .tbl',type:'table',who:['.tb','.cu']}],walker:{sel:'#wt',who:()=>SW.st.hero,opt:{tray:true}}});
   for(let i=0;i<C.T;i++)later(spawn,700+i*1700);
   S.iv=setInterval(tick,250)}
-function hud(){if(!S)return;$('#hud').innerHTML=`<span class="chip">🙂 ${S.done}/${S.N} khách</span><span class="chip coins"><img class="px stk" src="${PX.src('1fa99')}"> ${S.coins}</span><span class="chip">✔ ${S.ok} · ✘ ${S.bad}</span>`}
+function hud(){if(!S)return;$('#hud').innerHTML=`<span class="chip">🙂 ${S.done}/${S.N} customers</span><span class="chip coins"><img class="px stk" src="${PX.src('1fa99')}"> ${S.coins}</span><span class="chip">✔ ${S.ok} · ✘ ${S.bad}</span>`}
 function vQueue(){const q=$('#queue');if(!q)return;const n=S.N-S.spawned;if(!S.castBag.length)S.castBag=shuffle(CAST);const nx=S.castBag.slice(-Math.min(4,n)).reverse();
-  q.innerHTML=n>0?'🚪'+nx.map(c=>`<img class="pxi" src="${PX.cast(c,'happy')}">`).join('')+`<b>${n} khách chờ</b>`:'🚪 <b>Hết hàng chờ</b>'}
+  q.innerHTML=n>0?'🚪'+nx.map(c=>`<img class="pxi" src="${PX.cast(c,'happy')}">`).join('')+`<b>${n} waiting</b>`:'🚪 <b>No one waiting</b>'}
 /* ---- order ---- */
 const itemOf=w=>S.menu.find(x=>x.w===w)||Object.assign({w},SW_ITEMS[w]);
 const cText=o=>RS.phrase(o.it.w,o.it,o.c,o.n);
@@ -186,7 +186,7 @@ function drawT(i,isNew){const c=S.tables[i];const el=$(`[data-t="${i}"]`);if(!el
   el.className='tb'+(isNew?' in':'');cu.style.visibility='visible';cu.dataset.who=c.who;cu.dataset.face=c.face;cu.src=PX.cast(c.who,c.face);
   let b='',cls='bb bub';const sh=S.C.show;
   if(c.st==='hand'){b='🙋 Excuse me!';cls+=' hand'}
-  else if(c.st==='taking'){b=sh==='pic'?c.o.map(o=>SW.pic(o.it.img)).join('')+'<span>'+esc(c.s)+'</span>':sh==='text'?'<span>'+esc(c.s)+'</span> 🔊':'🔊 <span>(nghe khách gọi)</span>'}
+  else if(c.st==='taking'){b=sh==='pic'?c.o.map(o=>SW.pic(o.it.img)).join('')+'<span>'+esc(c.s)+'</span>':sh==='text'?'<span>'+esc(c.s)+'</span> 🔊':'🔊 <span>(listen to the order)</span>'}
   else if(c.st==='wait'){b=sh==='pic'?'⏳ '+c.o.map(oPic).join(''):'⏳'}
   else if(c.st==='eat'){b='😋 Yummy!'}
   else if(c.st==='bill'){b='💵 Bill, please!';cls+=' hand'}
@@ -207,12 +207,12 @@ function leave(i,c){later(()=>{if(S.tables[i]===c){S.tables[i]=null;drawT(i)}S.d
 function chefAsk(k){const all=RS.chefAll();const ix=pick(all.filter(x=>x.length===(Math.random()<.7?2:1)));S.req={k,ix,got:[]};k.pause=true;$('#tk'+k.id)&&$('#tk'+k.id).classList.add('pause');vChef();
   (async()=>{await SW.line('k_help','h');if(S&&S.req)SW.say(RS.need(ix.map(j=>RS.TOOLS[j])),'h')})()}
 function vChef(){const q=$('#chefq');if(!q)return;const r=S.req;
-  q.innerHTML=r?`🙋 ${S.C.show==='audio'?'(nghe bếp nói)':esc(RS.need(r.ix.map(j=>RS.TOOLS[j])))} <button class="pb sm" data-k="chef">🔊</button><br><small>Bấm đúng dụng cụ trên kệ để đưa cho bếp!</small>`:'';
+  q.innerHTML=r?`🙋 ${S.C.show==='audio'?'(listen to the chef)':esc(RS.need(r.ix.map(j=>RS.TOOLS[j])))} <button class="pb sm" data-k="chef">🔊</button><br><small>Tap the right thing on the shelf to give to the chef!</small>`:'';
   $$('#shelf .tl').forEach(b=>b.classList.toggle('got',!!r&&r.got.includes(+b.dataset.tool)))}
-function tool(j){const r=S.req;if(!r){SW.toast('Bếp chưa cần gì cả – khi nào bếp 🙋 gọi thì đưa nha');return}
+function tool(j){const r=S.req;if(!r){SW.toast('The chef doesn’t need anything yet – wait until the chef 🙋 asks');return}
   const t=RS.TOOLS[j];if(r.got.includes(j))return;
   if(r.ix.includes(j)){r.got.push(j);SW.sfx('pop');vChef();if(r.got.length===r.ix.length){SW.good();SW.sfx('ok');S.ok++;hud();chefDone()}}
-  else{S.bad++;SW.bad();SW.sfx('no');hud();SW.line('k_wrong','h');SW.toast(`Bếp không cần <b>${esc(t.t)}</b>. Nghe lại nhé 👂`)}}
+  else{S.bad++;SW.bad();SW.sfx('no');hud();SW.line('k_wrong','h');SW.toast(`The chef doesn’t need <b>${esc(t.t)}</b>. Listen again 👂`)}}
 function chefDone(silent){const r=S.req;if(!r)return;S.req=null;r.k.pause=false;$('#tk'+r.k.id)&&$('#tk'+r.k.id).classList.remove('pause');vChef();if(!silent)SW.line('k_thanks','h')}
 function cooked(k){S.tks=S.tks.filter(x=>x!==k);$('#tk'+k.id)&&$('#tk'+k.id).remove();const c=k.c;if(S.tables[k.i]!==c||c.st!=='wait')return;S.pass.push({t:k.i,c,o:c.o});vPass();vPad();SW.sfx('ding')}
 /* ---- waiter đi tới phần tử ---- */
@@ -220,32 +220,32 @@ function walk(el){return new Promise(r=>{const room=$('#room');if(!room||!el){r(
   const tb=el.classList.contains('tb');const x=tb?E.left-R.left+E.width*.5+E.width*.17:E.left-R.left+E.width/2-w.offsetWidth/2,y=tb?E.top-R.top+E.height-w.offsetHeight*1.02:E.top-R.top+Math.min(E.height*.55,R.height-w.offsetHeight);
   w.style.left=Math.max(0,x)+'px';w.style.top=Math.max(0,y)+'px';const h=$('#hold');h.style.left=Math.max(0,x)+w.offsetWidth*.55+'px';h.style.top=Math.max(0,y)+w.offsetHeight*.25+'px';SW.sfx('step');setTimeout(r,520)})}
 function vHold(){$('#hold').innerHTML=S.hold?S.hold.o.map(oPic).join(''):''}
-function vPass(){$('#pass').innerHTML=S.pass.length?S.pass.map((d,j)=>`<button class="dsh ${S.hold===d?'sel':''}" data-d="${j}">${d.o.map(oPic).join('')}</button>`).join(''):`<small>${S.C.mode==='bar'?'Đồ uống pha xong':'Món đã xong'} · bấm để bưng</small>`}
+function vPass(){$('#pass').innerHTML=S.pass.length?S.pass.map((d,j)=>`<button class="dsh ${S.hold===d?'sel':''}" data-d="${j}">${d.o.map(oPic).join('')}</button>`).join(''):`<small>${S.C.mode==='bar'?'Drink ready':'Food ready'} · tap to carry</small>`}
 function vMix(){const g=$('#mixg');if(!g)return;const m=S.mix;const B=m.b!=null?RS.BASE[m.b]:null;
   g.innerHTML=(B?im(ART[B.c],'base')+`<div class="adds">${SW.pic(BASEIMG[B.id])}${m.a.map((n,a)=>Array(n).fill(im(ADDIMG[RS.ADD[a].id])).join('')).join('')}</div>`:im(ART.glass,'base')+'<div class="adds" style="opacity:.5">❔</div>')}
 function hint(){const hasHand=S.tables.some(c=>c&&c.st==='hand'),bill=S.tables.some(c=>c&&c.st==='bill');
-  return S.hold?'🍽️ Em đang bưng – bấm vào <b>bàn đã gọi</b> để mang ra.':bill?'💵 Có khách muốn tính tiền – bấm vào bàn đó.':S.req?'👩‍🍳 Bếp đang cần dụng cụ – bấm kệ dụng cụ trong bếp!':S.pass.length?'🔔 Xong rồi! Bấm món ở quầy để bưng.':hasHand?'🙋 Có khách giơ tay – bấm vào bàn đó để nhận order.':'Chờ khách nhé…'}
+  return S.hold?'🍽️ You’re carrying – tap <b>the table that ordered</b> to serve it.':bill?'💵 A customer wants to pay – tap that table.':S.req?'👩‍🍳 The chef needs something – tap the shelf in the kitchen!':S.pass.length?'🔔 Ready! Tap the food on the counter to carry it.':hasHand?'🙋 A customer has a hand up – tap that table to take the order.':'Waiting for customers…'}
 function vPad(){const p=$('#pad');if(!p)return;const C=S.C;
   if(S.bill){vBill();return}
-  if(S.taking==null){p.innerHTML=`<h4>📝 Sổ order</h4><p class="note" style="margin:.2em 0">${hint()}</p>`;return}
-  const hd=(t,btn)=>`<h4>${t} <button class="pb sm" data-k="rep">🔊 Nghe lại</button><span class="sp" style="flex:1"></span><button class="pb sm" data-k="clr">🧽 Làm lại</button><button class="pb go" data-k="send">${btn}</button></h4>`;
+  if(S.taking==null){p.innerHTML=`<h4>📝 Order pad</h4><p class="note" style="margin:.2em 0">${hint()}</p>`;return}
+  const hd=(t,btn)=>`<h4>${t} <button class="pb sm" data-k="rep">🔊 Listen again</button><span class="sp" style="flex:1"></span><button class="pb sm" data-k="clr">🧽 Start again</button><button class="pb go" data-k="send">${btn}</button></h4>`;
   const lbl=C.show==='audio';
   if(C.mode==='bar'){const m=S.mix;
-    p.innerHTML=hd(`🍹 Pha đồ uống bàn ${S.taking+1}`,'🥤 Pha xong')+`<div class="note">1️⃣ Chọn ly nước · 2️⃣ Bấm nguyên liệu (bấm nhiều lần = nhiều muỗng/lát/viên)</div>
+    p.innerHTML=hd(`🍹 Make a drink for table ${S.taking+1}`,'🥤 Pha xong')+`<div class="note">1️⃣ Choose a glass · 2️⃣ Tap the things to add (tap more times = for more spoons/slices/pieces)</div>
      <div class="crow">${RS.BASE.map((b,j)=>`<button class="cb2 ${m.b===j?'on':''}" data-base="${j}">${im(ART[b.c])}${SW.pic(BASEIMG[b.id])}${esc(b.t)}</button>`).join('')}</div>
      <div class="crow">${RS.ADD.map((a,j)=>`<button class="cb2" data-add="${j}">${im(ADDIMG[a.id])}${a.id==='sugar'?im(ART.tsp):a.id==='honey'?im(ART.spoon):''}${ADDLBL[a.id]}${m.a[j]?`<span class="cnt">${m.a[j]}</span>`:''}</button>`).join('')}</div>`;return}
-  const lines=S.note.length?S.note.map((x,j)=>`<span class="pl">${x.c?im(ART[x.c]):''}${SW.pic(x.it.img)}<b>${C.mode==='cont'?esc(lbl?'':cText(x)):(x.n>1?SW.n2w(x.n)+' ':'')+(lbl?'':esc(x.it.w))}</b><button data-rm="${j}">−</button></span>`).join(''):'<span class="note">Sổ còn trống…</span>';
-  p.innerHTML=hd(`📝 Order bàn ${S.taking+1}`,'🍳 Gửi bếp')+(C.mode==='cont'?`<div class="note">1️⃣ Chọn đồ chứa · 2️⃣ bấm món (bấm 2 lần = two …)</div><div class="crow">${['bottle','cup','glass','plate','bowl','slice'].map(c=>`<button class="cb2 ${S.selC===c?'on':''}" data-c="${c}">${im(ART[c])}${c}</button>`).join('')}</div>`:`<span class="note">Bấm món để ghi${C.qty?' (bấm nhiều lần = nhiều phần)':''}</span>`)+
+  const lines=S.note.length?S.note.map((x,j)=>`<span class="pl">${x.c?im(ART[x.c]):''}${SW.pic(x.it.img)}<b>${C.mode==='cont'?esc(lbl?'':cText(x)):(x.n>1?SW.n2w(x.n)+' ':'')+(lbl?'':esc(x.it.w))}</b><button data-rm="${j}">−</button></span>`).join(''):'<span class="note">The pad is empty…</span>';
+  p.innerHTML=hd(`📝 Order for table ${S.taking+1}`,'🍳 Send to the kitchen')+(C.mode==='cont'?`<div class="note">1️⃣ Choose a container · 2️⃣ tap the food (tap twice = two …)</div><div class="crow">${['bottle','cup','glass','plate','bowl','slice'].map(c=>`<button class="cb2 ${S.selC===c?'on':''}" data-c="${c}">${im(ART[c])}${c}</button>`).join('')}</div>`:`<span class="note">Tap food to write it down${C.qty?' (tap more times = for more)':''}</span>`)+
    `<div class="pad-lines">${lines}</div><div class="pad-menu">${S.menu.map(it=>`<button class="pm" data-m="${esc(it.w)}">${SW.pic(it.img)}${lbl?'':`<b>${esc(it.w)}</b>`}<span class="pr">$${pr(it.w)}</span></button>`).join('')}</div>`}
 async function takeOrder(i){const c=S.tables[i];S.taking=i;S.note=[];S.selC=null;S.mix={b:null,a:[0,0,0,0]};vMix();c.st='taking';S.busy=true;await walk($(`[data-t="${i}"]`));if(!S)return;
   drawT(i);vPad();await SW.line('r_order');if(!S||S.tables[i]!==c)return;await SW.say(c.s,c.v);if(S)S.busy=false}
-function wrong(i,c){S.bad++;SW.bad();SW.sfx('no');$('#pad').classList.add('shake');setTimeout(()=>$('#pad')&&$('#pad').classList.remove('shake'),400);SW.toast('Chưa đúng order! Nghe khách nói lại nhé 👂');
+function wrong(i,c){S.bad++;SW.bad();SW.sfx('no');$('#pad').classList.add('shake');setTimeout(()=>$('#pad')&&$('#pad').classList.remove('shake'),400);SW.toast('That’s not the order! Listen to the customer again 👂');
   (async()=>{await SW.line('r_sorry');if(S&&S.tables[i]===c)await SW.say(c.s,c.v)})();hud()}
 function sendNote(){const i=S.taking,c=S.tables[i];const C=S.C;
-  if(C.mode==='bar'){const m=S.mix,o=c.o[0];if(m.b==null){SW.toast('Chọn ly nước trước đã nha 🥤');return}
+  if(C.mode==='bar'){const m=S.mix,o=c.o[0];if(m.b==null){SW.toast('Choose a glass first 🥤');return}
     const want=[0,0,0,0];o.a.forEach(([a,n])=>want[a]=n);if(m.b!==o.b||want.some((n,j)=>n!==m.a[j])){wrong(i,c);return}
     SW.sfx('ok');SW.good();S.ok++;c.st='wait';drawT(i);S.taking=null;SW.line('b_mix','h');S.mix={b:null,a:[0,0,0,0]};vMix();S.pass.push({t:i,c,o:c.o});vPass();vPad();hud();return}
-  if(!S.note.length){SW.toast('Ghi món vào sổ trước đã nha ✏️');return}
+  if(!S.note.length){SW.toast('Write the order on the pad first ✏️');return}
   const ok=S.note.length===c.o.length&&c.o.every(o=>S.note.some(x=>x.it.w===o.it.w&&x.n===o.n&&(!o.c||x.c===o.c)));
   if(!ok){wrong(i,c);return}
   SW.sfx('ok');SW.good();c.st='wait';drawT(i);S.taking=null;S.note=[];vPad();
@@ -268,12 +268,12 @@ function openBill(i){const c=S.tables[i];const tot=c.o.reduce((a,o)=>a+pr(o.it.w
   if(!HARD&&give-tot<=0)give+=20;
   S.bill={i,c,tot,paid,sum:paid.reduce((a,b)=>a+b,0),step:'tot',v:''};c.st='pay';drawT(i);vPad()}
 function vBill(){const B=S.bill,c=B.c;const p=$('#pad');
-  p.innerHTML=`<h4>💵 Tính tiền bàn ${B.i+1}</h4><div class="cashbox"><div class="bill"><div class="ln"><span>${SW.shopName('KITCHEN')}</span></div><hr>${c.o.map(o=>`<div class="ln"><span>${esc(cText(o))}</span><span>${o.n>1?o.n+' × ':''}$${pr(o.it.w)}</span></div>`).join('')}<hr>
+  p.innerHTML=`<h4>💵 Bill for table ${B.i+1}</h4><div class="cashbox"><div class="bill"><div class="ln"><span>${SW.shopName('KITCHEN')}</span></div><hr>${c.o.map(o=>`<div class="ln"><span>${esc(cText(o))}</span><span>${o.n>1?o.n+' × ':''}$${pr(o.it.w)}</span></div>`).join('')}<hr>
    <div class="ln"><span>TOTAL</span><span>${B.step==='tot'?'$ ?':'$'+B.tot}</span></div>${B.step==='chg'?`<div class="ln"><span>CUSTOMER PAID</span><span>$${B.sum}</span></div><div class="ln"><span>CHANGE</span><span>$ ?</span></div>`:''}</div>
-   <div><p style="margin:.1em 0 .3em"><b>${B.step==='tot'?'1️⃣ Cộng tổng tiền khách phải trả:':'2️⃣ Khách đưa '+B.paid.map(v=>'$'+v).join(' + ')+' – em thối lại bao nhiêu?'}</b></p>
+   <div><p style="margin:.1em 0 .3em"><b>${B.step==='tot'?'1️⃣ Add up the total:':'2️⃣ The customer gives you '+B.paid.map(v=>'$'+v).join(' + ')+' – how much change?'}</b></p>
     ${B.step==='chg'?`<div class="money">${B.paid.map(v=>`<span class="coin ${v>=5?'note':''}">$${v}</span>`).join('')}</div>`:''}
     <div style="margin:.4em 0"><span class="kin">$ ${B.v||'…'}</span></div>
-    <div class="kp">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button data-kp="${n}">${n}</button>`).join('')}<button class="del" data-kp="del">⌫</button><button class="ok" data-kp="ok" style="grid-column:span 4">✔ Xong</button></div></div></div>`}
+    <div class="kp">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button data-kp="${n}">${n}</button>`).join('')}<button class="del" data-kp="del">⌫</button><button class="ok" data-kp="ok" style="grid-column:span 4">✔ Done</button></div></div></div>`}
 function kp(k){const B=S.bill;if(k==='del'){B.v=B.v.slice(0,-1);vBill();return}
   if(k!=='ok'){if(B.v.length<4)B.v+=k;SW.sfx('tap');vBill();return}
   const want=B.step==='tot'?B.tot:B.sum-B.tot;
@@ -282,84 +282,84 @@ function kp(k){const B=S.bill;if(k==='del'){B.v=B.v.slice(0,-1);vBill();return}
     S.ok++;S.coins+=B.tot;const i=B.i,c=B.c;S.bill=null;SW.line('c_right',c.v);SW.sfx('cash');c.st='eat';c.face='happy';drawT(i);
     const hp=document.createElement('div');hp.className='heart-up';hp.textContent='💖 +'+B.tot;$(`[data-t="${i}"]`).appendChild(hp);hud();vPad();
     later(()=>{if(S.tables[i]===c){S.tables[i]=null;drawT(i)}S.done++;hud();if(S.done>=S.N)end();else later(spawn,700)},1500)}
-  else{S.bad++;SW.bad();SW.sfx('no');hud();SW.line('c_bad',B.c.v);SW.toast(B.step==='tot'?'Cộng lại các món trên hoá đơn nhé ➕':`Lấy $${B.sum} trừ $${B.tot} nhé ➖`,2400);B.v='';vBill()}}
+  else{S.bad++;SW.bad();SW.sfx('no');hud();SW.line('c_bad',B.c.v);SW.toast(B.step==='tot'?'Add up the bill again ➕':`Take $${B.sum} minus $${B.tot} ➖`,2400);B.v='';vBill()}}
 function onClick(e){if(!S)return;const g=s=>e.target.closest(s);const t=g('[data-t]'),m=g('[data-m]'),rm=g('[data-rm]'),k=g('[data-k]'),d=g('[data-d]'),cc=g('[data-c]'),tl=g('[data-tool]'),ba=g('[data-base]'),ad=g('[data-add]'),kk=g('[data-kp]');
   if(kk&&S.bill){kp(kk.dataset.kp);return}
   if(tl){tool(+tl.dataset.tool);return}
   if(ba&&S.taking!=null){S.mix.b=+ba.dataset.base;SW.sfx('pop');vMix();vPad();return}
-  if(ad&&S.taking!=null){if(S.mix.b==null){SW.toast('Chọn ly nước trước đã nha 🥤');return}const j=+ad.dataset.add;S.mix.a[j]=(S.mix.a[j]+1)%4;SW.sfx(S.mix.a[j]?'pop':'tap');vMix();vPad();return}
+  if(ad&&S.taking!=null){if(S.mix.b==null){SW.toast('Choose a glass first 🥤');return}const j=+ad.dataset.add;S.mix.a[j]=(S.mix.a[j]+1)%4;SW.sfx(S.mix.a[j]?'pop':'tap');vMix();vPad();return}
   if(cc&&S.taking!=null){S.selC=cc.dataset.c;SW.sfx('tap');vPad();return}
   if(rm){const x=S.note[+rm.dataset.rm];x.n--;if(x.n<=0)S.note.splice(+rm.dataset.rm,1);SW.sfx('tap');vPad();return}
   if(m&&S.taking!=null){const it=S.menu.find(x=>x.w===m.dataset.m);
-    if(S.C.mode==='cont'&&!S.selC){SW.toast('Chọn đồ chứa trước (bottle, cup, glass, plate, bowl, slice) rồi bấm món nha 🥣');return}
-    const x=S.note.find(y=>y.it===it&&y.c==S.selC);if(x){if(!S.C.qty){SW.toast('Level này mỗi món 1 phần thôi nha');return}x.n=Math.min(2,x.n+1)}else{if(S.note.length>=2){SW.toast('Khách chỉ gọi tối đa 2 món thôi 😉');return}S.note.push({it,n:1,c:S.selC})}SW.sfx('pop');vPad();return}
+    if(S.C.mode==='cont'&&!S.selC){SW.toast('Choose a container first (bottle, cup, glass, plate, bowl, slice), then tap the food 🥣');return}
+    const x=S.note.find(y=>y.it===it&&y.c==S.selC);if(x){if(!S.C.qty){SW.toast('Only one of each in this level');return}x.n=Math.min(2,x.n+1)}else{if(S.note.length>=2){SW.toast('Customers order 2 things at most 😉');return}S.note.push({it,n:1,c:S.selC})}SW.sfx('pop');vPad();return}
   if(k){const K=k.dataset.k;if(K==='rep'){const c=S.tables[S.taking];c&&SW.say(c.s,c.v)}else if(K==='chef'){S.req&&SW.say(RS.need(S.req.ix.map(j=>RS.TOOLS[j])),'h')}else if(K==='clr'){S.note=[];S.mix={b:null,a:[0,0,0,0]};vMix();vPad()}else if(K==='send')sendNote();return}
-  if(d){if(S.busy)return;if(S.taking!=null||S.bill){SW.toast('Làm xong việc ở bàn '+((S.taking??S.bill.i)+1)+' trước đã nha 📝');return}const x=S.pass[+d.dataset.d];S.busy=true;walk($('#kit')).then(()=>{S&&(S.busy=false);if(!S)return;S.hold=x;vHold();vPass();vPad();SW.sfx('pop')});return}
+  if(d){if(S.busy)return;if(S.taking!=null||S.bill){SW.toast('Finish table '+((S.taking??S.bill.i)+1)+' first 📝');return}const x=S.pass[+d.dataset.d];S.busy=true;walk($('#kit')).then(()=>{S&&(S.busy=false);if(!S)return;S.hold=x;vHold();vPass();vPad();SW.sfx('pop')});return}
   if(t){if(S.busy)return;const i=+t.dataset.t,c=S.tables[i];if(!c)return;
     if(S.hold){serve(i);return}
-    if(S.bill){if(S.bill.i!==i)SW.toast('Tính tiền xong bàn '+(S.bill.i+1)+' đã nha 💵');return}
-    if(c.st==='bill'){if(S.taking!=null){SW.toast('Gửi order bàn '+(S.taking+1)+' xong rồi qua tính tiền nha');return}S.busy=true;walk(t).then(()=>{S&&(S.busy=false);S&&openBill(i)});return}
-    if(c.st==='hand'){if(S.taking!=null&&S.taking!==i){SW.toast('Em đang ghi order bàn '+(S.taking+1)+' – xong rồi qua bàn này nha');return}takeOrder(i);return}
+    if(S.bill){if(S.bill.i!==i)SW.toast('Finish the bill for table '+(S.bill.i+1)+' first 💵');return}
+    if(c.st==='bill'){if(S.taking!=null){SW.toast('Send the order for table '+(S.taking+1)+' first, then take the money');return}S.busy=true;walk(t).then(()=>{S&&(S.busy=false);S&&openBill(i)});return}
+    if(c.st==='hand'){if(S.taking!=null&&S.taking!==i){SW.toast('You’re taking the order for table '+(S.taking+1)+' – finish that first');return}takeOrder(i);return}
     if(c.st==='taking'){SW.say(c.s,c.v);return}
-    if(c.st==='wait'){SW.toast(S.pass.some(d=>d.c===c)?'Món của bàn này xong rồi, ra quầy bưng nhé 🔔':S.req?'Bếp đang chờ em đưa dụng cụ đó! 🔪':'Bếp đang nấu món cho bàn này… ⏳')}}}
+    if(c.st==='wait'){SW.toast(S.pass.some(d=>d.c===c)?'This table’s food is ready, get it from the counter 🔔':S.req?'The chef is waiting for that thing! 🔪':'The chef is cooking for this table… ⏳')}}}
 function end(){const r=S.ok/(S.N*(S.C.cash?2:1)+(S.C.chef?0:0));const st=S.bad<=1&&S.done>=S.N?3:S.bad<=4?2:1;
-  SW.finish(st,`Tuyệt vời! Em đã phục vụ ${S.N} khách`,`<p class="coins" style="justify-content:center;font-size:1.3rem"><img class="px stk" src="${PX.src('1fa99')}"> ${S.coins} xu · ✘ ${S.bad} lỗi</p>`);stop()}
+  SW.finish(st,`Great job! You served ${S.N} customers`,`<p class="coins" style="justify-content:center;font-size:1.3rem"><img class="px stk" src="${PX.src('1fa99')}"> ${S.coins} xu · ✘ ${S.bad} mistakes</p>`);stop()}
 
 /* ================= L6: em là khách – NÓI để gọi món ================= */
 function startGuest(el){const items=foodItems(10);const all=Object.entries(SW_ITEMS).map(([w,m])=>Object.assign({w},m));
   const need=(k,n)=>{const have=items.filter(it=>k==='drink'?it.k==='drink':it.k!=='drink').length;if(have<n)shuffle(all.filter(x=>(k==='drink'?x.k==='drink':['food','fruit'].includes(x.k))&&!items.some(y=>y.w===x.w))).slice(0,n-have).forEach(x=>items.push(x))};need('food',6);need('drink',3);
   const fo=shuffle(items.filter(x=>x.k!=='drink')).slice(0,9),dr=shuffle(items.filter(x=>x.k==='drink')).slice(0,4);
   S={lv:5,menu:fo.concat(dr),tray:[],sorry:0,step:'',tm:[],paid:[],gotFood:false,gotDrink:false};
-  el.innerHTML=`<div class="rs-top"><b>🎤 Em là khách</b><span class="note">Nói bằng tiếng Anh để gọi món. Nói đủ câu lịch sự thì mới được phục vụ!</span><b class="nm">${SW.shopName('KITCHEN')}</b></div>
+  el.innerHTML=`<div class="rs-top"><b>🎤 You are the customer</b><span class="note">Order in English. Say a whole polite sentence to get served!</span><b class="nm">${SW.shopName('KITCHEN')}</b></div>
   <div class="c4"><div class="menuboard"><h3>~ MENU ~</h3><h5>🍽️ FOOD</h5><div class="mgrid">${fo.map(mi).join('')}</div><h5>🥤 DRINKS</h5><div class="mgrid">${dr.map(mi).join('')}</div></div>
    <div class="sc"><div class="talk"><img class="pxi" src="${PX.cast('waiter','happy')}"><div class="bub" id="wsay">…</div></div>
     <div class="talk me"><img class="pxi" src="${SW.hero('happy')}"><div class="bub" id="msay" style="background:#e8f7ff">…</div></div>
-    <div id="act"></div><div><b>🍽️ Bàn của em</b><div class="cart" id="cart"></div></div></div></div>`;
+    <div id="act"></div><div><b>🍽️ Your table</b><div class="cart" id="cart"></div></div></div></div>`;
   el.addEventListener('click',payClick);vCart();hud4();S.r3d=SW.room3d($('.c4',el),{kind:'resto'});
   (async()=>{await W(LN.r_menu);ask('eat')})()}
 const mi=it=>`<div class="mi" data-say="${esc(it.w)}">${SW.pic(it.img)}<b>${esc(it.w)}</b><span class="pr">$${it.p}</span></div>`;
-function hud4(){$('#hud').innerHTML=`<span class="chip">🙉 Nói lại: ${S.sorry}</span><span class="chip">🍽️ ${S.tray.length} món</span>`}
+function hud4(){$('#hud').innerHTML=`<span class="chip">🙉 Say it again: ${S.sorry}</span><span class="chip">🍽️ ${S.tray.length} items</span>`}
 async function W(t){$('#wsay').textContent=t;await SW.say(t,'b')}
 const total=()=>S.tray.reduce((a,x)=>a+x.it.p*x.n,0);
-function vCart(){$('#cart').innerHTML=(S.tray.length?S.tray.map(x=>SW.pic(x.it.img)+(x.n>1?`<b>×${x.n}</b>`:'')).join(''):'<span class="note">Chưa có món nào</span>')+`<b class="tot">Tổng: $${total()}</b>`}
+function vCart(){$('#cart').innerHTML=(S.tray.length?S.tray.map(x=>SW.pic(x.it.img)+(x.n>1?`<b>×${x.n}</b>`:'')).join(''):'<span class="note">Nothing yet</span>')+`<b class="tot">Total: $${total()}</b>`}
 const HINT={eat:"I'd like a burger, please. · Can I have some rice, please?",drink:"I'd like a glass of milk, please. · Can I have some juice, please?",else:"No, thank you. · Yes, I'd like … , please.",bill:"How much is it? · Can I have the bill, please?"};
 async function ask(step){if(!S)return;S.step=step;const q={eat:LN.r_eat,drink:LN.r_drink,else:LN.r_else,bill:''}[step];
   if(step==='bill'){$('#wsay').textContent='😊 …';$('#act').innerHTML='';const b=document.createElement('div');$('#act').appendChild(b);
-    const t=await SW.speak(b,{ask:'Ăn xong rồi! Em hãy hỏi giá / xin hoá đơn bằng tiếng Anh nhé.',hint:HINT.bill});return hear(t)}
+    const t=await SW.speak(b,{ask:'All done! Ask for the bill in English.',hint:HINT.bill});return hear(t)}
   await W(q);if(!S||S.step!==step)return;$('#act').innerHTML='';const b=document.createElement('div');$('#act').appendChild(b);
-  const t=await SW.speak(b,{ask:'Em trả lời người phục vụ nhé!',hint:HINT[step]});hear(t)}
+  const t=await SW.speak(b,{ask:'Answer the waiter!',hint:HINT[step]});hear(t)}
 async function hear(t){if(!S)return;$('#msay').textContent=t;const step=S.step;
   if(step==='bill'){if(SW.howmuch(t)){const T=total();const s=`That's ${T} dollars, please.`;SW.sfx('ok');SW.good();await W(s);pay()}else{S.sorry++;hud4();SW.sfx('no');await W(LN.r_sorry);ask('bill')}return}
   const found=SW.find(t,S.menu);
   if(step==='else'&&!found.length&&SW.no(t)){SW.sfx('ok');await W(LN.s_ok);ask('bill');return}
   if(!found.length){const other=SW.find(t,Object.entries(SW_ITEMS).map(([w,m])=>Object.assign({w},m)));S.sorry++;hud4();SW.sfx('no');SW.bad();
-    if(other.length){await W(LN.r_nothave);SW.toast(`Thực đơn không có “${esc(other[0].it.w)}”. Em nhìn MENU rồi gọi lại nhé 📋`,2600)}else{await W(LN.r_sorry);SW.toast('Em nói tên món có trong MENU nhé 📋',2200)}
+    if(other.length){await W(LN.r_nothave);SW.toast(`There’s no “${esc(other[0].it.w)}” on the menu. Look at the MENU and order again 📋`,2600)}else{await W(LN.r_sorry);SW.toast('Say something from the MENU 📋',2200)}
     ask(step);return}
-  if(!SW.polite(t)){S.sorry++;hud4();SW.sfx('no');SW.bad();await W(LN.r_sorry);SW.toast('Nói cả câu lịch sự nha: <b>I\'d like … , please.</b> hoặc <b>Can I have … , please?</b>',3200);ask(step);return}
+  if(!SW.polite(t)){S.sorry++;hud4();SW.sfx('no');SW.bad();await W(LN.r_sorry);SW.toast('Say a whole polite sentence: <b>I\'d like … , please.</b> or <b>Can I have … , please?</b>',3200);ask(step);return}
   SW.sfx('ok');SW.good();await W(LN.r_ok);
   for(const f of found){const x=S.tray.find(y=>y.it===f.it);if(x)x.n+=f.n;else S.tray.push({it:f.it,n:f.n});if(f.it.k==='drink')S.gotDrink=true;else S.gotFood=true;
     const src=$(`.mi[data-say="${CSS.escape(f.it.w)}"]`);await SW.fly(SW.pic(f.it.img),src,$('#cart'),520);if(!S)return;SW.sfx('pop');vCart()}
   hud4();ask(!S.gotFood?'eat':!S.gotDrink?'drink':'else')}
 function pay(){S.step='pay';const T=total();
-  $('#act').innerHTML=`<div class="bub"><b>💵 Trả đúng $${T}</b> – bấm tiền trong ví để đặt lên đĩa (bấm tiền trên đĩa để lấy lại)<div class="row"><div class="wallet">${[1,2,5,10].map(v=>`<button class="coin ${v>=5?'note':''}" data-coin="${v}">$${v}</button>`).join('')}</div></div><div class="row"><div class="plate" id="plate"></div><button class="pb go" id="payOk">✔ Trả tiền</button></div></div>`;vPay()}
-function vPay(){$('#plate').innerHTML=S.paid.length?S.paid.map((v,j)=>`<button class="coin ${v>=5?'note':''}" data-pc="${j}">$${v}</button>`).join('')+` <b>= $${S.paid.reduce((a,b)=>a+b,0)}</b>`:'<span class="note">Đĩa trống</span>'}
+  $('#act').innerHTML=`<div class="bub"><b>💵 Pay exactly $${T}</b> – tap the money in your wallet to put it on the plate (tap it on the plate to take it back)<div class="row"><div class="wallet">${[1,2,5,10].map(v=>`<button class="coin ${v>=5?'note':''}" data-coin="${v}">$${v}</button>`).join('')}</div></div><div class="row"><div class="plate" id="plate"></div><button class="pb go" id="payOk">✔ Pay</button></div></div>`;vPay()}
+function vPay(){$('#plate').innerHTML=S.paid.length?S.paid.map((v,j)=>`<button class="coin ${v>=5?'note':''}" data-pc="${j}">$${v}</button>`).join('')+` <b>= $${S.paid.reduce((a,b)=>a+b,0)}</b>`:'<span class="note">The plate is empty</span>'}
 function payClick(e){if(!S)return;const sy=e.target.closest('[data-say]');if(sy){SW.say(sy.dataset.say);return}
   if(S.step!=='pay')return;const co=e.target.closest('[data-coin]'),pc=e.target.closest('[data-pc]');
   if(co){S.paid.push(+co.dataset.coin);SW.sfx('coin');vPay();return}
   if(pc){S.paid.splice(+pc.dataset.pc,1);SW.sfx('tap');vPay();return}
   if(e.target.id==='payOk'){const sum=S.paid.reduce((a,b)=>a+b,0),T=total();
-    if(sum===T){S.step='done';SW.good();SW.sfx('cash');SW.confetti(30);W(LN.r_bye);const st=S.sorry<=1?3:S.sorry<=3?2:1;later(()=>{SW.finish(st,'Em gọi món bằng tiếng Anh giỏi quá! 🍽️',`<p>Số lần phải nói lại: <b>${S.sorry}</b></p>`);stop()},2000)}
-    else{SW.sfx('no');SW.toast(sum<T?`Chưa đủ! Còn thiếu $${T-sum}`:`Dư rồi! Bớt $${sum-T} nhé`)}}}
+    if(sum===T){S.step='done';SW.good();SW.sfx('cash');SW.confetti(30);W(LN.r_bye);const st=S.sorry<=1?3:S.sorry<=3?2:1;later(()=>{SW.finish(st,'Great ordering in English! 🍽️',`<p>Times you said it again: <b>${S.sorry}</b></p>`);stop()},2000)}
+    else{SW.sfx('no');SW.toast(sum<T?`Not enough! You need $${T-sum}`:`Too much! Take back $${sum-T}`)}}}
 
-SW.GAMES.restaurant={title:'Nhà hàng của em',en:'RESTAURANT',host:'chef',
- story:'Em mở nhà hàng mang tên của mình, khách vào liên tục! Em là bồi bàn: khách giơ tay thì tới bàn nhận order, ghi sổ, gửi bếp rồi bưng ra <b>đúng bàn</b>. Lên level em sẽ gọi đúng <b>đồ chứa</b> (a bowl of…), <b>phụ bếp</b> đưa dụng cụ, <b>pha chế</b> đồ uống và làm <b>thu ngân</b> tính tiền thối. Level cuối em đổi vai làm khách và <b>nói</b> để gọi món.',
+SW.GAMES.restaurant={title:'Your Restaurant',en:'RESTAURANT',host:'chef',
+ story:'You open a restaurant with your name and customers keep coming! You are the waiter: when a customer puts a hand up, take the order, write it down, send it to the kitchen and carry it to <b>the right table</b>. In higher levels you say the right <b>containers</b> (a bowl of…), <b>help the chef</b> with kitchen things, <b>make</b> drinks and work as the <b>cashier</b> giving change. In the last level you are the customer and <b>say</b> to order food.',
  levels:[
-  {t:'Phục vụ 3 bàn',d:'Khách vào liên tục · gọi 1 món · lời gọi có hình + chữ'},
-  {t:'Đồ chứa',d:'“a bowl of soup and two glasses of milk” · chọn đúng bottle / cup / glass / plate / bowl / slice'},
-  {t:'Phụ bếp',d:'Vừa phục vụ vừa giúp bếp: “I need a knife and a big bowl.” – đưa đúng dụng cụ'},
-  {t:'Quầy pha chế',d:'“a cup of tea with two teaspoons of sugar” · teaspoon / spoon / slice / ice cubes'},
-  {t:'Thu ngân',d:'Khách ăn xong gọi tính tiền: cộng hoá đơn rồi tính tiền thối lại'},
-  {t:'🎤 Em là khách',d:'Nói để gọi món ăn + đồ uống (máy nghe), nói sai thì không được phục vụ · hỏi giá và trả tiền'},
+  {t:'Serve 3 tables',d:'Customers keep coming · 1 dish each · pictures + words'},
+  {t:'Containers',d:'“a bowl of soup and two glasses of milk” · choose bottle / cup / glass / plate / bowl / slice'},
+  {t:'Kitchen helper',d:'Serve and help the chef: “I need a knife and a big bowl.” – give the right thing'},
+  {t:'Drinks bar',d:'“a cup of tea with two teaspoons of sugar” · teaspoon / spoon / slice / ice cubes'},
+  {t:'Cashier',d:'Customers finish and ask for the bill: add it up and give change'},
+  {t:'🎤 You are the customer',d:'Say your order for food + drinks; if it’s wrong, you don’t get served · ask the price and pay'},
  ],
  start(el,lv){stop();SW.css('rs2-css',css+css3);if(lv===5)startGuest(el);else startWaiter(el,lv)},
  stop};
