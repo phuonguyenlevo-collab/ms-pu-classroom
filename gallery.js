@@ -19,7 +19,7 @@ const css=document.createElement('style');css.textContent=`
 section.hero.wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(24px,4vw,72px);padding-block:clamp(20px,3vw,44px) clamp(28px,3.5vw,52px)}
 section.hero .copy .xmas{font-size:clamp(30px,3vw,46px)}
 section.hero .copy h1{font-size:clamp(40px,4.6vw,76px)}
-section.hero .copy .sub{margin:22px 0 26px;font:700 italic clamp(17px,1.75vw,28px)/1.25 "Playfair Display",serif;white-space:nowrap;color:var(--garland);letter-spacing:.01em}
+section.hero .copy .sub{margin:22px 0 26px;font:400 clamp(17px,1.75vw,28px)/1.25 "Paytone One","Be Vietnam Pro",sans-serif;white-space:nowrap;color:var(--garland);letter-spacing:.01em}
 @media(max-width:860px){section.hero .copy .sub{font-size:clamp(16px,4.6vw,26px)}}
 .hero .cta{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:0}
 .hero .cta .btn{padding:10px 18px;font-size:16px}
@@ -33,7 +33,7 @@ section.hero .copy .sub{margin:22px 0 26px;font:700 italic clamp(17px,1.75vw,28p
 .gthumbs button[aria-current=true]{opacity:1;border-color:var(--ribbon);box-shadow:4px 4px 0 var(--ribbon);transform:rotate(-2deg)}
 .gthumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .gal{margin:0;background:var(--garland);border:3px solid var(--cacao);border-radius:26px;padding:clamp(12px,1.6vw,20px) clamp(12px,1.6vw,20px) 14px;box-shadow:7px 7px 0 var(--cacao);position:relative}
-.gstage{position:relative;aspect-ratio:4/3;border:4px solid var(--ribbon);border-radius:14px;overflow:hidden;background:#1c120c;touch-action:pan-y}
+.gstage{position:relative;aspect-ratio:4/3;border:4px solid var(--acc);border-radius:14px;overflow:hidden;background:#1c120c;touch-action:pan-y}
 .gsl{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
 .gsl.on{opacity:1;z-index:1}
 .gsl .bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.7)}
@@ -44,12 +44,12 @@ section.hero .copy .sub{margin:22px 0 26px;font:700 italic clamp(17px,1.75vw,28p
 .garr:hover{transform:translateY(-50%) scale(1.08)}
 .garr:active{transform:translateY(-50%) scale(.95)}
 .garr.p{left:12px}.garr.n{right:12px}
-.gcnt{position:absolute;right:12px;bottom:12px;z-index:3;background:rgba(86,36,0,.82);color:var(--cookie);font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
-.gplay{position:absolute;left:12px;bottom:12px;z-index:3;width:34px;height:34px;border:0;border-radius:50%;background:rgba(86,36,0,.82);color:var(--cookie);cursor:pointer;font-size:13px}
-.gcap{margin:14px 0 2px;text-align:center;color:var(--cookie);font:700 italic clamp(19px,2vw,26px)/1.2 "Playfair Display",serif}
+.gcnt{position:absolute;right:12px;bottom:12px;z-index:3;background:rgba(90,26,10,.82);color:var(--cookie);font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+.gplay{position:absolute;left:12px;bottom:12px;z-index:3;width:34px;height:34px;border:0;border-radius:50%;background:rgba(90,26,10,.82);color:var(--cookie);cursor:pointer;font-size:13px}
+.gcap{margin:14px 0 2px;text-align:center;color:var(--cookie);font:400 clamp(19px,2vw,26px)/1.2 "Paytone One","Be Vietnam Pro",sans-serif}
 .gsub{min-height:1.4em;text-align:center;color:var(--cookie);opacity:.85;font-size:14px;margin:2px 0 0}
 .gdots{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:8px}
-.gdots button{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:rgba(255,236,197,.4);cursor:pointer;transition:width .2s,background .2s}
+.gdots button{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:rgba(255,223,122,.4);cursor:pointer;transition:width .2s,background .2s}
 .gdots button[aria-current=true]{width:26px;background:var(--cookie)}
 .gedit{position:absolute;top:-14px;right:18px;z-index:4;border:3px solid var(--cacao);border-radius:999px;background:var(--cookie);color:var(--cacao);font-weight:800;font-size:13px;padding:5px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--cacao)}
 .gempty{position:absolute;inset:0;display:grid;place-items:center;color:var(--cookie);font-weight:700;text-align:center;padding:20px}
