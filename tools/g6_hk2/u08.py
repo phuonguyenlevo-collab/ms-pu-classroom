@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Tiếng Anh 6 (Global Success) tập 2 · UNIT 8 SPORTS AND GAMES — toàn bộ nội dung + key. SGK tr.16–25, SBT tr.9–15, Glossary tr.70–71.
 from kit import *
-UNIT = dict(id='ta6-u08', dir='u08', no=8, name='Sports and Games', vi='Thể thao và trò chơi', icon='⚽', gt='⏪📣', og='xem lại trật tự từ: (từ để hỏi) + trợ động từ + chủ ngữ + động từ', suf=['ful', 'ment', 'ship', 'ous'], ns=['trained', 'played', 'activeness'])
+UNIT = dict(id='ta6-u08', dir='u08', no=8, name='Sports and Games', vi='Thể thao và trò chơi', icon='⚽', gram='../../nen-tang/past-simple/', gt='⏪📣', og='xem lại trật tự từ: (từ để hỏi) + trợ động từ + chủ ngữ + động từ', suf=['ful', 'ment', 'ship', 'ous'], ns=['trained', 'played', 'activeness'])
 
 # (từ, loại, IPA, nghĩa, [cách gõ nghĩa được nhận], hình, chia âm tiết, câu ví dụ, nghĩa câu, câu điền @@, [3 từ gây nhiễu], ⭐ có trong Glossary)
 SETS = [
