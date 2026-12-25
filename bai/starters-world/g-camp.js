@@ -386,7 +386,7 @@ async function travel(k,last){const T=trvOpen();const {bb,W,pg}=T;const cx=bb.x+
  else{const U=kind==='up';
   await anim(pg,[tf([0,0]),tf([60,U?-560:300])],900,'ease-in');
   nxt.style.opacity=1;await Promise.all([anim(cur,[{transform:'translateY(0)'},{transform:`translateY(${U?100:-100}%)`}],800),anim(nxt,[{transform:`translateY(${U?-100:100}%)`},{transform:'translateY(0)'}],800)]);
-  await anim(pg,[tf([-60,U?320:-560]),tf([0,0])],1000,'ease-out')}
+  await anim(pg,U?[tf([-60,320]),tf([0,0])]:[tf([offL,0]),tf([0,0])],1000,'ease-out')}
  T.cur=nxt;T.nxt=cur;cur.getAnimations().forEach(a=>a.cancel());cur.style.opacity=0;
  if(last)trvClose()}
 STEP.dir=async st=>{const s=S;const btn=k=>`<button class="cp-arw" data-k="${k}">${ARW[k]}</button>`;
