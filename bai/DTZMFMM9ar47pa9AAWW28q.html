@@ -7,12 +7,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fffbe9;--ink:#562400;--muted:#8f0500;--or:#8f0500;--or-d:#8f0500;--or-l:#f0d6ad;--or-xl:#ffecc5;
---ok:#044529;--ok-l:#e4efe7;--no:#8f0500;--no-l:#f7e3de;--pu:#6B43D6;--pu-l:#EDE4FF;
---shadow:0 6px 0 rgba(86,36,0,.12),0 14px 30px rgba(86,36,0,.10)}
+:root{--bg:#fff3c4;--ink:#5a1a0a;--muted:#c8161d;--or:#c8161d;--or-d:#c8161d;--or-l:#f6cd62;--or-xl:#ffdf7a;
+--ok:#2f7a34;--ok-l:#e6f4d4;--no:#c8161d;--no-l:#ffe6da;--pu:#6B43D6;--pu-l:#EDE4FF;
+--shadow:0 6px 0 rgba(90,26,10,.12),0 14px 30px rgba(90,26,10,.10)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;
-background-image:radial-gradient(circle at 8% 8%,#ffecc5 0 120px,transparent 121px),radial-gradient(circle at 96% 92%,#ffecc5 0 170px,transparent 171px);background-attachment:fixed}
+background-image:radial-gradient(circle at 8% 8%,#ffdf7a 0 120px,transparent 121px),radial-gradient(circle at 96% 92%,#ffdf7a 0 170px,transparent 171px);background-attachment:fixed}
 h1,h2,h3,button,.baloo{font-family:'Baloo 2',system-ui,sans-serif}
 .wrap{max-width:1360px;margin:0 auto;padding:20px 22px 36px}
 .hidden{display:none!important}
@@ -20,7 +20,7 @@ button{cursor:pointer;border:none;border-radius:16px;font-weight:700;font-size:2
 button:active{transform:translateY(3px)}
 .btn{background:var(--or);color:#fff;box-shadow:0 5px 0 var(--or-d)}
 .btn:hover{filter:brightness(1.05)}
-.btn.ghost{background:#fff;color:var(--or-d);box-shadow:0 5px 0 #f0d6ad;border:2px solid #f0d6ad}
+.btn.ghost{background:#fff;color:var(--or-d);box-shadow:0 5px 0 #f6cd62;border:2px solid #f6cd62}
 .btn.big{font-size:28px;padding:16px 36px;border-radius:20px}
 .small{font-size:17px!important;padding:8px 14px!important}
 .card{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:26px}
@@ -35,9 +35,9 @@ button:active{transform:translateY(3px)}
 .setup{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 @media(max-width:860px){.setup{grid-template-columns:1fr}}
 .lb{display:block;font-weight:700;font-size:18px;margin-bottom:8px}
-textarea{width:100%;min-height:380px;border:2px solid #f0d6ad;border-radius:18px;padding:14px 16px;font:500 19px/1.55 'Be Vietnam Pro';background:var(--or-xl);color:var(--ink);resize:vertical}
+textarea{width:100%;min-height:380px;border:2px solid #f6cd62;border-radius:18px;padding:14px 16px;font:500 19px/1.55 'Be Vietnam Pro';background:var(--or-xl);color:var(--ink);resize:vertical}
 .field{margin-bottom:18px}
-.seg{display:flex;flex-wrap:wrap;background:var(--or-xl);border-radius:14px;padding:4px;gap:4px;border:2px solid #f0d6ad}
+.seg{display:flex;flex-wrap:wrap;background:var(--or-xl);border-radius:14px;padding:4px;gap:4px;border:2px solid #f6cd62}
 .seg button{flex:1;background:transparent;color:var(--muted);font-size:18px;padding:8px 10px;border-radius:11px;white-space:nowrap}
 .seg button.on{background:var(--or);color:#fff}
 .note{font-size:15.5px;color:var(--muted);line-height:1.6}
@@ -61,8 +61,8 @@ textarea{width:100%;min-height:380px;border:2px solid #f0d6ad;border-radius:18px
 .hint{display:inline-flex;align-items:center;gap:10px;font-size:34px;font-weight:700;background:var(--pu-l);color:var(--pu);border-radius:18px;padding:8px 22px}
 .hint small{font-size:18px;font-weight:600;opacity:.8}
 .ctrl{display:flex;gap:14px;align-items:center;margin-top:24px;flex-wrap:wrap}
-.j-ok{background:var(--ok);color:#fff;box-shadow:0 5px 0 #02301c;font-size:30px;padding:14px 40px}
-.j-no{background:var(--no);color:#fff;box-shadow:0 5px 0 #8f0500;font-size:30px;padding:14px 40px}
+.j-ok{background:var(--ok);color:#fff;box-shadow:0 5px 0 #1f5a26;font-size:30px;padding:14px 40px}
+.j-no{background:var(--no);color:#fff;box-shadow:0 5px 0 #c8161d;font-size:30px;padding:14px 40px}
 .j-check{background:var(--pu);color:#fff;box-shadow:0 5px 0 #4E2DAA;font-size:32px;padding:14px 44px}
 .result.neutral{background:var(--pu-l);border:3px solid var(--pu)}
 .mark{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:18px;background:#fff;border-radius:18px;padding:14px}
@@ -77,14 +77,14 @@ textarea{width:100%;min-height:380px;border:2px solid #f0d6ad;border-radius:18px
 .result.ok{background:var(--ok-l);border:3px solid var(--ok)}
 .result.no{background:var(--no-l);border:3px solid var(--no)}
 .hype{font:800 36px/1.15 'Baloo 2'}
-.result.ok .hype{color:#02301c}.result.no .hype{color:#8f0500}
+.result.ok .hype{color:#1f5a26}.result.no .hype{color:#c8161d}
 .ansline{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
 .tag{background:#fff;border-radius:12px;padding:4px 14px;font-weight:800;font-size:17px;color:var(--muted);letter-spacing:.5px}
 .anskey{font:800 46px 'Baloo 2';color:var(--ok)}
 .why{margin-top:12px;font-size:25px;line-height:1.55;background:#fff;border-radius:16px;padding:12px 18px}
 .why b{color:var(--or-d)}
 .fam{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
-.fw{background:#fff;border:2px solid #f0d6ad;border-radius:16px;padding:8px 16px;font-size:23px;line-height:1.3}
+.fw{background:#fff;border:2px solid #f6cd62;border-radius:16px;padding:8px 16px;font-size:23px;line-height:1.3}
 .fw .w{font-weight:800}
 .fw .t{display:inline-block;background:var(--or-l);color:var(--or-d);font-weight:800;font-size:16px;border-radius:8px;padding:1px 8px;margin-left:6px;vertical-align:middle}
 .fw .m{display:block;font-size:18px;color:var(--muted);font-weight:600}
@@ -113,14 +113,14 @@ textarea{width:100%;min-height:380px;border:2px solid #f0d6ad;border-radius:18px
 .pod .md{font-size:54px;line-height:1}
 .pod .nm{font:800 26px/1.1 'Baloo 2';margin-top:6px}
 .pod .pt{font:800 40px 'Baloo 2'}
-.p1{height:300px;background:linear-gradient(#8f0500,#8f0500)}
+.p1{height:300px;background:linear-gradient(#c8161d,#c8161d)}
 .p2{height:240px;background:linear-gradient(#B9C2CC,#8E99A6)}
-.p3{height:200px;background:linear-gradient(#8f0500,#8f0500)}
+.p3{height:200px;background:linear-gradient(#c8161d,#c8161d)}
 .full{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;text-align:left;margin-top:14px}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 .toast{position:fixed;left:50%;top:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:14px;font-weight:600;z-index:60}
 .kbd{font-size:14px;color:var(--muted);margin-top:12px;text-align:center}
-.kbd span{background:#fff;border:1px solid #f0d6ad;border-radius:6px;padding:1px 7px;font-weight:700}
+.kbd span{background:#fff;border:1px solid #f6cd62;border-radius:6px;padding:1px 7px;font-weight:700}
 </style>
 </head>
 <body>
@@ -271,7 +271,7 @@ let S={names:[],n:50,order:'seq',time:20}, G=null;
 /* audio */
 let AC=null;
 function tone(f,d=.15,type='sine',v=.15,delay=0){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;const t=AC.currentTime+delay;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
-const sfx={win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.18,'triangle',.18,i*.09)),lose:()=>{tone(300,.25,'sawtooth',.12);tone(200,.35,'sawtooth',.12,.2)},spin:()=>tone(600+Math.random()*400,.04,'triangle',.06),tick:()=>tone(880,.06,'square',.05),buzz:()=>tone(150,.6,'square',.12),fan:()=>[523,659,784,659,784,1046].forEach((f,i)=>tone(f,.22,'triangle',.2,i*.15))};
+const sfx={win:()=>{if(window.PU&&PU.sfx){PU.sfx('ok');return}[523,659,784,1046].forEach((f,i)=>tone(f,.18,'triangle',.18,i*.09))},lose:()=>{if(window.PU&&PU.sfx){PU.sfx('no');return}tone(300,.25,'sawtooth',.12);tone(200,.35,'sawtooth',.12,.2)},spin:()=>tone(600+Math.random()*400,.04,'triangle',.06),tick:()=>tone(880,.06,'square',.05),buzz:()=>tone(150,.6,'square',.12),fan:()=>[523,659,784,659,784,1046].forEach((f,i)=>tone(f,.22,'triangle',.2,i*.15))};
 
 /* setup */
 $('names').value=DEFAULT_NAMES.join('\n');

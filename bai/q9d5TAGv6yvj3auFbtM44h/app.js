@@ -56,7 +56,7 @@ const OWN={tap(){bell(1568,0,.25,.09)},pick(){[784,988,1175,1568].forEach((f,i)=
  no(){bell(523,0,.35,.12);bell(415,.16,.5,.12);tone(196,.05,.4,.07,'triangle')},end(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>bell(f,i*.16,.7,.16))},
  win(){[[659,0],[659,.14],[659,.28],[659,.5],[659,.64],[659,.78],[659,1],[784,1.14],[523,1.28],[587,1.42],[659,1.56]].forEach(([f,t])=>bell(f,t,.45,.14))}};
 function sfx(k){if(window.PU&&PU.sfx){PU.sfx(k);return}try{OWN[k]&&OWN[k]()}catch(e){}}
-function confetti(n=40){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#8f0500','#044529','#c8913a','#fff','#f4896a'];for(let i=0;i<n;i++){const s=document.createElement('i');s.className='cf';s.style.left=Math.random()*100+'vw';s.style.background=rnd(cols);s.style.setProperty('--x',(Math.random()*200-100)+'px');s.style.animationDelay=Math.random()*.3+'s';s.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(s);setTimeout(()=>s.remove(),2100)}}
+function confetti(n=40){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#c8161d','#2f7a34','#e39a00','#fff','#f4896a'];for(let i=0;i<n;i++){const s=document.createElement('i');s.className='cf';s.style.left=Math.random()*100+'vw';s.style.background=rnd(cols);s.style.setProperty('--x',(Math.random()*200-100)+'px');s.style.animationDelay=Math.random()*.3+'s';s.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(s);setTimeout(()=>s.remove(),2100)}}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
 const praise=ok=>{const N=curName()||'cả lớp';return ok?rnd([`Dữ vậy chòi ${N}!`,'Số một luôn!','Quá là vuýp!','Dữ z shaoooo!',`Quá đỉnh ${N}!`,`${N} số 1!`]):rnd([`Ê ê ê ${N}…`,'Rồi xong :)))','Huhuhu…',`Nào nào nào ${N}!`,'Rồi xong bó tay!'])};
 
@@ -195,7 +195,7 @@ function eqLabBody(m,b){const xs=[-2,-1,0,1,2,3].filter(x=>Math.abs(m*x+b)<=8);c
  return (xs.length?tabHTML({m,b,xs}):'')+stepHTML({gs:{fig:{x:[-6,6],y:[-8,8],el},cap}})}
 /* lab 2: move two points → rise, run, gradient, midpoint, equation */
 const LABG={x:[-6,6],y:[-6,6]};
-function gradLabBody(){const [x1,y1]=st.lab.A,[x2,y2]=st.lab.B;const ru=x2-x1,ri=y2-y1;const el=[{sg:[x1,y1,x2,y2],c:'#562400',w:3}];
+function gradLabBody(){const [x1,y1]=st.lab.A,[x2,y2]=st.lab.B;const ru=x2-x1,ri=y2-y1;const el=[{sg:[x1,y1,x2,y2],c:'#5a1a0a',w:3}];
  if(ru&&ri)el.push({tri:[x1,y1,x2,y2]});
  let info=`<div class="li"><b>A</b> = (${N(x1)}, ${N(y1)}) &nbsp; <b>B</b> = (${N(x2)}, ${N(y2)})</div><div class="li">run = ${N(x2)} − ${x1<0?'('+N(x1)+')':x1} = <b>${N(ru)}</b></div><div class="li">rise = ${N(y2)} − ${y1<0?'('+N(y1)+')':y1} = <b>${N(ri)}</b></div>`;
  if(ru){const m=ri/ru,b=y1-m*x1;el.unshift({ln:[m,b],c:'#c0281b',w:3,arr:false});info+=`<div class="li big">gradient = <span class="fr"><i>${N(ri)}</i><i>${N(ru)}</i></span> = <b>${GR.frac(m)}</b> ${m>0?'↗':m<0?'↘':'→'}</div><div class="li">equation: <b>${EQ(m,b)}</b></div>`}
@@ -211,7 +211,7 @@ function noteHTML(n){let fig='';
  return `<div class="card note${fig||n.tab?' wide':''}"><h3>${n.h} ${sayT?say(sayT):''}</h3>${n.html?vw(n.html):''}${n.tab?tabHTML(n.tab):''}${fig}${viB(n.vi)}</div>`}
 
 /* ---------- pages ---------- */
-const tabList=()=>[['home','🏠'],...TOP.map(t=>[t.id,`${t.part===1?'G1':'G2'} · ${t.n.replace(/^Final Practice · Graph \d/,'🏁 Final Practice')}`]),['test',`🎁 Final Test`],['res',`🔑 Kết quả & Key`]];
+const tabList=()=>[['home','🏠'],...TOP.map(t=>[t.id,`${t.part===1?'G1':'G2'} · ${t.n.replace(/^Final Practice · Graph \d/,'🏁 Final Practice')}`]),['test',`🧧 Final Test`],['res',`🔑 Kết quả & Key`]];
 function tabs(){$('#tabs').innerHTML=tabList().map(([id,l])=>{const t=ALL.find(x=>x.id===id);const sc=t?topScore(t):null;return `<button data-tab="${id}" class="${st.tab===id?'on':''}">${l}${sc?`<span class="cnt">${sc.d}/${sc.n}</span>`:''}</button>`}).join('')}
 function home(){let D=0,N0=0;ALL.forEach(t=>{const s=topScore(t);D+=s.d;N0+=s.n});
  const gift=(t,lab)=>{const s=topScore(t);const pc=s.n?s.d/s.n:0;return `<button class="gift${t.id==='test'?' big':''}${/^f[pq]$/.test(t.id)?' fin':''}" data-tab="${t.id}"><span class="gi">${t.ic}</span><span class="gn">${lab}${t.n}</span><span class="gv">${t.vn}</span><span class="bar"><i style="width:${pc*100}%"></i></span><span class="gs">${s.d}/${s.n} ⭐</span></button>`};
@@ -219,10 +219,10 @@ function home(){let D=0,N0=0;ALL.forEach(t=>{const s=topScore(t);D+=s.d;N0+=s.n}
  return `<div class="hero"><div><p class="pos" style="margin:0">Maths · Grade 7 · Maths Book p.216–217 · p.263</p><h1 class="title">Graphs 1 &amp; 2 · Linear Graphs</h1>
  <div class="two"><div><p><b>📈 Graph 1 · Graphing Linear Equations</b></p><ul class="agenda"><li>Locate a point when given the coordinates</li><li>Identify and plot coordinates in all four quadrants</li><li>Plot straight-line graphs using a table of values</li></ul></div>
  <div><p><b>⛰️ Graph 2 · Gradient, Midpoint &amp; Equation</b></p><ul class="agenda"><li>Find the gradient and midpoint of a line from its endpoints</li><li>Determine the linear equation y = mx + b from a line</li></ul></div></div>
- <p class="pos"><b>${D}/${N0}</b> ý đã đúng ⭐</p></div>${GR.svg({x:[-3,3],y:[-3,3],u:30,m:16,lab:false,el:[{ln:[1,0],arr:false},{ln:[-2,1],arr:false,c:'#1f5fae'},{p:[1,1],c:'#c8913a'}]},'heroG')}</div>
+ <p class="pos"><b>${D}/${N0}</b> ý đã đúng ⭐</p></div>${GR.svg({x:[-3,3],y:[-3,3],u:30,m:16,lab:false,el:[{ln:[1,0],arr:false},{ln:[-2,1],arr:false,c:'#1f5fae'},{p:[1,1],c:'#e39a00'}]},'heroG')}</div>
  <h2 class="sec ph">📈 Graph 1 · Graphing Linear Equations</h2><div class="gifts">${part(1)}</div>
  <h2 class="sec ph">⛰️ Graph 2 · Gradient, Midpoint &amp; Equation of a Line</h2><div class="gifts">${part(2)}</div>
- <h2 class="sec ph">🎁 Final Test · Graph 1 + 2</h2><div class="gifts">${gift(TEST,'')}</div>`}
+ <h2 class="sec ph">🧧 Final Test · Graph 1 + 2</h2><div class="gifts">${gift(TEST,'')}</div>`}
 function vocabHTML(t){const f=st.fold[t.id];return `<div class="card"><div class="row" style="justify-content:space-between"><h2 class="sec">📖 Vocabulary · ${t.voc.length} words</h2><div class="row"><button class="btn gold" data-radio="${t.id}">${radio===t.id?'⏹ Dừng Radio':'📻 Radio'}</button><button class="btn ghost" data-fold="${t.id}">${f?'Mở rộng':'Thu gọn'}</button></div></div>
  ${f?'':t.voc.map((v,i)=>`<div class="vrow" id="v-${t.id}-${i}"><b class="pos">${i+1}</b><div><span class="w">${v[0]}</span> ${say(v[0])}</div><div><span class="pos">(${v[1]})</span> <span class="ipa">${v[2]}</span></div><div class="vn">${v[3]}</div></div>`).join('')}</div>`}
 const tools=id=>`<div class="row" style="margin:.3em 0 .8em"><button class="btn" data-chkall="${id}">Check cả phần</button><button class="btn ghost" data-redoall="${id}">Làm lại phần này</button></div>`;
@@ -334,10 +334,10 @@ $('#ovBoard').addEventListener('change',e=>{const t=e.target;if(t.dataset.renin!
 $('#ovBoard').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='addName')$('#addBtn').click()});
 
 /* random (fair rotation) + pick */
-function showName(n){const el=$('#drop');el.textContent='🎁 '+n;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');sfx('pick');confetti(30);clearTimeout(showName.t);showName.t=setTimeout(()=>el.classList.remove('on'),1900);st.cur=n;save();head()}
+function showName(n){const el=$('#drop');el.textContent='🧧 '+n;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');sfx('pick');confetti(30);clearTimeout(showName.t);showName.t=setTimeout(()=>el.classList.remove('on'),1900);st.cur=n;save();head()}
 $('#bRand').onclick=()=>{if(st.mode==='solo'){showName(st.solo||DEF);return}const L=live().map(s=>s.n);if(!L.length){toast('Thêm danh sách lớp trước nha!');board();$('#ovBoard').classList.add('on');return}
  let pool=L.filter(n=>!st.called.includes(n));if(!pool.length){st.called=[];pool=L}const n=rnd(pool);st.called.push(n);
- let k=0;const el=$('#drop');const spin=()=>{el.textContent='🎁 '+rnd(L);el.classList.add('on');sfx('tap');if(++k<8)setTimeout(spin,80+k*12);else showName(n)};spin()};
+ let k=0;const el=$('#drop');const spin=()=>{el.textContent='🧧 '+rnd(L);el.classList.add('on');sfx('tap');if(++k<8)setTimeout(spin,80+k*12);else showName(n)};spin()};
 $('#bPick').onclick=()=>{const L=st.mode==='solo'?[st.solo||DEF]:live().map(s=>s.n);$('#pickList').innerHTML=L.length?L.map(n=>`<button class="btn ghost" data-pk="${esc(n)}">${esc(n)}</button>`).join(''):'<p>Chưa có danh sách lớp.</p>';$('#ovPick').classList.add('on')};
 $('#pickList').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;$('#ovPick').classList.remove('on');showName(b.dataset.pk)};
 function head(){$('#bClass').textContent=st.mode==='solo'?'Lớp 7 · '+(st.solo||DEF):'Lớp 7'+(st.cur?' · đang gọi: '+st.cur:'')}
@@ -354,8 +354,8 @@ $('#tReset').onclick=()=>{clearInterval(tRun);tRun=null;tLeft=st.tmin*60;tShow()
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('on')}));
 
 /* decoration */
-$('#lights').innerHTML=Array.from({length:28},(_,i)=>`<i style="background:${['#c8913a','#044529','#fff','#c8913a'][i%4]};animation-delay:${(i%5)*.3}s"></i>`).join('');
-const snowT=setInterval(()=>{if(window.PU){clearInterval(snowT);return}if(document.hidden)return;const s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*10)+'px';s.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),13500)},900);
+$('#lights').innerHTML=Array.from({length:28},(_,i)=>`<i style="background:${['#e39a00','#2f7a34','#fff','#e39a00'][i%4]};animation-delay:${(i%5)*.3}s"></i>`).join('');
+const snowT=setInterval(()=>{if(window.PU){clearInterval(snowT);return}if(document.hidden)return;const s=document.createElement('span');s.className='snow';s.innerHTML='<svg class="tt-e" aria-hidden="true"><use href="#tt-mai"/></svg>';s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*10)+'px';s.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),13500)},900);
 
 /* bridge with Ms.Pu Classroom web kit */
 document.addEventListener('pu:ready',e=>{const d=e.detail||{};

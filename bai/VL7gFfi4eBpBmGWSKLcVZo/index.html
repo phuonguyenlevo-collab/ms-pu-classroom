@@ -8,10 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bar:#8f0500; --head:#8f0500; --band:#ffecc5; --bank:#ffecc5; --htext:#8f0500;
-  --ink:#3a1806; --muted:#7a6a5e; --line:#f0d6ad; --bg:#fffbe9;
-  --ok:#044529; --okbg:#e4efe7; --bad:#8f0500; --badbg:#fffbe9;
-  --acid:#8f0500; --alk:#5a3c9e; --neu:#044529;
+  --bar:#c8161d; --head:#c8161d; --band:#ffdf7a; --bank:#ffdf7a; --htext:#c8161d;
+  --ink:#4a1407; --muted:#7a6a5e; --line:#f6cd62; --bg:#fff3c4;
+  --ok:#2f7a34; --okbg:#e6f4d4; --bad:#c8161d; --badbg:#fff3c4;
+  --acid:#c8161d; --alk:#5a3c9e; --neu:#2f7a34;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -785,7 +785,7 @@ function confetti(n){const c=document.createElement('div');c.className='confetti
 openPick();
 
 /* ===== cầu nối Ms.Uyên (Pu) Classroom ===== */
-document.addEventListener('pu:ready',e=>{const d=e.detail,K=d.mode==='group'?'Cả lớp':d.name,L=d.mode==='group'&&d.roster.length?d.roster.slice():[d.name];try{STUDENTS.length=0;STUDENTS.push({id:'pu_'+K.replace(/\W+/g,'_'),name:K,emoji:'🎄',color:'#D7263D'});setStudent(STUDENTS[0].id);document.getElementById('pick').classList.remove('show');const w=document.getElementById('switchBtn');if(w)w.style.display='none'}catch(x){console.warn('cầu nối',x)}});
+document.addEventListener('pu:ready',e=>{const d=e.detail,K=d.mode==='group'?'Cả lớp':d.name,L=d.mode==='group'&&d.roster.length?d.roster.slice():[d.name];try{STUDENTS.length=0;STUDENTS.push({id:'pu_'+K.replace(/\W+/g,'_'),name:K,emoji:'🌼',color:'#D7263D'});setStudent(STUDENTS[0].id);document.getElementById('pick').classList.remove('show');const w=document.getElementById('switchBtn');if(w)w.style.display='none'}catch(x){console.warn('cầu nối',x)}});
 /* ===== hết cầu nối ===== */
 </script>
 <script src="../../pu-kit.js" data-id="VL7gFfi4eBpBmGWSKLcVZo"></script>
