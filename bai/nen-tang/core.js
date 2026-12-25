@@ -5,7 +5,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const plain=s=>String(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const hsh=t=>{let h=5381;for(const c of t)h=((h*33)^c.codePointAt(0))>>>0;return h.toString(36)};
 const GROUP=window.PU_MODE==='group',CLS=String(window.PU_CLASS||window.PU_STUDENT||'chung'),KEY='pu-'+L.key+'-'+(GROUP?'group':'solo')+'-'+CLS;
-let S={fs:innerWidth<640?1:1.25,snd:1,lock:GROUP?0:5,cur:0,st:{},err:{},rep:5};
+let S={fs:innerWidth<640?1:1.25,snd:1,hold:0,cur:0,st:{},err:{},rep:5};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let V={v:'map'},Q=null,timer=0;
@@ -101,7 +101,7 @@ function newQ(){Q={sel:null,res:null,tok:[],show:0}}
 const RS=()=>S.st[S.cur];const nameOf=i=>ST[i].mix?'Ôn trộn':ST[i].lab?esc(ST[i].grp)+': '+esc(ST[i].n):(i+1)+'. '+esc(ST[i].n);
 function bar(){const s=ST[S.cur],r=RS(),done=V.end?s.items.length:s.test?Object.keys(r.ans||{}).length:s.items.length-new Set(r.q).size,p=done/s.items.length*100;
  return `<div class="rb"><button class="btn" data-nav="${s.lab?'lab':'map'}">← ${s.lab?'Phòng luyện':'Bản đồ'}</button><span class="st pt">${nameOf(S.cur)}</span><div class="rope"><i></i><u style="width:${p}%"></u><svg viewBox="-24 -28 50 78" style="left:${p*.94}%">${HIK}</svg><span>${done}/${s.items.length}</span></div>
- ${GROUP?`<button class="btn" data-a="rand">🎲</button><b id="who">${who()?'🙋 '+esc(who()):''}</b>`:''}${V.card==null&&!V.end&&!s.test&&s.cards?'<button class="btn" data-a="cards">Xem lại bài</button>':''}<button class="btn" data-a="lock" title="Khoá đáp án vài giây để đọc đề">Đọc đề: ${S.lock?S.lock+' giây':'tắt'}</button></div>`}
+ ${GROUP?`<button class="btn" data-a="rand">🎲</button><b id="who">${who()?'🙋 '+esc(who()):''}</b>`:''}${V.card==null&&!V.end&&!s.test&&s.cards?'<button class="btn" data-a="cards">Xem lại bài</button>':''}<button class="btn" data-a="lock" title="Khoá đáp án vài giây để đọc đề">Đọc đề: ${S.hold?String(S.hold).replace('.',',')+' giây':'tắt'}</button></div>`}
 function vRun(){const s=ST[S.cur],r=RS();if(V.end)return `<main class="run">${bar()}${vEnd()}</main>`;
  if(V.card!=null)return `<main class="run">${bar()}<div class="stagew">${card(s.cards[V.card])}<div class="dots">${s.cards.length>1?s.cards.map((_,k)=>`<i${k===V.card?' class="on"':''}></i>`).join(''):''}</div><div class="act">${V.card?'<button class="btn" data-a="cp">← Quay lại</button>':''}<button class="btn p" data-a="cn">${V.card<s.cards.length-1?'Hiểu rồi, tiếp':'Vào luyện tập'}</button></div></div></main>`;
  const i=r.q[0],it=s.items[i];
@@ -121,7 +121,7 @@ function passage(s,it,i){const r=RS();let h=s.read.p.replace(/\[([^\]|]+)\|([^\]
 const readText=s=>plain(s.read.p.replace(/\{(\d+)\} \([^)]+\)/g,(m,n)=>s.items.find(x=>x.bl===+n).a[0]).replace(/\[([^\]|]+)\|[^\]]+\]/g,'$1').replace(/<\/p>/g,' '));
 function derange(s){const n=s.bank.length;for(let z=0;z<60;z++){const p=perm(n,s.n+z);if(p.every((x,k)=>x!==k))return p}return perm(n,s.n)}
 function quest(s,it,i){let pre='';const done=Q.res!=null,retry=!s.test&&RS().first[i]===0&&!done;let q='',b='';
- const ms=done||Q.free||!S.lock||!['mc','two','so','tf'].includes(it.t)?0:Math.min(S.lock,it.t==='so'&&plain(it.q).length<22?2:S.lock)*1000;
+ const ms=done||Q.free||!S.hold||!['mc','two','so','tf'].includes(it.t)?0:Math.min(S.hold,it.t==='so'&&plain(it.q).length<22?2:S.hold)*1000;
  const lk=ms?` lock" data-ms="${ms}`:'';
  const gap=t=>it.q.replace('___',t).replace(/\(([^)]*)\)(?!.*<)/,(m,x)=>it.t==='ty'?`<span class="hint">(${x})</span>`:m);
  const opb=(o,k,cls,l)=>`<button class="op ${cls||''}${done?(k===Q.right?' right':k===Q.sel?' miss':' dim'):Q.sel===k?' sel':''}" data-o="${k}"${done?' disabled':''}>${l?`<span class="L">${l}</span>`:''}<span>${o}</span></button>`;
@@ -203,7 +203,7 @@ function match(d){const it=ST[S.cur].items[RS().q[0]],m=Q.m;if(d.ma!=null){m.a=+
 function act(a){const r=RS(),s=ST[S.cur];
  if(a==='fm'||a==='fp'){S.fs=Math.max(1,Math.min(2.1,+(S.fs+(a==='fp'?.05:-.05)).toFixed(2)));save();fsApply();$('.hd .z b').textContent=Math.round(S.fs*100)+'%'}
  else if(a==='snd'){S.snd=S.snd?0:1;save();if(!S.snd&&au)au.pause();$('[data-a="snd"]').textContent=S.snd?'🔔':'🔕'}
- else if(a==='lock'){S.lock={0:3,3:5,5:0}[S.lock];save();draw()}
+ else if(a==='lock'){S.hold={0:1.5,1.5:2,2:0}[S.hold]||0;save();draw()}
  else if(a==='rand')callRandom();
  else if(a==='cards'){V.card=0;r.card=0;newQ();draw(1)}
  else if(a==='cp'){r.card=--V.card;save();draw(1)}
