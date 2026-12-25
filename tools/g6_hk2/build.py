@@ -75,7 +75,7 @@ for s0 in C.SECS:
     balance(its)
     for i, it in enumerate(its):
         it['n'] = i + 1
-        if it['t'] == 'input' and '@@' in it['q'] and '→' not in it['q'] and ' tả ' not in it['q']:
+        if it['t'] == 'input' and 'say' not in it and '@@' in it['q'] and '→' not in it['q'] and ' tả ' not in it['q']:
             it['say'] = re.sub(r'\b[AB]: |– |\b[a-z]…\s*', '', fill(it['q'], it['a'][0]))
         if it['t'] == 'mcq' and it['q'].count('___') == 1: it['say'] = re.sub(r'[“”]|– ', '', fill(it['q'], plain(it['o'][it['a']])))
         if it['t'] == 'tf': it['sq'] = plain(it['q'])

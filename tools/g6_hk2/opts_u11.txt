@@ -1,0 +1,76 @@
+a|/ə/|art|một (trước phụ âm)
+an|/ən/|art|một (trước nguyên âm)
+the|/ðə/|art|(cái, con…) đó; duy nhất
+air|/eə/|n|không khí
+are|/ɑː/|v|thì, là, ở (số nhiều)
+is|/ɪz/|v|thì, là, ở (số ít)
+at|/æt/|prep|ở, lúc
+in|/ɪn/|prep|trong
+on|/ɒn/|prep|trên
+of|/əv/|prep|của
+for|/fɔː/|prep|cho
+bag|/bæɡ/|n|cái túi
+be|/bi/|v|thì, là, ở
+better|/ˈbetə/|adj|tốt hơn, khoẻ hơn
+borrowed|/ˈbɒrəʊd/|v|đã mượn
+bottle|/ˈbɒtl/|n|cái chai
+bottles|/ˈbɒtlz/|n|những cái chai
+box|/bɒks/|n|cái hộp
+broken|/ˈbrəʊkən/|adj|bị vỡ, hỏng
+clean|/kliːn/|adj|sạch
+collect|/kəˈlekt/|v|thu gom, sưu tầm
+collection|/kəˈlekʃn/|n|bộ sưu tập
+collector|/kəˈlektə/|n|người thu gom, sưu tầm
+containers|/kənˈteɪnəz/|n|những đồ đựng
+create|/kriˈeɪt/|v|tạo ra
+creation|/kriˈeɪʃn/|n|sự sáng tạo, tác phẩm
+cycle|/ˈsaɪkl/|v|đạp xe
+dirt|/dɜːt/|n|bụi bẩn
+dirtily|/ˈdɜːtɪli/|adv|một cách bẩn thỉu
+dirty|/ˈdɜːti/|adj|bẩn
+donate|/dəʊˈneɪt/|v|quyên góp
+donating|/dəʊˈneɪtɪŋ/|v-ing|đang quyên góp
+donation|/dəʊˈneɪʃn/|n|sự quyên góp
+fairs|/feəz/|n|những hội chợ
+fresh|/freʃ/|adj|trong lành
+get|/ɡet/|v|có được, trở nên
+give|/ɡɪv/|v|cho, đưa
+green|/ɡriːn/|adj|xanh, thân thiện môi trường
+harmful|/ˈhɑːmfl/|adj|có hại
+have|/hæv/|v|có
+healthy|/ˈhelθi/|adj|khoẻ mạnh
+hot|/hɒt/|adj|nóng
+ill|/ɪl/|adj|bị bệnh
+make|/meɪk/|v|làm, khiến cho
+must|/mʌst/|modal|phải
+need|/niːd/|n, v|sự cần giúp đỡ; cần
+no|/nəʊ/|det|không
+one|/wʌn/|num|một
+paper|/ˈpeɪpə/|n|giấy
+planted|/ˈplɑːntɪd/|v|đã trồng
+plastic|/ˈplæstɪk/|n|nhựa
+pollute|/pəˈluːt/|v|làm ô nhiễm
+polluted|/pəˈluːtɪd/|adj|bị ô nhiễm
+polluting|/pəˈluːtɪŋ/|v-ing|đang gây ô nhiễm
+presidents|/ˈprezɪdənts/|n|những chủ tịch
+protect|/prəˈtekt/|v|bảo vệ
+protecting|/prəˈtektɪŋ/|v-ing|đang bảo vệ
+protection|/prəˈtekʃn/|n|sự bảo vệ
+recyclable|/ˌriːˈsaɪkləbl/|adj|có thể tái chế
+recycling|/ˌriːˈsaɪklɪŋ/|n|việc tái chế
+reduced|/rɪˈdjuːst/|v|đã giảm
+run|/rʌn/|v|chạy
+safe|/seɪf/|adj|an toàn
+simple|/ˈsɪmpl/|adj|đơn giản
+some|/sʌm/|det|một vài, một ít
+survey|/ˈsɜːveɪ/|n|cuộc khảo sát
+tips|/tɪps/|n|những mẹo
+today|/təˈdeɪ/|adv|hôm nay
+use|/juːz/|v|dùng
+useful|/ˈjuːsfl/|adj|hữu ích
+useless|/ˈjuːsləs/|adj|vô dụng
+walk|/wɔːk/|v|đi bộ
+water|/ˈwɔːtə/|n|nước
+well|/wel/|adj, adv|khoẻ; tốt
+will|/wɪl/|modal|sẽ
+wrapped|/ræpt/|v|đã gói

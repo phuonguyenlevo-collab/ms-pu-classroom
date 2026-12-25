@@ -69,6 +69,44 @@ XU['u10'] = lambda: {
  'x-feed': em('dog', 0, 4, 60) + path('M46 62H92L84 88H54Z', '#c8321e') + '<ellipse cx="69" cy="62" rx="23" ry="7" fill="#8a5526"/>' + em('bone', 56, 40, 26),
  'x-surf': em('laptop', 2, 16, 78) + em('globe-with-meridians', 58, 2, 34) + wifi(41, 40, .6, '#fff'),
 }
+def bin_(x, y, k=1, c='#2f7fd6', ic='recycling-symbol'): # thùng rác tái chế
+    return f'<g transform="translate({x} {y}) scale({k})">' + rect(8, 22, 56, 8, c, 3) + path('M12 32H60L55 88H17Z', c) + rect(28, 16, 16, 7, c, 3) + circ(36, 59, 16, '#fffdf4') + em(ic, 24, 47, 24) + '</g>'
+def pbag(x, y, k=1, c='#e6f4fb', s='#7fa9c4'): # túi hai quai
+    return f'<g transform="translate({x} {y}) scale({k})">' + path('M8 34V8Q14 2 20 8V28Q30 36 40 28V8Q46 2 52 8V34L56 82Q30 90 4 82Z', c, s=s, w=3) + path('M16 44L14 74M44 46L46 72M30 44V60', s=s, w=1.8) + '</g>'
+def tote(x, y, k=1): # túi vải dùng lại được
+    return f'<g transform="translate({x} {y}) scale({k})">' + path('M20 34V20Q20 6 32 6T44 20V34', s='#044529', w=5) + path('M6 30H58L62 86H2Z', '#3fa35b', s='#044529', w=2.5) + em('seedling', 15, 42, 34) + '</g>'
+def pbottle(x, y, k=1): # chai nhựa
+    return f'<g transform="translate({x} {y}) scale({k})">' + rect(14, 0, 14, 9, '#2f7fd6', 2) + path('M15 10H27V18Q38 24 38 34V84Q38 90 32 90H10Q4 90 4 84V34Q4 24 15 18Z', '#cfeefa', s='#5aa6cc', w=2.5) + rect(4, 42, 34, 20, '#2f9fd6') + path('M8 70H34M8 78H34', s='#5aa6cc', w=2) + '</g>'
+def can(x, y, r=0): return f'<g transform="translate({x} {y}) rotate({r})">' + rect(0, 0, 18, 28, '#e0461d', 3) + rect(0, 0, 18, 5, '#c9d3dc', 2) + rect(0, 23, 18, 5, '#c9d3dc', 2) + '</g>'
+def arrow(d, c='#8f0500'): return path(d, s=c, w=5)
+def note(x, y, k=1): return f'<g transform="translate({x} {y}) scale({k})">' + rect(0, 0, 52, 66, '#fffdf4', 3, stroke='#8a5526', stroke_width=2.5) + ''.join(path(f'M8 {14 + i * 11}H44', s='#a9b4bd', w=2.4) for i in range(5)) + '</g>'
+XU['u11'] = lambda: {
+ 'x-reduce': rect(0, 0, 96, 96, '#e2f3e6', 14) + pbag(4, 10, .85) + pbag(62, 52, .42) + arrow('M52 22Q76 22 78 42M70 34L78 44L86 34'),
+ 'x-reuse': rect(0, 0, 96, 96, '#ffecc5', 14) + pbottle(4, 26, .7) + arrow('M36 56H54M47 48L55 56L47 64') + em('tulip', 52, 4, 46) + path('M62 48H88V88Q88 92 84 92H66Q62 92 62 88Z', '#cfeefa', s='#5aa6cc', w=2.5) + rect(62, 60, 26, 14, '#2f9fd6'),
+ 'x-greenbag': rect(0, 0, 96, 96, '#fff6df', 14) + em('baguette-bread', 26, 2, 40) + tote(16, 6, 1),
+ 'x-recyclebin': bin_(10, 0, 1.06),
+ 'x-rubbish': rect(0, 0, 96, 96, '#f1e6d2', 14) + path('M14 88Q4 46 34 34L30 24H52L48 34Q74 44 66 88Z', '#3a4650') + path('M30 34H52', s='#ffd257', w=4) + path('M26 52Q22 66 26 80', s='#6d7b87', w=3) + can(70, 62, 8) + em('banana', 48, 62, 34),
+ 'x-container': rect(6, 40, 84, 46, '#cfeefa', 8, stroke='#5aa6cc', stroke_width=3) + em('sandwich', 10, 44, 38) + em('red-apple', 50, 46, 34) + rect(2, 28, 92, 14, '#3fa35b', 6) + rect(40, 24, 16, 6, '#044529', 3),
+ 'x-plasticbag': rect(0, 0, 96, 96, '#fff6df', 14) + pbag(16, 4, 1.06),
+ 'x-plasticbottle': pbottle(24, 2, 1.02),
+ 'x-glass': path('M24 10H72L65 86Q64 90 60 90H36Q32 90 31 86Z', '#e6f7fd', s='#5aa6cc', w=3) + path('M28 42H68L64 84Q64 87 60 87H36Q32 87 32 84Z', '#8fd3f0') + path('M36 18L39 70', s='#fff', w=4),
+ 'x-paper': note(30, 6, 1.1) + '<g transform="rotate(-8 30 50)">' + note(8, 18, 1.1) + '</g>',
+ 'x-clothes': em('t-shirt', 0, 0, 54) + em('jeans', 46, 6, 50) + em('socks', 4, 50, 42) + em('dress', 48, 50, 46),
+ 'x-gogreen': rect(0, 0, 96, 96, '#d9f0dd', 14) + em('globe-showing-asia-australia', 14, 24, 66) + em('seedling', 30, 0, 36),
+ 'x-plant': rect(0, 0, 96, 96, '#cfeaf7', 14) + rect(0, 72, 96, 24, '#8a5526') + rect(0, 70, 96, 6, '#8bcf6d') + em('person', 0, 22, 54) + em('seedling', 48, 40, 38) + em('deciduous-tree', 62, 2, 32),
+ 'x-save': rect(0, 0, 96, 96, '#e2f3e6', 14) + em('palms-up-together', 16, 40, 64) + em('droplet', 34, 4, 38) + em('coin', 6, 16, 26) + em('deciduous-tree', 66, 10, 28),
+ 'x-turnoff': rect(0, 0, 96, 96, '#2b3550', 14) + em('light-bulb', 6, 8, 46) .replace('<g', '<g opacity=".45"', 1) + rect(56, 34, 32, 50, '#fffdf4', 5, stroke='#8a5526', stroke_width=2.5) + rect(64, 44, 16, 30, '#c9d3dc', 3) + rect(64, 58, 16, 16, '#8f0500', 3) + txt(72, 70, 'OFF', 8, '#fff') + em('backhand-index-pointing-up', 56, 66, 28),
+ 'x-president': rect(0, 0, 96, 96, '#e6f1ff', 14) + em('girl', 18, 4, 58) + path('M10 58H86L80 96H16Z', '#8a5526') + rect(26, 66, 44, 18, '#ffd257', 3) + txt(48, 80, '3Rs', 14, '#562400') + em('microphone', 62, 34, 26),
+ 'x-charity': rect(14, 46, 68, 44, '#c8913a', 3) + path('M14 46L4 34H40L48 46ZM82 46L92 34H56L48 46Z', '#e0b36a') + em('t-shirt', 14, 14, 36) + em('teddy-bear', 46, 10, 38) + rect(14, 46, 68, 44, '#c8913a', 3) + em('red-heart', 32, 52, 32),
+ 'x-inneed': rect(0, 0, 96, 96, '#cfe3ee', 14) + em('house', 40, 10, 50) + path('M0 56Q12 50 24 56T48 56T72 56T96 56V96H0Z', '#4aa9d8') + path('M0 70Q12 64 24 70T48 70T72 70T96 70', s='#8fd3f0', w=3) + em('person-raising-hand', 0, 24, 48),
+ 'x-fair': rect(0, 0, 96, 96, '#fff0d0', 14) + '<g transform="translate(6 4) scale(.88)">' + ''.join(rect(x, 30, 5, 60, '#8a5526') for x in (12, 79)) + ''.join(path(f'M{6 + i * 12} 12H{18 + i * 12}V32Q{12 + i * 12} 42 {6 + i * 12} 32Z', '#2c9a55' if i % 2 == 0 else '#fffdf4') for i in range(7)) + rect(8, 64, 80, 28, '#c8913a', 3) + em('books', 12, 38, 30) + em('open-book', 42, 40, 28) + em('green-book', 66, 42, 22) + '</g>',
+ 'x-survey': em('clipboard', 0, 2, 74) + ''.join(em('check-mark-button', 18, 30 + i * 15, 11) + path(f'M33 {36 + i * 15}H54', s='#6d8296', w=3) for i in range(3)) + em('pencil', 56, 48, 38),
+ 'x-exchange': em('blue-book', 0, 30, 38) + em('orange-book', 58, 30, 38) + arrow('M22 24Q48 0 74 22M66 14L75 24L62 26', '#044529') + arrow('M74 74Q48 98 22 76M30 84L21 74L34 72'),
+ 'x-pickup': rect(0, 0, 96, 96, '#d9f0dd', 14) + rect(0, 76, 96, 20, '#8bcf6d') + em('person-kneeling', -2, 24, 60) + can(50, 68, 80) + bin_(56, 28, .56, '#3fa35b'),
+ 'x-borrow': rect(0, 0, 96, 96, '#ffecc5', 14) + em('woman', 0, 4, 46) + em('boy', 50, 12, 46) + em('open-book', 30, 58, 36) + arrow('M34 8H62M54 2L62 8L54 14', '#044529'),
+ 'x-instead': rect(0, 0, 96, 96, '#fff6df', 14) + pbag(2, 26, .62) + path('M6 32L38 78M38 32L6 78', s='#e0261d', w=5) + tote(50, 22, .66) + em('check-mark-button', 70, 68, 24),
+ 'x-norubbish': rect(0, 0, 96, 96, '#cfeaf7', 14) + path('M0 60Q12 54 24 60T48 60T72 60T96 60V96H0Z', '#4aa9d8') + em('fish', 8, 64, 26) + pbottle(56, 20, .42) + can(34, 26, 20) + '<circle cx="48" cy="44" r="36" fill="none" stroke="#e0261d" stroke-width="7"/>' + path('M23 19L73 69', s='#e0261d', w=7),
+}
 X = XU.get(UID, dict)()
 need = {r[5] for s in C.SETS for r in s['rows']} | {it['pic'] for s in C.SECS for it in s.get('items', []) if it.get('pic')} | {'star'}
 os.makedirs(OUT, exist_ok=True)
