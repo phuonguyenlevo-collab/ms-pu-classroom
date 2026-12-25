@@ -1,0 +1,16 @@
+#!/bin/bash
+# /tmp/speech.json → bai/nen-tang/audio/*.mp3 + audio.js
+cd "$(dirname "$0")/../.."
+python3 - <<'P'
+import json,os
+# chỉ 2 giọng nữ Heart / Bella (chị dặn 25/12)
+V=lambda h:(lambda n:'hb'[n%3] if n%3<2 else 'hb'[n//3%2])(int(h,36))
+o='bai/nen-tang/audio';L=json.load(open('/tmp/speech.json'))
+json.dump([[f'{o}/{h}.mp3',t,V(h)] for h,t in L if not os.path.exists(f'{o}/{h}.mp3')],open('/tmp/gn-jobs.json','w'))
+P
+for i in 0 1; do OMP_NUM_THREADS=2 python3 tools/giong/gen.py /tmp/gn-jobs.json $i 2 & done; wait
+for f in bai/nen-tang/audio/*.new; do [ -e "$f" ] && mv "$f" "${f%.new}"; done
+python3 - <<'P'
+import os,json
+a=sorted(f[:-4] for f in os.listdir('bai/nen-tang/audio') if f.endswith('.mp3'));open('bai/nen-tang/audio.js','w').write('window.GN_AUDIO='+json.dumps(a,separators=(',',':'))+';\n');print(len(a),'mp3')
+P
