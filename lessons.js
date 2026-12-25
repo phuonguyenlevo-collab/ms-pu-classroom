@@ -978,6 +978,7 @@ window.PU_LESSONS=[
 {"id": "gn-to-be", "g": 100, "mon": "English", "loai": "Ôn tập", "ten": "am, is, are · Động từ be", "mota": "Ngữ pháp nền tảng: 16 chặng ngắn từ dễ tới khó (viết tắt, phủ định, câu hỏi, a / an, it’s và its, be hay do) + Phòng luyện hơn 330 câu nhiều dạng; audio và key chi tiết", "an": false, "tt": 59, "path": "bai/nen-tang/to-be/"},
 {"id": "gn-present-simple", "g": 100, "mon": "English", "loai": "Ôn tập", "ten": "Present Simple · Thì hiện tại đơn", "mota": "Ngữ pháp nền tảng: 16 chặng ngắn từ dễ tới khó + Phòng luyện chia thì, điền từ, sắp xếp câu, matching, viết lại, tìm lỗi, dịch, test; audio và key chi tiết", "an": false, "tt": 60, "path": "bai/nen-tang/present-simple/"},
 {"id": "gn-present-continuous", "g": 100, "mon": "English", "loai": "Ôn tập", "ten": "Hiện tại tiếp diễn · Present Continuous", "mota": "Ngữ pháp nền tảng: 16 chặng ngắn từ dễ tới khó (thêm -ing, phủ định, câu hỏi, phân biệt với hiện tại đơn, động từ không thêm -ing) + Phòng luyện hơn 340 câu nhiều dạng; audio và key chi tiết", "an": false, "tt": 61, "path": "bai/nen-tang/present-continuous/"},
+{"id": "gn-this-there", "g": 100, "mon": "English", "loai": "Ôn tập", "ten": "This, that · There is, there are", "mota": "Ngữ pháp nền tảng: 16 ga ngắn từ dễ tới khó (số nhiều, this / that / these / those, there is / are, a / an / some / any, How many) + Phòng luyện gần 300 câu nhiều dạng; audio và key chi tiết", "an": false, "tt": 62, "path": "bai/nen-tang/this-there/"},
 {
 "id": "TRa2rdhizMRDGwCaFmxpdi",
 "g": 100,

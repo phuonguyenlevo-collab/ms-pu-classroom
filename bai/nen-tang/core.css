@@ -91,10 +91,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .cd .act,.dots+.act{justify-content:center}.q .spk{font-size:.62em}
 /* chia đôi */
 .sl{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:start}
-.pg{background:#fff;border-radius:1.1rem;padding:1.1rem 1.3rem;font-size:1.12rem;line-height:1.8;max-height:calc(100dvh - var(--hd) - 150px);overflow:auto;border:2px solid var(--line)}.pg h3{margin:0 0 .4rem;font-size:1.35rem;color:var(--r)}.pg p{margin:.4rem 0}
+.pg{background:#fff;border-radius:1.1rem;padding:1.1rem 1.3rem;font-size:1.12rem;line-height:1.8;max-height:calc(100dvh - var(--hd) - 236px);overflow:auto;border:2px solid var(--line)}.pg h3{margin:0 0 .4rem;font-size:1.35rem;color:var(--r)}.pg p{margin:.4rem 0}
 .pg .vw{border:0;background:none;padding:0;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:.2em;font-weight:500}.pg .hl{background:#ffd98a;border-radius:.3em;box-shadow:0 0 0 .2em #ffd98a}
 .pg .bl{font-weight:700;color:var(--mute);border-bottom:3px solid var(--line);padding:0 .3em;white-space:nowrap}.pg .bl.on{background:var(--c);color:var(--r);border-color:var(--r)}.pg .bl.ok{color:var(--g);border-color:var(--g)}
-.sl .q{font-size:1.5rem}.sl .op{font-size:1.1rem;padding:.55rem .7rem;min-height:3.4rem;gap:.5rem}.sl .fb{grid-template-columns:1fr}.sl .fb .nx{grid-row:auto;grid-column:1;margin-top:.4rem}
+.sl .q{font-size:1.5rem}.sl .ops:not(.c3){grid-template-columns:repeat(auto-fit,minmax(max(8.2rem,40%),1fr))}.nw{white-space:nowrap}.sl .op{font-size:1.1rem;padding:.55rem .7rem;min-height:3.4rem;gap:.5rem}.sl .fb{grid-template-columns:1fr}.sl .fb .nx{grid-row:auto;grid-column:1;margin-top:.4rem}
 #pop{position:fixed;z-index:60;background:var(--g);color:var(--m);border-radius:.8rem;padding:.5rem .9rem;font-size:1.05rem;display:flex;gap:.6rem;align-items:center;box-shadow:0 10px 24px rgba(86,36,0,.28)}
 /* xong chặng */
 .end{text-align:center}.end h2{font-size:2.6rem;margin:0;color:var(--r)}.stars{display:flex;justify-content:center;gap:.6rem;margin:1rem 0}.stars svg{width:4.6rem;height:4.6rem;fill:var(--line)}.stars svg.on{fill:var(--gold);animation:pop .5s cubic-bezier(.2,1.7,.4,1) backwards}.stars svg:nth-child(2).on{animation-delay:.2s}.stars svg:nth-child(3).on{animation-delay:.4s}@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
@@ -123,19 +123,66 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 /* cảnh chèo thuyền vượt thác (scenes.js) */
 :root.river{--g:#0b4f6c;--okb:#dbeff6;--line:#d5dfcf}
 .river .rope{margin-left:26px}.river .map{background:#cdeef6}.river .rope svg{width:52px;height:38px;margin-left:-26px;top:-5px}.river .rope i{background:#cfe6ec}.river .rope u{background:#3fa3c2}
-.fl,.fw{animation:flw 1s linear infinite}.fw{animation-duration:4s}.fl{animation-name:fll}@keyframes fll{to{stroke-dashoffset:-165}}@keyframes flw{to{stroke-dashoffset:-260}}
-.fo{animation:foa 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes foa{50%{transform:scale(.72)}}
-.pd{animation:pad 1.5s ease-in-out infinite;transform-origin:0 -5px}@keyframes pad{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-46deg)}}
-.cl{animation:cld 24s ease-in-out infinite alternate}@keyframes cld{to{transform:translateX(90px)}}
-.fi path,.fi circle{animation:fis 5s ease-in-out infinite}@keyframes fis{0%,70%,100%{transform:translateY(0) rotate(0);opacity:0}76%{opacity:1}84%{transform:translateY(-62px) rotate(-24deg);opacity:1}93%{transform:translateY(0) rotate(26deg);opacity:1}}
-@media (prefers-reduced-motion:reduce){.fl,.fw,.fo,.pd,.cl,.fi *{animation:none}}
+svg .fl,svg .fw{animation:flw 1s linear infinite}svg .fw{animation-duration:4s}svg .fl{animation-name:fll}@keyframes fll{to{stroke-dashoffset:-165}}@keyframes flw{to{stroke-dashoffset:-260}}
+svg .fo{animation:foa 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes foa{50%{transform:scale(.72)}}
+svg .pd{animation:pad 1.5s ease-in-out infinite;transform-origin:0 -5px}@keyframes pad{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-46deg)}}
+svg .cl{animation:cld 24s ease-in-out infinite alternate}@keyframes cld{to{transform:translateX(90px)}}
+svg .fi path,svg .fi circle{animation:fis 5s ease-in-out infinite}@keyframes fis{0%,70%,100%{transform:translateY(0) rotate(0);opacity:0}76%{opacity:1}84%{transform:translateY(-62px) rotate(-24deg);opacity:1}93%{transform:translateY(0) rotate(26deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){svg .fl,svg .fw,svg .fo,svg .pd,svg .cl,svg .fi *{animation:none}}
 /* cảnh phi thuyền */
 :root.space{--g:#24357a;--okb:#e3e8f7;--line:#e2d8c4}
 .space .rope{margin-left:28px}.space .rope svg{width:56px;height:36px;margin-left:-28px;top:-1px}.space .rope i{background:#d8dcec}.space .rope u{background:#d39a35}
 @media(min-width:821px) and (min-aspect-ratio:1001/1000){.space .map{background:#17224f}.space .intro h1{color:#ffd77a}.space .intro p{color:#fffbe9}.space .map .tot{color:#fffbe9}.space .map .tot b{color:#ffd77a}}
-.tw{animation:twk 3.6s ease-in-out infinite}@keyframes twk{50%{opacity:.25}}.ob{animation:obt 2.4s linear infinite}@keyframes obt{to{stroke-dashoffset:-44}}
-.fm{animation:fmm .28s ease-in-out infinite alternate;transform-origin:-34px 0}@keyframes fmm{to{transform:scaleX(.62)}}
-.as{animation:ast 9s ease-in-out infinite alternate}@keyframes ast{from{transform:rotate(-9deg)}to{transform:translateY(-16px) rotate(12deg)}}.sa{animation:ast 13s ease-in-out infinite alternate-reverse}
-.cm{animation:cmt 11s linear infinite}@keyframes cmt{0%{transform:translate(1750px,-120px)}38%,100%{transform:translate(60px,480px)}0%{opacity:1}36%{opacity:1}38%,100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.tw,.ob,.fm,.as,.sa,.cm{animation:none}.cm{display:none}}
+svg .tw{animation:twk 3.6s ease-in-out infinite}@keyframes twk{50%{opacity:.25}}svg .ob{animation:obt 2.4s linear infinite}@keyframes obt{to{stroke-dashoffset:-44}}
+svg .fm{animation:fmm .28s ease-in-out infinite alternate;transform-origin:-34px 0}@keyframes fmm{to{transform:scaleX(.62)}}
+svg .as{animation:ast 9s ease-in-out infinite alternate}@keyframes ast{from{transform:rotate(-9deg)}to{transform:translateY(-16px) rotate(12deg)}}svg .sa{animation:ast 13s ease-in-out infinite alternate-reverse}
+svg .cm{animation:cmt 11s linear infinite}@keyframes cmt{0%{transform:translate(1750px,-120px)}38%,100%{transform:translate(60px,480px)}0%{opacity:1}36%{opacity:1}38%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){svg .tw,svg .ob,svg .fm,svg .as,svg .sa,svg .cm{animation:none}svg .cm{display:none}}
 .space .intro h1{line-height:1.13}
+/* cảnh xe lửa */
+:root.train{--g:#0b6270;--okb:#d9ecea}
+.train .map{background:#f3dc9b}.train .rope{margin-left:32px}.train .rope svg{width:66px;height:35px;margin-left:-33px;top:-6px}.train .rope i{background:#e6cf9c}.train .rope u{background:#7a4a24}.train .intro h1{line-height:1.06;font-size:clamp(30px,3.7vw,68px)}
+svg .wm{animation:wmr 14s linear infinite}@keyframes wmr{to{transform:rotate(360deg)}}
+svg .sm circle{animation:smk 1.8s ease-out infinite}svg .sm circle:nth-child(2){animation-delay:.25s}svg .sm circle:nth-child(3){animation-delay:.5s}@keyframes smk{50%{transform:translate(-5px,-5px)}}
+svg .sb{animation:sbt 16s ease-in-out infinite alternate}@keyframes sbt{from{transform:translate(1105px,318px)}to{transform:translate(1220px,300px)}}
+svg .bl{animation:blt 22s ease-in-out infinite alternate}@keyframes blt{from{transform:translate(330px,470px)}to{transform:translate(352px,415px)}}
+@media (prefers-reduced-motion:reduce){svg .wm,svg .sm circle,svg .sb,svg .bl{animation:none}svg .sb{transform:translate(1130px,316px)}svg .bl{transform:translate(340px,440px)}}
+/* ---- khung cảnh bên trong bài: cảnh nền cố định + bảng nội dung đóng khung theo từng cảnh ---- */
+#scn{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#scn svg{position:absolute;top:0;left:-3%;width:112%;height:100%;transition:transform 1.2s ease-out}#scn svg *{animation-play-state:paused!important}#scn .cm{display:none}
+:root{--fr:#8a5a2b;--fd:#5d3714}
+.rb{background:var(--m);border-radius:14px;padding:7px 14px;margin:10px 0 0;box-shadow:0 0 0 3px var(--fd)}
+.stagew{flex:0 1 auto;position:relative;margin:auto;padding:1.5rem 1.7rem 1.6rem;background:var(--m);border:12px solid var(--fr);border-radius:1.4rem;box-shadow:0 0 0 3px var(--fd),inset 0 0 0 3px var(--fd)}
+.run{gap:0}.run .stagew{margin-block:auto}.run::before{content:"";order:1;flex:0 0 34px}.run .rb{order:0}.run .stagew{order:2}
+.stagew::before,.stagew::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.pgx{position:relative;margin:26px auto 100px;padding:1.5rem 1.7rem 2rem;width:calc(100% - 2.4rem);background:var(--m);border:12px solid var(--fr);border-radius:1.4rem;box-shadow:0 0 0 3px var(--fd),inset 0 0 0 3px var(--fd)}
+.hero{display:block;height:6.6rem;max-width:80%;margin:0 auto .3rem;overflow:visible;animation:hro 1.1s cubic-bezier(.2,1.2,.4,1)}@keyframes hro{from{transform:translateX(-45vw)}}
+.sm:last-child{border-bottom:0}
+.rope{margin-right:46px}.rope span{right:-46px;top:11px;width:42px;text-align:right}.rope svg{z-index:1}.mount .rope{margin-left:18px}
+@media(max-height:800px){.stagew{padding:1rem 1.5rem 1.1rem}.run::before{flex-basis:26px}.q{margin-bottom:.8rem}.fb{margin-top:.8rem;padding:.6rem 1rem}}
+/* leo núi: bảng gỗ cắm hai cọc */
+.mount .stagew::after{left:14%;right:14%;top:100%;height:44px;margin-top:10px;background:linear-gradient(90deg,var(--fd) 0 4px,var(--fr) 4px 22px,var(--fd) 22px 26px,transparent 26px calc(100% - 26px),var(--fd) calc(100% - 26px) calc(100% - 22px),var(--fr) calc(100% - 22px) calc(100% - 4px),var(--fd) calc(100% - 4px))}
+.mount .op:not(.right) .L{background:var(--r);color:var(--m);border-radius:0;clip-path:polygon(0 0,100% 0,78% 50%,100% 100%,0 100%);width:1.8em;padding-right:.25em}
+/* vượt thác: bè gỗ, thanh tròn trên dưới; chữ cái là phao cứu sinh */
+.river{--fr:#a8713a;--fd:#64401c}
+.river .stagew,.river .pgx{border-width:20px 10px;border-radius:14px}
+.river .stagew::before,.river .stagew::after,.river .pgx::before,.river .pgx::after{content:"";position:absolute;z-index:1;pointer-events:none;left:-26px;right:-26px;height:22px;border-radius:11px;border:3px solid var(--fd);background:linear-gradient(90deg,transparent 46px,#f1dcae 46px 52px,#d9b878 52px 58px,#f1dcae 58px 64px,transparent 64px calc(100% - 64px),#f1dcae calc(100% - 64px) calc(100% - 58px),#d9b878 calc(100% - 58px) calc(100% - 52px),#f1dcae calc(100% - 52px) calc(100% - 46px),transparent calc(100% - 46px)),linear-gradient(#cf9656 0 35%,#a8713a 35% 72%,#8a5829 72%)}
+.river .stagew::before,.river .pgx::before{top:-23px}.river .stagew::after,.river .pgx::after{bottom:-23px}
+.river .op:not(.right) .L{width:1.9em;height:1.9em;color:var(--k);background:radial-gradient(circle,#fffbe9 0 54%,transparent 56%),repeating-conic-gradient(from -22deg,#c8321f 0 45deg,#fff 45deg 90deg);box-shadow:0 0 0 1.5px #9c2617}
+/* phi thuyền: màn hình buồng lái có đèn báo và ăng-ten; chữ cái là hành tinh có vành đai */
+.space{--fr:#aeb8d8;--fd:#0f183d}
+.space .stagew,.space .pgx{border-width:14px 14px 30px;border-radius:1.9rem}
+.space .stagew::before,.space .pgx::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;top:-41px;width:74px;height:29px;margin-left:-37px;background:radial-gradient(circle at 37px 6px,#ffd77a 0 5px,#0f183d 5.5px 7.5px,transparent 8px),linear-gradient(#aeb8d8,#aeb8d8) 35px 12px/4px 9px no-repeat,linear-gradient(#aeb8d8,#aeb8d8) 12px 21px/50px 8px no-repeat}
+.space .stagew::after,.space .pgx::after{content:"";position:absolute;z-index:1;pointer-events:none;left:50%;bottom:-23px;width:196px;height:16px;margin-left:-98px;background:radial-gradient(circle,var(--c1,#d6402b) 0 6px,#0f183d 6.5px 8px,transparent 8.5px) 0 0/28px 16px no-repeat,radial-gradient(circle,#ffd77a 0 6px,#0f183d 6.5px 8px,transparent 8.5px) 28px 0/28px 16px no-repeat,radial-gradient(circle,#4fae7c 0 6px,#0f183d 6.5px 8px,transparent 8.5px) 56px 0/28px 16px no-repeat,linear-gradient(#0f183d,#0f183d) 100% 50%/100px 8px no-repeat}
+.space .op .L{position:relative;overflow:visible}.space .op:not(.right) .L{background:#ffd77a;color:#24357a}.space .op .L::after{content:"";position:absolute;left:-.42em;right:-.42em;top:50%;height:.62em;margin-top:-.31em;border:2.5px solid #7d8bc4;border-top-color:transparent;border-radius:50%;transform:rotate(-16deg)}
+.space .op{padding-left:1.3rem}
+/* xe lửa: toa tàu có mái và bánh xe; đáp án là tấm vé */
+.train{--fr:#0b6270;--fd:#063b44}
+.train .stagew{border-width:16px 14px 18px;border-radius:12px 12px 8px 8px;margin-bottom:auto}
+.train .pgx{border-width:16px 14px 18px;border-radius:12px 12px 8px 8px}
+.train .stagew::before,.train .pgx::before{content:"";position:absolute;z-index:1;pointer-events:none;left:-30px;right:-30px;top:-27px;height:19px;border-radius:16px 16px 5px 5px;border:3px solid #4a2a10;background:linear-gradient(#a8622a 0 45%,#7a4a24 45%)}
+.train .stagew::after,.train .pgx::after{content:"";position:absolute;z-index:1;pointer-events:none;left:3%;right:3%;bottom:-54px;height:38px;background:radial-gradient(circle,#ffd77a 0 5px,#4a2a10 5.5px 8px,#c98b4a 8.5px 13px,#4a2a10 13.5px 18px,transparent 18.5px) 0 0/44px 38px space no-repeat;background-image:radial-gradient(circle,#ffd77a 0 5px,#4a2a10 5.5px 8px,#c98b4a 8.5px 13px,#4a2a10 13.5px 18px,transparent 18.5px),radial-gradient(circle,#ffd77a 0 5px,#4a2a10 5.5px 8px,#c98b4a 8.5px 13px,#4a2a10 13.5px 18px,transparent 18.5px),radial-gradient(circle,#ffd77a 0 5px,#4a2a10 5.5px 8px,#c98b4a 8.5px 13px,#4a2a10 13.5px 18px,transparent 18.5px),radial-gradient(circle,#ffd77a 0 5px,#4a2a10 5.5px 8px,#c98b4a 8.5px 13px,#4a2a10 13.5px 18px,transparent 18.5px);background-position:0 0,44px 0,calc(100% - 44px) 0,100% 0;background-size:40px 38px;background-repeat:no-repeat}
+.train .op:not(.right) .L{background:var(--g);color:var(--m);border-radius:.35em}
+.train .ops .op:not(.big){border-style:solid;border-left-width:12px;border-left-color:#d9b25e}.train .ops .op.right:not(.big){border-left-color:var(--g)}.train .ops .op.miss:not(.big){border-left-color:var(--r)}
+@media(max-width:640px){.run{padding-inline:.9rem}.rope{order:3;flex:1 1 100%}.stagew,.pgx{padding:1rem .8rem 1.1rem}.stagew{margin-block:0!important}.river .stagew::before,.river .stagew::after,.river .pgx::before,.river .pgx::after{left:-16px;right:-16px}.train .stagew::before,.train .pgx::before{left:-20px;right:-20px}.pgx{width:calc(100% - 1.8rem);margin-bottom:190px}}
+@media(prefers-reduced-motion:reduce){.hero{animation:none}}
