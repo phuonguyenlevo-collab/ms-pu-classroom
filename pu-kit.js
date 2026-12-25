@@ -43,16 +43,17 @@ const ROOT=new URL('.',ME.src).href;
   const pz=ss.pause.bind(ss),rz=ss.resume.bind(ss);ss.pause=function(){if(KA){try{KA.pause()}catch(e){}}try{pz()}catch(e){}};ss.resume=function(){if(KA){try{KA.play()}catch(e){}}try{rz()}catch(e){}};
   /* ---- giọng Kokoro (mp3 thu sẵn, 3 giọng Heart · Bella · George luân phiên) ----
      Bài gắn pu-kit với data-voice → nạp voice/<mã bài>/list.js (window.PU_VOICE = danh sách mã).
+     File nằm ở voice/chung/ (dùng chung mọi bài); mã có trong PU_VOICE_RIENG thì nằm ở voice/<mã bài>/. Không khai PU_VOICE_RIENG = tất cả ở voice/<mã bài>/.
      Câu nào có mp3 thì phát mp3 thay giọng máy; không có thì vẫn dùng giọng máy như cũ. */
   const VK=t=>String(t||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/[’‘]/g,"'").toLowerCase().replace(/[^a-z0-9']+/g,' ').replace(/\s+/g,' ').replace(/^[\s']+|[\s']+$/g,'');
   const VH=t=>{let h=5381;for(const c of t)h=((h*33)^c.codePointAt(0))>>>0;return h.toString(36)};
-  let VS=null,VB='',KQ=[],KA=null,KU=null;
-  try{const id=document.currentScript&&document.currentScript.dataset;if(id&&id.voice!=null&&id.id){VB=new URL('voice/'+id.id+'/',document.currentScript.src).href;
-    const sc=document.createElement('script');sc.src=VB+'list.js';sc.onload=()=>{VS=new Set(window.PU_VOICE||[])};document.head.appendChild(sc)}}catch(e){}
+  let VS=null,VB='',VC='',VR=null,KQ=[],KA=null,KU=null;
+  try{const id=document.currentScript&&document.currentScript.dataset;if(id&&id.voice!=null&&id.id){VB=new URL('voice/'+id.id+'/',document.currentScript.src).href;VC=new URL('voice/chung/',document.currentScript.src).href;
+    const sc=document.createElement('script');sc.src=VB+'list.js';sc.onload=()=>{VS=new Set(window.PU_VOICE||[]);VR=window.PU_VOICE_RIENG?new Set(window.PU_VOICE_RIENG):null};document.head.appendChild(sc)}}catch(e){}
   const kStop=()=>{KQ=[];const a=KA,u=KU;KA=KU=null;if(a){a.onended=a.onerror=null;try{a.pause()}catch(e){}}if(u)ev(u,'end')};
   function kNext(){if(KA)return;const u=KQ.shift();if(!u)return;const h=VH(VK(u.text));
     if(!VS||!VS.has(h)){speakSys(u);return}
-    const a=new Audio(VB+h+'.mp3');KA=a;KU=u;a.volume=Math.max(0,Math.min(1,u.volume==null?1:u.volume));
+    const a=new Audio((VR&&!VR.has(h)?VC:VB)+h+'.mp3');KA=a;KU=u;a.volume=Math.max(0,Math.min(1,u.volume==null?1:u.volume));
     try{const r=u.rate||1;a.playbackRate=r<.75?.85:(r>1.25?1.15:1)}catch(e){}
     let st=false;const fin=(bad)=>{if(KA!==a)return;KA=KU=null;if(bad&&!st){speakSys(u);return}ev(u,'end');kNext()};
     a.onplaying=()=>{if(!st){st=true;ev(u,'start')}};a.onended=()=>fin(false);a.onerror=()=>fin(true);
