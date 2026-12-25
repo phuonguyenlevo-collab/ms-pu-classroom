@@ -979,6 +979,7 @@ window.PU_LESSONS=[
 {"id": "gn-present-simple", "g": 100, "mon": "English", "loai": "Ôn tập", "ten": "Present Simple · Thì hiện tại đơn", "mota": "Ngữ pháp nền tảng: 16 chặng ngắn từ dễ tới khó + Phòng luyện chia thì, điền từ, sắp xếp câu, matching, viết lại, tìm lỗi, dịch, test; audio và key chi tiết", "an": false, "tt": 60, "path": "bai/nen-tang/present-simple/"},
 {"id": "gn-present-continuous", "g": 100, "mon": "English", "loai": "Ôn tập", "ten": "Hiện tại tiếp diễn · Present Continuous", "mota": "Ngữ pháp nền tảng: 16 chặng ngắn từ dễ tới khó (thêm -ing, phủ định, câu hỏi, phân biệt với hiện tại đơn, động từ không thêm -ing) + Phòng luyện hơn 340 câu nhiều dạng; audio và key chi tiết", "an": false, "tt": 61, "path": "bai/nen-tang/present-continuous/"},
 {"id": "gn-this-there", "g": 100, "mon": "English", "loai": "Ôn tập", "ten": "This, that · There is, there are", "mota": "Ngữ pháp nền tảng: 16 ga ngắn từ dễ tới khó (số nhiều, this / that / these / those, there is / are, a / an / some / any, How many) + Phòng luyện gần 300 câu nhiều dạng; audio và key chi tiết", "an": false, "tt": 62, "path": "bai/nen-tang/this-there/"},
+{"id": "gn-have-must", "g": 100, "mon": "English", "loai": "Ôn tập", "ten": "have, has, have to, must, should", "mota": "Ngữ pháp nền tảng: 16 chặng ngắn từ dễ tới khó (có, không có, phải, không cần, cấm, nên) + Phòng luyện hơn 330 câu nhiều dạng; audio và key chi tiết", "an": false, "tt": 63, "path": "bai/nen-tang/have-must/"},
 {
 "id": "TRa2rdhizMRDGwCaFmxpdi",
 "g": 100,
