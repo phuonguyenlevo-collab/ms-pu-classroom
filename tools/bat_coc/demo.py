@@ -6,7 +6,7 @@ h=open(R+'bat-coc/index.html').read().replace('../starters-world/','')
 h=re.sub(r"<script>/\* chọn bộ từ.*?</script>'\)</script>|<script>/\* chọn bộ từ[\s\S]*?\\/script>'\)</script>",'<script src="g9u7.js"></script><script src="audio-data.js"></script><script>window.BC_NOBACK=1</script>',h)
 assert 'audio-data.js' in h
 open(O+'/index.html','w').write(h)
-for f in ['game.css','game.js','art.js']:shutil.copy(R+'bat-coc/'+f,O)
+for f in ['game.css','game.js','art.js','art2.js']:shutil.copy(R+'bat-coc/'+f,O)
 for f in ['avatar.js','sw-bgm.js']:shutil.copy(R+'starters-world/'+f,O)
 d=open(R+'bat-coc/g9u7.js').read();b=json.loads(d[d.index('window.BC_DATA=')+15:].strip().rstrip(';'))
 open(O+'/g9u7.js','w').write(d.replace(b['audio'],'w/'))
