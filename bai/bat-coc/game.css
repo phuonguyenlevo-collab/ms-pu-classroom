@@ -18,7 +18,7 @@ h1,h2,.goth{font-family:'Grenze Gotisch',serif;font-weight:900;line-height:1;mar
 /* chuẩn bị */
 .setup{max-width:1240px;margin:0 auto;padding:0 1rem 7rem;display:grid;gap:1rem}
 .hero{display:flex;align-items:flex-end;justify-content:center;gap:1rem;color:#fff;text-align:center;min-height:210px}
-.hero h1{font-size:clamp(2.6rem,7vw,5.6rem);color:#fff;text-shadow:0 5px 0 var(--k),0 0 34px #b8ff5a}.hero p{margin:.5rem 0 1rem;font-weight:700;font-size:1.05rem;text-shadow:0 2px 0 var(--k)}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.7rem);color:#fff;text-shadow:0 5px 0 var(--k),0 0 34px #b8ff5a}.hero p{margin:.5rem 0 1rem;font-weight:700;font-size:1.05rem;text-shadow:0 2px 0 var(--k)}
 .hero svg{width:190px;flex:none}.hero .g{width:130px;animation:bob 2.6s ease-in-out infinite}
 .card{padding:1rem 1.1rem}.card h2{font-size:1.9rem;margin-bottom:.6rem}.card h2 small{font:700 .9rem 'Be Vietnam Pro',sans-serif;opacity:.75}
 .row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
@@ -69,7 +69,7 @@ textarea{width:100%;border:3px solid var(--k);border-radius:12px;padding:.6rem;m
 .ans .al{display:inline-flex;flex-direction:column;margin:.1rem .5rem;border:0;background:none;padding:.1rem .3rem;font-weight:900;color:var(--grn)}.ans .al em{font-style:normal;font-size:.6em;font-weight:600;color:var(--k)}
 .famt{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;text-align:left;font-size:.95rem;font-weight:600;margin-top:.5rem;border-top:3px solid var(--k);padding-top:.5rem}.famt b{color:var(--vio)}
 .judge{position:sticky;bottom:0;padding:.55rem .8rem;display:grid;grid-template-columns:auto 1fr;gap:.3rem .8rem;align-items:center}.judge img{height:92px;grid-row:span 2}.judge p{margin:0;font-weight:700}
-.judge .b{font-size:calc(17px*min(var(--z),1.35))}.judge .yes,.judge .no{font-size:calc(21px*min(var(--z),1.35));padding:.5rem 1.2rem;flex:1 1 8rem}
+.judge .b{font-size:calc(17px*min(var(--z),1.35))}.judge .b{white-space:nowrap}.judge .yes,.judge .no{font-size:calc(21px*min(var(--z),1.35));padding:.5rem 1.2rem;flex:1 1 8rem}
 .res{font-family:'Grenze Gotisch',serif;font-weight:900;font-size:2rem;line-height:1.05}
 .cf{position:fixed;width:38px;height:38px;z-index:25;pointer-events:none}.cf svg{width:100%}
 
@@ -96,3 +96,13 @@ textarea{width:100%;border:3px solid var(--k);border-radius:12px;padding:.6rem;m
 .jaw{transform-box:fill-box;transform-origin:50% 0}.talk .jaw{animation:jw .16s infinite alternate}@keyframes jw{to{transform:scaleY(.55)}}.arm{transform-box:fill-box;transform-origin:100% 100%;animation:am 1.8s ease-in-out infinite alternate}@keyframes am{to{transform:rotate(9deg)}}
 @media(max-width:820px){.cell{grid-template-columns:1fr 1fr;height:auto;align-items:end}.mid{grid-column:1/-1;grid-row:2;max-height:none}.vilbox svg,.cage{max-height:34vh}.cage{max-width:27vh;margin:0 auto}.hero svg:not(.x){display:none}.hero .g{display:none}.judge img{display:none}.judge{grid-template-columns:1fr}#top .ttl{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:0s!important;animation-iteration-count:1!important}}
+
+/* giá trị câu hỏi */
+.nx{display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:center;justify-content:center}.nx .b{min-width:44px;padding:0 .5rem;font-size:1.3rem}.nl{font-weight:800}
+.nv,.pr{display:inline-flex;align-items:center;gap:.25em;font-family:'Grenze Gotisch',serif;font-weight:900;line-height:1}.nv{font-size:2.7rem;color:var(--red)}.nv svg,.pr svg{width:.95em;height:.95em}
+.nr b{color:var(--grn)}.nr i{font-style:normal;font-weight:800;color:var(--red);margin-left:.4em}
+.pr{background:var(--gold);border:3px solid var(--k);border-radius:12px;font-size:1.7rem;padding:.1em .5em;margin:.3rem 0}.rules small{display:block;margin-top:.35rem;font-weight:600}
+.hero>div{min-width:0;position:relative;z-index:1}.hero .g svg{width:100%}
+/* chữ to: khung chấm gọn lại để không che câu hỏi */
+.zb .judge{grid-template-columns:1fr;padding:.4rem .6rem}.zb .judge img,.zb .judge p{display:none}.zb .judge .b{font-size:17px;padding:.3rem .7rem}.zb .judge .yes,.zb .judge .no{font-size:22px;flex:1 1 40%}.zb .res{font-size:calc(1.5rem)}.zb .q{padding:.6rem .8rem .8rem}
+.zb .lead{font-size:20px}.zb .pr{font-size:28px;margin:.15rem 0}.zb .q .ask{font-size:clamp(24px,3vw,44px);padding:.25rem .8rem}.zb .plate{font-size:21px}.zb .judge .row{gap:7px}.zb .judge .b{padding:.2rem .5rem;font-size:16px}.zb .fuse{margin-bottom:.3rem}
