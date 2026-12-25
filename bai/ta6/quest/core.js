@@ -19,7 +19,7 @@ let P=AQ.P=Object.assign(NEW(),LS.get(KEY(),{}));
 AQ.save=()=>LS.set(KEY(),AQ.P);
 let bag=[],turn='';const SCORE={d:0,t:0};
 window.PU_GETSCORE=()=>({dung:SCORE.d,tong:SCORE.t,chua:0});
-document.addEventListener('pu:ready',e=>{who=Object.assign({mode:'solo',name:'',cls:'',roster:[]},e.detail);AQ.P=P=Object.assign(NEW(),LS.get(KEY(),{}));bag=[];resetBags();if(who.mode==='group')nextTurn(1);else turn='';label();if(document.body.dataset.scr==='world')AQ.map()});
+document.addEventListener('pu:ready',e=>{who=Object.assign({mode:'solo',name:'',cls:'',roster:[]},e.detail);AQ.P=P=Object.assign(NEW(),LS.get(KEY(),{}));const u0=+new URLSearchParams(location.search).get('u');if(window.G6[u0])P.u=[u0];/* vào từ trang unit: chọn sẵn unit đó */bag=[];resetBags();if(who.mode==='group')nextTurn(1);else turn='';label();if(document.body.dataset.scr==='world')AQ.map()});
 const TK=()=>'pu-thidua-'+LID+(who.cls?'-'+who.cls:'');
 function nextTurn(sil){const R=(who.roster||[]).filter(Boolean);if(!R.length)return;if(!bag.length)bag=shuffle(R.filter(n=>n!==turn));if(!bag.length)bag=R.slice();turn=bag.shift();label();if(!sil)AQ.toast('🎲 Your turn: '+esc(turn))}
 function label(){const b=$('#bTurn');if(who.mode!=='group'||!turn){b.style.display='none';return}b.style.display='';b.textContent='👤 '+turn+' · '+((LS.get(TK(),{pts:{}}).pts||{})[turn]||0)+'⭐'}
