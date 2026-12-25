@@ -1,0 +1,108 @@
+after|/ˈɑːftə/|prep|sau; look after = chăm sóc
+ages|/ˈeɪdʒɪz/|n|những độ tuổi
+appear|/əˈpɪə/|v|xuất hiện
+at|/æt/|prep|ở, lúc
+away|/əˈweɪ/|adv|đi, ra xa; put away = cất
+boy|/bɔɪ/|n|cậu bé
+bring|/brɪŋ/|v|mang đến
+buy|/baɪ/|v|mua
+biggest|/ˈbɪɡɪst/|adj|to nhất
+cheapest|/ˈtʃiːpɪst/|adj|rẻ nhất
+choices|/ˈtʃɔɪsɪz/|n|những lựa chọn
+comfort|/ˈkʌmfət/|n|sự thoải mái
+comfortable|/ˈkʌmftəbl/|adj|thoải mái
+comfortably|/ˈkʌmftəbli/|adv|một cách thoải mái
+country|/ˈkʌntri/|n|đất nước
+danger|/ˈdeɪndʒə/|n|sự nguy hiểm
+dangerous|/ˈdeɪndʒərəs/|adj|nguy hiểm
+dangerously|/ˈdeɪndʒərəsli/|adv|một cách nguy hiểm
+dirty|/ˈdɜːti/|adj|bẩn
+dishes|/ˈdɪʃɪz/|n|bát đĩa
+do|/duː/|v|làm
+does|/dʌz/|v|làm (he, she, it)
+easiest|/ˈiːziɪst/|adj|dễ nhất
+explain|/ɪkˈspleɪn/|v|giải thích
+expressions|/ɪkˈspreʃnz/|n|những nét mặt, biểu cảm
+feels|/fiːlz/|v|cảm thấy (he, she, it)
+few|/fjuː/|det|ít (đếm được)
+for|/fɔː/|prep|cho
+go|/ɡəʊ/|v|đi
+goes|/ɡəʊz/|v|đi (he, she, it)
+good|/ɡʊd/|adj|tốt
+happiest|/ˈhæpiɪst/|adj|vui nhất
+have|/hæv/|v|có
+having|/ˈhævɪŋ/|v-ing|đang có
+help|/help/|v|giúp đỡ
+helpful|/ˈhelpfl/|adj|hay giúp đỡ, hữu ích
+helpless|/ˈhelpləs/|adj|bất lực
+hospitals|/ˈhɒspɪtlz/|n|những bệnh viện
+how|/haʊ/|adv|như thế nào
+in|/ɪn/|prep|trong
+into|/ˈɪntuː/|prep|vào trong
+invented|/ɪnˈventɪd/|v|đã phát minh
+invention|/ɪnˈvenʃn/|n|sự phát minh
+inventor|/ɪnˈventə/|n|nhà phát minh
+is|/ɪz/|v|thì, là, ở
+little|/ˈlɪtl/|det|ít (không đếm được)
+looks|/lʊks/|n|vẻ ngoài; cái nhìn
+make|/meɪk/|v|làm, tạo ra
+makes|/meɪks/|v|làm, tạo ra (he, she, it)
+many|/ˈmeni/|det|nhiều (đếm được)
+meals|/miːlz/|n|những bữa ăn
+might|/maɪt/|modal|có thể (không chắc)
+move|/muːv/|v|di chuyển
+movement|/ˈmuːvmənt/|n|sự chuyển động
+moving|/ˈmuːvɪŋ/|v-ing|đang di chuyển
+much|/mʌtʃ/|det|nhiều (không đếm được)
+must|/mʌst/|modal|phải
+need|/niːd/|v|cần
+noise|/nɔɪz/|n|tiếng ồn
+noisily|/ˈnɔɪzɪli/|adv|một cách ồn ào
+of|/əv/|prep|của
+oldest|/ˈəʊldɪst/|adj|lớn tuổi nhất, cổ nhất
+on|/ɒn/|prep|trên
+pass|/pɑːs/|v|chuyền, đi qua
+polluted|/pəˈluːtɪd/|adj|bị ô nhiễm
+prices|/ˈpraɪsɪz/|n|những mức giá
+protect|/prəˈtekt/|v|bảo vệ
+protected|/prəˈtektɪd/|v|đã bảo vệ
+safe|/seɪf/|adj|an toàn
+school|/skuːl/|n|trường học
+science|/ˈsaɪəns/|n|khoa học
+scientifically|/ˌsaɪənˈtɪfɪkli/|adv|một cách khoa học
+scientist|/ˈsaɪəntɪst/|n|nhà khoa học
+send|/send/|v|gửi
+should|/ʃʊd/|modal|nên
+shows|/ʃəʊz/|n|những buổi trình diễn
+sit|/sɪt/|v|ngồi
+smallest|/ˈsmɔːlɪst/|adj|nhỏ nhất
+smartest|/ˈsmɑːtɪst/|adj|thông minh nhất
+stand|/stænd/|v|đứng; stand for = viết tắt của
+stations|/ˈsteɪʃnz/|n|những trạm
+strongest|/ˈstrɒŋɡɪst/|adj|khoẻ nhất
+surf|/sɜːf/|v|lướt (mạng, sóng)
+take|/teɪk/|v|lấy, mang đi
+takes|/teɪks/|v|lấy, mang đi (he, she, it)
+taller|/ˈtɔːlə/|adj|cao hơn
+than|/ðən/|conj|hơn (so với)
+the|/ðə/|art|(cái, con…) đó; duy nhất
+their|/ðeə/|det|của họ (+ danh từ)
+theirs|/ðeəz/|pron|cái của họ
+them|/ðem/|pron|họ (tân ngữ)
+they|/ðeɪ/|pron|họ (chủ ngữ)
+to|/tuː/|prep|đến, tới
+up|/ʌp/|adv|lên
+washing|/ˈwɒʃɪŋ/|n|việc giặt giũ
+watch|/wɒtʃ/|n, v|đồng hồ đeo tay; xem
+wear|/weə/|v|mặc, đeo
+weigh|/weɪ/|v|cân nặng
+weights|/weɪts/|n|những quả cân
+wettest|/ˈwetɪst/|adj|ẩm ướt nhất
+where|/weə/|adv|ở đâu
+which|/wɪtʃ/|det|cái nào
+who|/huː/|pron|ai
+widest|/ˈwaɪdɪst/|adj|rộng nhất
+will|/wɪl/|modal|sẽ
+yours|/jɔːz/|pron|cái của bạn
+heavyer|/ˈheviə/|adj|nặng hơn
+hotest|/ˈhɒtɪst/|adj|nóng nhất
