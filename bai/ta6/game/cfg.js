@@ -1,0 +1,8 @@
+/* Cấu hình + giọng đọc của ROBO RESCUE: dùng lại mp3 của 6 unit (../uNN/audio), giọng cửa hàng/lời thoại của Starters World, câu riêng trong audio/ */
+window.SW_CFG={lid:'ta6-game',kp:'g6-',base:'../../starters-world/',au2:'../../starters-world/',en:1,units:[7,8,9,10,11,12]};
+window.SW_UNITS=Object.keys(G6).map(n=>({no:+n,t:G6[n].t,vi:'',W:G6[n].W.map(x=>[x.w,x.img,x.vi])}));window.SW_ITEMS={};
+window.G6N={thanks:"Thank you so much! You are very kind.",form:"Choose the right word form!",family:"Find the words in the same family!",save:"Help me, please! Glitch has locked me in the robot lab!",gem:"You got a power core!",free:"You saved me! You are my hero!"};
+window.G6AU=Object.assign({},...(window.G6AL||[]).map(([d,l])=>Object.fromEntries((l||[]).map(h=>[h,d]))));
+window.g6voice=function(SW){SW.isNight=()=>false;SW.town2d=()=>'';SW.townAnimate=()=>{};addEventListener('load',()=>setTimeout(()=>{if(!document.getElementById('game').innerHTML)SW.intro('robo')},60));let cur=null,end=null;const say0=SW.say,stop0=SW.stop;const kill=()=>{if(cur){cur.onended=cur.onerror=null;try{cur.pause()}catch(e){}cur=null}const e=end;end=null;e&&e(false)};
+ SW.stop=function(){kill();return stop0.apply(this,arguments)};
+ SW.say=function(t,who){t=String(t).replace(/’/g,"'");const h=SW.hsh(t),d=G6AU[h];if(!d){kill();return say0.call(this,t,who)}SW.stop();return new Promise(res=>{end=res;const a=cur=new Audio(d+h+'.mp3');a.playbackRate=SW.st.spd;const done=()=>{if(cur===a){cur=null;end=null;res(true)}};a.onended=done;a.onerror=()=>{if(cur===a){cur=null;end=null;say0.call(SW,t,who).then(res)}};a.play().catch(()=>{if(cur===a){cur=null;end=null;res(true)}})})}};

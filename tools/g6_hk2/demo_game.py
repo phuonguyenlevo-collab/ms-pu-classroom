@@ -34,7 +34,7 @@ img = {}
 for d in D.values():
     for w in d['W']: img[w['img']] = 'data:image/svg+xml;base64,' + b64(G + w['img'])
 h = rd(G + 'index.html')
-pre = "window.PU_MODE='solo';window.PU_STUDENT='Guest';try{if(!localStorage.getItem('sw-avatar'))localStorage.setItem('sw-avatar','{}')}catch(e){}" + f'const DI={json.dumps(img)};' \
+pre = "window.PU_MODE='solo';window.PU_STUDENT='Guest';try{if(!localStorage.getItem('sw-avatar'))localStorage.setItem('sw-avatar','{}');if(!localStorage.getItem('g6-robo-S-Guest'))localStorage.setItem('g6-robo-S-Guest','{\"open\":1}')}catch(e){}" + f'const DI={json.dumps(img)};' \
       "window.G6D={};const G6P=o=>Object.assign(G6D,o);const DC={};function DU(k){if(!DC[k]){const s=atob(G6D[k]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);DC[k]=URL.createObjectURL(new Blob([a],{type:'audio/mpeg'}))}return DC[k]}"
 def js(m):
     p = m.group(1).split('?')[0]
@@ -47,4 +47,5 @@ h = re.sub(r'<script>G6A\([^<]*</script>|<script>window\.SW_AUDIO2=[^<]*</script
 h = re.sub(r'<script src="([^"]+)"[^>]*></script>', js, h).replace('<script>window.G6AL', '<script>' + pre + '</script><script>window.G6AL', 1)
 h = re.sub(r'<link rel="stylesheet" href="\.\./\.\./starters-world/world\.css[^>]*>', lambda m: '<style>' + rd(B + 'starters-world/world.css') + '</style>', h).replace('#bUnits,#bVoice{', '#bHero,#iB,#bUnits,#bVoice{')
 h = h.replace('</body>', ''.join(f'<script src="a{u:02d}.js" async></script>' for u in [0, *range(7, 13)]) + '</body>')
+h = h.replace('</title>', '</title><meta name="claude:search" content="Robo Rescue, a side-scrolling English vocabulary platform game for grade 6 (Units 7 to 12). Run, jump, spell words, choose word forms, fight monsters and bosses, collect coins and shop.">', 1)
 open(O + '/index.html', 'w', encoding='utf-8').write(h); print('index', round(len(h) / 1e6, 1), 'MB; giọng', round(total / 1e6, 1), 'MB; thiếu', len(miss), miss[:5])
