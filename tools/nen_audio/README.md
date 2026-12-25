@@ -9,3 +9,11 @@ Web 1.008 MB, mp3 927,8 MB (59.675 file). CHƯA áp dụng: chờ chị nghe th�
 3. Nén mạnh 32 kbps: còn ~68%, nhưng LAME cắt tiếng trên 8 kHz khoảng 12 dB (âm s, sh, th đục đi). 40 kbps kém hơn cách 2 ở cùng cỡ.
 
 Lấy lại bản gốc: trước khi áp dụng đặt nhánh `giong-goc` tại commit main cuối cùng còn bản gốc.
+
+## Chị chốt 25/12/2026: từ lẻ giữ nguyên, câu dài nén mạnh, với điều kiện vẫn nghe rõ, không sai âm
+Cho máy (Whisper base.en, sherpa-onnx) chép lại câu trước/sau khi nén 32k (`kiem_tra_nghe.py`):
+- Heart + Bella: 80 câu, 714 từ, 0 từ khác → nén 32k (`-b:a 32k -compression_level 0`; đừng thêm -cutoff, có câu máy nghe nhầm).
+- George: 150 câu, 18 câu chép khác (nén nhẹ cũng 9/110) → **George giữ nguyên, không nén**. Emma ở góc IELTS chưa thử → giữ nguyên.
+- Dự kiến web còn ~760 MB.
+Khi áp dụng thật: chép lại TỪNG câu Heart/Bella trước và sau; câu nào khác thì giữ bản gốc.
+Gợi ý dọn thêm: `voice/` có một ít file thu nhầm mã lệnh ("prefers reduced motion reduce", "td cell"…).
