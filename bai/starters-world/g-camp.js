@@ -49,6 +49,10 @@ const css=`
 .cp-b{position:absolute;left:50%;top:.5em;transform:translateX(-50%);max-width:88%;background:#fff;border:4px solid var(--ink);border-radius:20px;padding:.35em .8em;font-weight:900;font-size:1.12rem;box-shadow:0 4px 0 var(--ink);display:flex;align-items:center;gap:.5em;z-index:3}
 .cp-b:empty{display:none}.cp-b .who{font-size:1.5rem}.cp-b .rp{border:2px solid var(--ink);background:#ffd23f;border-radius:50%;width:1.9em;height:1.9em;cursor:pointer;flex:none}
 .cp-b.alt{background:#e9ffe6}.cp-b.warn{background:#ffd6d6}
+.cp-sc{position:relative}.cp-b{z-index:4}
+.cp-trv{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.cp-trv .bg{position:absolute;inset:0;overflow:hidden}.cp-trv .bg svg{display:block;width:100%;height:auto;transform-origin:50% 70%}
+.cp-trv .pt{position:absolute;inset:0;width:100%;height:100%}
 .cp-m{position:absolute;right:.5em;bottom:.5em;display:flex;gap:.3em;flex-wrap:wrap;justify-content:flex-end;z-index:3}
 .cp-m span{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:.05em .5em;font-weight:900;display:inline-flex;align-items:center;gap:.25em;font-size:.95rem}
 .cp-m span svg{width:1.7em;height:1.7em}.cp-m span.ok{background:#b8f0a8}
@@ -353,13 +357,45 @@ STEP.say=async st=>{const s=S;show(st.show);st.pre&&st.pre(S.sc);if(st.g)await s
   const loop=async()=>{const sp=$('#cpSpk');if(!sp)return;const said=await SW.speak(sp,{ask:'Bấm micro rồi nói câu trên nhé!',hint:esc(st.t)});if(!alive(s)||done)return;
    if(SW.sim(said,st.t)>=.6){await ok();r()}else{bad('Gần đúng rồi! Nghe mẫu rồi nói lại nhé 💪');SW.say(st.t,'b');setTimeout(()=>{if(alive(s)&&!done)loop()},1200)}};loop()});
  await wait(500)};
+/* ---------- đoàn đi thật theo lời thầy (25/12 chị góp ý): đi thẳng / rẽ trái / rẽ phải → cả đoàn bước đi, cảnh chuyển sang khu mới ---------- */
+const VAR=['scale(1.22) translateX(7%)','scale(1.18) translateX(-8%) translateY(-3%)','scale(1.3) translateX(-2%)','scale(1.15) translateX(9%) translateY(-4%)'];const VFX=['hue-rotate(-14deg) brightness(1.05)','hue-rotate(16deg) saturate(1.15)','brightness(.92) hue-rotate(8deg)','saturate(1.2) hue-rotate(-24deg)'];
+const PROPS=['Party','Tents','TentBag','Fire','Wood','Jelly','Runner','Snake','Box','BoxO','Inc','Pen','Picnic','Hays','Broken','Fixed','Ghost','Capsule','Clue','Alien','OurRocket','RkB','RkF','Rocks','Rain','Storm','Flash','DoorC','Spk'].map(x=>'#cp'+x).join(',');
+function trvOpen(){if(S.trv)return S.trv;const host=$('#cpSc'),svg=host.querySelector('svg'),P=svg.querySelector('#cpParty');const bb=P.getBBox();
+ const mk=()=>{const c=svg.cloneNode(true);c.querySelectorAll('.cp-t,.cp-s,.cp-o,'+PROPS).forEach(e=>e.parentNode&&e.parentNode.removeChild(e));c.removeAttribute('id');return c};
+ const d=document.createElement('div');d.className='cp-trv';const vb=svg.getAttribute('viewBox')||'0 0 1200 700';
+ d.innerHTML=`<div class="bg"></div><div class="bg"></div><svg class="pt" viewBox="${vb}" preserveAspectRatio="xMidYMin meet"><g class="pg"></g></svg>`;
+ const [a,b]=d.querySelectorAll('.bg');a.appendChild(mk());b.appendChild(mk());b.style.opacity=0;
+ const pc=P.cloneNode(true);pc.removeAttribute('id');pc.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));d.querySelector('.pg').appendChild(pc);
+ host.appendChild(d);P.style.visibility='hidden';const W=+vb.split(/\s+/)[2]||1200;
+ S.trv={d,cur:a,nxt:b,pg:d.querySelector('.pg'),bb,W,vi:-1};return S.trv}
+function trvClose(){const T=S&&S.trv;if(!T)return;T.d.parentNode&&T.d.parentNode.removeChild(T.d);const P=q$('#cpParty');if(P)P.style.visibility='';S.trv=null}
+const anim=(el,kf,ms,ease)=>el.animate(kf,{duration:ms,easing:ease||'ease-in-out',fill:'forwards'}).finished.catch(()=>{});
+async function travel(k,last){const T=trvOpen();const {bb,W,pg}=T;const cx=bb.x+bb.w/2,foot=bb.y+bb.h;
+ const kind={straight:'zoom',north:'up',up:'up',south:'down',down:'down',left:'left',west:'left',fleft:'left',right:'right',east:'right',fright:'right'}[k]||'zoom';
+ T.vi=(T.vi+1)%VAR.length;const sv=T.nxt.querySelector('svg');sv.style.transform=last?'none':VAR[T.vi];sv.style.filter=last?'none':VFX[T.vi];
+ const cur=T.cur,nxt=T.nxt,px=v=>`translate(${v[0]}px,${v[1]}px) scale(${v[2]||1})`;const tf=v=>({transform:px(v)});
+ const off=W-bb.x+40,offL=-(bb.x+bb.w+40);pg.style.transformOrigin=`${cx}px ${foot}px`;
+ if(kind==='left'||kind==='right'){const L=kind==='left';
+  await anim(pg,[tf([0,0]),tf([L?offL:off,-10])],900,'ease-in');
+  nxt.style.opacity=1;await Promise.all([anim(cur,[{transform:'translateX(0)'},{transform:`translateX(${L?100:-100}%)`}],800),anim(nxt,[{transform:`translateX(${L?-100:100}%)`},{transform:'translateX(0)'}],800)]);
+  await anim(pg,[tf([L?off:offL,-10]),tf([0,0])],1100,'ease-out')}
+ else if(kind==='zoom'){const vx=W/2-cx,vy=(W*.36)-foot;
+  await Promise.all([anim(pg,[{transform:px([0,0]),opacity:1},{transform:px([vx,vy,.35]),opacity:0}],1100,'ease-in'),anim(cur,[{transform:'scale(1)',opacity:1},{transform:'scale(1.45)',opacity:0}],1100,'ease-in')]);
+  nxt.style.opacity=1;await anim(nxt,[{transform:'scale(.82)',opacity:0},{transform:'scale(1)',opacity:1}],650,'ease-out');
+  await anim(pg,[{transform:px([0,260]),opacity:1},{transform:px([0,0]),opacity:1}],900,'ease-out')}
+ else{const U=kind==='up';
+  await anim(pg,[tf([0,0]),tf([60,U?-560:300])],900,'ease-in');
+  nxt.style.opacity=1;await Promise.all([anim(cur,[{transform:'translateY(0)'},{transform:`translateY(${U?100:-100}%)`}],800),anim(nxt,[{transform:`translateY(${U?-100:100}%)`},{transform:'translateY(0)'}],800)]);
+  await anim(pg,[tf([-60,U?320:-560]),tf([0,0])],1000,'ease-out')}
+ T.cur=nxt;T.nxt=cur;cur.getAnimations().forEach(a=>a.cancel());cur.style.opacity=0;
+ if(last)trvClose()}
 STEP.dir=async st=>{const s=S;const btn=k=>`<button class="cp-arw" data-k="${k}">${ARW[k]}</button>`;
  if(st.intro)await say(st.intro);
  for(let ri=0;ri<st.rounds.length;ri++){if(!alive(s))return;const r=st.rounds[ri];const line=dirLine(r);let k=0;
   act(`<div class="vi">Nghe thầy nói rồi bấm nút theo đúng thứ tự (${ri+1}/${st.rounds.length})</div><div class="cp-trail" id="cpTr">${r.map(()=>'⬜').join('')}</div><div class="cp-row">${st.keys.map(btn).join('')}</div><button class="pb sm blue" data-again>🔊 Nghe lại</button>`);
   say(line);
   await new Promise(res=>{S.onAct=e=>{if(e.target.closest('[data-again]')){say(line);return}const b=e.target.closest('[data-k]');if(!b)return;
-   if(b.dataset.k===r[k]){k++;SW.sfx('tap');$('#cpTr').innerHTML=r.map((x,i)=>i<k?ARW[x]:'⬜').join('');const p=q$('#cpParty');p.classList.remove('walkgo');void p.getBBox();p.classList.add('walkgo');if(k>=r.length){good();setTimeout(res,700)}}
+   if(S.mv)return;if(b.dataset.k===r[k]){k++;SW.sfx('tap');$('#cpTr').innerHTML=r.map((x,i)=>i<k?ARW[x]:'⬜').join('');const done=k>=r.length,last=done&&ri===st.rounds.length-1;S.mv=1;$$('.cp-arw').forEach(x=>x.disabled=true);travel(r[k-1],last).then(()=>{if(!alive(s))return;S.mv=0;$$('.cp-arw').forEach(x=>x.disabled=false);if(done){good();setTimeout(res,300)}})}
    else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400);bad('Nghe lại nhé: “'+esc(line)+'”');k=0;$('#cpTr').innerHTML=r.map(()=>'⬜').join('');say(line)}}})}
  st.after&&st.after(S.sc);await say(HARD?'Great! You are a good leader.':'Great job, leader!');};
 STEP.find=async st=>{const s=S;show(st.show);const need=Object.assign({},st.need);const got={};Object.keys(need).forEach(k=>got[k]=0);
