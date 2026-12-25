@@ -370,25 +370,42 @@ function trvOpen(){if(S.trv)return S.trv;const host=$('#cpSc'),svg=host.querySel
  S.trv={d,cur:a,nxt:b,pg:d.querySelector('.pg'),bb,W,vi:-1};return S.trv}
 function trvClose(){const T=S&&S.trv;if(!T)return;T.d.parentNode&&T.d.parentNode.removeChild(T.d);const P=q$('#cpParty');if(P)P.style.visibility='';S.trv=null}
 const anim=(el,kf,ms,ease)=>el.animate(kf,{duration:ms,easing:ease||'ease-in-out',fill:'forwards'}).finished.catch(()=>{});
-async function travel(k,last){const T=trvOpen();const {bb,W,pg}=T;const cx=bb.x+bb.w/2,foot=bb.y+bb.h;
- const kind={straight:'zoom',north:'up',up:'up',south:'down',down:'down',left:'left',west:'left',fleft:'left',right:'right',east:'right',fright:'right'}[k]||'zoom';
+/* 25/12 lần 2 (chị góp ý: đừng đẩy nguyên khối cảnh) → cảnh đứng yên, TỪNG BẠN bước đi (nhún từng bước, lần lượt nối đuôi), ra khỏi khung rồi cảnh mờ dần sang khu mới, cả đoàn bước vào */
+function mems(T){if(T.ms)return T.ms;const pc=T.pg.firstElementChild;const out=[];
+ [...pc.children].forEach(ch=>{const w=document.createElementNS('http://www.w3.org/2000/svg','g');w.setAttribute('class','mv');pc.insertBefore(w,ch);w.appendChild(ch);
+  let bx;try{bx=w.getBBox()}catch(e){bx={x:0,y:0,width:0,height:0}}if(bx.width<20)return;
+  out.push({w,x:bx.x,r:bx.x+bx.width,cx:bx.x+bx.width/2,foot:bx.y+bx.height,legs:[...w.querySelectorAll('.walk')]})});
+ return T.ms=out}
+function stepOn(m,i){m.st=m.legs.map(l=>{l.style.transformBox='fill-box';l.style.transformOrigin='50% 100%';
+  return l.animate([{transform:'translateY(0) rotate(-3deg)'},{transform:'translateY(-10px) rotate(0deg)',offset:.25},{transform:'translateY(0) rotate(3deg)',offset:.5},{transform:'translateY(-10px) rotate(0deg)',offset:.75},{transform:'translateY(0) rotate(-3deg)'}],{duration:720,iterations:Infinity,delay:-(i*190)%720})})}
+function stepOff(m){(m.st||[]).forEach(a=>a.cancel());m.st=null}
+/* mỗi bạn đi theo một chuỗi khung hình; lead = thứ tự xuất phát (người dẫn đầu đi trước) */
+function walkAll(ms,order,kf,ms0,gap){return Promise.all(order.map((m,i)=>new Promise(res=>{setTimeout(()=>{stepOn(m,i);
+  const a=m.w.animate(kf(m),{duration:ms0,easing:'linear',fill:'forwards'});a.finished.catch(()=>{}).then(()=>{stepOff(m);res()})},i*gap)})))}
+async function travel(k,last){const T=trvOpen();const {W}=T;const ms=mems(T);
+ const kind={straight:'up',north:'up',up:'up',south:'down',down:'down',left:'left',west:'left',fleft:'left',right:'right',east:'right',fright:'right'}[k]||'up';
  T.vi=(T.vi+1)%VAR.length;const sv=T.nxt.querySelector('svg');sv.style.transform=last?'none':VAR[T.vi];sv.style.filter=last?'none':VFX[T.vi];
- const cur=T.cur,nxt=T.nxt,px=v=>`translate(${v[0]}px,${v[1]}px) scale(${v[2]||1})`;const tf=v=>({transform:px(v)});
- const off=W-bb.x+40,offL=-(bb.x+bb.w+40);pg.style.transformOrigin=`${cx}px ${foot}px`;
- if(kind==='left'||kind==='right'){const L=kind==='left';
-  await anim(pg,[tf([0,0]),tf([L?offL:off,-10])],900,'ease-in');
-  nxt.style.opacity=1;await Promise.all([anim(cur,[{transform:'translateX(0)'},{transform:`translateX(${L?100:-100}%)`}],800),anim(nxt,[{transform:`translateX(${L?-100:100}%)`},{transform:'translateX(0)'}],800)]);
-  await anim(pg,[tf([L?off:offL,-10]),tf([0,0])],1100,'ease-out')}
- else if(kind==='zoom'){const vx=W/2-cx,vy=(W*.36)-foot;
-  await Promise.all([anim(pg,[{transform:px([0,0]),opacity:1},{transform:px([vx,vy,.35]),opacity:0}],1100,'ease-in'),anim(cur,[{transform:'scale(1)',opacity:1},{transform:'scale(1.45)',opacity:0}],1100,'ease-in')]);
-  nxt.style.opacity=1;await anim(nxt,[{transform:'scale(.82)',opacity:0},{transform:'scale(1)',opacity:1}],650,'ease-out');
-  await anim(pg,[{transform:px([0,260]),opacity:1},{transform:px([0,0]),opacity:1}],900,'ease-out')}
- else{const U=kind==='up';
-  await anim(pg,[tf([0,0]),tf([60,U?-560:300])],900,'ease-in');
-  nxt.style.opacity=1;await Promise.all([anim(cur,[{transform:'translateY(0)'},{transform:`translateY(${U?100:-100}%)`}],800),anim(nxt,[{transform:`translateY(${U?-100:100}%)`},{transform:'translateY(0)'}],800)]);
-  await anim(pg,U?[tf([-60,320]),tf([0,0])]:[tf([offL,0]),tf([0,0])],1000,'ease-out')}
+ const cur=T.cur,nxt=T.nxt;const minX=Math.min(...ms.map(m=>m.x)),maxX=Math.max(...ms.map(m=>m.r));
+ const tr=(x,y,sc,op)=>({transform:`translate(${x}px,${y}px) scale(${sc==null?1:sc})`,opacity:op==null?1:op});
+ ms.forEach(m=>{m.w.style.transformOrigin=`${m.cx}px ${m.foot}px`});
+ const SP=.55,gap=160;let order,dur;
+ if(kind==='left'||kind==='right'){const R=kind==='right';order=[...ms].sort((p,q)=>R?q.cx-p.cx:p.cx-q.cx);
+  const dOut=R?W-minX+40:-(maxX+40);dur=Math.abs(dOut)/SP;
+  await walkAll(ms,order,()=>[tr(0,0),tr(dOut*.5,-4),tr(dOut,0)],dur,gap);
+  await fade(cur,nxt);
+  const dIn=R?-(maxX+40):W-minX+40;dur=Math.abs(dIn)/SP;
+  await walkAll(ms,order,()=>[tr(dIn,0),tr(dIn*.5,-4),tr(0,0)],dur,gap)}
+ else{const U=kind==='up';const hz=-230;
+  order=[...ms].sort((p,q)=>U?Math.abs(p.cx-W/2)-Math.abs(q.cx-W/2):Math.abs(q.cx-W/2)-Math.abs(p.cx-W/2));
+  const vx=m=>(W/2-m.cx)*.55;
+  if(U)await walkAll(ms,order,m=>[tr(0,0,1,1),tr(vx(m)*.5,hz*.5,.68,1),tr(vx(m),hz,.4,0)],2100,gap);
+  else await walkAll(ms,order,()=>[tr(0,0,1,1),tr(0,150,1.12,1),tr(0,330,1.22,1)],1500,gap);
+  await fade(cur,nxt);
+  if(U)await walkAll(ms,order.slice().reverse(),()=>[tr(0,330,1.22,1),tr(0,150,1.12,1),tr(0,0,1,1)],1500,gap);
+  else await walkAll(ms,order.slice().reverse(),m=>[tr(vx(m),hz,.4,0),tr(vx(m)*.5,hz*.5,.68,1),tr(0,0,1,1)],2100,gap)}
  T.cur=nxt;T.nxt=cur;cur.getAnimations().forEach(a=>a.cancel());cur.style.opacity=0;
  if(last)trvClose()}
+async function fade(cur,nxt){const pt=nxt.parentNode.querySelector('.pt');nxt.parentNode.insertBefore(nxt,pt);nxt.style.opacity=0;cur.style.opacity=1;await anim(nxt,[{opacity:0},{opacity:1}],750);nxt.getAnimations().forEach(a=>a.cancel());nxt.style.opacity=1}
 STEP.dir=async st=>{const s=S;const btn=k=>`<button class="cp-arw" data-k="${k}">${ARW[k]}</button>`;
  if(st.intro)await say(st.intro);
  for(let ri=0;ri<st.rounds.length;ri++){if(!alive(s))return;const r=st.rounds[ri];const line=dirLine(r);let k=0;

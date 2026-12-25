@@ -1,7 +1,7 @@
 /* 🎵 NHẠC NỀN RIÊNG CỦA THẾ GIỚI GAME (25/12 chị dặn): mỗi game / mỗi map một bản nhạc, không dùng nhạc chung của web.
    Nhạc tự soạn, phát bằng Web Audio (không cần file mp3): vui tươi cho nhà hàng / siêu thị / thị trấn,
    rùng rợn cho rừng đêm và trường cũ có ma, nhạc đảo, nhạc đền cổ, nhạc nông trại, nhạc vũ trụ…
-   - Nút 🎵 trên thanh trên cùng: Nhạc to → Nhạc nhỏ → Tắt (lưu localStorage <kp>bgm).
+   - Nút 🎵 trên thanh trên cùng → khung chỉnh: bật/tắt + thanh âm lượng 0–100% (localStorage <kp>bgm = on|tat, <kp>bgm-vol).
    - Khi nhân vật đang nói, nhạc tự nhỏ lại để HS nghe rõ.
    - window.SW_BGM.play(id) / .stop() / .render(id,sec) (bản demo) / .THEMES */
 (function(){
@@ -125,12 +125,12 @@ function schedule(th,I,t0,from,to,step){ // lên lịch các nốt trong khoản
 
 let ac=null,G=null,cur=null,timer=null,pos=0,t0=0,duck=1;
 const KP=(window.SW_CFG&&window.SW_CFG.kp)||'sw-';
-const LEV={to:.55,nho:.25,tat:0};let mode=localStorage.getItem(KP+'bgm')||'to';if(!LEV.hasOwnProperty(mode))mode='to';
-const gainNow=()=>LEV[mode]*duck;
+let on=localStorage.getItem(KP+'bgm')!=='tat';let vol=+(localStorage.getItem(KP+'bgm-vol')||(localStorage.getItem(KP+'bgm')==='nho'?30:60));if(!(vol>=0&&vol<=100))vol=60;
+const gainNow=()=>on?(vol/100)*.9*duck:0;
 function ensure(){if(ac)return true;try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return false}G=build(ac,ac.destination);G.master.gain.value=0;return true}
 function tick(){if(!cur||!ac)return;const th=T[cur],step=60/th.bpm/4;const ahead=ac.currentTime+.35;
  while(t0+pos*step<ahead){schedule(th,G.I,t0,pos,pos+1,step);pos++}}
-function play(id){if(!T[id])id='town';if(cur===id&&timer)return;stop(true);cur=id;if(mode==='tat'||!ensure())return;
+function play(id){if(!T[id])id='town';if(cur===id&&timer)return;stop(true);cur=id;if(!on||!ensure())return;
  if(ac.state!=='running')ac.resume();G.wet.gain.value=T[id].rev||.2;const now=ac.currentTime;G.master.gain.cancelScheduledValues(now);G.master.gain.setValueAtTime(0.0001,now);G.master.gain.linearRampToValueAtTime(gainNow(),now+1.2);
  pos=0;t0=now+.08;timer=setInterval(tick,90);tick()}
 function stop(keep){clearInterval(timer);timer=null;if(ac&&G){const now=ac.currentTime;G.master.gain.cancelScheduledValues(now);G.master.gain.setValueAtTime(G.master.gain.value,now);G.master.gain.linearRampToValueAtTime(0.0001,now+.4)}
@@ -138,23 +138,37 @@ function stop(keep){clearInterval(timer);timer=null;if(ac&&G){const now=ac.curre
  /* tạo đồ thị mới cho bản sau để nốt cũ không chồng lên */
  if(ac&&G){const old=G;setTimeout(()=>{try{old.master.disconnect()}catch(e){}},600);G=build(ac,ac.destination);G.master.gain.value=0}}
 function setDuck(on){duck=on?.35:1;if(ac&&G&&timer){const now=ac.currentTime;G.master.gain.cancelScheduledValues(now);G.master.gain.setTargetAtTime(gainNow(),now,.15)}}
-function setMode(m){mode=m;localStorage.setItem(KP+'bgm',m);const id=cur;if(m==='tat'){stop(true)}else if(id){if(timer){setDuck(duck<1)}else{cur=null;play(id)}}label()}
+function ramp(){if(ac&&G&&timer){const now=ac.currentTime;G.master.gain.cancelScheduledValues(now);G.master.gain.setTargetAtTime(Math.max(gainNow(),.0001),now,.08)}}
+function setOn(b){on=!!b;localStorage.setItem(KP+'bgm',on?'on':'tat');const id=cur;if(!on){stop(true)}else if(id){if(timer)ramp();else{cur=null;play(id)}}label()}
+function setVolume(v){vol=Math.max(0,Math.min(100,Math.round(v)));localStorage.setItem(KP+'bgm-vol',vol);if(!on&&vol>0){setOn(true);return}ramp();label()}
+function setMode(m){if(m==='tat')setOn(false);else{if(m==='nho')vol=30;if(m==='to')vol=60;localStorage.setItem(KP+'bgm-vol',vol);setOn(true)}}
 /* bản demo: dựng nhạc ra AudioBuffer (OfflineAudioContext) */
 async function render(id,sec){const th=T[id];const oac=new OfflineAudioContext(2,44100*sec,44100);const g=build(oac,oac.destination);g.master.gain.value=.6;g.wet.gain.value=th.rev||.2;
  const step=60/th.bpm/4;schedule(th,g.I,.05,0,Math.floor((sec-.5)/step),step);const b=await oac.startRendering();return b}
 
 /* ---------------- nút trên thanh + nối vào thế giới game ---------------- */
-const LBL={to:'🎵 Nhạc to',nho:'🎶 Nhạc nhỏ',tat:'🔇 Tắt nhạc'};
-function label(){const b=document.getElementById('bBgm');if(b)b.textContent=LBL[mode]}
+function label(){const b=document.getElementById('bBgm');if(b)b.textContent=on?(vol>0?'🎵 Nhạc '+vol+'%':'🔈 Nhạc 0%'):'🔇 Nhạc tắt';const q=document.getElementById('bgmPop');if(q){q.querySelector('[data-on]').textContent=on?'🔇 Tắt nhạc':'🎵 Bật nhạc';q.querySelector('b').textContent=vol+'%';q.querySelector('input').value=vol}}
+function pop(b){let q=document.getElementById('bgmPop');if(q){q.parentNode.removeChild(q);return}
+ q=document.createElement('div');q.id='bgmPop';const r=b.getBoundingClientRect();
+ q.style.cssText=`position:fixed;z-index:9999;top:${r.bottom+8}px;left:${Math.max(8,Math.min(innerWidth-298,r.left+r.width/2-145))}px;width:290px;box-sizing:border-box;background:#fffbe9;border:4px solid #3a1f12;border-radius:18px;box-shadow:5px 6px 0 #3a1f12;padding:12px 14px;font:700 15px 'Be Vietnam Pro',system-ui,sans-serif;color:#3a1f12`;
+ q.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span>🎵 Nhạc nền game</span><button data-x style="border:0;background:none;font-size:20px;cursor:pointer">✕</button></div>`+
+  `<div style="display:flex;align-items:center;gap:8px"><span>🔈</span><input type="range" min="0" max="100" step="5" style="flex:1;accent-color:#e8590c;height:28px"><span>🔊</span><b style="min-width:44px;text-align:right"></b></div>`+
+  `<div style="display:flex;gap:6px;margin-top:8px">${[25,50,75,100].map(v=>`<button data-v="${v}" style="flex:1;border:3px solid #3a1f12;border-radius:10px;background:#ffecc5;font:800 13px inherit;padding:5px 0;cursor:pointer">${v}%</button>`).join('')}</div>`+
+  `<button data-on style="width:100%;margin-top:8px;border:3px solid #3a1f12;border-radius:12px;background:#ffd23f;font:800 14px inherit;padding:7px;cursor:pointer"></button>`+
+  `<div style="font-weight:500;font-size:12px;margin-top:6px;opacity:.75">Nhân vật nói thì nhạc tự nhỏ lại.</div>`;
+ document.body.appendChild(q);const inp=q.querySelector('input');inp.oninput=()=>setVolume(+inp.value);
+ q.onclick=e=>{const t=e.target;if(t.closest('[data-x]'))q.parentNode.removeChild(q);else if(t.dataset.v)setVolume(+t.dataset.v);else if(t.closest('[data-on]'))setOn(!on)};
+ const away=e=>{if(!document.getElementById('bgmPop')){document.removeEventListener('pointerdown',away,true);return}if(!q.contains(e.target)&&e.target!==b){q.parentNode&&q.parentNode.removeChild(q);document.removeEventListener('pointerdown',away,true)}};
+ setTimeout(()=>document.addEventListener('pointerdown',away,true),0);label()}
 function themeFor(id,lv){const g=GAME[id];return Array.isArray(g)?g[lv]||g[0]:g||'town'}
 function hook(){const SW=window.SW;if(!SW||SW.__bgm)return;SW.__bgm=1;
- const top=document.getElementById('bVoice');if(top&&!document.getElementById('bBgm')){const b=document.createElement('button');b.className='pb';b.id='bBgm';b.title='Nhạc nền của game: to / nhỏ / tắt';top.after(b);label();
-  b.onclick=()=>setMode(mode==='to'?'nho':mode==='nho'?'tat':'to')}
+ const top=document.getElementById('bVoice');if(top&&!document.getElementById('bBgm')){const b=document.createElement('button');b.className='pb';b.id='bBgm';b.title='Nhạc nền của game: chỉnh to nhỏ';top.after(b);label();
+  b.onclick=()=>pop(b)}
  const P=SW.play;if(P)SW.play=function(id,lv){const r=P.apply(this,arguments);play(themeFor(id,lv||0));return r};
  const Y=SW.say;if(Y)SW.say=function(){setDuck(true);const p=Y.apply(this,arguments);Promise.resolve(p).then(()=>setDuck(false),()=>setDuck(false));return p};
  const obs=()=>{const s=document.body.dataset.scr;if(s==='world')play('town')};new MutationObserver(obs).observe(document.body,{attributes:true,attributeFilter:['data-scr']});
  const go=()=>{document.removeEventListener('pointerdown',go,true);if(!cur){if(document.body.dataset.scr==='world'||!SW.cur)play('town')}else if(!timer)play(cur)};document.addEventListener('pointerdown',go,true);
  document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():ac.resume()})}
-window.SW_BGM={play,stop,render,THEMES:T,GAME,setMode,get mode(){return mode}};
+window.SW_BGM={play,stop,render,THEMES:T,GAME,setMode,setOn,setVolume,get mode(){return on?'on':'tat'},get volume(){return vol}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hook);else setTimeout(hook,0);
 })();
