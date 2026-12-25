@@ -1,0 +1,329 @@
+# từ|IPA|loại|nghĩa  (nghĩa phương án). Dòng bắt đầu bằng * = bấm được trong bài đọc
+sport|/spɔːt/|n|môn thể thao
+sporting|/ˈspɔːtɪŋ/|adj|thuộc về thể thao
+game|/ɡeɪm/|n|trò chơi, ván đấu
+away|/əˈweɪ/|adv|xa, đi khỏi
+hot|/hɒt/|adj|nóng
+cold|/kəʊld/|adj|lạnh
+rainy|/ˈreɪni/|adj|có mưa
+in|/ɪn/|prep|trong
+on|/ɒn/|prep|trên, vào (ngày)
+during|/ˈdjʊərɪŋ/|prep|trong suốt, trong lúc
+of|/əv/|prep|của
+play|/pleɪ/|v|chơi (môn có bóng, cờ)
+do|/duː/|v|tập (võ, thể dục)
+go|/ɡəʊ/|v|đi (+ V-ing)
+make|/meɪk/|v|làm ra, tạo ra
+safe|/seɪf/|adj|an toàn
+unsafe|/ʌnˈseɪf/|adj|không an toàn
+unpopular|/ʌnˈpɒpjələ(r)/|adj|không được ưa thích
+what|/wɒt/|wh|cái gì
+how|/haʊ/|wh|như thế nào, bằng cách nào
+why|/waɪ/|wh|tại sao
+subject|/ˈsʌbdʒɪkt/|n|môn học
+volleyball|/ˈvɒlibɔːl/|n|bóng chuyền
+badminton|/ˈbædmɪntən/|n|cầu lông
+bicycle|/ˈbaɪsɪkl/|n|xe đạp
+playground|/ˈpleɪɡraʊnd/|n|sân chơi
+ball|/bɔːl/|n|quả bóng
+running|/ˈrʌnɪŋ/|n|môn chạy bộ
+driving|/ˈdraɪvɪŋ/|n|việc lái xe
+skipping|/ˈskɪpɪŋ/|n|nhảy dây
+swimming|/ˈswɪmɪŋ/|n|bơi lội
+winter sports|/ˈwɪntə spɔːts/|n|các môn thể thao mùa đông
+intelligent|/ɪnˈtelɪdʒənt/|adj|thông minh
+walk|/wɔːk/|v|đi bộ
+borrow|/ˈbɒrəʊ/|v|mượn
+took|/tʊk/|v|đã lấy (quá khứ của take)
+cook|/kʊk/|v|nấu ăn
+went|/went/|v|đã đi (quá khứ của go)
+got|/ɡɒt/|v|đã có được (quá khứ của get)
+eat|/iːt/|v|ăn
+drank|/dræŋk/|v|đã uống (quá khứ của drink)
+pastime|/ˈpɑːstaɪm/|n|trò giải trí
+interest|/ˈɪntrəst/|n|sở thích, sự quan tâm
+hobby|/ˈhɒbi/|n|sở thích
+music|/ˈmjuːzɪk/|n|âm nhạc
+study|/ˈstʌdi/|v|học
+relax|/rɪˈlæks/|v|thư giãn
+rest|/rest/|v|nghỉ ngơi
+lasts|/lɑːsts/|v|kéo dài
+scores|/skɔːz/|v|ghi bàn
+wins|/wɪnz/|v|thắng
+shoots|/ʃuːts/|v|bắn, sút
+takes place|/teɪks pleɪs/|v|diễn ra
+shot|/ʃɒt/|v|đã bắn, đã sút (quá khứ của shoot)
+lasted|/ˈlɑːstɪd/|v|đã kéo dài
+took place|/tʊk pleɪs/|v|đã diễn ra
+practised|/ˈpræktɪst/|v|đã luyện tập
+scored|/skɔːd/|v|đã ghi bàn
+a racket|/ə ˈrækɪt/|n|một cái vợt
+a boat|/ə bəʊt/|n|một con thuyền
+bad|/bæd/|adj|tệ
+health|/helθ/|n|sức khoẻ
+healthy|/ˈhelθi/|adj|khoẻ mạnh
+healthily|/ˈhelθɪli/|adv|một cách lành mạnh
+trainer|/ˈtreɪnə(r)/|n|huấn luyện viên
+training|/ˈtreɪnɪŋ/|n|việc tập luyện
+trained|/treɪnd/|v|đã tập luyện
+badly|/ˈbædli/|adv|(làm gì) dở, tệ
+worse|/wɜːs/|adj|tệ hơn
+championship|/ˈtʃæmpiənʃɪp/|n|giải vô địch, chức vô địch
+champions|/ˈtʃæmpiənz/|n|các nhà vô địch
+congratulate|/kənˈɡrætʃəleɪt/|v|chúc mừng (ai)
+congratulation|/kənˌɡrætʃəˈleɪʃn/|n|lời chúc mừng
+excited|/ɪkˈsaɪtɪd/|adj|thấy hào hứng
+exciting|/ɪkˈsaɪtɪŋ/|adj|hồi hộp, sôi nổi
+excitement|/ɪkˈsaɪtmənt/|n|sự hào hứng
+played|/pleɪd/|v|đã chơi
+did|/dɪd/|v|đã làm
+could|/kʊd/|modal|có thể (quá khứ)
+should|/ʃʊd/|modal|nên
+may|/meɪ/|modal|có lẽ
+fine|/faɪn/|adj|ổn, khoẻ
+nice|/naɪs/|adj|tốt bụng, dễ mến
+well|/wel/|adv|(làm gì) tốt, giỏi
+shooting|/ˈʃuːtɪŋ/|n|môn bắn súng
+golf|/ɡɒlf/|n|môn đánh gôn
+football|/ˈfʊtbɔːl/|n|bóng đá
+a climber|/ə ˈklaɪmə(r)/|n|một người leo núi
+a journalist|/ə ˈdʒɜːnəlɪst/|n|một nhà báo
+a traveller|/ə ˈtrævələ(r)/|n|một nhà du hành
+a scientist|/ə ˈsaɪəntɪst/|n|một nhà khoa học
+*sports|/spɔːts/|n|các môn thể thao
+*club|/klʌb/|n|câu lạc bộ
+*idea|/aɪˈdɪə/|n|ý tưởng
+*good at|/ɡʊd ət/|phr|giỏi về
+*learn|/lɜːn/|v|học
+*meet|/miːt/|v|gặp
+*museum|/mjuˈziːəm/|n|bảo tàng
+*restaurant|/ˈrestrɒnt/|n|nhà hàng
+*weekend|/ˌwiːkˈend/|n|cuối tuần
+*goal|/ɡəʊl/|n|bàn thắng
+*goals|/ɡəʊlz/|n|các bàn thắng
+*team|/tiːm/|n|đội
+*footballer|/ˈfʊtbɔːlə(r)/|n|cầu thủ bóng đá
+*of all time|/əv ɔːl taɪm/|phr|mọi thời đại
+*was born|/wəz bɔːn/|v phr|được sinh ra
+*in total|/ɪn ˈtəʊtl/|phr|tổng cộng
+*Century|/ˈsentʃəri/|n|thế kỷ
+*national hero|/ˌnæʃnəl ˈhɪərəʊ/|n phr|anh hùng dân tộc
+*around the world|/əˈraʊnd ðə wɜːld/|phr|khắp thế giới
+*shooting|/ˈʃuːtɪŋ/|n|môn bắn súng
+*gold medal|/ˌɡəʊld ˈmedl/|n phr|huy chương vàng
+*took part in|/tʊk pɑːt ɪn/|v phr|đã tham gia
+*golfers|/ˈɡɒlfəz/|n|người chơi gôn
+*female|/ˈfiːmeɪl/|adj|nữ
+*history|/ˈhɪstri/|n|lịch sử
+*member|/ˈmembə(r)/|n|thành viên
+*local|/ˈləʊkl/|adj|ở địa phương
+*stadium|/ˈsteɪdiəm/|n|sân vận động
+*important|/ɪmˈpɔːtnt/|adj|quan trọng
+*newspaper|/ˈnjuːzpeɪpə(r)/|n|tờ báo
+*article|/ˈɑːtɪkl/|n|bài báo
+*popular|/ˈpɒpjələ(r)/|adj|phổ biến
+*season|/ˈsiːzn/|n|mùa giải
+*seasons|/ˈsiːznz/|n|các mùa giải
+*at the bottom of|/ət ðə ˈbɒtəm əv/|phr|ở cuối, đứng chót
+*league|/liːɡ/|n|giải đấu nhiều đội
+*lost|/lɒst/|v|đã thua (quá khứ của lose)
+*fewer|/ˈfjuːə(r)/|det|ít hơn
+*require|/rɪˈkwaɪə(r)/|v|cần có, đòi hỏi
+*separate|/ˈseprət/|adj|riêng biệt
+*competitive|/kəmˈpetətɪv/|adj|có tính cạnh tranh
+*spirit|/ˈspɪrɪt/|n|tinh thần
+*gave up|/ɡeɪv ʌp/|v phr|đã bỏ cuộc (quá khứ của give up)
+*secrets|/ˈsiːkrəts/|n|bí quyết
+*success|/səkˈses/|n|thành công
+*generous|/ˈdʒenərəs/|adj|rộng lượng
+*try our best|/traɪ ˈaʊə best/|phr|cố gắng hết sức
+*climb|/klaɪm/|v|leo, trèo
+*mountain|/ˈmaʊntən/|n|ngọn núi
+*journalist|/ˈdʒɜːnəlɪst/|n|nhà báo
+*left|/left/|v|đã rời đi, bỏ lại (quá khứ của leave)
+*climbers|/ˈklaɪməz/|n|người leo núi
+*difficult|/ˈdɪfɪkəlt/|adj|khó khăn
+*carry|/ˈkæri/|v|mang, vác
+*toothbrush|/ˈtuːθbrʌʃ/|n|bàn chải đánh răng
+*heavy|/ˈhevi/|adj|nặng
+*enough|/ɪˈnʌf/|det|đủ
+*famous|/ˈfeɪməs/|adj|nổi tiếng
+*reached the top|/riːtʃt ðə tɒp/|v phr|đã lên tới đỉnh
+*programme|/ˈprəʊɡræm/|n|chương trình
+*blindfold|/ˈblaɪndfəʊld/|n|khăn bịt mắt
+*circle|/ˈsɜːkl/|n|vòng tròn
+*in the middle|/ɪn ðə ˈmɪdl/|phr|ở giữa
+*make noise|/meɪk nɔɪz/|v phr|làm ồn
+*catch|/kætʃ/|v|bắt được
+*touches|/ˈtʌtʃɪz/|v|chạm vào
+*correct|/kəˈrekt/|adj|đúng
+*race|/reɪs/|n|cuộc đua
+*first prize|/ˌfɜːst ˈpraɪz/|n phr|giải nhất
+*excited|/ɪkˈsaɪtɪd/|adj|hào hứng
+*motor racing|/ˈməʊtə reɪsɪŋ/|n phr|môn đua xe
+*exciting|/ɪkˈsaɪtɪŋ/|adj|hồi hộp, sôi nổi
+*horse riding|/ˈhɔːs raɪdɪŋ/|n phr|môn cưỡi ngựa
+*dance class|/ˈdɑːns klɑːs/|n phr|lớp học nhảy
+a|/ə/|art|một
+amazing|/əˈmeɪzɪŋ/|adj|tuyệt vời, đáng kinh ngạc
+long|/lɒŋ/|adj|dài
+quiet|/ˈkwaɪət/|adj|yên tĩnh
+wide|/waɪd/|adj|rộng
+tall|/tɔːl/|adj|cao
+fast|/fɑːst/|adj|nhanh
+cute|/kjuːt/|adj|dễ thương
+good|/ɡʊd/|adj|tốt, ngon
+beautiful|/ˈbjuːtɪfl/|adj|đẹp
+beautifully|/ˈbjuːtɪfli/|adv|một cách đẹp đẽ, hay
+beauty|/ˈbjuːti/|n|vẻ đẹp
+beaches|/ˈbiːtʃɪz/|n|các bãi biển
+towers|/ˈtaʊəz/|n|các toà tháp
+postcards|/ˈpəʊstkɑːdz/|n|các bưu thiếp
+palaces|/ˈpæləsɪz/|n|các cung điện
+stalls|/stɔːlz/|n|các quầy hàng
+shells|/ʃelz/|n|vỏ sò
+helmets|/ˈhelmɪts/|n|mũ bảo hiểm
+landmarks|/ˈlændmɑːks/|n|các địa danh
+climb|/klaɪm/|v|leo, trèo
+wear|/weə(r)/|v|mặc, đội, đeo
+culture|/ˈkʌltʃə(r)/|n|văn hoá
+cultural|/ˈkʌltʃərəl/|adj|thuộc về văn hoá
+culturally|/ˈkʌltʃərəli/|adv|về mặt văn hoá
+friend|/frend/|n|người bạn
+friendship|/ˈfrendʃɪp/|n|tình bạn
+noise|/nɔɪz/|n|tiếng ồn
+noisily|/ˈnɔɪzɪli/|adv|một cách ồn ào
+rain|/reɪn/|n|mưa
+raining|/ˈreɪnɪŋ/|v|đang mưa
+tour|/tʊə(r)/|n|chuyến tham quan
+tourist|/ˈtʊərɪst/|n|khách du lịch
+tourism|/ˈtʊərɪzəm/|n|ngành du lịch
+tennis|/ˈtenɪs/|n|quần vợt
+karate|/kəˈrɑːti/|n|võ ka-ra-tê
+outdoor|/ˈaʊtdɔː(r)/|adj|ngoài trời
+indoor|/ˈɪndɔː(r)/|adj|trong nhà
+school|/skuːl/|n|trường học
+characters|/ˈkærəktəz/|n|các nhân vật
+viewers|/ˈvjuːəz/|n|người xem
+programmes|/ˈprəʊɡræmz/|n|các chương trình
+sports|/spɔːts/|n|các môn thể thao
+city|/ˈsɪti/|n|thành phố
+snowy|/ˈsnəʊi/|adj|có tuyết
+sweden|/ˈswiːdn/|n|Thuỵ Điển
+india|/ˈɪndiə/|n|Ấn Độ
+brazil|/brəˈzɪl/|n|Bra-xin
+berlin|/bɜːˈlɪn/|n|Béc-lin (Đức)
+bangkok|/ˌbæŋˈkɒk/|n|Băng Cốc (Thái Lan)
+tokyo|/ˈtəʊkiəʊ/|n|Tô-ky-ô (Nhật)
+my|/maɪ/|poss|của tôi (+ danh từ)
+your|/jɔː(r)/|poss|của bạn (+ danh từ)
+his|/hɪz/|poss|của anh ấy
+her|/hɜː(r)/|poss|của cô ấy (+ danh từ)
+its|/ɪts/|poss|của nó (+ danh từ)
+our|/ˈaʊə(r)/|poss|của chúng tôi (+ danh từ)
+their|/ðeə(r)/|poss|của họ (+ danh từ)
+mine|/maɪn/|poss|của tôi (đứng một mình)
+yours|/jɔːz/|poss|của bạn (đứng một mình)
+hers|/hɜːz/|poss|của cô ấy (đứng một mình)
+ours|/ˈaʊəz/|poss|của chúng tôi (đứng một mình)
+theirs|/ðeəz/|poss|của họ (đứng một mình)
+they|/ðeɪ/|pron|họ
+them|/ðem/|pron|họ (tân ngữ)
+she|/ʃiː/|pron|cô ấy
+him|/hɪm/|pron|anh ấy (tân ngữ)
+it's|/ɪts/|pron|nó là (= it is)
+because|/bɪˈkɒz/|conj|bởi vì
+and|/ænd/|conj|và
+but|/bʌt/|conj|nhưng
+so|/səʊ/|conj|nên, vì vậy
+or|/ɔː(r)/|conj|hoặc
+while|/waɪl/|conj|trong khi
+the weather|/ðə ˈweðə(r)/|n|thời tiết
+a holiday|/ə ˈhɒlədeɪ/|n|một kỳ nghỉ
+landscapes|/ˈlændskeɪps/|n|phong cảnh
+shopping area|/ˈʃɒpɪŋ eəriə/|n|khu mua sắm
+cinemas|/ˈsɪnəməz/|n|rạp chiếu phim
+museums|/mjuˈziːəmz/|n|bảo tàng
+traditional café|/trəˈdɪʃənl ˈkæfeɪ/|n|quán cà phê truyền thống
+coffee break|/ˈkɒfi breɪk/|n|giờ nghỉ uống cà phê
+*exciting|/ɪkˈsaɪtɪŋ/|adj|sôi động, thú vị
+*beaches|/ˈbiːtʃɪz/|n|các bãi biển
+*lucky|/ˈlʌki/|adj|may mắn
+*holidays|/ˈhɒlədeɪz/|n|kỳ nghỉ
+*fantastic|/fænˈtæstɪk/|adj|tuyệt vời
+*perfect|/ˈpɜːfɪkt/|adj|hoàn hảo
+*swimming pool|/ˈswɪmɪŋ puːl/|n|hồ bơi
+*offers|/ˈɒfəz/|v|có, cung cấp
+*rented|/ˈrentɪd/|v|đã thuê
+*helmets|/ˈhelmɪts/|n|mũ bảo hiểm
+*amazing|/əˈmeɪzɪŋ/|adj|tuyệt vời
+*coffee break|/ˈkɒfi breɪk/|n|giờ nghỉ uống cà phê
+*traditional|/trəˈdɪʃənl/|adj|truyền thống
+*bank|/bæŋk/|n|bờ (sông)
+*bell|/bel/|n|cái chuông
+*theatre|/ˈθɪətə(r)/|n|nhà hát
+*roofs|/ruːfs/|n|mái nhà
+*shells|/ʃelz/|n|vỏ sò
+*visitors|/ˈvɪzɪtəz/|n|khách tham quan
+*Visitors|/ˈvɪzɪtəz/|n|khách tham quan
+*view|/vjuː/|n|quang cảnh
+*body|/ˈbɒdi/|n|thân mình
+*seaside city|/ˈsiːsaɪd ˈsɪti/|n phr|thành phố biển
+*central|/ˈsentrəl/|adj|ở miền trung
+*attracts|/əˈtrækts/|v|thu hút
+*tourists|/ˈtʊərɪsts/|n|khách du lịch
+*atmosphere|/ˈætməsfɪə(r)/|n|bầu không khí
+*sunbathing|/ˈsʌnbeɪðɪŋ/|n|tắm nắng
+*well-known|/ˌwel ˈnəʊn/|adj|nổi tiếng
+*seafood|/ˈsiːfuːd/|n|hải sản
+*cinema|/ˈsɪnəmə/|n|rạp chiếu phim
+*seats|/siːts/|n|chỗ ngồi
+*tickets|/ˈtɪkɪts/|n|vé
+*cheaper|/ˈtʃiːpə(r)/|adj|rẻ hơn
+*save|/seɪv/|v|tiết kiệm
+*film stars|/ˈfɪlm stɑːz/|n phr|ngôi sao điện ảnh
+*attend|/əˈtend/|v|tham dự
+*fans|/fænz/|n|người hâm mộ
+*lantern|/ˈlæntən/|n|đèn lồng
+*noodles|/ˈnuːdlz/|n|mì, hủ tiếu
+*front of|/frʌnt əv/|phr|phía trước (in front of)
+*branches|/ˈbrɑːntʃɪz/|n|cành cây
+*leaves|/liːvz/|n|những chiếc lá
+*swing|/swɪŋ/|n|xích đu
+*carpenter|/ˈkɑːpəntə(r)/|n|thợ mộc
+*lovely|/ˈlʌvli/|adj|đáng yêu, đẹp
+*local people|/ˈləʊkl ˈpiːpl/|n phr|người dân địa phương
+*fabulous|/ˈfæbjələs/|adj|tuyệt vời
+*shining|/ˈʃaɪnɪŋ/|v|toả sáng
+*sand|/sænd/|n|cát
+*crabs|/kræbz/|n|con cua
+*island|/ˈaɪlənd/|n|hòn đảo
+*simple|/ˈsɪmpl/|adj|đơn giản
+*Competitors|/kəmˈpetɪtəz/|n|người thi đấu
+*roll|/rəʊl/|v|lăn
+*cheese|/tʃiːz/|n|phô mai
+*hill|/hɪl/|n|ngọn đồi
+*toes|/təʊz/|n|ngón chân
+*push|/pʊʃ/|v|đẩy
+*similar to|/ˈsɪmələ tə/|phr|giống với
+*arm wrestling|/ˈɑːm reslɪŋ/|n phr|vật tay
+*located|/ləʊˈkeɪtɪd/|adj|nằm ở
+*relaxing|/rɪˈlæksɪŋ/|adj|thư giãn
+*picnic|/ˈpɪknɪk/|n|buổi dã ngoại
+*barbecue|/ˈbɑːbɪkjuː/|n|tiệc nướng
+*gorgeous|/ˈɡɔːdʒəs/|adj|tuyệt đẹp
+*swans|/swɒnz/|n|thiên nga
+*adventurous|/ədˈventʃərəs/|adj|thích phiêu lưu
+*rowing club|/ˈrəʊɪŋ klʌb/|n phr|câu lạc bộ chèo thuyền
+*hire|/ˈhaɪə(r)/|v|thuê
+*events|/ɪˈvents/|n|sự kiện
+*owners|/ˈəʊnəz/|n|người chủ
+*raising money for charity|/ˈreɪzɪŋ ˈmʌni fə ˈtʃærəti/|phr|quyên tiền từ thiện
+*temples|/ˈtemplz/|n|đền, chùa
+*snake performance|/sneɪk pəˈfɔːməns/|n phr|màn biểu diễn rắn
+*hospitable|/hɒˈspɪtəbl/|adj|hiếu khách
+*comfortable|/ˈkʌmftəbl/|adj|thoải mái
+*historic monuments|/hɪˈstɒrɪk ˈmɒnjumənts/|n phr|di tích lịch sử
+*present|/ˈpreznt/|n|món quà
+*skateboarding|/ˈskeɪtbɔːdɪŋ/|n|trượt ván
+*skiing|/ˈskiːɪŋ/|n|trượt tuyết

@@ -60,12 +60,12 @@ for s0 in C.SECS:
         s['ptitle2'] = s.get('ptitle2') or s.pop('ptitle', 'Answers'); s['panel'] = ''.join(f'<p class="mt"><b>{x}.</b> {y}</p>' for x, y in zip(L, ops)); s['split'] = 1; s['shuffle'] = 0
         its = [dict(t='pick', q=a, sq=a, o=L, a=ops.index(b), g=b) for a, b in qs] + s.pop('extra', [])
     if s.get('order'):
-        for q, a in s.pop('order'):
+        for q, a, *gg in s.pop('order'):
             tk = q.split(' / '); end = tk.pop() if tk[-1] in '.?!' else ''
             for _ in range(999):
                 sh = tk[:]; R.shuffle(sh)
                 if sh[0] != tk[0] and sum(x == y for x, y in zip(sh, tk)) <= 1: break
-            its.append(dict(t='order', q=' / '.join(sh), a=a, end=end, g='Từ để hỏi + trợ động từ + chủ ngữ + động từ'))
+            its.append(dict(t='order', q=' / '.join(sh), a=[a] if isinstance(a, str) else a, end=end, g=gg[0] if gg else UN.get('og', 'Từ để hỏi + trợ động từ + chủ ngữ + động từ')))
     if s.pop('shuffle', 1) and 'bank' not in s and not s.get('src'): R.shuffle(its)
     for it in its:
         if it['t'] == 'mcq' and 'm' not in it:
@@ -76,7 +76,7 @@ for s0 in C.SECS:
     for i, it in enumerate(its):
         it['n'] = i + 1
         if it['t'] == 'input' and '@@' in it['q'] and '→' not in it['q'] and ' tả ' not in it['q']:
-            it['say'] = re.sub(r'\b[AB]: |– ', '', fill(it['q'], it['a'][0]))
+            it['say'] = re.sub(r'\b[AB]: |– |\b[a-z]…\s*', '', fill(it['q'], it['a'][0]))
         if it['t'] == 'mcq' and it['q'].count('___') == 1: it['say'] = re.sub(r'[“”]|– ', '', fill(it['q'], plain(it['o'][it['a']])))
         if it['t'] == 'tf': it['sq'] = plain(it['q'])
         if s.get('ear'): it['sq'] = it['say']
@@ -87,7 +87,7 @@ for s0 in C.SECS:
     s['items'] = its; s['part'] = 'wf' if s['part'] == 'wfx' else s['part']; SECS.append(s)
 # ---------- chặng học + luyện (app.js tự sinh câu từ LEARN) ----------
 L = [dict(id='a_voc', part='learn', tag='📇', title='Bảng từ vựng', learn='voc'), dict(id='a_pos', part='learn', tag='🏷️', title='Nhận biết loại từ', learn='pos'), dict(id='a_wf', part='learn', tag='🧩', title='Bảng họ từ', learn='wf'),
-     dict(id='a_wh', part='learn', tag='❓', title=C.GRAM[0][0][3:], learn='gram', gi=0), dict(id='a_conj', part='learn', tag='🔗', title=C.GRAM[1][0][3:], learn='gram', gi=1), dict(id='a_pron', part='learn', tag='🔤', title='Phát âm ' + ' và '.join(p[0] for p in C.PRON), learn='pron')]
+     dict(id='a_wh', part='learn', tag=UN.get('gt', '❓🔗')[0], title=C.GRAM[0][0][3:], learn='gram', gi=0), dict(id='a_conj', part='learn', tag=UN.get('gt', '❓🔗')[1], title=C.GRAM[1][0][3:], learn='gram', gi=1), dict(id='a_pron', part='learn', tag='🔤', title='Phát âm ' + ' và '.join(p[0] for p in C.PRON), learn='pron')]
 DK = [('a', 'Anh → Việt', '🔎'), ('b', 'Việt → Anh', '🇬🇧'), ('c', 'Nghe và chọn', '👂'), ('d', 'Nối cặp', '🔗'), ('e', 'Điền chữ thiếu', '✏️'), ('f', 'Xếp chữ', '🧱'), ('g', 'Nhớ và viết từ', '⌨️'), ('h', 'Điền vào câu', '💬'), ('i', 'Viết nghĩa tiếng Việt', '🇻🇳'), ('j', 'Nghe và viết', '🎧')]
 D = []
 for i, s in enumerate(SETS):
@@ -110,9 +110,9 @@ WFJ = [dict(ic=g['ic'], title=g['title'], fams=[dict(r=r, m=m, w=[dict(zip(('w',
 for g in WFJ:
     for f in g['fams']:
         for x in f['w']: assert x['b'] + x['s'] == x['w'], x
-LEARN = dict(sets=SETS, clash=C.CLASH, wf=WFJ, pos=C.POSRULE, posq=C.POSQ, wh=C.WH, gram=C.GRAM, pron=C.PRON, pairs=C.PAIRS)
+LEARN = dict(sets=SETS, clash=C.CLASH, wf=WFJ, pos=C.POSRULE, posq=C.POSQ, wh=C.WH, gram=C.GRAM, pron=C.PRON, pairs=C.PAIRS, **{k: UN[k] for k in ('suf', 'ns') if k in UN})
 VOC = {k.lower(): v for k, v in CLICK.items()}
-LESSON = dict(key=UN['id'], no=UN['no'], title=f"Unit {UN['no']} · {UN['name']}", sub='Tiếng Anh 6 · Global Success', min=25, parts=PARTS, icon=UN['icon'])
+LESSON = dict(key=UN['id'], no=UN['no'], title=f"Unit {UN['no']} · {UN['name']}", sub='Tiếng Anh 6 · Global Success', min=25, parts=PARTS, icon=UN['icon'], gram=UN.get('gram', '../../nen-tang/present-simple/'))
 def norm_say(x):
     x = plain(x).replace('…', ' '); x = re.sub(r'\bsb\b', 'somebody', x); x = re.sub(r'\bsth\b', 'something', x); return re.sub(r'\s+', ' ', x).strip()
 def hsh(x):
