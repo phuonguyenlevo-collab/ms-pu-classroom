@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi" data-notone data-nosanta data-noswap>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robo Rescue · Tiếng Anh 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../starters-world/world.css?v=1224f">
+<style>#bUnits,#bVoice{display:none}</style>
+</head>
+<body>
+<header id="top">
+ <button class="pb" id="bHome" title="Back to the map">🗺️</button>
+ <b class="logo">ROBO<span>RESCUE</span></b>
+ <button class="pb" id="bUnits"><span id="uLbl"></span></button>
+ <button class="pb" id="bVoice"><span id="vLbl"></span></button>
+ <button class="pb" id="bHero"><img id="heroImg" class="pxi" alt=""> Character</button>
+ <span class="sp"></span>
+ <button class="pb turn" id="bTurn" title="Tap to change turns (fair random)">👤 <span id="tLbl">Turn</span></button>
+ <span class="zoom"><button class="pb" id="zm">A−</button><b id="zv">100%</b><button class="pb" id="zp">A+</button></span>
+</header>
+<main id="world" hidden></main>
+<main id="game" hidden></main>
+<div class="ov" id="ov"><div class="box" id="ovBox"></div></div>
+<div id="toast"></div>
+<div id="fx"></div>
+<script>window.G6AL=[];const G6A=d=>{G6AL.push([d,window.T_AUDIO]);window.T_AUDIO=null};location.hash='robo'</script>
+<script src="data.js?v=1225a"></script>
+<script src="../u07/audio.js"></script><script>G6A("../u07/audio/")</script>
+<script src="../u08/audio.js"></script><script>G6A("../u08/audio/")</script>
+<script src="../u09/audio.js"></script><script>G6A("../u09/audio/")</script>
+<script src="../u10/audio.js"></script><script>G6A("../u10/audio/")</script>
+<script src="../u11/audio.js"></script><script>G6A("../u11/audio/")</script>
+<script src="../u12/audio.js"></script><script>G6A("../u12/audio/")</script>
+<script src="audio.js?v=1225a"></script><script>G6A("audio/")</script>
+<script src="cfg.js?v=1225a"></script>
+<script src="../../starters-world/kawaii.js?v=1224f"></script>
+<script src="../../starters-world/audio.js?v=1225r"></script>
+<script>window.SW_AUDIO2=window.SW_AUDIO;window.SW_AUDIO={}</script>
+<script src="../../starters-world/px.js?v=1225g"></script>
+<script src="../../starters-world/avatar.js?v=1225g"></script>
+<script src="../../starters-world/cast2d.js?v=1225g"></script>
+<script src="../../starters-world/lines.js?v=1225g"></script>
+<script src="../../starters-world/order.js?v=1225g"></script>
+<script src="../../starters-world/world.js?v=1225g"></script>
+<script src="../../starters-world/sw-kit.js?v=1225g"></script>
+<script>g6voice(SW)</script>
+<script src="../../../yle-kit.js"></script>
+<script src="../../starters-world/gallery-kit.js?v=1225r"></script><script src="../../starters-world/castle-art.js?v=1225s"></script><script src="../../starters-world/castle-data.js?v=1225s"></script>
+<script src="worlds.js?v=1225a"></script><script src="play.js?v=1225a"></script>
+<script>document.getElementById('bHome').onclick=()=>SW.intro('robo');window.PU_GAMEMUSIC=1</script>
+<script src="../../starters-world/sw-bgm.js?v=1225g"></script>
+<script src="../../../pu-kit.js" data-id="ta6-game"></script>
+</body>
+</html>
