@@ -159,7 +159,7 @@ async function playRadio(s){radio=s.id;renderKeep();for(let i=0;i<s.voc.length&&
   if(radio===s.id){radio=null;if(S.view==='fix')renderKeep()}}
 function rFix(){const s=SECS.find(x=>x.id===S.sec)||SECS[0];const st=secStat(s);const i=SECS.indexOf(s);
   let h=`<div class="card sech"><span class="tg">${s.tag}</span><h1>${esc(s.title)}</h1><span class="sc">✔ ${st.ok}/${st.tot} đúng · đã check ${st.chk}</span><p class="ins">${esc(s.ins)}</p>
-<div class="ctl" style="flex-basis:100%"><button class="btn pri" data-x="chkall">✔ Check cả phần</button><button class="btn" data-x="reset">↺ Làm lại phần này</button><span style="flex:1"></span>${i>0?`<button class="btn" data-x="go" data-d="-1">◀ ${SECS[i-1].tag}</button>`:''}${i<SECS.length-1?`<button class="btn pri" data-x="go" data-d="1">${SECS[i+1].tag} ▶</button>`:''}</div></div>`;
+<div class="ctl" style="flex-basis:100%"><button class="btn pri" data-x="chkall">✔ Check cả phần</button><button class="btn" data-x="reset">↺ Làm lại phần này</button>${s.part==='wf'?'<a class="btn pri" href="../bat-coc/?b=g8u7" style="text-decoration:none">👻 Play: Word Form Kidnappers</a>':''}<span style="flex:1"></span>${i>0?`<button class="btn" data-x="go" data-d="-1">◀ ${SECS[i-1].tag}</button>`:''}${i<SECS.length-1?`<button class="btn pri" data-x="go" data-d="1">${SECS[i+1].tag} ▶</button>`:''}</div></div>`;
   const qs=`<div class="qs">${s.items.map(it=>itemHTML(s,it)).join('')}</div>`;
   if(s.split){h+=`<div class="split"><aside class="card pane" data-pane="${s.id}">${s.bank?bankHTML(s):''}${s.img?`<img src="${s.img}" alt="${esc(s.imgAlt||'Dictionary entry')}">`:''}${s.passage?`<h3 class="pt">${esc(s.ptitle)}</h3><div class="passage">${md(s.passage)}</div>`:''}${vbox(s)}</aside>${qs}</div>`}
   else h+=vbox(s)+qs;

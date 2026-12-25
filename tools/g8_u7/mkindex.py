@@ -6,7 +6,7 @@ def rep(a,b):
 rep('<title>Đề cương tổng hợp Cuối HK1 · Tiếng Anh 7</title>','<title>Unit 7 · Environmental Protection · Tiếng Anh 8</title>')
 rep('<div class="brand">🎄 Tiếng Anh 7 · <span class="xmas" style="font-size:21px">Đề cương tổng hợp Cuối kì 1</span><small>Units 1–6 · 9 dạng bài · Ms.Uyên (Pu)</small></div>',
     '<div class="brand">🌏 Tiếng Anh 8 · <span class="xmas" style="font-size:21px">Unit 7 · Environmental Protection</span><small>Global Success · Worksheet Ms.Uyên (Pu) · <span id="clsn"></span></small></div>')
-rep('data-id="oUvbetnUQUueUt6eqDlgIq" data-load="data.js,audio.js,app.js"','data-id="S8ktWAYL2PBzrZAmRQgcWe" data-load="data.js,audio.js,app.js"')
+rep('data-id="oUvbetnUQUueUt6eqDlgIq" data-load="data.js,audio.js,app.js"','data-id="S8ktWAYL2PBzrZAmRQgcWe" data-load="data.js,audio.js,app.js?v=1225"')
 CSS='''
 /* ---- Unit 7: thanh phần lớn / phần nhỏ ---- */
 #sub{flex-direction:column;gap:6px}
