@@ -104,7 +104,7 @@ const reQ=id=>{const el=document.getElementById('b-'+id);if(!el)return;el.outerH
 const tabList=()=>[['home','🏠'],...TOP.map((t,i)=>[t.id,`${i+1}. ${t.n.split(/[,&]/)[0].trim()}`]),['test',`${TOP.length+1}. Practice Test`],['res',`${TOP.length+2}. Kết quả & Key`]];
 function tabs(){$('#tabs').innerHTML=tabList().map(([id,l])=>{const t=ALL.find(x=>x.id===id);const sc=t?topScore(t):null;return `<button data-tab="${id}" class="${st.tab===id?'on':''}">${l}${sc?`<span class="cnt">${sc.d}/${sc.n}</span>`:''}</button>`}).join('')}
 function home(){let D=0,N=0;ALL.forEach(t=>{const s=topScore(t);D+=s.d;N+=s.n});
- return `<div class="hero"><div><h1 class="title">Grade 8 Science · End-Term 1 Review</h1><p>Mở từng hộp quà để ôn từng bài: 📖 vocab có audio → 📝 key notes có hình → 🎯 practice (nhiều bài label!). Ôn xong thì làm 🎁 Practice Test giống đề thật.</p><p class="pos"><b>${D}/${N}</b> ý đã đúng · Chúc các con thi thật tốt! 🎄</p></div><div class="tree">🎄</div></div>
+ return `<div class="hero"><div><h1 class="title">Grade 8 Science · End-Term 1 Review</h1><p>Mở từng hộp quà để ôn từng bài: 📖 vocab có audio → 📝 key notes có hình → 🎯 practice (nhiều bài label!). Ôn xong thì làm 🧧 Practice Test giống đề thật.</p><p class="pos"><b>${D}/${N}</b> ý đã đúng · Chúc các con thi thật tốt! 🌼</p></div><div class="tree">🌼</div></div>
  <div class="gifts">${ALL.map((t,i)=>{const s=topScore(t);const pc=s.n?s.d/s.n:0;return `<button class="gift${t.id==='test'?' big':''}" data-tab="${t.id}"><span class="gi">${t.ic}</span><span class="gn">${t.id==='test'?'':i+1+'. '}${t.n}</span><span class="gv">${t.vn}</span><span class="bar"><i style="width:${pc*100}%"></i></span><span class="gs">${s.d}/${s.n} ⭐</span></button>`}).join('')}</div>`}
 function vocabHTML(t){const f=st.fold[t.id];return `<div class="card"><div class="row" style="justify-content:space-between"><h2 class="sec">📖 Vocabulary · ${t.voc.length} words</h2><div class="row"><button class="btn gold" data-radio="${t.id}">${radio===t.id?'⏹ Dừng Radio':'📻 Radio'}</button><button class="btn ghost" data-fold="${t.id}">${f?'Mở rộng':'Thu gọn'}</button></div></div>
  ${f?'':t.voc.map((v,i)=>`<div class="vrow" id="v-${t.id}-${i}"><b class="pos">${i+1}</b><div><span class="w">${v[0]}</span> ${say(v[0])}</div><div><span class="pos">(${v[1]})</span> <span class="ipa">${v[2]}</span></div><div class="vn">${v[3]}</div></div>`).join('')}</div>`}
@@ -118,7 +118,7 @@ function topicHTML(t){const i=ALL.indexOf(t),nx=ALL[i+1];
  <div id="voc-${t.id}">${vocabHTML(t)}</div><h2 class="sec" id="notes-${t.id}">📝 Key notes</h2><div class="notes">${t.notes.map(noteHTML).join('')}</div>
  <h2 class="sec" id="prac-${t.id}">🎯 Practice · ${t.qs.length} câu</h2>${tools}${t.qs.map(qHTML).join('')}<div class="next"><button class="btn red" data-tab="${nx.id}">Tiếp theo: ${nx.n} →</button></div>`}
 function resHTML(){let D=0,N=0;const rows=ALL.map(t=>{const s=topScore(t);D+=s.d;N+=s.n;return `<tr><td>${t.ic} ${t.n}</td><td style="width:38%"><div class="bar"><i style="width:${s.n?s.d/s.n*100:0}%"></i></div></td><td style="text-align:right;white-space:nowrap"><b>${s.d}</b>/${s.n}</td></tr>`}).join('');const pc=N?Math.round(D/N*100):0;
- return `<h1 class="title">Kết quả & Key đáp án</h1><div class="card"><div class="row"><span class="big">${pc}%</span><div><b>${D}/${N} ý đúng</b> (tính các câu đã Check)<br><span class="pos">${pc>=85?'Sẵn sàng đi thi rồi! 🎄':pc>=60?'Khá lắm, ôn lại phần còn sai nha.':'Ôn thêm key notes rồi làm lại nhé.'}</span></div></div></div><div class="card"><table>${rows}</table></div>
+ return `<h1 class="title">Kết quả & Key đáp án</h1><div class="card"><div class="row"><span class="big">${pc}%</span><div><b>${D}/${N} ý đúng</b> (tính các câu đã Check)<br><span class="pos">${pc>=85?'Sẵn sàng đi thi rồi! 🌼':pc>=60?'Khá lắm, ôn lại phần còn sai nha.':'Ôn thêm key notes rồi làm lại nhé.'}</span></div></div></div><div class="card"><table>${rows}</table></div>
  <div class="row"><button class="btn gold" id="cele">🎉 Ăn mừng</button><button class="btn ghost" id="wipe">Xoá toàn bộ bài làm</button></div>
  <h2 class="sec">🔑 Key chi tiết · Practice Test</h2>${TEST.qs.map(q=>`<div class="card"><b class="qn">${q.n}</b> ${q.t==='o'?`<div class="molrow">${q.mhtml.split('+').map(k=>G.MOL[k]).join('')}</div>`:'<b>'+keyText(q)+'</b>'}<p style="margin:.3em 0 0">${q.e||q.x}</p></div>`).join('')}
  <h2 class="sec">🔑 Key · Practice từng bài</h2>${TOP.map((t,i)=>`<details class="card"><summary><b>${i+1}. ${t.n}</b></summary>${t.qs.map(q=>`<p><b>${q.k}.</b> ${q.t==='o'?'':keyText(q)}</p>`).join('')}</details>`).join('')}`}
@@ -191,10 +191,10 @@ $('#ovBoard').addEventListener('change',e=>{const t=e.target;if(t.dataset.renin!
 $('#ovBoard').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='addName')$('#addBtn').click()});
 
 /* random (fair rotation) + pick */
-function showName(n){const el=$('#drop');el.textContent='🎁 '+n;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');sfx('pick');confetti(30);clearTimeout(showName.t);showName.t=setTimeout(()=>el.classList.remove('on'),1900);st.cur=n;save();head()}
+function showName(n){const el=$('#drop');el.textContent='🧧 '+n;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');sfx('pick');confetti(30);clearTimeout(showName.t);showName.t=setTimeout(()=>el.classList.remove('on'),1900);st.cur=n;save();head()}
 $('#bRand').onclick=()=>{if(st.mode==='solo'){showName(st.solo||DEF);return}const L=live().map(s=>s.n);if(!L.length){toast('Thêm danh sách lớp trước nha!');board();$('#ovBoard').classList.add('on');return}
  let pool=L.filter(n=>!st.called.includes(n));if(!pool.length){st.called=[];pool=L}const n=rnd(pool);st.called.push(n);
- let k=0;const el=$('#drop');const spin=()=>{el.textContent='🎁 '+rnd(L);el.classList.add('on');sfx('tap');if(++k<8)setTimeout(spin,80+k*12);else showName(n)};spin()};
+ let k=0;const el=$('#drop');const spin=()=>{el.textContent='🧧 '+rnd(L);el.classList.add('on');sfx('tap');if(++k<8)setTimeout(spin,80+k*12);else showName(n)};spin()};
 $('#bPick').onclick=()=>{const L=st.mode==='solo'?[st.solo||DEF]:live().map(s=>s.n);$('#pickList').innerHTML=L.length?L.map(n=>`<button class="btn ghost" data-pk="${esc(n)}">${esc(n)}</button>`).join(''):'<p>Chưa có danh sách lớp.</p>';$('#ovPick').classList.add('on')};
 $('#pickList').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;$('#ovPick').classList.remove('on');showName(b.dataset.pk)};
 function head(){$('#bClass').textContent=st.mode==='solo'?'Lớp 8 · '+(st.solo||DEF):'Lớp 8'+(st.cur?' · đang gọi: '+st.cur:'')}
@@ -212,7 +212,7 @@ document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.
 
 /* decoration */
 $('#lights').innerHTML=Array.from({length:28},(_,i)=>`<i style="background:${['#F2B33D','#1E7F4F','#fff','#F2B33D'][i%4]};animation-delay:${(i%5)*.3}s"></i>`).join('');
-const snowT=setInterval(()=>{if(window.PU){clearInterval(snowT);return}if(document.hidden)return;const s=document.createElement('span');s.className='snow';s.textContent='❄';s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*10)+'px';s.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),13500)},900);
+const snowT=setInterval(()=>{if(window.PU){clearInterval(snowT);return}if(document.hidden)return;const s=document.createElement('span');s.className='snow';s.innerHTML='<svg class="tt-e" aria-hidden="true"><use href="#tt-mai"/></svg>';s.style.left=Math.random()*100+'vw';s.style.fontSize=(8+Math.random()*10)+'px';s.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),13500)},900);
 
 /* bridge with Ms.Pu Classroom web kit */
 document.addEventListener('pu:ready',e=>{const d=e.detail||{};

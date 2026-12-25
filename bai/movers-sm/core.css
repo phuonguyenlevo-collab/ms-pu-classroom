@@ -3,9 +3,9 @@
    VOICE: trẻ 6–9 tuổi mới làm quen mặt chữ – vui, hồi hộp, chữ to rõ
    IDEA: mỗi unit là một chuyến phiêu lưu: học từ → trò chơi chữ → bắn máy bay → tìm kho báu → ngữ pháp → đọc theo
    COLOUR: Marshmallow #fffbe9 · Ribbon #8f0500 · Garland #044529 · Sugar Cookie #ffecc5 · Hot Cacao #562400
-   TYPE: Andika (chữ cho trẻ tập đọc: a, g một tầng) cho từ vựng/ô chữ; Be Vietnam Pro chữ thường; Mountains of Christmas tiêu đề
+   TYPE: Andika (chữ cho trẻ tập đọc: a, g một tầng) cho từ vựng/ô chữ; Be Vietnam Pro chữ thường; Paytone One tiêu đề
    ===================================================================== */
-:root{--red:#8f0500;--red2:#6e0400;--green:#044529;--green2:#02301c;--gold:#c8913a;--gold2:#f2c46a;--bg:#fffbe9;--soft:#ffecc5;--line:#f0d6ad;--ink:#562400;
+:root{--red:#c8161d;--red2:#6e0400;--green:#2f7a34;--green2:#1f5a26;--gold:#e39a00;--gold2:#f2c46a;--bg:#fff3c4;--soft:#ffdf7a;--line:#f6cd62;--ink:#5a1a0a;
 --ok:#1f8a4c;--okb:#e1f3e7;--no:#c0392b;--nob:#fbe3de;--sky1:#bfe6ff;--sky2:#eaf7ff;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -13,11 +13,11 @@ body{background:var(--bg);color:var(--ink);font:16px/1.45 "Be Vietnam Pro",syste
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .kid{font-family:"Andika","Be Vietnam Pro",sans-serif}
-.deco{font-family:"Mountains of Christmas",cursive}
+.deco{font-weight:400;font-family:"Paytone One",cursive}
 h1,h2,h3{line-height:1.15;margin:0 0 .35em}
 /* ---------- header ---------- */
 header{position:sticky;top:0;z-index:40;background:var(--red);color:#fff;border-bottom:4px solid var(--gold);display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px max(1.4vw,8px)}
-header .brand{font:700 24px "Mountains of Christmas",cursive;white-space:nowrap;margin-right:4px}
+header .brand{font:400 24px "Paytone One",cursive;white-space:nowrap;margin-right:4px}
 header .brand small{font:600 14px "Be Vietnam Pro";opacity:.85;margin-left:6px}
 .hb{border:0;border-radius:999px;background:rgba(255,255,255,.17);color:#fff;font-weight:800;padding:6px 12px;min-height:40px}
 .hb:hover{background:rgba(255,255,255,.3)}.hb.gold{background:var(--gold);color:#3a1800}
@@ -30,7 +30,7 @@ header .brand small{font:600 14px "Be Vietnam Pro";opacity:.85;margin-left:6px}
 #tabs .cnt{display:inline-block;margin-left:5px;background:var(--gold2);color:#3a1800;border-radius:8px;padding:0 6px;font-size:.82em}
 #tabs .sep{flex:none;width:2px;background:var(--line);margin:4px 2px}
 main{max-width:1400px;margin:0 auto;padding:.7em max(2.4vw,10px) 5em}
-.title{font:700 2em "Mountains of Christmas",cursive;color:var(--red);margin:.1em 0 .1em}
+.title{font:400 2em "Paytone One",cursive;color:var(--red);margin:.1em 0 .1em}
 .lead{margin:0 0 .8em;opacity:.9}
 .card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:.8em 1em;margin-bottom:.8em;box-shadow:0 4px 0 var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:.45em;align-items:center}
@@ -91,11 +91,11 @@ img.e{width:100%;height:100%;object-fit:contain;display:block;pointer-events:non
 @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 @keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 .t0{background:#d1495b}.t1{background:#2a9d8f}.t2{background:#e09f3e}.t3{background:#3d5a80}.t4{background:#8f5aa8}.t5{background:#5b8e3e}.t6{background:#c26a2b}.t7{background:#1d7ea8}
-.done-msg{font:700 1.5em "Mountains of Christmas",cursive;color:var(--ok);min-height:1.4em}
+.done-msg{font:400 1.5em "Paytone One",cursive;color:var(--ok);min-height:1.4em}
 .levels{display:flex;gap:.4em;flex-wrap:wrap}
 .result{padding:1.2em;text-align:center}
 .result .big{font-size:3.4em;line-height:1}
-.result h2{font:700 2em "Mountains of Christmas",cursive;color:var(--red)}
+.result h2{font:400 2em "Paytone One",cursive;color:var(--red)}
 
 /* ---------- matching ---------- */
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:1em}
@@ -130,7 +130,7 @@ img.e{width:100%;height:100%;object-fit:contain;display:block;pointer-events:non
 .hud{position:absolute;left:.6em;top:.5em;right:.6em;display:flex;gap:.6em;align-items:center;font-weight:800;z-index:3;pointer-events:none}
 .hud .b{background:rgba(255,255,255,.85);border-radius:999px;padding:.1em .7em;pointer-events:auto}
 .overlay{position:absolute;inset:0;background:rgba(255,251,233,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6em;z-index:5;text-align:center;padding:1em}
-.overlay h2{font:700 2.2em "Mountains of Christmas",cursive;color:var(--red);margin:0}
+.overlay h2{font:400 2.2em "Paytone One",cursive;color:var(--red);margin:0}
 
 /* ---------- treasure hunt ---------- */
 .map{position:relative;height:13em;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#f3d48b 0 40%,transparent 41%),linear-gradient(#7fd0f0,#3fa7d6);border:3px solid var(--line)}
