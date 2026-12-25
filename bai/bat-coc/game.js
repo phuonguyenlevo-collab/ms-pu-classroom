@@ -12,10 +12,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms)),pick=a=>a[Math.random()*a.length
 const app=$('#app');
 
 /* ================= TỪ ================= */
-const CELL=['','v','n','p','a','r'],POS={v:'động từ',n:'danh từ',p:'danh từ chỉ người',a:'tính từ',r:'trạng từ'},POSS={v:'v',n:'n',p:'n · người',a:'adj',r:'adv'},
- ASK={v:['Give me the VERB!','Đưa ta ĐỘNG TỪ!'],n:['Give me the NOUN!','Đưa ta DANH TỪ!'],p:['Give me the noun for a PERSON!','Đưa ta DANH TỪ CHỈ NGƯỜI!'],a:['Give me the ADJECTIVE!','Đưa ta TÍNH TỪ!'],r:['Give me the ADVERB!','Đưa ta TRẠNG TỪ!'],o:['Give me the OPPOSITE!','Đưa ta TỪ TRÁI NGHĨA!'],f:['Give me the WHOLE word family!','Đọc hết CẢ HỌ TỪ cho ta!']};
+const CELL=['','v','n','p','a','r'],POSS={v:'v',n:'n',p:'n · person',a:'adj',r:'adv'},
+ ASK={v:'Give me the VERB!',n:'Give me the NOUN!',p:'Give me the noun for a PERSON!',a:'Give me the ADJECTIVE!',r:'Give me the ADVERB!',o:'Give me the OPPOSITE!',f:'Give me the WHOLE word family!'};
 const FAM=D.fam.map(r=>{const c={};r.slice(1).forEach((x,i)=>{const L=[];if(x!=='−'){const t=x.split(/\s*(·|≠)\s*/);for(let k=0;k<t.length;k+=2){const raw=t[k],w=raw.replace(/\s*\(.*?\)/g,'').trim();
-  L.push({w,opp:k>0&&t[k-1]==='≠',note:/\(.*[^\x00-\x7f].*\)/.test(raw),m:D.wfm[raw+'@'+(i+1)]||D.wfm[raw]||D.wfm[w]||''})}}c[CELL[i+1]]=L});return{root:r[0],c}});
+  L.push({w,opp:k>0&&t[k-1]==='≠',note:/\(\*\)/.test(raw),m:D.wfm[raw+'@'+(i+1)]||D.wfm[raw]||D.wfm[w]||''})}}c[CELL[i+1]]=L});return{root:r[0],c}});
 /* mọi câu hỏi có thể: [họ từ, dạng cần tìm] */
 function mkQs(){const out=[];FAM.forEach((f,i)=>{if(S.set.fams&&!S.set.fams.includes(i))return;
  if(S.set.mode!=='all')for(const t of ['v','n','p','a','r','o']){if(givens(i,t).length)out.push([i,t])}
@@ -27,10 +27,15 @@ function givens(i,t){const f=FAM[i],A=answers(i,t);if(!A.length)return[];
  const no=new Set(A.map(x=>x.w)),L=[];if(!no.has(f.root))L.push(f.root,f.root);
  for(const k of CELL.slice(1))if(k!==t&&f.c[k][0]&&!f.c[k][0].note&&!no.has(f.c[k][0].w))L.push(f.c[k][0].w);return L}
 function posOf(i,w){const p=CELL.slice(1).filter(k=>FAM[i].c[k].some(x=>x.w===w&&!x.note)).map(k=>POSS[k]);return p.length?p.join(' / '):(w==='year'?'n':'')}
-function nextQ(){if(!S.bag||!S.bag.length)S.bag=shuf(mkQs());let k=S.bag.findIndex(q=>!(S.recent||[]).includes(q[0]));if(k<0)k=0;const[i,t]=S.bag.splice(k,1)[0];S.recent=[i].concat(S.recent||[]).slice(0,3);
+/* giá trị câu hỏi (xu): dạng càng khó, đáp án càng dài thì càng nhiều xu */
+const VALS=[10,20,30,40,50,60],BASE={v:20,a:20,n:20,r:30,p:30,o:40,f:60};
+const worth=([i,t])=>S.set.val!=='auto'?+S.set.val:t==='f'?60:BASE[t]+(Math.max(...answers(i,t).map(x=>x.w.length))>=12?10:0)-(t==='v'||(t!=='o'&&answers(i,t)[0].w.length<=6)?10:0);
+/* want = cô chọn trước giá (hoặc đổi từ giữa chừng): ưu tiên câu đúng độ khó đó */
+function nextQ(want){if(!S.bag||!S.bag.length)S.bag=shuf(mkQs());const fresh=q=>!(S.recent||[]).includes(q[0]);let k=-1;
+ if(want){k=S.bag.findIndex(q=>worth(q)===want&&fresh(q));if(k<0)k=S.bag.findIndex(q=>worth(q)===want)}if(k<0)k=S.bag.findIndex(fresh);if(k<0)k=0;const val=want||worth(S.bag[k]);const[i,t]=S.bag.splice(k,1)[0];S.recent=[i].concat(S.recent||[]).slice(0,3);
  const w=t==='f'?FAM[i].root:pick(givens(i,t));let A=t==='f'?[]:answers(i,t);
  if(t==='o'){for(const c of CELL.slice(1)){const L=FAM[i].c[c],n=L.findIndex(x=>x.w===w);if(n>=0&&L[n+1]&&L[n+1].opp){A=[L[n+1]];break}}}
- return{i,t,w,pos:posOf(i,w),a:A.map(x=>({w:x.w,m:x.m}))}}
+ return{val,i,t,w,pos:posOf(i,w),a:A.map(x=>({w:x.w,m:x.m}))}}
 
 /* ================= NAM / NỮ + NHÂN VẬT ================= */
 const strip=s=>s.toLowerCase().normalize('NFC').trim();
@@ -53,9 +58,10 @@ const av=(k,face)=>GZ.url(Object.assign({},k.look,{face:face||'ok'}),'full');
 const TEACH=GZ.url({hair:'long',hairC:'#4a3326',top:'blazer',topC:'#8f0500',top2:'#ffc928',bottom:'skirt',pantsC:'#1f1a17',face:'wink',acc:['glasses','earring']},'bust');
 
 /* ================= TRẠNG THÁI ================= */
-const PL={house:{n:'Nhà hoang',v:'Ma Nữ Áo Trắng',rate:.95,rev:.5,bgm:'ghost'},forest:{n:'Rừng ma',v:'Phù Thuỷ Mũi Dài',rate:1.1,rev:.22,bgm:'forest'},ship:{n:'Tàu cướp biển',v:'Thuyền Trưởng Xương',rate:.82,rev:.28,bgm:'forest'}};
-const DEF={place:'house',pen:'all',start:100,turns:2,time:20,mode:'one',fams:null,award:'2'};
+const PL={house:{n:'Haunted House',v:'The Lady in White',rate:.95,rev:.5,bgm:'ghost'},forest:{n:'Dark Forest',v:'The Long-Nosed Witch',rate:1.1,rev:.22,bgm:'forest'},ship:{n:'Pirate Ship',v:'Captain Bones',rate:.82,rev:.28,bgm:'forest'}};
+const DEF={place:'house',val:'auto',start:100,turns:3,time:20,mode:'one',fams:null,award:'2'};
 let S=LS.get(KEY,null)||{scr:'setup',kids:[],set:{},loot:0,n:0};S.set=Object.assign({},DEF,S.set);
+if(S.v!==2){/* ván lưu từ bản cũ (mất hết xu) → luật mới */S.v=2;delete S.set.pen;S.set.turns=DEF.turns;S.bag=null;S.cur=null;S.next=null;S.kids.forEach(k=>k.miss=k.miss.map(m=>m.replace('(cả họ từ)','(whole family)')))}
 const save=()=>LS.set(KEY,S);
 let busy=false,timer=null;
 const here=()=>S.kids.filter(k=>k.here),total=()=>S.set.turns?here().length*S.set.turns:0;
@@ -96,40 +102,43 @@ const bgm=()=>{try{SW_BGM.play(PL[S.set.place].bgm)}catch(e){}};
 /* ================= KHUNG CHUNG ================= */
 const place=w=>{const k=S.set.place+w;if($('#bg').dataset.k!==k){$('#bg').dataset.k=k;$('#bg').innerHTML=BA.scene(S.set.place,w)}};
 function topbar(){const p=S.scr!=='setup',t=total();
- $('#top').innerHTML=`<div class="goth ttl">Bắt Cóc Word Form<small>${esc(D.title)}${SES?' · '+esc(SES.cls):''}${p&&S.scr!=='end'?` · Lượt ${Math.min(S.n+(S.scr==='cell'&&!S.cur.res?1:0),t||1e9)}${t?' / '+t:''}`:''}</small></div>
- ${p?`<div class="b loot" title="Xu bọn cướp đã lấy">${BA.chest}<span>${S.loot} xu</span></div><button class="b" data-a="class">👥 Danh sách & xu</button>`:''}
- <button class="b" data-a="key">📜 Đáp án</button>${p&&S.scr!=='end'?'<button class="b" data-a="end">🏁 Kết thúc</button>':''}
- <button class="b" id="bBgm" data-a="bgm" title="Nhạc nền">🎵</button><button class="b" data-a="z-" aria-label="Giảm cỡ chữ">A−</button><b style="color:#fff">${Math.round(Z*100)}%</b><button class="b" data-a="z+" aria-label="Tăng cỡ chữ">A+</button><button class="b" data-a="fs" title="Toàn màn hình">⛶</button>${window.BC_NOBACK?'':`<a class="b" href="${esc(D.back)}" title="Về bài học" style="text-decoration:none;color:inherit">🏠</a>`}`;
+ $('#top').innerHTML=`<div class="goth ttl">Word Form Kidnappers<small>${esc(D.title)}${SES?' · '+esc(SES.cls):''}${p&&S.scr!=='end'?` · Turn ${Math.min(S.n+(S.scr==='cell'&&!S.cur.res?1:0),t||1e9)}${t?' / '+t:''}`:''}</small></div>
+ ${p?`<div class="b loot" title="Coins the kidnappers have taken">${BA.chest}<span>${S.loot} coins</span></div><button class="b" data-a="class">👥 Class & coins</button>`:''}
+ <button class="b" data-a="key">📜 Answer key</button>${p&&S.scr!=='end'?'<button class="b" data-a="end">🏁 Finish</button>':''}
+ <button class="b" id="bBgm" data-a="bgm" title="Music">🎵</button><button class="b" data-a="z-" aria-label="Smaller text">A−</button><b style="color:#fff">${Math.round(Z*100)}%</b><button class="b" data-a="z+" aria-label="Bigger text">A+</button><button class="b" data-a="fs" title="Full screen">⛶</button>${window.BC_NOBACK?'':`<a class="b" href="${esc(D.back)}" title="Back to the lesson" style="text-decoration:none;color:inherit">🏠</a>`}`;
  document.documentElement.style.setProperty('--hh',$('#top').offsetHeight+'px')}
 let Z=LS.get('bc-zoom',1);const setZ=z=>{Z=Math.max(.7,Math.min(2.1,Math.round(z*10)/10));LS.set('bc-zoom',Z);document.documentElement.style.setProperty('--z',Z);render()};
 function toast(t){const o=$('#toast');o&&o.remove();const d=document.createElement('div');d.id='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
-function render(){clearInterval(timer);topbar();({setup:rSetup,yard:rYard,cell:rCell,end:rEnd})[S.scr]();save()}
+function render(){document.body.classList.toggle('zb',Z>1.25);clearInterval(timer);topbar();({setup:rSetup,yard:rYard,cell:rCell,end:rEnd})[S.scr]();save()}
 
 /* ---------- CHUẨN BỊ ---------- */
 const seg=(k,L)=>`<div class="seg">${L.map(([v,t])=>`<button data-set="${k}" data-v="${v}" class="${String(S.set[k])===String(v)?'on':''}">${t}</button>`).join('')}</div>`;
 function rSetup(){place('out');const cls=LS.get('pu-classes',[]).filter(c=>LS.get('pu-roster-'+c,null));
- app.innerHTML=`<div class="setup"><div class="hero"><span class="g">${BA.ghost()}</span><div><h1>Bắt Cóc Word Form</h1><p>Đêm nay có kẻ rình bắt cả lớp… Trả lời đúng dạng từ thì giữ được túi xu!</p></div>${BA.villain(S.set.place,'joy')}</div>
- <section class="box card"><h2>1. Hôm nay ai đi học? <small>${here().length} bạn vào game${S.kids.length>here().length?` · ${S.kids.length-here().length} vắng`:''}</small></h2>
- <textarea id="names" placeholder="Gõ hoặc dán tên học sinh, mỗi bạn một dòng (hoặc cách nhau bằng dấu phẩy)"></textarea>
- <div class="row" style="margin-top:.6rem"><button class="b grn" data-a="add">＋ Thêm vào lớp</button>${siteRoster().length?'<button class="b gold" data-a="site">📋 Lấy danh sách lớp đang học</button>':''}${cls.map(c=>`<button class="b" data-cls="${esc(c)}">📋 ${esc(c)}</button>`).join('')}${S.kids.length?`<button class="b" data-a="wipe">🗑 Xoá hết</button>`:'<button class="b" data-a="demo">🎭 Tên mẫu để chơi thử</button>'}</div>
- ${S.kids.length?`<div class="names">${S.kids.map(k=>`<div class="kidc ${k.here?'':'off'}" data-id="${k.id}"><img src="${av(k,k.here?'wow':'shy')}" alt=""><b>${esc(k.n)}</b><div class="mini"><button data-k="g" class="${k.g==='f'?'nu':'nam'}" title="Bấm để đổi nam / nữ">${k.g==='f'?'Nữ':'Nam'}</button><button data-k="look" title="Đổi trang phục">👕</button><button data-k="here" title="Vắng / có mặt">${k.here?'✓':'vắng'}</button><button data-k="del" title="Xoá khỏi danh sách">✕</button></div></div>`).join('')}</div><p style="margin:.7rem 0 0">Máy đoán nam / nữ theo tên, tên nào đoán nhầm chị bấm nút <b>Nam / Nữ</b> để đổi. 👕 đổi trang phục.</p>`:''}</section>
- <section class="box card"><h2>2. Bị bắt về đâu?</h2><div class="places">${Object.entries(PL).map(([k,p])=>`<button class="place ${S.set.place===k?'on':''}" data-set="place" data-v="${k}">${BA.scene(k,'out')}<div class="v">${BA.villain(k,'evil')}</div><span>${p.n} · ${p.v}</span></button>`).join('')}</div></section>
- <section class="box card"><h2>3. Luật chơi</h2><div class="rules">
- <div><b>Trả lời sai thì</b>${seg('pen',[['all','Mất hết xu'],['50','Mất 50 xu'],['20','Mất 20 xu']])}</div>
- <div><b>Mỗi bạn bắt đầu với</b>${seg('start',[[100,'100 xu'],[200,'200 xu']])}</div>
- <div><b>Mỗi bạn bị bắt</b>${seg('turns',[[1,'1 lần'],[2,'2 lần'],[3,'3 lần'],[0,'Đến khi cô dừng']])}</div>
- <div><b>Thời gian suy nghĩ</b>${seg('time',[[10,'10 giây'],[20,'20 giây'],[30,'30 giây'],[0,'Không giới hạn']])}</div>
- <div><b>Bọn cướp hỏi</b>${seg('mode',[['one','1 dạng từ'],['mix','Trộn cả hai'],['all','Cả họ từ']])}</div>
- <div><b>Thưởng bạn giữ nhiều xu nhất</b>${seg('award',[['2','+2 điểm'],['3','+3 điểm'],['x50','+50 xu']])}</div></div>
- <details style="margin-top:1rem"><summary style="font-weight:800;cursor:pointer">Chọn từ sẽ hỏi (${S.set.fams?S.set.fams.length:FAM.length} / ${FAM.length} họ từ)</summary><div class="seg" style="margin-top:.6rem"><button data-a="fall">Chọn hết</button>${FAM.map((f,i)=>`<button data-fam="${i}" class="${!S.set.fams||S.set.fams.includes(i)?'on':''}">${f.root}</button>`).join('')}</div></details></section></div>
- <div class="go"><button class="b red big" data-a="start" ${here().length?'':'disabled'}>${here().length?'Vào game':'Nhập tên học sinh trước nhé'}</button></div>`}
+ app.innerHTML=`<div class="setup"><div class="hero"><span class="g">${BA.ghost()}</span><div><h1>Word Form Kidnappers</h1><p>Someone is hiding in the dark tonight… Give the right word form and win the coins!</p></div>${BA.villain(S.set.place,'joy')}</div>
+ <section class="box card"><h2>1. Who is here today? <small>${here().length} player${here().length===1?'':'s'}${S.kids.length>here().length?` · ${S.kids.length-here().length} absent`:''}</small></h2>
+ <textarea id="names" placeholder="Type or paste the students' names, one name per line (or use commas)"></textarea>
+ <div class="row" style="margin-top:.6rem"><button class="b grn" data-a="add">＋ Add to class</button>${siteRoster().length?'<button class="b gold" data-a="site">📋 Use today’s class list</button>':''}${cls.map(c=>`<button class="b" data-cls="${esc(c)}">📋 ${esc(c)}</button>`).join('')}${S.kids.length?`<button class="b" data-a="wipe">🗑 Clear all</button>`:'<button class="b" data-a="demo">🎭 Try with sample names</button>'}</div>
+ ${S.kids.length?`<div class="names">${S.kids.map(k=>`<div class="kidc ${k.here?'':'off'}" data-id="${k.id}"><img src="${av(k,k.here?'wow':'shy')}" alt=""><b>${esc(k.n)}</b><div class="mini"><button data-k="g" class="${k.g==='f'?'nu':'nam'}" title="Change boy / girl">${k.g==='f'?'Girl':'Boy'}</button><button data-k="look" title="Change the outfit">👕</button><button data-k="here" title="Here / absent">${k.here?'✓':'absent'}</button><button data-k="del" title="Remove">✕</button></div></div>`).join('')}</div><p style="margin:.7rem 0 0">Wrong guess? Press <b>Boy / Girl</b> to change it. 👕 gives a new outfit.</p>`:''}</section>
+ <section class="box card"><h2>2. Where is the hideout?</h2><div class="places">${Object.entries(PL).map(([k,p])=>`<button class="place ${S.set.place===k?'on':''}" data-set="place" data-v="${k}">${BA.scene(k,'out')}<div class="v">${BA.villain(k,'evil')}</div><span>${p.n} · ${p.v}</span></button>`).join('')}</div></section>
+ <section class="box card"><h2>3. Game rules</h2><div class="rules">
+ <div><b>Each question is worth</b>${seg('val',[['auto','10 – 60 (by difficulty)'],['20','20 coins'],['30','30 coins'],['50','50 coins']])}<small>Right: win the coins. Wrong: lose the same number.</small></div>
+ <div><b>Everyone starts with</b>${seg('start',[[100,'100 coins'],[200,'200 coins']])}</div>
+ <div><b>Each student is taken</b>${seg('turns',[[1,'once'],[2,'twice'],[3,'3 times'],[5,'5 times'],[0,'Until I stop']])}</div>
+ <div><b>Thinking time</b>${seg('time',[[10,'10 seconds'],[20,'20 seconds'],[30,'30 seconds'],[0,'No limit']])}</div>
+ <div><b>The kidnapper asks for</b>${seg('mode',[['one','One word form'],['mix','A mix'],['all','The whole family']])}</div>
+ <div><b>Prize for the most coins</b>${seg('award',[['2','+2 points'],['3','+3 points'],['x50','+50 coins']])}</div></div>
+ <details style="margin-top:1rem"><summary style="font-weight:800;cursor:pointer">Choose the words (${S.set.fams?S.set.fams.length:FAM.length} / ${FAM.length} word families)</summary><div class="seg" style="margin-top:.6rem"><button data-a="fall">Select all</button>${FAM.map((f,i)=>`<button data-fam="${i}" class="${!S.set.fams||S.set.fams.includes(i)?'on':''}">${f.root}</button>`).join('')}</div></details></section></div>
+ <div class="go"><button class="b red big" data-a="start" ${here().length?'':'disabled'}>${here().length?'Start the game':'Add the students first'}</button></div>`}
 
 /* ---------- SÂN: CẢ LỚP TÚM TỤM ---------- */
 const FEAR=['wow','sad','wow','sad','sad'];
-function rYard(){place('out');const K=here();const left=S.set.turns?K.filter(k=>k.calls<S.set.turns).length:K.length;
- app.innerHTML=`<div class="yard"><div class="hint box">${left?(S.n?'Cả lớp vẫn đang run… Ai là người tiếp theo?':'Cả lớp túm tụm lại vì nghe tiếng động lạ…'):'Hết lượt rồi! Đếm xu thôi.'}</div>
- ${K.map((k,i)=>`<button class="kid ${k.coins?'':'poor'} ${S.set.turns&&k.calls>=S.set.turns?'done':''}" data-kid="${k.id}" title="Bấm để bắt thẳng bạn này"><img src="${av(k,k.coins?FEAR[i%5]:'sad')}" alt="" style="--d:-${(i*7%10)/20}s"><span class="tag">${esc(k.n)}<i>${k.coins}</i></span></button>`).join('')}
- <div class="yb">${left?`<button class="b red big" data-a="hunt">👻 Bắt cóc!</button>`:`<button class="b gold big" data-a="end!">🏆 Xem ai giữ nhiều xu nhất</button>`}</div></div>`;huddle()}
+function rYard(){place('out');if(!S.next)S.next=nextQ();const V=S.next.val,K=here();const left=S.set.turns?K.filter(k=>k.calls<S.set.turns).length:K.length;
+ app.innerHTML=`<div class="yard"><div class="hint box">${left?`<div class="nx"><span class="nl">Next question</span><button class="b" data-a="v-" aria-label="Fewer coins" ${V<=10?'disabled':''}>−</button><span class="nv">${BA.coin}${V} coins</span><button class="b" data-a="v+" aria-label="More coins" ${V>=60?'disabled':''}>＋</button><span class="nr"><b>Right +${V}</b> <i>Wrong −${V}</i></span></div>`:'No more turns! Play another round or count the coins.'}</div>
+ ${K.map((k,i)=>`<button class="kid ${k.coins?'':'poor'} ${S.set.turns&&k.calls>=S.set.turns?'done':''}" data-kid="${k.id}" title="Take this student"><img src="${av(k,k.coins?FEAR[i%5]:'sad')}" alt="" style="--d:-${(i*7%10)/20}s"><span class="tag">${esc(k.n)}<i>${k.coins}</i></span></button>`).join('')}
+ <div class="yb">${left?`<button class="b red big" data-a="hunt">👻 Take someone!</button>`:`<button class="b red big" data-a="more">👻 One more round</button><button class="b gold big" data-a="end!">🏆 Who has the most coins?</button>`}</div></div>`;huddle()}
+/* công bố giá trị câu kế tiếp trước khi bắt */
+const tell=ms=>{if(S.scr==='yard'&&S.next&&$('.nx'))seq([()=>wait(ms||250),()=>vil('val'+S.next.val)])};
+function setV(d){if(busy||!S.next)return;const v=Math.max(10,Math.min(60,S.next.val+d)),o=S.next;S.next=nextQ(v);S.bag.push([o.i,o.t]);render();tell()}
 function huddle(){const y=$('.yard');if(!y)return;const E=[...y.querySelectorAll('.kid')],n=E.length,W=y.clientWidth,H=y.clientHeight;if(!n)return;
  const rows=n<=5?1:n<=13?2:n<=24?3:4;const per=[];let r=n;for(let i=0;i<rows;i++){const c=Math.ceil(r/(rows-i));per.push(c);r-=c}
  const maxc=Math.max(...per),top=(y.querySelector('.hint').offsetHeight||40)+16,avail=H-90-top; /* chừa nút dưới + khung chữ trên */
@@ -143,7 +152,7 @@ function huddle(){const y=$('.yard');if(!y)return;const E=[...y.querySelectorAll
 /* ---------- HỒN MA ĐI BẮT ---------- */
 function nextKid(){const K=here(),pool=S.set.turns?K.filter(k=>k.calls<S.set.turns):K;if(!pool.length)return null;const m=Math.min(...pool.map(k=>k.calls));let L=pool.filter(k=>k.calls===m);if(L.length>1)L=L.filter(k=>k.id!==S.last);return pick(L)}
 async function hunt(id){if(busy)return;const k=id?S.kids.find(x=>x.id===id):nextKid();if(!k)return;busy=true;AC();bgm();stopV();
- const y=$('.yard'),els=[...y.querySelectorAll('.kid')],me=els.find(e=>e.dataset.kid===k.id),dk=$('#dark');y.querySelector('.yb').style.visibility='hidden';y.querySelector('.hint').textContent='Suỵt… có ai đó đang tới…';
+ const NQ=S.next||nextQ(),y=$('.yard'),els=[...y.querySelectorAll('.kid')],me=els.find(e=>e.dataset.kid===k.id),dk=$('#dark');y.querySelector('.yb').style.visibility='hidden';y.querySelectorAll('.nx button').forEach(b=>b.style.display='none');
  fx.thunder();const spot=e=>{const r=e.getBoundingClientRect();dk.style.setProperty('--x',r.left+r.width/2+'px');dk.style.setProperty('--y',r.top+r.height*.42+'px');dk.style.setProperty('--r',Math.max(70,r.height*.62)+'px');els.forEach(q=>q.classList.toggle('lit',q===e))};
  dk.classList.add('on');await wait(500);
  if(!id&&els.length>1){let last=null;const st=16;for(let i=0;i<st;i++){let e;do e=pick(els);while(e===last);last=e;if(i===st-1&&e===me){e=els.find(q=>q!==me)}spot(e);fx.tick(i);if(i%4===0)fx.heart();await wait(80+Math.pow(i/st,2.4)*430)}}
@@ -153,69 +162,69 @@ async function hunt(id){if(busy)return;const k=id?S.kids.find(x=>x.id===id):next
  const gw=h*.8,X=r.left+r.width/2-gw-h*.18,Y=r.top;fx.whoosh();
  await p.animate([{transform:`translate(${-gw*1.6}px,${Y-h*1.1}px) rotate(12deg)`},{transform:`translate(${X*.5}px,${Y-h*.5}px) rotate(-6deg)`,offset:.6},{transform:`translate(${X}px,${Y}px)`}],{duration:1150,easing:'ease-in-out',fill:'forwards'}).finished;
  fx.slam();me.classList.add('gone');const kd=document.createElement('img');kd.className='kd walk';kd.src=av(k,'wow');p.appendChild(kd);
- slam(`Bắt được ${esc(k.n)}!`,1500);vil(pick(['catch1','catch2','catch3','catch4']));await wait(650);dk.style.setProperty('--r','2400px');
+ slam(`Got you, ${esc(k.n)}!`,1500);vil(pick(['catch1','catch2','catch3','catch4']));await wait(650);dk.style.setProperty('--r','2400px');
  const cx=innerWidth/2-gw,sy=S.set.place==='ship'?innerHeight*.62:innerHeight*.56; /* đi xa dần về phía hang ổ */
  await p.animate([{transform:`translate(${X}px,${Y}px) scale(1)`},{transform:`translate(${(X+cx)/2}px,${(Y+sy-h*.5)/2}px) scale(.72)`,offset:.5},{transform:`translate(${cx+gw*.35}px,${sy-h*.55}px) scale(.28)`}],{duration:1900,easing:'ease-in-out',fill:'forwards'}).finished;
  fx.creak();$('#wipe').classList.add('on');await wait(520);p.remove();dk.classList.remove('on');dk.style.removeProperty('--r');
- S.scr='cell';S.last=k.id;S.cur={id:k.id,q:nextQ(),res:null,show:false};render();await wait(120);$('#wipe').classList.remove('on');fx.clank();busy=false;await wait(500);ask()}
+ S.scr='cell';S.last=k.id;S.cur={id:k.id,q:NQ,res:null,show:false};S.next=null;render();await wait(120);$('#wipe').classList.remove('on');fx.clank();busy=false;await wait(500);ask()}
 function slam(h,ms){const s=$('#slam');s.innerHTML='<div>'+h+'</div>';s.classList.add('on');setTimeout(()=>s.classList.remove('on'),ms)}
 
 /* ---------- HANG Ổ ---------- */
 const kid=()=>S.kids.find(k=>k.id===S.cur.id);
 const famHTML=i=>{const c=FAM[i].c;return CELL.slice(1).filter(k=>c[k].length).map(k=>`<b>${POSS[k]}</b><span>${c[k].map(x=>`${x.opp?'≠ ':''}<button class="say" data-say="${esc(x.w)}"><u>${esc(x.w)}</u></button> <small>${esc(x.m)}</small>`).join(' · ')}</span>`).join('')};
 function rCell(){place('in');const C=S.cur,q=C.q,k=kid(),R=C.res,md=!R?'evil':R.ok?'mad':'joy',A=ASK[q.t],sh=C.show||R;
- const ansH=q.t==='f'?'':q.a.map(x=>`<button class="al" data-say="${esc(x.w)}"><span>🔊 ${esc(x.w)}</span><em>${esc(x.m)}</em></button>`).join('hoặc');
+ const ansH=q.t==='f'?'':q.a.map(x=>`<button class="al" data-say="${esc(x.w)}"><span>🔊 ${esc(x.w)}</span><em>${esc(x.m)}</em></button>`).join('or');
  app.innerHTML=`<div class="cell"><div class="vilbox">${BA.villain(S.set.place,md)}</div>
- <div class="mid"><div class="box q">${S.set.time&&!R?'<div class="fuse"><i></i></div>':''}<div class="lead">${PL[S.set.place].v} hỏi <b>${esc(k.n)}</b>:</div><div class="w"><button class="say" data-say="${esc(q.w)}">${esc(q.w)}</button><sup>${esc(q.pos)}</sup></div><div class="ask">${A[0]}<small>${A[1]}</small></div>
+ <div class="mid"><div class="box q">${S.set.time&&!R?'<div class="fuse"><i></i></div>':''}<div class="lead">${PL[S.set.place].v} asks <b>${esc(k.n)}</b>:</div><div class="pr">${BA.coin}${q.val} coins</div><div class="w"><button class="say" data-say="${esc(q.w)}">${esc(q.w)}</button><sup>${esc(q.pos)}</sup></div><div class="ask">${A}</div>
  ${sh?`<div class="ans">${ansH}${R||q.t==='f'?`<div class="famt" ${ansH?'':'style="border:0;padding:0;margin:0"'}>${famHTML(q.i)}</div>`:''}</div>`:'<div class="ans hid">? ? ?</div>'}</div>
- <div class="box judge"><img src="${TEACH}" alt="">${R?`<div class="res" style="color:${R.ok?'var(--grn)':'var(--red)'}">${R.ok?(k.coins?`Đúng rồi! ${esc(k.n)} được thả, giữ nguyên ${k.coins} xu.`:`Đúng rồi! ${esc(k.n)} được thả ra.`):(R.took?`Sai rồi! ${esc(k.n)} bị móc túi mất ${R.took} xu.`:`Sai rồi! Mà túi ${esc(k.n)} rỗng, chẳng còn gì để lấy.`)}</div><div class="row"><button class="b gold" data-a="next">Tiếp tục ▶</button><button class="b" data-a="undo">↶ Bấm nhầm, sửa lại</button><button class="b" data-a="ansay">🔊 Nghe đáp án</button></div>`
-  :`<p>Trợ lý ơi, nói nhỏ cho ta biết: nó trả lời đúng hay sai?</p><div class="row"><button class="b grn yes" data-a="yes">✓ Đúng</button><button class="b red no" data-a="no">✗ Sai</button><button class="b" data-a="show">${C.show?'🙈 Giấu':'👁 Đáp án'}</button><button class="b" data-a="again">🔊 Hỏi lại</button><button class="b" data-a="swap">🔁 Đổi từ</button></div>`}</div></div>
- <div class="cage ${R&&R.ok?'open':''}">${BA.cageB}<img class="${!R?'sc':R.ok?'hop':'shake'}" src="${av(k,!R?'wow':R.ok?'laugh':'sad')}" alt="">${BA.cageF.replace('<svg ','<svg class="f" ')}<div class="plate">${esc(k.n)}<i>${k.coins} xu</i></div></div></div>`}
+ <div class="box judge"><img src="${TEACH}" alt="">${R?`<div class="res" style="color:${R.ok?'var(--grn)':'var(--red)'}">${R.ok?`Correct! ${esc(k.n)} wins ${R.won} coins and goes free.`:R.took?`Wrong! ${esc(k.n)} loses ${R.took} coins.`:`Wrong! But ${esc(k.n)} has no coins left to lose.`}</div><div class="row"><button class="b gold" data-a="next">Next ▶</button><button class="b" data-a="undo">↶ Undo</button><button class="b" data-a="ansay">🔊 Hear the answer</button></div>`
+  :`<p>My assistant, whisper to me: is the answer right or wrong?</p><div class="row"><button class="b grn yes" data-a="yes">✓ Right +${q.val}</button><button class="b red no" data-a="no">✗ Wrong −${q.val}</button><button class="b" data-a="show">${C.show?'🙈 Hide':'👁 Answer'}</button><button class="b" data-a="again">🔊 Ask again</button><button class="b" data-a="swap">🔁 New word</button></div>`}</div></div>
+ <div class="cage ${R&&R.ok?'open':''}">${BA.cageB}<img class="${!R?'sc':R.ok?'hop':'shake'}" src="${av(k,!R?'wow':R.ok?'laugh':'sad')}" alt="">${BA.cageF.replace('<svg ','<svg class="f" ')}<div class="plate">${esc(k.n)}<i>${k.coins} coins</i></div></div></div>`}
 function fuse(){clearInterval(timer);const T=S.set.time;if(!T||S.cur.res)return;const t0=Date.now();let lt=T;timer=setInterval(()=>{const f=$('.fuse'),i=f&&f.firstElementChild;if(!i){clearInterval(timer);return}const l=T-(Date.now()-t0)/1000;i.style.transform=`scaleX(${Math.max(0,l/T)})`;const c=Math.ceil(l);if(c!==lt&&c<=5&&c>0){lt=c;fx.tick(10-c)}
  if(l<=0){clearInterval(timer);f.classList.add('up');setTimeout(()=>f.classList.remove('up'),700);fx.gong();seq([()=>vil('time1')])}},100)}
 async function ask(){const q=S.cur.q,id=S.cur;clearInterval(timer);const f=$('.fuse i');if(f)f.style.transform='';await seq([()=>vil(pick(['word1','word2','word3'])),()=>word(q.w,1),()=>vil(q.t+pick(['1','2'])),()=>wait(250),()=>word(q.w,1)]);if(S.cur===id&&S.cur.q===q&&S.scr==='cell'&&!S.cur.res)fuse()}
 const sayAns=()=>{const q=S.cur.q;const L=q.t==='f'?CELL.slice(1).flatMap(c=>FAM[q.i].c[c].filter(x=>!x.note).map(x=>x.w)):q.a.map(x=>x.w);return L.map(w=>()=>word(w))};
 async function judge(ok){if(busy||S.cur.res)return;busy=true;clearInterval(timer);stopV();const k=kid(),C=S.cur;
- slam(ok?'Psst… đúng rồi!':'Psst… sai rồi!',900);await wait(850);
+ slam(ok?'Psst… right!':'Psst… wrong!',900);await wait(850);
  const from=$('.cage').getBoundingClientRect();
- const took=ok?0:Math.min(k.coins,S.set.pen==='all'?k.coins:+S.set.pen);k.calls++;S.n++;
- if(ok)k.ok++;else{k.bad++;k.coins-=took;S.loot+=took;k.miss.push(missOf(C.q))}
- C.res={ok,took};render();if(ok){fx.ok();fx.clank()}else{fx.no();if(took){flyCoins(from,Math.min(14,4+took/10|0));fx.coins()}}busy=false;
- seq([()=>wait(ok?500:700),()=>vil(ok?pick(['ok1','ok2','ok3']):took?pick(['no1','no2','no3']):'broke1'),...(C.q.t==='f'?[]:sayAns())])}
-const missOf=q=>q.t==='f'?`${q.w} (cả họ từ)`:`${q.w} → ${q.a.map(x=>x.w).join(' / ')}`;
-function undo(){const k=kid(),R=S.cur.res;if(!R||busy)return;stopV();k.calls--;S.n--;if(R.ok)k.ok--;else{k.bad--;k.coins+=R.took;S.loot-=R.took;k.miss.pop()}S.cur.res=null;S.cur.show=false;render()}
-function flyCoins(r,n){const t=$('.loot').getBoundingClientRect();for(let i=0;i<n;i++){const d=document.createElement('div');d.className='cf';d.innerHTML=BA.coin;document.body.appendChild(d);const x=r.left+r.width*(.35+Math.random()*.3),y=r.top+r.height*.7;
+ const V=C.q.val,won=ok?V:0,took=ok?0:Math.min(k.coins,V); /* đúng +giá trị câu, sai −giá trị câu (không âm) */k.calls++;S.n++;
+ if(ok){k.ok++;k.coins+=won}else{k.bad++;k.coins-=took;S.loot+=took;k.miss.push(missOf(C.q))}
+ C.res={ok,took,won};render();if(ok){fx.ok();fx.clank();fx.coins();flyCoins($('.loot').getBoundingClientRect(),4+won/10|0,$('.cage').getBoundingClientRect())}else{fx.no();if(took){flyCoins(from,Math.min(14,4+took/10|0));fx.coins()}}busy=false;
+ seq([()=>wait(ok?500:700),()=>vil(ok?pick(['ok2','ok3','ok4']):took?pick(['no2','no3','no4']):'broke1'),...(C.q.t==='f'?[]:sayAns())])}
+const missOf=q=>q.t==='f'?`${q.w} (whole family)`:`${q.w} → ${q.a.map(x=>x.w).join(' / ')}`;
+function undo(){const k=kid(),R=S.cur.res;if(!R||busy)return;stopV();k.calls--;S.n--;if(R.ok){k.ok--;k.coins-=R.won}else{k.bad--;k.coins+=R.took;S.loot-=R.took;k.miss.pop()}S.cur.res=null;S.cur.show=false;render()}
+function flyCoins(r,n,to){const t=to?{left:to.left+to.width/2-20,top:to.top+to.height*.55}:$('.loot').getBoundingClientRect();for(let i=0;i<n;i++){const d=document.createElement('div');d.className='cf';d.innerHTML=BA.coin;document.body.appendChild(d);const x=r.left+r.width*(.35+Math.random()*.3),y=r.top+r.height*.7;
  d.animate([{transform:`translate(${x}px,${y}px) scale(.6)`},{transform:`translate(${x-60+Math.random()*120}px,${y-140-Math.random()*90}px) scale(1.3) rotate(200deg)`,offset:.4},{transform:`translate(${t.left+10}px,${t.top}px) scale(.6) rotate(540deg)`}],{duration:1100,delay:i*70,easing:'ease-in-out',fill:'both'}).onfinish=()=>d.remove();d.style.left=d.style.top=0}}
 
 /* ---------- TỔNG KẾT ---------- */
-function rEnd(){place('out');const K=S.kids.filter(k=>k.here||k.calls).slice().sort((a,b)=>b.coins-a.coins||b.ok-a.ok||a.n.localeCompare(b.n,'vi')),mx=K.length?K[0].coins:0,W=mx>0?K.filter(k=>k.coins===mx):[],aw=S.set.award,bon=aw[0]==='x'?`+${aw.slice(1)} xu`:`+${aw} điểm`;
- app.innerHTML=`<div class="endw"><h1>${W.length?(W.length===1?`${esc(W[0].n)} thoát nạn với ${mx} xu!`:`${W.length} bạn giữ được nhiều xu nhất!`):'Bọn cướp lấy sạch xu rồi!'}</h1>
+function rEnd(){place('out');const K=S.kids.filter(k=>k.here||k.calls).slice().sort((a,b)=>b.coins-a.coins||b.ok-a.ok||a.n.localeCompare(b.n,'vi')),mx=K.length?K[0].coins:0,W=mx>0?K.filter(k=>k.coins===mx):[],aw=S.set.award,bon=aw[0]==='x'?`+${aw.slice(1)} coins`:`+${aw} points`;
+ app.innerHTML=`<div class="endw"><h1>${W.length?(W.length===1?`${esc(W[0].n)} escapes with ${mx} coins!`:`${W.length} students share first place!`):'The kidnappers took everything!'}</h1>
  <div class="pod ${W.length>5?'sm':''}">${W.length?W.map(k=>`<div><img src="${GZ.url(Object.assign({},k.look,{face:'laugh',hat:'crown'}),'full')}" alt=""><b>${esc(k.n)} · ${bon}</b></div>`).join(''):`<div style="width:220px">${BA.villain(S.set.place,'joy')}</div>`}</div>
- <section class="box card"><div class="row" style="justify-content:space-between"><h2>Bảng xu cuối đêm</h2><div class="row"><b>Thưởng:</b>${seg('award',[['2','+2 điểm'],['3','+3 điểm'],['x50','+50 xu']])}</div></div>
- <div class="scr"><table class="tb"><tr><th class="n">#</th><th>Học sinh</th><th class="n">Còn lại</th><th class="n">Đúng</th><th class="n">Sai</th><th class="n">Thưởng</th><th>Từ cần ôn lại</th></tr>${K.map(k=>{const t=W.includes(k);return `<tr class="${t?'top':''}"><td class="n">${K.findIndex(x=>x.coins===k.coins)+1}</td><td><b>${esc(k.n)}</b></td><td class="n">${t&&aw[0]==='x'?k.coins+ +aw.slice(1):k.coins} xu</td><td class="n">${k.ok}</td><td class="n">${k.bad}</td><td class="n"><b>${t?bon:''}</b></td><td>${k.miss.map(esc).join('<br>')}</td></tr>`}).join('')}</table></div>
- <p>Bọn cướp gom được <b>${S.loot} xu</b>.</p><div class="row">${LKEY&&(W.length||S.paid)&&(aw[0]!=='x'||S.paid)?(paidUp()?`<span class="b on">✓ Đã cộng vào bảng điểm lớp</span>`:`<button class="b grn" data-a="pay">🏆 Cộng điểm vào bảng điểm lớp</button>`):''}<button class="b red" data-a="replay">🔄 Chơi ván mới (giữ danh sách)</button><button class="b" data-a="setup">⚙ Đổi danh sách / luật chơi</button>${S.back?'<button class="b" data-a="resume">↩ Quay lại chơi tiếp</button>':''}</div></section></div>`}
+ <section class="box card"><div class="row" style="justify-content:space-between"><h2>Final coins</h2><div class="row"><b>Prize:</b>${seg('award',[['2','+2 points'],['3','+3 points'],['x50','+50 coins']])}</div></div>
+ <div class="scr"><table class="tb"><tr><th class="n">#</th><th>Student</th><th class="n">Coins</th><th class="n">Right</th><th class="n">Wrong</th><th class="n">Prize</th><th>Words to review</th></tr>${K.map(k=>{const t=W.includes(k);return `<tr class="${t?'top':''}"><td class="n">${K.findIndex(x=>x.coins===k.coins)+1}</td><td><b>${esc(k.n)}</b></td><td class="n">${t&&aw[0]==='x'?k.coins+ +aw.slice(1):k.coins} coins</td><td class="n">${k.ok}</td><td class="n">${k.bad}</td><td class="n"><b>${t?bon:''}</b></td><td>${k.miss.map(esc).join('<br>')}</td></tr>`}).join('')}</table></div>
+ <p>The kidnappers took <b>${S.loot} coins</b> tonight.</p><div class="row">${LKEY&&(W.length||S.paid)&&(aw[0]!=='x'||S.paid)?(paidUp()?`<span class="b on">✓ Added to the class scoreboard</span>`:`<button class="b grn" data-a="pay">🏆 Add to the class scoreboard</button>`):''}<button class="b red" data-a="replay">🔄 New game (same class)</button><button class="b" data-a="setup">⚙ Change class / rules</button>${S.back?'<button class="b" data-a="resume">↩ Keep playing</button>':''}</div></section></div>`}
 function finish(){stopV();if(S.scr==='cell'&&!S.cur.res)S.cur=null;S.back=true;S.scr='end';render();scrollTo(0,0);const any=here().some(k=>k.coins>0);fx.win();seq([()=>vil('end1'),...(any?[]:[()=>vil('win1')])])}
-function reset(){S.kids.forEach(k=>Object.assign(k,{coins:+S.set.start,calls:0,ok:0,bad:0,miss:[]}));S.loot=0;S.n=0;S.cur=null;S.last=null;S.bag=null;S.back=false;S.paid=null}
+function reset(){if(S.turns0){S.set.turns=S.turns0;S.turns0=null}S.kids.forEach(k=>Object.assign(k,{coins:+S.set.start,calls:0,ok:0,bad:0,miss:[]}));S.loot=0;S.n=0;S.cur=null;S.next=null;S.last=null;S.bag=null;S.back=false;S.paid=null}
 
 /* ---------- KHUNG NỔI ---------- */
-function ov(t,h){const o=$('#ov');o.innerHTML=`<div class="box"><div class="hd"><h2>${t}</h2><button class="b" data-a="x">✕ Đóng</button></div>${h}</div>`;o.hidden=false}
-function ovClass(){ov('Danh sách & xu',`<div class="row" style="margin-bottom:.7rem"><input id="one" placeholder="Bạn vào trễ? Gõ tên…" style="border:3px solid var(--k);border-radius:12px;padding:.5rem .7rem;font-weight:700;background:#fff;flex:1 1 12rem"><button class="b grn" data-a="add1">＋ Thêm</button></div>
- <div class="scr"><table class="tb"><tr><th>Học sinh</th><th class="n">Nam/Nữ</th><th class="n">Xu</th><th class="n">Bị bắt</th><th class="n">Có mặt</th></tr>${S.kids.map(k=>`<tr data-id="${k.id}"><td><b>${esc(k.n)}</b></td><td class="n mini"><button data-k="g" class="${k.g==='f'?'nu':'nam'}">${k.g==='f'?'Nữ':'Nam'}</button></td><td class="n"><span class="mini"><button data-k="-">−10</button> <b>${k.coins}</b> <button data-k="+">＋10</button></span></td><td class="n">${k.calls}</td><td class="n mini"><button data-k="here">${k.here?'✓':'vắng'}</button></td></tr>`).join('')}</table></div>`)}
-function ovKey(){ov('Đáp án · 25 họ từ',`<p style="margin-top:0">Đang chiếu lên màn hình thì nhớ đóng lại trước khi hỏi. Bấm vào từ để nghe.</p>${FAM.map((f,i)=>`<div style="margin-bottom:.9rem"><b style="font-size:1.15rem;color:var(--red)">${i+1}. ${f.root}</b><div class="famt" style="margin-top:.2rem">${famHTML(i)}</div></div>`).join('')}`)}
+function ov(t,h){const o=$('#ov');o.innerHTML=`<div class="box"><div class="hd"><h2>${t}</h2><button class="b" data-a="x">✕ Close</button></div>${h}</div>`;o.hidden=false}
+function ovClass(){ov('Class & coins',`<div class="row" style="margin-bottom:.7rem"><input id="one" placeholder="Late student? Type the name…" style="border:3px solid var(--k);border-radius:12px;padding:.5rem .7rem;font-weight:700;background:#fff;flex:1 1 12rem"><button class="b grn" data-a="add1">＋ Add</button></div>
+ <div class="scr"><table class="tb"><tr><th>Student</th><th class="n">Boy/Girl</th><th class="n">Coins</th><th class="n">Taken</th><th class="n">Here</th></tr>${S.kids.map(k=>`<tr data-id="${k.id}"><td><b>${esc(k.n)}</b></td><td class="n mini"><button data-k="g" class="${k.g==='f'?'nu':'nam'}">${k.g==='f'?'Girl':'Boy'}</button></td><td class="n"><span class="mini"><button data-k="-">−10</button> <b>${k.coins}</b> <button data-k="+">＋10</button></span></td><td class="n">${k.calls}</td><td class="n mini"><button data-k="here">${k.here?'✓':'absent'}</button></td></tr>`).join('')}</table></div>`)}
+function ovKey(){ov(`Answer key · ${FAM.length} word families`,`<p style="margin-top:0">Close this before you ask a question. Tap a word to hear it.</p>${FAM.map((f,i)=>`<div style="margin-bottom:.9rem"><b style="font-size:1.15rem;color:var(--red)">${i+1}. ${f.root}</b><div class="famt" style="margin-top:.2rem">${famHTML(i)}</div></div>`).join('')}`)}
 
 /* ================= BẤM ================= */
 const add=L=>{let n=0;L.forEach(x=>{if(addKid(x))n++});return n};
 const ACT={
- add(){const n=add($('#names').value.split(/[\n,;]+/));if(n){fx.ok()}else toast('Chị gõ tên vào ô trước nhé (tên trùng sẽ bỏ qua).');render()},
+ add(){const n=add($('#names').value.split(/[\n,;]+/));if(n){fx.ok()}else toast('Type a name first (repeated names are skipped).');render()},
  site(){add(siteRoster());fx.ok();render()},demo(){add(['Gia Hưng','Bảo Ngọc','Thị Mận','Tuấn Kiệt','Ánh Tuyết','Văn Tèo','Lan Hương','Quốc Bảo','Cẩm Tú','Đức Mạnh','Hoài Thương','Hải Đăng'].map(x=>x));fx.ok();render()},
- wipe(b){if(!b.dataset.s){b.dataset.s=1;b.textContent='⚠ Bấm lần nữa để xoá';return}S.kids=[];render()},
- start(){reset();syncRoster();S.scr='yard';render();scrollTo(0,0);AC();bgm();fx.thunder()},hunt(){hunt()},yes(){judge(true)},no(){judge(false)},
+ wipe(b){if(!b.dataset.s){b.dataset.s=1;b.textContent='⚠ Press again to clear';return}S.kids=[];render()},
+ start(){reset();syncRoster();S.scr='yard';render();scrollTo(0,0);AC();bgm();fx.thunder();tell(1300)},hunt(){hunt()},yes(){judge(true)},no(){judge(false)},
  show(){S.cur.show=!S.cur.show;const w=$('.fuse i'),tr=w&&w.style.transform;const t=timer;rCell();if(w&&$('.fuse i'))$('.fuse i').style.transform=tr;save()},
- again(){ask()},swap(){S.cur.q=nextQ();S.cur.show=false;render();ask()},undo,next(){stopV();duck(0);S.cur=null;S.scr='yard';render()},ansay(){seq(sayAns())},
- end(b){if(!b.dataset.s){b.dataset.s=1;b.textContent='⚠ Bấm lần nữa để kết thúc';setTimeout(()=>{if(b.isConnected){delete b.dataset.s;b.textContent='🏁 Kết thúc'}},3000);return}if(!busy)finish()},'end!'(){finish()},
+ again(){ask()},swap(){S.cur.q=nextQ(S.cur.q.val);S.cur.show=false;render();ask()},undo,next(){stopV();S.cur=null;S.scr='yard';render();tell()},'v-'(){setV(-10)},'v+'(){setV(10)},more(){S.turns0=S.turns0||S.set.turns;S.set.turns=Math.max(...here().map(k=>k.calls),S.set.turns)+1;render();tell()},ansay(){seq(sayAns())},
+ end(b){if(!b.dataset.s){b.dataset.s=1;b.textContent='⚠ Press again to finish';setTimeout(()=>{if(b.isConnected){delete b.dataset.s;b.textContent='🏁 Finish'}},3000);return}if(!busy)finish()},'end!'(){finish()},
  pay(){pay();fx.coins();render()},
- replay(){reset();S.scr='yard';render();bgm();fx.thunder()},setup(){reset();S.scr='setup';render()},resume(){S.scr='yard';S.cur=null;S.back=false;render()},
- class(){ovClass()},key(){ovKey()},x(){$('#ov').hidden=true;if(!busy){if(S.scr==='yard')render();else if(S.scr==='cell'){const p=$('.plate i');if(p)p.textContent=kid().coins+' xu'}else render()}},add1(){if(addKid($('#one').value)){fx.ok();save();ovClass()}else toast('Tên này có rồi hoặc ô đang trống.')},
+ replay(){reset();S.scr='yard';render();bgm();fx.thunder();tell(1300)},setup(){reset();S.scr='setup';render()},resume(){S.scr='yard';S.cur=null;S.back=false;render()},
+ class(){ovClass()},key(){ovKey()},x(){$('#ov').hidden=true;if(!busy){if(S.scr==='yard')render();else if(S.scr==='cell'){const p=$('.plate i');if(p)p.textContent=kid().coins+' coins'}else render()}},add1(){if(addKid($('#one').value)){fx.ok();save();ovClass()}else toast('This name is already here, or the box is empty.')},
  bgm(b){try{SW_BGM.pop(b)}catch(e){}},'z-'(){if(!busy)setZ(Z-.1)},'z+'(){if(!busy)setZ(Z+.1)},fs(){const e=document.documentElement;try{document.fullscreenElement?document.exitFullscreen():e.requestFullscreen().catch(()=>{})}catch(e){}},
  fall(){S.set.fams=null;keepOpen()}};
 function keepOpen(){const d=$('details')&&$('details').open,y=scrollY,t=$('#names')?$('#names').value:'';render();if($('details'))$('details').open=d;if($('#names'))$('#names').value=t;scrollTo(0,y)}

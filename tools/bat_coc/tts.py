@@ -8,9 +8,15 @@ L={
 'p1':"Give me the noun for a person!",'p2':"What do we call the person?",'a1':"Give me the adjective!",'a2':"What is the adjective?",
 'r1':"Give me the adverb!",'r2':"What is the adverb?",'o1':"Give me the opposite!",'o2':"What is the opposite?",
 'f1':"Give me the whole word family!",'f2':"Tell me all the words in this family!",
-'ok1':"Argh! Correct! Keep your coins!",'ok2':"No! How did you know that? Go away!",'ok3':"Oh no! You are too clever! You may go.",
-'no1':"Wrong! Empty your pockets!",'no2':"Wrong answer! Your coins are mine!",'no3':"Ha ha ha! Give me your coins!",
-'broke1':"Wrong again! And no coins left? Poor thing!",'time1':"Time is up! Answer me!",
+'ok4':"Argh! Correct! Take the coins and go!",'ok2':"No! How did you know that? Go away!",'ok3':"Oh no! You are too clever! You may go.",
+'no4':"Wrong answer! Pay me!",'no2':"Wrong answer! Your coins are mine!",'no3':"Ha ha ha! Give me your coins!",
+'broke1':"Wrong again! And no coins left? Poor thing!",'val10':"The next question is worth ten coins!",
+'val20':"The next question is worth twenty coins!",
+'val30':"The next question is worth thirty coins!",
+'val40':"The next question is worth forty coins!",
+'val50':"The next question is worth fifty coins!",
+'val60':"The next question is worth sixty coins!",
+'time1':"Time is up! Answer me!",
 'end1':"The night is over. Let's count the coins!",'win1':"Ha ha ha! All the coins are mine!"}
 out=R+'/bai/bat-coc/voice/';os.makedirs(out,exist_ok=True)
 json.dump([[out+k+'.mp3',t,'b'] for k,t in L.items() if not os.path.exists(out+k+'.mp3')],open('/tmp/bc.json','w'))

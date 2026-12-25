@@ -147,15 +147,16 @@ async function render(id,sec){const th=T[id];const oac=new OfflineAudioContext(2
  const step=60/th.bpm/4;schedule(th,g.I,.05,0,Math.floor((sec-.5)/step),step);const b=await oac.startRendering();return b}
 
 /* ---------------- nút trên thanh + nối vào thế giới game ---------------- */
-function label(){const b=document.getElementById('bBgm');if(b)b.textContent=on?(vol>0?'🎵 Nhạc '+vol+'%':'🔈 Nhạc 0%'):'🔇 Nhạc tắt';const q=document.getElementById('bgmPop');if(q){q.querySelector('[data-on]').textContent=on?'🔇 Tắt nhạc':'🎵 Bật nhạc';q.querySelector('b').textContent=vol+'%';q.querySelector('input').value=vol}}
+const EN=!!(window.SW_CFG&&SW_CFG.en); /* game toàn tiếng Anh (Bắt cóc word form) */
+function label(){const b=document.getElementById('bBgm');if(b)b.textContent=on?(vol>0?(EN?'🎵 Music ':'🎵 Nhạc ')+vol+'%':(EN?'🔈 Music 0%':'🔈 Nhạc 0%')):(EN?'🔇 Music off':'🔇 Nhạc tắt');const q=document.getElementById('bgmPop');if(q){q.querySelector('[data-on]').textContent=on?(EN?'🔇 Turn off':'🔇 Tắt nhạc'):(EN?'🎵 Turn on':'🎵 Bật nhạc');q.querySelector('b').textContent=vol+'%';q.querySelector('input').value=vol}}
 function pop(b){let q=document.getElementById('bgmPop');if(q){q.parentNode.removeChild(q);return}
  q=document.createElement('div');q.id='bgmPop';const r=b.getBoundingClientRect();
  q.style.cssText=`position:fixed;z-index:9999;top:${r.bottom+8}px;left:${Math.max(8,Math.min(innerWidth-298,r.left+r.width/2-145))}px;width:290px;box-sizing:border-box;background:#fffbe9;border:4px solid #3a1f12;border-radius:18px;box-shadow:5px 6px 0 #3a1f12;padding:12px 14px;font:700 15px 'Be Vietnam Pro',system-ui,sans-serif;color:#3a1f12`;
- q.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span>🎵 Nhạc nền game</span><button data-x style="border:0;background:none;font-size:20px;cursor:pointer">✕</button></div>`+
+ q.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span>${EN?'🎵 Game music':'🎵 Nhạc nền game'}</span><button data-x style="border:0;background:none;font-size:20px;cursor:pointer">✕</button></div>`+
   `<div style="display:flex;align-items:center;gap:8px"><span>🔈</span><input type="range" min="0" max="100" step="5" style="flex:1;accent-color:#e8590c;height:28px"><span>🔊</span><b style="min-width:44px;text-align:right"></b></div>`+
   `<div style="display:flex;gap:6px;margin-top:8px">${[25,50,75,100].map(v=>`<button data-v="${v}" style="flex:1;border:3px solid #3a1f12;border-radius:10px;background:#ffecc5;font:800 13px inherit;padding:5px 0;cursor:pointer">${v}%</button>`).join('')}</div>`+
   `<button data-on style="width:100%;margin-top:8px;border:3px solid #3a1f12;border-radius:12px;background:#ffd23f;font:800 14px inherit;padding:7px;cursor:pointer"></button>`+
-  `<div style="font-weight:500;font-size:12px;margin-top:6px;opacity:.75">Nhân vật nói thì nhạc tự nhỏ lại.</div>`;
+  `<div style="font-weight:500;font-size:12px;margin-top:6px;opacity:.75">${EN?'The music gets quieter when someone speaks.':'Nhân vật nói thì nhạc tự nhỏ lại.'}</div>`;
  document.body.appendChild(q);const inp=q.querySelector('input');inp.oninput=()=>setVolume(+inp.value);
  q.onclick=e=>{const t=e.target;if(t.closest('[data-x]'))q.parentNode.removeChild(q);else if(t.dataset.v)setVolume(+t.dataset.v);else if(t.closest('[data-on]'))setOn(!on)};
  const away=e=>{if(!document.getElementById('bgmPop')){document.removeEventListener('pointerdown',away,true);return}if(!q.contains(e.target)&&e.target!==b){q.parentNode&&q.parentNode.removeChild(q);document.removeEventListener('pointerdown',away,true)}};
