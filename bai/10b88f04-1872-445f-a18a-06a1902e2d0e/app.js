@@ -52,7 +52,7 @@ function say(text,rate,alt,pitch){try{const u=new SpeechSynthesisUtterance(text)
 function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
 function sayNow(t,r){stopSay();say(t,r)}
 function playScript(id){stopSay();(D.scripts[id]||[]).forEach(([who,line])=>say(line,S.rate-.05,who==='B',who==='A'?1.08:who==='B'?.85:1))}
-function party(){for(let i=0;i<36;i++){const e=document.createElement('div');e.className='confetti';e.textContent=['🎄','⭐','🎁','❄️','🔔','✨'][i%6];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.9+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}}
+function party(){for(let i=0;i<36;i++){const e=document.createElement('div');e.className='confetti';e.textContent=['🌼','🧧','✨','🌼','🧧','⭐'][i%6];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*.9+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}}
 function toast(msg,cls){$$('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast '+(cls||'');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 
 /* ===== lớp học ===== */
@@ -329,7 +329,7 @@ document.addEventListener('pu:ready',e=>{const d=e.detail||{};
 (function deco(){
   const L=$('#lights'),cols=['#ffd23f','#2ee59d','#ff6b81','#7bd3ff'];
   for(let i=0;i<60;i++){const b=document.createElement('i');b.style.left=(i*2.2+.5)+'%';b.style.background=cols[i%4];b.style.animationDelay=(i%7)*.2+'s';L.appendChild(b)}
-  const sn=$('#snow');for(let i=0;i<22;i++){const s=document.createElement('span');s.textContent='❄';s.style.left=Math.random()*100+'%';s.style.fontSize=(10+Math.random()*12)+'px';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=-Math.random()*14+'s';sn.appendChild(s)}
+  const sn=$('#snow');for(let i=0;i<22;i++){const s=document.createElement('span');s.innerHTML='<svg class="tt-e" aria-hidden="true"><use href="#tt-mai"/></svg>';s.style.left=Math.random()*100+'%';s.style.fontSize=(10+Math.random()*12)+'px';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=-Math.random()*14+'s';sn.appendChild(s)}
 })();
 
 applySize();renderTools();renderTabs();renderMain();startTick();
