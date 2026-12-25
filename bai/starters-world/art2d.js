@@ -117,7 +117,7 @@ const IC={restaurant:'ErS1ZU2zAxdemEtmuzp4DU/img/1f354',market:'gxFtytZWy1SkVYPy
 const ic=(id,x,y,s)=>IMG('../'+IC[id]+'.svg',x-s/2,y-s/2,s);
 const GM=[['restaurant','Restaurant','RESTAURANT','#e8453c','shop'],['market','Supermarket','SUPERMARKET','#3567c9','shop'],['adventure','Camp','ADVENTURE CAMP','#3fb68b','tent'],['talk','Picture Talk','PICTURE TALK','#b48cf2','museum'],
  ['frog','Frog Pond','FROG JUMP','#3fb68b','pond'],['princess','Princess Castle','RESCUE','#ff8fb3','castle'],['run','Run & Jump','RUN & JUMP','#ff8a2b','arch'],['detective','Detective','DETECTIVE','#8a5a32','house'],
- ['farm','Farm','HAPPY FARM','#e8453c','barn'],['doctor','Little Doctor','DOCTOR','#5bc0eb','clinic'],['fish','Fishing Pier','FISHING','#3567c9','dock'],['bus','City Tour','CITY TOUR','#ffd23f','busstop'],
+ ['farm','Farm','HAPPY FARM','#e8453c','barn'],['doctor','My Hospital','HOSPITAL','#5bc0eb','clinic'],['fish','Fishing Pier','FISHING','#3567c9','dock'],['bus','City Tour','CITY TOUR','#ffd23f','busstop'],
  ['fashion','Fashion Shop','FASHION','#ff5d8f','shop'],['race','Dice Race','DICE RACE','#ff8a2b','tower']];
 /* tòa nhà: gốc (x,y) = giữa chân tường; s = tỉ lệ */
 function bld(kind,c,x,y,s,id){let g='';const w=150,h=110;
