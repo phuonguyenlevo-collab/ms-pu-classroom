@@ -129,3 +129,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .cl{animation:cld 24s ease-in-out infinite alternate}@keyframes cld{to{transform:translateX(90px)}}
 .fi path,.fi circle{animation:fis 5s ease-in-out infinite}@keyframes fis{0%,70%,100%{transform:translateY(0) rotate(0);opacity:0}76%{opacity:1}84%{transform:translateY(-62px) rotate(-24deg);opacity:1}93%{transform:translateY(0) rotate(26deg);opacity:1}}
 @media (prefers-reduced-motion:reduce){.fl,.fw,.fo,.pd,.cl,.fi *{animation:none}}
+/* cảnh phi thuyền */
+:root.space{--g:#24357a;--okb:#e3e8f7;--line:#e2d8c4}
+.space .rope{margin-left:28px}.space .rope svg{width:56px;height:36px;margin-left:-28px;top:-1px}.space .rope i{background:#d8dcec}.space .rope u{background:#d39a35}
+@media(min-width:821px) and (min-aspect-ratio:1001/1000){.space .map{background:#17224f}.space .intro h1{color:#ffd77a}.space .intro p{color:#fffbe9}.space .map .tot{color:#fffbe9}.space .map .tot b{color:#ffd77a}}
+.tw{animation:twk 3.6s ease-in-out infinite}@keyframes twk{50%{opacity:.25}}.ob{animation:obt 2.4s linear infinite}@keyframes obt{to{stroke-dashoffset:-44}}
+.fm{animation:fmm .28s ease-in-out infinite alternate;transform-origin:-34px 0}@keyframes fmm{to{transform:scaleX(.62)}}
+.as{animation:ast 9s ease-in-out infinite alternate}@keyframes ast{from{transform:rotate(-9deg)}to{transform:translateY(-16px) rotate(12deg)}}.sa{animation:ast 13s ease-in-out infinite alternate-reverse}
+.cm{animation:cmt 11s linear infinite}@keyframes cmt{0%{transform:translate(1750px,-120px)}38%,100%{transform:translate(60px,480px)}0%{opacity:1}36%{opacity:1}38%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tw,.ob,.fm,.as,.sa,.cm{animation:none}.cm{display:none}}
+.space .intro h1{line-height:1.13}
