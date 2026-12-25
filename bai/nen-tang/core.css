@@ -139,3 +139,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .cm{animation:cmt 11s linear infinite}@keyframes cmt{0%{transform:translate(1750px,-120px)}38%,100%{transform:translate(60px,480px)}0%{opacity:1}36%{opacity:1}38%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.tw,.ob,.fm,.as,.sa,.cm{animation:none}.cm{display:none}}
 .space .intro h1{line-height:1.13}
+/* cảnh xe lửa */
+:root.train{--g:#0b6270;--okb:#d9ecea}
+.train .map{background:#f3dc9b}.train .rope{margin-left:32px}.train .rope svg{width:66px;height:35px;margin-left:-33px;top:-6px}.train .rope i{background:#e6cf9c}.train .rope u{background:#7a4a24}.train .intro h1{line-height:1.06;font-size:clamp(30px,3.7vw,68px)}
+.wm{animation:wmr 14s linear infinite}@keyframes wmr{to{transform:rotate(360deg)}}
+.sm circle{animation:smk 1.8s ease-out infinite}.sm circle:nth-child(2){animation-delay:.25s}.sm circle:nth-child(3){animation-delay:.5s}@keyframes smk{50%{transform:translate(-5px,-5px)}}
+.sb{animation:sbt 16s ease-in-out infinite alternate}@keyframes sbt{from{transform:translate(1105px,318px)}to{transform:translate(1220px,300px)}}
+.bl{animation:blt 22s ease-in-out infinite alternate}@keyframes blt{from{transform:translate(330px,470px)}to{transform:translate(352px,415px)}}
+@media (prefers-reduced-motion:reduce){.wm,.sm circle,.sb,.bl{animation:none}.sb{transform:translate(1130px,316px)}.bl{transform:translate(340px,440px)}}
