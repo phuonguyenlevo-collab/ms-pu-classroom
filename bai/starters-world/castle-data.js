@@ -25,30 +25,30 @@ There are two spiders on the wall.|Có hai con nhện trên tường.
 My father is reading in the kitchen.|Bố em đang đọc sách trong bếp.
 The princess is in the big tower.|Công chúa ở trong toà tháp lớn.
 We are singing at the birthday party.|Chúng em đang hát ở tiệc sinh nhật.`,
-G:`I ___ happy.|am|is|are|be|I đi với am.
-She ___ my friend.|is|am|are|be|She đi với is.
-They ___ dogs.|are|is|am|be|They đi với are.
-This is ___ apple.|an|a|two|some|apple bắt đầu bằng nguyên âm a nên dùng an.
-I can ___ a bike.|ride|rides|riding|rode|Sau can là động từ nguyên mẫu.
-There ___ three cats.|are|is|am|be|three cats là số nhiều nên dùng are.
-There ___ a book on the desk.|is|are|am|be|a book là số ít nên dùng is.
-He has ___ a red hat.|got|get|gets|getting|has got = có.
-Look at ___ birds in the tree.|those|that|this|a|birds là số nhiều, ở xa nên dùng those.
-I ___ like onions.|don't|doesn't|isn't|aren't|I đi với don't.
-She ___ like milk.|doesn't|don't|isn't|aren't|She đi với doesn't.
-The cat is ___ the box.|in|at|of|to|in the box = ở trong hộp.
-We play football ___ the afternoon.|in|on|at|to|in the afternoon = vào buổi chiều.
-He is ___ a book now.|reading|read|reads|to read|now, có is nên dùng V-ing.
-What ___ they doing?|are|is|am|do|they đi với are.
-How ___ apples are there?|many|much|old|big|apples đếm được số nhiều nên dùng how many.
-___ is your name?|What|Who|Where|How|Hỏi tên dùng What.
-___ is the ball? It's under the bed.|Where|What|Who|When|Trả lời vị trí nên hỏi Where.
-My mother ___ breakfast every morning.|makes|make|making|to make|My mother = she, thêm s.
-Would you like ___ juice?|some|a|an|two|juice không đếm được, lời mời dùng some.
-These ___ are new.|shoes|shoe|hat|dress|These đi với danh từ số nhiều.
-Can she swim? Yes, she ___.|can|is|does|has|Hỏi Can thì trả lời can.
-I like ___ in the sea.|swimming|swims|swam|to swims|like + V-ing.
-The boy is ___ blue jeans.|wearing|wear|wears|wore|is + V-ing: đang mặc.`},
+G:`I ___ happy.|am|is|are|be|Use am after I.
+She ___ my friend.|is|am|are|be|Use is after she.
+They ___ dogs.|are|is|am|be|Use are after they.
+This is ___ apple.|an|a|two|some|Say an before a, e, i, o, u: an apple.
+I can ___ a bike.|ride|rides|riding|rode|After can, use the base verb.
+There ___ three cats.|are|is|am|be|Three cats: more than one, so use are.
+There ___ a book on the desk.|is|are|am|be|A book: only one, so use is.
+He has ___ a red hat.|got|get|gets|getting|Has got = has.
+Look at ___ birds in the tree.|those|that|this|a|Birds: more than one and far away, so use those.
+I ___ like onions.|don't|doesn't|isn't|aren't|Use don't after I.
+She ___ like milk.|doesn't|don't|isn't|aren't|Use doesn't after she.
+The cat is ___ the box.|in|at|of|to|In the box = inside the box.
+We play football ___ the afternoon.|in|on|at|to|We say in the morning / afternoon / evening.
+He is ___ a book now.|reading|read|reads|to read|Now + is: use verb-ing.
+What ___ they doing?|are|is|am|do|Use are with they.
+How ___ apples are there?|many|much|old|big|We can count apples, so use How many.
+___ is your name?|What|Who|Where|How|Ask What for a name.
+___ is the ball? It's under the bed.|Where|What|Who|When|The answer is a place, so ask Where.
+My mother ___ breakfast every morning.|makes|make|making|to make|My mother = she, so add -s.
+Would you like ___ juice?|some|a|an|two|Use some for offers; we can't count juice.
+These ___ are new.|shoes|shoe|hat|dress|These + more than one thing: shoes.
+Can she swim? Yes, she ___.|can|is|does|has|The question starts with Can, so answer with can.
+I like ___ in the sea.|swimming|swims|swam|to swims|Like + verb-ing.
+The boy is ___ blue jeans.|wearing|wear|wears|wore|Is + verb-ing: it is happening now.`},
 m:{B:`I was at home yesterday.|Hôm qua mình ở nhà.
 She brushes her teeth every day.|Bạn ấy đánh răng mỗi ngày.
 The library is opposite the bank.|Thư viện đối diện ngân hàng.
@@ -73,30 +73,30 @@ I have to wear a uniform at school.|Mình phải mặc đồng phục ở trư�
 We didn't go sailing because of the thunderstorm.|Chúng mình không đi thuyền vì có giông.
 The princess was sad but now she is happy.|Công chúa đã buồn nhưng giờ cô ấy vui.
 My uncle is the man who drives the ambulance.|Chú mình là người lái xe cứu thương.`,
-G:`She ___ to school every day.|goes|go|going|gone|She + động từ thêm es.
-I ___ at the park yesterday.|was|am|were|is|yesterday, I đi với was.
-We ___ a film last night.|watched|watch|watches|watching|last night nên dùng quá khứ.
-A whale is ___ than a seal.|bigger|big|biggest|more big|So sánh hơn: bigger than.
-There isn't ___ cheese.|any|some|many|a|Câu phủ định dùng any.
-You ___ run in the library.|mustn't|must|can|has|Không được chạy trong thư viện.
-He ___ to the bank this morning.|went|go|goes|gone|go → went.
-They ___ got a tent.|haven't|hasn't|don't|aren't|They đi với haven't got.
-This is the ___ building in the town.|tallest|taller|tall|most tall|So sánh nhất: the tallest.
-How ___ water do you drink?|much|many|often|long|water không đếm được.
-___ you like ice skating?|Do|Does|Are|Is|you đi với Do.
-Did you ___ your medicine?|take|took|takes|taking|Sau Did là nguyên mẫu.
-We are ___ to go camping.|going|go|went|goes|be going to = sắp.
-I stayed at home ___ it was raining.|because|but|or|so|because = bởi vì.
-She is good at ___.|drawing|draw|draws|drew|good at + V-ing.
-The bank is ___ the café and the cinema.|between|next|on|under|between A and B.
-My phone is ___ expensive than this one.|more|most|much|many|Tính từ dài: more … than.
-He ___ like carrots when he was three.|didn't|doesn't|don't|isn't|Quá khứ phủ định: didn't.
-You have ___ wear a helmet.|to|for|at|of|have to = phải.
-The man ___ is driving is a pilot.|who|which|where|what|Chỉ người dùng who.
-We bought ___ apples at the market.|some|any|much|a|Câu khẳng định, số nhiều: some.
-___ did you go? To the beach.|Where|When|Who|Why|Trả lời nơi chốn: Where.
-It was hot, ___ we had ice cream.|so|because|or|but|so = vì vậy.
-The children ___ playing when I came.|were|was|are|is|children số nhiều, quá khứ: were.`},
+G:`She ___ to school every day.|goes|go|going|gone|Use goes with she.
+I ___ at the park yesterday.|was|am|were|is|Yesterday: use was with I.
+We ___ a film last night.|watched|watch|watches|watching|Last night is in the past, so use watched.
+A whale is ___ than a seal.|bigger|big|biggest|more big|Compare two things: bigger than.
+There isn't ___ cheese.|any|some|many|a|Use any in negative sentences.
+You ___ run in the library.|mustn't|must|can|has|Mustn't = don't do it.
+He ___ to the bank this morning.|went|go|goes|gone|This morning is finished: go → went.
+They ___ got a tent.|haven't|hasn't|don't|aren't|They + haven't got.
+This is the ___ building in the town.|tallest|taller|tall|most tall|Compare many things: the tallest.
+How ___ water do you drink?|much|many|often|long|We can't count water, so use How much.
+___ you like ice skating?|Do|Does|Are|Is|Use Do with you.
+Did you ___ your medicine?|take|took|takes|taking|After Did, use the base verb.
+We are ___ to go camping.|going|go|went|goes|Be going to = a plan for the future.
+I stayed at home ___ it was raining.|because|but|or|so|Because gives the reason.
+She is good at ___.|drawing|draw|draws|drew|Good at + verb-ing.
+The bank is ___ the café and the cinema.|between|next|on|under|Between A and B = in the middle.
+My phone is ___ expensive than this one.|more|most|much|many|Long adjective: more … than.
+He ___ like carrots when he was three.|didn't|doesn't|don't|isn't|Past negative: didn't + base verb.
+You have ___ wear a helmet.|to|for|at|of|Have to = must.
+The man ___ is driving is a pilot.|who|which|where|what|Use who for people.
+We bought ___ apples at the market.|some|any|much|a|Use some in positive sentences with plural nouns.
+___ did you go? To the beach.|Where|When|Who|Why|The answer is a place, so ask Where.
+It was hot, ___ we had ice cream.|so|because|or|but|So shows the result.
+The children ___ playing when I came.|were|was|are|is|Children: more than one, in the past, so use were.`},
 f:{B:`I have never seen a real dinosaur.|Mình chưa bao giờ thấy khủng long thật.
 You should wear a scarf in winter.|Bạn nên quàng khăn vào mùa đông.
 If it rains, we will stay inside.|Nếu trời mưa, chúng ta sẽ ở trong nhà.
@@ -121,37 +121,37 @@ The soup was so hot that nobody could eat it.|Súp nóng đến nỗi không ai 
 Although he was tired, he climbed the volcano.|Dù mệt, cậu ấy vẫn leo núi lửa.
 The princess has been in the tower for a year.|Công chúa đã ở trong tháp một năm.
 We will be heroes if we save the princess.|Chúng ta sẽ là anh hùng nếu cứu được công chúa.`,
-G:`I have ___ been to London.|never|yesterday|ago|last|have + never + V3.
-She has already ___ breakfast.|eaten|ate|eat|eating|has + V3: eaten.
-If it ___, we won't go out.|rains|rain|rained|will rain|Sau if dùng hiện tại đơn.
-You ___ go to bed early.|should|would like|are|have|should = nên.
-They ___ playing chess when I arrived.|were|was|are|have|they + were + V-ing.
-I've lived here ___ 2020.|since|for|ago|in|since + mốc thời gian.
-We've known him ___ five years.|for|since|ago|from|for + khoảng thời gian.
-Have you finished your homework ___?|yet|already|just|ever|yet đứng cuối câu hỏi.
-This box is made ___ wood.|of|by|from the|with|made of = làm bằng.
-He isn't as tall ___ his brother.|as|than|like|so|as … as.
-The girl ___ won the race is my cousin.|who|which|where|whose|Chỉ người dùng who.
-I think it ___ be sunny tomorrow.|will|has|is|was|Dự đoán: will be.
-She ran ___ than the others.|faster|fast|fastest|more fast|So sánh hơn: faster than.
-Let's go to the museum, ___ we?|shall|will|do|are|Let's … shall we?
-He was tired, ___ he went to bed.|so|or|that|if|so = vì vậy.
-___ it was cold, we went swimming.|Although|Because|So|If|Although = mặc dù.
-The film was ___ boring that I fell asleep.|so|such|very|too|so + tính từ + that.
-It might ___ tonight.|snow|snows|snowed|snowing|Sau might là nguyên mẫu.
-The museum is the place ___ we met.|where|which|who|when|Chỉ nơi chốn dùng where.
-Nobody ___ where the treasure is.|knows|know|knowing|known|Nobody đi với động từ số ít.
-I'll call you when I ___ home.|get|will get|got|getting|Sau when (tương lai) dùng hiện tại đơn.
-She asked me ___ help her.|to|for|that|at|ask somebody to do something.
-Which season do you like ___?|best|better than|good|well than|like … best = thích nhất.
-At eight o'clock last night we ___ TV.|were watching|watch|are watching|have watched|Đang diễn ra lúc 8 giờ tối qua: quá khứ tiếp diễn.`}};
+G:`I have ___ been to London.|never|yesterday|ago|last|Have + never + past participle.
+She has already ___ breakfast.|eaten|ate|eat|eating|Has + past participle: eaten.
+If it ___, we won't go out.|rains|rain|rained|will rain|If + present simple, then will.
+You ___ go to bed early.|should|would like|are|have|Should = it is a good idea.
+They ___ playing chess when I arrived.|were|was|are|have|They were + verb-ing: in the middle of an action.
+I've lived here ___ 2020.|since|for|ago|in|Since + a point in time.
+We've known him ___ five years.|for|since|ago|from|For + a length of time.
+Have you finished your homework ___?|yet|already|just|ever|Yet goes at the end of a question.
+This box is made ___ wood.|of|by|from the|with|Made of = the material.
+He isn't as tall ___ his brother.|as|than|like|so|As + adjective + as.
+The girl ___ won the race is my cousin.|who|which|where|whose|Use who for people.
+I think it ___ be sunny tomorrow.|will|has|is|was|Say what you think about the future: will be.
+She ran ___ than the others.|faster|fast|fastest|more fast|Compare two or more: faster than.
+Let's go to the museum, ___ we?|shall|will|do|are|Let's …, shall we?
+He was tired, ___ he went to bed.|so|or|that|if|So shows the result.
+___ it was cold, we went swimming.|Although|Because|So|If|Although = but (two ideas that don't match).
+The film was ___ boring that I fell asleep.|so|such|very|too|So + adjective + that.
+It might ___ tonight.|snow|snows|snowed|snowing|After might, use the base verb.
+The museum is the place ___ we met.|where|which|who|when|Use where for places.
+Nobody ___ where the treasure is.|knows|know|knowing|known|Nobody takes a singular verb: knows.
+I'll call you when I ___ home.|get|will get|got|getting|After when (future), use the present simple.
+She asked me ___ help her.|to|for|that|at|Ask somebody to do something.
+Which season do you like ___?|best|better than|good|well than|Like … best = your number one.
+At eight o'clock last night we ___ TV.|were watching|watch|are watching|have watched|An action in progress at a past time: were + verb-ing.`}};
 const parse=k=>({B:DB[k].B.split('\n').map(l=>{const[t,vi]=l.split('|');return{t,vi}}),G:DB[k].G.split('\n').map(l=>{const[q,...r]=l.split('|');return{q,o:r.slice(0,4),y:r[4]}})});
 const N={help:"Can you find these for me, please?",thanks:"Thank you so much! You are very kind.",what:"What's this?",listen:"Listen and repeat.",listenJ:"Listen and jump!",spell:"Spell the word!",bridge:"Build the bridge! Make a sentence.",math:"Can you do the maths?",choose:"Choose the right answer!",key:"Type the word to open the chest.",
  mon:"Stop! Answer my question!",boss:"You can't pass! I'm too strong!",lose:"Oh no! You win!",
  save:"Help me, please! I'm in the tower!",free:"You saved me! You are my hero!",gem:"You found a magic gem!",buy:"Hello! What would you like to buy?",great:"Great choice!",money:"Sorry, you need more coins.",go:"Let's go!",pet:"Look! Your new friend is here!"};
-const SHOP={weapon:[['wood','wooden sword',10,'Sức mạnh 1',1],['silver','silver sword',30,'Sức mạnh 2: quái vật mau thua hơn',2],['hammer','hammer',35,'Sức mạnh 2, đập thùng gỗ ra xu',2],['bow','bow and arrow',45,'Sức mạnh 2, trả lời sai câu đầu không mất tim',2],['wand','magic wand',55,'Sức mạnh 2, bỏ bớt 1 đáp án sai',2],['fire','fire sword',60,'Sức mạnh 3: mạnh nhất',3]],
- gear:[['shield','shield',25,'Đỡ giúp 1 lần mất tim mỗi level'],['boots','jump boots',40,'Nhảy cao hơn'],['potion','heart potion',15,'Hết tim thì tự hồi lại 1 tim (dùng 1 lần)']],
- outfit:[['knight','knight costume',40,'Thêm 1 tim mỗi level'],['wizard','wizard costume',35,'Được xem gợi ý chữ cái ở mọi level'],['pirate','pirate costume',30,'Xu nhặt được nhiều hơn 20%'],['ninja','ninja costume',45,'Chạy nhanh hơn'],['princess','princess costume',50,'Mọi món trong cửa hàng giảm 5 xu'],['superhero','superhero costume',60,'Rơi xuống hố không mất tim']],
+const SHOP={weapon:[['wood','wooden sword',10,'Power 1',1],['silver','silver sword',30,'Power 2: beat monsters faster',2],['hammer','hammer',35,'Power 2: break boxes to get coins',2],['bow','bow and arrow',45,'Power 2: your first mistake is free',2],['wand','magic wand',55,'Power 2: takes away 1 wrong answer',2],['fire','fire sword',60,'Power 3: the strongest!',3]],
+ gear:[['shield','shield',25,'Saves 1 heart in every level'],['boots','jump boots',40,'Jump higher'],['potion','heart potion',15,'Gives you 1 heart when you have none (use once)']],
+ outfit:[['knight','knight costume',40,'1 extra heart in every level'],['wizard','wizard costume',35,'Shows letter hints in every level'],['pirate','pirate costume',30,'Get 20% more coins'],['ninja','ninja costume',45,'Run faster'],['princess','princess costume',50,'Everything is 5 coins cheaper'],['superhero','superhero costume',60,'Fall down and lose no hearts']],
  pet:[['chick','chick',10],['cat','kitten',20],['dog','dog',40],['parrot','parrot',55],['penguin','penguin',65],['dragon','baby dragon',95]]};
 const ask=(n,hard)=>hard?`I'd like to buy the ${n}, please.`:`Can I have the ${n}, please?`;
 window.SW_CASTLE={parse,N,SHOP,ask,all(){const S=new Set(Object.values(N));['s','m','f'].forEach(k=>{const d=parse(k);d.B.forEach(x=>S.add(x.t));d.G.forEach(x=>S.add(x.q.replace('___',x.o[0])))});

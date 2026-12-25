@@ -113,6 +113,7 @@ ship(m){ /* Thuyền trưởng Xương */
 };
 BA.villain=(p,m)=>`<svg viewBox="-10 -26 340 450" class="vil ${m||'evil'}" aria-hidden="true">${V[p](m||'evil')}</svg>`;
 BA.ghost=()=>`<svg viewBox="0 0 200 230" aria-hidden="true">${P('M40 220C46 190 34 150 36 106C38 50 66 16 104 16C146 16 172 52 172 106C172 150 164 190 176 214Q156 226 142 206Q126 228 108 208Q90 230 74 208Q60 230 40 220Z','#fbf8ff',6)}${E(84,92,12,16,K,0)}${E(128,92,12,16,K,0)}${C(88,87,4,'#fff',0)}${C(132,87,4,'#fff',0)}${E(64,118,12,8,'#ff9eb5',0)}${E(148,118,12,8,'#ff9eb5',0)}<g class="jaw">${P('M86 118Q106 156 126 118Q106 126 86 118Z','#c0392b',4)}</g>${P('M168 118C186 120 200 132 196 146C186 156 170 148 160 142Z','#fbf8ff')}${P('M38 126C22 126 6 138 8 150C18 160 36 152 46 146Z','#fbf8ff')}</svg>`;
+BA.kit={K,st,P,L,N,C,E,R,at,bat,bats,eyes,tomb,pump,tree,fogs,stars,web,candle,brow,S,V}; /* art2.js vẽ thêm map */
 /* lồng: phần sau + phần trước (cửa kéo lên được) */
 BA.cageB=`<svg viewBox="0 0 300 380" aria-hidden="true">${P('M30 110Q150 10 270 110Z','#5b5480',6)}${L('M150 58V26',8)}${C(150,20,14,'#ffc928')}${L('M70 110V345M110 110V345M150 110V345M190 110V345M230 110V345',5,'#6d659a')}${E(150,350,132,20,'#8f86c2',6)}</svg>`;
 BA.cageF=`<svg viewBox="0 0 300 380" aria-hidden="true"><g class="door">${L('M34 112V348M88 116V366M212 116V366M266 112V348',11)}${L('M34 112V348M88 116V366M212 116V366M266 112V348',5,'#c9c0ff')}</g>${R(20,98,260,24,'#ffc928',10)}${P('M18 350Q150 392 282 350V362Q150 404 18 362Z','#ffc928')}</svg>`;

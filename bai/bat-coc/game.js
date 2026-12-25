@@ -58,9 +58,21 @@ const av=(k,face)=>GZ.url(Object.assign({},k.look,{face:face||'ok'}),'full');
 const TEACH=GZ.url({hair:'long',hairC:'#4a3326',top:'blazer',topC:'#8f0500',top2:'#ffc928',bottom:'skirt',pantsC:'#1f1a17',face:'wink',acc:['glasses','earring']},'bust');
 
 /* ================= TRẠNG THÁI ================= */
-const PL={house:{n:'Haunted House',v:'The Lady in White',rate:.95,rev:.5,bgm:'ghost'},forest:{n:'Dark Forest',v:'The Long-Nosed Witch',rate:1.1,rev:.22,bgm:'forest'},ship:{n:'Pirate Ship',v:'Captain Bones',rate:.82,rev:.28,bgm:'forest'}};
-const DEF={place:'house',val:'auto',start:100,turns:3,time:20,mode:'one',fams:null,award:'2'};
-let S=LS.get(KEY,null)||{scr:'setup',kids:[],set:{},loot:0,n:0};S.set=Object.assign({},DEF,S.set);
+const PL={house:{n:'Haunted House',v:'The Lady in White',rate:.95,rev:.5,bgm:'ghost'},forest:{n:'Dark Forest',v:'The Long-Nosed Witch',rate:1.1,rev:.22,bgm:'forest'},ship:{n:'Pirate Ship',v:'Captain Bones',rate:.82,rev:.28,bgm:'bc_ship'},
+ school:{n:'Night School',v:'Professor Zombie',rate:.86,rev:.35,bgm:'bc_school'},carnival:{n:'Creepy Carnival',v:'Jingles the Clown',rate:1.2,rev:.25,bgm:'bc_carnival'},tomb:{n:'Mummy’s Tomb',v:'The Mummy King',rate:.78,rev:.5,bgm:'bc_tomb'},
+ castle:{n:'Vampire Castle',v:'Count Fangula',rate:.9,rev:.45,bgm:'bc_castle'},lab:{n:'Monster Lab',v:'Frankie the Monster',rate:.74,rev:.25,bgm:'bc_lab'},ice:{n:'Ice Cave',v:'The Hungry Yeti',rate:.8,rev:.5,bgm:'bc_ice'}};
+/* nhạc riêng cho từng map (thêm vào sw-bgm.js từ đây; cú pháp xem sw-bgm.js) */
+const X='x . . . . . . . . . . . . . . .';
+try{Object.assign(SW_BGM.THEMES,{
+ bc_ship:{n:'Pirate Ship',bpm:92,rev:.35,ch:'Dm C Dm A',tr:[{i:'pluck',k:'mel',v:.7,p:'D4 . . D4 E4 . F4 . A4 . . . F4 . . . E4 . . E4 F4 . E4 . C4 . . . . . . . D4 . . D4 E4 . F4 . A4 . . . D5 . . . C#5 . . A4 G4 . E4 . A4 . . . . . . .'},{i:'bass',k:'bass',o:2,v:.6,p:'R . . . . . 5 . R . . . . . . .'},{i:'creak',k:'hit',every:2,v:.7,p:'. . . . . . . . x . . . . . . .'},{i:'wind',k:'hit',every:4,dur:5,v:.7,p:X}]},
+ bc_school:{n:'Night School',bpm:84,rev:.45,ch:'Am Dm E Am',tr:[{i:'pizz',k:'mel',v:.8,p:'A4 . . . C5 . . B4 . . A4 . . . . . D5 . . . F5 . . E5 . . D5 . . . . . E5 . . . G#4 . . B4 . . E5 . . . . . C5 . . B4 . . A4 . . . . . . . . .'},{i:'wood',k:'hit',v:.35,p:'x . . . x . . . x . . . x . . .'},{i:'drone',k:'hit',n:'A1',every:2,dur:7,v:.7,p:X},{i:'bell',k:'hit',n:'A5',every:4,v:.35,p:'. . . . . . . . . . . . x . . .'}]},
+ bc_carnival:{n:'Creepy Carnival',bpm:112,rev:.4,ch:'Am E Am E Dm Am E Am',tr:[{i:'box',k:'mel',v:.6,p:'A5 . . . C6 . B5 . A5 . . . E5 . . . G#5 . . . B5 . A5 . G#5 . . . E5 . . . A5 . . . C6 . E6 . D6 . C6 . B5 . A5 . G#5 . . . . . . . B5 . . . . . . .'},{i:'bass',k:'bass',o:2,v:.6,p:'R . . . . . . . 5 . . . . . . .'},{i:'pizz',k:'comp',o:4,v:.35,p:'. . . . x . . . . . . . x . . .'}]},
+ bc_tomb:{n:'Mummy’s Tomb',bpm:76,rev:.55,ch:'Dm Eb Dm Cm',tr:[{i:'koto',k:'mel',v:.75,p:'D5 . . Eb5 . . F#5 . G5 . . F#5 . Eb5 . . D5 . . . . . . . A4 . . Bb4 . . D5 . Eb5 . . D5 . . C5 . Bb4 . . . . . . . A4 . . Bb4 . A4 . . D4 . . . . . . .'.replace(/Eb/g,'D#').replace(/Bb/g,'A#')},{i:'drone',k:'hit',n:'D2',every:2,dur:8,p:X},{i:'wood',k:'hit',v:.4,p:'x . . . . . x . . . x . . . . .'},{i:'gong',k:'hit',n:'D2',every:4,v:.7,p:X}]},
+ bc_castle:{n:'Vampire Castle',bpm:70,rev:.6,ch:'Cm Ab Fm G',tr:[{i:'pad',k:'comp',o:3,dur:.95,v:.9,p:X},{i:'box',k:'arp',o:4,v:.75,p:'0 . . 1 . . 2 . . 3 . . 2 . 1 .'},{i:'heart',k:'hit',v:.6,p:'x . . . . . . . x . . . . . . .'},{i:'wind',k:'hit',every:4,dur:5,v:.8,p:X}]},
+ bc_lab:{n:'Monster Lab',bpm:96,rev:.3,ch:'Em F Em B',tr:[{i:'mallet',k:'arp',o:4,v:.55,p:'0 . . 1 . . 2 . . . 1 . 3 . . .'},{i:'bass',k:'bass',o:2,v:.6,p:'R . . . R . . . . . 5 . . . . .'},{i:'wood',k:'rand',set:'E5 B5 E6',prob:.18,step:2,v:.5},{i:'whoosh',k:'hit',every:4,dur:3,v:.8,p:X}]},
+ bc_ice:{n:'Ice Cave',bpm:64,rev:.65,ch:'Bm G Em F#',tr:[{i:'bell',k:'arp',o:5,v:.5,p:'0 . . . 2 . . . 1 . . . 3 . . .'},{i:'pad',k:'comp',o:3,dur:.95,v:.7,p:X},{i:'wind',k:'hit',every:2,dur:6,p:X},{i:'box',k:'rand',set:'B5 D6 F#6 B6',prob:.07,step:2}]}})}catch(e){}
+const DEF={place:'house',roam:'0',val:'auto',start:100,turns:3,time:20,mode:'one',fams:null,award:'2'};
+let S=LS.get(KEY,null)||{scr:'setup',kids:[],set:{},loot:0,n:0};S.set=Object.assign({},DEF,S.set);if(!PL[S.set.place])S.set.place='house';
 if(S.v!==2){/* ván lưu từ bản cũ (mất hết xu) → luật mới */S.v=2;delete S.set.pen;S.set.turns=DEF.turns;S.bag=null;S.cur=null;S.next=null;S.kids.forEach(k=>k.miss=k.miss.map(m=>m.replace('(cả họ từ)','(whole family)')))}
 const save=()=>LS.set(KEY,S);
 let busy=false,timer=null;
@@ -104,7 +116,7 @@ const place=w=>{const k=S.set.place+w;if($('#bg').dataset.k!==k){$('#bg').datase
 function topbar(){const p=S.scr!=='setup',t=total();
  $('#top').innerHTML=`<div class="goth ttl">Word Form Kidnappers<small>${esc(D.title)}${SES?' · '+esc(SES.cls):''}${p&&S.scr!=='end'?` · Turn ${Math.min(S.n+(S.scr==='cell'&&!S.cur.res?1:0),t||1e9)}${t?' / '+t:''}`:''}</small></div>
  ${p?`<div class="b loot" title="Coins the kidnappers have taken">${BA.chest}<span>${S.loot} coins</span></div><button class="b" data-a="class">👥 Class & coins</button>`:''}
- <button class="b" data-a="key">📜 Answer key</button>${p&&S.scr!=='end'?'<button class="b" data-a="end">🏁 Finish</button>':''}
+ ${p&&S.scr!=='end'?'<button class="b mapb" data-a="map">🗺 Map</button>':''}<button class="b" data-a="key">📜 Answer key</button>${p&&S.scr!=='end'?'<button class="b" data-a="end">🏁 Finish</button>':''}
  <button class="b" id="bBgm" data-a="bgm" title="Music">🎵</button><button class="b" data-a="z-" aria-label="Smaller text">A−</button><b style="color:#fff">${Math.round(Z*100)}%</b><button class="b" data-a="z+" aria-label="Bigger text">A+</button><button class="b" data-a="fs" title="Full screen">⛶</button>${window.BC_NOBACK?'':`<a class="b" href="${esc(D.back)}" title="Back to the lesson" style="text-decoration:none;color:inherit">🏠</a>`}`;
  document.documentElement.style.setProperty('--hh',$('#top').offsetHeight+'px')}
 let Z=LS.get('bc-zoom',1);const setZ=z=>{Z=Math.max(.7,Math.min(2.1,Math.round(z*10)/10));LS.set('bc-zoom',Z);document.documentElement.style.setProperty('--z',Z);render()};
@@ -113,13 +125,18 @@ function render(){document.body.classList.toggle('zb',Z>1.25);clearInterval(time
 
 /* ---------- CHUẨN BỊ ---------- */
 const seg=(k,L)=>`<div class="seg">${L.map(([v,t])=>`<button data-set="${k}" data-v="${v}" class="${String(S.set[k])===String(v)?'on':''}">${t}</button>`).join('')}</div>`;
+const maps=()=>`<div class="places">${Object.entries(PL).map(([k,p])=>`<button class="place ${S.set.place===k?'on':''}" data-map="${k}">${BA.scene(k,'out')}<div class="v">${BA.villain(k,'evil')}</div><span>${p.n}<small>${p.v}</small></span></button>`).join('')}</div>
+ <div class="row" style="margin-top:.8rem"><b>During the game:</b>${seg('roam',[['0','Stay on this map'],['1','🎲 New map after every turn']])}</div>`;
+/* đổi map lúc nào cũng được: giữ nguyên lượt, câu hỏi, xu; đang ở hang ổ thì tên bắt cóc mới hỏi lại câu đó */
+function setMap(k){if(!PL[k]||busy)return;$('#ov').hidden=true;if(S.set.place===k)return;S.set.place=k;stopV();if(S.scr==='setup'){keepOpen();return}
+ busy=true;fx.whoosh();$('#wipe').classList.add('on');setTimeout(()=>{busy=false;render();bgm();slam(PL[k].n,1200);$('#wipe').classList.remove('on');if(S.scr==='cell'&&!S.cur.res)setTimeout(()=>{if(S.scr==='cell'&&!busy&&!S.cur.res)ask()},700)},480)}
 function rSetup(){place('out');const cls=LS.get('pu-classes',[]).filter(c=>LS.get('pu-roster-'+c,null));
  app.innerHTML=`<div class="setup"><div class="hero"><span class="g">${BA.ghost()}</span><div><h1>Word Form Kidnappers</h1><p>Someone is hiding in the dark tonight… Give the right word form and win the coins!</p></div>${BA.villain(S.set.place,'joy')}</div>
  <section class="box card"><h2>1. Who is here today? <small>${here().length} player${here().length===1?'':'s'}${S.kids.length>here().length?` · ${S.kids.length-here().length} absent`:''}</small></h2>
  <textarea id="names" placeholder="Type or paste the students' names, one name per line (or use commas)"></textarea>
  <div class="row" style="margin-top:.6rem"><button class="b grn" data-a="add">＋ Add to class</button>${siteRoster().length?'<button class="b gold" data-a="site">📋 Use today’s class list</button>':''}${cls.map(c=>`<button class="b" data-cls="${esc(c)}">📋 ${esc(c)}</button>`).join('')}${S.kids.length?`<button class="b" data-a="wipe">🗑 Clear all</button>`:'<button class="b" data-a="demo">🎭 Try with sample names</button>'}</div>
  ${S.kids.length?`<div class="names">${S.kids.map(k=>`<div class="kidc ${k.here?'':'off'}" data-id="${k.id}"><img src="${av(k,k.here?'wow':'shy')}" alt=""><b>${esc(k.n)}</b><div class="mini"><button data-k="g" class="${k.g==='f'?'nu':'nam'}" title="Change boy / girl">${k.g==='f'?'Girl':'Boy'}</button><button data-k="look" title="Change the outfit">👕</button><button data-k="here" title="Here / absent">${k.here?'✓':'absent'}</button><button data-k="del" title="Remove">✕</button></div></div>`).join('')}</div><p style="margin:.7rem 0 0">Wrong guess? Press <b>Boy / Girl</b> to change it. 👕 gives a new outfit.</p>`:''}</section>
- <section class="box card"><h2>2. Where is the hideout?</h2><div class="places">${Object.entries(PL).map(([k,p])=>`<button class="place ${S.set.place===k?'on':''}" data-set="place" data-v="${k}">${BA.scene(k,'out')}<div class="v">${BA.villain(k,'evil')}</div><span>${p.n} · ${p.v}</span></button>`).join('')}</div></section>
+ <section class="box card"><h2>2. Where is the hideout?</h2>${maps()}</section>
  <section class="box card"><h2>3. Game rules</h2><div class="rules">
  <div><b>Each question is worth</b>${seg('val',[['auto','10 – 60 (by difficulty)'],['20','20 coins'],['30','30 coins'],['50','50 coins']])}<small>Right: win the coins. Wrong: lose the same number.</small></div>
  <div><b>Everyone starts with</b>${seg('start',[[100,'100 coins'],[200,'200 coins']])}</div>
@@ -220,7 +237,7 @@ const ACT={
  wipe(b){if(!b.dataset.s){b.dataset.s=1;b.textContent='⚠ Press again to clear';return}S.kids=[];render()},
  start(){reset();syncRoster();S.scr='yard';render();scrollTo(0,0);AC();bgm();fx.thunder();tell(1300)},hunt(){hunt()},yes(){judge(true)},no(){judge(false)},
  show(){S.cur.show=!S.cur.show;const w=$('.fuse i'),tr=w&&w.style.transform;const t=timer;rCell();if(w&&$('.fuse i'))$('.fuse i').style.transform=tr;save()},
- again(){ask()},swap(){S.cur.q=nextQ(S.cur.q.val);S.cur.show=false;render();ask()},undo,next(){stopV();S.cur=null;S.scr='yard';render();tell()},'v-'(){setV(-10)},'v+'(){setV(10)},more(){S.turns0=S.turns0||S.set.turns;S.set.turns=Math.max(...here().map(k=>k.calls),S.set.turns)+1;render();tell()},ansay(){seq(sayAns())},
+ again(){ask()},swap(){S.cur.q=nextQ(S.cur.q.val);S.cur.show=false;render();ask()},undo,next(){stopV();S.cur=null;S.scr='yard';if(S.set.roam==='1'){S.set.place=pick(Object.keys(PL).filter(k=>k!==S.set.place));bgm()}render();if(S.set.roam==='1')slam(PL[S.set.place].n,1100);tell(S.set.roam==='1'?900:0)},map(){if(!busy)ov('Choose a map',maps())},'v-'(){setV(-10)},'v+'(){setV(10)},more(){S.turns0=S.turns0||S.set.turns;S.set.turns=Math.max(...here().map(k=>k.calls),S.set.turns)+1;render();tell()},ansay(){seq(sayAns())},
  end(b){if(!b.dataset.s){b.dataset.s=1;b.textContent='⚠ Press again to finish';setTimeout(()=>{if(b.isConnected){delete b.dataset.s;b.textContent='🏁 Finish'}},3000);return}if(!busy)finish()},'end!'(){finish()},
  pay(){pay();fx.coins();render()},
  replay(){reset();S.scr='yard';render();bgm();fx.thunder();tell(1300)},setup(){reset();S.scr='setup';render()},resume(){S.scr='yard';S.cur=null;S.back=false;render()},
@@ -231,9 +248,10 @@ function keepOpen(){const d=$('details')&&$('details').open,y=scrollY,t=$('#name
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;AC();const d=b.dataset;
  if(d.say){stopV();word(d.say);return}
  if(d.k){const k=S.kids.find(x=>x.id===b.closest('[data-id]').dataset.id),inOv=!!b.closest('#ov');fx.tap();if(d.k==='g'){k.g=k.g==='f'?'m':'f';k.look=mkLook(k.g,usedSet(k))}else if(d.k==='look')k.look=mkLook(k.g,usedSet(k));else if(d.k==='here')k.here=!k.here;else if(d.k==='del')S.kids=S.kids.filter(x=>x!==k);else if(d.k==='+')k.coins+=10;else if(d.k==='-')k.coins=Math.max(0,k.coins-10);save();if(inOv){const s=$('#ov>.box').scrollTop;ovClass();$('#ov>.box').scrollTop=s}else keepOpen();return}
+ if(d.map){fx.tap();setMap(d.map);return}
  if(d.kid){hunt(d.kid);return}
  if(d.cls){add(LS.get('pu-roster-'+d.cls,[]));render();return}
- if(d.set){fx.tap();S.set[d.set]=/^(start|turns|time)$/.test(d.set)?+d.v:d.v;if(d.set==='start')S.kids.forEach(k=>k.coins=+d.v);keepOpen();return}
+ if(d.set){fx.tap();S.set[d.set]=/^(start|turns|time)$/.test(d.set)?+d.v:d.v;if(d.set==='start')S.kids.forEach(k=>k.coins=+d.v);if(!$('#ov').hidden&&d.set==='roam'){save();ACT.map();return}keepOpen();return}
  if(d.fam){let f=S.set.fams||FAM.map((_,i)=>i);const i=+d.fam;f=f.includes(i)?f.filter(x=>x!==i):f.concat(i);S.set.fams=f.length&&f.length<FAM.length?f:null;S.bag=null;keepOpen();return}
  if(d.a&&ACT[d.a]){if(!/^(hunt|yes|no|start|end)/.test(d.a))fx.tap();ACT[d.a](b)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)ACT.x();if(e.key==='Enter'&&e.target.id==='one')ACT.add1();if(e.target.matches('input,textarea,button')||busy||!$('#ov').hidden)return;if(e.key==='Enter'){if(S.scr==='yard'){const b=$('.yb .b');b&&b.click()}else if(S.scr==='cell'&&S.cur.res)ACT.next()}});

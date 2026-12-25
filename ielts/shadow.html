@@ -85,6 +85,7 @@ dialog input{width:100%;border:2px solid var(--coc);border-radius:10px;padding:8
 [data-m=vocab] .vid{width:min(100%,calc(36vh*16/9))}
 #cards{margin:4px 0 10px}
 .vc{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin-top:10px}
+.g{margin:6px 0;padding:6px 10px 6px 26px;background:#ffecc5;border-radius:8px;font-size:.9rem;line-height:1.5}.g b{color:#044529}
 .core{font-size:.78rem;font-weight:700;color:#562400;background:#ffecc5;border-radius:99px;padding:1px 8px;white-space:nowrap}
 .v{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdf6}
 .v.say{border-color:var(--grn);background:#eef7f0}
@@ -196,7 +197,7 @@ select{border:2px solid var(--coc);border-radius:10px;background:#fff;padding:6p
 </div>
 <div id="pop" hidden></div>
 <dialog id="dlg"></dialog>
-<script src="../config.js"></script><script src="shadow-voc.js"></script><script src="shadow-audio.js"></script><script defer src="shadow-ipa.js"></script>
+<script src="../config.js"></script><script src="shadow-voc.js?v=2"></script><script src="shadow-audio.js?v=2"></script><script defer src="shadow-ipa.js"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -306,7 +307,7 @@ const ipaOf=w=>{const D=ipaOf.d||(ipaOf.d=window.SHADOW_IPA?new Map(window.SHADO
 const sayOf=w=>w.replace(/sth \/ sb|sb \/ sth/,'something').replace(/for \/ to/,'for').replace(/\bsth\b/g,'something').replace(/\bsb\b/g,'somebody').replace(/^turn A into B$/,'turn something into something').replace(/\bA (as|from) B\b/,'something $1 something').replace(/from A to B/,'from A to B');
 function loadV(){
   const T=clip.T?readT(clip.T):[],raw=(window.SHADOW_VOC||{})[clip.id];
-  V=raw?raw.trim().split('\n').map(l=>{const a=l.split('|');return{t:T[+a[0]].t,f:a[1]||a[2],w:a[2],i:a[3],p:a[4],vi:a[5],x:a[6],c:a[7]==='1'}}):[];
+  V=raw?raw.trim().split('\n').map(l=>{const a=l.split('|');return{t:T[+a[0]].t,f:a[1]||a[2],w:a[2],i:a[3],p:a[4],vi:a[5],x:a[6],c:a[7]==='1',g:a[8]||''}}):[];
   (S.voc||[]).forEach(o=>{if(!V.some(v=>v.w.toLowerCase()===o.w))V.push({t:o.k/1000,f:o.w,w:o.w,i:ipaOf(o.w),p:'từ của cô',vi:o.vi,x:'',own:1})});
   store().forEach(o=>{if(o.c===clip.id&&!V.some(v=>v.w.toLowerCase()===o.w))V.push({t:o.k/1000,f:o.f||o.w,w:o.w,i:ipaOf(o.w),p:'từ chị lưu',vi:o.vi||'',x:'',own:1})});
 }
@@ -403,7 +404,8 @@ function go(i,play){
   mine(null);show();if(play)playUnit();
 }
 function step(d){let i=cur+d;while(U[i]&&((mode!=='listen'&&U[i].x&&!U[i].p)||(onlyWrong&&!S.bad[key(U[i])])))i+=d;if(U[i])go(i,true)}
-const cardOf=(v,k)=>'<div class="v" data-k="'+k+'"><div><span class="h">'+esc(v.w)+'</span> <span class="p">'+esc(v.p)+'</span>'+(v.c?' <span class="core">⭐ Phải học</span>':'')+'</div>'+(v.i?'<div class="i">/'+esc(v.i)+'/</div>':'')+'<div class="n">'+esc(v.vi||'(chưa ghi nghĩa)')+'</div>'+(v.x?'<div class="x">'+esc(v.x)+'</div>':'')+'<div class="bar"><button class="btn sm" data-a="w">🔊 Từ</button>'+(v.x?'<button class="btn sm" data-a="x">🔊 Ví dụ</button>':'')+'<button class="btn sm" data-a="p">'+(S.pick&&S.pick[v.w]?'⭐ Đã chọn luyện':'☆ Chọn để luyện')+'</button></div></div>';
+const gOf=v=>v.g?'<ul class="g">'+v.g.split(' · ').map(x=>'<li>'+esc(x).replace(/^([^:]{1,60}):/,'<b>$1</b>:')+'</li>').join('')+'</ul>':'';
+const cardOf=(v,k)=>'<div class="v" data-k="'+k+'"><div><span class="h">'+esc(v.w)+'</span> <span class="p">'+esc(v.p)+'</span>'+(v.c?' <span class="core">⭐ Phải học</span>':'')+'</div>'+(v.i?'<div class="i">/'+esc(v.i)+'/</div>':'')+'<div class="n">'+esc(v.vi||'(chưa ghi nghĩa)')+'</div>'+gOf(v)+(v.x?'<div class="x">'+esc(v.x)+'</div>':'')+'<div class="bar"><button class="btn sm" data-a="w">🔊 Từ</button>'+(v.x?'<button class="btn sm" data-a="x">🔊 Ví dụ</button>':'')+'<button class="btn sm" data-a="p">'+(S.pick&&S.pick[v.w]?'⭐ Đã chọn luyện':'☆ Chọn để luyện')+'</button></div></div>';
 function cards(){const u=U[cur];if(!u)return;const vs=u.v;
   $('#cards').innerHTML=vs.map(cardOf).join('')||'<p class="src">Câu này chưa có từ mới. Chị bấm vào từ bất kỳ trong câu để xem phiên âm và lưu lại.</p>';
   $('#chips').innerHTML=mode==='vocab'||(mode==='dict'&&!solved)?'':vs.map((v,k)=>'<button data-k="'+k+'"><b>'+esc(v.w)+'</b> '+(v.i?'<i>/'+esc(v.i)+'/</i> ':'')+esc(v.vi)+'</button>').join('')}
@@ -506,7 +508,7 @@ function drill(ok){
   const D=$('#drill'),n=pool().length,cntB=Object.keys(S.vbad||{}).length;
   const opts=[['all','Tất cả từ của clip'],...(V.some(v=>v.c)?[['core','⭐ Từ nhất thiết phải học']]:[]),...(clip.pts||[]).map((p,i)=>[''+i,p[1]]),['pick','Từ chị chọn hoặc lưu'],['bad','Từ hay sai ('+cntB+')']];
   let h='<div class="bar"><select id="sc" aria-label="Chọn nhóm từ">'+opts.map(o=>'<option value="'+o[0]+'"'+(o[0]===scope?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select><span class="src" style="margin:0">'+n+' từ</span><button class="btn sm" id="rad">'+(radio?'⏹ Dừng radio':'🔊 Radio cả nhóm')+'</button></div><div class="bar">'+[['type','Nghĩa → gõ từ'],['listen','Nghe → chọn nghĩa'],['cloze','Điền vào câu'],['list','Bảng từ']].map(([k,t])=>'<button class="btn sm'+(dk===k?' on':'')+'" data-dk="'+k+'">'+t+'</button>').join('')+'</div>';
-  if(dk==='list'||radio)h+='<div class="vc">'+pool().map(v=>'<div class="v" data-w="'+esc(v.w)+'" style="cursor:pointer"><span class="h">'+esc(v.w)+'</span> <span class="p">'+esc(v.p)+'</span>'+(v.c?' <span class="core">⭐ Phải học</span>':'')+'<div class="i">'+(v.i?'/'+esc(v.i)+'/':'')+'</div><div class="n">'+esc(v.vi)+'</div>'+(v.x?'<div class="x">'+esc(v.x)+'</div>':'')+'</div>').join('')+'</div>';
+  if(dk==='list'||radio)h+='<div class="vc">'+pool().map(v=>'<div class="v" data-w="'+esc(v.w)+'" style="cursor:pointer"><span class="h">'+esc(v.w)+'</span> <span class="p">'+esc(v.p)+'</span>'+(v.c?' <span class="core">⭐ Phải học</span>':'')+'<div class="i">'+(v.i?'/'+esc(v.i)+'/':'')+'</div><div class="n">'+esc(v.vi)+'</div>'+gOf(v)+(v.x?'<div class="x">'+esc(v.x)+'</div>':'')+'</div>').join('')+'</div>';
   else if(!n)h+='<p>'+(scope==='bad'?'Chưa có từ nào sai.':'Nhóm này chưa có từ. Chị vào phần Học từ và bấm “☆ Chọn để luyện”, hoặc bấm vào từ trong câu để lưu.')+'</p>';
   else if(!qi)h+=(Q.total?'<p class="ask">Xong lượt này: đúng '+right+' câu.'+(cntB?' Còn '+cntB+' từ hay sai.':'')+'</p>':'')+'<div class="bar"><button class="btn grn" id="st">Bắt đầu luyện '+n+' từ</button></div>';
   else{
@@ -515,7 +517,7 @@ function drill(ok){
       h+='<div class="ask"><button class="btn" id="hr">🔊 Nghe lại</button>'+(dl?' '+esc(qi.w)+(qi.i?' /'+esc(qi.i)+'/':''):'')+'</div><div class="op">'+qi.o.map((o,i)=>'<button class="btn '+(dl?(o===qi?'ok':qi.ch===i?'no':''):'')+'" data-o="'+i+'"'+(dl?' disabled style="opacity:1"':'')+'>'+'ABCD'[i]+'. '+esc(o.vi)+'</button>').join('')+'</div>'}
     else{const b=dk==='cloze'&&qi.x?blank(qi):null;qi.an=b?b.a:qi.w;
       h+='<div class="ask">'+(b?esc(b.x):esc(qi.vi))+'</div><p class="src">'+(b?esc(qi.vi):esc(qi.p)+(/\b(sb|sth)\b/.test(qi.w)?' · không cần gõ sb, sth':''))+'</p><input class="gt" id="gi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh rồi nhấn Enter"'+(dl?' readonly value="'+esc(qi.ty||'')+'"':'')+'>'+(dl?'':'<div class="bar"><button class="btn grn" id="ck">Kiểm tra</button><button class="btn" id="hr">🔊 Nghe gợi ý</button></div>')}
-    if(dl)h+='<div class="msg '+(ok?'g':'b')+'">'+(ok?'Đúng rồi!':'Chưa đúng, từ này sẽ quay lại.')+'</div><div class="vc">'+'<div class="v"><span class="h">'+esc(qi.w)+'</span> <span class="p">'+esc(qi.p)+'</span><div class="i">'+(qi.i?'/'+esc(qi.i)+'/':'')+'</div><div class="n">'+esc(qi.vi)+'</div><div class="x">'+esc(qi.x)+'</div></div></div><div class="bar"><button class="btn grn" id="nx">Câu tiếp ▶</button><button class="btn" id="bk">Nghe câu này trong video</button></div>';
+    if(dl)h+='<div class="msg '+(ok?'g':'b')+'">'+(ok?'Đúng rồi!':'Chưa đúng, từ này sẽ quay lại.')+'</div><div class="vc">'+'<div class="v"><span class="h">'+esc(qi.w)+'</span> <span class="p">'+esc(qi.p)+'</span><div class="i">'+(qi.i?'/'+esc(qi.i)+'/':'')+'</div><div class="n">'+esc(qi.vi)+'</div>'+gOf(qi)+'<div class="x">'+esc(qi.x)+'</div></div></div><div class="bar"><button class="btn grn" id="nx">Câu tiếp ▶</button><button class="btn" id="bk">Nghe câu này trong video</button></div>';
   }
   D.innerHTML=h;
   const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
@@ -525,7 +527,7 @@ function drill(ok){
   D.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{qi.ch=+b.dataset.o;result(qi.o[qi.ch]===qi)});
   on('st',start);on('hr',()=>voice(qi.w));on('nx',next);on('bk',()=>{const i=qi.u;$('#tabs [data-m=vocab]').click();go(i,true)});
   on('rad',async()=>{if(radio){radio=false;hush();drill();return}radio=true;if(playing())player.pauseVideo();hush();const q=seq;drill();for(const v of pool()){if(!radio||seq!==q)break;const c=[...document.querySelectorAll('#drill [data-w]')].find(e=>e.dataset.w===v.w);if(c){c.classList.add('say');c.scrollIntoView({block:'nearest',behavior:'smooth'})}await speak1(v.w);await new Promise(r=>setTimeout(r,900));if(c)c.classList.remove('say')}if(seq===q){radio=false;drill()}});
-  const f=w=>w.toLowerCase().replace(/[’‘]/g,"'").replace(/\b(sb|sth|be|a|an|the|to|do|doing)\b/g,' ').replace(/[^a-z' -]/g,' ').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+  const f=w=>w.toLowerCase().replace(/[’‘]/g,"'").replace(/\bsb's\b/g,' ').replace(/\b(sb|sth|be|a|an|the|to|do|doing)\b/g,' ').replace(/[^a-z' -]/g,' ').replace(/-/g,' ').replace(/\s+/g,' ').trim();
   const ck=()=>{const v=$('#gi').value;if(!v.trim())return;qi.ty=v;result(f(v)===f(qi.an))};on('ck',ck);
   const g=$('#gi');if(g){g.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();dl?next():ck()}};g.focus({preventScroll:true})}else if(dl&&$('#nx'))$('#nx').focus({preventScroll:true});
 }
