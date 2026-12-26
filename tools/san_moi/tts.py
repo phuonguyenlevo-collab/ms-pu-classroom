@@ -2,7 +2,7 @@
 import json,os,sys,subprocess
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 L={'start1':"Welcome... to the midnight hunt.",'pick1':"Who will be the hunter tonight?",'bait1':"Choose your bait... if you dare.",'ammo1':"Choose your pumpkin... if you dare.",
-'val1':"How many rubies will you bet?",'val2':"Name your price, hunter.",'deep1':"Something is moving... down in the deep.",'deep2':"The sea is hungry tonight.",'tree1':"Something is watching you... from the trees.",'tree2':"Don't look up. They are looking at you.",
+'list1':"Easy question... few rubies. Hard question... many rubies.",'list2':"Which question will you use tonight, hunter?",'ate1':"It ate your bait! Pay up, hunter!",'deep1':"Something is moving... down in the deep.",'deep2':"The sea is hungry tonight.",'tree1':"Something is watching you... from the trees.",'tree2':"Don't look up. They are looking at you.",
 'got1':"Ha ha ha! Look what we have here!",'got2':"There is no escape now. Answer me!",'got3':"Got you! Answer, or you are dinner!",
 'ok1':"Correct! It slips away into the dark.",'ok2':"No! It got away!",'ok3':"Argh! Too clever for the hunter!",
 'no1':"Wrong! Dinner is served!",'no2':"Wrong answer! Light the fire!",'no3':"Ha ha ha! Delicious!",
