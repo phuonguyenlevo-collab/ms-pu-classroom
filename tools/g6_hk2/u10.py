@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Tiếng Anh 6 (Global Success) tập 2 · UNIT 10 OUR HOUSES IN THE FUTURE — toàn bộ nội dung + key. SGK tr.38–47, SBT tr.26–31, Glossary tr.71.
 from kit import *
-UNIT = dict(id='ta6-u10', dir='u10', no=10, name='Our Houses in the Future', vi='Ngôi nhà tương lai', icon='🚀', gt='🔮🤔', og='trật tự từ: (từ để hỏi) + will + chủ ngữ + động từ nguyên mẫu', suf=['less', 'tist', 'able', 'ful', 'ician'], ns='cooked electrical cleaning cleaned cleanly cleanness cleanable wired locating located locator inventing invented inventive painted driving comforting comforted comforter comfortless powered powering powerless'.split())
+UNIT = dict(id='ta6-u10', dir='u10', no=10, name='Our Houses in the Future', vi='Ngôi nhà tương lai', icon='🚀', gram='../../nen-tang/will-if/', gt='🔮🤔', og='trật tự từ: (từ để hỏi) + will + chủ ngữ + động từ nguyên mẫu', suf=['less', 'tist', 'able', 'ful', 'ician'], ns='cooked electrical cleaning cleaned cleanly cleanness cleanable wired locating located locator inventing invented inventive painted driving comforting comforted comforter comfortless powered powering powerless'.split())
 
 SETS = [
  dict(ic='🏡', en='Houses', vi='Các kiểu nhà', rows=[
