@@ -76,5 +76,6 @@ A.ruby=wrap(40,40,P('M10 6H30L38 16L20 36L2 16Z','#e3203f',3.2)+P('M10 6L14 16H2
 const M=new Map();
 A.get=(key,mk,w)=>{let o=M.get(key);if(!o){o={c:null};M.set(key,o);const im=new Image();o.p=new Promise(r=>{im.onload=()=>{const c=document.createElement('canvas'),k=w/im.width;c.width=w;c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);o.c=c;r()};im.onerror=()=>{console.error('SVG lỗi',key);r()}});im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(mk())}return o.c};
 A.ready=()=>Promise.all([...M.values()].map(o=>o.p));A.forget=t=>{for(const k of [...M.keys()])if(k.includes(t))M.delete(k)};
+A.kit={K,st,P,L,C,E,R,wrap,face,teeth,stitch,eye};
 A.icon=(type,i)=>wrap(120,120,A[type][i]());
 })();

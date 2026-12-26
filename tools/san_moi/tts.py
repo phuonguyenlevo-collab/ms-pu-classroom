@@ -3,6 +3,9 @@ import json,os,sys,subprocess
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 L={'start1':"Welcome... to the midnight hunt.",'pick1':"Who will be the hunter tonight?",'bait1':"Choose your bait... if you dare.",'ammo1':"Choose your pumpkin... if you dare.",
 'val1':"How many rubies will you bet?",'val2':"Name your price, hunter.",'list2':"Which question will you use tonight, hunter?",'ate1':"It ate your bait! Pay up, hunter!",'deep1':"Something is moving... down in the deep.",'deep2':"The sea is hungry tonight.",'tree1':"Something is watching you... from the trees.",'tree2':"Don't look up. They are looking at you.",
+'grave1':"Something is digging... right under your feet.",'grave2':"The mummies are waking up.",'castle1':"The vampires are awake. Hide your neck!",'castle2':"Something is flying around the tower.",
+'farm0':"Choose your dinner... and throw it!",'farm1':"Cluck, cluck, cluck! Which chicken is it?",'farm2':"Run, chickens, run!",'space0':"Choose a snack for the aliens.",'space1':"In space, nobody can hear you chew.",'space2':"Hello, little aliens! Dinner time!",
+'gh1':"Ooooh! A new ghost is rising!",'gh2':"Ha ha ha! Delicious! But look... here comes the ghost!",'gh3':"The ghost wants revenge!",'alive1':"It's alive! It's alive!",
 'got1':"Ha ha ha! Look what we have here!",'got2':"There is no escape now. Answer me!",'got3':"Got you! Answer, or you are dinner!",
 'ok1':"Correct! It slips away into the dark.",'ok2':"No! It got away!",'ok3':"Argh! Too clever for the hunter!",
 'no1':"Wrong! Dinner is served!",'no2':"Wrong answer! Light the fire!",'no3':"Ha ha ha! Delicious!",
