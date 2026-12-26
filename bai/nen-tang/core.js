@@ -47,6 +47,8 @@ function mean(o){const k=plain(o).toLowerCase().replace(/’/g,"'"),D=L.D||(L.D=
  let m=k.match(/^(don't|doesn't|isn't|aren't|am not) (.+)$/);if(m){if(/^(is|are|am)/.test(m[1]))return 'sai: '+m[1]+' không đi với V nguyên mẫu';if(vb(m[2]))return 'không '+vb(m[2])[3]+(m[1]==="don't"?' (I/you/we/they)':' (he/she/it)');return 'sai: sau '+m[1]+' là V nguyên mẫu'}
  m=k.match(/^(do|does|is|are|don't|doesn't|isn't) … (.+)$/);if(m){if(/^(is|are)/.test(m[1]))return 'sai: '+m[1]+' không đi với V nguyên mẫu';if(vb(m[2]))return /n't/.test(m[1])?'không … '+vb(m[2])[3]:'câu hỏi: … có '+vb(m[2])[3]+' không?';return 'sai: phải là V nguyên mẫu'}
  if(k.startsWith('to '))return 'để … (dạng to + V)';if(k.endsWith('ing'))return 'dạng V-ing (thiếu am/is/are)';return ''}
+/* mn = nghĩa ghi sẵn cho từng đáp án (bài tổng ôn) */
+const mnk=(it,k)=>it.mn&&it.mn[k]||mean(it.o[k]);
 const LAB={mc:'Chọn đáp án đúng',two:'Chọn từ đúng',ty:'Gõ từ còn thiếu',or:'Xếp thành câu đúng',fx:'Bấm vào từ sai rồi sửa lại',tf:'Câu này đúng hay sai?',so:'Thuộc nhóm nào?',ma:'Nối từ với nghĩa',wr:''};
 const labOf=(s,it)=>it.t==='wr'?it.lab:it.t==='tf'&&s.read?'Đúng hay sai so với bài đọc?':it.t==='ma'&&s.ins?s.ins:s.bank?(s.bkv?'Chọn động từ trong khung rồi chia cho đúng':'Bấm từ trong khung để điền'):it.t==='so'?(s.ins||(s.cols[0]==='Thói quen'?'Thói quen hay sự thật?':s.cols.length===3?'Thêm gì khi đi với he / she / it?':'Đổi về nhóm nào?')):it.bl?`Chỗ trống số ${it.bl}`:LAB[it.t];
 
@@ -134,8 +136,8 @@ function quest(s,it,i){let pre='';const done=Q.res!=null,retry=!s.test&&RS().fir
  const gap=t=>it.q.replace('___',t).replace(/\(([^)]*)\)(?!.*<)/,(m,x)=>it.t==='ty'?`<span class="hint">(${x})</span>`:m);
  const opb=(o,k,cls,l)=>`<button class="op ${cls||''}${done?(k===Q.right?' right':k===Q.sel?' miss':' dim'):Q.sel===k?' sel':''}" data-o="${k}"${done?' disabled':''}>${l?`<span class="L">${l}</span>`:''}<span>${o}</span></button>`;
  if(it.t==='mc'||it.t==='two'){Q.right=0;const p=order(S.cur,i);q=hasGap(it.q)?gap(`<span class="gap${done?' ok':''}">${done?it.o[0].split(' … ')[0]:'&nbsp;'}</span>`).replace('___',done?(it.o[0].split(' … ')[1]||''):'<span class="gap">&nbsp;</span>'):it.q;
-  b=`<div class="ops${lk}">${p.map((k,n)=>`<div>${opb(it.o[k],k,it.t==='two'&&!it.vq?'big':'',it.t==='mc'?LET[n]:'')}${Q.show&&mean(it.o[k])?`<div class="om">${/^(sai|dạng|để)/.test(mean(it.o[k]))?'':spk(it.o[k])}${esc(mean(it.o[k]))}</div>`:''}</div>`).join('')}</div>`}
- else if(it.t==='so'){Q.right=it.c;q=it.q;b=`<div class="ops ${s.cols.length>2?'c3':''}${lk}">${s.cols.map((c,k)=>opb(c,k,'big')).join('')}</div>`}
+  b=`<div class="ops${lk}">${p.map((k,n)=>`<div>${opb(it.o[k],k,it.t==='two'&&!it.vq?'big':'',it.t==='mc'?LET[n]:'')}${Q.show&&mnk(it,k)?`<div class="om">${/^(sai|dạng|để)/.test(mnk(it,k))?'':spk(it.o[k])}${esc(mnk(it,k))}</div>`:''}</div>`).join('')}</div>`}
+ else if(it.t==='so'){Q.right=it.c;q=it.q;b=`<div class="ops ${s.cols.length===3?'c3':''}${lk}">${s.cols.map((c,k)=>opb(c,k,'big')).join('')}</div>`}
  else if(it.t==='tf'){Q.right=it.a?0:1;q=it.q;b=`<div class="ops${lk}">${opb('✓ Đúng',0,'big')}${opb('✗ Sai',1,'big')}</div>`}
  else if(it.t==='ty'){if(s.bank){const p=derange(s),us=s.items.map((x,k)=>k).filter(k=>!RS().q.includes(k)||(k===i&&done));pre=`<div class="bk">${p.map(k=>`<button class="tk" data-b="${esc(s.bank[k])}"${us.includes(k)||done?' disabled':''}>${esc(s.bank[k])}</button>`).join('')}</div>`}q=gap(done?`<span class="gap ok">${it.a[0]}</span>`:`<input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(Q.sel||'')}" aria-label="Đáp án">`)}
  else if(it.t==='wr'){q=it.q+(it.lab.includes('tiếng Anh')?'':' '+spk(plain(it.q).replace(/\s*\(.*\)/,'')));b=`<input id="in" class="wi" autocomplete="off" spellcheck="false" placeholder="Gõ cả câu vào đây" value="${esc(Q.sel||'')}"${done?' readonly':''}>${Q.hint&&!done?`<p class="lab" style="margin-top:.6rem">Gợi ý: <b>${it.h}</b></p>`:''}`}
@@ -158,7 +160,7 @@ function grade(it){const v=Q.sel;const raw=x=>plain(x).toLowerCase().replace(/[�
 function check(){const s=ST[S.cur],r=RS(),i=r.q[0],it=s.items[i];if(Q.res!=null)return;
  if(['ty','wr'].includes(it.t)&&!String(Q.sel||'').trim())return shake();if(it.t==='or'&&Q.tok.length<core(it.s).split(' ').length)return shake();if(it.t==='fx'&&(Q.at==null||!String(Q.sel||'').trim()))return shake();
  const ok=it.t==='ma'?Q.m.bad<=1:grade(it);
- if(s.test){r.ans[i]={ok:ok?1:0,a:it.t==='or'?Q.tok.map(k=>core(it.s).split(' ')[k]).join(' '):it.t==='fx'?core(it.q.split(' ')[Q.at])+' → '+Q.sel:['mc','two'].includes(it.t)?it.o[Q.sel]:Q.sel};r.first[i]=ok?1:0;if(!ok)S.err[ek(S.cur,i)]=(S.err[ek(S.cur,i)]||0)+1;sfx('tap');r.q.shift();newQ();if(!r.q.length)return finish();save();return draw(1)}
+ if(s.test){r.ans[i]={ok:ok?1:0,a:it.t==='or'?Q.tok.map(k=>core(it.s).split(' ')[k]).join(' '):it.t==='fx'?core(fxw(it)[Q.at])+' → '+Q.sel:['mc','two'].includes(it.t)?it.o[Q.sel]:Q.sel};r.first[i]=ok?1:0;if(!ok)S.err[ek(S.cur,i)]=(S.err[ek(S.cur,i)]||0)+1;sfx('tap');r.q.shift();newQ();if(!r.q.length)return finish();save();return draw(1)}
  if(r.first[i]==null)r.first[i]=ok?1:0;Q.res=ok;const n=who();Q.msg=n?(ok?pick(OK):pick(NO))(n):ok?pick(['Số một luôn!','Quá đỉnh!','Dữ vậy chòi!','Quá là vuýp!']):pick(['Ê ê ê!','Suýt đúng rồi!','Nào nào nào!']);
  if(ok&&point())Q.msg+=' +1 điểm';if(!ok)S.err[ek(S.cur,i)]=(S.err[ek(S.cur,i)]||0)+1;
  sfx(ok?'ok':'no');save();draw();const f=$('.fb');f&&f.scrollIntoView({block:'nearest',behavior:'smooth'});if(S.snd&&it.t!=='ma'&&(it.t!=='mc'||!/= \?$/.test(it.q)))setTimeout(()=>{if(Q&&Q.res!=null)say(sayT(it))},ok?650:900)}
@@ -175,7 +177,7 @@ function vEnd(){const s=ST[S.cur],r=RS(),n=s.items.length,last=S.cur===MN-1||S.c
 function vLab(){const G=[...new Set(ST.filter(s=>s.lab&&!s.mix).map(s=>s.grp))];const cnt=s=>s.items.reduce((a,it)=>a+(it.t==='ma'?it.p.length:1),0);
  return `<main class="pgx"><h2 class="pt">Phòng luyện</h2>Luyện theo dạng bài cho tới khi nhuyễn. Chọn bộ nào cũng được.<div class="act"><button class="btn p" data-mix="1">Ôn trộn 20 câu ngẫu nhiên</button><span>Mỗi lần một đề mới, câu từng sai được hỏi nhiều hơn.</span></div>
  <div class="lb">${G.map(g=>{const L2=ST.map((s,i)=>[s,i]).filter(([s])=>s.grp===g&&!s.mix);return `<section><h3>${g}<small>${L2.reduce((a,[s])=>a+cnt(s),0)} câu</small></h3>${L2.map(([s,i])=>{const r=S.st[i]||{},n=s.items.length,d=r.q&&r.q.length&&Object.keys(r.first||{}).length;return `<button data-go="${i}"><b>${esc(s.n)}</b><i>${stars(i)?'★'.repeat(stars(i))+'☆'.repeat(3-stars(i)):d?'đang làm':cnt(s)+' câu'}</i></button>`}).join('')}</section>`}).join('')}</div></main>`}
-function mix(){const all=[];ST.forEach((s,si)=>{if(s.mix||s.read||s.bank)return;s.items.forEach((it,i)=>{if(!['ma','so'].includes(it.t)&&!/= \?$/.test(it.q||''))all.push([si+'.'+i,it])})});
+function mix(){const all=[];ST.forEach((s,si)=>{if(s.mix||s.read||s.bank)return;s.items.forEach((it,i)=>{if(!it.nx&&!['ma','so'].includes(it.t)&&!/= \?$/.test(it.q||''))all.push([si+'.'+i,it])})});
  const w=k=>Math.random()*(S.err[k]?.25:1);S.mix=all.map(a=>[w(a[0]),a[0]]).sort((a,b)=>a[0]-b[0]).slice(0,20).map(a=>a[1]);buildMix();S.st[MIXI]={};enter(MIXI)}
 const MIXI=ST.length;function buildMix(){ST[MIXI]={mix:1,lab:1,n:'Ôn trộn',grp:'Ôn trộn',cards:null,items:(S.mix||[]).map(k=>{const [a,b]=k.split('.').map(Number);return ST[a]&&ST[a].items[b]}).filter(Boolean)}}
 buildMix();
@@ -230,7 +232,7 @@ document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.
 /* danh sách câu cần thu giọng (tools/nen_tang/speech.js) */
 window.__speech=()=>{const o=new Set(),add=t=>{t=plain(t);if(/[a-z]/i.test(t))o.add(t)};L.VERBS.forEach(v=>{add(v[0]);add(v[0]+', '+v[1])});
  ST.forEach(s=>{(s.cards||[]).forEach(c=>{(c.ex||[]).forEach(x=>add(x[0].replace(/ – /g,' ')));(c.list||[]).forEach(x=>add(x[0]));(c.bars||[]).forEach(x=>add(x[0]))});if(s.read){add(readText(s));s.read.p.replace(/\[([^\]|]+)\|/g,(m,w)=>add(w))}
-  s.items.forEach(it=>{if(it.t==='ma')it.p.forEach(p=>add(p[0]));add(sayT(it));if(it.t==='wr'&&!it.lab.includes('tiếng Anh'))add(plain(it.q).replace(/\s*\(.*\)/,''));if(it.t==='mc')it.o.forEach(o=>/^(sai|dạng|để)/.test(mean(o))||add(o))})});return[...o].map(t=>[hsh(t),t])};
-window.__gn={ST:ST.slice(0,MIXI),derange,fxi,full,mean,grade:(it,q)=>{Q=Object.assign({tok:[]},q);return grade(it)},order,get S(){return S},enter};
+  s.items.forEach(it=>{if(it.t==='ma')it.p.forEach(p=>add(p[0]));add(sayT(it));if(it.t==='wr'&&!it.lab.includes('tiếng Anh'))add(plain(it.q).replace(/\s*\(.*\)/,''));if(it.t==='mc')it.o.forEach((o,k)=>/^(sai|dạng|để)/.test(mnk(it,k))||add(o))})});return[...o].map(t=>[hsh(t),t])};
+window.__gn={mnk,ST:ST.slice(0,MIXI),derange,fxi,full,mean,grade:(it,q)=>{Q=Object.assign({tok:[]},q);return grade(it)},order,get S(){return S},enter};
 draw(1);
 })();
