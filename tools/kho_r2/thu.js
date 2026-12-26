@@ -13,7 +13,7 @@ const bk={async head(k){if([CHIREPO,MAT].includes(k)||!fs.existsSync(path.join(G
   r.writeHead(200,{'Content-Type':/html$/.test(p)?'text/html':/js$/.test(p)?'text/javascript':/css$/.test(p)?'text/css':/svg$/.test(p)?'image/svg+xml':/mp3$/.test(p)?'audio/mpeg':'application/octet-stream'});r.end(fs.readFileSync(path.join(G,p)))}).listen(8801);
  const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});let loi=0;
  const ok=(t,c,x)=>{if(!c)loi++;console.log(c?'✓':'✗',t,c?'':JSON.stringify(x))};
- const mk=async on=>{const c=await b.newContext();if(on)await c.addInitScript(()=>localStorage.setItem('pu-kho-thu','http://localhost:8802/'));const p=await c.newPage();await p.goto('http://localhost:8801/t.html');return p};
+ const mk=async on=>{const c=await b.newContext();await c.addInitScript(v=>localStorage.setItem('pu-kho-thu',v),on?'http://localhost:8802/':'off');const p=await c.newPage();await p.goto('http://localhost:8801/t.html');return p};
  const phat=(p,f)=>p.evaluate(f=>new Promise(res=>{const o={err:0};const a=new Audio('/'+f+'?v=2');a.playbackRate=1.25;a.onerror=()=>o.err++;a.onplaying=()=>{o.play=1;o.rate=a.playbackRate;setTimeout(()=>{a.pause();res(o)},50)};a.play().then(()=>o.res=1,e=>{o.rej=e.name;setTimeout(()=>res(o),200)})}),f);
  let p=await mk(0),r=await phat(p,CA2);ok('tắt kho: chỉ dùng repo',r.play&&log.every(l=>l.startsWith('repo')),[r,log]);
  p=await mk(1);log.length=0;r=await phat(p,CA2);ok('có trong kho: lấy từ kho',r.play&&r.rate===1.25&&log.every(l=>l.startsWith('kho')),[r,log]);

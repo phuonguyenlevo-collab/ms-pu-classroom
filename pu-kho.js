@@ -7,7 +7,7 @@
    pu-kit.js tự nạp file này; trang không dùng pu-kit thì gắn thẻ script riêng. Hướng dẫn: tools/kho_r2/README.md
    ===================================================================== */
 (function(){
-let KHO='';
+let KHO='https://pu-kho.mspuclassroom.workers.dev/';
 const BO=/^assets\//;          /* nhạc nền đi qua WebAudio nên giữ trong repo */
 const CHO=6000;                /* kho im lặng quá lâu (ms) thì đổi về repo */
 if(window.PU_KHO)return;
