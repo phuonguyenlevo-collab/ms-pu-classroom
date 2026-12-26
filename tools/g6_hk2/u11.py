@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Tiếng Anh 6 (Global Success) tập 2 · UNIT 11 OUR GREENER WORLD — toàn bộ nội dung + key. SGK tr.48–57, SBT tr.32–39, Glossary tr.71–72.
 from kit import *
-UNIT = dict(id='ta6-u11', dir='u11', no=11, name='Our Greener World', vi='Thế giới xanh hơn', icon='🌱', gram='../../nen-tang/nouns/', gt='📌🔀', og='nhớ: Don\'t / If + hiện tại đơn, mệnh đề chính có will', suf=['able', 'ful', 'less', 'ally', 'ative'], ns=['reusing', 'reused', 'recycled', 'recycler', 'polluting', 'polluter', 'pollutant', 'environmentally', 'protecting', 'protected', 'protector', 'protective', 'harming', 'harmed', 'creating', 'created', 'creator', 'decorating', 'decorated', 'decorator', 'decorative', 'collecting', 'collected', 'collective', 'collectable', 'donating', 'donated', 'donator', 'user', 'using', 'used', 'usable'])
+UNIT = dict(id='ta6-u11', dir='u11', no=11, name='Our Greener World', vi='Thế giới xanh hơn', icon='🌱', gram=['../../nen-tang/nouns/|a, an', '../../nen-tang/will-if/|câu If'], gt='📌🔀', og='nhớ: Don\'t / If + hiện tại đơn, mệnh đề chính có will', suf=['able', 'ful', 'less', 'ally', 'ative'], ns=['reusing', 'reused', 'recycled', 'recycler', 'polluting', 'polluter', 'pollutant', 'environmentally', 'protecting', 'protected', 'protector', 'protective', 'harming', 'harmed', 'creating', 'created', 'creator', 'decorating', 'decorated', 'decorator', 'decorative', 'collecting', 'collected', 'collective', 'collectable', 'donating', 'donated', 'donator', 'user', 'using', 'used', 'usable'])
 
 SETS = [
  dict(ic='♻️', en='The three Rs', vi='Giảm, dùng lại, tái chế', rows=[
