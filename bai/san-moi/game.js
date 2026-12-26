@@ -1,5 +1,5 @@
 /* THE MIDNIGHT HUNT – game săn mồi lớp học (Ms.Uyên), kinh dị vui.
-   Luồng: setup → pick (tìm người săn đầu tiên) → bait (6 mồi = 6 câu hỏi, người săn chọn 1; câu dễ giá thấp, khó giá cao) → săn trúng 1 bạn
+   Luồng: setup → pick (tìm người săn đầu tiên) → bait (6 mồi = 6 câu hỏi, người săn chọn 1) → bet (người săn TỰ ra giá ruby cho câu đó) → săn trúng 1 bạn
    → answer (cô bấm đúng / sai) → result (đúng: con mồi thoát, người săn mất ruby cho nó · sai: lên bếp, mất ruby) → bạn vừa trả lời thành người săn.
    Câu hỏi: data.js (window.SM_DATA). Hoạt cảnh: scenes.js (SC). Tên + dáng: kids.js (KIDS). */
 (function(){
@@ -21,7 +21,7 @@ try{Object.assign(SW_BGM.THEMES,{
 /* ================= TRẠNG THÁI ================= */
 const HUNT={ocean:{n:'The Deep Dark Sea',v:'Night fishing',bgm:'sm_ocean',act:'Cast the line!',item:'bait',cap:'Who is down there?'},forest:{n:'The Haunted Forest',v:'Bird hunting',bgm:'sm_forest',act:'Load the cannon!',item:'pumpkin',cap:'Who is up there?'}};
 const DEF={hunt:'mix',start:100,rounds:20,time:30,lv:null,award:'2'};
-let S=LS.get(KEY,null)||{scr:'setup',kids:[],set:{},n:0,kind:'ocean'};S.set=Object.assign({},DEF,S.set);if(!S.used){S.used=[];if(S.scr==='bait'||S.scr==='bet')S.scr='pick'}
+let S=LS.get(KEY,null)||{scr:'setup',kids:[],set:{},n:0,kind:'ocean'};S.set=Object.assign({},DEF,S.set);if(!S.used){S.used=[];if(S.scr==='bait'||S.scr==='bet')S.scr='pick'}if(S.scr==='bait'&&!S.baits)S.scr='pick';
 S.kids.forEach(k=>{delete k.x;delete k.y;delete k.kind;k.lit=0;k.tg=0});
 const save=()=>LS.set(KEY,S),kid=id=>S.kids.find(k=>k.id===id),alive=()=>S.kids.filter(k=>k.here&&!k.out),H=()=>kid(S.hunter),PR=()=>kid(S.prey);
 let busy=false,timer=null;
@@ -30,18 +30,16 @@ const av=(k,f)=>GZ.url(Object.assign({},k.look,{face:f||'ok'}),'bust'),full=(k,f
 function addKid(n){n=String(n).replace(/^\s*\d+[.)\-]\s*/,'').replace(/\s+/g,' ').trim();if(!n||S.kids.some(k=>strip(k.n)===strip(n)))return false;const g=guessG(n);S.kids.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),n,g,look:mkLook(g,usedSet()),coins:+S.set.start,got:0,hunts:0,ok:0,bad:0,here:true,out:false,miss:[]});return true}
 const siteRoster=()=>SES&&SES.roster.length?SES.roster:LS.get('pu-roster',[]);
 function syncRoster(){if(!SES)return;const have=new Set(SES.roster.map(strip)),more=S.kids.filter(k=>!have.has(strip(k.n))).map(k=>k.n);if(!more.length)return;SES.roster=SES.roster.concat(more);try{sessionStorage.setItem('pu-session',JSON.stringify(SES))}catch(e){}LS.set('pu-roster-'+SES.cls,SES.roster);LS.set('pu-roster',SES.roster)}
-/* 6 mồi = 6 câu: 2 dễ, 2 vừa, 2 khó. Giá tự động theo độ khó (q.p trong data.js), không lặp câu cho tới khi hết kho */
+/* 6 mồi = 6 câu: 2 dễ, 2 vừa, 2 khó. Độ khó = q.p trong data.js (≤20 dễ, ≤40 vừa); không lặp câu cho tới khi hết kho */
 const pool=()=>D.q.map((q,i)=>i).filter(i=>!S.set.lv||S.set.lv.includes(D.q[i].l)),tier=i=>D.q[i].p<=20?0:D.q[i].p<=40?1:2,TIER=['Easy','Medium','Hard'];
-function draw(){const P=pool(),L=[],purse=H().coins;if(P.every(i=>S.used.includes(i)))S.used=[];
+function draw(){const P=pool(),L=[];if(P.every(i=>S.used.includes(i)))S.used=[];
  for(const t of [0,0,1,1,2,2]){const free=P.filter(i=>!L.includes(i)),fresh=free.filter(i=>!S.used.includes(i)),mine=fresh.filter(i=>tier(i)===t);
-  const c=[t?[]:mine.filter(i=>D.q[i].p<=purse),mine,fresh,free].find(x=>x.length);if(c)L.push(pick(c))}
+  const c=[mine,fresh,free].find(x=>x.length);if(c)L.push(pick(c))}
  return L.sort((a,b)=>D.q[a].p-D.q[b].p)}
-/* câu đắt hơn số ruby đang có thì khoá; nếu khoá hết thì câu rẻ nhất bán đúng số ruby còn lại */
-const costs=()=>{const L=S.baits,m=H().coins,all=L.every(i=>D.q[i].p>m);return L.map((i,n)=>all&&!n?m:D.q[i].p)};
 const useQ=i=>{if(!S.used.includes(i))S.used.push(i)};
 /* con mồi: chia đều (ai ít bị bắt nhất), tránh bắt lại ngay người vừa săn mình */
 function nextPrey(){const L=alive().filter(k=>k!==H());if(!L.length)return null;const m=Math.min(...L.map(k=>k.got));let P=L.filter(k=>k.got===m);if(P.length>1)P=P.filter(k=>k.id!==S.lastHunter);return pick(P)}
-const maxBet=()=>Math.max(10,Math.min(100,H().coins));
+const maxBet=()=>Math.max(10,H().coins);
 const kindFor=n=>S.set.hunt==='mix'?['ocean','forest'][Math.floor(n/3)%2]:S.set.hunt;
 const over=()=>alive().length<2||(S.set.rounds&&S.n>=S.set.rounds);
 
@@ -76,8 +74,8 @@ function slam(h,ms){const s=$('#slam');s.innerHTML='<div>'+h+'</div>';s.classLis
 const cap=t=>{const c=$('#cap');if(t)c.textContent=t;c.classList.toggle('on',!!t)};
 const world=()=>S.kids.filter(k=>k.here);
 /* dựng lại cảnh đúng với bước đang chơi */
-function stage(){SC.use(S.kind,world());SC.set({hunter:['bait','answer','result'].includes(S.scr)?H():null,bait:S.bi==null?0:S.bi});if(S.scr==='answer'){if(SC.S.prey!==PR()||!SC.S.pose){SC.keep=PR();SC.poseAt()}}else if(S.scr==='result')SC.after(S.res.ok);else{SC.home();SC.lay(S.scr==='bait'?'panel':'wide')}}
-function render(keep){document.body.classList.toggle('zb',Z>1.25);clearInterval(timer);cap('');topbar();if(!keep)stage();({setup:rSetup,pick:rPick,bait:rBait,answer:rAnswer,result:rResult,end:rEnd})[S.scr]();save()}
+function stage(){SC.use(S.kind,world());SC.set({hunter:['bait','bet','answer','result'].includes(S.scr)?H():null,bait:S.bi==null?0:S.bi});if(S.scr==='answer'){if(SC.S.prey!==PR()||!SC.S.pose){SC.keep=PR();SC.poseAt()}}else if(S.scr==='result')SC.after(S.res.ok);else{SC.home();SC.lay(S.scr==='bait'||S.scr==='bet'?'panel':'wide')}}
+function render(keep){document.body.classList.toggle('zb',Z>1.25);clearInterval(timer);cap('');topbar();if(!keep)stage();({setup:rSetup,pick:rPick,bait:rBait,bet:rBet,answer:rAnswer,result:rResult,end:rEnd})[S.scr]();save()}
 async function fade(f){$('#wipe').classList.add('on');await wait(400);f();await wait(140);$('#wipe').classList.remove('on')}
 
 /* ---------- CHUẨN BỊ ---------- */
@@ -91,7 +89,7 @@ function rSetup(){const here=world().length,cls=LS.get('pu-classes',[]).filter(c
  <section class="box card"><h2>2. Rules of the night</h2><div class="rules">
  <div><b>Where do we hunt?</b>${seg('hunt',[['mix','Both, change every 3 rounds'],['ocean','The deep dark sea'],['forest','The haunted forest']])}</div>
  <div><b>Everyone starts with</b>${seg('start',[[50,rub(50)],[100,rub(100)],[200,rub(200)]])}<small>No rubies left = out of the game.</small></div>
- <div><b>What is a question worth?</b><div class="row"><span class="tg t0">Easy ${rub('10–20')}</span><span class="tg t1">Medium ${rub('30–40')}</span><span class="tg t2">Hard ${rub('50–60')}</span></div><small>Right answer: the hunter pays. Wrong answer: the catch pays the hunter.</small></div>
+ <div><b>What is a question worth?</b><small style="font-size:1rem">The hunter names the price!<br>Right answer: the hunter pays it to the catch.<br>Wrong answer: the catch pays it to the hunter.</small></div>
  <div><b>Number of rounds</b>${seg('rounds',[[10,'10'],[20,'20'],[30,'30'],[0,'Until one is left']])}</div>
  <div><b>Thinking time</b>${seg('time',[[15,'15 s'],[30,'30 s'],[45,'45 s'],[60,'60 s'],[0,'No limit']])}</div>
  <div><b>Prize for the most rubies</b>${seg('award',[['2','+2 points'],['3','+3 points'],['5','+5 points']])}</div></div></section>
@@ -104,21 +102,27 @@ function rPick(){const L=alive(),n=L.length,w=n<=8?9.6:n<=15?7.8:n<=24?6.3:n<=35
 async function chooseHunter(id){if(busy)return;busy=true;AC();bgm();const E=[...document.querySelectorAll('.lan button')],L=alive();if(!id){const m=Math.min(...L.map(k=>k.hunts));id=pick(L.filter(k=>k.hunts===m)).id;const st=20;let q=null;$('[data-a=roll]').disabled=true;for(let i=0;i<st;i++){let e;do e=pick(E);while(e===q&&E.length>1);q=e;E.forEach(x=>x.classList.toggle('lit',x===e));fx.tick(i*.6);await wait(75+Math.pow(i/st,2.6)*420)}}
  E.forEach(x=>x.classList.toggle('lit',x.dataset.hunter===id));fx.got();slam(`${esc(kid(id).n)} is the hunter!`,1700);await wait(1900);busy=false;toHunt(id)}
 /* vào lượt của người săn: 6 mồi mới */
-function toHunt(id){S.hunter=id;S.prey=null;S.res=null;S.show=false;S.bi=null;S.q=null;S.baits=draw();fade(()=>{S.scr='bait';S.kind=S.force||kindFor(S.n);render();bgm();if(S.n===0||(S.set.hunt==='mix'&&S.n%3===0&&!S.force))slam(HUNT[S.kind].n,1300);seq([()=>wait(700),()=>ghost(S.kind==='ocean'?'bait1':'ammo1'),()=>wait(200),()=>ghost(S.n?'list2':'list1')])})}
+function toHunt(id){S.hunter=id;S.prey=null;S.res=null;S.show=false;S.bi=null;S.q=null;S.baits=draw();fade(()=>{S.scr='bait';S.kind=S.force||kindFor(S.n);render();bgm();if(S.n===0||(S.set.hunt==='mix'&&S.n%3===0&&!S.force))slam(HUNT[S.kind].n,1300);seq([()=>wait(700),()=>ghost(S.kind==='ocean'?'bait1':'ammo1'),()=>wait(200),()=>ghost('list2')])})}
 
 /* ---------- CHỌN MỒI = CHỌN CÂU HỎI ---------- */
 const gap=t=>esc(t).replace('@@','<span class="gap">&nbsp;</span>');
 function qHTML(q,done){const r=q.r?(done&&q.o?`<div class="lead"><button data-say="${q.sk}" title="Listen">${esc(q.k[0])} 🔊</button></div>`:`<div class="lead">${q.o?'':'<b>B:</b> '}${gap(q.r)}</div>`):q.lead&&!done?`<div class="lead">${esc(q.lead)} <span class="gap">&nbsp;</span></div>`:'';return`<div class="qk">${esc(q.ask)}${q.w?`<br><span class="verb">${esc(q.w)}</span>`:''}</div><div class="qq"><button data-say="${q.sq}" title="Listen">${q.r&&!q.o?'<b>A:</b> ':''}${esc(q.q)} 🔊</button></div>${r}`}
 const optH=(q,p,done)=>`<div class="opts">${q.o.map((o,i)=>`<button ${done?'':`data-opt="${i}"`} class="${done?(i===q.a?'t':i===p?'f':''):''}">${'ABCD'[i]}. ${esc(o)}${done?`<small>${esc(q.m[i])}</small>`:''}</button>`).join('')}</div>`;
-function rBait(){const h=H(),C=costs(),mx=maxBet(),on=S.q!=null,t=S.kind==='ocean'?'bait':'ammo',it=HUNT[S.kind].item;
- app.innerHTML=`<div class="side"><div class="box"><h2><span class="who">${esc(h.n)}</span>, choose your ${it}</h2><div class="qlist ${on?'':'new'}">${S.baits.map((i,n)=>{const q=D.q[i],lock=C[n]>h.coins;return`<button data-bait="${n}" class="${n===S.bi?'on':''}" ${lock?'disabled':''}>${ART.icon(t,n)}<span class="qt">${q.r&&!q.o?'<b>A:</b> ':''}${esc(q.q)}${q.w?` <em>${esc(q.w)}</em>`:''}${lock?'<small>🔒 Not enough rubies</small>':''}</span><span class="tg t${tier(i)}">${TIER[tier(i)]}${rub(n===S.bi?S.val:C[n])}</span></button>`}).join('')}</div>
- ${on?`<div class="cast"><div class="stake"><span class="g">Right: you pay your catch ${S.val}</span><span class="r">Wrong: your catch pays you ${S.val}</span></div>
- <div class="castr"><button class="b" data-a="v-" aria-label="Fewer rubies" ${S.val<=10?'disabled':''}>−</button>${rub(S.val)}<button class="b" data-a="v+" aria-label="More rubies" ${S.val>=mx?'disabled':''}>＋</button><button class="b red big" data-a="go">${HUNT[S.kind].act}</button></div></div>`:`<div class="row sub"><button class="b gold" data-a="rbait">🎲 Surprise me</button><button class="b" data-a="redraw">🔁 6 new questions</button><button class="b" data-a="other">↺ Another hunter</button></div>`}</div></div>`}
+function rBait(){const h=H(),t=S.kind==='ocean'?'bait':'ammo',it=HUNT[S.kind].item;
+ app.innerHTML=`<div class="side"><div class="box"><h2><span class="who">${esc(h.n)}</span>, choose your ${it}</h2><div class="qlist new">${S.baits.map((i,n)=>{const q=D.q[i];return`<button data-bait="${n}">${ART.icon(t,n)}<span class="qt">${q.r&&!q.o?'<b>A:</b> ':''}${esc(q.q)}${q.w?` <em>${esc(q.w)}</em>`:''}</span><span class="tg t${tier(i)}">${TIER[tier(i)]}</span></button>`}).join('')}</div>
+ <div class="row sub"><button class="b gold" data-a="rbait">🎲 Surprise me</button><button class="b" data-a="redraw">🔁 6 new questions</button><button class="b" data-a="other">↺ Another hunter</button></div></div></div>`}
 async function takeBait(n){if(busy)return;AC();if(n<0){busy=true;const E=[...document.querySelectorAll('.qlist button:not(:disabled)')],z=Math.random()*E.length|0,st=E.length*2+z;for(let k=0;k<=st;k++){E.forEach((e,j)=>e.classList.toggle('on',j===k%E.length));fx.tick(k%9);await wait(70+k*13)}n=+E[z].dataset.bait;busy=false}
- S.bi=n;S.q=S.baits[n];S.val=costs()[n];fx.near();SC.set({bait:n});const y=$('.side>.box').scrollTop;render(1);$('.side>.box').scrollTop=y;$('.qlist .on').scrollIntoView({block:'nearest'});const q=D.q[S.q];seq([()=>say(q.sq)])}
+ S.bi=n;S.q=S.baits[n];S.val=0;S.scr='bet';fx.near();SC.set({bait:n});render(1);const q=D.q[S.q];seq([()=>say(q.sq),()=>wait(400),()=>ghost(pick(['val1','val2']))])}
+/* người săn tự ra giá: chưa chọn giá thì chưa đi săn được */
+function rBet(){const q=D.q[S.q],h=H(),mx=maxBet(),v=S.val,P=[10,20,30,40,50,60,80,100,150,200].filter(x=>x<mx).slice(0,9);
+ app.innerHTML=`<div class="side"><div class="box">${qHTML(q)}
+ <h2 style="margin:.8rem 0 0"><span class="who">${esc(h.n)}</span>, name your price!</h2><div class="bet"><button class="b" data-a="v-" aria-label="Fewer rubies" ${v<=10?'disabled':''}>−</button>${rub(v||'?')}<button class="b" data-a="v+" aria-label="More rubies" ${v>=mx?'disabled':''}>＋</button></div>
+ <div class="chips">${P.map(x=>`<button class="b ${x===v?'on':''}" data-val="${x}">${x}</button>`).join('')}<button class="b ${v===mx?'on':''}" data-val="${mx}">All in: ${mx}</button></div>
+ <div class="cast"><div class="stake">${v?`<span class="g">Right: you pay your catch ${v}</span><span class="r">Wrong: your catch pays you ${v}</span>`:'<span>High price: win big or lose big!</span>'}</div>
+ <div class="cen"><button class="b red big" data-a="go" ${v?'':'disabled'}>${HUNT[S.kind].act}</button></div></div><div class="row sub"><button class="b" data-a="back">↩ Choose another ${HUNT[S.kind].item}</button></div></div></div>`;if(Z>1.25)$('.bet').scrollIntoView({block:'start'})}
 
 /* ---------- ĐI SĂN ---------- */
-async function go(){if(busy||S.q==null)return;const p=nextPrey();if(!p)return finish();useQ(S.q);busy=true;AC();stopV();S.prey=p.id;SC.set({hunter:H(),bait:S.bi});app.innerHTML='';$('#top').style.visibility='hidden';cap(HUNT[S.kind].cap);bgm('sm_tense');
+async function go(){if(busy||S.q==null||!S.val)return;const p=nextPrey();if(!p)return finish();useQ(S.q);busy=true;AC();stopV();S.prey=p.id;SC.set({hunter:H(),bait:S.bi});app.innerHTML='';$('#top').style.visibility='hidden';cap(HUNT[S.kind].cap);bgm('sm_tense');
  const oc=S.kind==='ocean';await SC.aim(p,(e,i)=>{if(e==='cast'){fx.cast();setTimeout(()=>seq([()=>ghost(pick(oc?['deep1','deep2']:['tree1','tree2']))]),900/SC.speed)}else if(e==='splash')fx.splash();else if(e==='tick')fx.tick(i);else if(e==='near')fx.near();else if(e==='got'){cap('');fx.got();slam(`Got you, ${esc(p.n)}!`,1700)}});
  await SC.catchIt(e=>{if(e==='reel')fx.reel();if(e==='splash')fx.splash()});$('#top').style.visibility='';S.scr='answer';S.show=false;S.pick=-1;busy=false;render(1);const q=D.q[S.q],id=S.prey;await seq([()=>ghost(pick(['got1','got2','got3'])),()=>say(q.sq)]);if(S.scr==='answer'&&S.prey===id&&D.q[S.q]===q)fuse()}
 function fuse(){clearInterval(timer);const T=S.set.time;if(!T)return;const t0=Date.now();let lt=T;timer=setInterval(()=>{const f=$('.fuse'),i=f&&f.firstElementChild;if(!i||S.scr!=='answer'){clearInterval(timer);return}const l=T-(Date.now()-t0)/1000;i.style.transform=`scaleX(${Math.max(0,l/T)})`;const c=Math.ceil(l);if(c!==lt&&c<=5&&c>0){lt=c;fx.tick(9-c)}if(l<=0){clearInterval(timer);f.classList.add('up');setTimeout(()=>f.classList.remove('up'),700);fx.gong();seq([()=>ghost('time1')])}},100)}
@@ -173,7 +177,7 @@ const ACT={
  wipe(b){sure(b,'⚠ Press again to clear',()=>{S.kids=[];render()})},lall(){S.set.lv=null;keepY()},
  start(){reset();syncRoster();AC();fx.thunder();fade(()=>{S.scr='pick';render();scrollTo(0,0);bgm();seq([()=>wait(500),()=>ghost('start1'),()=>ghost('pick1')])})},
  roll(){chooseHunter()},rbait(){takeBait(-1)},other(){if(!busy){stopV();if(S.scr==='result'&&over())return finish();toPick()}},
- 'v-'(){S.val=Math.max(10,S.val-10);render(1)},'v+'(){S.val=Math.min(maxBet(),S.val+10);render(1)},redraw(){if(busy)return;S.baits=draw();render(1)},go(){go()},
+ 'v-'(){S.val=Math.max(10,S.val-10);render(1)},'v+'(){S.val=Math.min(maxBet(),S.val+10);render(1)},back(){if(busy)return;stopV();S.scr='bait';S.bi=null;S.q=null;SC.set({bait:0});render(1)},redraw(){if(busy)return;S.baits=draw();render(1)},go(){go()},
  yes(){judge(true)},no(){judge(false)},show(){S.show=!S.show;const w=$('.fuse i'),tr=w&&w.style.transform;rAnswer();if(tr&&$('.fuse i'))$('.fuse i').style.transform=tr;save()},again(){seq([()=>say(D.q[S.q].sq)])},
  recast(){if(busy)return;stopV();clearInterval(timer);if(alive().filter(k=>k!==H()).length<2)return toast('There is nobody else to catch.');const old=PR();old.got++;SC.home();const go2=go();old.got--;return go2},
  next(){next()},undo(){undo()},class(){if(!busy)ovClass()},key(){if(!busy)ovKey()},
@@ -184,7 +188,7 @@ const ACT={
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;AC();const d=b.dataset;
  if(d.say){seq([()=>say(d.say)]);return}
  if(d.k){const k=kid(b.closest('[data-id]').dataset.id),inOv=!!b.closest('#ov');fx.tap();if(d.k==='g'||d.k==='look'){if(d.k==='g')k.g=k.g==='f'?'m':'f';k.look=mkLook(k.g,usedSet(k));ART.forget(k.id)}else if(d.k==='here'){if(inOv&&k.here&&(k.id===S.hunter||k.id===S.prey))return toast('This student is hunting now. Finish the round first.');k.here=!k.here}else if(d.k==='del')S.kids=S.kids.filter(x=>x!==k);else if(d.k==='+'){k.coins+=10;k.out=false}else if(d.k==='-'){k.coins=Math.max(0,k.coins-10);if(!k.coins&&S.scr!=='setup'&&k.id!==S.hunter&&k.id!==S.prey)k.out=true}save();if(inOv){const s=$('#ov>.box').scrollTop;ovClass();$('#ov>.box').scrollTop=s}else keepY();return}
- if(d.hunter)return chooseHunter(d.hunter);if(d.bait)return takeBait(+d.bait);if(d.opt)return judge(+d.opt===D.q[S.q].a,+d.opt);
+ if(d.hunter)return chooseHunter(d.hunter);if(d.bait)return takeBait(+d.bait);if(d.val){fx.tick(Math.min(12,+d.val/10));S.val=+d.val;return render(1)}if(d.opt)return judge(+d.opt===D.q[S.q].a,+d.opt);
  if(d.cls){add(LS.get('pu-roster-'+d.cls,[]));return keepY()}
  if(d.set){fx.tap();S.set[d.set]=/^(start|rounds|time)$/.test(d.set)?+d.v:d.v;if(d.set==='start'&&S.scr==='setup')S.kids.forEach(k=>k.coins=+d.v);if(d.set==='hunt'&&S.scr==='setup')S.kind=kindFor(0);return keepY()}
  if(d.lv){let f=S.set.lv||[...D.lv.keys()];const i=+d.lv;f=S.set.lv?(f.includes(i)?f.filter(x=>x!==i):f.concat(i)):[i];S.set.lv=f.length&&f.length<D.lv.length?f:null;fx.tap();return keepY()}
