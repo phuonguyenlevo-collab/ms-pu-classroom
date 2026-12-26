@@ -10,6 +10,8 @@
 (function(){
 const ME=document.currentScript;
 const ROOT=new URL('.',ME.src).href;
+/* mp3 lấy từ kho ngoài (pu-kho.js) – phải nạp ngay lúc này, trước khi bài phát tiếng đầu tiên */
+if(!window.PU_KHO){if(document.readyState==='loading')document.write('<script src="'+ROOT+'pu-kho.js"><\/script>');else{const s=document.createElement('script');s.src=ROOT+'pu-kho.js';document.head.appendChild(s)}}
 /* ---------- giọng đọc ổn định trên máy tính bảng (iPad/Android) ----------
    - iPad: danh sách giọng có chậm, không báo "voiceschanged" → dò lại rồi tự báo cho bài.
    - Đọc ngay sau cancel() hay bị nuốt → lùi 150ms. Cú chạm đầu "mở khoá" giọng đọc.
