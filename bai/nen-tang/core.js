@@ -23,7 +23,7 @@ const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8
 const spk=t=>`<button class="spk" data-say="${esc(plain(t))}" aria-label="Nghe">${SPK}</button>`;
 
 /* ---- tiện ích câu hỏi ---- */
-const nrm=s=>plain(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\bdon't\b|\bdont\b/g,'do not').replace(/\bdoesn't\b|\bdoesnt\b/g,'does not').replace(/\bisn't\b/g,'is not').replace(/\baren't\b/g,'are not').replace(/\bcan't\b/g,'cannot').replace(/\bmust n[o']t\b|\bmustn't\b|\bmustnt\b/g,'must not').replace(/\bdidn't\b|\bdidnt\b/g,'did not').replace(/\b(was|were)n't\b|\b(was|were)nt\b/g,'$1$2 not').replace(/\bshouldn't\b|\bshouldnt\b/g,'should not').replace(/\b(has|have)n't\b/g,'$1 not').replace(/\bi'm\b/g,'i am').replace(/\b(i|he|she|we|they|you)'d like\b/g,'$1 would like').replace(/\b(he|she|it|that|there|what|where|who|how)'s\b/g,'$1 is').replace(/\b(we|you|they)'re\b/g,'$1 are').replace(/o'clock\b/g,'').replace(/\b6(:00)?\b/g,'six').replace(/[.,!?;:"]/g,' ').replace(/\s+/g,' ').trim();
+const nrm=s=>plain(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/\bdon't\b|\bdont\b/g,'do not').replace(/\bdoesn't\b|\bdoesnt\b/g,'does not').replace(/\bisn't\b/g,'is not').replace(/\baren't\b/g,'are not').replace(/\bcan't\b|\bcant\b|\bcan not\b/g,'cannot').replace(/\bwon't\b|\bwont\b/g,'will not').replace(/\b(could|might)n't\b|\b(could|might)nt\b/g,'$1$2 not').replace(/\b(i|you|he|she|it|we|they)'ll\b/g,'$1 will').replace(/\bmust n[o']t\b|\bmustn't\b|\bmustnt\b/g,'must not').replace(/\bdidn't\b|\bdidnt\b/g,'did not').replace(/\b(was|were)n't\b|\b(was|were)nt\b/g,'$1$2 not').replace(/\bshouldn't\b|\bshouldnt\b/g,'should not').replace(/\b(has|have)n't\b/g,'$1 not').replace(/\bi'm\b/g,'i am').replace(/\b(i|he|she|we|they|you)'d like\b/g,'$1 would like').replace(/\b(he|she|it|that|there|what|where|who|how)'s\b/g,'$1 is').replace(/\b(we|you|they)'re\b/g,'$1 are').replace(/o'clock\b/g,'').replace(/\b6(:00)?\b/g,'six').replace(/[.,!?;:"]/g,' ').replace(/\s+/g,' ').trim();
 function perm(n,seed){const a=[...Array(n).keys()];let h=parseInt(hsh(seed),36)||1;for(let i=n-1;i>0;i--){h=(Math.imul(h,1103515245)+12345)>>>0;const j=(h>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const LET=['A','B','C','D'];
 /* đáp án A B C D chia đều: vị trí đúng xoay vòng theo thứ tự câu trong chặng */
@@ -34,8 +34,10 @@ function full(it){ /* câu đúng đầy đủ: hiện + đọc */
  if(it.t==='mc'||it.t==='two'){if(it.vq||!hasGap(it.q))return plain(it.o[0]);const g=it.o[0].split(' … ');return g[1]?it.q.replace('___',g[0]).replace('___',g[1]):it.q.replace('___',it.o[0])}
  if(it.t==='ty')return it.q.replace('___',it.a[0]).replace(/\s*\([^)]*\)/,'');
  if(it.t==='or')return it.s;if(it.t==='wr')return it.a[0];if(it.t==='tf')return it.k;if(it.t==='so')return it.q;
- if(it.t==='fx')return it.q.split(' ').map((x,k)=>k===fxi(it)?x.replace(it.w,it.a[0]):x).join(' ');return it.p.map(p=>p[0]).join(', ')}
-const fxi=it=>it.wi!=null?it.wi:it.q.split(' ').findIndex(x=>core(x)===it.w);
+ if(it.t==='fx')return fxw(it).map((x,k)=>k===fxi(it)?x.replace(it.w,it.a[0]):x).join(' ');return it.p.map(p=>p[0]).join(', ')}
+/* lỗi 2 chữ (will snow): trong q dán bằng dấu ~ để thành 1 thẻ bấm */
+const fxw=it=>it.q.split(' ').map(x=>x.replace(/~/g,' '));
+const fxi=it=>it.wi!=null?it.wi:fxw(it).findIndex(x=>core(x)===it.w);
 const core=x=>x.replace(/[.,!?]$/,'');
 const sayT=it=>full(it).replace(/ – /g,' ').replace(/ …/g,'');
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -139,7 +141,7 @@ function quest(s,it,i){let pre='';const done=Q.res!=null,retry=!s.test&&RS().fir
  else if(it.t==='wr'){q=it.q+(it.lab.includes('tiếng Anh')?'':' '+spk(plain(it.q).replace(/\s*\(.*\)/,'')));b=`<input id="in" class="wi" autocomplete="off" spellcheck="false" placeholder="Gõ cả câu vào đây" value="${esc(Q.sel||'')}"${done?' readonly':''}>${Q.hint&&!done?`<p class="lab" style="margin-top:.6rem">Gợi ý: <b>${it.h}</b></p>`:''}`}
  else if(it.t==='or'){const w=core(it.s).split(' '),e=it.s.slice(-1),p=perm(w.length,it.s);if(p.every((x,k)=>x===k))p.reverse();q=it.v?`<span style="font-weight:500">${it.v}</span>`:'';
   b=`<div class="slot">${Q.tok.length?Q.tok.map((k,n)=>`<button class="tk" data-u="${n}"${done?' disabled':''}>${esc(w[k])}</button>`).join('')+`<b class="q" style="margin:0">${e}</b>`:'<span class="ph">Bấm từng từ theo thứ tự…</span>'}</div>${done?'':`<div class="toks">${p.map(k=>`<button class="tk${Q.tok.includes(k)?' used':''}" data-t="${k}">${esc(w[k])}</button>`).join('')}</div>`}`}
- else if(it.t==='fx'){const w=it.q.split(' ');q=w.map((x,k)=>`<button class="fxw${done?(k===fxi(it)?' bad':''):Q.at===k?' on':''}" data-f="${k}"${done?' disabled':''}>${esc(x)}</button>`).join(' ');b=Q.at!=null&&!done?`<div class="q" style="font-size:1.5rem">Sửa <b style="color:var(--r)">${esc(core(w[Q.at]))}</b> thành <input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(Q.sel||'')}"></div>`:''}
+ else if(it.t==='fx'){const w=fxw(it);q=w.map((x,k)=>`<button class="fxw${done?(k===fxi(it)?' bad':''):Q.at===k?' on':''}" data-f="${k}"${done?' disabled':''}>${esc(x)}</button>`).join(' ');b=Q.at!=null&&!done?`<div class="q" style="font-size:1.5rem">Sửa <b style="color:var(--r)">${esc(core(w[Q.at]))}</b> thành <input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(Q.sel||'')}"></div>`:''}
  else if(it.t==='ma'){if(!Q.m)Q.m={ok:[],a:null,b:null,bad:0};const pr=perm(it.p.length,'r'+it.p[0][0]);const em=w=>{const v=L.VERBS.find(v=>v[0]===w);return v?`<span class="em">${v[4]}</span>`:''};
   b=`<div class="mt">${it.p.map((x,k)=>{const j=pr[k];return `<button class="op${Q.m.ok.includes(k)?' right':Q.m.a===k?' sel':''}" data-ma="${k}"${Q.m.ok.includes(k)?' disabled':''}>${em(x[0])}${x[0]}</button><button class="op${Q.m.ok.includes(j)?' right':Q.m.b===j?' sel':''}" data-mb="${j}"${Q.m.ok.includes(j)?' disabled':''}>${it.p[j][1]}</button>`}).join('')}</div>`}
  const acts=[];if(!done){if(['ty','wr','or','fx'].includes(it.t))acts.push(`<button class="btn p" data-a="chk">${s.test?'Câu tiếp theo':'Kiểm tra'}</button>`);
