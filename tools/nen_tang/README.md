@@ -6,3 +6,5 @@ Engine chung `bai/nen-tang/core.js` + `core.css`; mỗi chủ điểm 1 thư m�
 3. Động từ có dạng viết giống nhưng đọc khác (read quá khứ) thì thêm vào bảng `R` trong `tts.sh`. Mỗi bài một khung cảnh riêng: thêm `GN_SCENE.<tên>` trong `bai/nen-tang/scenes.js` rồi đặt `scene:"<tên>"` trong `window.LESSON` (chị dặn: không dùng lại khung leo núi cho mọi bài).
 
 4. Khung bên trong bài: mỗi cảnh thêm `.tên .stagew`, `.tên .pgx` và kiểu chữ cái A B C D ở cuối `core.css`. Sửa file chung thì tăng `?v=` trong index.html của MỌI bài. Class hoạt hình của cảnh luôn viết `svg .x` để không trùng class của bài.
+
+Câu sửa lỗi (`fx`): lỗi gồm nhiều chữ thì nối bằng `~` trong `q` để thành một cụm bấm được, ví dụ q `If it will~snow, we will~make a snowman.`, w `will snow`, a `snows`. Nối luôn vài cụm đúng để HS không đoán ra chỗ sai.
