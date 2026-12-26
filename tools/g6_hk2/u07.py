@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Tiếng Anh 6 (Global Success) tập 2 · UNIT 7 TELEVISION — toàn bộ nội dung + key. SGK tr.6–15, SBT tr.3–8, Glossary tr.70.
 from kit import M, I, Q, P, TF, U
-UNIT = dict(id='ta6-u07', dir='u07', no=7, name='Television', vi='Truyền hình', icon='📺')
+UNIT = dict(id='ta6-u07', dir='u07', no=7, name='Television', vi='Truyền hình', icon='📺', gram='../../nen-tang/prep-wh/')
 
 # ===================== TỪ VỰNG =====================
 # (từ, loại, IPA, nghĩa, [cách gõ nghĩa được nhận], hình, chia âm tiết, câu ví dụ, nghĩa câu, câu điền @@, [3 từ gây nhiễu], ⭐ có trong Glossary)
