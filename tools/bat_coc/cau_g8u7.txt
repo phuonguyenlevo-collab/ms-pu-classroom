@@ -1,0 +1,92 @@
+# gốc|loại (v n p a r o; thêm + = câu khó)|câu, ___ = chỗ trống|đáp án (a / b = đều đúng)|giải thích|từ cho sẵn (trống = gốc)
+environment|n|We must keep our ___ clean and green.|environment|our + noun|environmental
+environment|p|Many ___ are trying to save the last forests on the island.|environmentalists|many + plural noun; people who protect the environment
+environment|a|Plastic waste is one of the biggest ___ problems today.|environmental|adjective before the noun “problems”
+environment|r|Paper bags are more ___ friendly than plastic ones.|environmentally|adverb before the adjective “friendly”
+protect|v|People wear masks to ___ themselves from dirty air.|protect|to + verb (purpose)|protection
+protect|n|Sea turtles need our ___ because people hunt them for food.|protection|our + noun
+protect|p|Forests are the ___ of the soil because their roots hold it in place.|protectors / protector|the + plural noun + of; the ones that protect
+protect|a|Workers must wear ___ clothes when they use chemicals.|protective|adjective before the noun “clothes”
+protect|r+|The mother elephant stood ___ in front of her baby.|protectively|adverb after the verb “stood”
+pollute|v|Cars and motorbikes ___ the air in big cities.|pollute|plural subject + verb|pollution
+pollute|n|Noise ___ can make people feel tired and stressed.|pollution|noise + noun
+pollute|a|Nobody can swim in the river because the water is badly ___.|polluted|be badly + adjective
+pollute|n+|Smoke from cars contains a dangerous ___ called carbon monoxide.|pollutant|a dangerous + noun; something that pollutes
+pollute|a+|We should replace old, ___ factories with cleaner ones.|polluting|adjective before “factories”; they make the air dirty
+danger|v|Cutting down forests can ___ many wild animals.|endanger|can + verb
+danger|n|The sign warns people of the ___ of swimming there.|danger / dangers|the + noun + of|dangerous
+danger|a|It is ___ to swim in polluted water.|dangerous|It is + adjective + to do
+danger|a|Only a few of these turtles are left, so they are an ___ species.|endangered|an + adjective + species; “only a few left”
+danger|r|The water in the lake rose ___ high after the storm.|dangerously|adverb before the word “high”
+danger|n+|Illegal hunting leads to the ___ of rare animals.|endangerment|the + noun + of; putting them in danger
+extinct|a|Dinosaurs became ___ millions of years ago.|extinct|become + adjective|extinction
+extinct|n|Blue whales are in danger of ___.|extinction|of + noun
+extinct|n|Climate change may cause the ___ of many species.|extinction|the + noun + of
+toxic|a|Never pour ___ chemicals into the river.|toxic|adjective before the noun “chemicals”|toxicity
+toxic|o|These paints are ___, so they are safe for children.|non-toxic|be + adjective; “safe” → opposite meaning
+toxic|n|Some mushrooms contain a ___ that can make you very ill.|toxin|a + noun; a kind of poison
+toxic|n+|Scientists tested the ___ of the water to see how poisonous it was.|toxicity|the + noun + of; how poisonous it is
+poison|v|The dirty water ___ hundreds of fish in the lake last week.|poisoned|“last week” → verb in the past simple
+poison|n|Keep this bottle away from children because there is ___ in it.|poison|there is + noun|poisonous
+poison|a|Don’t eat those berries. They are ___.|poisonous|be + adjective
+harm|v|Too much sun can ___ your skin.|harm|can + verb|harmful
+harm|n|Plastic straws do a lot of ___ to sea animals.|harm|a lot of + noun|harmful
+harm|a|Smoking is ___ to your health.|harmful|be + adjective + to
+harm|o|Don’t be afraid. This little snake is completely ___.|harmless|be completely + adjective; “don’t be afraid” → it can’t hurt you
+inhabit|v|Many rare birds ___ this forest.|inhabit|plural subject + verb|habitat
+inhabit|n|When people cut down trees, animals lose their natural ___.|habitat / habitats|their natural + noun
+inhabit|p|The ___ of the village work together to keep the beach clean.|inhabitants|the + plural noun + of; people who live there
+inhabit|a+|Scientists are looking for another ___ planet where people can live.|habitable|adjective before the noun “planet”
+inhabit|n+|The old house is falling down and is not fit for human ___.|habitation|human + noun; living in a place
+produce|v|Solar panels ___ clean electricity from sunlight.|produce|plural subject + verb|production
+produce|n|The shop only sells ___ made from recycled paper.|products|sell + plural noun; things for sale
+produce|n|The ___ of plastic bags uses a lot of oil.|production|the + noun + of; making something
+produce|p|Viet Nam is one of the largest coffee ___ in the world.|producers|one of the largest + plural noun
+produce|a|It was a ___ morning: we collected ten bags of rubbish.|productive|adjective before the noun “morning”
+produce|r+|If you plan your day well, you can work more ___.|productively|adverb after the verb “work”
+reduce|v|Turn off the lights to ___ your electricity bill.|reduce|to + verb (purpose)|reduction
+reduce|n|There has been a big ___ in air pollution since the factory closed.|reduction|a big + noun
+reduce|a|Students can buy bus tickets at a ___ price.|reduced|adjective before the noun “price”
+recycle|v|We can ___ glass bottles to make new ones.|recycle|can + verb|recycling
+recycle|n|Paper ___ helps to save trees and energy.|recycling|paper + noun
+recycle|a|Glass is 100% ___, so don’t throw it away with other rubbish.|recyclable|be + adjective; it can be recycled
+recycle|a|The roof of our school is made of ___ plastic bottles.|recycled|adjective before the noun “bottles”
+reuse|v|Don’t throw away that jar. We can ___ it to keep sugar in.|reuse|can + verb|reusable
+reuse|a|Bring a ___ bag when you go shopping instead of plastic ones.|reusable|adjective before “bag”; it can be used again
+reuse|n+|The ___ of old clothes helps to cut down waste.|reuse|the + noun + of|reusable
+diverse|a|The rainforest has very ___ plants and animals.|diverse|very + adjective + noun|diversity
+diverse|n|The national park is known for its rich ___ of birds.|diversity|its rich + noun
+diverse|v+|Farmers should ___ their crops instead of planting only rice.|diversify|should + verb
+effect|v+|Air pollution can badly ___ our health.|affect|can + (badly) + verb
+effect|n|Global warming has a terrible ___ on polar bears.|effect|a terrible + noun + on|effective
+effect|a|Planting trees is one of the most ___ ways to fight climate change.|effective|the most + adjective + noun
+effect|r|The new law works ___: there is much less rubbish on the streets.|effectively|adverb after the verb “works”
+globe|a|The problem of ___ warming is making the ice at the North Pole melt.|global|adjective before the noun “warming”
+globe|n|People all over the ___ celebrate Earth Day in April.|globe|the + noun|global
+globe|r|Plastic pollution is a problem ___, not just in our country.|globally|adverb: all around the world
+globe|n+|Thanks to ___, you can buy the same products in many countries.|globalisation / globalization|thanks to + noun
+nature|n|We should spend more time outdoors and enjoy ___.|nature|enjoy + noun|natural
+nature|a|Water, oil and forests are ___ resources.|natural|adjective before the noun “resources”
+nature|r|Paper breaks down ___, but plastic takes hundreds of years.|naturally|adverb after the verb “breaks down”
+conserve|v|We should ___ water by taking shorter showers.|conserve|should + verb|conservation
+conserve|n|Con Dao National Park has a ___ programme for sea turtles.|conservation|noun + noun: a conservation programme
+conserve|n|The rangers work for the ___ of wildlife in the park.|conservation|the + noun + of
+consume|v|An old fridge ___ more electricity than a new one.|consumes|present simple; an old fridge = it
+consume|n|We should cut down our ___ of meat and plastic products.|consumption|our + noun + of
+consume|p|Smart ___ choose products with less packaging.|consumers|adjective + plural noun; people who buy things
+waste|v|Please don’t ___ paper. Use both sides.|waste|don’t + verb|wasteful
+waste|n|The factory pours its ___ straight into the river.|waste|its + noun|wasteful
+waste|a|It is ___ to leave the lights on when nobody is in the room.|wasteful|It is + adjective + to do
+waste|r+|Some families use water ___, as if it would never run out.|wastefully|adverb tells how they use water
+volunteer|v|Many students ___ to clean up the beach every weekend.|volunteer|plural subject + verb + to do|voluntary
+volunteer|p|We need twenty ___ to help plant trees on Sunday.|volunteers|twenty + plural noun|voluntary
+volunteer|a|She does ___ work at the animal rescue centre at weekends.|voluntary|adjective before the noun “work”
+volunteer|r+|Nobody asked them to help; they cleaned the park ___.|voluntarily|adverb: because they wanted to
+die|v|Many sea animals ___ every year because they eat plastic.|die|“every year” → present simple; plural subject|death
+die|n|The oil spill caused the ___ of thousands of seabirds.|death / deaths|the + noun + of
+die|a|We found a lot of ___ fish floating on the lake.|dead|adjective before the noun “fish”
+die|a+|The snake’s bite is ___: it can kill a person in an hour.|deadly|be + adjective; “it can kill”
+reside|v+|About two hundred families ___ on this small island.|reside|plural subject + verb|residence
+reside|p|The ___ of this street collect rubbish together every Sunday.|residents|the + plural noun + of; people who live there
+reside|n+|The president’s official ___ is in the city centre.|residence|official + noun; the place where someone lives
+reside|a+|This is a quiet ___ area with no factories.|residential|adjective before the noun “area”

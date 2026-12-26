@@ -1,0 +1,103 @@
+# gốc|loại (v n p a r o; thêm + = câu khó)|câu, ___ = chỗ trống|đáp án (a / b = đều đúng)|giải thích|từ cho sẵn (trống = gốc)
+nature|n|We should teach children to love and respect ___.|nature|love and respect + noun|natural
+nature|a|The cave was formed by ___ forces, not by people.|natural|adjective before the noun “forces”
+nature|p|The famous ___ has spent forty years studying wild animals.|naturalist|the famous + noun; a person who studies wild animals
+nature|o|The river turned a strange, ___ green colour because of the chemicals.|unnatural|adjective before a noun; “strange” shows a negative meaning
+nature|r|These rocks were ___ shaped by wind and rain over millions of years.|naturally|adverb before the past participle “shaped”
+nature|a+|Local people believe that a ghost with ___ powers lives in the cave.|supernatural|adjective before “powers”; a ghost → beyond nature
+admire|v|Every year, millions of visitors come to ___ the beauty of Ha Long Bay.|admire|come to + verb|admiration
+admire|p|She is a great ___ of nature photography and has hundreds of photo books.|admirer|a great + noun; a person who admires
+admire|a|The rangers do an ___ job of protecting the forest day and night.|admirable|adjective before the noun “job”
+admire|r+|The young guide behaved ___ when the storm hit the camp.|admirably|adverb after the verb “behaved”; in a way people admire
+admire|r+|“What a wonderful view!” she said ___, looking up at the mountain.|admiringly|adverb after the verb “said”; she admires the view
+preserve|v|The local government is trying to ___ the old stone houses in the valley.|preserve|try to + verb|preservation
+preserve|n|The ___ of coral reefs is very important for sea life.|preservation|the + noun + of
+preserve|a|The ancient town is so well ___ that it still looks as it did 300 years ago.|preserved|be + well + adjective (past participle)
+preserve|p+|As a ___, Mr Minh spends his life protecting old temples.|preservationist|as a + noun; a person who protects old places
+destroy|v|Last year, a forest fire ___ hundreds of old trees.|destroyed|“Last year” → verb in the past simple
+destroy|n|Cutting down trees leads to the ___ of animals’ homes.|destruction|the + noun + of
+destroy|a|The typhoon was so ___ that no house on the island was left standing.|destructive|be so + adjective + that
+destroy|o+|The castle has thick stone walls that seem ___; nothing can break them.|indestructible|seem + adjective; “nothing can break them” → opposite meaning
+destroy|p+|Plastic waste is a silent ___ of ocean life.|destroyer|a silent + noun; the one that destroys
+sustain|v|The small island does not have enough fresh water to ___ a large population.|sustain|enough … to + verb|sustainable
+sustain|n|The hotel cares about ___, so it uses solar energy and recycles its waste.|sustainability|about + noun
+sustain|a|Solar power is a more ___ source of energy than coal.|sustainable|adjective before the noun “source”
+sustain|o|Catching too many fish is ___ because soon there will be none left.|unsustainable|be + adjective; “none left” → negative meaning
+sustain|r|We should use the forest ___ so that our children can enjoy it too.|sustainably|adverb tells how we use the forest
+diverse|n|The ___ of plants and animals in the Amazon rainforest is amazing.|diversity / biodiversity|the + noun + of
+diverse|a|Viet Nam has very ___ landscapes, from mountains and jungles to beaches.|diverse|very + adjective + noun|diversity
+diverse|v+|Farmers should ___ their crops instead of growing only rice.|diversify|should + verb
+danger|v|Too many tourists can ___ the wildlife in the cave.|endanger|can + verb
+danger|n|The captain knew that the ship was in great ___ during the storm.|danger|in great + noun|dangerous
+danger|a|It is ___ to climb the cliff without a rope.|dangerous|It is + adjective + to do
+danger|r|The boat came ___ close to the rocks.|dangerously|adverb before the adjective “close”
+danger|a|The park protects ___ animals such as tigers, which may soon disappear.|endangered|adjective before “animals”; “may soon disappear”
+explore|v|We need strong torches to ___ the dark cave.|explore|to + verb (purpose)|exploration
+explore|n|The ___ of Son Doong Cave began in 2009.|exploration|the + noun + of
+explore|p|It was a local farmer, not a famous ___, who first found the cave.|explorer|a famous + noun; a person who explores
+explore|o|Nobody has ever visited this valley. It is completely ___.|unexplored|be completely + adjective; “nobody” → negative meaning
+explore|a+|The scientists made a short ___ trip before the main expedition.|exploratory|adjective before the noun “trip”
+access|v|Visitors can ___ the island only by boat.|access|can + verb|accessible
+access|a|The museum is ___ to people in wheelchairs because it has lifts and ramps.|accessible|be + adjective + to
+access|o|Heavy snow makes the mountain village ___; nobody can reach it.|inaccessible|make + noun + adjective; “nobody can reach it” → negative
+access|n+|The new road has improved the ___ of the waterfall, so more people can visit it.|accessibility|the + noun + of
+attract|v|The beach ___ thousands of surfers every summer.|attracts|“every summer” → present simple; the beach = it
+attract|n|The night market is the most popular ___ in the town.|attraction|the most popular + noun
+attract|a|The island is very ___ to young travellers because of its white beaches.|attractive|be very + adjective
+attract|o|Rubbish on the beach makes it look dirty and ___.|unattractive|look + adjective; goes with “dirty” → negative
+attract|r+|The small shops by the lake are ___ decorated with colourful lights.|attractively|adverb before the past participle “decorated”
+environment|n|Everyone should help to keep the ___ clean.|environment|the + noun|environmental
+environment|p|Many ___ are asking people to stop buying plastic bottles.|environmentalists|many + plural noun; people who protect the environment
+environment|a|Air pollution is a serious ___ problem in big cities.|environmental|adjective before the noun “problem”
+environment|r|Riding a bicycle is an ___ friendly way to see the city.|environmentally|adverb before the adjective “friendly”
+contribute|v|Tourism can ___ a lot to the local economy.|contribute|can + verb|contribution
+contribute|n|Thank you for your generous ___ to our clean-up project.|contribution / contributions|your generous + noun
+contribute|p|As a regular ___ to the school magazine, Lan writes a story every month.|contributor|a regular + noun; a person who contributes
+contribute|a+|Cutting down trees was a ___ cause of the flood.|contributory|adjective before the noun “cause”
+locate|v|The team used a map and a compass to ___ the hidden waterfall.|locate|to + verb (purpose)|location
+locate|n|The hotel is in a perfect ___, just five minutes from the beach.|location|a perfect + noun
+locate|a|The cave is ___ in the middle of the national park.|located|be + located + in
+permit|v|The park rules do not ___ visitors to feed the monkeys.|permit|do not + verb|permission
+permit|n|You cannot take photos here without the guard’s ___.|permission|the guard’s + noun
+permit|a+|It is not ___ to light a fire anywhere in the forest.|permissible / permitted|It is not + adjective + to do
+possess|v|Few countries ___ such beautiful beaches as Viet Nam.|possess|subject “few countries” + verb|possession
+possess|n|The travellers lost all their ___ when the boat sank.|possessions|all their + plural noun
+possess|a|My brother is very ___ about his toys; he never lets anyone touch them.|possessive|be very + adjective
+possess|r+|“This map is mine!” the boy said ___, holding it tight.|possessively|adverb after the verb “said”
+possess|p+|The lucky ___ of the winning ticket gets a free trip to Sa Pa.|possessor|the lucky + noun; a person who has something
+hesitate|v|If you have any questions, please do not ___ to ask our guide.|hesitate|do not + verb|hesitation
+hesitate|n|After a moment of ___, she jumped into the cold water.|hesitation|of + noun
+hesitate|a|He was ___ to cross the old bridge because it looked weak.|hesitant|be + adjective + to do
+hesitate|r|“Is it… safe to go in?” the girl asked ___.|hesitantly|adverb after the verb “asked”
+risk|v|Don’t ___ your life just to take a nice photo.|risk|don’t + verb|risky
+risk|n|There is a high ___ of flooding in this area in October.|risk|a high + noun|risky
+risk|a|Swimming here after dark is very ___ because of the strong waves.|risky|be very + adjective
+risk|r+|He drove ___ on the wet mountain road and nearly had an accident.|riskily|adverb after the verb “drove”
+magnificent|a|From the top of the hill, you can enjoy a ___ view of the whole bay.|magnificent|adjective before the noun “view”|magnificence
+magnificent|n|Visitors are always surprised by the ___ of the royal palace.|magnificence|the + noun + of
+magnificent|r|The ancient palace was ___ decorated with gold.|magnificently|adverb before the past participle “decorated”
+charm|a|Hoi An is a ___ old town with colourful lanterns.|charming|adjective before the noun “town”
+charm|n|The village has lost its old ___ since the big hotels were built.|charm|its old + noun|charming
+charm|v|The singer ___ everyone at the party last night with her lovely voice.|charmed|“last night” → verb in the past simple
+charm|r+|The little girl smiled ___ at the tourists.|charmingly|adverb after the verb “smiled”
+slip|v|Walk slowly, or you may ___ on the wet rocks.|slip|may + verb|slippery
+slip|a|The path was wet and ___ after the rain.|slippery|be + adjective and adjective
+slip|n+|Be careful of the ___ of the cave floor after heavy rain.|slipperiness|the + noun + of
+urge|v|Scientists always ___ people to use less plastic.|urge|subject + verb + someone to do|urgent
+urge|n|I could hear the ___ in his voice when he shouted for help.|urgency|the + noun
+urge|a|The injured climber needs ___ medical help.|urgent|adjective before the noun “help”
+urge|r|The coral reefs ___ need our protection.|urgently|adverb before the verb “need”
+afford|v|We can’t ___ to stay in such an expensive hotel.|afford|can’t + verb|affordable
+afford|a|The tour is cheap and ___ for most families.|affordable|be + adjective and adjective
+afford|o|At ten million dong a night, the room is ___ for most people.|unaffordable|be + adjective; too expensive → negative meaning
+afford|r+|The hostel offers clean, ___ priced rooms for students.|affordably|adverb before the past participle “priced”
+afford|n+|Because of its ___, this campsite is popular with students.|affordability|its + noun
+erupt|v|Nobody knows when the volcano will ___ again.|erupt|will + verb|eruption
+erupt|v|The volcano suddenly ___ last night and covered the village with ash.|erupted|“last night” → verb in the past simple
+erupt|n|People had to leave their homes after the volcanic ___.|eruption|the volcanic + noun
+erupt|a+|The volcano has entered a new ___ phase and is throwing out rocks.|eruptive|adjective before the noun “phase”
+nomad|p|A desert ___ moves from place to place with his animals.|nomad|a desert + noun; a person|nomadic
+nomad|a|The ___ people of Mongolia live in round tents.|nomadic|adjective before the noun “people”
+nomad|n+|People talk about ___ as a way of life with no fixed home.|nomadism|about + noun; a way of life
+year|a|The ___ flower festival takes place every March.|annual / yearly|adjective before the noun “festival”
+year|r|The boat race is held ___, always in the first week of May.|annually / yearly|adverb after the verb “held”

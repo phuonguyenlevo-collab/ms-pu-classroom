@@ -7,6 +7,7 @@ L={
 'v1':"Give me the verb!",'v2':"What is the verb?",'n1':"Give me the noun!",'n2':"What is the noun?",
 'p1':"Give me the noun for a person!",'p2':"What do we call the person?",'a1':"Give me the adjective!",'a2':"What is the adjective?",
 'r1':"Give me the adverb!",'r2':"What is the adverb?",'o1':"Give me the opposite!",'o2':"What is the opposite?",
+'s1':"Complete the sentence!",'s2':"Listen! What is the missing word?",
 'f1':"Give me the whole word family!",'f2':"Tell me all the words in this family!",
 'ok4':"Argh! Correct! Take the coins and go!",'ok2':"No! How did you know that? Go away!",'ok3':"Oh no! You are too clever! You may go.",
 'no4':"Wrong answer! Pay me!",'no2':"Wrong answer! Your coins are mine!",'no3':"Ha ha ha! Give me your coins!",
