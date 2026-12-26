@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Tiếng Anh 6 (Global Success) tập 2 · UNIT 12 ROBOTS + Review 4 + Test Yourself 4 — toàn bộ nội dung + key. SGK tr.58–69, SBT tr.40–52, Glossary tr.72.
 from kit import *
-UNIT = dict(id='ta6-u12', dir='u12', no=12, name='Robots', vi='Người máy', icon='🤖', gt='🥇🆚', og='nhớ: the + tính từ -est', suf=['ful', 'less', 'ous', 'ily', 'ce', 'tist', 'tific', 'able', 'ably', 'ement', 't'],
+UNIT = dict(id='ta6-u12', dir='u12', no=12, name='Robots', vi='Người máy', icon='🤖', gram='../../nen-tang/comparisons/', gt='🥇🆚', og='nhớ: the + tính từ -est', suf=['ful', 'less', 'ous', 'ily', 'ce', 'tist', 'tific', 'able', 'ably', 'ement', 't'],
  ns="feeler felt weighed weighing worked working helped helping helper noises invented inventing inventive designed designing moved moving mover movable comforted comforting quickness quicker".split())
 
 SETS = [
