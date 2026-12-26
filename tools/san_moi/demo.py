@@ -1,7 +1,7 @@
 # Gom bản chơi thử (artifact nhiều file, giọng nhúng sẵn): python3 tools/san_moi/demo.py <thư mục ra>
 import os,sys,json,base64,re,shutil
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))+'/bai/';O=sys.argv[1]+'/';os.makedirs(O,exist_ok=True)
-h=open(R+'san-moi/index.html').read().replace('../starters-world/','');h=re.sub(r'\?v=\w+','',h)
+h=open(R+'san-moi/index.html').read().replace('../starters-world/','').replace('<script src="../../pu-kho.js"></script>\n','');h=re.sub(r'\?v=\w+','',h)
 h=h.replace('<script src="game.js">','<script>window.SM_NOBACK=1</script><script src="audio-1.js"></script><script src="game.js">').replace('</body>','<script src="audio-2.js" async></script>\n</body>')
 open(O+'index.html','w').write(h)
 for f in ['game.css','game.js','kids.js','art.js','art2.js','scenes.js','maps.js','data.js']:shutil.copy(R+'san-moi/'+f,O)
