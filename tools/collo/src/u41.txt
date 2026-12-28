@@ -1,0 +1,198 @@
+U 41~Sound~Sóng vỗ, mưa rơi lộp độp, cửa kêu két. Unit này làm câu chuyện của bạn nghe được bằng tai.
+S Tiếng của thiên nhiên~Sấm rền, gió rít, sóng vỗ, mưa rơi.
+S Im lặng và tiếng nền~Im lặng rợn người, phá tan im lặng, tiếng nền, tiếng nghèn nghẹt.
+S Tiếng ồn~Chói tai, ồn quá mức, nhạc mở to, tiếng nổ.
+S Tiếng của người và vật~Thở dài, kêu lên, cười rần rần, tiếng sột soạt.
+K a babbling stream~con suối róc rách
+K a shrill voice~giọng the thé
+K a dull thud~tiếng thịch trầm đục
+K a piercing cry~tiếng kêu xé tai
+K a grating noise~tiếng ken két
+K machines hum~máy chạy rì rì
+C a rumble of thunder~ə ˌrʌmbl əv ˈθʌndər~tiếng sấm rền~cloud with lightning~1~a rumble / clap of thunder; thunder rumbles~Rumble: rền từ xa. A clap of thunder: đùng một tiếng.~Bụng réo cũng là rumble: My stomach’s rumbling.~a rumble of thunderstorming~a rumble of thunder~“thunder” /ˈθʌndər/, th thè lưỡi.~(rumbl(e|es|ed|ing)|thunder)
+E Was that thunder or your stomach?~Đó là tiếng sấm hay bụng bạn réo vậy?
+E A rumble of thunder, and the dog’s in the bath.~Sấm vừa rền một tiếng là con chó chui vô bồn tắm.
+E My tummy rumbled right in the silent part!~Bụng mình réo ngay khúc im lặng nhất!
+E We heard a rumble of thunder in the distance.~Tụi mình nghe tiếng sấm rền từ xa.
+T Chúng tôi nghe thấy tiếng sấm rền.~We heard a rumble of thunder~We heard the rumble of thunder
+T Con chó của tôi sợ sấm.~My dog is {afraid|scared|frightened} of thunder
+G With {a rumble of thunder}, the picnic became a swim.~Sấm rền một tiếng, buổi dã ngoại biến thành buổi bơi.
+C the wind whistles~ðə ˌwɪnd ˈwɪslz~gió rít~wind face~~the wind whistles / howls (through the trees)~Howl: hú, mạnh hơn. Whistle cũng là huýt sáo.~Chữ t câm: whistle /ˈwɪsl/.~the wind is singing out~the wind is whistling~“whistle”, bỏ âm t.~(whistl(e|es|ed|ing)|(wind(\W?s)? (\w+ )?howl(s|ed|ing)?))
+E The wind whistled through the keyhole all night.~Gió rít qua lỗ khoá suốt đêm.
+E Grandpa whistles while he burns the toast.~Ông vừa huýt sáo vừa làm khét bánh mì.
+E The wind’s howling, and so is my little brother.~Gió đang hú, thằng em mình cũng vậy.
+E The wind was whistling through the trees.~Gió rít qua hàng cây.
+T Gió đang rít qua hàng cây.~The wind {is|was} whistling through the trees
+T Anh ấy luôn huýt sáo khi nấu ăn.~He always whistles when he {cooks|is cooking}~He always whistles while {cooking|he cooks|he is cooking}
+G {The wind whistled} a tune that nobody knew.~Gió rít lên một giai điệu chẳng ai biết.
+C waves crash~ˌweɪvz ˈkræʃ~sóng vỗ ào ào~water wave~~waves crash on / against the beach, the rocks~Crash: mạnh. Sóng nhẹ: waves lap.~Crash còn là tông xe, sập máy tính.~waves hit crash~waves crash~“crash” /kræʃ/.~(crash(es|ed|ing)?|waves? lap(s|ped|ping)?)
+E Waves crashed, gulls screamed, and Dad slept.~Sóng vỗ ào ào, hải âu la hét, còn ba thì ngủ.
+E Listen, the waves are crashing on the rocks!~Nghe kìa, sóng đang vỗ vào đá!
+E Little waves lapped at my toes and stole a shoe.~Sóng nhỏ liếm ngón chân mình rồi cuỗm mất chiếc giày.
+E I love the sound of waves crashing on the beach.~Mình mê tiếng sóng vỗ vào bờ.
+T Tôi thích nghe tiếng sóng vỗ vào bờ.~I {like|love|enjoy} listening to the waves crashing on the {beach|shore}~I {like|love|enjoy} listening to waves crashing on the {beach|shore}
+T Sóng vỗ mạnh vào đá.~The waves crashed {on|against|onto} the rocks~Waves {crashed|were crashing} {on|against|onto} the rocks
+G {Waves crashed} below, and she read on by candlelight.~Bên dưới sóng vỗ, cô vẫn đọc tiếp bên ánh nến.
+C the patter of rain~ðə ˌpætər əv ˈreɪn~tiếng mưa lộp độp~umbrella with rain drops~1~the patter of rain (on the roof / leaves / window)~Tiếng nhẹ, đều. Mưa to thì pouring, hammering.~The patter of tiny feet: tiếng chân con nít.~the pattern of rain~the patter of rain~PA-tter, khác “pattern” (hoa văn).~(patter(ed|ing|s)?|hammer(ed|ing|s)?)
+E Nothing beats the patter of rain and a hot bun.~Không gì qua được tiếng mưa lộp độp và cái bánh nóng.
+E Hear that patter? It’s the cat, coming for the fish.~Nghe lộp độp không? Con mèo đang tới tìm cá đó.
+E Rain hammered on the roof and we shouted our secrets.~Mưa dộng trên mái, tụi mình phải hét to bí mật.
+E I fell asleep to the patter of rain on the window.~Mình ngủ thiếp đi trong tiếng mưa lộp độp trên cửa sổ.
+T Tôi thích tiếng mưa rơi lộp độp trên mái nhà.~I {like|love} the patter of rain on the roof
+T Chúng tôi nghe tiếng mưa rơi trên lá.~We heard the patter of rain on the leaves~We {heard|could hear} the patter of rain on the leaves
+G {The patter of rain} covered the thief’s footsteps.~Tiếng mưa lộp độp che mất tiếng chân tên trộm.
+C an eerie silence~ən ˌɪri ˈsaɪləns~sự im lặng rợn người~ghost~~an eerie / awkward / complete silence~Eerie: lạ và hơi sợ. Awkward: ngượng ngùng.~Tính từ: silent. Trạng từ: silently.~a scary silent~an eerie silence~“eerie” /ˈɪri/.~((eerie|awkward|complete|total|long|deep) silence)
+E Eerie silence in the kids’ room. Somebody has paint.~Phòng tụi nhỏ im rợn người. Có đứa đang cầm sơn.
+E My joke was followed by an awkward silence. And a cough.~Mình vừa giỡn xong là im lặng ngượng ngùng. Rồi có tiếng ho.
+E We drove home in complete silence and shared one sock.~Tụi mình lái về im phăng phắc, mang chung một chiếc vớ.
+E There was an eerie silence before the storm.~Trước cơn bão là sự im lặng rợn người.
+T Có một sự im lặng rợn người trong ngôi nhà.~There was an eerie silence in the house
+T Sau câu nói đùa của anh ấy là một khoảng im lặng ngượng ngùng.~There was an awkward silence after his joke~After his joke there was an awkward silence
+G Into {the eerie silence} walked one very small duck.~Bước vào khoảng im lặng rợn người là một con vịt bé xíu.
+C break the silence~ˌbreɪk ðə ˈsaɪləns~phá tan im lặng~shushing face~1~break the silence; in silence~Broke the silence: có tiếng gì đó, hoặc ai đó lên tiếng.~In silence: trong im lặng (giới từ in).~cut the silent~break the silence~“silence” /ˈsaɪləns/.~((break|breaks|broke|broken|breaking) the silence|in silence)
+E A burp broke the silence in the library.~Một tiếng ợ phá tan im lặng trong thư viện.
+E They sat in silence and ate the evidence.~Tụi nó ngồi im lặng ăn hết tang chứng.
+E Who’ll break the silence? Fine. Who ate my pie?~Ai lên tiếng trước đây? Được. Ai ăn bánh của mình?
+E Nobody spoke until the teacher broke the silence.~Không ai nói gì cho tới khi cô giáo phá tan im lặng.
+T Một tiếng chuông điện thoại phá tan sự im lặng.~A phone broke the silence~A {phone call|ringing phone} broke the silence
+T Họ ăn tối trong im lặng.~They {had|ate} dinner in silence
+G One owl {broke the silence}, then thought better of it.~Một con cú phá tan im lặng, rồi nghĩ lại.
+C background noise~ˈbækɡraʊnd nɔɪz~tiếng ồn nền~headphone~1~constant background noise; background music~Tiếng ồn đều đều quanh mình. Không đếm được, không a.~Tiếng ở phía sau: in the background.~behind noise~background noise~BACK-ground.~(background)
+E I need background noise to study. My family helps.~Mình cần tiếng ồn nền để học. Gia đình mình hỗ trợ nhiệt tình.
+E Is that a goat in the background? I’m at the office.~Phía sau có tiếng dê hả? Mình đang ở văn phòng mà.
+E The fridge is my favourite background noise.~Tiếng tủ lạnh là tiếng nền yêu thích của mình.
+E It is hard to concentrate with constant background noise.~Khó mà tập trung khi có tiếng ồn nền liên tục.
+T Tôi không thể làm việc với tiếng ồn xung quanh.~I {can't|cannot} work with background noise
+T Có nhạc nhẹ ở phía sau.~There {is|was} soft music in the background
+G After a week, the waterfall became {background noise}.~Sau một tuần, thác nước thành tiếng ồn nền.
+C a muffled sound~ə ˌmʌfld ˈsaʊnd~tiếng nghèn nghẹt~muted speaker~~a muffled sound / voice / cry~Bị chặn bởi tường, gối, khăn nên nghe không rõ.~Nói qua khăn quàng: a muffled voice.~a covered sound~a muffled sound~MU-ffled /ˈmʌfld/.~(muffled)
+E A muffled voice came from under the pillows: “Pizza?”~Một giọng nghèn nghẹt vọng ra từ đống gối: “Pizza hả?”
+E I heard muffled giggles inside the wardrobe.~Mình nghe tiếng cười khúc khích nghèn nghẹt trong tủ.
+E The scarf made every word a muffled secret.~Cái khăn biến mọi lời thành bí mật nghèn nghẹt.
+E We could hear the muffled sound of music next door.~Tụi mình nghe tiếng nhạc nghèn nghẹt bên nhà kế bên.
+T Tôi nghe thấy một giọng nói nghèn nghẹt sau cánh cửa.~I heard a muffled voice behind the door
+T Chúng tôi nghe tiếng nhạc nghèn nghẹt từ căn hộ bên trên.~We {heard|could hear} the muffled sound of music from the {flat|apartment} above
+G From the snowman came {a muffled sound}. It was singing.~Từ trong người tuyết vọng ra tiếng nghèn nghẹt. Nó đang hát.
+C a deafening noise~ə ˌdefnɪŋ ˈnɔɪz~tiếng ồn chói tai~loudspeaker~1~a deafening / ear-splitting noise~Gốc từ deaf (điếc): ồn muốn điếc tai.~Vỗ tay vang dội: deafening applause.~a very deaf noise~a deafening noise~“deafening” /ˈdefnɪŋ/, ea đọc /e/.~(deafening|ear-splitting|ear splitting)
+E Nine toddlers, nine drums. Deafening!~Chín đứa nhỏ, chín cái trống. Điếc tai luôn!
+E The applause was deafening. The mouse bowed twice.~Tiếng vỗ tay vang dội. Con chuột cúi chào hai lần.
+E That ear-splitting scream? She saw a price tag.~Tiếng hét chói tai đó hả? Cổ mới thấy giá tiền.
+E The plane passed over us with a deafening noise.~Máy bay bay ngang với tiếng ồn chói tai.
+T Máy bay tạo ra tiếng ồn chói tai.~The {plane|planes} made a {deafening|ear-splitting} noise
+T Tiếng nhạc chói tai quá!~The music {is|was} deafening
+G After {the deafening noise}, someone said, “Encore?”~Sau tiếng ồn chói tai, có người hỏi: “Nữa không?”
+C make too much noise~ˌmeɪk tuː ˌmʌtʃ ˈnɔɪz~làm ồn quá~trumpet~~make a noise; make excessive noise~Make, không phải do. Excessive: quá mức, trang trọng.~Tính từ noisy, trạng từ noisily.~do noise~make a noise~“noise” kết /z/.~((make|makes|made|making) (\w+ )?(\w+ )?(\w+ )?noises?|excessive noise)
+E Don’t make a noise. The soup’s sleeping.~Đừng làm ồn. Nồi súp đang ngủ.
+E My car makes a strange noise, like a sad cow.~Xe mình kêu lạ lắm, như con bò buồn.
+E Who’s making that noise? Oh, it’s my shoes.~Ai làm ồn vậy? À, đôi giày của mình.
+E Please do not make too much noise after ten.~Vui lòng đừng làm ồn quá sau mười giờ.
+T Đừng làm ồn. Em bé đang ngủ.~Don't make {a noise|any noise|noise} The baby is {sleeping|asleep}
+T Hàng xóm của tôi làm ồn quá mức vào ban đêm.~My {neighbour makes|neighbours make} {too much|excessive} noise at night
+G They {made too much noise}, even with the lights off.~Tụi nó làm ồn quá, tắt đèn rồi vẫn ồn.
+C music blares~ˌmjuːzɪk ˈblerz~nhạc mở ầm ĩ~radio~~music / the radio blares (out); the roar of traffic~Blare: to và khó chịu. Xe cộ thì roar.~Mở nhỏ lại: turn it down.~music shouts out~music is blaring out~“blare” /bler/.~(blar(e|es|ed|ing)|roar(s|ed|ing)?)
+E Opera blared from the taxi and the driver cried.~Nhạc opera mở ầm ĩ từ xe taxi, bác tài thì khóc.
+E Even the roar of traffic can’t wake my dad.~Tiếng xe gầm rú cũng không đánh thức nổi ba mình.
+E Turn it down! It’s blaring! My plants are shaking!~Vặn nhỏ lại! Ầm ĩ quá! Cây của mình run luôn rồi!
+E Loud music was blaring out of the radio.~Nhạc to ầm ĩ phát ra từ radio.
+T Nhạc phát ầm ĩ từ căn bếp.~Music was blaring [out] from the kitchen~[Loud] music was blaring [out] {of|from} the kitchen
+T Tôi không ngủ được vì tiếng xe cộ gầm rú.~I couldn't sleep because of the roar of [the] traffic
+G Where {music blares}, only the deaf cat stays.~Chỗ nào nhạc ầm ĩ, chỉ có con mèo điếc ở lại.
+C a loud bang~ə ˌlaʊd ˈbæŋ~tiếng nổ lớn, tiếng đùng~collision~1~a loud / almighty bang; a shot rings out~Almighty: cực to, hơi vui. Rơi trên thảm thì a dull thud.~Bang cũng là động từ: bang the door.~a big bum~a loud bang~“bang” /bæŋ/.~((loud|almighty|big|huge) (bang|explosion)|thuds?|rang out)
+E There was an almighty bang. Dad had met the drum.~Có tiếng đùng cực to. Ba vừa gặp cái trống.
+E The pudding landed with a dull thud.~Cái bánh pudding đáp xuống một tiếng thịch.
+E A loud bang! Then: “Everything’s fine! Don’t come in!”~Đùng một tiếng! Rồi: “Ổn hết! Đừng có vô!”
+E We heard a loud bang and all the lights went out.~Tụi mình nghe tiếng nổ lớn rồi đèn tắt hết.
+T Chúng tôi nghe một tiếng nổ lớn.~We heard a loud {bang|explosion}
+T Cuốn sách rơi xuống sàn với một tiếng thịch.~The book fell [on|onto|to] the floor with a [dull] thud~The book {hit|fell to} the floor with a [dull] thud
+G {A loud bang}, a cloud of flour, and one laugh.~Đùng một tiếng, một đám bột mì, và một tiếng cười.
+C give a sigh~ˌɡɪv ə ˈsaɪ~thở dài~face exhaling~1~give a sigh / a laugh / a gasp / a groan~Give + a + tiếng phát ra. Văn kể rất hay dùng.~A sigh of relief: thở phào.~make a sigh~give a sigh~“sigh” /saɪ/, gh câm.~((give|gives|gave|given|giving|heave|heaved|let out) (\w+ )?(\w+ )?(sigh|laugh|gasp|groan)|sigh(s|ed|ing)?)
+E The dog gave a long sigh and paid no rent.~Con chó thở dài một cái rồi khỏi trả tiền nhà.
+E She gave a little laugh and forgave everyone.~Cổ cười nhẹ rồi tha thứ cho tất cả.
+E He gave a groan. Monday had found him.~Ảnh rên một tiếng. Thứ hai đã tìm ra ảnh.
+E She gave a sigh of relief when she saw the results.~Cổ thở phào khi thấy kết quả.
+T Cô ấy thở dài một tiếng.~She gave a [deep|long] sigh~She sighed
+T Tôi thở phào nhẹ nhõm.~I {gave|breathed} a sigh of relief
+G The old house {gave a sigh} when the last box left.~Ngôi nhà cũ thở dài khi thùng đồ cuối cùng rời đi.
+C a cry of surprise~ə ˌkraɪ əv sərˈpraɪz~tiếng kêu ngạc nhiên~face screaming in fear~~a cry of surprise / pain / alarm; a piercing cry~Cry ở đây là tiếng kêu, không phải khóc.~Piercing: xé tai. Pain: đau. Alarm: hoảng.~a shout for surprised~a cry of surprise~sur-PRISE.~((a|the|with|loud|little|piercing) cr(y|ies)( of)?|cr(y|ies) of|shrill (voice|cry|laugh))
+E With a cry of surprise, Zoe met her own reflection.~Zoe kêu lên ngạc nhiên khi gặp chính mình trong gương.
+E There was a cry of pain. Lego had won again.~Có tiếng kêu đau. Lego lại thắng rồi.
+E He opened the box and gave a little cry of joy!~Ảnh mở hộp rồi kêu lên vui sướng!
+E She let out a cry of alarm when the lights went out.~Cổ kêu lên hoảng hốt khi đèn tắt.
+T Anh ấy kêu lên một tiếng đau đớn.~He gave a cry of pain~He let out a cry of pain
+T Cô ấy mở món quà và kêu lên ngạc nhiên.~She opened the {present|gift} and {gave|let out} a cry of surprise
+G {A cry of surprise} came from inside the cake.~Tiếng kêu ngạc nhiên vọng ra từ trong cái bánh.
+C raucous laughter~ˌrɔːkəs ˈlæftər~tiếng cười rần rần~rolling on the floor laughing~~raucous laughter; burst out laughing~Raucous: to, hơi thô. Laughter không đếm được.~Phá lên cười: burst out laughing.~noisy laugh crowd~raucous laughter~“laughter” /ˈlæftər/, gh đọc f.~(laughter|burst(s)? out laughing)
+E Raucous laughter from the nuns’ table again!~Lại tiếng cười rần rần từ bàn mấy bà xơ!
+E We burst out laughing at the most serious moment.~Tụi mình phá lên cười ngay lúc nghiêm trang nhất.
+E Their house has thin walls and thick laughter.~Nhà họ vách thì mỏng mà tiếng cười thì dày.
+E Raucous laughter came from the party next door.~Tiếng cười rần rần vọng từ bữa tiệc nhà bên.
+T Tôi nghe tiếng cười từ phòng bên cạnh.~I {heard|could hear} [raucous] laughter {from|coming from} the next room~I {heard|could hear} [raucous] laughter {from|coming from} the room next door
+T Mọi người phá lên cười.~{Everyone|Everybody} burst out laughing
+G At midnight, {raucous laughter} rose from the quiet hotel.~Nửa đêm, tiếng cười rần rần vang lên từ khách sạn yên tĩnh.
+C a rustling sound~ə ˈrʌslɪŋ ˌsaʊnd~tiếng sột soạt~fallen leaf~~make a rustling / scratching / clicking / crackling sound~Lá, giấy: rustling. Lửa: crackling. Móng cào: scratching.~Chữ t câm: rustle /ˈrʌsl/.~a rusting sound~a rustling sound~“rustling”, bỏ âm t.~(rustl(e|es|ed|ing)|scratching|crackl(e|es|ed|ing)|clicking|(machine|fridge|engine)s? (\w+ )?hum(s|med|ming)?)
+E A rustling sound! It’s either a bear or crisps.~Tiếng sột soạt! Hoặc là gấu, hoặc là bịch bim bim.
+E The fire crackled, and the cat told no one her plans.~Lửa nổ lách tách, con mèo không kể kế hoạch với ai.
+E My knees make a clicking sound. I call it jazz.~Đầu gối mình kêu lách cách. Mình gọi đó là nhạc jazz.
+E There was a scratching sound at the door.~Có tiếng cào cào ở cửa.
+T Tôi nghe tiếng sột soạt trong bụi cây.~I heard a rustling sound in the {bushes|bush}
+T Có tiếng cào ở cửa.~There was a scratching {sound|noise} at the door
+G {A rustling sound}, two green eyes, and then a purr.~Tiếng sột soạt, hai con mắt xanh, rồi tiếng gừ gừ.
+D ruins~Đêm trong lều~Hai bạn cắm trại gần lâu đài hoang, tối đen.
+Z worry~Hana. Did you hear {a rustling sound}?~Hana. Bạn nghe tiếng sột soạt không?
+H calm~It’s {the wind whistling} through the walls.~Gió rít qua vách tường thôi.
+Z worry~The wind doesn’t eat crisps. Listen.~Gió đâu có ăn bim bim. Nghe đi.
+H worry~{An eerie silence}. That’s worse.~Im lặng rợn người. Vậy còn ghê hơn.
+Z wow~Something touched my foot!~Có cái gì đụng chân mình!
+H tease~That was my foot, Zoe.~Chân mình đó Zoe.
+Z joy~Oh! {A sigh of relief}. A very big one.~Ồ! Thở phào. Phào thiệt to.
+H wow~Then who’s wearing my hat?~Vậy ai đang đội nón của mình?
+D home~Hàng xóm mới~Nửa đêm, tường rung lên vì nhạc.
+H sad~{The music’s blaring} again. What do they do up there?~Nhạc lại ầm ĩ. Họ làm gì trên đó vậy?
+Z tease~{Raucous laughter}, a trumpet, and I think a horse.~Cười rần rần, kèn, và hình như có con ngựa.
+H worry~Then {a loud bang}. Then nothing.~Rồi đùng một tiếng. Rồi im re.
+Z ask~Should we go up?~Mình lên coi không?
+H calm~I’ll {break the silence}. Hello? Is anyone hurt?~Để mình lên tiếng. Chào? Có ai bị thương không?
+Z wow~Hana, it’s Mrs Bell! She’s ninety!~Hana, bà Bell kìa! Bà chín mươi tuổi!
+H joy~She says {we make too much noise}. She turned hers up to hide ours!~Bà nói tụi mình ồn quá. Bà mở nhạc to để át tiếng mình!
+Z joy~Can we join her party?~Tụi mình nhập tiệc được không bà?
+D beach~Thu tiếng sóng~Hana cầm micro đi thu âm cho podcast.
+H calm~Shh. I’m recording {the waves crashing}.~Suỵt. Mình đang thu tiếng sóng vỗ.
+Z ask~Can I crunch my apple?~Mình cắn táo được không?
+H tease~No {background noise}, please.~Đừng có tiếng nền nha.
+Z calm~Fine. I’ll be quiet as a shell.~Được. Im như cái vỏ sò.
+H worry~Was that {a rumble of thunder}?~Tiếng sấm hả?
+Z sad~That was my stomach. Sorry.~Bụng mình đó. Xin lỗi.
+H joy~Actually, that’s perfect! Do it again!~Thật ra hay lắm! Làm lại đi!
+Z cheer~I can’t! It only plays live!~Không được! Nó chỉ diễn trực tiếp thôi!
+D library~Hộp bí ẩn~Có tiếng động trong kho sách.
+Z ask~What’s that {muffled sound}?~Tiếng nghèn nghẹt gì vậy?
+H calm~It’s coming from the box marked “Poetry”.~Phát ra từ cái thùng ghi “Thơ”.
+Z wow~With {a cry of surprise}, I open it!~Mình mở nè, kèm tiếng kêu ngạc nhiên!
+H warm~Kittens. Four of them, on top of Shakespeare.~Mèo con. Bốn đứa, nằm trên Shakespeare.
+Z joy~That purring is {deafening}! I’m in love!~Tiếng gừ gừ điếc tai luôn! Mình yêu rồi!
+H calm~They came in from {the patter of rain}.~Tụi nó vô đây trốn mưa.
+Z warm~Let’s call them Comma, Colon, Dash and Dot.~Đặt tên là Phẩy, Hai Chấm, Gạch và Chấm nha.
+H joy~Dot’s asleep already.~Chấm ngủ mất rồi.
+M We heard a rumble of ___ in the distance.~thunder/lightning/cloud/storming~sấm/tia chớp (không có tiếng)/mây/(sai từ loại)~A rumble of thunder.
+M The waves were ___ on the beach.~crashing/crushing/clashing/cracking~vỗ mạnh/nghiền nát/chọi nhau/nứt~Waves crash.
+M She ___ a sigh of relief.~gave/did/told/said~thở (give a sigh)/làm/kể/nói~Give a sigh.
+M Please don’t ___ so much noise.~make/do/give/take~làm (make a noise)/làm (sai cụm)/đưa/lấy~Make a noise.
+M A phone call ___ the silence.~broke/cut off/stopped by/tore~phá tan/cắt đứt/ghé qua/xé~Break the silence.
+M Loud music was ___ out of the car.~blaring/blurring/blowing/blinking~phát ầm ĩ/làm mờ/thổi/chớp mắt~Music blares.
+M I can’t work with ___ noise.~background/backyard/backwards/backpack~nền/sân sau/ngược/ba lô~Background noise.
+M There was an ___ silence in the empty house.~eerie/early/easy/eager~rợn người/sớm/dễ/háo hức~An eerie silence.
+F I love the pattern of rain on the roof.~pattern~patter~The patter of rain.
+F Stop doing noise! The baby is asleep.~doing~making~Make a noise.
+F We heard the muffling sound of voices.~muffling~muffled~A muffled sound.
+F She made a deep sigh and sat down.~made~gave~Give a sigh.
+F They finished their dinner in silent.~silent~silence~In silence.
+F He opened the letter with a cry for surprise.~for~of~A cry of surprise.
+F The engines made a deaf noise.~deaf~deafening~A deafening noise.
+F There was a laud bang and the lights went out.~laud~loud~A loud bang.
+Y Em bé vừa ngủ, bạn nhắc cả nhà:~Don’t make a noise! / Don’t do a noise! / Don’t noise it! / Don’t be make noisy!~Đừng làm ồn! / (sai động từ) / (noise không là động từ) / (sai ngữ pháp)~Make a noise.
+Y Speaking Part 2: tả chỗ nghỉ ở biển.~I fell asleep to the sound of waves crashing. / I fell asleep to the waves crushing. / I slept in the waves crashed. / I fell sleep by crash waves.~Mình ngủ trong tiếng sóng vỗ. / (crush là nghiền) / (sai nghĩa) / (sai ngữ pháp)~Waves crash.
+Y Kể lúc đèn tắt phụt:~There was a loud bang! / There was a loudly bang! / There was a loud bank! / There made a loud bang!~Có tiếng nổ lớn! / (sai từ loại) / (bank là ngân hàng) / (sai cấu trúc)~A loud bang.
+Y Bạn kể chuyện vui mà cả phòng im re:~There was an awkward silence. / There was an awkward silent. / There was a wrong silence. / There was an awful quietly.~Im lặng ngượng ngùng luôn. / (sai từ loại) / (sai từ) / (sai từ loại)~An awkward silence.
+Y Phòng bên cạnh ai cũng cười to:~Everyone burst out laughing. / Everyone broke out laughter. / Everyone burst off laugh. / Everyone exploded laughs.~Ai cũng phá lên cười. / (sai cụm) / (sai giới từ) / (sai cụm)~Burst out laughing.
+Y Nghe rõ kết quả đậu, bạn nhẹ cả người:~I gave a sigh of relief. / I gave a sign of relief. / I made a sight of relief. / I did a sigh for relief.~Mình thở phào. / (sign là dấu hiệu) / (sight là cảnh) / (sai động từ)~A sigh of relief.
+V The last radio play~Vở kịch truyền thanh cuối cùng~In the old studio, one man made every sound. He shook a metal sheet for {a rumble of thunder}. Dry peas in a box were {waves crashing}. Paper bags gave him {a rustling sound} for forests. His own mouth was {the wind whistling}. Then a computer came, and he was told to go home. That night, on air, the computer froze. {An eerie silence} filled ten thousand kitchens. The young producer {gave a gasp}. In the corner, someone opened a tin of peas. Softly came the sea, and {the patter of rain}, and {a loud bang} from one old shoe. Nobody at home knew. But a blind girl in the north smiled and {broke the silence}. “He’s back,” she said.~Trong phòng thu cũ, một người đàn ông làm ra mọi âm thanh. Ông lắc tấm tôn thành tiếng sấm rền. Đậu khô trong hộp là sóng vỗ. Túi giấy cho ông tiếng rừng sột soạt. Miệng ông là gió rít. Rồi máy tính tới, và ông được cho về nhà. Tối đó, đang phát sóng thì máy tính đơ. Sự im lặng rợn người tràn vào mười ngàn căn bếp. Cậu đạo diễn trẻ thở hắt ra. Trong góc phòng, có ai đó mở một hộp đậu. Tiếng biển nhẹ nhàng vọng tới, rồi tiếng mưa lộp độp, rồi một tiếng đùng từ chiếc giày cũ. Không ai ở nhà hay biết. Nhưng một cô bé khiếm thị ở miền bắc mỉm cười phá tan im lặng. “Ông về rồi,” em nói.

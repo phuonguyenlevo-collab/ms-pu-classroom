@@ -1,0 +1,198 @@
+U 39~Global problems~Biến đổi khí hậu, nghèo đói, rác nhựa. Bộ cụm “nặng ký” nhất cho Task 2, học qua chuyện cái cây trên ban công và chiếc áo ấm.
+S Trái đất nóng lên~Biến đổi khí hậu, khí nhà kính, nước biển dâng, nhiên liệu.
+S Ô nhiễm và thiên tai~Ô nhiễm, tổn hại, thiên tai, mất mùa.
+S Nghèo đói~Chuẩn nghèo, thoát nghèo, khoảng cách, ngủ ngoài đường.
+S Hành động~Xoá nghèo, giải quyết, cơ hội vàng, xuống đường.
+K the ozone layer~tầng ozone
+K fish stocks~trữ lượng cá
+K child labour~lao động trẻ em
+K political asylum~tị nạn chính trị
+K the death toll~số người thiệt mạng
+K a developing country~nước đang phát triển
+C climate change~ˈklaɪmət tʃeɪndʒ~biến đổi khí hậu~thermometer~1~climate change; fight / slow down climate change~Không có the. Global warming: trái đất nóng lên.~Climate: khí hậu. Weather: thời tiết hôm nay.~the climate changing~climate change~CLI-mate /ˈklaɪmət/.~(climate change|global warming)
+E My mango tree’s confused. It’s climate change.~Cây xoài nhà mình bối rối luôn. Do biến đổi khí hậu đó.
+E She talks about climate change to anyone in a lift.~Cổ nói về biến đổi khí hậu với bất kỳ ai trong thang máy.
+E Grandpa blames climate change for his bad knee.~Ông đổ thừa biến đổi khí hậu làm đau đầu gối.
+E Climate change affects farmers all over the world.~Biến đổi khí hậu ảnh hưởng nông dân khắp thế giới.
+T Biến đổi khí hậu là một vấn đề nghiêm trọng.~Climate change is a serious {problem|issue}
+T Chúng ta phải hành động để làm chậm biến đổi khí hậu.~We must {act|take action} to slow [down] climate change
+G Children ask the best questions about {climate change}.~Trẻ con hỏi những câu hay nhất về biến đổi khí hậu.
+C greenhouse gases~ˈɡriːnhaʊs ˌɡæsɪz~khí nhà kính~cloud~~reduce / cut greenhouse gas emissions~Emissions: lượng khí thải. Khói xe: exhaust fumes.~Greenhouse là nhà kính trồng cây, đọc nhấn GREEN.~green house gas~greenhouse gases~GREEN-house.~(greenhouse gas(es)?|exhaust fumes|emissions)
+E Cows make greenhouse gases. Don’t laugh, it’s science!~Bò tạo ra khí nhà kính. Đừng cười, khoa học đó!
+E We cut our emissions by sharing one oven and one car.~Tụi mình giảm khí thải bằng cách xài chung lò và xe.
+E The exhaust fumes made my white cat grey.~Khói xe làm con mèo trắng nhà mình thành xám.
+E Factories must reduce greenhouse gas emissions.~Các nhà máy phải giảm lượng khí thải nhà kính.
+T Xe hơi thải ra khí nhà kính.~Cars produce greenhouse gases
+T Các nước giàu nên cắt giảm khí thải.~Rich countries should {cut|reduce} [their] {emissions|greenhouse gas emissions}
+G Trees quietly eat {greenhouse gases} all day.~Cây cối lặng lẽ ăn khí nhà kính cả ngày.
+C rising sea levels~ˌraɪzɪŋ ˈsiː ˌlevlz~mực nước biển dâng~water wave~~rising sea levels; sea levels are rising~Rise (tự dâng), không phải raise.~Hay đi với be threatened by.~raising sea levels~rising sea levels~“rising” /ˈraɪzɪŋ/.~(sea levels?)
+E Sea levels are rising, so we bought a taller chair.~Nước biển dâng nên tụi mình mua cái ghế cao hơn.
+E The crab moved inland. Sea levels, he says.~Con cua dọn vô đất liền. Nó nói tại nước biển.
+E Rising sea levels worry everyone in my fishing village.~Nước biển dâng làm cả làng chài của mình lo lắng.
+E Rising sea levels threaten many small islands.~Nước biển dâng đe doạ nhiều hòn đảo nhỏ.
+T Mực nước biển đang dâng lên.~Sea levels are rising~The sea level is rising
+T Nước biển dâng đe doạ các thành phố ven biển.~Rising sea levels threaten coastal cities~Rising sea levels are threatening coastal cities
+G Because of {rising sea levels}, they built houses that float.~Vì nước biển dâng nên họ xây nhà nổi.
+C burn fossil fuels~ˌbɜːrn ˈfɑːsl ˌfjuːəlz~đốt nhiên liệu hoá thạch~oil drum~~burn fossil fuels, e.g. coal, oil and gas~Trái nghĩa: renewable energy (gió, mặt trời).~Fossil: hoá thạch, như xương khủng long.~use fossil fuel fire~burn fossil fuels~FOS-sil FU-els.~(fossil fuels?|renewable energy)
+E Dinosaurs died, and now we burn fossil fuels to buy pizza.~Khủng long chết, giờ mình đốt nhiên liệu hoá thạch để đi mua pizza.
+E My bike burns no fossil fuels, only noodles.~Xe đạp mình không đốt nhiên liệu hoá thạch, chỉ đốt mì.
+E This island runs on renewable energy and good moods.~Hòn đảo này chạy bằng năng lượng tái tạo và tâm trạng vui.
+E Burning fossil fuels causes air pollution.~Đốt nhiên liệu hoá thạch gây ô nhiễm không khí.
+T Chúng ta nên ngừng đốt nhiên liệu hoá thạch.~We should stop burning fossil fuels
+T Năng lượng tái tạo rẻ hơn than đá.~Renewable energy is cheaper than coal
+G The village stopped {burning fossil fuels} and slept better.~Làng thôi đốt nhiên liệu hoá thạch và ngủ ngon hơn.
+C tackle pollution~ˌtækl pəˈluːʃn~giải quyết ô nhiễm~factory~1~tackle / reduce / cause pollution; air / water / noise pollution~Tackle dùng được với: problem, crime, poverty, pollution.~Pollution không đếm được, không s.~solve the pollutions~tackle pollution~po-LLU-tion.~pollution
+E Noise pollution? That’s just my brother’s trumpet.~Ô nhiễm tiếng ồn hả? Tiếng kèn của anh mình thôi.
+E We tackled pollution with forty kids and a net.~Tụi mình xử lý ô nhiễm bằng bốn mươi đứa nhỏ và một cái lưới.
+E The air pollution’s so bad, I can chew it!~Không khí ô nhiễm tới mức nhai được!
+E Cities must tackle air pollution before it is too late.~Các thành phố phải giải quyết ô nhiễm không khí trước khi quá muộn.
+T Chính phủ phải giải quyết vấn đề ô nhiễm nước.~The government must tackle water pollution~The government {has to|should} tackle water pollution
+T Giao thông gây ra ô nhiễm không khí.~Traffic causes air pollution
+G One river, one summer: they {tackled pollution} by hand.~Một dòng sông, một mùa hè: họ dọn ô nhiễm bằng tay.
+C damage the environment~ˌdæmɪdʒ ði ɪnˈvaɪrənmənt~làm hại môi trường~wilted flower~1~damage / harm / protect the environment~Có THE. Hại không phục hồi được: irreparable damage.~Damage không đếm được: cause damage TO.~damage to environment (động từ)~damage the environment~en-VI-ron-ment.~(environment|irreparable damage|ecological balance)
+E Plastic forks damage the environment and my fingers.~Nĩa nhựa hại môi trường và hại cả ngón tay mình.
+E Protect the environment! Start with my flower pots!~Bảo vệ môi trường nào! Bắt đầu từ mấy chậu hoa của mình!
+E One dropped bag can harm the environment for centuries.~Một cái túi vứt đi có thể hại môi trường hàng thế kỷ.
+E Tourism can cause serious damage to the environment.~Du lịch có thể gây hại nghiêm trọng cho môi trường.
+T Túi nhựa gây hại cho môi trường.~Plastic bags {damage|harm} the environment
+T Mọi người nên bảo vệ môi trường.~{Everyone|Everybody} should protect the environment~People should protect the environment
+G Fast fashion {damages the environment}, one shirt at a time.~Thời trang nhanh hại môi trường, từng cái áo một.
+C natural disasters~ˌnætʃrəl dɪˈzæstərz~thiên tai~tornado~1~natural disasters, e.g. earthquakes, floods; hit / strike~Động từ đi cùng: A flood hit the town. Devastating: tàn phá nặng nề.~Nature là danh từ, natural là tính từ.~nature disasters~natural disasters~dis-AS-ters, nhấn giữa.~(natural disasters?|devastating (\w+)|earthquakes?|(earthquake|flood|storm) hit)
+E My baking is a natural disaster.~Tài làm bánh của mình đúng là thiên tai.
+E The storm hit us on Tuesday and took the roof to Wednesday.~Bão ập vô hôm thứ ba, mái nhà thứ tư mới tìm thấy.
+E After the devastating flood, strangers brought soup.~Sau trận lũ tàn phá, người lạ mang súp tới cho.
+E Japan is well prepared for natural disasters.~Nhật Bản chuẩn bị rất tốt cho thiên tai.
+T Việt Nam thường xuyên phải đối mặt với thiên tai.~Vietnam often {faces|has to face} natural disasters
+T Trận lũ tàn phá đã phá huỷ hàng ngàn ngôi nhà.~The devastating flood[s] destroyed thousands of {homes|houses}
+G Dogs often feel {natural disasters} before we do.~Chó hay cảm nhận thiên tai trước chúng ta.
+C crops fail~ˌkrɑːps ˈfeɪl~mất mùa~sheaf of rice~~crops fail; harvest / grow crops; famine~Mất mùa kéo dài dẫn tới famine (nạn đói).~Một vụ mùa tốt: a good harvest.~lose the season~the crops failed~“crops” /krɑːps/.~(crops?|harvests?|famine)
+E The crops failed, but the sunflowers didn’t listen.~Mất mùa hết, mà hoa hướng dương không thèm nghe.
+E He sings to his crops. The carrots prefer jazz.~Ảnh hát cho ruộng nghe. Cà rốt thích nhạc jazz.
+E We had a wonderful harvest! Six beans!~Được mùa lớn! Sáu hạt đậu!
+E If it does not rain, the crops will fail.~Nếu trời không mưa thì sẽ mất mùa.
+T Mùa màng thất bát vì không có mưa.~The crops failed because there was no rain~The crops failed because {it didn't rain|of the drought}
+T Nông dân ở đây trồng nhiều loại cây trồng.~Farmers here grow many {crops|different crops}
+G When {the crops failed}, the whole valley shared one oven.~Khi mất mùa, cả thung lũng xài chung một lò nướng.
+C live below the poverty line~ˌlɪv bɪˌloʊ ðə ˈpɑːvərti laɪn~sống dưới chuẩn nghèo~chart decreasing~~live below the poverty line; live in poverty~Poverty (danh từ), poor (tính từ).~Người nghèo nói chung: the poor.~live in poor~live in poverty~PO-ver-ty, nhấn đầu.~((below|under|near) the poverty line|(live|lives|lived|living|grew up|born) (\w+ )?in poverty)
+E She grew up in poverty and never wasted a crumb.~Bà lớn lên trong nghèo khó, chưa từng bỏ phí một vụn bánh.
+E They lived below the poverty line, but the door was always open.~Họ sống dưới chuẩn nghèo, mà cửa lúc nào cũng mở.
+E My grandparents lived in poverty and in love.~Ông bà mình sống trong nghèo khó và trong tình yêu.
+E Millions of families still live below the poverty line.~Hàng triệu gia đình vẫn sống dưới chuẩn nghèo.
+T Nhiều gia đình ở đây sống dưới chuẩn nghèo.~Many families here live below the poverty line
+T Ông ấy lớn lên trong cảnh nghèo khó.~He grew up in poverty
+G Nobody chooses to {live below the poverty line}.~Không ai chọn sống dưới chuẩn nghèo cả.
+C escape poverty~ɪˌskeɪp ˈpɑːvərti~thoát nghèo~ladder~1~escape poverty; lift sb out of poverty~Lift … out of: giúp ai thoát nghèo.~Escape không cần from khi nghĩa là thoát khỏi hoàn cảnh.~get off poor~escape poverty~es-CAPE.~(escap(e|es|ed|ing) (\w+ )?(\w+ )?poverty|out of poverty)
+E One cow lifted the family out of poverty. Her name’s Hope.~Một con bò giúp cả nhà thoát nghèo. Tên nó là Hy Vọng.
+E She escaped poverty with a sewing machine.~Bà thoát nghèo nhờ một cái máy may.
+E Books helped him escape poverty, page by page.~Sách giúp ông thoát nghèo, từng trang một.
+E Education helps people to escape poverty.~Giáo dục giúp con người thoát nghèo.
+T Giáo dục có thể giúp trẻ em thoát nghèo.~Education can help children [to] escape poverty~Education can lift children out of poverty
+T Việc làm giúp nhiều người thoát khỏi đói nghèo.~Jobs {lift|help} many people out of poverty~Jobs help many people [to] escape poverty
+G A small loan helped her {escape poverty}.~Một khoản vay nhỏ giúp bà thoát nghèo.
+C the gap between rich and poor~ðə ˈɡæp bɪˌtwiːn ˌrɪtʃ ən ˈpʊr~khoảng cách giàu nghèo~balance scale~~the (widening) gap / gulf between rich and poor~Rộng ra: widen. Thu hẹp: narrow, close the gap.~Rich and poor không cần the.~the distance of rich and poor~the gap between rich and poor~“gap” /ɡæp/.~(gap (between|is|has)|the (\w+ )?gap|gulf between)
+E Mind the gap between rich and poor. It has no bridge.~Coi chừng khoảng cách giàu nghèo. Không có cầu bắc qua đâu.
+E One free library can close the gap a little.~Một thư viện miễn phí có thể thu hẹp khoảng cách một chút.
+E There’s a gap between my dreams and my alarm clock.~Có khoảng cách giữa giấc mơ và cái đồng hồ báo thức.
+E The gap between rich and poor is widening.~Khoảng cách giàu nghèo đang rộng ra.
+T Khoảng cách giàu nghèo đang ngày càng lớn.~The gap between rich and poor is {widening|growing|getting bigger|getting wider|increasing}
+T Giáo dục miễn phí có thể thu hẹp khoảng cách.~Free education can {narrow|close|reduce} the gap
+G From the hill, you can see {the gap between rich and poor}.~Từ trên đồi, bạn thấy rõ khoảng cách giàu nghèo.
+C sleep rough~ˌsliːp ˈrʌf~ngủ ngoài đường~bed~~sleep rough; live on the streets; homeless people~Rough ở đây là trạng từ: không giường, không mái.~Gh đọc /f/: rough = /rʌf/.~sleep roughly~sleep rough~“rough” /rʌf/.~(sle(ep|eps|eeping|pt|eping) rough|(live|lives|lived|living) on the streets?|homeless)
+E He slept rough for a year and still says good morning.~Chú ngủ ngoài đường một năm mà vẫn chào buổi sáng mọi người.
+E She gives her gloves to people who live on the streets.~Cổ tặng bao tay cho những người sống ngoài đường.
+E The café feeds homeless people on Mondays. No questions.~Thứ hai quán cho người vô gia cư ăn. Không hỏi gì.
+E Hundreds of people sleep rough in this city every night.~Hàng trăm người ngủ ngoài đường ở thành phố này mỗi đêm.
+T Nhiều người ngủ ngoài đường ở các thành phố lớn.~Many people sleep rough in {big|large} cities
+T Tổ chức này giúp đỡ trẻ em sống trên đường phố.~This {charity|organisation|organization} helps children who live on the streets
+G Nobody should have to {sleep rough} in winter.~Không ai đáng phải ngủ ngoài đường giữa mùa đông.
+C combat poverty~ˌkɑːmbæt ˈpɑːvərti~chống đói nghèo~raised fist~~combat / tackle / alleviate / eradicate poverty~Alleviate: làm nhẹ bớt. Eradicate: xoá sạch.~Mức độ mạnh dần: alleviate, combat, eradicate.~kill poverty~eradicate poverty~COM-bat, e-RA-di-cate.~((combat|tackl|alleviat|eradicat|reduc|fight|end)(e|es|ed|ing|s)? (\w+ )?poverty|world poverty)
+E You can’t combat poverty with a speech and small sandwiches.~Không thể chống nghèo bằng bài diễn văn và bánh mì bé xíu.
+E She fights poverty with sewing lessons and loud music.~Cổ chống nghèo bằng lớp dạy may và nhạc mở to.
+E Could a goat reduce poverty? In my village, it did.~Con dê có giảm nghèo được không? Ở làng mình thì được.
+E Governments must work together to eradicate poverty.~Các chính phủ phải hợp tác để xoá đói giảm nghèo.
+T Chính phủ đang cố gắng xoá đói giảm nghèo.~The government is trying to {eradicate|combat|reduce|tackle|end} poverty
+T Tạo việc làm là cách tốt nhất để chống đói nghèo.~Creating jobs is the best way to {combat|tackle|reduce|fight|end} poverty
+G To {combat poverty}, they started with breakfast.~Để chống nghèo, họ bắt đầu từ bữa sáng.
+C solve a problem~ˌsɑːlv ə ˈprɑːbləm~giải quyết vấn đề~light bulb~1~solve a problem; find a solution TO a problem~Solution đi với TO, không phải of, for.~Problem – solve. Question – answer.~solve the solution~solve the problem~“solve” /sɑːlv/, kết /lv/.~(solv(e|es|ed|ing) (\w+ )?(\w+ )?(\w+ )?(problems?|it)|solutions?)
+E We solved the noise problem. We bought him a flute.~Tụi mình giải quyết vụ ồn rồi. Mua cho nó cây sáo.
+E There’s no simple solution, but there is cake.~Không có giải pháp đơn giản, nhưng có bánh kem.
+E Duct tape has solved every problem in this house.~Băng keo đã giải quyết mọi vấn đề trong nhà này.
+E There is no simple solution to this global problem.~Không có giải pháp đơn giản cho vấn đề toàn cầu này.
+T Chúng ta phải cùng nhau giải quyết vấn đề này.~We {must|have to} solve this problem together~We {must|have to} work together to solve this problem
+T Không có giải pháp dễ dàng nào.~There is no easy solution~There are no easy solutions
+G Two kids {solved the problem} with a bucket.~Hai đứa nhỏ giải quyết vấn đề bằng cái xô.
+C a golden opportunity~ə ˌɡoʊldən ˌɑːpərˈtuːnəti~cơ hội vàng~star~~a golden opportunity to do sth; miss an opportunity~Cơ hội hiếm, phải chụp lấy.~Opportunity TO do. Bỏ lỡ: miss.~a gold chance~a golden opportunity~op-por-TU-ni-ty.~(opportunit(y|ies))
+E The boss is on holiday. A golden opportunity for naps!~Sếp đi nghỉ rồi. Cơ hội vàng để ngủ trưa!
+E Don’t miss this opportunity to dance with a mayor.~Đừng bỏ lỡ cơ hội nhảy với thị trưởng.
+E He saw a golden opportunity and a free chair.~Ảnh thấy cơ hội vàng và một cái ghế trống.
+E We have a golden opportunity to change things.~Chúng ta có cơ hội vàng để thay đổi mọi thứ.
+T Đây là cơ hội vàng để giúp đỡ người khác.~This is a golden opportunity to help {others|other people}
+T Đừng bỏ lỡ cơ hội này.~Don't miss this opportunity
+G Rainy days are {a golden opportunity} for soup.~Ngày mưa là cơ hội vàng để nấu súp.
+C take to the streets~ˌteɪk tə ðə ˈstriːts~xuống đường (biểu tình)~megaphone~~take to the streets to demonstrate / protest~Đám đông xuống đường đòi hỏi điều gì.~Khác on the street: ngoài đường.~go down the street for ask~take to the streets~Kết /ts/ ở “streets”.~(t(ake|akes|ook|aking|aken) to the streets?|demonstrat(e|ed|ing|ion|ions)|protest(s|ed|ing|ers)?)
+E The cats took to the streets when the fish shop closed.~Tiệm cá đóng cửa là đám mèo xuống đường.
+E We’re protesting against Mondays! Bring a drum!~Tụi mình biểu tình chống ngày thứ hai! Mang trống nha!
+E Grandma took to the streets in 1968 and in slippers.~Bà từng xuống đường năm 1968, chân mang dép lê.
+E Thousands of students took to the streets to protest.~Hàng ngàn sinh viên xuống đường biểu tình.
+T Hàng ngàn người xuống đường biểu tình.~Thousands of people took to the streets [to {protest|demonstrate}]
+T Sinh viên đang biểu tình phản đối luật mới.~Students are {protesting|demonstrating} against the new law
+G When the park was sold, the kids {took to the streets}.~Khi công viên bị bán, tụi nhỏ xuống đường.
+D home~Khu rừng trên ban công~Zoe mang về hai mươi chậu cây.
+H wow~Zoe, why’s there a jungle on our balcony?~Zoe, sao ban công mình có cả khu rừng vậy?
+Z cheer~I’m fighting {climate change}! One basil at a time!~Mình đang chống biến đổi khí hậu! Từng cây húng quế một!
+H ask~With twenty pots?~Bằng hai mươi chậu hả?
+Z calm~Plants eat {greenhouse gases}. They’re very polite about it.~Cây ăn khí nhà kính. Ăn rất lịch sự luôn.
+H tease~And you drove to the shop to buy them.~Mà bạn lái xe đi mua đó.
+Z sad~Oh. I {burned fossil fuels} to buy basil.~Ồ. Mình đốt nhiên liệu hoá thạch để mua húng quế.
+H warm~Next time, we’ll cycle.~Lần sau mình đạp xe đi.
+Z joy~With a jungle in the basket! I love it!~Chở cả khu rừng trong giỏ! Thích quá!
+D beach~Nhặt rác~Hai bạn mang bao đi dọn bãi biển.
+Z sad~So much plastic. How do we {tackle this pollution}?~Nhiều nhựa quá. Làm sao giải quyết ô nhiễm này đây?
+H calm~One bag at a time. Look, a tiny crab in a cup.~Từng bao một. Nhìn nè, con cua nhỏ trong cái ly.
+Z sad~We’re {damaging the environment}, and he just wants a house.~Mình đang phá môi trường, mà nó chỉ muốn có cái nhà.
+H warm~There. He’s got a shell now.~Đó. Giờ nó có cái vỏ rồi.
+Z ask~Will {rising sea levels} cover this beach?~Nước biển dâng có nhấn chìm bãi này không?
+H calm~Maybe one day. If nobody {solves the problem}.~Có thể một ngày nào đó. Nếu không ai giải quyết.
+Z cheer~Then pass me another bag. A big one!~Vậy đưa mình cái bao nữa. Cái bự!
+H joy~That’s my girl.~Vậy mới là bạn mình chớ.
+D street~Áo ấm~Tối lạnh, hai bạn đi phát súp.
+H calm~Two hundred people {sleep rough} in this city.~Thành phố này có hai trăm người ngủ ngoài đường.
+Z sad~{The gap between rich and poor} is one street wide.~Khoảng cách giàu nghèo chỉ bằng một con đường.
+H warm~That man there taught history for thirty years.~Chú kia dạy sử ba mươi năm đó.
+Z wow~And now he {lives below the poverty line}?~Mà giờ chú sống dưới chuẩn nghèo sao?
+H sad~One illness. That’s all it took.~Chỉ một trận bệnh. Vậy thôi là đủ.
+Z ask~What can two people with a soup pot do?~Hai đứa mình với nồi súp thì làm được gì?
+H warm~He asked for a book, not soup.~Chú xin một cuốn sách, chứ không xin súp.
+Z warm~I’ll bring ten. And my big scarf.~Mình sẽ mang mười cuốn. Với cái khăn to của mình.
+D tea~Tin tức buồn~Zoe tắt ti vi, ngồi thừ ra.
+Z sad~{Floods, earthquakes}, fires. I can’t watch any more.~Lũ, động đất, cháy. Mình không coi nổi nữa.
+H calm~I know. {The crops have failed} there, too.~Mình biết. Ở đó còn mất mùa nữa.
+Z worry~How do you {combat poverty} from a sofa?~Ngồi trên sofa thì chống nghèo kiểu gì?
+H warm~My mum {escaped poverty} because one teacher bought her shoes.~Mẹ mình thoát nghèo vì có một cô giáo mua giày cho mẹ.
+Z wow~Shoes?~Giày hả?
+H warm~So she could walk to school. That was all.~Để mẹ đi bộ tới trường. Chỉ vậy thôi.
+Z cheer~That’s {a golden opportunity}, Hana. What size are the kids?~Cơ hội vàng đó Hana. Tụi nhỏ mang cỡ mấy?
+H joy~Every size. Let’s {take to the streets} with shoe boxes!~Đủ cỡ. Mình xuống đường với mấy hộp giày đi!
+M Many families live below the poverty ___.~line/level up/rope/edge~chuẩn (nghèo)/lên cấp/dây thừng/mép~The poverty line.
+M Sea levels are ___ every year.~rising/raising/lifting/growing up~dâng (tự nó)/nâng (cần tân ngữ)/nhấc/lớn lên~Rising sea levels.
+M We need to find a solution ___ this problem.~to/of/with/on~cho (solution to)/của/với/trên~A solution to.
+M Plastic bags harm the ___.~environment/surround/nature view/background~môi trường/bao quanh/(sai cụm)/hậu cảnh~The environment.
+M The city must ___ air pollution.~tackle/tickle/take on up/attach~giải quyết/chọc lét/(sai cụm)/đính kèm~Tackle pollution.
+M People ___ to the streets to protest.~took/went out/made/got on~xuống (take to)/đi ra ngoài/làm/leo lên~Take to the streets.
+M The crops ___ because there was no rain.~failed/fell/lost/missed~thất bát/rơi/mất/lỡ~Crops fail.
+M Education can lift people ___ of poverty.~out/off/away/up~(thoát) khỏi/khỏi (bề mặt)/đi xa/lên~Lift out of poverty.
+F They have lived in poor for years.~poor~poverty~Live in poverty.
+F Raising sea levels threaten the islands.~Raising~Rising~Rising sea levels.
+F An earthquake is a nature disaster.~nature~natural~Natural disasters.
+F There is no easy solution of this problem.~of~to~A solution to.
+F Many homeless people sleep roughly in the park.~roughly~rough~Sleep rough.
+F The gap among rich and poor is growing.~among~between~Between rich and poor.
+F We must protect the environments for our children.~environments~environment~The environment, số ít.
+F This is a gold opportunity to help.~gold~golden~A golden opportunity.
+Y Mở bài về trái đất nóng lên:~Climate change is a serious global problem. / The climate changing is a serious global. / Climate exchange is a serious problem. / Weather change is globe problem.~Biến đổi khí hậu là vấn đề toàn cầu nghiêm trọng. / (sai cụm) / (exchange là trao đổi) / (weather là thời tiết từng ngày)~Climate change.
+Y Bạn thấy người ta vứt rác xuống biển:~That damages the environment! / That damages to the environment! / That makes damage environment! / That breaks the environment out!~Vậy là hại môi trường! / (thừa to) / (sai cấu trúc) / (sai cụm)~Damage the environment.
+Y Task 2: giáo dục giúp người nghèo.~Education helps people escape poverty. / Education helps people run away poor. / Education helps people exit from poor. / Education helps people get off poverty line.~Giáo dục giúp người ta thoát nghèo. / (sai cụm) / (sai từ loại) / (sai cụm)~Escape poverty.
+Y Nói về người vô gia cư mùa đông:~Many people sleep rough here. / Many people sleep hard ground here. / Many people sleep roughly here. / Many people rough sleeping here.~Ở đây nhiều người ngủ ngoài đường. / (sai cụm) / (sai nghĩa) / (thiếu động từ)~Sleep rough.
+Y Bạn có dịp hiếm để thay đổi:~This is a golden opportunity! / This is a yellow opportunity! / This is a gold chancing! / This is an opportune gold!~Đây là cơ hội vàng! / (yellow là màu vàng) / (sai từ) / (sai trật tự)~A golden opportunity.
+Y Task 1: nguyên nhân ô nhiễm không khí.~Burning fossil fuels causes air pollution. / Firing fossil fuels causes air pollute. / Burning fossils food makes pollution air. / Burn fossil fuel cause air pollutions.~Đốt nhiên liệu hoá thạch gây ô nhiễm không khí. / (sai từ) / (sai cụm) / (sai ngữ pháp)~Burn fossil fuels.
+V The island that kept a list~Hòn đảo ghi danh sách~{Sea levels} were rising, and the small island was getting smaller. {The crops failed} twice. Some families {lived below the poverty line}, but nobody locked a door. Old Tama kept a list on the school wall: “What we have.” It said: fish, songs, forty good roofs, one very loud goat. Experts came to {solve the problem}. They talked about {climate change} and {emissions}. Then a child asked, “Who {burns the fossil fuels}?” Nobody answered. That week, in cities far away, thousands {took to the streets} with a photo of the wall. Someone had added one line in blue chalk: “Friends we have not met.”~Nước biển dâng, và hòn đảo nhỏ ngày càng nhỏ lại. Mất mùa hai lần. Có nhà sống dưới chuẩn nghèo, nhưng không ai khoá cửa. Cụ Tama ghi một danh sách trên tường trường học: “Những gì ta có”. Trong đó có: cá, những bài hát, bốn mươi mái nhà tốt, một con dê kêu rất to. Các chuyên gia tới giải quyết vấn đề. Họ nói về biến đổi khí hậu và khí thải. Rồi một đứa bé hỏi: “Ai đốt nhiên liệu hoá thạch vậy?” Không ai trả lời. Tuần đó, ở những thành phố xa xôi, hàng ngàn người xuống đường với tấm hình bức tường. Có ai đó đã viết thêm một dòng bằng phấn xanh: “Những người bạn ta chưa gặp.”

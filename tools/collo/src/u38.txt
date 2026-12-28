@@ -1,0 +1,198 @@
+U 38~War and peace~Chiến tranh nổ ra, ngừng bắn, gìn giữ hoà bình. Unit này nói về chuyện buồn của thế giới, và cả “trận chiến gối ôm” ở nhà bạn.
+S Chiến tranh~Nổ ra, tuyên chiến, gửi quân, trận đánh ác liệt.
+S Trong cuộc chiến~Nổ súng, tù binh, thua trận, nỗi kinh hoàng.
+S Hoà bình~Lập lại hoà bình, ngừng bắn, hiệp ước, hoà bình lâu dài.
+S Đời thường~Giữ hoà khí, chống trả, cuộc chiến giá cả, lập lại trật tự.
+K all-out war~chiến tranh toàn diện
+K a peace activist~nhà hoạt động vì hoà bình
+K peacekeeping forces~lực lượng gìn giữ hoà bình
+K the battle raged~trận chiến diễn ra dữ dội
+K avert war~ngăn chặn chiến tranh
+K a minor incident~sự cố nhỏ
+C war breaks out~ˈwɔːr breɪks ˈaʊt~chiến tranh nổ ra~collision~1~war / fighting / a fire breaks out~Break out dùng cho chuyện xấu bùng lên: chiến tranh, dịch bệnh, đám cháy.~Không bị động: War broke out.~war was broken out~war broke out~Nối “broke out” thành /broʊˈkaʊt/.~((break|breaks|broke|broken|breaking) out)
+E War broke out in the kitchen over the last pancake.~Chiến tranh nổ ra trong bếp vì cái bánh kếp cuối cùng.
+E My grandfather was ten when war broke out.~Ông mình mới mười tuổi khi chiến tranh nổ ra.
+E A fight broke out between two very small dogs.~Hai con chó bé xíu lao vào đánh nhau.
+E Many families left the city when war broke out.~Nhiều gia đình rời thành phố khi chiến tranh nổ ra.
+T Chiến tranh nổ ra vào năm 1939.~War broke out in 1939~The war broke out in 1939
+T Một đám cháy bùng lên trong nhà bếp.~A fire broke out in the kitchen
+G The day {war broke out}, she was planting roses.~Ngày chiến tranh nổ ra, bà đang trồng hoa hồng.
+C declare war on~dɪˌkler ˈwɔːr ɑːn~tuyên chiến với~loudspeaker~1~declare war on sb / sth; go to war~Có ON. Dùng vui: declare war on dust, on sugar.~Go to war: tham chiến.~declare war with~declare war on~de-CLARE.~(declar(e|es|ed|ing) (\w+ )?war|war (was|is) declared|g(o|oes|oing) to war|went to war)
+E I’ve declared war on the ants. They’re winning.~Mình tuyên chiến với đám kiến. Tụi nó đang thắng.
+E Mum declared war on dust and gave us all hats.~Mẹ tuyên chiến với bụi và phát nón cho cả nhà.
+E They went to war over the TV remote.~Tụi nó đánh nhau giành cái điều khiển ti vi.
+E No one really wins when countries go to war.~Khi các nước đánh nhau thì chẳng ai thật sự thắng.
+T Hai nước tuyên chiến với nhau.~The two countries declared war on each other
+T Không ai muốn tham chiến.~{Nobody|No one} wants to go to war~{Nobody|No one} wanted to go to war
+G Grandma {declared war on} the pigeons in 1998.~Bà tuyên chiến với lũ bồ câu từ năm 1998.
+C send troops to~ˌsend ˈtruːps tu~gửi quân tới~military helmet~~send troops / soldiers to; join the army~Troops luôn số nhiều. Đi lính: join the army.~Send – sent – sent.~send army people to~send troops to~“troops” /truːps/.~((send|sends|sent|sending) (\w+ )?(\w+ )?(troops|soldiers|forces)|troops|(join|joined|in|leave|left) the army)
+E Mum sent in the troops: three aunts with mops.~Mẹ điều quân tới: ba bà dì cầm cây lau nhà.
+E He joined the army and learned to iron.~Ảnh đi lính và học được cách ủi đồ.
+E She left the army to open a flower shop.~Cổ rời quân ngũ để mở tiệm hoa.
+E The government sent troops to help after the flood.~Chính phủ gửi quân đội tới giúp sau trận lũ.
+T Chính phủ đã gửi quân tới miền Bắc.~The government {sent|has sent} troops to the north
+T Ông tôi đi lính năm mười tám tuổi.~My {grandfather|grandpa} joined the army at {eighteen|the age of eighteen|18}~My {grandfather|grandpa} joined the army when he was eighteen
+G They {sent troops to} carry old people out of the water.~Họ gửi quân tới cõng người già ra khỏi vùng nước.
+C fierce fighting~ˌfɪrs ˈfaɪtɪŋ~giao tranh ác liệt~crossed swords~~fierce / heavy fighting; fight a battle~Fighting không đếm được. Trận đánh: a battle.~Win / lose a battle, win / lose a war.~strong fight~fierce fighting~“fierce” /fɪrs/.~((fierce|heavy) fighting|(fight|fought|fighting|win|won) (a|the|this) (\w+ )?battle)
+E There was fierce fighting over the window seat.~Có giao tranh ác liệt giành chỗ ngồi cạnh cửa sổ.
+E I’m fighting a battle with this jar, and I need backup!~Mình đang chiến đấu với cái hũ này, cần tiếp viện!
+E We won the battle of the pillows. Feathers everywhere!~Tụi mình thắng trận chiến gối ôm. Lông bay khắp nơi!
+E There has been heavy fighting near the border.~Đã có giao tranh dữ dội gần biên giới.
+T Có giao tranh ác liệt trong thành phố.~There {was|is|has been} {fierce|heavy} fighting in the city
+T Họ thắng trận đánh nhưng thua cuộc chiến.~They won the battle but lost the war
+G After {fierce fighting}, both kittens fell asleep.~Sau trận giao tranh ác liệt, hai con mèo con ngủ khò.
+C open fire~ˌoʊpən ˈfaɪər~nổ súng~water pistol~~open fire on sb; cease fire~Bắt đầu bắn. Không có a hay the.~Cháy thật thì dùng catch fire (Unit 36).~open the fire~open fire on~“fire” /ˈfaɪər/.~(open(s|ed|ing)? fire|ceasefires?|within (firing )?range)
+E The kids opened fire with water pistols. On the vicar!~Tụi nhỏ nổ súng nước. Trúng ông mục sư!
+E Hold still, or I’ll open fire with this hose.~Đứng yên, không là mình phun vòi nước đó.
+E He opened fire with snowballs and hit a policeman.~Ảnh ném bóng tuyết và trúng chú cảnh sát.
+E The soldiers opened fire on the enemy.~Những người lính nổ súng vào kẻ thù.
+T Những người lính đã nổ súng.~The soldiers opened fire
+T Cảnh sát không nổ súng.~The police {didn't|did not} open fire
+G Nobody {opened fire} that Christmas night.~Đêm Giáng sinh đó không ai nổ súng.
+C take sb prisoner~ˌteɪk ˈprɪznər~bắt làm tù binh~locked~~take sb prisoner; be taken prisoner / hostage~Hay ở bị động: He was taken prisoner. Hostage: con tin.~Không có a: taken prisoner.~take him a prisoner~take him prisoner~PRI-so-ner /ˈprɪznər/.~((take|takes|took|taken|taking) (\w+ )?(\w+ )?(prisoner|hostage|captive))
+E The cat took my slipper prisoner.~Con mèo bắt chiếc dép của mình làm tù binh.
+E I was taken prisoner by a two-year-old and her dolls.~Mình bị một bé hai tuổi và đám búp bê bắt làm tù binh.
+E My brother’s taken the remote hostage!~Anh mình bắt cái điều khiển làm con tin rồi!
+E His father was taken prisoner during the war.~Cha ông bị bắt làm tù binh trong chiến tranh.
+T Ông ấy bị bắt làm tù binh năm 1944.~He was taken prisoner in 1944
+T Họ bắt ba người làm con tin.~They took three people hostage
+G A kind farmer {was taken prisoner} for hiding a boy.~Một bác nông dân tốt bụng bị bắt vì giấu một cậu bé.
+C lose a battle~ˌluːz ə ˈbætl~thua trận~white flag~1~lose a battle / the war; fight a losing battle~A losing battle: việc biết chắc không thắng nổi.~Lose – lost – lost.~loose the battle~lose the battle~“lose” /luːz/, khác “loose” /luːs/.~((lose|loses|lost|losing) (\w+ )?(\w+ )?(battles?|war|fight)|losing battle)
+E I’m fighting a losing battle with my hair.~Mình đang đánh trận thua chắc với mái tóc.
+E Dad lost the battle and now we have a puppy.~Ba thua trận nên giờ nhà có chó con.
+E Diet versus cake: I lost the war in four minutes.~Ăn kiêng đấu với bánh kem: mình thua trong bốn phút.
+E They fought bravely but lost the battle.~Họ chiến đấu dũng cảm nhưng thua trận.
+T Đội quân đã thua trận.~The army lost the battle
+T Tôi đang đánh một trận thua chắc với đám cỏ dại.~{I'm|I am} fighting a losing battle with the weeds~{I'm|I am} fighting a losing battle against the weeds
+G You can {lose a battle} and still keep your friends.~Thua một trận vẫn giữ được bạn bè mà.
+C the horrors of war~ðə ˌhɔːrərz əv ˈwɔːr~nỗi kinh hoàng của chiến tranh~loudly crying face~~the horrors of war; war victims~Horrors số nhiều. Hay dùng khi tả phim, sách, ký ức.~Tính từ: horrible, horrific.~the horror wars~the horrors of war~HOR-rors.~horrors?
+E Grandpa never talks about the horrors of war.~Ông không bao giờ nhắc tới nỗi kinh hoàng của chiến tranh.
+E The film shows the horrors of war through a child’s eyes.~Bộ phim cho thấy nỗi kinh hoàng của chiến tranh qua mắt trẻ thơ.
+E She painted flowers to forget the horrors of war.~Bà vẽ hoa để quên đi nỗi kinh hoàng của chiến tranh.
+E Museums teach young people about the horrors of war.~Bảo tàng cho người trẻ biết về nỗi kinh hoàng của chiến tranh.
+T Cuốn sách kể về nỗi kinh hoàng của chiến tranh.~The book {is|tells us|talks} about the horrors of war~This book {is|tells us|talks} about the horrors of war
+T Họ sẽ không bao giờ quên nỗi kinh hoàng của chiến tranh.~They will never forget the horrors of war~They'll never forget the horrors of war
+G Her poems remember {the horrors of war}, and the bread.~Thơ bà nhớ về nỗi kinh hoàng của chiến tranh, và ổ bánh mì.
+C bring about peace~ˌbrɪŋ əˌbaʊt ˈpiːs~mang lại hoà bình~peace symbol~1~bring about peace / change; make peace with sb~Bring about: tạo ra. Bring about change dùng được mọi đề.~Peace (hoà bình) đọc giống piece (miếng).~bring peace about to~bring about peace~“peace” /piːs/.~((bring|brings|brought|bringing) about|(make|makes|made) peace)
+E I made peace with the goose. We share bread now.~Mình làm hoà với con ngỗng rồi. Giờ tụi mình chia bánh mì.
+E One pie brought about peace between the neighbours.~Một cái bánh nướng mang lại hoà bình cho hai nhà hàng xóm.
+E Can chocolate bring about world peace? Let’s try!~Sô-cô-la có mang lại hoà bình thế giới không? Thử đi!
+E Education can bring about real change.~Giáo dục có thể mang lại thay đổi thật sự.
+T Họ đang cố mang lại hoà bình cho khu vực.~{They're|They are} trying to bring about peace in the {area|region}
+T Hai chị em đã làm hoà với nhau.~The [two] sisters made peace [with each other]
+G A shared meal can {bring about peace}.~Một bữa ăn chung có thể mang lại hoà bình.
+C call a truce~ˌkɔːl ə ˈtruːs~đình chiến, tạm hoà~handshake~1~call a truce / ceasefire~Hay dùng vui khi cãi nhau: Truce? – Truce!~Ceasefire: ngừng bắn, trang trọng hơn.~make stop fighting~call a truce~“truce” /truːs/.~(truces?|ceasefires?)
+E Truce? You get the window, I get the snacks.~Hoà nha? Bạn ngồi cửa sổ, mình giữ đồ ăn vặt.
+E They called a truce because dinner was ready.~Tụi nó đình chiến vì cơm chín rồi.
+E Let’s call a truce. My arms are full of pillows.~Đình chiến đi. Tay mình đầy gối rồi.
+E Both sides agreed to call a truce.~Cả hai bên đồng ý đình chiến.
+T Hai bên đã đồng ý ngừng bắn.~{Both|The two} sides {agreed|have agreed} to call a {truce|ceasefire}
+T Chúng ta đình chiến nhé?~Shall we call a truce~Let's call a truce
+G On Sundays the twins {call a truce}.~Chủ nhật thì hai đứa sinh đôi đình chiến.
+C sign a treaty~ˌsaɪn ə ˈtriːti~ký hiệp ước~scroll~~sign a peace treaty; negotiate a peace agreement~Treaty: văn bản giữa các nước. Agreement: thoả thuận nói chung.~Danh từ của sign là signature (chữ ký).~make a sign treaty~sign a treaty~TREA-ty /ˈtriːti/.~(treat(y|ies)|(sign|signs|signed|signing|negotiate|negotiated|reach|reached) (a|an|the) (\w+ )?agreement)
+E My sister and I signed a treaty about the bathroom.~Chị em mình ký hiệp ước về phòng tắm.
+E They signed the agreement with a pink crayon.~Họ ký thoả thuận bằng bút sáp hồng.
+E The treaty says no singing before seven.~Hiệp ước ghi cấm hát trước bảy giờ.
+E The two countries signed a peace treaty in Paris.~Hai nước ký hiệp ước hoà bình ở Paris.
+T Hai nước đã ký một hiệp ước hoà bình.~The two countries {signed|have signed} a peace treaty
+T Họ mất nhiều năm để đạt được thoả thuận.~It took them {many years|years} to reach an agreement
+G They {signed a treaty} on the back of a menu.~Họ ký hiệp ước ngay sau tờ thực đơn.
+C lasting peace~ˌlæstɪŋ ˈpiːs~hoà bình lâu dài~dove~~a lasting peace; live in peace~Lasting: kéo dài. Cũng đi với lasting friendship, lasting impression.~Yên thân: Leave me in peace!~long peace~lasting peace~“lasting” /ˈlæstɪŋ/.~(lasting (\w+)|in peace)
+E Can’t I eat my noodles in peace?~Cho mình ăn mì yên thân được không?
+E A fair share of the blanket brings lasting peace.~Chia mền công bằng thì mới có hoà bình lâu dài.
+E They live in peace with eleven cats and one bird.~Họ sống yên bình với mười một con mèo và một con chim.
+E Everyone hopes for a lasting peace in the region.~Ai cũng mong một nền hoà bình lâu dài cho khu vực.
+T Mọi người đều mong một nền hoà bình lâu dài.~{Everyone|Everybody} {hopes for|wants} [a] lasting peace
+T Tôi chỉ muốn sống yên bình.~I just want to live in peace~I only want to live in peace
+G There’s {lasting peace} in our house: two televisions.~Nhà mình có hoà bình lâu dài: hai cái ti vi.
+C keep the peace~ˌkiːp ðə ˈpiːs~giữ hoà khí, giữ yên bình~person in lotus position~1~keep the peace; peacekeeping forces; a peace activist~Dùng cho cả quốc tế lẫn chuyện trong nhà.~Peacekeeping forces: lực lượng gìn giữ hoà bình.~hold the peace quiet~keep the peace~Kết /s/ ở “peace”.~(k(eep|eeps|ept|eeping) (the )?peace|peacekeep(ing|ers?)|peace activists?)
+E I said I liked both cakes, to keep the peace.~Mình nói cả hai cái bánh đều ngon, để giữ hoà khí.
+E Grandma keeps the peace with soup and one eyebrow.~Bà giữ hoà khí bằng nồi súp và một bên chân mày.
+E To keep the peace, we named the dog twice.~Để giữ hoà khí, tụi mình đặt cho con chó hai cái tên.
+E Soldiers were sent to help keep the peace.~Binh lính được gửi tới để giúp giữ gìn hoà bình.
+T Tôi im lặng để giữ hoà khí.~I {kept|stayed|was} quiet to keep the peace~I said nothing to keep the peace
+T Lực lượng gìn giữ hoà bình đã tới hôm qua.~{Peacekeeping forces|The peacekeeping forces|Peacekeepers} arrived yesterday
+G The middle child always {keeps the peace}.~Đứa con giữa lúc nào cũng là người giữ hoà khí.
+C offer resistance~ˌɔːfər rɪˈzɪstəns~chống cự~shield~~offer / put up resistance (to sb)~No resistance: không chống cự gì. Động từ: resist.~Resist cũng là cưỡng lại: I can’t resist cake.~make a resist~offer resistance~re-SIS-tance.~(resist(s|ed|ing|ance)?)
+E I offered no resistance. The kitten sat on my book.~Mình không chống cự. Con mèo con ngồi lên sách mình.
+E I can’t resist that smell! Is it cinnamon?~Mùi thơm quá mình cưỡng không nổi! Quế hả?
+E The baby put up resistance to the green spoon.~Em bé chống cự quyết liệt cái muỗng xanh.
+E The robbers offered no resistance to the police.~Bọn cướp không chống cự cảnh sát.
+T Tên trộm không chống cự.~The thief offered no resistance~The thief {didn't|did not} {offer|put up} any resistance~The thief {didn't|did not} resist
+T Tôi không thể cưỡng lại sô-cô-la.~I {can't|cannot} resist chocolate
+G The town {offered resistance} with pots and pans.~Thị trấn chống trả bằng nồi niêu xoong chảo.
+C a price war~ə ˈpraɪs wɔːr~cuộc chiến giá cả~money bag~~a price war; the war on drugs / poverty~War ON sth: chiến dịch chống lại điều gì.~Các tiệm đua nhau giảm giá là price war.~a war of prices~a price war~PRICE war, nhấn đầu.~(price wars?|(the|a) war (on|against))
+E There’s a price war on our street. Free coffee!~Đường mình có cuộc chiến giá cả. Cà phê miễn phí!
+E The bakers’ price war ended in tears and cheap buns.~Cuộc chiến giá của mấy tiệm bánh kết thúc bằng nước mắt và bánh rẻ.
+E Mum has started a war on plastic in our kitchen.~Mẹ mở cuộc chiến chống nhựa ngay trong bếp nhà mình.
+E The supermarkets are having a price war.~Các siêu thị đang có cuộc chiến giảm giá.
+T Hai siêu thị đang có một cuộc chiến giá cả.~The two supermarkets are {having|in} a price war
+T Cuộc chiến chống nghèo đói vẫn chưa kết thúc.~The war {on|against} poverty {is not over|isn't over|has not ended|hasn't ended} [yet]
+G {A price war} is great, unless you own the shop.~Cuộc chiến giá thì tuyệt, trừ khi bạn là chủ tiệm.
+C restore order~rɪˌstɔːr ˈɔːrdər~lập lại trật tự~broom~~restore order / peace; keep order~Order ở đây là trật tự, không phải món gọi.~Restore còn là phục chế: restore an old painting.~return order~restore order~re-STORE.~restor(e|es|ed|ing)
+E Grandma walked in and restored order with one cough.~Bà bước vô, ho một tiếng là trật tự lập lại.
+E Can anyone restore order in the biscuit queue?~Ai lập lại trật tự hàng chờ bánh quy giùm được không?
+E She restores old bikes and broken friendships.~Cổ phục chế xe đạp cũ và tình bạn đã vỡ.
+E Police were called in to restore order.~Cảnh sát được gọi tới để lập lại trật tự.
+T Cảnh sát đã lập lại trật tự sau trận đấu.~{The police|Police} restored order after the {match|game}
+T Giáo viên mất mười phút để lập lại trật tự.~It took the teacher {ten|10} minutes to restore order
+G The music teacher {restored order} with one drum.~Cô giáo nhạc lập lại trật tự bằng một tiếng trống.
+D home~Trận chiến gối ôm~Hana và Zoe tranh nhau cái mền.
+Z cheer~I {declare war on} your side of the sofa!~Mình tuyên chiến với nửa ghế sofa của bạn!
+H wow~Hey! My pillow! You’ve {taken it prisoner}!~Ê! Cái gối của mình! Bạn bắt nó làm tù binh!
+Z joy~And now I {open fire}!~Và giờ mình khai hoả!
+H joy cheer~{Fierce fighting} in the living room! Take that!~Giao tranh ác liệt trong phòng khách! Đỡ nè!
+Z worry~Wait. Is that your aunt’s vase?~Khoan. Đó là bình của dì bạn hả?
+H worry~Nobody move. {Truce}?~Không ai nhúc nhích. Đình chiến nha?
+Z calm~Truce. There are feathers in my tea.~Đình chiến. Trà mình đầy lông rồi.
+H tease~Let’s {restore order} before the cat wakes up.~Lập lại trật tự trước khi con mèo thức đi.
+D library~Lá thư của ông~Hana tìm thấy lá thư kẹp trong sách cũ.
+H calm~This letter’s from the year {war broke out}.~Lá thư này viết vào năm chiến tranh nổ ra.
+Z ask~Who wrote it?~Ai viết vậy?
+H sad~A soldier. He was nineteen. He misses his mother’s soup.~Một người lính. Mười chín tuổi. Anh nhớ món súp của mẹ.
+Z sad~Nineteen. They {sent troops} that young?~Mười chín. Họ gửi quân trẻ vậy sao?
+H calm~He doesn’t write about {the horrors of war}. Only the birds.~Anh không viết về nỗi kinh hoàng chiến tranh. Chỉ viết về chim.
+Z ask~Did he come home?~Anh có về nhà không?
+H warm~There’s a photo. Look. An old man with a big bowl.~Có tấm hình. Nhìn nè. Một ông cụ với cái tô to.
+Z warm~He got his soup.~Ông được ăn súp rồi.
+D street~Cuộc chiến giá cả~Hai tiệm bánh đối diện nhau thi giảm giá.
+Z joy~Two dollars! No, one dollar! It’s {a price war}!~Hai đô! Không, một đô! Cuộc chiến giá cả!
+H worry~Poor Mr Bun. He’s {losing the battle}.~Tội chú Bun. Chú đang thua trận.
+Z ask~Why do they hate each other?~Sao họ ghét nhau vậy?
+H calm~They were best friends. Then one copied a cake.~Hồi xưa là bạn thân. Rồi một người chép công thức bánh.
+Z sad~Over a cake? Someone should {bring about peace}.~Vì cái bánh hả? Ai đó phải giúp họ làm hoà.
+H cheer~Let’s invite them both for tea. They can’t {resist} your scones.~Mời cả hai uống trà đi. Bánh nướng của bạn thì họ cưỡng không nổi.
+Z worry~My scones are weapons, Hana.~Bánh của mình cứng như vũ khí đó Hana.
+H tease~Then they’ll have a common enemy.~Vậy họ sẽ có kẻ thù chung.
+D tea~Hiệp ước bánh nướng~Hai ông chủ tiệm ngồi hai đầu bàn, không nói gì.
+H calm~To {keep the peace}, everyone gets the same slice.~Để giữ hoà khí, ai cũng được miếng bằng nhau.
+Z worry~They’re not speaking. It’s so quiet.~Họ không nói chuyện. Im quá.
+H wow~Look! Mr Bun’s passing him the jam!~Nhìn kìa! Chú Bun đưa hũ mứt cho ổng!
+Z joy~He’s smiling! They’re both smiling at my terrible scone!~Ổng cười! Cả hai đang cười cái bánh dở tệ của mình!
+H cheer~Quick! Let’s {sign a treaty}! Who’s got a pen?~Nhanh! Ký hiệp ước đi! Ai có bút?
+Z tease~Rule one: nobody copies Zoe’s recipe.~Điều một: không ai được chép công thức của Zoe.
+H joy~Nobody ever will.~Không ai chép đâu.
+Z warm~To {a lasting peace}. And softer scones.~Vì hoà bình lâu dài. Và bánh mềm hơn.
+M War ___ out in the summer of 1914.~broke/came/went/ran~nổ (ra)/tới/đi/chạy~War breaks out.
+M They declared war ___ their neighbours.~on/to/with/for~với (declare war on)/tới/với (sai giới từ)/cho~Declare war on.
+M The soldiers ___ fire at dawn.~opened/started up/caught/lit~nổ (súng)/khởi động/bắt (lửa)/thắp~Open fire.
+M He was ___ prisoner in 1943.~taken/made up/put/held on~bị bắt (làm tù binh)/bịa ra/đặt/giữ máy~Be taken prisoner.
+M Both sides agreed to ___ a truce.~call/say/tell/shout~tuyên bố (đình chiến)/nói/kể/la~Call a truce.
+M The leaders ___ a peace treaty.~signed/wrote off/marked/drew~ký/xoá sổ/đánh dấu/vẽ~Sign a treaty.
+M I’m fighting a ___ battle with these ants.~losing/lost/loose/loss~thua chắc/đã mất/lỏng/sự mất mát~A losing battle.
+M Police were sent to ___ order.~restore/return/repair/revise~lập lại/trả lại/sửa chữa/ôn tập~Restore order.
+F War broke up when he was a boy.~up~out~War breaks out.
+F I’ve declared war with the mosquitoes.~with~on~Declare war on.
+F They loose every battle against us.~loose~lose~Lose /luːz/.
+F Her father was made prisoner in the war.~made~taken~Be taken prisoner.
+F We want a long peace in the region.~long~lasting~Lasting peace.
+F He stayed quiet to hold the peace.~hold~keep~Keep the peace.
+F The thief did no resistance.~did~offered~Offer resistance.
+F The army send troops to the south last year.~send~sent~Send – sent – sent.
+Y Hai đứa em cãi nhau mệt rồi, bạn nói:~Let’s call a truce. / Let’s call a true. / Let’s phone a truce. / Let’s stop a war out.~Đình chiến đi nha. / (true là đúng) / (nghĩa là gọi điện) / (sai cụm)~Call a truce.
+Y Kể năm chiến tranh bắt đầu:~The war broke out in 1939. / The war broke up in 1939. / The war was broken out in 1939. / The war opened out in 1939.~Chiến tranh nổ ra năm 1939. / (break up là chia tay) / (không dùng bị động) / (sai cụm)~War breaks out.
+Y Bạn không muốn cãi nhau trong bữa ăn:~I said nothing to keep the peace. / I said nothing to keep the piece. / I said nothing to do peaceful. / I said nothing for hold peace.~Mình im để giữ hoà khí. / (piece là miếng) / (sai cụm) / (sai cụm)~Keep the peace.
+Y Đang đọc sách mà em phá hoài:~Can’t I read in peace? / Can’t I read in piece? / Can’t I read at the peace? / Can’t I read peacefulness?~Cho mình đọc yên thân được không? / (sai chính tả) / (sai giới từ) / (sai từ loại)~In peace.
+Y Hai tiệm đua nhau giảm giá:~They’re having a price war. / They’re having a prize war. / They’re doing a war of cost. / They’re having war price.~Họ đang có cuộc chiến giá cả. / (prize là giải thưởng) / (sai cụm) / (sai trật tự)~A price war.
+Y Task 2: giáo dục tạo ra thay đổi:~Education can bring about change. / Education can bring up about change. / Education can bring change about of. / Education can carry about change.~Giáo dục có thể mang lại thay đổi. / (sai cụm) / (sai cấu trúc) / (sai động từ)~Bring about.
+V The football in the snow~Trái bóng trong tuyết~{War broke out} in the summer, and by winter nobody remembered why. Two lines of tired boys faced each other across a white field. They had {lost battles} and friends. On the longest night, someone began to sing. Nobody {opened fire}. A boy from the other side stood up with his hands empty. They {called a truce} with their eyes. They shared chocolate and photos of dogs. Then somebody threw a ball. For one hour there was {fierce fighting}, but only for the ball. No one {was taken prisoner}. In the morning the generals {restored order}. Years later, when the leaders {signed a treaty}, two old men met on that field. One had brought the ball. “Shall we {make peace}?” he asked. “We did,” said the other. “It was four goals to three.”~Chiến tranh nổ ra vào mùa hè, và tới mùa đông thì chẳng ai còn nhớ vì sao. Hai hàng lính trẻ mệt mỏi đối mặt nhau qua cánh đồng trắng. Họ đã mất nhiều trận đánh và nhiều người bạn. Vào đêm dài nhất năm, có ai đó cất tiếng hát. Không ai nổ súng. Một cậu lính bên kia đứng dậy, hai tay không. Họ đình chiến với nhau bằng ánh mắt. Họ chia nhau sô-cô-la và hình mấy con chó. Rồi có ai đó ném ra một trái bóng. Suốt một tiếng có tranh giành ác liệt, nhưng chỉ để giành bóng. Không ai bị bắt làm tù binh. Sáng ra, các vị tướng lập lại trật tự. Nhiều năm sau, khi các nhà lãnh đạo ký hiệp ước, hai ông già gặp nhau trên cánh đồng đó. Một ông mang theo trái bóng. “Mình làm hoà nha?” ông hỏi. “Hoà rồi mà,” ông kia nói. “Bốn ba.”

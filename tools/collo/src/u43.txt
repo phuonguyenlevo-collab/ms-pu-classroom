@@ -1,0 +1,198 @@
+U 43~Colour and light~Màu sáng, màu trầm, nến lung linh, trời tối đen như mực. Unit của người thích ngắm.
+S Màu sắc~Màu tươi, màu nhạt, hợp nhau, phai màu.
+S Ánh sáng rực~Tia nắng, chói mắt, luồng sáng, đèn sáng.
+S Ánh sáng nhỏ~Nến lung linh, sao lấp lánh, tối đen, ánh sáng le lói.
+S Nghĩa bóng~Vùng xám, làm sáng tỏ, phủ bóng, thêm màu sắc.
+K subdued colours~màu trầm
+K green issues~vấn đề môi trường
+K blacken sb’s name~bôi nhọ ai
+K a pinpoint of light~đốm sáng nhỏ xíu
+K tinged with gold~ánh lên sắc vàng
+K be in sb’s shadow~bị lu mờ bởi ai
+C bright colours~ˌbraɪt ˈkʌlərz~màu tươi sáng~rainbow~1~bright yellow / red; wear bright colours~Trái nghĩa: dull (xỉn), subdued (trầm).~Bright còn là sáng dạ: a bright child.~strong light colour~bright colours~“colour” /ˈkʌlər/.~((bright|brightest|brighter|dull|subdued) (colou?rs?|yellow|red|green|blue|orange|pink))
+E She wears bright colours so the fog can find her.~Cổ mặc màu tươi để sương mù còn tìm ra cổ.
+E Bright orange! Now nobody will lose the cat.~Cam rực! Giờ khỏi ai lạc mất con mèo.
+E His suit was dull grey, his socks bright pink.~Bộ vest màu xám xỉn, vớ thì hồng chói.
+E Children often prefer bright colours.~Trẻ con thường thích màu tươi sáng.
+T Cô ấy luôn mặc đồ màu tươi sáng.~She always wears bright colours~She always wears bright colors
+T Tôi mua một chiếc áo khoác màu vàng tươi.~I bought a bright yellow {jacket|coat}
+G They painted the hospital in {bright colours} at night.~Ban đêm họ sơn bệnh viện bằng màu tươi.
+C pale blue~ˌpeɪl ˈbluː~xanh nhạt~blue heart~~pale / light blue; dark green~Nhạt: pale, light. Đậm: dark.~Mặt tái cũng là pale: You look pale.~weak blue~pale blue~“pale” /peɪl/.~((pale|light|dark|deep) (blue|green|pink|yellow|red|grey|brown|purple)|(look|looks|looked|go|goes|went|turned) (\w+ )?pale)
+E Pale blue walls, dark blue teapot, one happy cook.~Tường xanh nhạt, ấm trà xanh đậm, một đầu bếp vui.
+E You look pale. Did you see the bill?~Mặt bạn tái mét. Mới thấy hoá đơn hả?
+E It’s not pink, it’s pale red with confidence.~Không phải hồng, là đỏ nhạt mà tự tin.
+E She was wearing a pale blue dress.~Cổ mặc chiếc đầm xanh nhạt.
+T Phòng ngủ của tôi màu xanh nhạt.~My bedroom is {pale|light} blue
+T Anh ấy mặc áo sơ mi xanh lá đậm.~He {is|was} wearing a dark green shirt~He wore a dark green shirt
+G The letter was {pale blue} and smelled of rain.~Lá thư màu xanh nhạt và có mùi mưa.
+C colours go together~ˌkʌlərz ɡoʊ təˈɡeðər~màu hợp nhau~artist palette~1~colours go together / go (well) with sth; colours clash~Clash: chọi nhau, nhìn chói.~Match: cùng màu, cùng bộ.~colours fit each other~the colours go together~“clash” /klæʃ/.~(go(es)? (\w+ )?(well )?(together|with)|clash(es|ed|ing)?|match(es|ed|ing)?)
+E Pink and orange go together like tea and gossip.~Hồng với cam hợp nhau như trà với chuyện phiếm.
+E My curtains clash with my husband. One must go.~Rèm cửa chọi màu với chồng mình. Phải bỏ một.
+E Do these socks match? They’ve never met before.~Đôi vớ này hợp không? Tụi nó chưa từng gặp nhau.
+E That scarf goes well with your blue coat.~Cái khăn đó hợp với áo khoác xanh của bạn.
+T Chiếc áo này hợp với quần của bạn.~This shirt goes [well] with your {trousers|pants}~This shirt matches your {trousers|pants}
+T Màu đỏ và hồng có chọi nhau không?~Do red and pink clash
+G In her garden, all {the colours go together}.~Trong vườn bà, màu nào cũng hợp nhau.
+C the colour fades~ðə ˌkʌlər ˈfeɪdz~phai màu~t-shirt~~the colour fades / runs~Fade: nhạt dần. Run: lem ra đồ khác khi giặt.~Fade dùng cho cả âm thanh, ký ức.~the colour goes lost~the colour faded~“fade” /feɪd/.~(fad(e|es|ed|ing)|(colou?rs?|dye|red) (\w+ )?(run|runs|ran|running))
+E The colour ran, and now all our socks are pink friends.~Màu lem, giờ vớ cả nhà thành bạn bè màu hồng.
+E His jeans have faded, but his jokes have not.~Quần jean ảnh phai màu, mà mấy câu giỡn thì không.
+E Old photos fade. Old songs don’t.~Ảnh cũ phai. Bài hát cũ thì không.
+E The colour fades if you wash it in hot water.~Giặt nước nóng thì bị phai màu.
+T Màu của chiếc áo này đã bị phai.~The colour of this shirt has faded~The colour of this shirt faded
+T Quần jean đen thường phai màu sau vài lần giặt.~Black jeans often fade after {a few|several} washes
+G {The colour faded} from the sign, but we all knew the name.~Màu trên bảng hiệu phai rồi, mà ai cũng thuộc tên tiệm.
+C a ray of sunlight~ə ˌreɪ əv ˈsʌnlaɪt~tia nắng~sun behind small cloud~1~a ray of sunlight / sunshine / hope~A ray of hope: tia hy vọng.~A ray of sunshine: người mang lại niềm vui.~a line of sun~a ray of sunlight~SUN-light.~(rays?|sunlight|sunshine)
+E One ray of sunlight, and three cats start a war.~Một tia nắng, ba con mèo khai chiến.
+E Here’s our little ray of sunshine! With jam on her nose!~Tia nắng nhỏ của nhà mình đây! Mũi dính mứt!
+E A ray of sunlight woke the baker at noon.~Một tia nắng đánh thức bác thợ bánh lúc giữa trưa.
+E There is still a ray of hope.~Vẫn còn một tia hy vọng.
+T Một tia nắng chiếu xuống mặt cô ấy.~A ray of sunlight fell on her face
+T Vẫn còn một tia hy vọng.~{There is|There's} still a ray of hope
+G {A ray of sunlight} found the lost button.~Một tia nắng tìm ra cái nút áo thất lạc.
+C the glare of the sun~ðə ˌɡler əv ðə ˈsʌn~nắng chói~sunglasses~1~the glare of the sun / headlights~Chói tới khó nhìn. Tính từ: dazzling, blinding.~Glare cũng là nhìn trừng trừng: glare at sb.~the sun is hurting light~the glare of the sun~“glare” /ɡler/.~(glar(e|es|ed|ing)|blinding|dazzling)
+E In the glare of the sun, he waved at a lamp post.~Nắng chói quá, ảnh vẫy tay chào cây cột đèn.
+E Grandma glared at the pigeon. It apologised.~Bà trừng mắt nhìn con bồ câu. Nó xin lỗi.
+E Her new teeth are dazzling. I need sunglasses.~Răng mới của cổ chói loá. Mình cần kính râm.
+E The glare of the sun made it hard to drive.~Nắng chói làm khó lái xe.
+T Nắng chói khiến tôi khó nhìn.~The glare of the sun made it {hard|difficult} [for me] to see
+T Cô ấy đeo kính râm vì nắng chói.~She {wore|was wearing|wears} sunglasses because of the glare of the sun
+G Under {the glare of the sun}, even the lizards had hats.~Dưới nắng chói, tới thằn lằn cũng đội nón.
+C a beam of light~ə ˌbiːm əv ˈlaɪt~luồng sáng, chùm sáng~flashlight~~a powerful beam of light; the beam of a torch~Beam: chùm thẳng, mạnh (đèn pin, hải đăng). Ray: tia mảnh.~Beam còn là cười rạng rỡ.~a pipe of light~a beam of light~“beam” /biːm/.~(beam(s|ed|ing)?)
+E A beam of light, a scream, and a midnight sandwich.~Một luồng sáng, một tiếng hét, và ổ bánh mì nửa đêm.
+E She beamed at me. I forgot my own name.~Cổ cười rạng rỡ với mình. Mình quên luôn tên mình.
+E The lighthouse beam says goodnight to every ship.~Luồng sáng hải đăng chúc từng con tàu ngủ ngon.
+E A powerful beam of light shone into the room.~Một luồng sáng mạnh rọi vào phòng.
+T Một luồng sáng mạnh chiếu vào phòng.~A {powerful|strong} beam of light shone into the room
+T Chúng tôi thấy một luồng sáng phía xa.~We {saw|could see} a beam of light in the distance
+G Follow {the beam of light}, and mind the puddles.~Đi theo luồng sáng nha, coi chừng vũng nước.
+C the light shines~ðə ˌlaɪt ˈʃaɪnz~đèn sáng, ánh sáng chiếu~light bulb~1~a light / the sun shines; shine a light on sth~Shine – shone – shone. Turn the light on / off.~Ánh sáng nói chung không đếm được.~the light is shone bright~the light shone~“shone” /ʃoʊn/.~(shin(e|es|ing|y)|shone|(turn|turned|switch|switched) (\w+ )?(\w+ )?lights?( on| off| out)?)
+E The fridge light shone on his guilty face.~Đèn tủ lạnh rọi vô gương mặt tội lỗi của ảnh.
+E Shine that light over here. I’ve lost my glasses in the dark.~Rọi đèn qua đây coi. Mình làm rớt kính trong tối.
+E The sun’s shining, so I’ve cancelled everything.~Nắng đẹp quá nên mình huỷ hết mọi việc.
+E A light was still shining in the kitchen window.~Vẫn còn ánh đèn sáng ở cửa sổ bếp.
+T Mặt trời đang toả nắng.~The sun is shining
+T Có một ngọn đèn sáng trong nhà bếp.~A light {was|is} shining in the kitchen~There {was|is} a light shining in the kitchen
+G Upstairs {the light shone} until the letter was finished.~Trên lầu đèn sáng tới khi viết xong lá thư.
+C a candle flickers~ə ˌkændl ˈflɪkərz~nến lung linh chập chờn~candle~1~a candle / flame / light flickers~Chập chờn, lúc sáng lúc mờ. Dùng cho cả bóng đèn sắp hư.~Candlelight: ánh nến. Dinner by candlelight.~the candle is blinking~the candle flickered~FLI-cker.~(flicker(s|ed|ing)?|candle ?light)
+E The candle flickered. “It’s only me,” said the draught.~Nến chập chờn. “Tôi đây mà,” cơn gió lùa nói.
+E Dinner by candlelight! We forgot to pay the electricity.~Ăn tối dưới ánh nến! Tụi mình quên đóng tiền điện.
+E My phone flickered twice and joined its ancestors.~Điện thoại mình chớp hai cái rồi về với ông bà.
+E The candles flickered in the wind.~Những ngọn nến chập chờn trong gió.
+T Ngọn nến chập chờn trong gió.~The candle flickered in the wind~The candle {is|was} flickering in the wind
+T Chúng tôi ăn tối dưới ánh nến.~We had dinner by candlelight~We had a candlelight dinner
+G {A candle flickers} wherever someone remembers.~Nơi nào có người nhớ, nơi đó có ngọn nến lung linh.
+C stars twinkle~ˌstɑːrz ˈtwɪŋkl~sao lấp lánh~glowing star~~stars twinkle in the night sky~Sao và mắt thì twinkle. Kim cương thì sparkle.~A twinkle in his eye: ánh mắt tinh nghịch.~stars are flashing~stars twinkle~TWIN-kle /ˈtwɪŋkl/.~(twinkl(e|es|ed|ing)|sparkl(e|es|ed|ing)|starry)
+E Stars twinkled, frogs sang, and nobody checked a phone.~Sao lấp lánh, ếch hát, không ai coi điện thoại.
+E There’s a twinkle in his eye. Hide the cake.~Mắt ông lấp lánh tinh nghịch kìa. Giấu bánh đi.
+E The bath sparkled. Mum almost cried!~Bồn tắm sáng bóng. Mẹ suýt khóc!
+E We lay on the grass and watched the stars twinkling.~Tụi mình nằm trên cỏ ngắm sao lấp lánh.
+T Những vì sao lấp lánh trên bầu trời đêm.~The stars {twinkled|are twinkling|were twinkling|twinkle} in the night sky~Stars {twinkled|twinkle} in the night sky
+T Mắt cô ấy lấp lánh niềm vui.~Her eyes {sparkled|twinkled} with joy
+G {Stars twinkle} above the bus stop, free of charge.~Sao lấp lánh trên trạm xe buýt, miễn phí.
+C pitch dark~ˌpɪtʃ ˈdɑːrk~tối đen như mực~new moon~1~it’s pitch dark / pitch black; get / grow dark~Pitch là nhựa đường. Không nói very pitch dark.~Trời tối dần: It’s getting dark.~full dark~pitch dark~“pitch” /pɪtʃ/.~(pitch[ -]?(dark|black)|((get|gets|getting|got|grow|grew|grown|growing) (\w+ )?dark))
+E It was pitch dark, and something was eating my crisps.~Tối đen như mực, mà có cái gì đang ăn bim bim của mình.
+E It’s getting dark. Hold my sleeve, I’m scared too.~Trời tối rồi. Nắm tay áo mình đi, mình cũng sợ.
+E Pitch black outside, and Grandpa’s gone to water the roses.~Ngoài trời đen thui mà ông ra tưới hoa hồng.
+E It was pitch dark when we left the house.~Lúc tụi mình rời nhà trời tối đen như mực.
+T Bên ngoài trời tối đen như mực.~{It's|It is|It was} pitch {dark|black} outside
+T Trời đang tối dần. Về nhà thôi.~{It's|It is} getting dark Let's go home
+G In the {pitch dark}, she knew him by his cough.~Trong bóng tối đen, cổ nhận ra ảnh nhờ tiếng ho.
+C a faint glow~ə ˌfeɪnt ˈɡloʊ~ánh sáng le lói~sunrise~~the faint glow of dawn / a lamp / the fire~Glow: ánh sáng dịu, ấm. Faint: yếu.~Động từ: Her face glowed.~a thin light shine~a faint glow~“glow” /ɡloʊ/.~(glow(s|ed|ing)?|pinpoint of light)
+E The faint glow of the oven means love is on its way.~Ánh sáng le lói từ lò nướng nghĩa là tình yêu đang tới.
+E His face glowed. It was either joy or chilli.~Mặt ảnh sáng rỡ. Hoặc là vui, hoặc là ớt.
+E In the warm glow of the lamp, even the bills looked kind.~Trong ánh đèn ấm, tới hoá đơn nhìn cũng hiền.
+E We could see the faint glow of dawn.~Tụi mình thấy ánh bình minh le lói.
+T Chúng tôi thấy ánh sáng le lói của một ngôi làng.~We {saw|could see} the faint glow of a village
+T Tôi thích ánh sáng ấm áp của ngọn lửa.~I {like|love} the warm glow of the fire
+G {A faint glow} under the door meant he was still writing.~Ánh sáng le lói dưới khe cửa nghĩa là ông còn đang viết.
+C a grey area~ə ˌɡreɪ ˈeriə~vùng xám, chuyện chưa rõ đúng sai~cloud~~a grey area (in the law)~Không trắng không đen: luật lệ chưa rõ.~Green issues: chuyện môi trường.~a not clear zone~a grey area~“area” /ˈeriə/.~(gr[ea]y area|green issues)
+E Eating the last biscuit without asking is a grey area.~Ăn cái bánh quy cuối mà không hỏi là vùng xám.
+E Is soup a drink? It’s a grey area.~Súp có phải đồ uống không? Chuyện này khó nói.
+E Dogs on the sofa? Not a grey area. Grey hairs, though!~Chó lên sofa hả? Không có vùng xám gì hết. Lông xám thì có!
+E Using pictures from the internet is a legal grey area.~Dùng ảnh trên mạng là vùng xám về luật.
+T Đây là một vùng xám trong luật pháp.~This is a grey area in the law~{It's|It is} a grey area in the law
+T Giới trẻ quan tâm tới các vấn đề môi trường.~Young people care about green issues~Young people are interested in green issues
+G Between friend and family there is {a grey area}: neighbours.~Giữa bạn bè và gia đình có vùng xám: hàng xóm.
+C shed light on~ˌʃed ˈlaɪt ɑːn~làm sáng tỏ~flashlight~1~shed / throw / cast light on sth~Giúp hiểu rõ hơn. Shed giữ nguyên quá khứ: shed.~Chủ ngữ hay là: study, research, letter.~make light for~shed light on~“shed” /ʃed/.~((shed|sheds|shedding|throw|threw|throws|cast) (\w+ )?light on)
+E Can anyone shed light on this sandwich in my shoe?~Ai làm sáng tỏ giùm vụ ổ bánh mì trong giày mình không?
+E The crumbs shed some light on the mystery.~Mấy vụn bánh làm sáng tỏ phần nào bí ẩn.
+E Grandma’s diary sheds light on the missing goat.~Nhật ký của bà hé lộ vụ con dê mất tích.
+E This study sheds light on how children learn.~Nghiên cứu này làm sáng tỏ cách trẻ con học.
+T Nghiên cứu mới làm sáng tỏ vấn đề này.~{The|A} new study {sheds|shed} [new|some] light on this {problem|issue}~New research {sheds|shed} [new|some] light on this {problem|issue}
+T Bạn có thể làm rõ chuyện gì đã xảy ra không?~{Can|Could} you shed [some|any] light on what happened
+G One old key {shed light on} forty silent years.~Một chiếc chìa khoá cũ làm sáng tỏ bốn mươi năm im lặng.
+C cast a shadow over~ˌkæst ə ˈʃædoʊ oʊvər~phủ bóng buồn lên~bust in silhouette~~cast a shadow over sth; be in sb’s shadow~Chuyện buồn làm dịp vui kém vui.~In his shadow: bị lu mờ bởi anh ấy.~put dark on the party~cast a shadow over the party~“shadow” /ˈʃædoʊ/.~(shadows?)
+E The empty chair cast a shadow over dinner.~Chiếc ghế trống phủ bóng buồn lên bữa tối.
+E She’s always been in her sister’s shadow. Not today!~Cổ luôn bị lu mờ bởi chị mình. Hôm nay thì không!
+E My cat is afraid of her own shadow and also lettuce.~Con mèo mình sợ cái bóng của nó và sợ cả xà lách.
+E Her illness cast a shadow over the wedding.~Bệnh của bà phủ bóng buồn lên đám cưới.
+T Tin xấu phủ bóng buồn lên bữa tiệc.~The bad news cast a shadow over the party
+T Anh ấy luôn sống dưới cái bóng của anh trai.~He {has always lived|has always been|always lived} in his brother's shadow
+G Nothing could {cast a shadow over} that yellow kitchen.~Không gì phủ bóng được lên căn bếp vàng đó.
+C add colour to~ˌæd ˈkʌlər tu~thêm màu sắc cho~bouquet~~add (a touch of) colour to sth~Nghĩa đen lẫn nghĩa bóng: làm cuộc sống thú vị hơn.~A touch of colour: một chút màu.~give colours for~add colour to~Nối “add a” /ˈædə/.~((add|adds|added|adding) (\w+ ){0,3}colou?r|touch of colou?r)
+E One red teapot added colour to the whole winter.~Một cái ấm trà đỏ thêm màu cho cả mùa đông.
+E Uncle Ben adds colour to every funeral. Sadly.~Chú Ben làm đám tang nào cũng thêm phần sắc màu. Buồn thay.
+E Add a touch of colour! No, that’s a whole parrot!~Thêm chút màu đi! Không, đó là nguyên con vẹt!
+E Street markets add colour to the city.~Chợ đường phố thêm màu sắc cho thành phố.
+T Hoa thêm màu sắc cho căn phòng.~Flowers add colour to the room~The flowers add [a touch of] colour to the room
+T Chuyến đi đã thêm màu sắc cho cuộc sống của chúng tôi.~The trip added colour to our lives
+G His terrible singing {added colour to} our mornings.~Giọng hát dở tệ của ổng thêm màu sắc cho buổi sáng tụi mình.
+D home~Sơn lại căn phòng~Zoe cầm cọ, sơn dính đầy mũi.
+Z cheer~No more grey! Let’s {add some colour to} this wall!~Dẹp màu xám! Thêm màu cho bức tường này đi!
+H ask~{Pale blue}? It’s calm.~Xanh nhạt nha? Nhìn êm.
+Z joy~{Bright orange}! It’s awake!~Cam rực! Nhìn tỉnh!
+H worry~Orange and my purple sofa? They {clash}!~Cam với sofa tím của mình? Chọi nhau chết!
+Z tease~The sofa and I clash too. We manage.~Mình với cái sofa cũng chọi nhau. Vẫn sống được.
+H calm~One wall blue, one wall orange.~Một vách xanh, một vách cam.
+Z ask~And where they meet?~Còn chỗ hai màu gặp nhau?
+H warm~That’s where we hang our photo.~Chỗ đó treo hình tụi mình.
+D road~Cúp điện~Đường đèo, xe hết pin, không một ngọn đèn.
+Z worry~It’s {pitch dark}. I can’t see my own nose.~Tối đen như mực. Mình không thấy nổi cái mũi mình.
+H wow~Zoe, look up. {The stars are twinkling}!~Zoe, nhìn lên đi. Sao lấp lánh kìa!
+Z wow~Oh! I forgot there were so many!~Ồ! Mình quên là nhiều tới vậy!
+H calm~The city lights hide them.~Đèn thành phố che mất đó.
+Z ask~What’s that? {A faint glow}, over there.~Cái gì vậy? Ánh sáng le lói, đằng kia.
+H joy~{A light’s shining} in a farmhouse!~Có đèn sáng trong nông trại!
+Z cheer~Saved! Do you think they have soup?~Được cứu rồi! Họ có súp không ta?
+H tease~Five more minutes. I’m counting stars.~Năm phút nữa thôi. Mình đang đếm sao.
+D library~Bức tranh của bà~Hai bạn mở thùng tranh cũ trong kho.
+H calm~Look, {the colours have faded}.~Nhìn nè, màu phai hết rồi.
+Z ask~Who’s the girl by the window? In {the ray of sunlight}?~Cô bé bên cửa sổ là ai? Trong tia nắng đó?
+H sad~My gran. She lived {in her brother’s shadow}. He was famous.~Bà mình. Bà sống dưới cái bóng của ông anh. Ông nổi tiếng.
+Z wow~But her painting’s better than his!~Mà tranh bà đẹp hơn tranh ông!
+H warm~I found a letter. It {sheds light on} everything.~Mình tìm được lá thư. Nó làm sáng tỏ hết.
+Z ask~What does it say?~Thư nói gì?
+H wow~He writes: “They praised my sun today. It was yours.”~Ông viết: “Hôm nay họ khen mặt trời của anh. Đó là của em.”
+Z cheer~Then her name goes on the wall. Tonight!~Vậy thì tên bà phải lên tường. Ngay tối nay!
+D tea~Bữa tối dưới ánh nến~Zoe chuẩn bị bữa tối bất ngờ.
+H wow~{The candles are flickering}! It’s beautiful!~Nến lung linh! Đẹp quá!
+Z tease~Romantic, or the power bill. It’s {a grey area}.~Lãng mạn, hoặc tiền điện. Khó nói lắm.
+H tease~Zoe, did you forget to pay?~Zoe, bạn quên đóng tiền hả?
+Z calm~Look into {this beam of light} and ask me again.~Nhìn vô luồng đèn pin này rồi hỏi lại đi.
+H joy~Ha! Turn it off, {the glare}’s terrible!~Ha! Tắt đi, chói quá!
+Z ask~Can you eat noodles in the dark?~Bạn ăn mì trong tối được không?
+H warm~With you? I’ve had worse dinners.~Ăn với bạn hả? Mình từng ăn mấy bữa tệ hơn nhiều.
+Z warm~That’s the nicest thing I’ve heard all week.~Câu dễ thương nhất mình nghe tuần này đó.
+M These two colours ___. Please change one.~clash/crash/clap/class~chọi nhau/đâm nhau/vỗ tay/xếp loại~Colours clash.
+M The stars were ___ in the night sky.~twinkling/tickling/ticking/twisting~lấp lánh/chọc lét/kêu tích tắc/xoắn~Stars twinkle.
+M It was ___ dark in the cave.~pitch/patch/peach/pinch~tối đen (pitch dark)/miếng vá/trái đào/véo~Pitch dark.
+M The study ___ light on the problem.~sheds/shuts/shades/shelves~làm (sáng tỏ)/đóng/che bóng/kệ~Shed light on.
+M A ___ of sunlight came through the curtains.~ray/row/road/rope~tia/hàng/con đường/dây~A ray of sunlight.
+M My jeans ___ after a few washes.~faded/failed/fainted/folded~phai màu/thất bại/ngất/gấp~The colour fades.
+M The law on this is a grey ___.~area/colour/place/zone line~vùng (xám)/màu/nơi/(sai cụm)~A grey area.
+M She loves wearing ___ colours like red and yellow.~bright/brave/broad/heavy~tươi sáng/dũng cảm/rộng/nặng~Bright colours.
+F The red socks and the pink shirt don’t go each.~each~together~Colours go together.
+F The candle was flicking in the wind.~flicking~flickering~A candle flickers.
+F Her illness made a shadow over the party.~made~cast~Cast a shadow over.
+F Can you shed light of this mystery?~of~on~Shed light on.
+F She has a weak blue car.~weak~pale,light~Pale blue.
+F The sun shined in my eyes all morning.~shined~shone~Shine – shone.
+F The glory of the sun hurt my eyes.~glory~glare~The glare of the sun.
+F Flowers give colour to a dark room.~give~add~Add colour to.
+Y Khen cái khăn hợp với áo:~It goes well with your coat! / It fits together your coat! / It goes good on your coat! / It is match your coat!~Hợp với áo khoác của bạn ghê! / (sai cụm) / (sai cấu trúc) / (sai ngữ pháp)~Go with.
+Y Cúp điện, bạn không thấy gì hết:~It’s pitch dark in here! / It’s peach dark in here! / It’s full dark in here! / It’s dark pitch in here!~Trong này tối đen như mực! / (peach là trái đào) / (sai cụm) / (sai trật tự)~Pitch dark.
+Y Task 2: nghiên cứu giúp hiểu vấn đề.~Research sheds light on the problem. / Research shines the problem light. / Research gives lights in the problem. / Research sheds lightly the problem.~Nghiên cứu làm sáng tỏ vấn đề. / (sai trật tự) / (sai cụm) / (sai nghĩa)~Shed light on.
+Y Bữa tối lãng mạn:~We had dinner by candlelight. / We had dinner by candy light. / We had dinner under candling. / We had dinner on the candle.~Tụi mình ăn tối dưới ánh nến. / (candy là kẹo) / (sai từ) / (sai giới từ)~Candlelight.
+Y Giặt đồ xong áo trắng thành hồng:~The colour ran! / The colour walked! / The colour went run! / The colour is running away!~Màu lem rồi! / (sai động từ) / (sai ngữ pháp) / (nghĩa là chạy trốn)~The colour runs.
+Y Hỏi luật chưa rõ ràng:~It’s a grey area. / It’s a grey zoo. / It’s an area grey. / It’s a foggy grey.~Chuyện này chưa rõ. / (sai từ) / (sai trật tự) / (sai cụm)~A grey area.
+V The lamplighter’s street~Con đường của người thắp đèn~It was {pitch dark}, and the last gas lamp in the city {flickered}. Old Emil lit it every evening for a street that had electricity. “Why?” people asked. He {glared} at them kindly. Years ago, a fever had {cast a shadow over} that street. Doors stayed shut. Each night Emil had left {a faint glow} by every door, so nobody would feel forgotten. A child’s drawing {sheds light on} the rest. In it, the sky is black, the houses are {pale blue}, and one man wears {bright yellow}. Under him she wrote: “The sun works nights here.” That child is the mayor now. The lamp stays.~Trời tối đen như mực, và ngọn đèn khí cuối cùng của thành phố chập chờn. Tối nào cụ Emil cũng thắp nó cho một con đường đã có điện. “Chi vậy cụ?” người ta hỏi. Cụ trừng mắt nhìn họ, một cách hiền từ. Nhiều năm trước, một trận sốt phủ bóng buồn lên con đường đó. Cửa nhà ai cũng đóng. Mỗi đêm Emil để lại một chút ánh sáng le lói bên từng cánh cửa, để không ai thấy mình bị bỏ quên. Bức vẽ của một đứa trẻ làm sáng tỏ phần còn lại. Trong tranh, trời đen, nhà màu xanh nhạt, và một người đàn ông mặc áo vàng tươi. Dưới chân ông, em viết: “Ở đây mặt trời làm ca đêm.” Đứa trẻ đó giờ là thị trưởng. Ngọn đèn vẫn ở đó.

@@ -1,0 +1,198 @@
+U 40~Time~Giết thời gian, tranh thủ, đúng giờ boong. Unit này ghép time với đủ thứ động từ, học xong là hết nói “pass time” sai chỗ.
+S Dùng thời gian~Dành, phí, tiết kiệm, giết thời gian.
+S Có hay hết giờ~Có thời gian, sắp xếp, hết giờ, thong thả.
+S Giờ giấc~Xem giờ, đúng giờ, rảnh rỗi, tận khuya.
+S Tương lai và kỷ niệm~Thời gian trôi, vui hết cỡ, tương lai, đáng công.
+K from dawn till dusk~từ sáng sớm tới tối mịt
+K last-minute things~việc phút chót
+K the recent past~quá khứ gần đây
+K prehistoric times~thời tiền sử
+K ungodly hours~giờ giấc oái oăm
+K the past few weeks~mấy tuần vừa qua
+C spend time~ˌspend ˈtaɪm~dành thời gian~hourglass done~1~spend time doing sth; spend time with sb / on sth~Spend + thời gian + V-ing, không có to.~Vui thì nói have a good time, không nói spend a good time.~pass time with my family~spend time with my family~Spend – spent – spent.~((spend|spends|spent|spending) ((\w+ ){1,4})?(time|hours?|days?|weeks?|months?|afternoon|morning|evening|weekend|summer))
+E I spent an hour looking for the glasses on my head.~Mình mất một tiếng tìm cặp kính đang ở trên đầu.
+E Grandpa spends time with his bees. They discuss politics.~Ông dành thời gian với đàn ong. Bàn chuyện thời sự.
+E We spent the afternoon doing nothing, beautifully.~Tụi mình dành cả buổi chiều không làm gì hết, rất đẹp.
+E I like spending time with my family at weekends.~Mình thích dành thời gian với gia đình vào cuối tuần.
+T Tôi thích dành thời gian với gia đình.~I {like|love|enjoy} spending time with my family~I {like|love} to spend time with my family
+T Cô ấy dành hai tiếng để học tiếng Anh mỗi ngày.~She spends two hours {learning|studying} English every day
+G They {spent the summer} painting one long fence.~Họ dành cả mùa hè sơn một cái hàng rào dài.
+C waste time~ˌweɪst ˈtaɪm~phí thời gian~wastebasket~1~waste time doing sth / on sth; a waste of time~Danh từ: It’s a waste of time.~Waste time ON sth, hoặc + V-ing.~waste time to do~waste time doing~“waste” đọc giống “waist”.~(wast(e|es|ed|ing) (\w+ )?(\w+ )?(\w+ )?(time|hours?|day|morning|afternoon)|waste of time)
+E Don’t waste time ironing socks. Nobody looks!~Đừng phí thời gian ủi vớ. Có ai nhìn đâu!
+E Naps are never a waste of time.~Ngủ trưa không bao giờ là phí thời gian.
+E I wasted the whole morning arguing with a printer.~Mình phí cả buổi sáng cãi nhau với cái máy in.
+E Many teenagers waste time on social media.~Nhiều bạn tuổi teen phí thời gian vào mạng xã hội.
+T Đừng phí thời gian vào điện thoại.~Don't waste time on your phone~Don't waste [your] time on {your|the} phone
+T Cuộc họp đó thật phí thời gian.~That meeting was a waste of time~The meeting was a waste of time
+G He {wasted time} choosing the perfect pen.~Ảnh phí thời gian chọn cây bút hoàn hảo.
+C save time~ˌseɪv ˈtaɪm~tiết kiệm thời gian~stopwatch~1~save time; save sb time / an hour~Time và money dùng chung spend, waste, save.~Save me time: tiết kiệm thời gian cho mình.~economise time~save time~Kết /v/ ở “save”.~(sav(e|es|ed|ing) (\w+ ){0,4}(time|hours?|minutes?))
+E To save time, I brush my teeth and hum the news.~Để tiết kiệm thời gian, mình vừa đánh răng vừa ngân nga tin tức.
+E This shortcut saves ten minutes and passes a bakery!~Đường tắt này tiết kiệm mười phút mà còn ngang tiệm bánh!
+E She sleeps in her uniform to save time.~Nó mặc đồng phục đi ngủ để tiết kiệm thời gian.
+E Shopping online can save you a lot of time.~Mua hàng trên mạng có thể tiết kiệm nhiều thời gian cho bạn.
+T Chúng ta sẽ tiết kiệm thời gian nếu đi tàu.~{We'll|We will} save time if we {take the train|go by train}
+T Công nghệ giúp chúng ta tiết kiệm thời gian.~Technology helps us [to] save time~Technology saves us time
+G The new bridge {saved time}, but we miss the ferry.~Cây cầu mới tiết kiệm thời gian, mà tụi mình nhớ phà.
+C kill time~ˌkɪl ˈtaɪm~giết thời gian~game die~1~kill time / an hour (while waiting)~Làm gì đó cho đỡ chán trong lúc chờ.~Tiếng Việt cũng nói y vậy: giết thời gian.~dead the time~kill time~Âm /l/ ở “kill”.~(kill(s|ed|ing)? (\w+ )?(\w+ )?(\w+ )?(time|hours?|minutes)|(time|hours?|minutes) to kill)
+E We killed time at the airport trying on silly hats.~Tụi mình giết thời gian ở sân bay bằng cách đội thử nón kỳ cục.
+E I’ve got two hours to kill. Teach me to juggle!~Mình có hai tiếng cần giết. Dạy mình tung hứng đi!
+E He killed time by naming the pigeons.~Ảnh giết thời gian bằng cách đặt tên cho bồ câu.
+E They read magazines to kill time before the flight.~Họ đọc tạp chí để giết thời gian trước chuyến bay.
+T Chúng tôi chơi bài để giết thời gian.~We played cards to kill time~We play cards to kill time
+T Tôi đọc sách để giết thời gian ở sân bay.~I read [a book|books] to kill time at the airport
+G To {kill time}, two strangers wrote a song.~Để giết thời gian, hai người lạ viết một bài hát.
+C have time to~ˌhæv ˈtaɪm tu~có thời gian để~calendar~1~have time to do sth; have time for sth / sb~+ TO do, hoặc FOR + danh từ.~I don’t have time for liars: không rảnh mà chơi với người nói dối.~have time for do~have time to do~“have time” /hæv taɪm/.~((have|has|had|having|got|find|no) (\w+ )?(\w+ )?time (to|for))
+E I don’t have time for a cold. Tell my nose!~Mình không có thời gian để cảm đâu. Nói cái mũi giùm!
+E Do you have time for a very long story about a duck?~Bạn có thời gian nghe câu chuyện rất dài về con vịt không?
+E She never has time to sit, but she has time to sing.~Bà không bao giờ có thời gian ngồi, mà có thời gian hát.
+E I’m sorry, I didn’t have time to finish my homework.~Xin lỗi, em không có thời gian làm xong bài tập.
+T Tôi không có thời gian để ăn sáng.~I {don't|didn't} have time to {have|eat} breakfast~I {don't|didn't} have time for breakfast
+T Bạn có thời gian uống cà phê không?~Do you have time for [a] coffee~Have you got time for [a] coffee
+G He always {had time for} children and their questions.~Ông luôn có thời gian cho con nít và những câu hỏi của tụi nó.
+C make time for~ˌmeɪk ˈtaɪm fɔːr~sắp xếp thời gian cho~red heart~~make time for sb / sth~Bận mà vẫn cố thu xếp. Người thương thì dùng câu này.~Đừng nhầm với have time (có sẵn giờ).~create time to you~make time for you~“make time” nối nhẹ.~((make|makes|made|making) (\w+ )?time)
+E Busy or not, he makes time for his plants.~Bận hay không, ảnh vẫn dành giờ cho mấy chậu cây.
+E Make time for breakfast. Make time for jam!~Sắp xếp giờ ăn sáng đi. Sắp xếp giờ ăn mứt nữa!
+E She made time for one last dance with her dad.~Cổ dành thời gian nhảy điệu cuối với ba.
+E The doctor will try to make time for you today.~Bác sĩ sẽ cố thu xếp thời gian cho bạn hôm nay.
+T Bạn nên dành thời gian để tập thể dục.~You should make time for exercise~You should make time to exercise
+T Cô ấy luôn thu xếp thời gian cho bạn bè.~She always makes time for her friends
+G Good neighbours {make time for} each other.~Hàng xóm tốt luôn dành thời gian cho nhau.
+C run out of time~ˌrʌn aʊt əv ˈtaɪm~hết giờ~alarm clock~1~run out of time / money / milk~Dùng được với mọi thứ xài hết: tiền, sữa, xăng.~Đang cạn dần: We’re running out of time!~run off time~run out of time~Nối “run out of” thành /rʌˈnaʊtəv/.~((run|runs|ran|running) out)
+E We ran out of time, so the cake has no middle.~Hết giờ nên cái bánh không có ruột giữa.
+E I’ve run out of clean spoons and excuses.~Mình hết muỗng sạch và hết cả lý do.
+E Hurry! We’re running out of time and daylight!~Nhanh lên! Sắp hết giờ và hết nắng rồi!
+E She ran out of time and could not finish the exam.~Cổ hết giờ nên không làm xong bài thi.
+T Tôi hết giờ và không thể làm xong bài kiểm tra.~I ran out of time and {couldn't|could not} finish the {test|exam}
+T Chúng ta sắp hết thời gian.~{We're|We are} running out of time
+G The painter {ran out of time}, so the sky is yellow.~Hoạ sĩ hết giờ nên bầu trời màu vàng.
+C take your time~ˌteɪk jɔːr ˈtaɪm~cứ từ từ, thong thả~turtle~1~take your time (doing sth)~Câu lịch sự khi ai đó đang vội vì mình.~Khác take time: tốn thời gian. It takes time.~slow your time~take your time~Nhấn TIME.~((take|takes|took|taking) (your|my|his|her|our|their|its) time)
+E Take your time. The soup and I aren’t going anywhere.~Cứ từ từ. Súp với mình có đi đâu đâu.
+E The snail took its time and won the photo prize.~Con ốc sên cứ thong thả mà đoạt giải ảnh.
+E He took his time choosing one perfect peach.~Ảnh thong thả lựa một trái đào hoàn hảo.
+E Take your time and read the question carefully.~Cứ từ từ và đọc kỹ câu hỏi.
+T Cứ từ từ. Chúng ta không vội.~Take your time {We're|We are} not in a hurry~Take your time There's no hurry
+T Anh ấy thong thả trả lời câu hỏi.~He took his time answering the question~He took his time to answer the question
+G Grandma {takes her time} with every goodbye.~Bà tạm biệt ai cũng thong thả hết.
+C tell the time~ˌtel ðə ˈtaɪm~xem giờ, nói giờ~mantelpiece clock~~tell the time; Can you tell me the time?~Trẻ con biết xem giờ là can tell the time.~Hỏi giờ: What time is it?~tell the hour~tell the time~“tell the” đọc liền.~((tell|tells|told|telling) (\w+ )?the time|what time is it)
+E My daughter can tell the time now. She’s a tiny boss.~Con gái mình biết xem giờ rồi. Thành sếp nhí luôn.
+E The rooster can’t tell the time. He just guesses.~Con gà trống đâu biết xem giờ. Nó đoán đại thôi.
+E Excuse me, can you tell me the time? My watch drowned.~Xin lỗi, cho hỏi mấy giờ rồi ạ? Đồng hồ mình chết đuối rồi.
+E Children usually learn to tell the time at six.~Trẻ con thường học xem giờ lúc sáu tuổi.
+T Bạn cho tôi biết mấy giờ rồi được không?~{Can|Could} you tell me the time [please]
+T Con trai tôi đang học xem giờ.~My son is learning to tell the time
+G Sailors could {tell the time} by the sun.~Thuỷ thủ biết xem giờ nhờ mặt trời.
+C dead on time~ˌded ɑːn ˈtaɪm~đúng giờ boong~bullseye~~right / dead / bang on time~On time: đúng giờ. In time: kịp giờ.~Dead, bang là kiểu nói thân mật.~at the right time boong~dead on time~“dead on” nối /ˈdedɑːn/.~((right|dead|bang|always|be|is|was|were|exactly|arrive|arrived|left|leave) on time|on time)
+E The bus came dead on time. We all took photos.~Xe buýt tới đúng giờ boong. Ai cũng chụp hình lại.
+E My cat’s breakfast alarm is always on time.~Báo thức bữa sáng của con mèo lúc nào cũng đúng giờ.
+E Bang on time! Your cake, madam, and one candle.~Đúng giờ boong! Bánh của bà đây, kèm một cây nến.
+E The train left right on time.~Tàu rời ga rất đúng giờ.
+T Tàu đến đúng giờ.~The train {arrived|came} [right|dead|bang] on time
+T Làm ơn đến đúng giờ.~Please {be|come|arrive} on time
+G {Dead on time}, the old clock forgot to ring.~Đúng ngay giờ thì cái đồng hồ cũ quên reo.
+C spare time~ˌsper ˈtaɪm~thời gian rảnh~artist palette~1~in my spare / free time~Giới từ IN. Câu ruột của Speaking Part 1.~Spare còn là dự phòng: a spare key.~at my empty time~in my free time~“spare” /sper/.~((spare|free) time)
+E In my spare time, I write letters to the moon.~Lúc rảnh mình viết thư cho mặt trăng.
+E What free time? I’ve got twins and a parrot!~Rảnh hồi nào? Nhà mình có cặp sinh đôi với con vẹt!
+E He builds tiny ships in his spare time.~Lúc rảnh ảnh lắp mấy con tàu tí hon.
+E What do you like to do in your free time?~Bạn thích làm gì lúc rảnh?
+T Bạn làm gì lúc rảnh?~What do you [like to] do in your {spare|free} time
+T Lúc rảnh, tôi thích vẽ tranh.~In my {spare|free} time I {like|love|enjoy} {painting|drawing}~I {like|love|enjoy} {painting|drawing} in my {spare|free} time
+G The baker grows roses in his {spare time}.~Bác thợ bánh trồng hoa hồng lúc rảnh.
+C the small hours~ðə ˌsmɔːl ˈaʊərz~tận khuya, một hai giờ sáng~crescent moon~~until / in the small hours (of the morning)~Khoảng 1 tới 4 giờ sáng. Cũng nói the early hours.~Giờ giấc oái oăm: ungodly hours.~the little hours~the small hours~“hours” bỏ âm h.~((small|early) hours|ungodly hours?)
+E We talked until the small hours about nothing at all.~Tụi mình nói chuyện tới tận khuya mà chẳng về cái gì.
+E Who calls at this ungodly hour? Oh. My own alarm.~Ai gọi cái giờ oái oăm này? À. Báo thức của mình.
+E In the small hours, the fridge sings to me.~Lúc hai ba giờ sáng, cái tủ lạnh hát cho mình nghe.
+E She worked until the small hours of the morning.~Cổ làm việc tới tận một hai giờ sáng.
+T Chúng tôi nói chuyện tới tận khuya.~We {talked|chatted} until the {small|early} hours [of the morning]
+T Anh ấy làm việc tới một hai giờ sáng.~He worked until the {small|early} hours [of the morning]
+G Bakers know {the small hours} better than anyone.~Thợ làm bánh hiểu rõ mấy giờ khuya hơn ai hết.
+C as time goes by~æz ˌtaɪm ɡoʊz ˈbaɪ~theo thời gian~deciduous tree~~as time goes by / passes; time flies~Mở câu tả thay đổi từ từ.~Time flies: thời gian trôi vèo.~as time goes away~as time goes by~Nhấn TIME và BY.~(time (goes|went|has gone) by|time (passes|passed|flies|flew)|pass the time|passes the time)
+E As time goes by, I look more like my dog.~Càng lâu mình càng giống con chó của mình.
+E Time flies! That baby’s driving a bus now!~Thời gian trôi vèo! Đứa bé đó giờ lái xe buýt rồi!
+E Knitting passes the time and feeds the scarf drawer.~Đan len cho qua thời gian và cho đầy ngăn tủ khăn.
+E As time goes by, people change their minds.~Theo thời gian, người ta thay đổi suy nghĩ.
+T Mọi thứ sẽ dễ dàng hơn theo thời gian.~{Things|Everything} will get easier as time {goes by|passes}~{Things|Everything} will become easier as time {goes by|passes}
+T Thời gian trôi nhanh thật!~Time flies
+G {As time went by}, the two enemies shared a bench.~Theo thời gian, hai kẻ thù ngồi chung một băng ghế.
+C have the time of your life~ˌhæv ðə ˌtaɪm əv jər ˈlaɪf~vui chưa từng thấy~party popper~1~have a good / great time; have the time of your life~Have, KHÔNG phải spend a good time.~Chúc ai đi chơi: Have a great time!~spend a good time~have a good time~Nhấn TIME và LIFE.~((good|great|wonderful|lovely|amazing) time|the time of (your|my|his|her|our|their) (life|lives))
+E Grandma had the time of her life on the roller coaster.~Bà vui chưa từng thấy trên tàu lượn siêu tốc.
+E Have a great time! Bring me a stone!~Đi chơi vui nha! Mang cho mình một hòn đá!
+E We had a wonderful time getting completely lost.~Tụi mình đi lạc hoàn toàn mà vui ơi là vui.
+E We had a great time at the party last night.~Tối qua tụi mình dự tiệc vui lắm.
+T Chúng tôi đã rất vui ở bữa tiệc.~We had a {good|great|wonderful} time at the party
+T Cô ấy đã có quãng thời gian vui nhất đời ở Brazil.~She had the time of her life in Brazil
+G On that rainy island, he {had the time of his life}.~Trên hòn đảo mưa đó, ông vui nhất đời.
+C what the future holds~wʌt ðə ˈfjuːtʃər ˌhoʊldz~tương lai ra sao~crystal ball~~nobody knows what the future holds; in the not too distant future~Trật tự câu kể: what the future HOLDS.~Tương lai gần: in the near future.~what holds the future~what the future holds~FU-ture /ˈfjuːtʃər/.~(future)
+E The tea leaves say what the future holds: more tea.~Bã trà nói tương lai ra sao: thêm trà nữa.
+E There’s a great future ahead of you, small potato.~Tương lai rạng rỡ đang chờ em đó, củ khoai nhỏ.
+E In the not too distant future, I’ll learn to park.~Trong tương lai không xa, mình sẽ biết đậu xe.
+E Nobody knows what the future holds.~Không ai biết tương lai sẽ ra sao.
+T Không ai biết tương lai sẽ ra sao.~{Nobody|No one} knows what the future holds
+T Họ sẽ cưới trong tương lai gần.~They will get married in the near future~{They'll|They will} get married in the not too distant future
+G She closed the door and smiled at {what the future held}.~Cổ khép cửa và mỉm cười với điều tương lai mang tới.
+C worth your while~ˌwɜːrθ jər ˈwaɪl~đáng công~trophy~~be worth sb’s while; it will all be worth it~Đáng bỏ thời gian, công sức. While ở đây là danh từ.~Hứa hẹn: I’ll make it worth your while.~worthy the time for you~worth your while~“worth” /wɜːrθ/, đặt lưỡi giữa răng.~(worth (\w+ )?(while|it|the wait))
+E Come early. It’ll be worth your while. Two words: warm bread.~Tới sớm nha. Đáng công lắm. Hai chữ thôi: bánh nóng.
+E The queue was long, but the dumplings were worth it.~Xếp hàng lâu, mà há cảo đáng lắm.
+E Help me move the piano. I’ll make it worth your while!~Giúp mình dời đàn piano đi. Mình hậu tạ xứng đáng!
+E Learning collocations is worth your while.~Học cụm từ rất đáng công.
+T Học tiếng Anh rất đáng công.~Learning English is worth {your while|it}~{It's|It is} worth your while to learn English
+T Mọi thứ rồi sẽ xứng đáng.~It will all be worth it~{Everything|It} will be worth it
+G Four hours uphill, and one view made it {worth their while}.~Bốn tiếng leo dốc, một khung cảnh là đáng công.
+D airport~Chuyến bay trễ~Bảng điện tử hiện: trễ bốn tiếng.
+Z wow~Four hours! How do we {kill time} for four hours?~Bốn tiếng! Giết bốn tiếng kiểu gì đây?
+H calm~We could {spend the time} learning a language.~Mình dành giờ đó học một thứ tiếng đi.
+Z tease~Or trying on hats we can’t afford.~Hoặc thử mấy cái nón mình không mua nổi.
+H ask~Isn’t that {a waste of time}?~Vậy có phí thời gian không?
+Z joy~Look at me! I’m a duchess! {Time flies}!~Nhìn mình nè! Nữ công tước! Thời gian trôi vèo!
+H worry~Zoe. Zoe! What’s that announcement?~Zoe. Zoe! Loa thông báo gì vậy?
+Z worry~Last call for our flight? But it said four hours!~Gọi lần cuối chuyến mình? Mà ghi bốn tiếng mà!
+H cheer~{We’re running out of time}! Drop the hat! Run!~Sắp hết giờ rồi! Bỏ cái nón xuống! Chạy!
+D kitchen~Bánh cho bà~Đầu bếp Zoe nướng bánh sinh nhật lúc nửa đêm.
+H ask~It’s two in the morning. Why are you baking?~Hai giờ sáng rồi. Sao bạn còn nướng bánh?
+Z calm~{The small hours} are the best for cake.~Khuya khoắt mới là giờ vàng làm bánh.
+H warm~You worked all day, and you still {made time for} this.~Bạn làm cả ngày mà vẫn dành giờ làm cái này.
+Z warm~She taught me to {tell the time} with a cake timer.~Bà dạy mình xem giờ bằng cái đồng hồ hẹn nướng bánh.
+H joy~That’s so sweet. Can I help?~Dễ thương quá. Mình phụ được không?
+Z cheer~Yes! {Take your time} with the roses. They’re sugar.~Được! Làm hoa hồng thong thả nha. Bằng đường đó.
+H worry~Mine looks like a cabbage.~Của mình giống bắp cải quá.
+Z joy~She loves cabbage! {It’ll be worth it}!~Bà mê bắp cải! Đáng công mà!
+D bus~Đúng giờ boong~Trạm xe buýt, sương sớm.
+H ask~Excuse me, sir, could you tell me the time?~Bác ơi, cho con hỏi mấy giờ rồi ạ?
+Z tease~He’s a statue, Hana.~Ổng là bức tượng đó Hana.
+H wow~Oh! I {don’t have time for} glasses in the morning.~Ồ! Buổi sáng mình đâu có thời gian đeo kính.
+Z calm~The bus comes at seven. {Dead on time}, always.~Bảy giờ xe tới. Lúc nào cũng đúng giờ boong.
+H ask~How do you know?~Sao bạn biết?
+Z warm~The driver’s wife waits at the last stop. With soup.~Vợ bác tài đợi ở trạm cuối. Có tô súp.
+H joy~That’s the best timetable I’ve ever heard.~Lịch chạy xe hay nhất mình từng nghe.
+Z cheer~Here he comes! He {saves two minutes} by singing!~Bác tới kìa! Vừa lái vừa hát nên nhanh hơn hai phút!
+D park~Ghế đá mùa thu~Hai bạn nhìn hai cụ già đánh cờ.
+H calm~They come here every day in their {spare time}.~Ngày nào rảnh hai cụ cũng ra đây.
+Z ask~Isn’t all their time spare time?~Chớ hai cụ lúc nào chẳng rảnh?
+H warm~{As time goes by}, you choose it more carefully.~Càng về sau, mình càng chọn kỹ hơn cách xài thời gian.
+Z sad~Do you ever wonder {what the future holds}?~Có khi nào bạn tự hỏi tương lai ra sao không?
+H calm~Sometimes. Two old ladies, one bench.~Đôi khi. Hai bà già, một băng ghế.
+Z tease~And one of them cheats at chess.~Và một bà ăn gian cờ.
+H joy~{We’ll have the time of our lives}!~Tụi mình sẽ vui nhất đời luôn!
+Z warm~We already are.~Đang vui rồi mà.
+M I like ___ time with my grandparents.~spending/passing by/giving/using up~dành/đi ngang/cho/xài hết~Spend time with.
+M We played cards to ___ time at the airport.~kill/hit/beat/break~giết (thời gian)/đánh/đánh bại/làm vỡ~Kill time.
+M Hurry! We’re running ___ of time.~out/off/away/down~hết/khỏi (bề mặt)/đi xa/xuống~Run out of time.
+M There’s no hurry. ___ your time.~Take/Make/Have/Keep~cứ thong thả/sắp xếp/có/giữ~Take your time.
+M We ___ a great time at the party.~had/spent/passed/made~đã có/dành (sai cụm)/trải qua (sai cụm)/làm~Have a great time.
+M What do you do in your ___ time?~spare/empty/blank/lazy~rảnh/trống rỗng/để trắng/lười~Spare time.
+M She worked until the ___ hours.~small/tiny/short/little~khuya (small hours)/tí hon/ngắn/nhỏ~The small hours.
+M Nobody knows what the future ___.~holds/keeps on/catches/carries~mang tới/tiếp tục/bắt/chở~What the future holds.
+F That long meeting was a lost of time.~lost~waste~A waste of time.
+F I passed two hours cleaning the oven.~passed~spent~Spend time doing sth.
+F We spent a good time at the beach.~spent~had~Have a good time.
+F Can you tell me the hour, please?~hour~time~Tell the time.
+F I don’t have time for go shopping today.~for~to~Have time to do.
+F He made time to his children every evening.~to~for~Make time for sb.
+F As time goes away, you will feel better.~away~by~As time goes by.
+F What do you do at your free time?~at~in~In your free time.
+Y Khách xin lỗi vì chọn món lâu:~Take your time! / Take the time! / Make your time! / Slow the time!~Cứ từ từ nha! / (sai nghĩa) / (sai động từ) / (sai cụm)~Take your time.
+Y Speaking Part 1: sở thích lúc rảnh.~In my spare time, I paint. / At my spare time, I paint. / In my empty time, I paint. / On my free hour, I am paint.~Lúc rảnh mình vẽ. / (sai giới từ) / (sai từ) / (sai ngữ pháp)~In my spare time.
+Y Bạn mình sắp đi biển, bạn chúc:~Have a great time! / Spend a great time! / Pass a great time! / Make a great time!~Đi chơi vui nha! / (sai động từ) / (sai động từ) / (sai động từ)~Have a great time.
+Y Xe buýt tới đúng y giờ:~It’s dead on time! / It’s death on time! / It’s dead in time! / It’s right on the hour time!~Đúng giờ boong! / (death là cái chết) / (sai giới từ) / (sai cụm)~Dead on time.
+Y Còn năm phút nữa hết giờ thi:~We’re running out of time! / We’re running off time! / We’re going out from time! / We’re finishing out time!~Sắp hết giờ rồi! / (sai giới từ) / (sai cụm) / (sai cụm)~Run out of time.
+Y Task 2: thời gian qua đi thì người ta đổi ý.~As time goes by, people change their minds. / As time goes away, people change. / As the time is going, people changes. / With time going out, people change mind.~Theo thời gian, người ta đổi ý. / (sai cụm) / (sai ngữ pháp) / (sai cụm)~As time goes by.
+V The clock that was always late~Cái đồng hồ lúc nào cũng trễ~The station clock was seven minutes late, and no one {had time to} fix it. New people complained. Old people smiled. “{Take your time},” said the stationmaster. Because of those seven minutes, a baker {had time for} one more kiss. A boy {killed time} on a bench and met his best friend. A nurse, home from {the small hours}, once sat down and cried, and a stranger {made time for} her. {As time went by}, a clever man arrived with tools. By noon the clock was {dead on time}. The next morning everyone ran, and nobody spoke. They {ran out of time} for each other. That night, someone climbed a ladder in slippers. Nobody saw the stationmaster. But the clock is late again, and it is {worth the wait}.~Đồng hồ nhà ga trễ bảy phút, mà không ai có thời gian sửa. Người mới tới thì than phiền. Người cũ thì mỉm cười. “Cứ từ từ,” ông trưởng ga nói. Nhờ bảy phút đó, bác thợ bánh kịp hôn vợ thêm một cái. Một cậu bé ngồi băng ghế giết thời gian rồi gặp bạn thân của mình. Một cô y tá về nhà sau ca khuya, có lần ngồi xuống khóc, và một người lạ đã dành thời gian cho cô. Theo năm tháng, một người đàn ông giỏi giang mang đồ nghề tới. Trưa hôm đó đồng hồ chạy đúng boong. Sáng hôm sau ai cũng chạy, chẳng ai nói với ai. Họ hết thời gian dành cho nhau. Tối đó, có người mang dép lê leo lên cái thang. Không ai thấy ông trưởng ga. Nhưng đồng hồ lại trễ rồi, và chờ vậy cũng đáng.

@@ -1,0 +1,198 @@
+U 37~Money~Để dành, tiêu hoang, giá tăng vọt, tháng này kẹt tiền. Chuyện tiền bạc ai cũng nói, giờ mình nói bằng tiếng Anh cho trơn tru.
+S Tiêu và để dành~Tiêu tiền, để dành, lãng phí, vung tay quá trán.
+S Giá cả~Giá tăng, giá rẻ bèo, tăng vọt, món hời.
+S Kiếm tiền~Kiếm tiền, giàu to, thu nhập, gây quỹ.
+S Ngân hàng~Rút tiền, đổi tiền, kẹt tiền, tặng tiền.
+K throw money at a problem~đổ tiền vào vấn đề
+K a ridiculous price~giá vô lý
+K money is tied up~tiền đang kẹt trong việc khác
+K seriously rich~giàu sụ
+K going cheap~đang bán rẻ
+K in short supply~khan hiếm
+C spend money on~ˌspend ˈmʌni ɑːn~tiêu tiền vào~money with wings~1~spend money / $50 on sth / on doing sth~Spend đi với ON, không phải for hay to.~Spend – spent – spent.~spend money for clothes~spend money on clothes~“money” /ˈmʌni/.~(spend|spends|spent|spending) (\w+ )?(\w+ )?(\w+ )?(\w+ )?(money|dollars|salary|pocket money|hundred|fifty|half|it|that|much) ?(\w+ )?(on)?
+E I spent all my money on a hat for the cat.~Mình tiêu hết tiền mua nón cho con mèo.
+E He spends money on shoes and walks barefoot.~Ảnh đổ tiền mua giày rồi đi chân không.
+E You spent fifty dollars on what? A singing fish?~Bạn tiêu năm mươi đô cho cái gì? Con cá biết hát hả?
+E Many people spend a lot of money on eating out.~Nhiều người tiêu nhiều tiền cho việc ăn ngoài.
+T Tôi tiêu quá nhiều tiền vào quần áo.~I spend too much money on clothes
+T Cô ấy tiêu hết tiền vào việc đi du lịch.~She {spends|spent} all her money on {travelling|traveling|travel}
+G She {spends money on} books and saves on lunch.~Cổ tiêu tiền mua sách và nhịn ăn trưa.
+C save money~ˌseɪv ˈmʌni~để dành tiền, tiết kiệm~pig face~1~save money (for sth / to do sth); save up~Save up for: để dành mua món cụ thể. Danh từ: savings.~Không nói “economy money”.~keep money for saving~save money for~“save” /seɪv/.~(sav(e|es|ed|ing) (up|(\w+ )?(\w+ )?(money|dollars))|savings)
+E I’m saving up for a boat. I have nine dollars.~Mình để dành mua thuyền. Có chín đô rồi.
+E We save money by sharing one umbrella. And one coat.~Tụi mình tiết kiệm bằng cách xài chung cây dù. Và cái áo khoác.
+E Her life savings fit in a sock.~Tiền dành dụm cả đời cổ để vừa một chiếc vớ.
+E Parents should teach children to save money.~Cha mẹ nên dạy con để dành tiền.
+T Tôi đang để dành tiền mua xe đạp mới.~{I'm|I am} saving [up] money for a new {bike|bicycle}~{I'm|I am} saving up for a new {bike|bicycle}~{I'm|I am} saving money to buy a new {bike|bicycle}
+T Mỗi tháng chúng tôi để dành một ít tiền.~We save a little money every month~Every month[,] we save a little money
+G Cook at home and you’ll {save money}.~Nấu ăn ở nhà là tiết kiệm được tiền.
+C waste money~ˌweɪst ˈmʌni~phí tiền~wastebasket~~waste / squander money on; a waste of money~Squander mạnh hơn, dùng cho số tiền lớn.~Waste cũng đi với time, food, water.~throw waste my money~waste my money~“waste” /weɪst/, đọc giống “waist” (eo).~(wast(e|es|ed|ing) (\w+ )?(\w+ )?(money|dollars)|waste of money|squander(s|ed|ing)?)
+E Don’t waste your money on that! It’s a rock with eyes!~Đừng phí tiền mua cái đó! Cục đá gắn mắt thôi mà!
+E Was it a waste of money? Yes. Do I love it? Yes.~Phí tiền không? Có. Mình thích không? Có.
+E He squandered a fortune on racing snails.~Ảnh nướng sạch gia tài vào đua ốc sên.
+E Some people think space travel is a waste of money.~Có người cho rằng du hành vũ trụ là phí tiền.
+T Đừng phí tiền vào những thứ bạn không cần.~Don't waste [your] money on things [that] you don't need
+T Khoá học đó thật phí tiền.~That course was a waste of money
+G You’re not {wasting money} if it makes Grandma laugh.~Làm bà cười thì không gọi là phí tiền.
+C throw money around~ˌθroʊ ˈmʌni əˌraʊnd~vung tiền như nước~clinking beer mugs~~throw your money around; throw money at a problem~Around: xài phung phí cho oai. At: đổ tiền vào mong giải quyết vấn đề.~Có ý chê.~throw out money around~throw his money around~“throw” /θroʊ/, thè lưỡi.~throw(s|ing|n)? (\w+ )?money|threw (\w+ )?money
+E He throws his money around, then borrows mine for the bus.~Ảnh vung tiền như nước, rồi mượn tiền mình đi xe buýt.
+E She won the lottery and didn’t throw money around at all.~Cổ trúng số mà không hề vung tiền.
+E You can’t fix sadness by throwing money at it.~Đổ tiền vào đâu có chữa được nỗi buồn.
+E Throwing money at the problem will not solve it.~Đổ tiền vào vấn đề sẽ không giải quyết được.
+T Anh ấy thích vung tiền để gây ấn tượng với mọi người.~He likes throwing [his] money around to impress people~He likes to throw [his] money around to impress people
+T Chính phủ không thể chỉ đổ tiền vào vấn đề.~The government {can't|cannot} just throw money at the problem
+G Rich people rarely {throw money around}.~Người giàu thật ít khi vung tiền.
+C prices go up~ˌpraɪsɪz ɡoʊ ˈʌp~giá tăng~chart increasing~1~prices go up / rise / increase ↔ go down / fall~Đồ thì expensive, giá thì high: The price is high.~Không nói “The price is expensive”.~the price is expensive~the price is high~PRI-ces /ˈpraɪsɪz/.~((price|prices|rent)(\W?s)? (\w+ )?(\w+ )?(go|goes|going|went|gone|rise|rises|rose|rising|risen|increase|increases|increased|fall|fell|falling|dropped|high)|(high|higher|low|lower) prices?|price of (\w+ )?(\w+ )?(goes|went|has|is))
+E Prices go up, and my trousers shrink. Everything’s against me.~Giá thì lên, quần thì chật. Cả thế giới chống lại mình.
+E The price of coffee went up, so we whisper about it.~Giá cà phê tăng nên tụi mình chỉ dám nói thầm.
+E Has the rent gone up again? I’ll live in the lift!~Tiền nhà lại tăng hả? Mình ra thang máy ở luôn!
+E Food prices have risen sharply this year.~Giá thực phẩm năm nay tăng mạnh.
+T Giá xăng lại tăng rồi.~{Petrol|Gas} prices have {gone up|risen|increased} again~The price of {petrol|gas} has {gone up|risen|increased} again
+T Giá rau giảm vào mùa hè.~{Vegetable prices|The prices of vegetables} {go down|fall} in {summer|the summer}
+G When {prices go up}, people plant tomatoes.~Khi giá lên thì người ta trồng cà chua.
+C rock-bottom prices~ˌrɑːk ˌbɑːtəm ˈpraɪsɪz~giá rẻ bèo~shopping bags~~at rock-bottom prices; reasonably priced; a ridiculous price~Dân quảng cáo hay dùng. Bottom rock là đáy, không xuống nữa.~Ridiculous price: rẻ quá hoặc mắc quá vô lý.~price of the bottom~rock-bottom prices~ROCK-BOT-tom.~(rock[- ]bottom|ridiculous price|reasonably priced|going cheap)
+E Rock-bottom prices! Everything must go! Even the dog!~Giá sát đáy! Bán sạch! Bán luôn con chó! À không!
+E Twenty dollars for one mango? That’s a ridiculous price!~Hai mươi đô một trái xoài? Giá vô lý quá!
+E They’re selling sofas at rock-bottom prices. Bring your brothers.~Họ bán sofa giá rẻ bèo. Kêu mấy anh em trai đi theo.
+E Online shops can offer rock-bottom prices.~Cửa hàng trên mạng có thể bán giá rất rẻ.
+T Họ bán quần áo với giá rẻ bèo.~They sell clothes at rock-bottom prices~{They're|They are} selling clothes at rock-bottom prices
+T Đó là một cái giá vô lý cho một ly cà phê.~{That's|That is|It's} a ridiculous price for a [cup of] coffee
+G At midnight, the bakery sells at {rock-bottom prices}.~Nửa đêm tiệm bánh bán giá rẻ bèo.
+C prices soar~ˌpraɪsɪz ˈsɔːr~giá tăng vọt~rocket~~prices soar; soaring prices~Soar: bay vút lên. Rất hợp cho Task 1.~Trái nghĩa: prices plummet / crash.~prices fly~prices soared~“soar” /sɔːr/, đọc giống “sore” (đau).~(soar(s|ed|ing)?)
+E Prices soared, so we started growing our own noodles. Sort of.~Giá tăng vọt nên tụi mình tự trồng mì. Kiểu vậy.
+E Egg prices have soared. The chickens look proud.~Giá trứng tăng vọt. Mấy con gà nhìn tự hào lắm.
+E Umbrella prices soar every time the sky goes grey.~Hễ trời xám là giá dù tăng vọt.
+E House prices have soared in the last ten years.~Giá nhà đã tăng vọt trong mười năm qua.
+T Giá nhà đã tăng vọt trong thành phố.~House prices {have soared|soared} in the city
+T Giá dầu tăng vọt trong chiến tranh.~Oil prices soared during the war~The price of oil soared during the war
+G Hotel {prices soar} on New Year’s Eve.~Giá khách sạn tăng vọt đêm giao thừa.
+C a good deal~ə ˌɡʊd ˈdiːl~món hời~thumbs up~1~get a good deal; a bargain; on sale~Get a good deal on sth. Bargain: món hời, cũng là mặc cả.~A good deal of còn nghĩa là khá nhiều.~a right price deal~a good deal~“deal” /diːl/ dài.~((good|great|better|best|amazing) deals?|bargains?|on sale)
+E Two for one! That’s a good deal, even if I need none!~Mua một tặng một! Hời ghê, dù mình không cần cái nào!
+E I got a great deal on this lamp. It bites.~Mình mua cây đèn này được giá lắm. Mà nó giật điện.
+E Grandma can smell a bargain from three streets away.~Bà ngửi được đồ rẻ từ cách ba con đường.
+E You can get a good deal if you book early.~Đặt sớm thì bạn có thể được giá tốt.
+T Tôi mua cái máy tính này được giá hời.~I got a {good|great} deal on this {computer|laptop}
+T Đôi giày này đang giảm giá.~These shoes are on sale
+G She {got a good deal} on a bed with only three legs.~Cổ mua được cái giường giá hời, có ba chân.
+C earn money~ˌɜːrn ˈmʌni~kiếm tiền~money bag~1~earn / make money; earn a good salary~Earn: nhờ đi làm. Make: nói chung, cả buôn bán.~Win money: trúng thưởng.~win money from my job~earn money from my job~“earn” /ɜːrn/.~((earn|earns|earned|earning) (\w+ )?(\w+ )?(\w+ )?(money|living|salary|dollars)|(make|makes|made|making) (\w+ )?(\w+ )?money)
+E I earn money walking dogs. They walk me, really.~Mình kiếm tiền nhờ dắt chó. Thật ra là chó dắt mình.
+E He makes money by selling jokes at weddings.~Ảnh kiếm tiền bằng cách bán chuyện cười ở đám cưới.
+E Did you make any money? Four dollars and a hug!~Có kiếm được tiền không? Bốn đô và một cái ôm!
+E Many students work part-time to earn some money.~Nhiều sinh viên làm thêm để kiếm chút tiền.
+T Cô ấy kiếm tiền bằng cách dạy tiếng Anh trên mạng.~She {earns|makes} money by teaching English online~She {earns|makes} money teaching English online
+T Anh ấy kiếm được lương cao.~He earns a {good|high} salary
+G Kids {earn money} here by finding lost cats.~Ở đây con nít kiếm tiền nhờ đi tìm mèo lạc.
+C make a fortune~ˌmeɪk ə ˈfɔːrtʃən~kiếm bộn tiền~gem stone~~make a (small) fortune; make big money; seriously rich~Trái nghĩa vui: cost a fortune (tốn cả gia tài).~Fortune còn là vận may: tell fortunes (xem bói).~make a big rich~make a fortune~FOR-tune /ˈfɔːrtʃən/.~(fortunes?|big money|seriously rich)
+E We’ll make a fortune selling ice to penguins!~Mình sẽ giàu to nhờ bán đá cho chim cánh cụt!
+E This tiny cake cost a fortune. Chew slowly.~Cái bánh bé xíu này tốn cả gia tài. Nhai từ từ.
+E She made a small fortune from one rude cartoon.~Cổ kiếm bộn tiền nhờ một bức biếm hoạ hỗn.
+E He made a fortune by investing in technology.~Ông ấy kiếm bộn tiền nhờ đầu tư vào công nghệ.
+T Ông ấy đã kiếm bộn tiền nhờ bán cà phê.~He made a fortune selling coffee~He made a fortune by selling coffee~He made a fortune from selling coffee
+T Chuyến đi đó tốn cả gia tài.~{That|The} trip cost a fortune
+G He {made a fortune} and spent it on trees.~Ông ấy giàu to rồi dùng hết tiền trồng cây.
+C a steady income~ə ˌstedi ˈɪnkʌm~thu nhập ổn định~spiral calendar~~a steady / regular / low / high income~Income: mọi khoản thu. Salary: lương tháng. Wage: lương theo giờ, tuần.~Families on a low income: gia đình thu nhập thấp.~a stable incoming~a steady income~IN-come, nhấn đầu.~incomes?
+E My steady income comes from finding coins in sofas.~Thu nhập ổn định của mình là lượm tiền xu trong sofa.
+E Painting gives her joy, but not a steady income.~Vẽ cho cổ niềm vui, chứ không cho thu nhập ổn định.
+E The hens provide a regular income of eggs.~Mấy con gà cho nguồn thu nhập đều đặn là trứng.
+E Families on a low income need more support.~Gia đình thu nhập thấp cần được hỗ trợ nhiều hơn.
+T Tôi cần một nguồn thu nhập ổn định.~I need a steady income~I need a regular income
+T Họ sống bằng thu nhập thấp.~They live on a low income
+G With {a steady income}, you sleep like a cat.~Có thu nhập ổn định thì ngủ ngon như mèo.
+C raise money~ˌreɪz ˈmʌni~gây quỹ, quyên tiền~ticket~1~raise money for charity; raise funds~Raise là gom tiền từ nhiều người. Donate là mình cho.~Sự kiện gây quỹ: a fundraiser.~rise money~raise money~“raise” /reɪz/.~(rais(e|es|ed|ing) (\w+ )?(\w+ )?(\w+ )?(money|funds|dollars|hundred)|fundrais(er|ing|ers))
+E We raised money by washing cars. And one horse.~Tụi mình gây quỹ bằng cách rửa xe. Và một con ngựa.
+E He shaved his beard to raise funds for the library.~Ảnh cạo râu để gây quỹ cho thư viện.
+E We’ve raised six hundred dollars! The principal must dance!~Tụi mình quyên được sáu trăm đô! Thầy hiệu trưởng phải nhảy!
+E Schools often raise money for local charities.~Trường học thường gây quỹ cho tổ chức từ thiện địa phương.
+T Họ đang gây quỹ cho trẻ em nghèo.~{They're|They are} raising {money|funds} for poor children
+T Chúng tôi bán bánh để gây quỹ.~We sold cakes to raise {money|funds}~We sell cakes to raise {money|funds}
+G The choir {raised money} by promising to stop singing.~Dàn hợp xướng gây quỹ bằng cách hứa sẽ ngừng hát.
+C withdraw money~wɪðˌdrɔː ˈmʌni~rút tiền~credit card~~withdraw money; make a withdrawal; take money out~Đời thường: take / get some money out. Gửi vào: put money in, deposit.~Bank account: tài khoản ngân hàng.~pull money from the bank~withdraw money from~with-DRAW; quá khứ “withdrew”.~((withdraw(s|ing|n)?|withdrew) (\w+ )?(\w+ )?(money|cash|dollars|it|hundred)|withdrawals?|bank accounts?|(take|took|get|got) (\w+ )?(money|cash) out)
+E I withdrew some cash, and the machine said “Really?”~Mình rút tiền, và cái máy hỏi “Thiệt không?”
+E My bank account is so empty, it echoes.~Tài khoản mình trống tới mức có tiếng vang.
+E She took some money out to buy a very small piano.~Cổ rút ít tiền mua cây đàn dương cầm bé xíu.
+E You can withdraw money from any machine in the city.~Bạn có thể rút tiền ở mọi máy trong thành phố.
+T Tôi cần rút tiền.~I need to withdraw some money~I need to {get|take} some money out~I need to withdraw money
+T Cô ấy mở một tài khoản ngân hàng.~She opened a bank account
+G Dad {withdrew money} for a bike and came home with a goat.~Ba rút tiền mua xe đạp rồi dắt con dê về.
+C change money~ˌtʃeɪndʒ ˈmʌni~đổi tiền~currency exchange~~change some money; change dollars into dong; the exchange rate~Change A INTO B. Tiền thối cũng là change: Keep the change.~Không cần nói “exchange” trong đời thường.~change dollars to be dong~change dollars into dong~“change” /tʃeɪndʒ/.~((chang(e|es|ed|ing)) (\w+ )?(\w+ )?(money|dollars|euros|dong|cash)|exchange rate|the change)
+E I changed my money at the airport and lost my shirt.~Mình đổi tiền ở sân bay và lỗ sặc máu.
+E Can I change these dollars? They’ve been swimming.~Đổi mấy tờ đô này được không? Tụi nó mới đi bơi về.
+E Keep the change! It’s only for you. And the parrot.~Khỏi thối! Cho bạn đó. Và cho con vẹt.
+E You can change some money at the airport.~Bạn có thể đổi ít tiền ở sân bay.
+T Tôi muốn đổi một trăm đô la ra tiền Việt.~{I'd|I would} like to change {a|one} hundred dollars into [Vietnamese] dong~I want to change {a|one} hundred dollars into [Vietnamese] dong
+T Tôi có thể đổi tiền ở đâu?~Where can I change [some] money
+G Always count it after you {change money}.~Đổi tiền xong nhớ đếm lại.
+C money is tight~ˌmʌni ɪz ˈtaɪt~đang kẹt tiền~pinching hand~1~Money’s tight; be short of money; in short supply~Cách nói nhẹ nhàng khi hết tiền. Thân mật: I’m broke.~Tight như cái áo chật: xoay xở khó.~money is narrow~money is tight~“tight” /taɪt/.~(money(\W?s| is| was| gets| got| has been) (\w+ )?tight|short of money|broke)
+E Money’s tight, so our honeymoon’s in the garden.~Đang kẹt tiền nên tụi mình hưởng tuần trăng mật ngoài vườn.
+E I’m broke until Friday. Can you eat for me?~Mình cháy túi tới thứ sáu. Bạn ăn giùm mình được không?
+E Money was tight, but Mum’s soup was never thin.~Hồi đó kẹt tiền, mà súp mẹ nấu chưa bao giờ loãng.
+E When money is tight, families stop eating out.~Khi kẹt tiền, các gia đình thôi ăn ngoài.
+T Tháng này chúng tôi đang kẹt tiền.~Money is tight this month~{We're|We are} short of money this month
+T Hồi tôi còn nhỏ, nhà rất túng.~Money was [very|always] tight when I was {a child|little|young|a kid}
+G {Money’s tight}, so we’re rich in stories instead.~Tiền thì kẹt, nên nhà mình giàu chuyện kể.
+C donate money to~ˌdoʊneɪt ˈmʌni tu~tặng tiền cho, quyên góp~red heart~~donate / give money to charity; make a donation~Có TO. Charity: từ thiện, tổ chức từ thiện.~Donate cũng dùng cho máu, quần áo.~donate money for a charity~donate money to charity~do-NATE.~(donat(e|es|ed|ing|ion|ions)|(give|gives|gave|given) (\w+ )?(\w+ )?(\w+ )?money to)
+E He donates half his pay to retired donkeys.~Ảnh quyên nửa lương cho mấy con lừa về hưu.
+E I’d like to make a donation. It’s mostly buttons.~Mình muốn quyên góp. Chủ yếu là nút áo.
+E She gives her money to people who don’t ask.~Cổ cho tiền những người không dám xin.
+E Rich companies should donate money to charity.~Các công ty giàu nên quyên tiền làm từ thiện.
+T Cô ấy quyên góp tiền cho từ thiện mỗi năm.~She {donates|gives} money to charity every year~Every year[,] she {donates|gives} money to charity
+T Bạn có muốn quyên góp không?~Would you like to {make a donation|donate}~Do you want to {make a donation|donate}
+G Nobody knew he {donated money to} the school.~Không ai biết ông quyên tiền cho trường.
+D shop~Đại hạ giá~Zoe kéo Hana vào tiệm đang giảm giá.
+Z cheer joy~Look! {Rock-bottom prices}! Hold my bag!~Nhìn kìa! Giá rẻ bèo! Cầm túi giùm mình!
+H calm~You said you were {saving up} for a holiday.~Bạn nói đang để dành đi chơi mà.
+Z joy~But look at this lamp! It’s {a good deal}!~Nhưng nhìn cây đèn này! Món hời!
+H ask~Does it work?~Nó có sáng không?
+Z calm~No. But it’s shaped like a duck.~Không. Nhưng nó hình con vịt.
+H tease~Zoe, that’s {a waste of money}.~Zoe, vậy là phí tiền.
+Z sad~You’re right. Goodbye, duck.~Bạn nói đúng. Tạm biệt vịt.
+H warm~Oh, fine. I can’t look at that face. Buy the duck.~Thôi được. Nhìn mặt bạn chịu không nổi. Mua vịt đi.
+D home~Cuối tháng~Hai bạn mở ví ra. Không có gì trong đó.
+H worry~{Money’s tight} this month. Very tight.~Tháng này kẹt tiền. Kẹt lắm.
+Z ask~What did we {spend it on}?~Mình tiêu vô cái gì vậy ta?
+H calm~Rent, cheese, and a duck lamp.~Tiền nhà, phô mai, và cây đèn con vịt.
+Z worry~And {the rent’s going up} again in May!~Tháng năm tiền nhà lại tăng nữa!
+H sad~{Prices are soaring}, and my salary’s asleep.~Giá thì tăng vọt, còn lương mình ngủ quên.
+Z cheer~Let’s {earn some money}! I can teach dancing!~Mình đi kiếm tiền đi! Mình dạy nhảy được!
+H tease~You broke a chair dancing.~Bạn nhảy gãy cái ghế mà.
+Z tease~That was advanced class.~Đó là lớp nâng cao.
+D airport~Đổi tiền~Hai bạn vừa đáp xuống một đất nước mới.
+Z worry~I need to {change some money}. Where do I go?~Mình cần đổi tiền. Đi đâu vậy?
+H calm~Not here. Airports take too much.~Đừng đổi ở đây. Sân bay ăn lời nhiều lắm.
+Z ask~Can I {withdraw it} from that machine?~Rút ở cái máy kia được không?
+H calm~Yes. How much do you need?~Được. Bạn cần bao nhiêu?
+Z joy wow~It gave me two million! {I’m seriously rich}!~Nó đưa mình hai triệu! Mình giàu sụ rồi!
+H tease~That’s eighty dollars, Zoe.~Đó là tám mươi đô thôi Zoe.
+Z sad~Oh. I already waved at a yacht.~Ồ. Mình lỡ vẫy tay gọi du thuyền rồi.
+H warm~Come on, millionaire. Noodles are on you.~Đi thôi triệu phú. Mì bạn bao nha.
+D park~Gây quỹ~Hai bạn bán bánh cho trạm cứu hộ mèo.
+H cheer~Cakes! We’re {raising money} for the cat shelter!~Bánh đây! Tụi mình gây quỹ cho trạm mèo!
+Z joy~An old man just {donated} a hundred dollars!~Một ông cụ mới tặng một trăm đô!
+H wow~A hundred? That man there, in the torn coat?~Một trăm? Ông mặc áo khoác rách kia hả?
+Z warm~He said he has {a steady income}, and no cat.~Ông nói ông có thu nhập ổn định, mà không có mèo.
+H sad warm~Oh. Let’s take him a cake.~Ôi. Mình mang bánh cho ông đi.
+Z ask~And maybe a small, orange friend?~Với lại một người bạn nho nhỏ màu cam?
+H joy~Look at his face! She’s already on his lap!~Nhìn mặt ông kìa! Con mèo leo lên lòng ông rồi!
+Z warm~Some people {throw money around}. He just gave.~Có người vung tiền lấy oai. Ông chỉ lặng lẽ cho.
+M She spends a lot of money ___ shoes.~on/for/in/to~vào (spend on)/cho/trong/tới~Spend money on.
+M They sold cakes to ___ money for charity.~raise/rise/arise/lift~quyên (tiền)/tự tăng/phát sinh/nhấc~Raise money.
+M House prices have ___ this year.~soared/flown/jumped off/swum~tăng vọt/bay/nhảy khỏi/bơi~Prices soar.
+M I need to ___ some dollars into dong.~change/turn/move/make~đổi/xoay/di chuyển/làm~Change money.
+M Three dollars? What a ___!~bargain/basket/burden/barrel~món hời/cái giỏ/gánh nặng/cái thùng~A bargain.
+M Money’s ___, so we’re eating at home.~tight/thin/narrow/short of~eo hẹp/mỏng/hẹp/(phải là be short of money)~Money is tight.
+M Don’t ___ your money on that rubbish.~waste/lose/drop/miss~phí/mất/làm rơi/bỏ lỡ~Waste money.
+M He ___ a fortune in the coffee business.~made/did/won over/built~kiếm được (gia tài)/làm/thuyết phục/xây~Make a fortune.
+F The price is too expensive for me.~expensive~high~Price: high / low.
+F I spend much money for books.~for~on~Spend on.
+F We rose money for the hospital.~rose~raised~Raise money.
+F He wins money by working in a bank.~wins~earns,makes~Earn money.
+F She donated some money at charity.~at~to~Donate to.
+F I’m saving out for a new phone.~out~up~Save up for.
+F I pulled some money from the machine.~pulled~withdrew,got,took~Withdraw money.
+F The prices are going on every week.~on~up~Prices go up.
+Y Bạn rủ đi ăn sang, bạn đang cháy túi:~Sorry, money’s tight this month. / Sorry, money’s narrow this month. / Sorry, money’s thin on me. / Sorry, my money is small tight.~Xin lỗi, tháng này mình kẹt tiền. / (narrow là hẹp) / (sai cụm) / (sai cụm)~Money is tight.
+Y Speaking: Do you save money?~Yes, I’m saving up for a trip. / Yes, I’m saving on for a trip. / Yes, I’m keeping up for a trip. / Yes, I economy for a trip.~Có, tôi đang để dành đi chơi. / (sai giới từ) / (nghĩa là theo kịp) / (sai từ loại)~Save up for.
+Y Chê món đồ mắc mà vô dụng:~It’s a waste of money. / It’s a waste for money. / It’s a lost of money. / It’s a rubbish money.~Thật phí tiền. / (phải là of) / (sai từ loại) / (sai cụm)~A waste of money.
+Y Mua được áo giá rẻ, bạn khoe:~I got a really good deal! / I got a really good dealing! / I took a really good price down! / I had a goodly deal!~Mình mua được giá hời lắm! / (sai dạng) / (sai cụm) / (sai từ loại)~A good deal.
+Y Task 1: giá nhà tăng rất nhanh.~House prices soared. / House prices flew away. / House prices were soar. / House prices jumped sky.~Giá nhà tăng vọt. / (nghĩa là bay mất) / (sai ngữ pháp) / (sai cụm)~Prices soar.
+Y Trường kêu gọi giúp vùng lũ:~We’re raising money for flood victims. / We’re rising money for flood victims. / We’re growing money for flood victims. / We’re lifting money to flood victims.~Tụi mình đang quyên tiền cho người bị lũ. / (rise không có tân ngữ) / (sai cụm) / (sai cụm)~Raise money.
+V The richest man in the village~Người giàu nhất làng~Everyone thought old Mr Tu was poor. He never {spent any money on} himself. {Money was tight}, people said. He {earned money} by mending shoes at {rock-bottom prices}. When he died, a letter came about {his bank account}. He had {made a fortune} from one clever idea when he was young. He had {donated money to} every child in the village: school books, glasses, a trumpet. No one had known. They wanted to {raise money} for a statue. “No,” said the trumpet girl. “He’d call it {a waste of money}.” So they opened a shoe shop instead. You pay what you can.~Ai cũng tưởng ông Tư nghèo. Ông chẳng bao giờ tiêu gì cho mình. Người ta nói ông túng lắm. Ông kiếm tiền bằng nghề sửa giày giá rẻ bèo. Khi ông mất, có lá thư gửi tới, nói về tài khoản ngân hàng của ông. Hồi trẻ ông từng kiếm bộn tiền nhờ một ý tưởng thông minh. Ông đã tặng tiền cho mọi đứa trẻ trong làng: sách vở, mắt kính, một cây kèn. Không ai hay biết. Họ muốn quyên tiền dựng tượng. “Đừng,” cô bé có cây kèn nói. “Ông sẽ bảo là phí tiền.” Vậy nên họ mở một tiệm sửa giày. Ai có bao nhiêu trả bấy nhiêu.
