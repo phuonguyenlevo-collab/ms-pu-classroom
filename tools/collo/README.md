@@ -12,5 +12,7 @@
 3. Hình cụm: Fluent Emoji 3D (MIT) 176px webp trong `img/`.
 4. Thu giọng: `node tools/collo/speech.js > /tmp/collo.json && python3 tools/collo/tts.py /tmp/collo.json` (Hana = Heart, Zoe = Bella; câu hội thoại có chuỗi miệng để nhân vật nhép theo). Lên main thì đẩy mp3 lên kho theo `tools/kho_r2/README.md`.
 
+5. Hội thoại phải có cảm xúc (chị dặn 28/12): mỗi dòng ghi `em:'joy wh'`, mỗi câu nhỏ một cảm xúc theo thứ tự (joy, cheer, wow, ask, wh, worry, sad, warm, calm, tease; bảng ở `emo.py`). Đổi cảm xúc thì chạy tts.py thêm `--thoai`. Cần `pip install praat-parselmouth`.
+
 ## Quy tắc chị đặt
 Xong unit nào mới mở unit kế (Cửa ải đúng 10/12). Từ Unit 3 trở đi phải trả bài các unit cũ trước (tối đa 12 cụm, ưu tiên cụm hay sai và cụm phải nhớ). Đúng ngay lần đầu 3 lượt trả bài liên tiếp thì thôi hỏi; sai thì đếm lại từ đầu.

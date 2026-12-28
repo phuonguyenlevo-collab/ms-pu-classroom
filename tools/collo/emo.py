@@ -1,5 +1,6 @@
 # Giọng hội thoại có cảm xúc: giữ màu giọng Heart/Bella (128 số đầu của vector giọng), mượn nhịp điệu của giọng khác (128 số sau),
-# rồi chỉnh thêm cao độ bằng Praat. Mỗi câu nhỏ có cảm xúc riêng. pip install praat-parselmouth
+# rồi chỉnh thêm cao độ bằng Praat. Mỗi câu nhỏ có cảm xúc riêng (`em` trong uNN.js).
+# Chị duyệt 28/12: mức lv=0 (chỉ mượn nhịp điệu, không chỉnh cao độ). Chị thấy Zoe/Bella còn hơi giả, có giọng hợp hơn thì đề xuất. pip install praat-parselmouth
 import os,numpy as np,parselmouth as pm
 from parselmouth.praat import call
 kk=os.path.expanduser('~/kk');SR=24000;V={'h':'af_heart','b':'af_bella'}
