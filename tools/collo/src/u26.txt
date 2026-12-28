@@ -1,0 +1,190 @@
+U 26~Health and illness~Cảm nhẹ, cảm nặng, đầu đau như búa bổ, và chuyện giữ dáng. Học để kể bệnh cho bác sĩ, và để trả lời đề Health trong IELTS.
+S Bị bệnh gì~Cảm, dị ứng, bệnh nặng, chẩn đoán.
+S Giữ sức khoẻ~Tập đều, có dáng, theo tới cùng.
+S Đau~Đau đầu, đau âm ỉ, đau dữ dội, giảm đau.
+S Gặp bác sĩ~Kê đơn, bệnh vặt, di truyền, chấn thương.
+K terminally ill~bệnh giai đoạn cuối
+K an incurable illness~bệnh nan y
+K life-threatening~nguy hiểm tới tính mạng
+K have an attack of asthma~lên cơn hen
+K develop diabetes~mắc bệnh tiểu đường
+K be taken ill~đột ngột đổ bệnh
+C catch a cold~ˌkætʃ ə ˈkoʊld~bị cảm~sneezing face~1~catch a cold / the flu; have a heavy / slight cold~Bị lây: catch. Đang bị: have. Cảm nặng: a heavy cold.~Không nói “strong cold”.~have a strong cold~have a heavy cold~“cold” /koʊld/, kết /ld/.~(cold|colds|flu)
+E Don’t kiss me! I’ve caught a cold.~Đừng hôn mình! Mình bị cảm rồi.
+E I’ve got a heavy cold and a box of tissues.~Mình cảm nặng, ôm hộp khăn giấy.
+E She caught the flu on her birthday.~Cổ dính cúm đúng ngày sinh nhật.
+E Wash your hands to avoid catching a cold.~Rửa tay để khỏi bị cảm.
+T Tôi bị cảm sau khi đi dưới mưa.~I caught a cold after walking in the rain
+T Anh ấy đang bị cảm nặng.~{He's|He has} got a heavy cold~He has a heavy cold
+G If you sleep with wet hair, you’ll {catch a cold}.~Để tóc ướt đi ngủ là bị cảm đó.
+C suffer from hay fever~ˌsʌfər frəm ˈheɪ ˌfiːvər~bị dị ứng phấn hoa~tulip~1~suffer from asthma / hay fever / backache~Bệnh dai dẳng: suffer from. Có from.~Hay fever không phải sốt: là sổ mũi vì phấn hoa.~suffer with from asthma~suffer from asthma~“asthma” /ˈæzmə/, th câm.~(suffer(s|ed|ing)? from|hay fever)
+E I suffer from hay fever, so no flowers, please!~Mình bị dị ứng phấn hoa, đừng tặng hoa nha!
+E He suffers from backache and bad jokes.~Ảnh bị đau lưng, và bị bệnh kể chuyện nhạt.
+E My cat has hay fever. She sneezes at roses.~Con mèo nhà mình dị ứng phấn hoa. Gặp hoa hồng là hắt xì.
+E Many city children suffer from asthma.~Nhiều trẻ em thành phố bị hen suyễn.
+T Em gái tôi bị hen suyễn từ nhỏ.~My [{little|younger}] sister has suffered from asthma since {childhood|she was a child|she was little}
+T Nhiều nhân viên văn phòng bị đau lưng.~Many office workers suffer from {backache|back pain}
+G Bees never {suffer from hay fever}. Lucky them.~Ong chẳng bao giờ dị ứng phấn hoa. Sướng ghê.
+C contract a disease~kənˌtrækt ə dɪˈziːz~nhiễm bệnh (trang trọng)~microbe~~contract malaria / a disease; develop cancer~Contract: nhiễm từ bên ngoài. Develop: bệnh phát dần trong người.~Động từ nhấn con-TRACT, danh từ (hợp đồng) nhấn CON-tract.~receive a disease~contract a disease~“disease” /dɪˈziːz/.~((contract|develop)(s|ed|ing)? (\w+ )?(\w+ )?(disease|diseases|malaria|cancer|diabetes|virus|typhoid|arthritis))
+E My uncle contracted malaria in the jungle.~Chú mình nhiễm sốt rét trong rừng.
+E She developed diabetes at the age of forty.~Bà ấy mắc tiểu đường năm bốn mươi tuổi.
+E You can’t contract a disease from a video, Zoe.~Coi video đâu có lây bệnh được, Zoe.
+E Dirty water causes people to contract serious diseases.~Nước bẩn khiến người ta nhiễm bệnh nặng.
+T Ông ấy bị nhiễm sốt rét khi làm việc ở châu Phi.~He contracted malaria {while|when} [he was] working in Africa
+T Người hút thuốc dễ mắc bệnh ung thư phổi hơn.~Smokers are more likely to {develop|contract|get} lung cancer
+G Travellers can {contract a disease} from one mosquito.~Du khách có thể nhiễm bệnh chỉ vì một con muỗi.
+C be diagnosed with~bi ˌdaɪəɡˈnoʊst wɪð~được chẩn đoán mắc bệnh~stethoscope~~be diagnosed with diabetes / autism~Luôn bị động, đi với with.~Danh từ: a diagnosis /ˌdaɪəɡˈnoʊsɪs/.~diagnosed of~diagnosed with~“diagnosed” /ˌdaɪəɡˈnoʊst/.~(diagnosed|diagnosis)
+E He was diagnosed with a serious love of cheese.~Ảnh được chẩn đoán là mê phô mai trầm trọng.
+E Mum was diagnosed with arthritis last spring.~Mùa xuân rồi mẹ được chẩn đoán bị viêm khớp.
+E The diagnosis was simple: too much sofa.~Chẩn đoán đơn giản: nằm sofa quá nhiều.
+E Cancer is easier to treat when it is diagnosed early.~Ung thư dễ chữa hơn khi được chẩn đoán sớm.
+T Bà tôi được chẩn đoán mắc bệnh tiểu đường.~My {grandmother|grandma} was diagnosed with diabetes
+T Cậu bé được chẩn đoán mắc chứng tự kỷ lúc ba tuổi.~The boy was diagnosed with autism {at the age of three|when he was three|at age three}
+G She {was diagnosed with} asthma and still became a singer.~Cô ấy được chẩn đoán hen suyễn mà vẫn thành ca sĩ.
+C keep fit~ˌkiːp ˈfɪt~giữ dáng, giữ sức khoẻ~runner~1~keep fit / stay healthy~Giữ sức khoẻ tốt nhờ vận động. Mỹ hay nói stay in shape.~Fit còn nghĩa là vừa vặn: These jeans don’t fit.~keep fitness~keep fit~“fit” /fɪt/ ngắn, khác feet.~(k(eep|eeps|ept|eeping)|stay(s|ed|ing)?) (\w+ )?(fit|healthy)
+E I keep fit by running for the bus.~Mình giữ dáng bằng cách chạy theo xe buýt.
+E Grandpa keeps fit by dancing with the broom.~Ông giữ sức khoẻ bằng cách nhảy với cây chổi.
+E Want to keep fit? Get a naughty dog.~Muốn giữ dáng hả? Nuôi một con chó quậy.
+E Walking to work helps people stay healthy.~Đi bộ đi làm giúp người ta khoẻ mạnh.
+T Tôi đi bộ đi làm để giữ dáng.~I walk to work to keep fit~I walk to work to stay fit
+T Bà tôi giữ sức khoẻ bằng cách bơi mỗi sáng.~My {grandmother|grandma} keeps fit by swimming every morning
+G You don’t need a gym to {keep fit}.~Không cần phòng tập cũng giữ dáng được.
+C take regular exercise~ˌteɪk ˌreɡjələr ˈeksərsaɪz~tập thể dục đều đặn~person biking~1~take / get regular exercise; vigorous exercise~Exercise (vận động nói chung) không đếm được: some exercise.~Tập mạnh, ra mồ hôi: vigorous exercise.~make regular exercise~take regular exercise~RE-gu-lar EX-er-cise.~((regular|vigorous|more|enough|some|any|daily|gentle) (\w+ )?exercise|exercise regularly)
+E Does walking to the fridge count as regular exercise?~Đi bộ tới tủ lạnh có tính là tập đều không?
+E You need more exercise. Here, carry my bags.~Bạn cần vận động thêm. Nè, xách túi cho mình.
+E Vigorous exercise? I’ll take the lift, thanks.~Tập nặng á? Thôi mình đi thang máy.
+E Taking regular exercise lowers the risk of heart disease.~Tập thể dục đều giúp giảm nguy cơ bệnh tim.
+T Bác sĩ khuyên tôi tập thể dục đều đặn.~The doctor advised me to {take|get|do} regular exercise~My doctor advised me to {take|get|do} regular exercise
+T Trẻ em không vận động đủ.~{Children|Kids} don't get enough exercise~{Children|Kids} don't {take|do} enough exercise
+G Dogs make sure you {take regular exercise}.~Nuôi chó là bạn buộc phải vận động đều.
+C in good shape~ɪn ˌɡʊd ˈʃeɪp~có thể lực tốt~flexed biceps~1~be in good / bad / great shape; get in shape~Nói cả người lẫn đồ vật: The car’s in good shape.~Không khoẻ, thở dốc: out of shape.~have good shape body~in good shape~“shape” /ʃeɪp/.~((in|into|out of) (\w+ )?shape)
+E For eighty, she’s in great shape!~Tám mươi tuổi mà bà khoẻ ghê!
+E I’m so out of shape, I got tired yawning.~Mình yếu tới mức ngáp cũng mệt.
+E I want to get in shape before the wedding.~Mình muốn lấy lại dáng trước đám cưới.
+E Older people who swim are usually in good shape.~Người lớn tuổi hay bơi thường có thể lực tốt.
+T Ông tôi vẫn còn khoẻ mạnh, rắn rỏi.~My {grandfather|grandpa} is still in {good|great} shape
+T Tôi muốn lấy lại vóc dáng trước mùa hè.~I want to get [back] {in|into} shape before {summer|the summer}
+G The old bike is {in good shape}, just like its owner.~Chiếc xe cũ vẫn còn ngon, y như chủ của nó.
+C stick to a programme~ˌstɪk tu ə ˈproʊɡræm~theo tới cùng một kế hoạch~calendar~~follow a fitness programme; stick to your diet~Follow: làm theo. Stick to: kiên trì, không bỏ ngang.~Dùng cả cho luật, kế hoạch: stick to the plan.~stick with on the plan~stick to the plan~“stick” /stɪk/, quá khứ “stuck”.~((stick|sticks|stuck|sticking) to|fitness (programme|program|plan))
+E I stuck to my diet until ten a.m.~Mình ăn kiêng được tới mười giờ sáng.
+E Stick to the plan! No cake! Oh, is that lemon?~Theo đúng kế hoạch! Không bánh! Ủa, vị chanh hả?
+E She follows a fitness programme from 1983.~Cổ theo chương trình tập từ năm 1983.
+E It is hard to stick to a fitness programme alone.~Tập theo chương trình một mình rất khó bền.
+T Thật khó để theo được một chế độ ăn kiêng.~{It's|It is} {hard|difficult} to stick to a diet
+T Bạn nên kiên trì với chương trình tập luyện của mình.~You should stick to your {fitness|training|exercise} {programme|program|plan}
+G Nobody can {stick to a programme} that has no biscuits.~Chương trình mà không có bánh quy thì ai theo nổi.
+C a splitting headache~ə ˌsplɪtɪŋ ˈhedeɪk~đau đầu như búa bổ~face with head-bandage~1~have a splitting headache~Split là tách đôi: đau như đầu nứt ra.~Headache đếm được: a headache.~a hammer headache~a splitting headache~“headache” /ˈhedeɪk/, ch đọc /k/.~(headache|headaches)
+E I’ve got a splitting headache. Who bought him drums?~Mình đau đầu muốn nứt. Ai mua trống cho nó vậy?
+E One more meeting and I’ll get a splitting headache.~Họp thêm bữa nữa là đầu mình nứt luôn.
+E Tea fixes a headache. Two teas fix a Monday.~Trà trị đau đầu. Hai ly trà trị ngày thứ hai.
+E Staring at screens can cause headaches.~Nhìn màn hình lâu có thể gây đau đầu.
+T Tôi đau đầu như búa bổ nên về nhà sớm.~I had a splitting headache[,] so I went home early
+T Tiếng ồn làm tôi đau đầu.~The noise {gave|gives|is giving} me a headache
+G Loud perfume gives me {a splitting headache}.~Nước hoa nồng làm mình đau đầu như búa bổ.
+C a dull ache~ə ˌdʌl ˈeɪk~cơn đau âm ỉ~tired face~~a dull ache ↔ a sharp pain~Âm ỉ, dai dẳng: dull. Nhói lên: sharp.~Dull còn nghĩa là chán, xám xịt: a dull day.~a small quiet hurt~a dull ache~“ache” /eɪk/, ch đọc /k/.~(dull (ache|pain)|sharp pain)
+E It’s just a dull ache now. I can dance slowly.~Giờ chỉ còn âm ỉ. Mình nhảy chậm được rồi.
+E There’s a sharp pain when I do this. Then stop doing it!~Làm vầy là đau nhói. Thì đừng làm nữa!
+E I feel a dull ache in my knee before it rains.~Trời sắp mưa là đầu gối mình đau âm ỉ.
+E A dull ache in the back may come from bad posture.~Đau lưng âm ỉ có thể do ngồi sai tư thế.
+T Tôi bị đau âm ỉ ở vai.~I have a dull ache in my shoulder~{I've|I have} got a dull ache in my shoulder
+T Anh ấy cảm thấy đau nhói ở chân.~He felt a sharp pain in his {leg|foot}~He feels a sharp pain in his {leg|foot}
+G After the garden work, {a dull ache} moved into my back.~Làm vườn xong, cơn đau âm ỉ dọn vô lưng mình ở.
+C excruciating pain~ɪkˌskruːʃieɪtɪŋ ˈpeɪn~đau không chịu nổi~loudly crying face~~be in / suffer excruciating / unbearable / great pain~Đang đau: be in pain, có in.~Excruciating mạnh hơn very bad nhiều.~very pain~in terrible pain~ex-CRU-ci-a-ting, nhấn “cru”.~((excruciating|unbearable|terrible|great|severe) pain|in (a lot of |so much )?pain)
+E I stood on a toy brick. Excruciating pain!~Mình đạp trúng cục đồ chơi. Đau thấu trời!
+E He’s in terrible pain. He watched the match.~Ảnh đau đớn lắm. Ảnh vừa coi trận đấu.
+E She was in so much pain that she sang.~Cổ đau quá trời nên cất tiếng hát luôn.
+E Some patients suffer unbearable pain every day.~Có bệnh nhân ngày nào cũng đau không chịu nổi.
+T Cô ấy đang rất đau.~{She's|She is} in {great|terrible|severe|a lot of} pain
+T Anh ấy đau không chịu nổi suốt đêm.~He was in {excruciating|unbearable|terrible} pain all night~He suffered {excruciating|unbearable|terrible} pain all night
+G Stepping on that brick means {excruciating pain}.~Đạp trúng cục đó là đau thấu trời.
+C relieve the pain~rɪˌliːv ðə ˈpeɪn~làm giảm đau~pill~1~relieve / ease / alleviate the pain; painkillers~Thuốc giảm đau: painkillers. Trang trọng nhất: alleviate.~Relieve cũng đi với stress: relieve stress.~reduce down the pain~relieve the pain~re-LIEVE /rɪˈliːv/.~((reliev|eas|alleviat)(e|es|ed|ing) (the |your |my |his |her )?(\w+ )?(pain|stress|headache|it)|painkillers?)
+E Laughing relieves the pain. Tell me a joke!~Cười là bớt đau. Kể chuyện cười đi!
+E Did the tablets ease your headache?~Uống thuốc có đỡ nhức đầu không?
+E A hot bath eases the pain. Two make you a prune.~Tắm nước nóng giảm đau. Tắm hai lần thì nhăn như mận khô.
+E Exercise is a good way to relieve stress.~Tập thể dục là cách tốt để giảm căng thẳng.
+T Thuốc này sẽ làm giảm cơn đau.~This medicine will {relieve|ease} the pain~These tablets will {relieve|ease} the pain
+T Tôi nghe nhạc để giảm căng thẳng.~I listen to music to relieve [my] stress
+G Ice helps to {relieve the pain}.~Chườm đá giúp giảm đau.
+C prescribe medicine~prɪˌskraɪb ˈmedɪsn~kê đơn thuốc~man health worker~1~prescribe tablets; take medicine; a prescription~Bác sĩ: prescribe. Bệnh nhân: take (không phải drink, eat).~“Uống thuốc” là take medicine.~drink medicine~take medicine~“medicine” /ˈmedɪsn/, chỉ hai âm.~((prescrib)(e|es|ed|ing)|(t(ake|akes|ook|aking|aken)) (\w+ )?(\w+ )?(medicine|tablets?|pills?|antibiotics)|prescription)
+E The doctor prescribed rest and no work emails!~Bác sĩ kê đơn: nghỉ ngơi, cấm đọc thư công việc!
+E Take this medicine with food, not with coffee.~Uống thuốc này lúc no, đừng uống với cà phê.
+E He takes his tablets with a spoon of honey.~Ảnh uống thuốc với một muỗng mật ong.
+E Doctors should not prescribe antibiotics for a cold.~Bác sĩ không nên kê kháng sinh trị cảm.
+T Bác sĩ kê cho tôi vài viên thuốc.~The doctor prescribed [me] some {tablets|pills}~The doctor prescribed some {tablets|pills} for me
+T Bạn uống thuốc này hai lần một ngày.~{You take|Take|You should take} this medicine twice a day
+G She {prescribed medicine} and a week by the sea.~Bác sĩ kê thuốc và một tuần ở biển.
+C a minor ailment~ə ˌmaɪnər ˈeɪlmənt~bệnh vặt~bandage~~a minor / trivial ailment ↔ a serious illness~Sổ mũi, đau bụng nhẹ. Bệnh nặng: a serious illness.~Lịch sự khi nói về bệnh nhẹ, dùng trong viết.~a small disease~a minor ailment~“ailment” /ˈeɪlmənt/.~((minor|trivial|common) (ailment|ailments|illness|illnesses)|serious illness(es)?)
+E He sees a doctor for every minor ailment.~Bệnh vặt gì ảnh cũng đi bác sĩ.
+E Is a broken nail a minor ailment or a tragedy?~Gãy móng là bệnh vặt hay là bi kịch?
+E It’s a serious illness, but she’s very brave.~Bệnh nặng đó, nhưng cổ rất kiên cường.
+E Pharmacists can help with minor ailments.~Dược sĩ có thể giúp chữa bệnh vặt.
+T Anh ấy nghỉ làm vì những bệnh vặt.~He takes {time|days} off [work] for minor ailments~He takes {time|days} off [work] for minor illnesses
+T Đó không phải là một căn bệnh nghiêm trọng.~{It's not|It isn't|It is not} a serious illness
+G Grandma treats every {minor ailment} with ginger.~Bệnh vặt nào bà cũng trị bằng gừng.
+C run in the family~ˌrʌn ɪn ðə ˈfæməli~di truyền trong nhà~family man woman girl boy~1~run in the family / in my family~Dùng cho bệnh, tính cách, tài năng: Good looks run in our family.~Không nói “run in the blood of family”.~inherit in the family~run in the family~Nối “run in” thành /rʌnɪn/.~r(un|uns|an|unning) in (\w+ )?famil(y|ies)
+E Bad eyesight runs in our family. So do cakes.~Mắt kém là của gia truyền. Bánh ngọt cũng vậy.
+E Being late runs in my family. Sorry!~Đi trễ là gen nhà mình. Xin lỗi nha!
+E Does curly hair run in the family?~Tóc xoăn là di truyền hả?
+E Heart disease often runs in families.~Bệnh tim thường di truyền trong gia đình.
+T Bệnh tiểu đường di truyền trong gia đình tôi.~Diabetes runs in my family
+T Năng khiếu âm nhạc là gen của nhà cô ấy.~Musical talent runs in her family
+G Big ears {run in the family}. So do big hearts.~Tai to là gen nhà mình. Tim to cũng vậy.
+D clinic~Phòng khám~Zoe tin mình sắp nguy tới nơi.
+Z worry~Doctor, I’ve got {a splitting headache}!~Bác sĩ ơi, đầu em đau như búa bổ!
+H tease~I’m not the doctor. I’m Hana.~Mình đâu phải bác sĩ. Mình là Hana.
+Z sad~I also have {a dull ache} here. And here. And my hat hurts.~Em còn đau âm ỉ chỗ này. Chỗ này nữa. Đội nón cũng đau.
+H ask~Did you stay up all night watching films?~Bạn thức nguyên đêm coi phim hả?
+Z calm~Maybe. But headaches {run in my family}!~Chắc vậy. Nhưng nhà mình ai cũng hay đau đầu!
+H warm~So does drama. Drink some water.~Nhà bạn ai cũng hay làm quá nữa. Uống nước đi.
+Z ask~Will the doctor {prescribe} chocolate?~Bác sĩ có kê sô-cô-la không?
+H tease~Only if I’m the doctor. Eat this.~Chỉ khi mình là bác sĩ. Ăn nè.
+D home~Hắt xì~Mùa xuân tới, cả nhà đầy phấn hoa.
+H sad~Achoo! I think I’ve {caught a cold}.~Hắt xì! Chắc mình bị cảm rồi.
+Z ask~Or do you {suffer from hay fever}? It’s spring.~Hay bạn dị ứng phấn hoa? Mùa xuân mà.
+H worry~I read online that I’ve {contracted a disease}. A rare one!~Mình đọc trên mạng là mình nhiễm bệnh. Bệnh hiếm!
+Z calm~Close the laptop. It’s {a minor ailment}, Hana.~Gập máy lại. Bệnh vặt thôi Hana.
+H sad~My nose is a tap, and my eyes are soup.~Mũi mình như vòi nước, mắt mình như nồi súp.
+Z warm~Here. Ginger tea, honey, and my best blanket.~Nè. Trà gừng, mật ong, và cái mền xịn nhất của mình.
+H warm~You’d make a lovely nurse.~Bạn mà làm y tá là dễ thương lắm.
+Z tease~Good. That’s five dollars.~Tốt. Năm đô nha.
+D park~Kế hoạch giữ dáng~Zoe vừa mua đôi giày chạy màu hồng.
+Z cheer joy~New shoes, new me! I’m going to {keep fit}!~Giày mới, con người mới! Mình sẽ giữ dáng!
+H ask~Will you {stick to the plan} this time?~Lần này có theo tới cùng không đó?
+Z calm~Yes! {Regular exercise}, every day, until Friday.~Có! Tập đều, mỗi ngày, cho tới thứ sáu.
+H tease~It’s Thursday, Zoe.~Hôm nay thứ năm rồi, Zoe.
+Z worry~Look at that grandpa! He’s {in great shape}!~Nhìn ông cụ kìa! Khoẻ dữ!
+H wow~He’s passed us twice. Pushing a baby!~Ông vượt tụi mình hai lần rồi. Còn đẩy em bé nữa!
+Z sad~I need to sit down. Is that an ice cream van?~Mình cần ngồi xuống. Xe kem kìa phải không?
+H joy~That’s the fastest I’ve ever seen you run!~Lần đầu mình thấy bạn chạy nhanh vậy đó!
+D kitchen~Cục đồ chơi~Nửa đêm, Zoe đi chân trần vào bếp.
+Z wow~Aaah! My foot! {Excruciating pain}!~Á! Chân mình! Đau thấu trời!
+H worry~What happened? Is it broken?~Chuyện gì vậy? Gãy hả?
+Z sad~I stepped on your tiny plastic castle.~Mình đạp trúng cái lâu đài nhựa tí hon của bạn.
+H wow sad~My castle! Is the king all right?~Lâu đài của mình! Nhà vua có sao không?
+Z tease~The king? I’ve {been diagnosed with} a flat foot!~Nhà vua hả? Mình bị chẩn đoán bẹp chân rồi nè!
+H calm~Sit. Ice will {ease the pain}.~Ngồi đi. Chườm đá là đỡ đau.
+Z calm~Oh. That’s better. What’s for midnight snack?~Ồ. Đỡ rồi. Ăn khuya có gì vậy?
+H warm~Toast. Eat it standing on one leg.~Bánh mì nướng. Đứng một chân mà ăn.
+M I ___ a cold on the plane.~caught/took/got up/held~bị (cảm)/lấy/thức dậy/giữ~Catch a cold.
+M She ___ from asthma.~suffers/has/hurts/pains~bị (bệnh dai dẳng)/có (không đi với from)/làm đau/gây đau~Suffer from.
+M He was ___ with diabetes last year.~diagnosed/discovered/recognised/decided~được chẩn đoán/được phát hiện/được nhận ra/quyết định~Diagnosed with.
+M Remember to ___ your medicine after dinner.~take/drink/eat/swallow up~uống (thuốc)/uống (nước)/ăn/nuốt chửng~Take medicine.
+M I’ve got a ___ headache.~splitting/breaking/cutting/hitting~như búa bổ/đang vỡ/đang cắt/đang đánh~A splitting headache.
+M These tablets will ___ the pain.~relieve/relief/believe/remain~làm giảm/sự giảm nhẹ (danh từ)/tin/còn lại~Relieve the pain.
+M Red hair ___ in our family.~runs/goes/walks/comes~di truyền (run in)/đi/đi bộ/tới~Run in the family.
+M You must ___ to your fitness programme.~stick/stay/glue/catch~kiên trì (stick to)/ở lại/dán keo/bắt~Stick to.
+F I drink this medicine twice a day.~drink~take~Take medicine.
+F She has a strong cold today.~strong~heavy,bad~A heavy cold.
+F He suffers of backache.~of~from~Suffer from.
+F My grandmother makes regular exercise.~makes~takes,gets,does~Take regular exercise.
+F She was diagnosed by cancer in May.~by~with~Diagnosed with.
+F I’m on pain. Call the doctor!~on~in~In pain.
+F Hay fever goes in my family.~goes~runs~Run in the family.
+F I’m going to the gym to get by shape.~by~in,into~Get in shape.
+Y Gọi báo nghỉ làm vì đau đầu:~I’ve got a splitting headache. / I’ve got a breaking headache. / My head is splitting hurt. / I’ve got a hammer in head.~Tôi đau đầu như búa bổ. / (sai tính từ) / (sai ngữ pháp) / (dịch từng chữ)~A splitting headache.
+Y Bác sĩ dặn uống thuốc:~Take this medicine twice a day. / Drink this medicine twice a day. / Eat this medicine two times day. / Use mouth this medicine twice.~Uống thuốc này hai lần một ngày. / (drink dùng cho nước) / (eat dùng cho đồ ăn) / (sai cụm)~Take medicine.
+Y Speaking: How do you keep fit?~I take regular exercise and stay healthy. / I make regular exercise and stay health. / I do exercise regular for keep fitness. / I have a regular exercising fit.~Tôi tập thể dục đều và giữ sức khoẻ. / (sai động từ, sai từ loại) / (sai trạng từ) / (sai cụm)~Take regular exercise.
+Y Hắt xì liên tục mỗi mùa hoa:~I suffer from hay fever. / I suffer hay hot. / I’m suffering of flower fever. / I have a grass cold.~Mình bị dị ứng phấn hoa. / (sai cụm) / (phải là from) / (sai cụm)~Hay fever.
+Y Cả nhà ai cũng cận:~Bad eyesight runs in the family. / Bad eyesight goes with family. / Bad eyesight walks in family. / Bad eyesight is the family run.~Mắt kém là di truyền trong nhà. / (sai cụm) / (sai động từ) / (sai trật tự)~Run in the family.
+Y Khen bà ngoại tám mươi tuổi:~You’re in great shape, Grandma! / You’re a great shape, Grandma! / You have good shapes, Grandma! / You’re shaped well, Grandma!~Bà khoẻ ghê, bà ơi! / (thiếu in) / (sai cụm) / (sai nghĩa)~In great shape.
+V The doctor who whistled~Vị bác sĩ hay huýt sáo~Dr Lan never wore a white coat. She whistled. Children who {were in pain} stopped crying to listen. One day a rich man came with {a splitting headache}, {a dull ache} in his chest and a phone in each hand. He {suffered from} everything. “Can you {prescribe} something strong?” he asked. She wrote two lines on paper. He read them in the lift: “{Take regular exercise}. Call your brother.” He laughed, then he stopped laughing. That evening they walked by the river. They argued about who had {caught more colds} as a boy. Bad jokes {ran in the family}. The headache was gone by the bridge.~Bác sĩ Lan không bao giờ mặc áo blouse trắng. Cô huýt sáo. Trẻ con đang đau cũng nín khóc để nghe. Một hôm, một người giàu tới khám với cơn đau đầu như búa bổ, ngực đau âm ỉ và mỗi tay một cái điện thoại. Bệnh gì ông cũng có. “Cô kê cho tôi loại nào mạnh được không?” ông hỏi. Cô viết hai dòng ra giấy. Ông đọc trong thang máy: “Tập thể dục đều. Gọi cho em trai ông đi.” Ông cười, rồi ngừng cười. Chiều đó hai anh em đi bộ dọc bờ sông. Họ cãi nhau xem hồi nhỏ ai bị cảm nhiều hơn. Chuyện cười nhạt là gia truyền. Đi tới cây cầu thì ông hết đau đầu.

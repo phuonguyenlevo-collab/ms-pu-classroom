@@ -1,0 +1,198 @@
+U 24~Music~Nhạc bắt tai, nhạc sống, giai điệu ám ảnh, và anh hàng xóm mới tập ghi-ta. Unit này để bạn kể về gu nhạc của mình cho thật hay.
+S Tả giai điệu~Bắt tai, da diết, nhạc nền, ầm ĩ.
+S Đi nghe nhạc~Nhạc sống, lưu diễn, bản hit.
+S Tập chơi nhạc~Bắt đầu học, gảy, lên dây, năng khiếu.
+S Nghệ sĩ và khán giả~Sáng tác, tách solo, người hâm mộ.
+K a debut album~album đầu tay
+K easy listening~nhạc nhẹ dễ nghe
+K a rap artist~nghệ sĩ rap
+K up-tempo~nhịp nhanh
+K conduct an orchestra~chỉ huy dàn nhạc
+K musical heritage~di sản âm nhạc
+C a catchy tune~ə ˌkætʃi ˈtuːn~giai điệu bắt tai~musical notes~1~a catchy tune / song~Nghe một lần là hát theo, dính hoài trong đầu.~Dính trong đầu: It’s stuck in my head!~an easy catch song~a catchy tune~“catchy” /ˈkætʃi/.~(catchy( \w+)?|stuck in my head)
+E That tune’s so catchy, my dog hums it.~Giai điệu bắt tai tới mức con chó nhà mình cũng ư ử theo.
+E Now it’s stuck in my head. Thanks a lot!~Giờ nó dính luôn trong đầu mình. Cảm ơn nhiều nha!
+E He writes catchy songs about vegetables.~Anh ấy viết mấy bài hát bắt tai về rau củ.
+E Advertisers use catchy tunes to sell products.~Dân quảng cáo dùng giai điệu bắt tai để bán hàng.
+T Bài hát này có giai điệu rất bắt tai.~This song has a [very|really] catchy tune
+T Bài hát đó cứ dính trong đầu tôi.~That song is stuck in my head
+G Beware! {A catchy tune} can last three days.~Cẩn thận! Giai điệu bắt tai có thể dính ba ngày.
+C a haunting melody~ə ˌhɔːntɪŋ ˈmelədi~giai điệu da diết, ám ảnh~violin~~a haunting melody / voice / story~Đẹp, hơi buồn, nghe xong nhớ mãi. Là lời khen.~Haunted lại là có ma: a haunted house.~a haunted melody~a haunting melody~“haunting” /ˈhɔːntɪŋ/, h đọc rõ.~haunting (\w+ )?(\w+)
+E It’s a haunting melody. I cried on the bus.~Giai điệu da diết quá. Mình khóc trên xe buýt.
+E She has a haunting voice, like rain at night.~Giọng cô ấy da diết như mưa đêm.
+E He hummed a haunting old song in the lift.~Ông ấy ngân nga một bài hát cũ da diết trong thang máy.
+E The film is famous for its haunting music.~Bộ phim nổi tiếng nhờ phần nhạc da diết.
+T Bộ phim có một giai điệu ám ảnh.~The {film|movie} has a haunting {melody|tune}
+T Cô ấy có một giọng hát da diết.~She has a haunting voice
+G An old man played {a haunting melody} on the bridge.~Một ông cụ chơi giai điệu da diết trên cầu.
+C background music~ˈbækɡraʊnd ˌmjuːzɪk~nhạc nền~radio~1~play / have background music; put on some music~Music không đếm được: some music, a piece of music.~Mở nhạc: put on some music, không nói open music.~open a background music~put on background music~BACK-ground, nhấn đầu.~(background music|(put|puts|putting) (on )?(some |the )?music( on)?)
+E Put some music on. It’s too quiet in here.~Mở nhạc lên đi. Im quá.
+E I can’t study without background music.~Không có nhạc nền là mình học không được.
+E Is this background music or an alarm?~Đây là nhạc nền hay chuông báo cháy vậy?
+E Shops play background music to make people stay.~Cửa hàng mở nhạc nền để giữ chân khách.
+T Quán cà phê luôn mở nhạc nền nhẹ nhàng.~The {café|cafe|coffee shop} always plays {soft|gentle|quiet} background music
+T Chúng ta mở nhạc lên nhé?~Shall we put on some music~Shall we put some music on
+G Rain makes the best {background music}.~Tiếng mưa là nhạc nền hay nhất.
+C blast out~ˌblæst ˈaʊt~vang ầm ĩ~loudspeaker~~music blasts out from / of sth~Âm thanh cực to phát ra từ loa, xe, cửa sổ.~Chủ ngữ là music, hoặc The speakers blasted out…~music shouts out~music blasts out~Nhấn OUT.~blast(s|ed|ing)? (\w+ )?(\w+ )?out
+E Music was blasting out at six in the morning!~Sáu giờ sáng mà nhạc vang ầm ĩ!
+E Love songs blasted out of a rubbish truck.~Nhạc tình ầm ĩ phát ra từ xe rác.
+E My speakers blast out everything, even the news.~Loa nhà mình mở gì cũng ầm ầm, cả thời sự.
+E Loud music blasting out of bars annoys residents.~Nhạc ầm ĩ từ các quán bar làm cư dân khó chịu.
+T Nhạc vang ầm ĩ từ căn hộ bên cạnh.~Music was blasting out {of|from} the {flat|apartment} next door~Music blasted out {of|from} the {flat|apartment} next door
+T Những chiếc loa phát nhạc ầm ĩ suốt đêm.~The speakers blasted out music all night
+G A trumpet {blasted out} and the baby laughed.~Tiếng kèn vang ầm lên, còn em bé thì cười.
+C live music~ˌlaɪv ˈmjuːzɪk~nhạc sống~microphone~1~live music; a live performance; play live~Live ở đây là tính từ, đọc /laɪv/, không phải /lɪv/.~Không nói “alive music”.~alive music~live music~“live” /laɪv/, vần với five.~(live (music|performances?|show|concerts?|bands?|album|jazz)|play(s|ed|ing)? live)
+E There’s live music tonight. A man and a spoon!~Tối nay có nhạc sống. Một ông và một cái muỗng!
+E I’d rather hear a band play live.~Mình thích nghe ban nhạc chơi trực tiếp hơn.
+E Nothing beats a live concert in the rain.~Không gì bằng nghe nhạc sống dưới mưa.
+E Many restaurants offer live music at weekends.~Nhiều nhà hàng có nhạc sống vào cuối tuần.
+T Tôi thích nghe nhạc sống hơn nghe nhạc trên điện thoại.~I prefer live music to music on my phone~I like live music more than music on my phone
+T Quán bar này có nhạc sống vào tối thứ sáu.~This bar has live music on Friday nights~This bar has live music on {Fridays|Friday evenings}
+G {Live music} makes even bad soup taste good.~Có nhạc sống thì súp dở cũng thành ngon.
+C go on tour~ˌɡoʊ ɑːn ˈtʊr~đi lưu diễn~oncoming bus~1~go / be on tour (with sb)~Đi diễn nhiều nơi. Không có a: on tour.~Go on a tour (có a) là đi tham quan có hướng dẫn.~go to tour~go on tour~“tour” /tʊr/.~(on (\w+ )?tour|world tour)
+E The band’s going on tour in a school bus!~Ban nhạc đi lưu diễn bằng xe buýt trường!
+E They’re on tour, so who’s feeding the fish?~Họ đang đi lưu diễn, vậy ai cho cá ăn?
+E Her world tour starts in my small town.~Chuyến lưu diễn thế giới của cô ấy bắt đầu ở thị trấn nhỏ của mình.
+E Many artists earn more by going on tour.~Nhiều nghệ sĩ kiếm nhiều tiền hơn nhờ lưu diễn.
+T Ban nhạc sẽ đi lưu diễn vào năm sau.~The band {will go|is going} on tour next year
+T Họ đang đi lưu diễn ở châu Âu.~{They're|They are} on tour in Europe
+G Dad {went on tour} with a circus band once.~Có lần ba mình đi lưu diễn với ban nhạc xiếc.
+C a massive hit~ə ˌmæsɪv ˈhɪt~bản hit cực lớn~chart increasing~~have / be a big / massive hit~Khen thành công vang dội: a massive hit, a big hit.~Số một bảng xếp hạng: a number one hit.~a very hot song~a massive hit~MAS-sive /ˈmæsɪv/.~((massive|big|huge|number one|another|first|summer|only) (\w+ )?hits?)
+E It was a massive hit in 1985. Mum still dances.~Bài đó cực hot năm 1985. Mẹ mình còn nhảy.
+E They had one big hit, then opened a bakery.~Họ có một bản hit lớn, rồi mở tiệm bánh.
+E My lullaby is a massive hit with babies.~Bài ru của mình cực được các em bé mê.
+E A massive hit can change a singer’s life.~Một bản hit lớn có thể đổi đời ca sĩ.
+T Bài hát là một bản hit cực lớn vào năm 2015.~The song was a {massive|huge|big} hit in 2015
+T Họ đang hy vọng có thêm một bản hit lớn.~{They're|They are} hoping for another {big|massive|huge} hit
+G He sings {his only hit} at every wedding.~Đám cưới nào ảnh cũng hát bản hit duy nhất của mình.
+C make an impact~ˌmeɪk ən ˈɪmpækt~tạo dấu ấn, gây ảnh hưởng~high voltage~1~make / have a big impact on sb/sth~Dùng được mọi chủ đề, rất đáng nhớ cho Writing.~Đi với ON, không phải “impact to”.~make impact to~make an impact on~IM-pact (danh từ), nhấn đầu.~(mak(e|es|ing)|made|ha(ve|s|d|ving)) (such )?(a|an) (\w+ )?(\w+ )?impact
+E The new singer made a big impact. She broke the stage!~Ca sĩ mới để lại dấu ấn lớn. Cổ làm sập sân khấu!
+E One teacher made a huge impact on me.~Một người thầy đã ảnh hưởng rất lớn tới mình.
+E My drumming had an impact on the neighbours. They moved.~Tiếng trống của mình tác động tới hàng xóm. Họ dọn đi.
+E Music can have a positive impact on mental health.~Âm nhạc có thể tác động tích cực tới tinh thần.
+T Âm nhạc có tác động lớn đến tâm trạng của tôi.~Music has a {big|great|huge|strong} impact on my mood
+T Ban nhạc trẻ này đã tạo được dấu ấn lớn.~This young band has made a {big|huge|great} impact~This young band made a {big|huge|great} impact
+G One quiet song can {make a huge impact}.~Một bài hát nhẹ nhàng có thể để lại dấu ấn rất lớn.
+C take up the guitar~ˌteɪk ʌp ðə ɡɪˈtɑːr~bắt đầu học ghi-ta~guitar~1~take up the guitar / the piano / yoga~Bắt đầu một sở thích mới. Nhạc cụ có the.~Nhớ: play the piano, play football (không the).~take up guitar~take up the guitar~Nối “take up” thành /teɪˈkʌp/.~t(ake|akes|ook|aken|aking) up
+E I’ve taken up the guitar. My fingers hate me.~Mình mới tập ghi-ta. Mấy ngón tay ghét mình lắm.
+E Grandpa took up the drums at seventy!~Ông mình bảy mươi tuổi mới tập đánh trống!
+E Don’t take up the violin in a small flat.~Ở căn hộ nhỏ thì đừng tập vĩ cầm.
+E Adults who take up an instrument feel less stressed.~Người lớn tập nhạc cụ thấy bớt căng thẳng.
+T Anh trai tôi vừa bắt đầu học ghi-ta.~My [{older|elder|big}] brother has [just|recently] taken up the guitar~My brother just took up the guitar
+T Tôi muốn học đàn dương cầm.~I want to take up the piano~{I'd|I would} like to take up the piano
+G She {took up the piano} to scare the mice away.~Cô ấy tập dương cầm để đuổi chuột.
+C strum a guitar~ˌstrʌm ə ɡɪˈtɑːr~gảy ghi-ta (quạt dây)~musical note~~strum a guitar~Quạt cả bàn tay qua các dây, kiểu đệm hát.~Quá khứ gấp đôi m: strummed.~scratch a guitar~strum a guitar~“strum” /strʌm/.~strum(s|med|ming)?
+E He strums his guitar and stares at the moon.~Anh ấy gảy ghi-ta rồi nhìn trăng.
+E Can you play, or do you just strum?~Bạn biết chơi thật hay chỉ gảy gảy vậy?
+E Someone was strumming a guitar on the beach.~Có ai đó đang gảy ghi-ta trên bãi biển.
+E Beginners usually learn to strum first.~Người mới thường học quạt dây trước.
+T Anh ấy đang ngồi gảy ghi-ta trên cầu thang.~{He's|He is|He was} [sitting] on the stairs[,] strumming {a|his} guitar~{He's|He is|He was} strumming {a|his} guitar on the stairs
+T Tôi thấy cô ấy gảy ghi-ta trong công viên.~I saw her strumming a guitar in the park
+G Dad {strums a guitar} and forgets all the words.~Ba gảy ghi-ta mà quên sạch lời.
+C tune a guitar~ˌtuːn ə ɡɪˈtɑːr~lên dây đàn~level slider~~tune an instrument; in tune ↔ out of tune~Tune vừa là danh từ (giai điệu) vừa là động từ (lên dây).~Hát lạc tông: sing out of tune.~tone a guitar~tune a guitar~“tune” /tuːn/.~(tun(e|es|ed|ing) (\w+ )?(guitar|piano|violin|instruments?|it|strings)|(in|out of) tune)
+E I tuned my guitar for an hour. Then we left.~Mình lên dây đàn cả tiếng. Rồi tụi mình về.
+E You sing out of tune, but with so much love!~Bạn hát lạc tông, mà nhiều tình cảm lắm!
+E Who tuned this piano? A horse?~Ai lên dây cây đàn này vậy? Con ngựa hả?
+E Musicians tune their instruments before a concert.~Nhạc công lên dây nhạc cụ trước buổi diễn.
+T Bạn nên lên dây đàn ghi-ta trước khi chơi.~You should tune {the|your} guitar before {you play|playing}
+T Cây đàn dương cầm này bị lạc tông.~This piano is out of tune
+G He {tunes his guitar} more than he plays it.~Anh ấy lên dây nhiều hơn là chơi.
+C musical talent~ˌmjuːzɪkl ˈtælənt~năng khiếu âm nhạc~musical score~1~have (a lot of) musical talent; no musical talent whatsoever~Whatsoever nhấn mạnh: hoàn toàn không.~Có khiếu: have a talent for music.~music talent~musical talent~MU-si-cal TA-lent.~(musical (talent|ability|gift)|talent for)
+E I have no musical talent whatsoever. Want to hear?~Mình không có chút năng khiếu nào. Muốn nghe không?
+E Her musical talent comes from her grandmother.~Năng khiếu nhạc của cổ là từ bà ngoại.
+E He’s got a real talent for finding bad songs.~Anh ấy có biệt tài tìm nhạc dở.
+E Schools should help develop children’s musical talent.~Trường học nên giúp trẻ phát triển năng khiếu nhạc.
+T Tôi không có năng khiếu âm nhạc.~I have no musical talent~I don't have any musical talent
+T Con gái cô ấy có năng khiếu âm nhạc.~Her daughter has [a lot of|great] musical talent~Her daughter has a talent for music
+G {Musical talent} helps, but practice helps more.~Có khiếu thì tốt, nhưng luyện tập tốt hơn.
+C a piece of music~ə ˌpiːs əv ˈmjuːzɪk~một bản nhạc~musical keyboard~~a piece of music; play / learn a piece~Music không đếm được nên phải nói a piece of music.~Có lời để hát mới gọi là song.~a music~a piece of music~Nối “piece of” thành /piːsəv/.~piece(s)? (of music|for|on|by|called|every|in)
+E It’s a lovely piece of music. Who’s it by?~Bản nhạc hay quá. Của ai vậy?
+E I’ve got to play a piece for my teacher.~Mình phải chơi một bản cho cô giáo nghe.
+E This piece of music always makes me hungry.~Bản này lúc nào cũng làm mình đói bụng.
+E A short piece of music can calm a noisy class.~Một bản nhạc ngắn có thể làm lớp ồn dịu lại.
+T Đây là bản nhạc yêu thích của tôi.~This is my favourite piece of music~This is my favorite piece of music
+T Cô ấy chơi một bản nhạc buồn trên đàn dương cầm.~She played a sad piece of music on the piano
+G He wrote {a piece of music} for his goldfish.~Anh ấy viết một bản nhạc tặng con cá vàng.
+C compose music~kəmˌpoʊz ˈmjuːzɪk~soạn nhạc, sáng tác~pencil~~compose / write music; compose a piece~Người soạn nhạc: composer. Viết bài hát: write a song.~Không dùng “make a song” trong bài viết trang trọng.~create up music~compose music~com-POSE /kəmˈpoʊz/.~(compos(e|es|ed|ing)|(wr(ite|ites|ote|itten|iting)) (\w+ )?(\w+ )?(songs?|music|lyrics))
+E She composed this in the bath!~Cô ấy sáng tác bản này trong bồn tắm!
+E I wrote a song about my broken umbrella.~Mình viết bài hát về cây dù gãy của mình.
+E He composes music for computer games.~Anh ấy soạn nhạc cho trò chơi điện tử.
+E Computers can now compose simple pieces of music.~Giờ máy tính có thể soạn những bản nhạc đơn giản.
+T Anh ấy sáng tác nhạc cho phim.~He {composes|writes} music for films~He {composes|writes} film music
+T Cô ấy viết một bài hát về mẹ mình.~She wrote a song about her {mother|mum|mom}
+G Mozart {composed music} when he was five.~Mozart sáng tác nhạc từ hồi năm tuổi.
+C go solo~ˌɡoʊ ˈsoʊloʊ~tách ra hát riêng~singer~~go solo; a solo album / artist~Rời nhóm, ra riêng. Không có to hay a.~Dùng vui được cho chuyện khác: go solo at work (ra làm riêng).~go to solo~go solo~“solo” /ˈsoʊloʊ/.~(g(o|oes|oing|one) solo|went solo|solo (artist|album|career|singer|show))
+E The drummer went solo. It’s just drums now.~Tay trống tách ra riêng. Giờ chỉ toàn trống.
+E She’s going solo! What about the rest of us?~Cổ ra hát riêng rồi! Còn tụi mình thì sao?
+E His solo album sold nine copies.~Album riêng của ảnh bán được chín bản.
+E Many singers go solo after a few years.~Nhiều ca sĩ tách ra hát riêng sau vài năm.
+T Cô ấy rời nhóm và hát solo vào năm 2015.~She left the {band|group} and went solo in 2015
+T Tại sao anh ấy muốn tách ra hát riêng?~Why does he want to go solo
+G He {went solo} because nobody shared the snacks.~Anh ấy tách nhóm vì không ai chia đồ ăn vặt.
+C have a huge following~ˌhæv ə ˌhjuːdʒ ˈfɑːloʊɪŋ~có đông người hâm mộ~raising hands~1~have a huge / loyal following; adoring fans~Following ở đây là danh từ: lượng người hâm mộ.~Trên mạng: She has two million followers.~have many followings~have a huge following~FOL-low-ing, nhấn đầu.~((huge|loyal|big|large|small|massive|wide) (\w+ )?following|(adoring|loyal|crazy) fans|wider audience)
+E The band has a huge following in Japan.~Ban nhạc có rất đông người hâm mộ ở Nhật.
+E He waved to his adoring fans. Both of them.~Ảnh vẫy tay chào người hâm mộ. Cả hai người.
+E Our cat has a loyal following on the street.~Con mèo nhà mình có hội hâm mộ trung thành ngoài đường.
+E Social media helps artists reach a wider audience.~Mạng xã hội giúp nghệ sĩ tới được nhiều khán giả hơn.
+T Ca sĩ này có rất đông người hâm mộ ở châu Á.~This singer has a {huge|big|large|massive} following in Asia
+T Người hâm mộ cuồng nhiệt đã đợi cô ấy hàng giờ.~{Her adoring|Adoring} fans waited for her for hours
+G Bad singers can {have a huge following}, too.~Hát dở cũng có thể đông người hâm mộ.
+D home~Cây ghi-ta mới~Zoe ôm về một cây đàn to đùng.
+Z joy cheer~Look! I’ve {taken up the guitar}!~Nhìn nè! Mình bắt đầu học ghi-ta rồi!
+H ask~Great! Can you play {a piece of music}?~Hay quá! Bạn chơi được bản nào chưa?
+Z calm~Not yet. The first week’s all about {tuning it}.~Chưa. Tuần đầu chỉ toàn lên dây thôi.
+H worry~It sounds like a cat in a washing machine.~Nghe như con mèo trong máy giặt.
+Z tease~That’s called practice. Wait, I can {strum}!~Đó gọi là tập luyện. Khoan, mình gảy được nè!
+H wow~Zoe! That’s nearly a song!~Zoe! Gần thành bài hát rồi đó!
+Z joy~Really? Do I have {musical talent}?~Thật hả? Mình có khiếu âm nhạc không?
+H warm~You have a very strong arm.~Bạn có cánh tay rất khoẻ.
+D street~Tiếng nhạc ầm ĩ~Hai bạn đi ngang một quán đông nghẹt.
+H wow ask~What’s that music {blasting out}?~Nhạc gì mà vang ầm vậy?
+Z cheer~{Live music}! It’s the Purple Spoons! I love them!~Nhạc sống! Ban Purple Spoons đó! Mình mê họ lắm!
+H calm~Never heard of them. Are they famous?~Chưa nghe bao giờ. Họ nổi tiếng hả?
+Z joy~They {have a huge following}! Well, in this street.~Họ đông người hâm mộ lắm! À, trong con đường này thôi.
+H tease~The singer’s wearing a lampshade.~Ca sĩ đội cái chụp đèn kìa.
+Z calm~That’s why they {made such an impact}.~Vậy họ mới gây ấn tượng mạnh chớ.
+H warm~Okay, I admit it. It’s {a catchy tune}.~Rồi, mình thừa nhận. Giai điệu bắt tai thiệt.
+Z joy~See? You’re dancing, Hana!~Thấy chưa? Bạn đang nhảy kìa Hana!
+D tea~Bản nhạc của bà~Hana mở một cái máy hát cũ.
+Z warm~What {a haunting melody}. What is it?~Giai điệu da diết quá. Bài gì vậy?
+H warm~My grandfather {composed it} for my grandmother.~Ông mình soạn tặng bà đó.
+Z wow~He wrote her music? I once got a pencil.~Ông viết nhạc tặng bà hả? Mình từng được tặng cây bút chì.
+H joy~She played it every evening while she cooked.~Tối nào bà cũng mở bài này lúc nấu ăn.
+Z ask~So it was {the background music} for soup?~Vậy đây là nhạc nền cho món súp hả?
+H calm~For everything. Soup, homework, rain.~Cho mọi thứ. Súp, bài tập, những ngày mưa.
+Z sad warm~Play it again. Don’t say anything.~Mở lại đi. Đừng nói gì hết.
+H warm~Okay. Here’s your tissue.~Ừ. Khăn giấy của bạn nè.
+D park~Nổi tiếng tới nơi~Zoe vừa lập ban nhạc được đúng hai ngày.
+Z cheer joy~Hana! Our band’s {going on tour}!~Hana! Ban nhạc tụi mình đi lưu diễn!
+H wow ask~You’ve had one rehearsal. Where are you going?~Mới tập có một buổi mà. Đi đâu vậy?
+Z calm~The car park, the fish market, and Mum’s garden.~Bãi giữ xe, chợ cá, và vườn nhà mẹ.
+H tease~A world tour, then. Do you have a song?~Vậy là lưu diễn thế giới rồi. Có bài nào chưa?
+Z joy~“Fish on Friday”! It’ll be {a massive hit}.~“Cá ngày thứ sáu”! Bài này sẽ cực hot.
+H worry~And if the others get tired of fish?~Lỡ mấy bạn kia chán cá thì sao?
+Z tease~Then I’ll {go solo}.~Thì mình ra hát riêng.
+H warm~I’ll be in the front row. With earplugs.~Mình sẽ ngồi hàng đầu. Đeo nút tai.
+M She’s ___ up the violin this year.~taken/made/put/given~bắt đầu tập (take up)/làm/đặt/cho~Take up an instrument.
+M The band is ___ tour in Asia.~on/in/at/to~đang (lưu diễn)/trong/tại/tới~On tour.
+M What a lovely ___ of music!~piece/slice/loaf/pair~bản (nhạc)/lát/ổ/đôi~A piece of music.
+M Pop music ___ out from the car.~blasted/shouted/cried/called~vang ầm/la hét/khóc/gọi~Blast out.
+M He left the band and went ___.~solo/lonely/single/only~(hát) riêng/cô đơn/độc thân/chỉ~Go solo.
+M I love ___ music. It’s better than recordings.~live/alive/living/lived~sống, trực tiếp/còn sống/đang sống/đã sống~Live music.
+M You need to ___ the piano. It sounds awful.~tune/tone/turn/tidy~lên dây/tông giọng/xoay/dọn dẹp~Tune an instrument.
+M The new singer has made a big ___.~impact/import/influenced/effected~dấu ấn/hàng nhập khẩu/đã ảnh hưởng (động từ)/đã tạo ra (động từ)~Make an impact.
+F I’ve taken on the guitar this summer.~on~up~Take up the guitar.
+F We heard alive music at the café.~alive~live~Live music.
+F The song had an impact to me.~to~on~Impact on.
+F Can you open some music, please?~open~put on,play~Put on some music.
+F Their band is in tour until May.~in~on~On tour.
+F She has a lot of music talent.~music~musical~Musical talent.
+F It’s a catching tune, isn’t it?~catching~catchy~A catchy tune.
+F He sings out from tune, but we love him.~from~of~Out of tune.
+Y Nghe xong cứ hát hoài một bài:~It’s so catchy! It’s stuck in my head. / It’s so catching! It sits in my brain. / It’s so caught! It’s glued my head. / It’s so catch! It lives on my head.~Bắt tai ghê! Dính trong đầu mình rồi. / (catching là lây bệnh) / (sai dạng) / (sai cụm)~Catchy, stuck in my head.
+Y Hàng xóm mở loa sáu giờ sáng:~Music was blasting out at six! / Music was shouting up at six! / Music was very big at six! / Music was exploding on at six!~Sáu giờ sáng mà nhạc vang ầm! / (sai cụm) / (nhạc to dùng loud) / (sai cụm)~Blast out.
+Y Kể sở thích mới trong Speaking:~I’ve recently taken up the piano. / I’ve recently taken the piano on. / I’ve recently opened the piano. / I’ve recently caught up the piano.~Gần đây tôi mới tập dương cầm. / (nghĩa khác) / (chỉ là mở nắp đàn) / (sai cụm)~Take up.
+Y Rủ bạn đi quán có ban nhạc:~They’ve got live music tonight! / They’ve got life music tonight! / They’ve got living music tonight! / They’ve got direct music tonight!~Tối nay có nhạc sống đó! / (life là cuộc sống) / (sai tính từ) / (dịch từng chữ)~Live music.
+Y Nói âm nhạc ảnh hưởng tới bạn:~Music has a big impact on my mood. / Music has a big impact to my mood. / Music makes impact my mood. / Music does a big impact in my mood.~Âm nhạc ảnh hưởng lớn tới tâm trạng tôi. / (phải là on) / (thiếu an và on) / (sai động từ)~Have an impact on.
+Y Bạn hát dở nhưng vui tính:~I have no musical talent whatsoever! / I have no music talented at all! / I’m no talent of music whatever! / I don’t musical anything!~Mình không có chút năng khiếu nào! / (sai từ loại) / (sai cụm) / (sai ngữ pháp)~Musical talent.
+V The piano on platform four~Cây đàn ở sân ga số bốn~There was an old piano on platform four, always {out of tune}. Every evening a cleaner named Tam sat down and played {a haunting melody}. People stopped. Trains left without them. Someone filmed it, and the video was {a massive hit}. Soon Tam {had a huge following}. A company asked him to {go on tour} and {write songs} for adverts. “{Catchy tunes}, please,” they said. Tam thought about it for one evening. Then he said no. “I only play {live music},” he told them, “and only here.” The next morning, someone {had tuned the piano}. Nobody ever found out who.~Ở sân ga số bốn có một cây dương cầm cũ, lúc nào cũng lạc tông. Mỗi tối, chú lao công tên Tâm ngồi xuống chơi một giai điệu da diết. Người ta dừng lại. Tàu chạy mất mà không ai hay. Có người quay lại, và đoạn phim nổi rần rần. Chẳng mấy chốc chú Tâm có rất đông người hâm mộ. Một công ty mời chú đi lưu diễn và viết nhạc quảng cáo. “Cho mấy giai điệu bắt tai nha,” họ nói. Chú Tâm nghĩ một buổi tối. Rồi chú từ chối. “Tôi chỉ chơi nhạc sống,” chú nói, “và chỉ ở đây thôi.” Sáng hôm sau, có ai đó đã lên dây lại cây đàn. Không ai biết là ai.
