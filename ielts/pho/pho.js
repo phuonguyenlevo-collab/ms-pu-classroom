@@ -29,12 +29,12 @@ function mount(o){opt=o;sc=$('#sc');$('#bg').innerHTML=PHOART.sky()+PHOART.far()
  addEventListener('pointermove',e=>{if(!d)return;if(Math.abs(e.clientX-d.x)>6){moved=true;sc.classList.add('drag')}if(moved)sc.scrollLeft=d.l-(e.clientX-d.x)});
  addEventListener('pointerup',()=>{d=null;sc.classList.remove('drag')});
  const open=t=>{const b=t.closest('[data-h]');if(b)opt.open(b.dataset.h)};
- sc.onclick=e=>{if(!moved)open(e.target)};sc.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-h]')){e.preventDefault();open(e.target)}};
+ sc.onclick=e=>{if(!moved&&!PHODONG.hit(e))open(e.target)};sc.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-h]')){e.preventDefault();open(e.target)}};
  sc.addEventListener('focusin',e=>{const g=e.target.closest('.bd');if(g&&g.matches(':focus-visible')){const r=g.getBoundingClientRect();if(r.left<0||r.right>innerWidth)go(sc.scrollLeft+r.left-innerWidth/2+r.width/2)}});
  onL.push(t=>{$('#hi').textContent=t==='toi'?'Phố lên đèn rồi':'Chào buổi sáng';$('#hs').textContent='Học xong bước nào, ô cửa sổ đó '+(t==='toi'?'sáng đèn.':'mở ra và nở hoa.')});
  $('#dc').innerHTML=PHO.map(z=>`<h3>${z.n} · ${z.s}</h3><div class="ls">${z.h.map(h=>`<a href="${opt.href(h.id)}">${PHOART.icon(h.ic||'train',52)}<b>${h.en}</b><small>${h.n}</small></a>`).join('')}</div>`).join('');
  const dl=$('#dl');$('#ds').onclick=()=>dl.showModal();$('#dx').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl||e.target.closest('a'))dl.close()};
- bindSeg()}
+ bindSeg();PHODONG.init()}
 return {mount,bindSeg,mark,
  show(){document.body.classList.add('onpho');$('#room').innerHTML='';draw();sc.scrollLeft=pos<0?-pos*k():pos;onS()},
  hide(){if(shown())pos=sc.scrollLeft;document.body.classList.remove('onpho')},
