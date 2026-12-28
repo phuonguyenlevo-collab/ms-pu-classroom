@@ -1,0 +1,198 @@
+U 58~Claiming and denying~Buộc tội, chối bay chối biến, đưa ra lý lẽ. Unit này học xong đọc tin tức và cãi vụ ai ăn vụng đều giỏi.
+S Buộc tội~Buộc tội ai, bị buộc tội oan, cáo buộc nghiêm trọng, nói bóng gió.
+S Lên tiếng~Khẳng định, đưa ra tuyên bố, thú nhận, tin đồn lan ra.
+S Lý lẽ~Đưa ra giả thuyết, nêu luận điểm, có bằng chứng, ai cũng công nhận.
+S Chối~Chối phăng, bác bỏ ý kiến, từ chối lời mời, không nhận trách nhiệm.
+K an unfounded claim~lời khẳng định vô căn cứ
+K a leaked document~tài liệu bị rò rỉ
+K run contrary to~đi ngược lại
+K contradictory evidence~bằng chứng mâu thuẫn
+K deny all knowledge of~nói không hề hay biết
+K drop the charges~rút lại cáo buộc
+C accuse sb of~əˌkjuːz ˌsʌmbədi ˈʌv~buộc tội ai làm gì~index pointing at the viewer~1~accuse sb OF (doing) sth; make an accusation~Accuse … OF. Blame … FOR.~Danh từ: accusation.~accuse him for stealing~accuse him of stealing~a-CCUSE /əˈkjuːz/.~(accus(e|es|ed|ing|ation|ations))
+E She accused the goat of reading her diary.~Cổ buộc tội con dê đọc nhật ký của mình.
+E Are you accusing me? With that much jam on your chin?~Bạn buộc tội mình hả? Cằm bạn dính đầy mứt kìa?
+E It’s a serious accusation, and he’s a very small hamster.~Buộc tội nặng quá, mà nó chỉ là con chuột hamster bé tí.
+E They accused him of stealing the money.~Họ buộc tội ảnh lấy trộm tiền.
+T Họ buộc tội anh ấy nói dối.~They {accused|accuse} him of lying
+T Cô ấy bị buộc tội gian lận trong kỳ thi.~She was accused of cheating {in|on} the {exam|test}
+G He {accused the sea of} stealing his shoes, and it laughed.~Ông buộc tội biển lấy trộm giày, và biển cười.
+C wrongly accused~ˌrɔːŋli əˈkjuːzd~bị buộc tội oan~orange heart~~be wrongly / falsely accused of sth~Wrongly: trạng từ, đứng trước V3.~Chữ W câm: /ˈrɔːŋli/.~accused wrong~wrongly accused~a-CCUSED.~((wrongly|falsely|unfairly) (\w+))
+E The dog was wrongly accused. The cat sent flowers.~Con chó bị buộc tội oan. Con mèo gửi hoa xin lỗi.
+E I’ve been wrongly accused! These aren’t even my crumbs!~Mình bị oan! Đây đâu phải vụn bánh của mình!
+E They falsely accused the wind and forgot the uncle.~Họ đổ oan cho gió mà quên mất ông chú.
+E He was wrongly accused of the crime.~Ảnh bị buộc tội oan.
+T Anh ấy đã bị buộc tội oan.~He was {wrongly|falsely} accused
+T Cô ấy bị buộc tội oan là lấy trộm tiền.~She was {wrongly|falsely} accused of stealing [the] money
+G The {wrongly accused} moon had an alibi: a cloud.~Mặt trăng bị oan có bằng chứng ngoại phạm: một đám mây.
+C a serious allegation~ə ˌsɪriəs ˌæləˈɡeɪʃn~cáo buộc nghiêm trọng~police car light~1~make / face / deny an allegation (of / against)~Allegation: cáo buộc chưa chứng minh, hay gặp trên báo.~Face allegations: đang bị cáo buộc.~a heavy allegate~a serious allegation~a-lle-GA-tion.~(allegations?)
+E Serious allegations have been made about the birthday cake.~Có những cáo buộc nghiêm trọng về cái bánh sinh nhật.
+E The mayor faces allegations of dancing in office hours.~Ông thị trưởng bị cáo buộc nhảy múa trong giờ làm.
+E She denied every allegation, then burped.~Cổ chối mọi cáo buộc, rồi ợ một cái.
+E He is facing serious allegations of cheating.~Ảnh đang đối mặt với cáo buộc gian lận nghiêm trọng.
+T Ông ấy đang đối mặt với những cáo buộc nghiêm trọng.~{He's|He is} facing serious allegations~He faces serious allegations
+T Công ty bác bỏ những cáo buộc này.~The company {denied|denies|has denied} {these|the} allegations
+G {A serious allegation}: someone had moved the horizon.~Một cáo buộc nghiêm trọng: ai đó đã dời đường chân trời.
+C drop a hint~ˌdrɑːp ə ˈhɪnt~nói bóng gió~winking face~1~drop / give (sb) a hint; a broad / heavy / subtle hint; take the hint~Take the hint: hiểu ý người ta bóng gió.~Broad / heavy hint: bóng gió lộ liễu.~throw a hint~drop a hint~“hint” /hɪnt/.~(hint(s|ed|ing)?)
+E I dropped a hint. It was a list, with prices.~Mình bóng gió thôi. Là một danh sách, có ghi giá.
+E He yawned, he put on pyjamas, but they didn’t take the hint.~Ảnh ngáp, ảnh mặc đồ ngủ, mà khách không hiểu ý.
+E That’s a broad hint, writing my name on the mop.~Ghi tên mình lên cây lau nhà là bóng gió lộ liễu quá.
+E She dropped a hint about her birthday.~Cổ bóng gió về sinh nhật của mình.
+T Cô ấy nói bóng gió về món quà sinh nhật.~She dropped {a hint|hints|some hints} about {her|the} birthday present
+T Anh ấy không hiểu ý bóng gió đó.~He {didn't|did not} take the hint
+G Spring {dropped a hint}: one green inch.~Mùa xuân nói bóng gió: một phân màu xanh.
+C make a claim~ˌmeɪk ə ˈkleɪm~khẳng định, tuyên bố (chưa chắc đúng)~megaphone~~make a claim; claim that / claim to do sth; an unfounded claim~Claim hàm ý người nói chưa có bằng chứng.~Không dịch “claim” là phàn nàn. Phàn nàn là complain.~do a claim~make a claim~“claim” /kleɪm/.~(claim(s|ed|ing)?)
+E He claims to be a vegetarian. The sausage disagrees.~Ảnh nói mình ăn chay. Cây xúc xích không đồng ý.
+E She claimed the ghost paid half the rent!~Cổ khẳng định là con ma trả nửa tiền nhà!
+E The cream makes a bold claim: twenty again by Friday.~Lọ kem tuyên bố mạnh miệng: thứ sáu là trở lại tuổi hai mươi.
+E He claims that he was at home all evening.~Ảnh khẳng định cả tối ở nhà.
+T Anh ấy khẳng định rằng anh ấy vô tội.~He {claims|claimed} [that] he {is|was} innocent~He {claims|claimed} to be innocent
+T Công ty đưa ra nhiều lời khẳng định vô căn cứ.~The company {made|makes|has made} many unfounded claims
+G The puddle {claimed to} be the sky, and nearly was.~Vũng nước tự nhận là bầu trời, và suýt nữa đúng thật.
+C issue a statement~ˌɪʃuː ə ˈsteɪtmənt~đưa ra tuyên bố~newspaper~~issue / make / release a statement~Dùng cho công ty, cảnh sát, người nổi tiếng.~Issue còn là danh từ: vấn đề.~speak a statement~issue a statement~I-ssue; STATE-ment.~(statements?)
+E The cat has issued a statement. It’s on the carpet.~Con mèo vừa ra tuyên bố. Nằm trên thảm đó.
+E Mum made a statement at breakfast: no more trumpets.~Mẹ ra tuyên bố lúc ăn sáng: cấm kèn trumpet.
+E The palace issued a statement, and the queen issued a yawn.~Cung điện ra tuyên bố, còn nữ hoàng ra một cái ngáp.
+E The company will issue a statement tomorrow.~Ngày mai công ty sẽ ra tuyên bố.
+T Công ty đã đưa ra tuyên bố vào sáng nay.~The company {issued|made|released} a statement this morning
+T Cảnh sát chưa đưa ra tuyên bố nào.~The police {haven't|have not} {issued|made|released} {a statement|any statement} [yet]
+G The volcano {issued a statement}, and the island grew.~Ngọn núi lửa ra tuyên bố, và hòn đảo lớn thêm.
+C admit defeat~ədˌmɪt dɪˈfiːt~chịu thua, thừa nhận~white flag~1~admit defeat; admit (to) doing sth; admit that …; confess~Admit + V-ing: admitted stealing.~Admit – admitted: gấp đôi t.~admit to steal~admit stealing~ad-MIT; de-FEAT.~((admit(s|ted|ting)?|confess(es|ed|ing)?))
+E I admit it! I fed your homework to a real dog!~Mình nhận! Mình cho chó ăn bài tập của bạn, chó thiệt!
+E After an hour with the tent, Dad admitted defeat.~Sau một tiếng vật lộn với cái lều, ba chịu thua.
+E She confessed everything to the wrong priest.~Cổ thú nhận hết, mà nhầm ông cha.
+E He admitted stealing the money.~Ảnh thừa nhận đã lấy trộm tiền.
+T Anh ấy thừa nhận đã nói dối.~He admitted {lying|to lying}~He admitted [that] he {had lied|lied}
+T Tôi sẽ không chịu thua.~I {won't|will not} admit defeat
+G Winter {admitted defeat} to one yellow flower.~Mùa đông chịu thua một bông hoa vàng.
+C spread a rumour~ˌspred ə ˈruːmər~tung tin đồn~satellite antenna~1~spread / start / deny a rumour; rumour has it (that) …~Spread – spread – spread.~Rumour has it: nghe đồn rằng. Mỹ viết rumor.~say a rumour out~spread a rumour~RU-mour.~(rumou?rs?)
+E Rumour has it the soup is haunted.~Nghe đồn món súp bị ma ám.
+E Who’s spreading this rumour that I can cook?~Ai tung tin đồn là mình biết nấu ăn vậy?
+E The rumour ran round town and came back married.~Tin đồn chạy một vòng phố rồi về thành tin đám cưới.
+E Someone has been spreading rumours about her.~Có người tung tin đồn về cổ.
+T Đừng tung tin đồn về bạn của mình.~{Don't|Do not} spread rumours about your {friends|friend}
+T Nghe đồn cô ấy sắp cưới.~Rumour has it [that] {she's|she is} getting married
+G The reeds {spread a rumour} of rain, and were right.~Lau sậy đồn là sắp mưa, và đúng thật.
+C put forward a theory~pʊt ˌfɔːrwərd ə ˈθiːəri~đưa ra giả thuyết~light bulb~1~put forward a theory / an idea / a proposal~Put forward: nêu ra cho mọi người xem xét.~Cũng nói: come up with a theory.~put front a theory~put forward a theory~THE-o-ry.~((put|puts|putting) forward|theor(y|ies))
+E My theory is simple: the socks have a leader.~Giả thuyết của mình đơn giản: đám vớ có thủ lĩnh.
+E He put forward a theory about toast and gravity.~Ảnh đưa ra giả thuyết về bánh mì nướng và trọng lực.
+E Aunt Bea’s theory involves aliens, as usual.~Giả thuyết của dì Bea dính tới người ngoài hành tinh, như mọi khi.
+E Scientists have put forward several theories.~Các nhà khoa học đã đưa ra vài giả thuyết.
+T Các nhà khoa học đã đưa ra một giả thuyết mới.~{The scientists|Scientists} {put|have put} forward a new theory
+T Anh ấy đã đưa ra một ý tưởng thú vị.~He {put|has put} forward an interesting idea
+G The dog {put forward a theory}: every door is a walk.~Con chó đưa ra giả thuyết: cánh cửa nào cũng là đi dạo.
+C make a point~ˌmeɪk ə ˈpɔɪnt~nêu ra một ý, một luận điểm~pushpin~~make a point (about); back up your point / argument with …~Back up: đưa dẫn chứng chống lưng.~Make a point OF doing: cố tình, luôn chú ý làm.~do a point~make a point~MAKE a POINT.~((ma(ke|kes|de|king)) (\w+ )?(\w+ )?(\w+ )?points?|back(s|ed|ing)? (\w+ )?(\w+ )?(\w+ )?up)
+E She made her point with a chart and a small hammer.~Cổ nêu ý của mình bằng biểu đồ và cây búa nhỏ.
+E You’ve made your point. Please get off the table.~Bạn nói rõ ý rồi. Làm ơn xuống khỏi bàn đi.
+E He backed up his story with a live lobster.~Ảnh chứng minh câu chuyện bằng một con tôm hùm sống.
+E You make an interesting point about technology.~Bạn nêu một ý thú vị về công nghệ.
+T Bạn nêu một ý rất hay.~You {make|made|have made} a very good point~You've made a very good point
+T Bạn nên đưa ra ví dụ để bảo vệ luận điểm của mình.~You should back up your {argument|arguments|point|points} with examples
+G One raindrop {made its point}; the others agreed.~Một giọt mưa nêu ý kiến; những giọt khác đồng ý.
+C have evidence~ˌhæv ˈevɪdəns~có bằng chứng~magnifying glass tilted left~1~have / find / give evidence; there is no evidence that …~KHÔNG đếm được: some evidence, a piece of evidence.~Strong / clear evidence; contradictory evidence: mâu thuẫn.~many evidences~a lot of evidence~E-vi-dence.~(evidence)
+E There’s no evidence that he owns trousers.~Không có bằng chứng nào cho thấy ảnh có quần.
+E I have evidence! Paw prints! On the butter!~Mình có bằng chứng! Dấu chân mèo! Trên bơ!
+E She ate the evidence, with a little salt.~Cổ ăn luôn bằng chứng, chấm chút muối.
+E There is no evidence that this method works.~Không có bằng chứng nào cho thấy cách này hiệu quả.
+T Không có bằng chứng nào cho thấy anh ấy nói dối.~There {is|was} no evidence that he {lied|is lying|was lying}
+T Cảnh sát đã tìm thấy bằng chứng mới.~The police {found|have found} [some] new evidence
+G The snow kept {the evidence}: two sets of steps, then one.~Tuyết giữ bằng chứng: hai hàng dấu chân, rồi còn một.
+C widely acknowledged~ˌwaɪdli əkˈnɑːlɪdʒd~được công nhận rộng rãi~globe with meridians~~it is widely / generally acknowledged that …; widely known / accepted~Mở bài Task 2 rất học thuật.~Chữ K đầu “knowledge” trong từ này không đọc: /əkˈnɑː/.~wide acknowledged~widely acknowledged~ac-KNOW-ledged.~((widely|generally) (\w+)|acknowledg(e|es|ed|ing))
+E It’s widely acknowledged that Dad can’t fold maps.~Ai cũng công nhận là ba không biết xếp bản đồ.
+E She’s widely acknowledged as the queen of leftovers.~Cổ được công nhận là nữ hoàng đồ ăn thừa.
+E He acknowledged the applause. It was for the dog.~Ảnh cúi chào đáp lại tràng vỗ tay. Người ta vỗ cho con chó.
+E It is widely acknowledged that exercise is good for us.~Ai cũng công nhận rằng tập thể dục tốt cho ta.
+T Ai cũng công nhận rằng đọc sách rất quan trọng.~{It's|It is} {widely|generally} {acknowledged|accepted} that reading is [very] important
+T Anh ấy được công nhận rộng rãi là ca sĩ giỏi nhất.~{He's|He is} widely acknowledged as the best singer~{He's|He is} widely acknowledged to be the best singer
+G It is {widely acknowledged} among bees that roses are proud.~Loài ong ai cũng công nhận là hoa hồng kiêu.
+C strongly deny~ˌstrɔːŋli dɪˈnaɪ~chối phăng, kịch liệt phủ nhận~see-no-evil monkey~1~strongly / flatly deny (doing) sth; deny a charge / a rumour~Deny + V-ing. Không có to V.~Deny: nói không đúng. Refuse: không chịu làm.~deny to steal~deny stealing~de-NY /dɪˈnaɪ/.~(den(y|ies|ied|ying))
+E He strongly denies eating the cake, crumb by crumb.~Ảnh chối phăng chuyện ăn bánh, vụn bánh rơi lả tả.
+E Deny everything! Especially the llama!~Chối hết đi! Nhất là vụ con lạc đà!
+E She denied being asleep, with a keyboard on her cheek.~Cổ chối là không ngủ, má còn in hình bàn phím.
+E He strongly denied taking the money.~Ảnh kịch liệt phủ nhận chuyện lấy tiền.
+T Anh ấy phủ nhận đã lấy trộm xe.~He [strongly] denied {stealing|taking|having stolen} the car~He {denies|has denied} stealing the car
+T Cô ấy kịch liệt phủ nhận tin đồn đó.~She strongly {denied|denies|has denied} the {rumour|rumor|rumours}
+G The mirror {strongly denied} knowing him.~Tấm gương chối phăng là có quen ông.
+C reject an idea~rɪˌdʒekt ən aɪˈdiːə~bác bỏ một ý kiến~wastebasket~~reject an idea / a claim / an offer (out of hand)~Out of hand: bác thẳng, không cần nghĩ.~Reject mạnh hơn refuse, turn down.~reject down an idea~reject an idea~re-JECT.~(reject(s|ed|ing|ion)?)
+E They rejected my idea out of hand. Fine. No flying piano.~Họ bác thẳng ý mình. Thôi được. Không có đàn piano bay.
+E The cat rejected the offer of a cheaper fish.~Con mèo từ chối đề nghị ăn cá rẻ hơn.
+E She rejected three princes and kept the horse.~Nàng từ chối ba hoàng tử và giữ lại con ngựa.
+E The committee rejected the idea.~Uỷ ban đã bác bỏ ý tưởng này.
+T Sếp đã bác bỏ ý tưởng của tôi.~{My|The} boss {rejected|has rejected} my idea
+T Họ đã từ chối lời đề nghị của chúng tôi.~They {rejected|have rejected|turned down|refused} our offer
+G The tide {rejected the idea} of a wall.~Thuỷ triều bác bỏ ý tưởng về một bức tường.
+C refuse an invitation~rɪˌfjuːz ən ˌɪnvɪˈteɪʃn~từ chối lời mời~no entry~1~refuse / turn down / decline an invitation; refuse to do sth~Refuse + TO V. Lịch sự nhất: decline.~Point-blank: từ chối thẳng thừng.~refuse going~refuse to go~re-FUSE /rɪˈfjuːz/.~((refus(e|es|ed|ing|al)|declin(e|es|ed|ing)|turn(ed|ing|s)? (\w+ )?down))
+E The donkey refused to discuss it.~Con lừa không chịu bàn chuyện đó.
+E Never refuse an invitation from a woman with a boat.~Đừng bao giờ từ chối lời mời của người phụ nữ có thuyền.
+E I politely declined the third pie. The fourth, no.~Mình lịch sự từ chối cái bánh thứ ba. Cái thứ tư thì không.
+E She refused the invitation because she was busy.~Cổ từ chối lời mời vì bận.
+T Cô ấy đã từ chối lời mời của tôi.~She {refused|declined|turned down} my invitation
+T Anh ấy từ chối trả lời câu hỏi.~He refused to answer the {question|questions}
+G The last leaf {refused the wind’s invitation} until Sunday.~Chiếc lá cuối từ chối lời mời của gió tới chủ nhật mới thôi.
+C deny responsibility~dɪˌnaɪ rɪˌspɑːnsəˈbɪləti~không nhận trách nhiệm~person shrugging~1~deny / accept / claim responsibility (for sth)~Responsibility FOR. Trang trọng hơn: disclaim responsibility.~Đi với nghĩa tốt: take responsibility.~deny responsible~deny responsibility~re-spon-si-BI-li-ty.~(responsibility)
+E The cat denies all responsibility for the vase.~Con mèo không nhận chút trách nhiệm nào về cái bình.
+E I accept responsibility for the fire, not for the marshmallows.~Mình nhận trách nhiệm vụ cháy, không nhận vụ kẹo dẻo.
+E Nobody’s claimed responsibility for this casserole.~Chưa ai nhận trách nhiệm về món hầm này.
+E The company denied responsibility for the accident.~Công ty không nhận trách nhiệm về vụ tai nạn.
+T Công ty không nhận trách nhiệm về vụ tai nạn.~The company {denied|denies|has denied} responsibility for the accident
+T Bạn nên chịu trách nhiệm về việc này.~You should {take|accept} responsibility for this
+G The cloud {denied responsibility} for the picnic.~Đám mây không nhận trách nhiệm về buổi dã ngoại.
+D kitchen~Phiên toà cái bánh~Cái bánh biến mất. Zoe đóng vai quan toà.
+Z tease~Hana, you’re {accused of} eating the last cake.~Hana, bạn bị buộc tội ăn cái bánh cuối cùng.
+H calm~I {strongly deny} it, Your Honour.~Tôi kịch liệt phủ nhận, thưa toà.
+Z tease~I {have evidence}. One crumb, on your sleeve.~Tôi có bằng chứng. Một vụn bánh trên tay áo.
+H worry~That’s from Tuesday! I’ve been {wrongly accused}!~Đó là vụn hôm thứ ba! Tôi bị oan!
+Z ask~Then who did it?~Vậy ai làm?
+H calm~May I {put forward a theory}? Look at your chin.~Tôi xin đưa ra một giả thuyết. Nhìn cằm bạn đi.
+Z wow~Chocolate! But I was asleep!~Sô-cô-la! Mà lúc đó mình ngủ!
+H joy~You ate it in your sleep! Case closed!~Bạn mộng du ăn bánh! Khép lại vụ án!
+D office~Tin đồn~Cả văn phòng thì thầm quanh cây lau nhà.
+Z wow~{Rumour has it} you’re leaving!~Nghe đồn bạn sắp nghỉ!
+H calm~Who told you that?~Ai nói với bạn vậy?
+Z worry~Everyone! You cleaned your desk! That’s {a serious allegation}!~Ai cũng nói! Bạn dọn bàn! Đó là một cáo buộc nghiêm trọng!
+H tease~Should I {issue a statement}?~Mình có cần ra tuyên bố không?
+Z sad~Just say you’re staying.~Bạn cứ nói là bạn ở lại đi.
+H warm~I’m staying. I lost a biscuit in the drawer.~Mình ở lại. Mình làm rớt cái bánh quy trong hộc bàn thôi.
+Z cheer~She’s staying, everybody! Put the cake back!~Bả ở lại nha mọi người! Cất bánh lại đi!
+H wow~There was a cake?~Có bánh nữa hả?
+D shop~Bóng gió~Zoe dừng trước cửa kính, thở dài lần thứ tư.
+Z sad~What a lovely lamp. Shaped like a duck.~Cái đèn dễ thương ghê. Hình con vịt.
+H tease~Are you {dropping a hint}?~Bạn đang bóng gió hả?
+Z calm~No. My birthday’s on Friday. Unrelated.~Đâu có. Thứ sáu sinh nhật mình. Không liên quan.
+H calm~The lamp {claims to} help people sleep.~Đèn này quảng cáo là giúp ngủ ngon.
+Z cheer~It’s {widely acknowledged}! Ducks are calming!~Ai cũng công nhận mà! Vịt giúp thư giãn!
+H tease~You {make a good point}. Pity it’s sold.~Bạn nói có lý. Tiếc là bán rồi.
+Z sad~Sold? Who bought it?~Bán rồi hả? Ai mua?
+H warm~Act surprised on Friday, please.~Thứ sáu nhớ làm bộ bất ngờ nha.
+D park~Lời mời của ông hàng xóm~Ông hàng xóm đạp vịt vẫy tay từ dưới hồ.
+Z ask~Mr Penn wants us in his boat. Can we {refuse the invitation}?~Ông Penn rủ mình lên thuyền. Mình từ chối được không?
+H worry~We can’t. We {rejected his idea} of a picnic on the roof.~Không được. Mình bác vụ dã ngoại trên mái nhà rồi.
+Z worry~Is that boat a bathtub?~Cái thuyền đó là bồn tắm hả?
+H calm~He {admits it}. He’s proud of it.~Ông thừa nhận. Còn tự hào nữa.
+Z wow~It’s got a chandelier!~Nó có đèn chùm kìa!
+H tease~And no oars. I {deny all responsibility}.~Mà không có mái chèo. Có gì mình không chịu trách nhiệm.
+Z joy~Oh, look at his face. Come on, Hana!~Ôi, nhìn mặt ông kìa. Đi thôi Hana!
+H warm~Fine. But I’m keeping my shoes on.~Thôi được. Mà mình không cởi giày đâu.
+M He was accused ___ stealing a car.~of/for/with/about~về tội (accuse of)/(blame for)/(charge with)/về~Accuse sb of.
+M She ___ denied taking the money.~strongly/heavily/hardly/highly~kịch liệt/nặng/hầu như không/rất (cao)~Strongly deny.
+M ___ has it that they are getting married.~Rumour/News/Gossiping/Story~Tin đồn/tin tức/(sai cụm)/câu chuyện~Rumour has it.
+M There is no ___ that this works.~evidence/evidences/proofs of/evident~bằng chứng/(không có số nhiều)/(sai cụm)/hiển nhiên~There is no evidence.
+M Scientists put ___ a new theory.~forward/front/ahead/along~đưa ra/phía trước/trước/dọc theo~Put forward a theory.
+M He refused ___ the question.~to answer/answering/answer/answered~trả lời (to V)/(sai dạng)/(thiếu to)/(sai dạng)~Refuse to do.
+M She dropped a broad ___ about her birthday.~hint/clue/sign/tip~lời bóng gió/manh mối/dấu hiệu/mẹo~Drop a hint.
+M It is ___ acknowledged that sleep is important.~widely/wide/largely of/broad~rộng rãi/rộng (tính từ)/(sai cụm)/rộng (tính từ)~Widely acknowledged.
+F They accused her for lying.~for~of~Accuse sb of.
+F He strong denied taking my phone.~strong~strongly~Strongly deny.
+F There is no evident that he lied.~evident~evidence~There is no evidence.
+F Experts have put front a new theory.~front~forward~Put forward a theory.
+F Someone is saying rumours about our teacher.~saying~spreading,starting~Spread a rumour.
+F You did a very good point in the meeting.~did~made~Make a point.
+F The company will speak a statement tomorrow.~speak~issue,make,release~Issue a statement.
+F He was wrong accused of the crime.~wrong~wrongly,falsely~Wrongly accused.
+Y Bị nghi ăn vụng, bạn chối:~I strongly deny it! / I strongly deny to it! / I strong denied it! / I heavily refuse it!~Mình chối kịch liệt! / (thừa to) / (sai từ loại) / (refuse là không chịu làm)~Strongly deny.
+Y Mở bài Task 2 bằng điều ai cũng biết:~It is widely acknowledged that sleep matters. / It is wide acknowledged that sleep matters. / It widely acknowledges that sleep matters. / It is widely knowledge that sleep matters.~Ai cũng công nhận giấc ngủ quan trọng. / (sai từ loại) / (phải bị động) / (sai từ loại)~Widely acknowledged.
+Y Kể tin đồn cho bạn:~Rumour has it she’s moving. / Rumour is it she’s moving. / Rumour have it she’s moving. / Rumour says it she’s moving.~Nghe đồn cổ sắp dọn đi. / (sai động từ) / (sai chia động từ) / (sai cụm)~Rumour has it.
+Y Bạn ngồi mãi không chịu về:~He never takes the hint. / He never takes the hit. / He never makes the hint. / He never eats the hint.~Ảnh không bao giờ hiểu ý. / (hit là cú đánh) / (sai động từ) / (sai cụm)~Take the hint.
+Y Đòi bằng chứng:~Do you have any evidence? / Do you have any evidences? / Do you have an evidence? / Do you make any evident?~Bạn có bằng chứng không? / (không có số nhiều) / (không đếm được) / (sai từ loại)~Have evidence.
+Y Khen ý của bạn trong nhóm:~You’ve made a good point. / You’ve done a good point. / You’ve said a good dot. / You’ve make a good point.~Bạn nêu ý hay đó. / (sai động từ) / (sai từ) / (sai V3)~Make a point.
+V The gingerbread trial~Phiên toà bánh gừng~The village {accused the fox of} eating the gingerbread mayor. It was {a serious allegation}, and the fox {strongly denied} it. “I {have evidence},” said the baker, and held up a paw print made of sugar. {Rumours} ran through the snow. The owl {put forward a theory} about wolves. The goose {made a point} about lunch. Then a small voice came from the back. “I {admit it},” said the mayor’s own son, aged four. “I ate Daddy’s biscuit. It was looking at me.” Nobody spoke. The {wrongly accused} fox picked up his hat. At the gate the boy ran after him with something wrapped in paper: one gingerbread fox, with the ears still on. “I didn’t eat this one,” he said.~Cả làng buộc tội con cáo ăn mất ông thị trưởng bằng bánh gừng. Đó là cáo buộc nghiêm trọng, và cáo chối kịch liệt. “Tôi có bằng chứng,” bác thợ bánh nói, giơ lên một dấu chân bằng đường. Tin đồn chạy khắp nền tuyết. Con cú đưa ra giả thuyết về chó sói. Con ngỗng nêu ý kiến về bữa trưa. Rồi một giọng nhỏ xíu vang lên từ phía sau. “Con nhận,” con trai bốn tuổi của thị trưởng nói. “Con ăn cái bánh của ba. Tại nó nhìn con.” Không ai nói gì. Con cáo bị oan nhặt cái nón lên. Tới cổng, cậu bé chạy theo, tay cầm thứ gì gói trong giấy: một con cáo bánh gừng, còn nguyên hai tai. “Cái này con không ăn,” cậu nói.
