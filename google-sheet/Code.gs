@@ -13,6 +13,9 @@ const COT_KQ = ['Thời gian', 'Tên học sinh', 'Mã bài', 'Tên bài', 'Kh�
 const COT_BAI = ['Mã bài', 'Khối', 'Môn', 'Loại', 'Tên bài', 'Mô tả', 'Ẩn', 'Thứ tự', 'Đường dẫn', 'Ôn tập/Dạy học', 'Tài liệu tải về'];
 const SHEET_CLIP = 'Clip luyện nói';
 const COT_CLIP = ['Mã video', 'Tên clip', 'Nguồn', 'Cập nhật', 'Script 1', 'Script 2', 'Script 3', 'Script 4'];
+// Bài giao riêng từng học sinh (web: Giáo viên → Giao bài tập)
+const SHEET_GIAO = 'Bài giao';
+const COT_GIAO = ['Mã', 'Học sinh', 'Bài', 'Hạn', 'Tình trạng', '% đã làm', 'Mở link lúc', 'Làm xong lúc', 'Số phút', 'Câu đúng', 'Tổng câu', 'Từ sai', 'Giao lúc', 'Nội dung bài', 'Chi tiết'];
 const THU_MUC = 'Ms.Pu Classroom · Tài liệu cho học sinh';
 
 function ss_() {
@@ -67,6 +70,12 @@ function doGet(e) {
     const r = sheet_(SHEET_CLIP, COT_CLIP).getDataRange().getValues().slice(1).find(r => String(r[0]) === p.id);
     return out_(r ? { clip: Object.assign(JSON.parse(r.slice(4).join('')), { id: String(r[0]), upd: String(r[3]) }) } : { clip: null });
   }
+  // Học sinh mở link giao bài: chỉ trả đúng bài của mã đó, không kèm kết quả hay bài của bạn khác
+  if (p.action === 'giao') {
+    const r = sheet_(SHEET_GIAO, COT_GIAO).getDataRange().getValues().slice(1).find(x => String(x[0]) === String(p.id || '').toUpperCase());
+    if (!r) return out_({ giao: null });
+    return out_({ giao: Object.assign(JSON.parse(r[13]), { id: String(r[0]) }) });
+  }
   if (p.action === 'check') return out_({ ok: p.pin === MAT_KHAU });
   return out_({ ok: true, hello: 'Ms.Uyên (Pu) Classroom' });
 }
@@ -102,6 +111,7 @@ function doPost(e) {
       if (rows.length) sh.getRange(2, 1, rows.length, COT_BAI.length).setValues(rows);
       return out_({ ok: true, n: rows.length, v: 3 });
     }
+    if (/^giao/.test(d.action || '')) return out_(giao_(d));
     if (d.action === 'saveClip' || d.action === 'delClip') {
       if (d.pin !== MAT_KHAU) return out_({ error: 'Sai mật khẩu' });
       const c = d.clip || {}, id = String(c.id || '');
@@ -129,6 +139,70 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ===== Bài giao riêng từng học sinh =====
+   giaoLuu (mật khẩu): tạo hoặc sửa bài · giaoList (mật khẩu): cả bảng theo dõi · giaoXoa (mật khẩu) · giaoTra (mật khẩu): kết quả trả từ vựng tại lớp
+   giaoBao (trang học sinh, chỉ cần đúng mã): báo đang làm tới đâu / đã xong. Đã xong thì không bị đổi ngược lại. */
+function giao_(d) {
+  const sh = sheet_(SHEET_GIAO, COT_GIAO), N = COT_GIAO.length;
+  const V = sh.getDataRange().getValues();
+  const at = V.findIndex((r, i) => i && String(r[0]) === String(d.id || '').toUpperCase());
+  const txt = (x, n) => String(x == null ? '' : x).slice(0, n).replace(/^[=+\-@]+/, '');
+  const so = x => Math.max(0, Math.min(99999, Math.round(Number(x) || 0)));
+  const ghi = (row, vals) => { const g = sh.getRange(row, 1, 1, N); g.setNumberFormat('@'); g.setValues([vals.map(String)]); };
+  const now = new Date().toISOString();
+  const f = x => { try { return JSON.parse(x) || {}; } catch (e) { return {}; } };
+  if (d.action === 'giaoBao') {
+    if (at < 1) return { error: 'Không có bài này' };
+    const r = V[at], cu = r[4] === 'Đã xong';
+    if (!r[6]) r[6] = now;
+    if (d.xong) { r[4] = 'Đã xong'; r[5] = 100; r[7] = now; }
+    else if (!cu) { r[4] = 'Đang làm'; r[5] = Math.min(99, so(d.p)); }
+    if (d.xong || !cu) {
+      r[8] = so(d.min); r[9] = so(d.ok); r[10] = so(d.tot);
+      const sai = {}; Object.keys(d.sai || {}).slice(0, 60).forEach(k => { sai[txt(k, 60)] = so(d.sai[k]); });
+      r[11] = Object.keys(sai).join(', ').slice(0, 1000);
+      const tra = (f(r[14]).tra) || []; // giữ các lần trả bài tại lớp
+      r[14] = JSON.stringify({ sai, chep: so(d.chep), tra });
+    }
+    ghi(at + 1, r);
+    return { ok: true };
+  }
+  if (d.pin !== MAT_KHAU) return { error: 'Sai mật khẩu' };
+  if (d.action === 'giaoList') {
+    return { ok: true, giao: V.slice(1).filter(r => r[0]).slice(-400).map(r => ({ id: String(r[0]), st: r[4], p: Number(r[5]) || 0, mo: r[6], xong: r[7], min: Number(r[8]) || 0, ok: Number(r[9]) || 0, tot: Number(r[10]) || 0, luc: r[12], bai: f(r[13]), ct: f(r[14]) })) };
+  }
+  if (d.action === 'giaoTra') { // cô cho trả từ vựng tại lớp: lưu 10 lần gần nhất
+    if (at < 1) return { error: 'Không có bài này' };
+    const r = V[at], ct = f(r[14]), k = d.kq || {}, sai = {};
+    Object.keys(k.sai || {}).slice(0, 60).forEach(w => { sai[txt(w, 60)] = so(k.sai[w]); });
+    ct.tra = (ct.tra || []).concat([{ luc: now, ok: so(k.ok), tot: so(k.tot), sai, kieu: (k.kieu || []).slice(0, 5).map(x => txt(x, 10)) }]).slice(-10);
+    r[14] = JSON.stringify(ct);
+    ghi(at + 1, r);
+    return { ok: true, tra: ct.tra };
+  }
+  if (d.action === 'giaoXoa') { if (at > 0) sh.deleteRow(at + 1); return { ok: true }; }
+  if (d.action === 'giaoLuu') {
+    const b = d.bai || {};
+    if (!b.name) return { error: 'Chưa có tên học sinh' };
+    // sửa lời nhắn, hạn, theme (giu) thì giữ dấu cũ để bé đang làm dở không phải làm lại từ đầu
+    b.upd = d.giu && at > 0 ? JSON.parse(V[at][13]).upd : now;
+    const js = JSON.stringify(b);
+    if (js.length > 48000) return { error: 'Bài dài quá, chị bớt từ rồi giao thành 2 bài nha' };
+    let r;
+    if (at > 0) { r = V[at]; }
+    else {
+      const C = 'ABCDEFGHJKMNPQRSTUVWXYZ', S = C + '23456789';
+      let id; do { id = C[Math.floor(Math.random() * C.length)]; for (let i = 0; i < 5; i++) id += S[Math.floor(Math.random() * S.length)]; } while (V.some(x => String(x[0]) === id));
+      r = [id, '', '', '', 'Chưa mở', 0, '', '', '', '', '', '', now, '', ''];
+    }
+    r[1] = txt(b.name, 60); r[2] = txt(b.title, 200); r[3] = txt(b.due, 10); r[13] = js;
+    if (at > 0 && d.lai) { r[4] = 'Chưa mở'; r[5] = 0; const tra = f(r[14]).tra || []; [6, 7, 8, 9, 10, 11].forEach(i => { r[i] = ''; }); r[14] = JSON.stringify({ tra }); }
+    ghi(at > 0 ? at + 1 : sh.getLastRow() + 1, r);
+    return { ok: true, id: String(r[0]), upd: b.upd };
+  }
+  return { error: 'Không hiểu yêu cầu' };
 }
 
 /* ===== AI chấm câu trả lời speaking =====
@@ -283,5 +357,6 @@ function capQuyenAI() {
 function taoSheet() {
   sheet_(SHEET_KQ, COT_KQ);
   sheet_(SHEET_BAI, COT_BAI);
+  sheet_(SHEET_GIAO, COT_GIAO);
   Logger.log('Google Sheet kết quả: ' + ss_().getUrl());
 }

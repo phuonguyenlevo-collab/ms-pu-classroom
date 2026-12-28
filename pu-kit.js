@@ -112,6 +112,11 @@ async function post(row){const url=CFG().scriptUrl;const q=LS.get('pu-queue',[])
   LS.set('pu-queue',keep.slice(-300));return keep.length===0}
 function row(type,extra){const m=lessonMeta();return Object.assign({t:new Date().toISOString(),ten:P.name,id:LID,bai:m.ten||document.title,khoi:m.g!=null?m.g:'',loai:type,che_do:P.mode==='group'?'Cả lớp':'Cá nhân'},extra||{})}
 
+/* ---------- bài được giao riêng (giao/?b=…) ----------
+   Trang giao/ mở bài này trong khung, đặt window.PU_GIAO={id:mã bài,name,cls}: vào thẳng bằng tên của bé, không khoá,
+   không hỏi lớp, không có thanh công cụ và nút Trang chủ. */
+const GIAO=(()=>{try{const g=window.parent!==window&&window.parent.PU_GIAO;return g&&g.id===LID?g:null}catch(e){return null}})();
+
 /* ---------- trạng thái ---------- */
 const P=window.PU={music:v=>window.PUM&&(v===undefined?PUM.toggle():PUM.set(!!v)),name:'',mode:'solo',roster:[],cls:'',start:Date.now(),sfx:k=>{try{SFX[k]&&SFX[k]()}catch(e){}},
   report(score){return post(row('Nộp bài',score))},call:n=>n||(P.mode==='group'?'cả lớp':P.name)||DEFNAME(),
@@ -245,6 +250,7 @@ function nameSwap(){ if(document.documentElement.dataset.noswap)return;
 const rosterKey=()=>'pu-roster';
 const SS={get(k,d){try{const v=sessionStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function gate(){return new Promise(done=>{
+  if(GIAO){P.name=GIAO.name;P.mode='solo';P.roster=[GIAO.name];P.cls=GIAO.cls;window.PU_STUDENT=GIAO.name;window.PU_MODE='solo';window.PU_ROSTER=[GIAO.name];window.PU_CLASS=GIAO.cls;return done()}
   const m=lessonMeta();const last=LS.get('pu-name','');const sess=SS.get('pu-session',null);
   const fin=(name,mode,roster,cls)=>{cls=String(cls||(mode==='solo'?name:'Lớp đông')).trim();P.name=name;P.mode=mode;P.roster=roster;P.cls=cls;window.PU_STUDENT=name;window.PU_MODE=mode;window.PU_ROSTER=roster;window.PU_CLASS=cls;SS.set('pu-session',{name,mode,roster,cls});openMark();box.remove();SFX.pick();done()};
   const open=Object.entries(LS.get(OPK(),{})).sort((a,b)=>b[1].t-a[1].t);const clsL=LS.get('pu-classes',[]);
@@ -640,6 +646,7 @@ async function ylePinOk(p){try{const k=await crypto.subtle.importKey('raw',new T
 
 const YLE_G=[0,1,2];
 function yleLock(){return new Promise(done=>{
+  if(GIAO)return done();
   const m=lessonMeta();if(!YLE_G.includes(+m.g)||m.g===''||m.g==null)return done();
   if(LS.get('pu-yle-ok',false))return done();
   const nm={0:'Starters',1:'Movers',2:'Flyers'}[+m.g];
@@ -659,11 +666,12 @@ async function boot(){
   mount();if(!window.TET)await loadScript(ROOT+'tet.js');try{tetDeco()}catch(e){}if(toneOn())try{retone()}catch(e){}
   await yleLock();
   await gate();
-  post(row('Vào bài'));
+  if(!GIAO)post(row('Vào bài'));
   try{nameSwap()}catch(e){}
   TK='pu-thidua-'+LID+(P.cls?'-'+P.cls:'');
   try{document.dispatchEvent(new CustomEvent('pu:ready',{detail:{mode:P.mode,name:P.name,roster:P.roster.slice(),cls:P.cls}}))}catch(e){}
   for(const s of LOAD)await loadScript(new URL(s,location.href).href);
+  if(GIAO)return;
   dock();freshFiles();try{boardFab()}catch(e){}try{inkBoot()}catch(e){}
   if(!window.PU_GAMEMUSIC){await loadMusic();if(window.PUM){PUM.onChange(muSync);muSync();PUM.start()}} /* thế giới game có nhạc riêng (sw-bgm.js) */
 }
