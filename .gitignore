@@ -1,1 +1,4 @@
 __pycache__/
+
+# Phố Collocation: mp3 từ Unit 6 chỉ nằm trên kho R2 (tools/collo/README.md)
+ielts/collo/audio/*.mp3

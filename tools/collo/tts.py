@@ -24,12 +24,13 @@ def job(j):
     return h,''.join(str(min(9,int(9*min(1,(q/m))**.8))) for q in L)
 if __name__=='__main__':
     J=json.load(open(sys.argv[1]));p=R+'/audio.js';old=json.loads(re.search(r'\{.*\}',open(p).read(),re.S)[0]) if os.path.exists(p) else {}
-    os.makedirs(A,exist_ok=True);todo=[j for j in J if (j[4] and '--thoai' in sys.argv) or j[0] not in old or not os.path.exists(f'{A}/{j[0]}.mp3')]
+    os.makedirs(A,exist_ok=True);todo=[j for j in J if (j[4] and '--thoai' in sys.argv) or j[0] not in old]  # mã đã có trong audio.js thì mp3 nằm trong repo hoặc trên kho R2
+    def ghi(d):open(p,'w').write('window.COLLO_AUDIO='+json.dumps(d,separators=(',',':'))+';\n')
     with Pool(4,init) as P:
         for i,(h,e) in enumerate(P.imap_unordered(job,todo)):
             old[h]=e
-            if i%40==0:print(i,len(todo),flush=True)
-    keep={j[0]:old[j[0]] for j in J};open(p,'w').write('window.COLLO_AUDIO='+json.dumps(keep,separators=(',',':'))+';\n')
+            if i%40==0:print(i,len(todo),flush=True);ghi(old)
+    keep={j[0]:old[j[0]] for j in J};ghi(keep)
     for f in os.listdir(A):
         if f[:-4] not in keep:os.remove(f'{A}/{f}')
     print('xong',len(todo),'mới /',len(keep))

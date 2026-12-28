@@ -5,7 +5,7 @@
    Khoá: "Network secret" của môi trường cho api.cloudflare.com (proxy tự gắn, không nằm trong máy), hoặc biến CF_API_TOKEN.
    Chạy nhiều tiến trình cho nhanh: --phan 0/4, 1/4… (mỗi tiến trình một phần, nhiều nhất 4), xong chạy lại không có --phan để đối chiếu cả kho.
    Script xin khoá R2 tạm (1 giờ) rồi đẩy bằng khoá đó. KHÔNG xoá gì trong kho hay trong repo."""
-import hashlib, json, os, subprocess, sys, urllib.request
+import glob, hashlib, json, os, subprocess, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import boto3
 from botocore.config import Config
@@ -32,6 +32,9 @@ def trong_kho(c):
 def main():
     ds = subprocess.check_output(['git', '-C', GOC, 'ls-files', '-z', '*.mp3'], text=True).split('\0')
     ds = [f for f in ds if f and not f.startswith('assets/')]
+    # Phố Collocation từ Unit 6: mp3 chỉ nằm trên kho, không vào git (tránh vượt 1 GB của GitHub Pages)
+    ds = sorted(set(ds) | {os.path.relpath(f, GOC) for f in glob.glob(GOC + '/ielts/collo/audio/*.mp3')})
+    if '--collo' in sys.argv: ds = [f for f in ds if f.startswith('ielts/collo/')]
     if '--phan' in sys.argv:
         i, n = map(int, sys.argv[sys.argv.index('--phan') + 1].split('/')); ds = ds[i::n]
     md5 = {f: hashlib.md5(open(os.path.join(GOC, f), 'rb').read()).hexdigest() for f in ds}
