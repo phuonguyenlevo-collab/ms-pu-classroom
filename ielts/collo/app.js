@@ -36,7 +36,7 @@ function lcs(A,B){const n=A.length,m=B.length,D=Array.from({length:n+1},()=>new 
 const diff=(a,b)=>'<span class="df">'+lcs(a.split(' '),b.split(' ')).R.map(([k,w])=>k<0?`<del>${esc(w)}</del>`:k?`<ins>${esc(w)}</ins>`:esc(w)).join(' ')+'</span>';
 const hl=(t,c)=>{const p=esc(t).replace(/’/g,"'"),m=rx(c).exec(p);if(!m)return esc(t);let i=m.index;const pre=/(?:^| )(an? )$/i.exec(p.slice(0,i));if(pre&&/^an? /.test(c.w))i-=pre[1].length;const s=esc(t);return s.slice(0,i)+'<mark>'+s.slice(i,m.index+m[0].length)+'</mark>'+s.slice(m.index+m[0].length)};
 const vb=(t,l='Nghe')=>`<button class="au" data-v="${esc(t)}" aria-label="${l}: ${esc(CK.clean(t))}">🔊</button>`,ic=e=>`<img src="img/${e}.webp" alt="" width="176" height="176">`;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)voice(b.dataset.v)});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)voice(b.dataset.v)});
 function toast(t){$$('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),4200)}
 function petals(){const d=document.createElement('div');d.className='pet';d.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#e9786a','#f2b84b','#f7d5da','#d98da0','#ffdf9e'][i%5]};animation-delay:${(Math.random()*1.5).toFixed(2)}s"></i>`).join('');document.body.append(d);setTimeout(()=>d.remove(),5600)}
 const miss=(n,k)=>{const u=uS(n);u.w[k]=(u.w[k]||0)+1;if(!u.gate)u.list[k]=1;if(u.bl[k]&&!u.gate)u.bl[k]=0;const r=S.R[n+'.'+k];if(r){r.w++;r.s=0;r.out=0}save()};
@@ -247,11 +247,11 @@ function vReview(n){const P=pool(n||99);
   one();onLeave(hush)}
 
 /* ---------- điều hướng ---------- */
-function route(){cleanup.forEach(f=>f());cleanup=[];if(dlg.open)dlg.close();PEN.onchange=null;const h=location.hash.slice(2);let m;document.body.dataset.v='';
+function route(){cleanup.forEach(f=>f());cleanup=[];if(dlg.open)dlg.close();PEN.onchange=null;const h=location.hash.slice(2);let m;document.body.dataset.man='';
   const r=Object.values(S.R).filter(x=>!x.out).length;$('#hRv').textContent='Trả bài'+(r?' ('+r+')':'');scrollTo(0,0);
   if(m=/^on(\d*)$/.exec(h))return vReview(+m[1]||0);
   if((m=/^u(\d+)(?:\/(\w+))?$/.exec(h))&&U(+m[1])&&!lock(+m[1])){const n=+m[1];return ({talk:vTalk,cards:vCards,tr:vTr,say:vSay,ex:vEx,words:vWords,gate:vGate}[m[2]]||vUnit)(n)}
-  document.body.dataset.v='map';vMap();if(m)openU(+m[1])}
+  document.body.dataset.man='map';vMap();if(m)openU(+m[1])}
 $('#hRv').onclick=()=>{if(location.hash==='#/on')route();else location.hash='#/on'};$('#hAm').onclick=()=>ambient(!AM);
 let z=LS.g('z',100);const zoom=d=>{z=Math.max(80,Math.min(210,z+d));LS.s('z',z);document.documentElement.style.setProperty('--z',z/100);$('#zV').textContent=z+'%';document.body.classList.toggle('one',innerWidth/(z/100)<900)};$('#zO').onclick=()=>zoom(-10);$('#zI').onclick=()=>zoom(10);addEventListener('resize',()=>zoom(0));zoom(0);
 

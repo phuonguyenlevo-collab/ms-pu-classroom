@@ -2,7 +2,7 @@
 *{box-sizing:border-box;min-width:0}
 html{font-size:calc(17px*var(--z));scroll-behavior:smooth}
 body{margin:0;background:var(--wall);color:var(--ink);font:500 1rem/1.55 Nunito,system-ui,sans-serif;min-height:100vh}
-body[data-v=map]{background:#3b3660}
+body[data-man=map]{background:#3b3660}
 h1,h2,h3,.logo,.big{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
 p{margin:.4em 0}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
 [hidden]{display:none!important}:focus-visible{outline:3px solid #e08a2e;outline-offset:3px;border-radius:8px}
