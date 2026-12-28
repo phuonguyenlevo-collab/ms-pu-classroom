@@ -436,7 +436,7 @@ function focusChart(root,text){root._last=text;const v=root._view&&root._view();
  if(c.type==='process'){const W=x=>new Set(x.toLowerCase().match(/[a-z]{4,}/g)||[]);const tw=W(text);let best=-1,bs=1;
   c.steps.forEach((st,i)=>{const n=[...W(st[1]+' '+(st[2]||''))].filter(w=>tw.has(w)).length;if(n>bs){bs=n;best=i}});
   if(best<0)return;root.querySelectorAll('.flow .st').forEach(e=>e.classList.toggle(+e.dataset.i===best?'on2':'dim',true));cap.innerHTML=`🔎 Câu này nói về <b>bước ${best+1}</b>: ${esc(c.steps[best][1])}`;cap.classList.remove('hide');return}
- if(c.type==='map'){const tw=new Set(t.match(/[a-z]{4,}/g)||[]);let hit=0;root.querySelectorAll('.maps .cl').forEach(e=>{const ws=(e.dataset.t||'').toLowerCase().match(/[a-z]{4,}/g)||[];const on=ws.some(w=>tw.has(w)||tw.has(w.replace(/s$/,'')));if(on)hit++;e.classList.add(on?'on2':'dim')});
+ if(c.type==='map'){const sg=w=>w.replace(/(ies)$/,'y').replace(/s$/,'');const tw=new Set((t.match(/[a-z]{4,}/g)||[]).map(sg));let hit=0;root.querySelectorAll('.maps .cl').forEach(e=>{const ws=((e.dataset.t||'').toLowerCase().match(/[a-z]{4,}/g)||[]).map(sg);const on=ws.some(w=>tw.has(w));if(on)hit++;e.classList.add(on?'on2':'dim')});
   if(!hit)clear();else{cap.innerHTML='🔎 Ô sáng trên bản đồ = chỗ câu này đang tả';cap.classList.remove('hide')}return}
  if(!NUMC(c))return;
  const L=c.type==='line'?c.x.map(String):c.groups.map(String);
