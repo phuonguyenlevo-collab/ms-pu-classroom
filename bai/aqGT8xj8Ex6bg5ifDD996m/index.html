@@ -191,7 +191,7 @@ details.key ol{margin:.3em 0;padding-left:1.4em}
  <button class="hb" id="nbClr">Xoá bảng</button><button class="hb gold" id="nbX">Đóng</button></div>
  <canvas id="nbc"></canvas><textarea id="nbt" placeholder="Gõ ghi chú…"></textarea></div>
 
-<script src="../../pen-kit.js?v=1228"></script>
+<script src="../../pen-kit.js?v=1228c"></script>
 <script src="data.js"></script>
 <script src="audio.js"></script>
 <script>
@@ -348,6 +348,7 @@ function typHTML(){const N=NC(),pen=PEN.pen();const W=Object.entries(st.err).sor
  ${pen?PEN.pads(w,N):`<div class="tgrid">${Array.from({length:N},(_,i)=>`<input data-tw="${esc(w)}" data-k="${i}" value="${esc(T[i]||'')}" class="${norm(T[i])===norm(w)?'okf':T[i]?'badf':''}" placeholder="${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`).join('')}</div>`}</div>`}).join(''):'<div class="card"><p>🎉 Chưa có từ sai nào. Làm phần <b>Look & write</b> và <b>Nghe & viết</b> trước, từ sai sẽ tự hiện ở đây.</p></div>'}`}
 const noteHTML=h=>h.replace(/\{\{(.+?)\}\}/g,(m,t)=>`<b>${t}</b>${say(t)}`);
 PEN.onchange=()=>{if(st.tab==='typ')render()};
+PEN.onbox=()=>sfx('tap');
 PEN.onfull=(w,p)=>{p.closest('.tw').classList.add('done');sfx('win');confetti(80);toast(`🎉 Viết xong ${NC()} lần “${esc(w)}”!`)};
 function tabs(){$('#tabs').innerHTML=SEC.map((s,i)=>{const sc=secScore(s.id);return `<button data-tab="${s.id}" class="${st.tab===s.id?'on':''}">${i+1}. ${s.ic} ${s.t}<span class="cnt">${sc.d}/${sc.t}</span></button>`}).join('')+
  `<button data-tab="typ" class="${st.tab==='typ'?'on':''}">${SEC.length+1}. ⌨️ Sửa lỗi · chép từ<span class="cnt">${Object.keys(st.err).length}</span></button><button data-tab="res" class="${st.tab==='res'?'on':''}">${SEC.length+2}. 🏆 Kết quả & Key</button>`}

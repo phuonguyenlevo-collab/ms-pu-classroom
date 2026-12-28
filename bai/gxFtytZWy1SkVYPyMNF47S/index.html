@@ -193,7 +193,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:2px solid var(--li
  <button class="hb" id="nbClr">Xoá bảng</button><button class="hb gold" id="nbX">Đóng</button></div>
  <canvas id="nbc"></canvas><textarea id="nbt" placeholder="Gõ ghi chú…"></textarea></div>
 
-<script src="../../pen-kit.js?v=1228"></script>
+<script src="../../pen-kit.js?v=1228c"></script>
 <script>if(!window.PU_CONFIG)document.write('<script src="../../config.js"><\/script>')</script>
 <script src="../../yle-kit.js"></script>
 <script src="art.js"></script>
@@ -312,6 +312,7 @@ const hintOf=w=>w.split('').map(c=>/[a-z]/i.test(c)?'_':c===' '?' ':c).join(' 
 const normW=s=>String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim().replace(/é/g,'e');
 const NC=()=>PEN.n(15);
 PEN.onchange=()=>{if(document.querySelector('.pk-bar'))render()};
+PEN.onbox=()=>sfx('tap');
 PEN.onfull=()=>{const w=curWord();if(!w||tyState.phase!=='copy')return;tyState.pen=1;sfx('ok');confetti(50);toast('🎉 Viết đủ '+NC()+' lần rồi! '+praise(true));const b=$('#tyNext');b.disabled=false;b.style.opacity=1;st.typ[w.w]='ok';save();tabs()};
 const copied=()=>tyState.pen||tyState.copy.slice(0,NC()).filter(Boolean).length>=NC();
 function typingView(){const w=curWord();const L=deckWords();const done=L.filter(x=>st.typ[x.w]==='ok').length;

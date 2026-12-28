@@ -247,6 +247,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:40}
   <div id="confirmReset" style="display:none;margin-top:10px;text-align:center;font-weight:800;color:var(--bad)">Chắc chắn xoá bài làm? <button class="say" id="yesReset">Có, xoá</button></div>
 </div></div>
 
+<script src="../pen-kit.js?v=1228c"></script>
 <script>
 /* ================= DATA ================= */
 const SEC={
@@ -394,6 +395,14 @@ $('#cYes').onclick=()=>{$('#cModal').style.display='none';submit(false)};
 $('#subTop').onclick=()=>{SFX.click();askSubmit()};
 function submit(auto){if(T.submitted)return;T.submitted=true;T.usedSec=Math.min(DUR,Math.floor((Date.now()-T.start)/1000));clearInterval(lockT);save();if(auto){SFX.alarm();masc('⏰ Hết giờ! Máy đã tự nộp bài.',true)}showResult()}
 
+/* ô chép từ: Typing hoặc Viết bút (pen-kit.js) */
+function copyZone(){const z=document.querySelector('.pen .cpbar');if(!z)return;const N=PEN.n(20),pen=PEN.pen();z.innerHTML=PEN.bar(20);
+ document.querySelectorAll('.pen .cpz').forEach(d=>{const w=d.dataset.w;if(pen){d.innerHTML=PEN.pads(w,N);return}
+  d.innerHTML=`<div style="font-weight:800;margin-top:6px">Đã chép: <span class="cnt">0</span> / ${N}</div><div class="copygrid">${Array.from({length:N},(_,j)=>`<input placeholder="${j+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`).join('')}</div>`;
+  const I=[...d.querySelectorAll('input')];I.forEach((inp,j)=>inp.addEventListener('input',()=>{const ok=norm(inp.value)===norm(w);if(ok&&!inp.classList.contains('ok')){inp.classList.add('ok');SFX.pop();I[j+1]&&I[j+1].focus()}else if(!ok)inp.classList.remove('ok');
+   const n=I.filter(x=>norm(x.value)===norm(w)).length;d.querySelector('.cnt').textContent=n;if(n===N&&!d.dataset.fin){d.dataset.fin=1;copyDone(w)}}))})}
+function copyDone(w){SFX.win();confetti(80);masc(`Chép xong “${w}” rồi! 🎉`,true)}
+PEN.onchange=copyZone;PEN.onbox=()=>SFX.pop();PEN.onfull=copyDone;
 function showResult(){$('#home').style.display='none';$('#play').style.display='none';const R=$('#res');R.style.display='block';scrollTo(0,0);tickTimer();
  let right=0;const secs={};Q.forEach((q,i)=>{const ok=isRight(i);if(ok)right++;secs[q.s]=secs[q.s]||{c:0,t:0};secs[q.s].t++;if(ok)secs[q.s].c++});
  const score=right*PT;const sc=score.toFixed(2).replace(/\.?0+$/,'').replace('.',',');
@@ -405,9 +414,9 @@ function showResult(){$('#home').style.display='none';$('#play').style.display='
   <p style="color:var(--mut);font-weight:700;margin-top:4px">Đúng ${right}/${Q.length} câu · Thời gian làm: ${Math.floor(used/60)} phút ${used%60} giây</p></div>
   <div class="rule" style="margin-top:14px;border-color:var(--cream)"><h3>📊 Điểm từng phần</h3><table class="t"><tr><th>Phần</th><th style="text-align:right">Đúng</th><th style="text-align:right">Điểm</th></tr>
    ${Object.keys(secs).map(s=>`<tr><td>${SEC[s].t}</td><td style="text-align:right">${secs[s].c}/${secs[s].t}</td><td style="text-align:right;font-weight:900">${(secs[s].c*PT).toFixed(2).replace('.',',')} / ${(secs[s].t*PT).toFixed(2).replace('.',',')}</td></tr>`).join('')}</table></div>
-  ${pen.length?`<div class="pen"><h3 class="baloo" style="font-size:24px">✍️ ${pen.length} từ CHƯA THUỘC – chép mỗi từ 20 lần</h3><p style="font-weight:700">Các từ vựng Quân làm sai ở Phần A. Chép vào vở (từ – loại từ – nghĩa) <b>và</b> gõ đủ 20 ô:</p>
+  ${pen.length?`<div class="pen"><h3 class="baloo" style="font-size:24px">✍️ ${pen.length} từ CHƯA THUỘC – chép từ</h3><p style="font-weight:700">Các từ vựng Quân làm sai ở Phần A. Chép vào vở (từ – loại từ – nghĩa) <b>và</b> gõ hoặc viết đủ số ô:</p><div class="cpbar" style="margin-top:10px"></div>
    ${pen.map(w=>`<div style="background:#fff;border-radius:16px;padding:12px;margin-top:10px;border:2px solid var(--badL)"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b class="baloo" style="font-size:28px">${w}</b><span class="tag ${TYPE[w]||'ADJ'}">${TYPE[w]||'ADJ'}</span><span style="font-weight:800;color:var(--or2)">${BYW[w]||''}</span><button class="say" data-say="${esc(w)}" style="margin-left:auto">🔊</button></div>
-    <div style="font-weight:800;margin-top:6px">Đã chép: <span class="cnt" data-w="${esc(w)}">0</span> / 20</div><div class="copygrid" data-w="${esc(w)}">${Array.from({length:20},(_,j)=>`<input placeholder="${j+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`).join('')}</div></div>`).join('')}</div>`
+    <div class="cpz" data-w="${esc(w)}"></div></div>`).join('')}</div>`
    :`<div class="rule" style="border-color:var(--ok);margin-top:12px"><h3 style="color:var(--ok)">🎉 Phần từ vựng đúng hết – không phải chép phạt!</h3></div>`}
   <div class="rule" style="border-color:var(--cream);margin-top:12px"><h3>🔎 Chữa bài từng câu</h3><table class="t"><tr><th>#</th><th>Câu hỏi</th><th>Quân trả lời</th><th>Đáp án</th></tr>
    ${Q.map((q,i)=>{const ok=isRight(i);const prompt=q.raw?esc(q.raw):q.k==='ord'?esc(q.tiles.join(' / ')):q.from?esc(q.from):q.nadj?esc(q.w):q.s==='B1'?esc(q.opts.join(' | ')):esc(BYW[q.w]||q.w||'');
@@ -416,8 +425,7 @@ function showResult(){$('#home').style.display='none';$('#play').style.display='
    <div class="row"><button class="main" style="margin:0;font-size:18px;padding:10px 18px" id="cpy">📋 Copy kết quả gửi phụ huynh</button></div><div id="cpyMsg" class="center" style="font-weight:800;color:var(--ok);margin-top:6px"></div></div>`;
  if(score>=6.5){SFX.win();confetti(200)}
  R.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
- R.querySelectorAll('.copygrid').forEach(g=>{const w=g.dataset.w;const upd=()=>{const n=[...g.querySelectorAll('input')].filter(x=>norm(x.value)===norm(w)).length;R.querySelector(`.cnt[data-w="${CSS.escape(w)}"]`).textContent=n;if(n===20&&!g.dataset.fin){g.dataset.fin=1;SFX.win();confetti(80);masc(`Chép xong “${w}” rồi! 🎉`,true)}};
-  g.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{const ok=norm(inp.value)===norm(w);if(ok&&!inp.classList.contains('ok')){inp.classList.add('ok');SFX.pop();const nx=inp.nextElementSibling;if(nx)nx.focus()}else if(!ok)inp.classList.remove('ok');upd()}))});
+ copyZone();
  $('#cmt').oninput=e=>{T.comment=e.target.value;save()};
  $('#cpy').onclick=()=>{const txt=`KẾT QUẢ KIỂM TRA UNIT 4 – MY NEIGHBOURHOOD (30 phút)\nHọc sinh: Minh Quân – Lớp 6 – GV: Phương Uyên\nĐiểm: ${sc}/10 (đúng ${right}/${Q.length} câu)\n`+Object.keys(secs).map(s=>`- ${SEC[s].t}: ${secs[s].c}/${secs[s].t}`).join('\n')+`\nTừ chưa thuộc – chép 20 lần: ${pen.length?pen.join(', '):'không có'}\nNhận xét: ${T.comment||''}`;
   try{navigator.clipboard.writeText(txt).then(()=>{$('#cpyMsg').textContent='Đã copy! Dán vào Zalo gửi phụ huynh nhé.'},()=>{$('#cpyMsg').textContent='Không copy được – cô bôi đen nội dung để copy nhé.'})}catch(e){$('#cpyMsg').textContent='Không copy được trên trình duyệt này.'}}}

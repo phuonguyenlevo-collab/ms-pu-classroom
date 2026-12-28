@@ -195,7 +195,7 @@ details.key ol{margin:.3em 0;padding-left:1.4em}
  <button class="hb" data-pen="#3A2A1E">⚫</button><button class="hb" data-pen="#D7263D">🔴</button><button class="hb" data-pen="#1E7F4F">🟢</button><button class="hb" data-pen="#2f6fd0">🔵</button>
  <button class="hb" id="nbClr">Xoá bảng</button><button class="hb gold" id="nbX">Đóng</button></div><canvas id="nbc"></canvas></div>
 
-<script src="../../pen-kit.js?v=1228"></script>
+<script src="../../pen-kit.js?v=1228c"></script>
 <script src="art.js"></script>
 <script src="scene.js"></script>
 <script src="data.js"></script>
@@ -349,6 +349,7 @@ function logErr(w){const n=curName()||'—';const e=st.err[w]||(st.err[w]={n:0,w
 /* ---------- copy x15 ---------- */
 const NC=()=>PEN.n(15);
 PEN.onchange=()=>{if(st.tab==='copy'||st.tab==='fc')render()};
+PEN.onbox=()=>sfx('tap');
 PEN.onfull=(w,p)=>{p.closest('.tw').classList.add('done');sfx('win');confetti(80);toast(`🎉 Viết xong ${NC()} lần “${esc(w)}”!`)};
 function wordInfo(w){return WORDS.find(x=>x.w===w)||MY.find(x=>x.w===w)}
 function copyHTML(){const N=NC(),pen=PEN.pen();const W=Object.entries(st.err).sort((a,b)=>b[1].n-a[1].n);

@@ -393,6 +393,7 @@ function vFix(){const m=$('#view');const L=Object.keys(st.err).sort((a,b)=>st.er
   ${pen?PEN.pads(w,N):`<div class="boxes">${Array.from({length:N},(_,j)=>`<input data-fw="${esc(w)}" data-fj="${j}" class="kid ${got[j]?'okf':''}" value="${got[j]?esc(w):''}" placeholder="${j+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`).join('')}</div>`}</div></div>`}).join(''):'<div class="stage"><div style="font-size:3em">🌟</div><p style="font-size:1.3em">Chưa có từ nào sai. Giỏi quá!</p><p class="hint">Từ làm sai ở các trò chơi sẽ tự vào đây.</p></div>'}`;
  const c=$('#fxClr');if(c)c.onclick=()=>{if(!confirm('Xoá danh sách từ hay sai?'))return;st.err={};st.fixed={};st.fx={};PEN.clear();save();tabsBar();vFix()}}
 PEN.onchange=()=>{if(st.tab==='fix')vFix()};
+PEN.onbox=()=>sfx('pick');
 PEN.onfull=w=>{st.fixed[w]=1;sfx('ok');confetti(50);toast('🎉 Viết xong từ “'+w+'”!');save();tabsBar()};
 
 /* ================= KEY ================= */
