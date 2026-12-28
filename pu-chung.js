@@ -10,7 +10,7 @@ const ID='__vuon',K='pu-chung';
 const doc=()=>{try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}};
 const ap=()=>{const c=C.o;if(!c)return;if(window.VUON&&VUON.chung)VUON.chung(c);if(window.PUM&&PUM.chung)PUM.chung(c.nhac)};
 const C=window.CHUNG={ID,o:doc(),ap,cua:()=>C.o,
- dat(o){if(!o||!o.t)return;if(C.o&&C.o.t===o.t)return;C.o=o;try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}ap()},
+ dat(o){if(!o||!o.t)return;if(C.o&&C.o.t===o.t)return;C.o=o;try{localStorage.setItem(K,JSON.stringify(o));/* trang không nạp vuon.js (góc IELTS) đọc các khoá này */for(const[k,n]of[['v','pu-vuon'],['troi','pu-troi'],['tet','pu-tet'],['roi','pu-snow'],['canh','pu-canh-bai']])if(o[k])localStorage.setItem(n,o[k])}catch(e){}ap()},
  lay(ds){const l=(ds||[]).find(x=>x&&x.id===ID);const o=l&&Array.isArray(l.files)&&l.files[0];/* máy vừa lưu xong mà Sheet chưa kịp đổi thì giữ bản mới hơn */if(o&&!(C.o&&C.o.t>o.t))C.dat(o)},
  tai(){return C.p||(C.p=(async()=>{const u=(window.PU_CONFIG||{}).scriptUrl;if(!u)return null;const j=await(await fetch(u+'?action=lessons')).json();C.lay(j.lessons);return j})().catch(e=>{C.p=null;return null}))},
  gom(){const o={t:Date.now()};if(window.VUON)Object.assign(o,VUON.st);if(window.PUM){const s=PUM.state;o.nhac={on:s.on,src:s.src,yt:s.yt,bai:s.bai,tn:s.tn,vol:s.vol,tnvol:s.tnvol}}return o}};

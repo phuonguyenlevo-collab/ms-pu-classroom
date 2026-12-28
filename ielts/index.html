@@ -8,8 +8,8 @@
 <meta name="claude:search" content="Trang tự học IELTS Writing có khoá mật khẩu 6 số: lý thuyết từng dạng bài, bài viết mẫu được tô màu các cụm tả tăng giảm và cụm theo đề, ngân hàng cụm có giọng đọc, thực hành đặt câu và viết đoạn có AI chấm theo band descriptors, và phần trả bài ôn cụm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:ital,wght@0,500;0,700;0,800;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pho/pho.css?v=2">
-<script src="pho/pho.js?v=1"></script>
+<link rel="stylesheet" href="pho/pho.css?v=3">
+<script src="pho/pho.js?v=2"></script>
 <style>
 :root{--z:1}
 *{box-sizing:border-box;min-width:0}
@@ -196,7 +196,7 @@ nav.side a.ls{font-size:.86rem;font-weight:600;padding:5px 9px 5px 18px}
 @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}.tabs{top:0}}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}nav.side{position:static;height:auto;border-right:0;border-bottom: 2px solid var(--bd)}.domino{grid-template-columns:1fr 1fr}.abcd{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.essay .pp{gap:4px}.essay .pp>button{width:28px;height:28px;font-size:.8rem}main{padding:14px 12px 70px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
 .aiwhy{margin-top:10px;padding:10px 12px;border:2px dashed var(--red);border-radius:10px;background:var(--card);font-size:.92rem}.aiwhy code{font-size:.8rem}#aikd{position:fixed;inset:0;background:#0007;z-index:99;display:grid;place-items:center}.aikb{background:var(--card);border: 2px solid var(--bd);border-radius:16px;padding:18px;max-width:420px;width:92%}.aikb label{display:block;margin:8px 0;font-weight:700}.aikb input{display:block;width:100%;padding:8px;margin-top:4px;border: 2px solid var(--bd);border-radius:8px;font:inherit}.aikb .row{display:flex;gap:8px;margin-top:10px}
 
 /* ---- bố cục A ---- */
@@ -297,6 +297,7 @@ nav.side{background:var(--card)!important}nav.side a.on{color:#fff}nav.side a.on
   <div id="hero"><h1 id="hi">Phố IELTS</h1><p id="hs"></p><div class="row"><a class="b pri" id="goon" href="#home">Bắt đầu: Lộ trình 8 tuần</a><button class="b" id="ds">Danh sách các mục</button></div></div>
   <div id="sc" tabindex="0" aria-label="Con phố, kéo sang ngang để đi dạo"></div>
   <button class="ar" id="aL" aria-label="Đi sang trái">‹</button><button class="ar" id="aR" aria-label="Đi sang phải">›</button>
+  <button id="roi"></button>
  </section>
  <div class="wrap">
   <nav class="side" id="side"></nav>
@@ -307,10 +308,12 @@ nav.side{background:var(--card)!important}nav.side a.on{color:#fff}nav.side a.on
 <div id="pop" class="hide"></div>
 
 <script src="../pu-kho.js"></script>
-<script src="nhac.js?v=1"></script>
+<script src="../pu-music.js?v=1229"></script>
+<script src="nhac.js?v=2"></script>
 <script src="../config.js"></script>
 <script src="pho/data.js?v=1"></script>
-<script src="pho/art.js?v=1"></script>
+<script src="pho/art.js?v=2"></script>
+<script src="pho/dong.js?v=1"></script>
 <script src="data.enc.js"></script>
 <script src="audio.js"></script>
 <script>

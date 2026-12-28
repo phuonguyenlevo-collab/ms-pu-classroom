@@ -61,6 +61,26 @@ dialog{border:0;border-radius:24px;background:var(--card);color:var(--ink);width
 @media(max-width:1330px){body:not(.onpho) #kh{order:3;flex-basis:100%}}
 @media(max-width:860px){body:not(.onpho) #kh{display:none}#mn{display:inline-flex}nav.side:not(.open){display:none}}
 @media(max-width:600px){.logo{font-size:1.15rem}header.top{gap:5px 8px;padding:6px 10px}.seg button{padding:4px 9px;font-size:.9rem}.tl>*{min-height:44px;padding:4px 9px;font-size:.9rem}.onpho #kh{flex:0 0 100%;order:9}.logo{margin-right:auto}#pho .ar,.bln{display:none}#hero h1{font-size:1.75rem}#hero p{font-size:.95rem;line-height:1.35}#hero .b{min-height:44px;padding:6px 14px;font-size:.95rem}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tram{transform:translateX(900px)}}
+[data-dong=tat] :is(#pho,.room) *{animation:none!important}[data-dong=tat] .tram{transform:translateX(900px)}
+@media(prefers-reduced-motion:reduce){.wrap *,dialog *{animation:none!important;transition:none!important}}
 @media(max-width:1330px){header.top{justify-content:space-between;padding:6px 14px}}
 [data-t=toi] .gh h3{filter:brightness(1.45)}
+/* tương tác trên phố: dong.js */
+#dong{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}#pho #dong{z-index:2}
+[data-i]{cursor:pointer}[data-i]:hover>.in{filter:brightness(1.08)}[data-dong=nhieu] .wv,[data-dong=it] .wv{display:none}
+#roi{position:absolute;z-index:4;right:14px;bottom:12px;border:0;border-radius:13px;min-height:44px;padding:6px 14px;font-weight:800;background:var(--card);color:var(--ink)}
+.bub{position:fixed;z-index:30;pointer-events:none;max-width:min(300px,calc(100vw - 16px));padding:9px 15px;border-radius:16px;background:#fffaf0;color:#45291f;box-shadow:0 6px 20px #1b183544;text-align:center;line-height:1.3;animation:bub .35s cubic-bezier(.2,1.6,.5,1)}.bub b{display:block;font-size:1.1rem}.bub span{font-weight:700;color:#6d5548}.bub::after{content:"";position:absolute;left:var(--mx,50%);bottom:-8px;width:16px;height:16px;margin-left:-8px;background:inherit;transform:rotate(45deg);border-radius:3px}@keyframes bub{from{transform:translateY(12px) scale(.6);opacity:0}}
+/* đèn đường: tối thì thỉnh thoảng chớp; bấm để tắt, mở */
+@keyframes chop{0%,91%,94%,97.5%,100%{opacity:1}92.5%{opacity:.25}96%{opacity:.45}}[data-t=toi] .lp:not(.off) .lb{animation:chop 8s infinite;animation-delay:calc(var(--d)*-1)}
+@keyframes toa{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}.lh circle{transform-box:fill-box;transform-origin:50% 50%;animation:toa 3.4s ease-in-out infinite;animation-delay:calc(var(--d)*-1)}
+[data-t=toi] .lp.off .lh{opacity:0}[data-t=toi] .lp.off .lb{fill:#565a7c}.lp.sang .lh{opacity:1}.lp.sang .lb{fill:#ffc94d}
+@keyframes bong{50%{opacity:.55;transform:scaleX(.8)}}[data-t=toi] .bd>.nt rect{animation:bong 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}[data-t=toi] .bd>.nt rect:nth-child(2){animation-delay:-1.3s}[data-t=toi] .bd>.nt rect:nth-child(3){animation-delay:-2.4s}
+@keyframes sail{from{transform:translateX(-300px)}to{transform:translateX(420px)}}.sail{animation:sail 80s ease-in-out infinite alternate}
+@keyframes dao{0%,3%{transform:none}47%,53%{transform:translateX(var(--q))}97%,100%{transform:none}}@keyframes quay{0%,49%{transform:scaleX(1)}51%,99%{transform:scaleX(-1)}}.dao{animation:dao 50s linear infinite}.quay{animation:quay 50s linear infinite}
+@keyframes ch{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}.ch{transform-origin:0 -32px;animation:ch .55s ease-in-out infinite alternate}.ch.b{animation-direction:alternate-reverse}
+@keyframes mo{0%,60%,100%{transform:none}70%,82%{transform:rotate(26deg)}76%{transform:rotate(12deg)}}.mo{transform-box:fill-box;transform-origin:50% 100%;animation:mo 3.4s infinite}
+@keyframes vay{to{transform:scaleY(-1.6)}}.bay .cw{transform-box:fill-box;transform-origin:50% 60%;animation:vay .13s infinite alternate}
+@keyframes tha{from{transform:translate(-90px,14px)}to{transform:translate(150px,-16px)}}.tha{animation:tha 44s ease-in-out infinite alternate}
+@keyframes chim{from{transform:translateX(-260px)}to{transform:translateX(420px)}}.bird{animation:chim 58s ease-in-out infinite alternate}
+@keyframes duoi{50%{transform:rotate(9deg)}}.tail{transform-box:fill-box;transform-origin:0 100%;animation:duoi 1.8s ease-in-out infinite}
+@media(max-width:600px){#roi{right:10px;bottom:8px;font-size:.92rem;min-height:40px}}
