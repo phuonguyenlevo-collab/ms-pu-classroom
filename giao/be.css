@@ -77,3 +77,5 @@ html,body{margin:0}
 .be[data-nh=lon] :is(.o4,.tl) button:nth-child(n){background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:12px;box-shadow:none;font-weight:600}
 .be[data-nh=lon] :is(.nghe,.go){box-shadow:none}.be[data-nh=lon] .go{border-radius:12px}.be[data-nh=lon] .tags span:nth-child(n){background:var(--soft);color:var(--ink)}
 .be[data-nh=lon] .kq div:nth-child(n){background:var(--soft);color:var(--ink);border-radius:14px}
+/* điện thoại: thanh tiến độ xuống dòng riêng cho đủ dài */
+@container(max-width:640px){.lt{flex-wrap:wrap;gap:6px}.lt .pg{flex:1 0 100%}}
