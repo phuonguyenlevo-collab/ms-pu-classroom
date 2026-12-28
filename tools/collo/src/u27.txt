@@ -1,0 +1,198 @@
+U 27~Using the Internet~Tìm trên mạng, đăng ký kênh, sao lưu, bấm nhầm link lạ. Tiếng Anh cho chiếc máy tính của bạn, và cho cả đề Technology.
+S Tìm thông tin~Tra mạng, từ khoá, nguồn tin cậy.
+S Dùng cho bài học~Chép dán, tự viết lại, ghi nguồn.
+S Gặp chuyện~Bấm link, vi rút, bị hack, máy treo.
+S Giữ an toàn~Cài đặt, cập nhật, sao lưu, tải về.
+K refine your search~thu hẹp kết quả tìm kiếm
+K a search engine~công cụ tìm kiếm
+K a memory stick~USB
+K block spam~chặn thư rác
+K back issues~các số báo cũ
+K evaluate a site critically~đánh giá trang web kỹ càng
+C do a web search~ˌduː ə ˈweb sɜːrtʃ~tìm kiếm trên mạng~magnifying glass tilted left~1~do a (web / quick) search; search for sth online~Danh từ: do a search. Động từ: search FOR sth.~Nói đời thường: Google it! / Look it up online.~make a web search~do a web search~“search” /sɜːrtʃ/.~((do|does|did|doing) a (\w+ )?(\w+ )?search|search(es|ed|ing)? for|look(s|ed|ing)? it up)
+E I did a web search for my own name. Never again.~Mình tìm tên mình trên mạng. Không bao giờ nữa.
+E Do a quick search. Can cats eat cake?~Tìm nhanh coi. Mèo ăn bánh kem được không?
+E She searched for love and found a sofa.~Cổ tìm tình yêu và tìm ra cái sofa.
+E Students often do a web search before going to the library.~Sinh viên thường tra mạng trước khi tới thư viện.
+T Tôi tìm nhanh trên mạng về các khách sạn rẻ.~I did a quick [web] search for cheap hotels~I searched for cheap hotels online
+T Bạn đang tìm kiếm cái gì trên mạng vậy?~What are you searching for online~What are you searching for on the {Internet|internet}
+G Don’t argue. {Do a web search}!~Đừng cãi nữa. Tra mạng đi!
+C search by keyword~ˌsɜːrtʃ baɪ ˈkiːwɜːrd~tìm theo từ khoá~key~~search by keyword / name; type in a keyword~By + danh từ không có a: by keyword.~Trong IELTS Reading cũng nói underline the keywords.~search with keyword~search by keyword~KEY-word, nhấn đầu.~keywords?
+E Type in one keyword, not your life story!~Gõ một từ khoá thôi, đừng kể chuyện đời bạn!
+E I searched by keyword: “sad penguin song”.~Mình tìm theo từ khoá: “bài hát chim cánh cụt buồn”.
+E What’s the keyword? Try “help”.~Từ khoá là gì? Thử “cứu với” đi.
+E You can search the library website by keyword.~Bạn có thể tìm theo từ khoá trên trang thư viện.
+T Bạn có thể tìm bài viết theo từ khoá.~You can search for articles by keyword
+T Hãy gạch chân các từ khoá trong câu hỏi.~Underline the keywords in the question
+G {Search by keyword} and you’ll find it in seconds.~Tìm theo từ khoá là vài giây ra liền.
+C reliable information~rɪˌlaɪəbl ˌɪnfərˈmeɪʃn~thông tin đáng tin cậy~check mark button~1~reliable information; a reliable source / site~Information không đếm được: a piece of information.~Không thêm s: informations là sai.~reliable informations~reliable information~re-LI-a-ble, nhấn “li”.~reliable (\w+ )?(\w+)
+E Is that a reliable source? Your cousin’s barber?~Nguồn đó đáng tin không? Thợ hớt tóc của anh họ bạn hả?
+E I found some reliable information about ghosts.~Mình tìm được thông tin đáng tin về ma nè.
+E My knee gives reliable information about rain.~Đầu gối của mình báo mưa rất đáng tin.
+E Students must learn to find reliable information online.~Sinh viên phải biết tìm thông tin đáng tin cậy trên mạng.
+T Trang web này có thông tin đáng tin cậy.~This {website|site} has reliable information
+T Không phải thông tin nào trên mạng cũng đáng tin.~Not all information on the {Internet|internet} is reliable~Not all information online is reliable
+G Libraries still have the most {reliable information}.~Thư viện vẫn có thông tin đáng tin nhất.
+C subscribe to a channel~səbˌskraɪb tu ə ˈtʃænl~đăng ký theo dõi kênh~bell~1~subscribe to a channel / a journal; unsubscribe from~Có TO. Đăng ký báo, kênh, dịch vụ trả tiền theo tháng.~Đăng ký lớp học thì dùng sign up for, enrol in.~subscribe a channel~subscribe to a channel~sub-SCRIBE, nhấn cuối.~(un)?subscrib(e|es|ed|ing) (to|from)
+E Subscribe to my channel! It’s just my hamster.~Đăng ký kênh mình đi! Kênh chỉ có con chuột của mình.
+E I subscribe to four cooking channels and order pizza.~Mình đăng ký bốn kênh nấu ăn rồi gọi pizza.
+E How do I unsubscribe from my aunt’s emails?~Làm sao huỷ nhận thư của dì mình vậy?
+E Universities subscribe to many online journals.~Các trường đại học đăng ký nhiều tạp chí trực tuyến.
+T Tôi vừa đăng ký kênh của cô ấy.~{I've|I have} just subscribed to her channel~I just subscribed to her channel
+T Anh ấy đăng ký một tạp chí khoa học.~He subscribes to a science {magazine|journal}~He subscribed to a science {magazine|journal}
+G Millions {subscribe to a channel} about soap.~Hàng triệu người đăng ký một kênh về xà bông.
+C copy and paste~ˌkɑːpi ən ˈpeɪst~sao chép rồi dán~clipboard~1~copy and paste sth into sth~Hai động từ chia cùng nhau: copied and pasted.~Chép bài người khác không ghi nguồn: plagiarism.~copy paste it in~copy and paste it into~“paste” /peɪst/.~cop(y|ies|ied|ying) and past(e|es|ed|ing)
+E He copied and pasted my essay. Even my name!~Nó chép dán bài luận của mình. Cả tên mình luôn!
+E Just copy and paste the link here.~Cứ chép dán cái link vô đây.
+E Can I copy and paste this sandwich?~Chép dán cái bánh mì này được không ta?
+E Students should not copy and paste from websites.~Sinh viên không nên chép dán từ trang web.
+T Đừng chép và dán thông tin vào bài luận của bạn.~Don't copy and paste information into your essay~{Don't|Do not} copy and paste the information into your essay
+T Anh ấy chép và dán địa chỉ vào email.~He copied and pasted the address into {the|an} email
+G Love letters shouldn’t be {copied and pasted}.~Thư tình thì đừng có chép dán.
+C in your own words~ɪn jər ˌoʊn ˈwɜːrdz~bằng lời của mình~speech balloon~1~write / explain sth in your own words~Kỹ năng paraphrase của IELTS Writing.~In, không phải by hay with.~by your own words~in your own words~Nối “in your own” cho mượt.~in (my|your|his|her|their|our) own words
+E Tell me in your own words. Why is the wall pink?~Kể mình nghe bằng lời của bạn. Sao bức tường màu hồng?
+E She explained it in her own words, with puppets.~Cổ giải thích theo cách của mình, bằng rối tay.
+E I said it in my own words: “Ouch.”~Mình diễn đạt bằng lời của mình: “Ui da.”
+E Rewrite the information in your own words.~Hãy viết lại thông tin bằng lời của bạn.
+T Hãy giải thích bằng lời của bạn.~Explain it in your own words~Please explain it in your own words
+T Cô ấy viết lại câu chuyện bằng lời của mình.~She {rewrote|wrote} the story in her own words
+G He told the story {in his own words}, mostly wrong.~Ảnh kể chuyện bằng lời của mình, sai gần hết.
+C keep a record~ˌkiːp ə ˈrekərd~ghi chép lại~ledger~~keep a record of sth~Ghi lại để sau này tra: chi tiêu, nguồn, giờ học.~Khác set a record (lập kỷ lục) ở Unit 25.~keep record on~keep a record of~RE-cord, nhấn đầu.~(k(eep|eeps|ept|eeping) (a )?(\w+ )?records?|cite (the|your) sources?)
+E I keep a record of every biscuit you take.~Mình ghi lại từng cái bánh quy bạn lấy đó.
+E Keep a record of your sources, or you’ll cry later.~Ghi lại nguồn đi, không là sau này khóc đó.
+E She kept a record of her dreams for a year.~Cổ ghi chép giấc mơ suốt một năm.
+E Researchers keep a careful record of their sources.~Nhà nghiên cứu ghi nguồn rất cẩn thận.
+T Tôi ghi lại tất cả những gì tôi chi tiêu.~I keep a record of everything [that] I spend
+T Bạn nên ghi lại các nguồn tài liệu của mình.~You should keep a record of your sources
+G {Keep a record} of new words, and visit them often.~Ghi lại từ mới, rồi ghé thăm chúng thường xuyên.
+C access the Internet~ˌækses ði ˈɪntərnet~truy cập mạng~globe with meridians~~access the Internet / information; have access to the Internet~Động từ access không có to. Danh từ thì have access TO.~Chỗ hay sai nhất: “access to the web” khi là động từ.~access to the Internet (động từ)~access the Internet~AC-cess, nhấn đầu.~(access(es|ed|ing)? (\w+)|have access|has access|had access)
+E I can’t access my email. What’s my dog’s birthday?~Mình vô email không được. Sinh nhật con chó mình ngày mấy?
+E Nobody could access the Internet, so we talked.~Không ai vào mạng được nên tụi mình nói chuyện.
+E You can access the files from any beach.~Ở bãi biển nào cũng mở được mấy file này.
+E Not every child has access to the Internet.~Không phải trẻ em nào cũng được dùng mạng.
+T Bạn có thể truy cập thông tin này trên điện thoại.~You can access this information on your phone
+T Nhiều học sinh nông thôn không có mạng.~Many rural students don't have access to the {Internet|internet}~Many students in rural areas don't have access to the {Internet|internet}
+G From the roof, you can {access the Internet}.~Leo lên mái nhà là bắt được mạng.
+C click on a link~ˌklɪk ɑːn ə ˈlɪŋk~bấm vào đường link~link~1~click on a link / a button; open an attachment~Có ON. File đính kèm: open an attachment.~Trên điện thoại hay nói tap.~click to a link~click on a link~“click” /klɪk/, “link” /lɪŋk/.~(click(s|ed|ing)? (on|here)|open(s|ed|ing)? (the|an|any|that|this) attachments?)
+E Don’t click on that link! You didn’t win a yacht!~Đừng bấm link đó! Bạn đâu có trúng du thuyền!
+E I clicked on it. Now everything’s in Russian.~Mình bấm rồi. Giờ chữ gì cũng tiếng Nga.
+E Grandma opened the attachment. It was a cat.~Bà mở file đính kèm. Là hình con mèo.
+E Never click on a link from someone you do not know.~Đừng bao giờ bấm link của người lạ.
+T Đừng bấm vào đường link này.~Don't click on this link
+T Tôi vô tình mở tệp đính kèm.~I opened the attachment by {accident|mistake}~I accidentally opened the attachment
+G One tired morning, he {clicked on a link}.~Một sáng ngái ngủ, anh ấy bấm nhầm link.
+C protect against viruses~prəˌtekt əˌɡenst ˈvaɪrəsɪz~bảo vệ khỏi vi rút~shield~~protect sth from / against sth; install anti-virus software~From và against đều đúng.~Software không đếm được: a piece of software.~protect of viruses~protect it from viruses~VI-rus /ˈvaɪrəs/.~(protect(s|ed|ing)? (\w+ )?(\w+ )?(\w+ )?(from|against)|anti-virus)
+E This sticker protects my laptop from viruses. I hope.~Miếng dán này bảo vệ máy mình khỏi vi rút. Mong vậy.
+E My anti-virus program blocks everything, even Mum.~Phần mềm chống vi rút của mình chặn hết, cả mẹ.
+E Strong passwords protect you against thieves.~Mật khẩu mạnh giúp bạn tránh kẻ trộm.
+E Parents want to protect children from online dangers.~Cha mẹ muốn bảo vệ con khỏi nguy hiểm trên mạng.
+T Phần mềm này bảo vệ máy tính của bạn khỏi vi rút.~This software protects your computer {from|against} viruses
+T Chúng ta nên bảo vệ trẻ em khỏi nguy hiểm trên mạng.~We should protect {children|kids} {from|against} online dangers
+G Nothing can {protect you against} silly passwords.~Không gì cứu nổi mật khẩu ngớ ngẩn.
+C hack into a computer~ˌhæk ɪntuː ə kəmˈpjuːtər~xâm nhập máy tính trái phép~detective~~hack into a computer / an account; steal personal information~Có INTO. Bị hack: My account’s been hacked.~Người làm: a hacker.~hack in my account~hack into my account~“hack” /hæk/.~(hack(s|ed|ing)? into|been hacked|(steal|steals|stole|stealing|stolen) (\w+ )?(personal|bank|private) (\w+))
+E Somebody hacked into my account and fixed my spelling!~Ai đó hack tài khoản mình rồi sửa lỗi chính tả giùm!
+E Help! I’ve been hacked! Oh, wait. Wrong password.~Cứu! Mình bị hack rồi! Ủa khoan. Gõ sai mật khẩu.
+E A twelve-year-old hacked into the school computer.~Thằng bé mười hai tuổi hack vô máy của trường.
+E Criminals hack into computers to steal personal data.~Tội phạm xâm nhập máy tính để trộm dữ liệu cá nhân.
+T Có người đã hack vào tài khoản của tôi.~{Someone|Somebody} [has] hacked into my account
+T Họ đánh cắp thông tin cá nhân của hàng ngàn người.~They stole personal information from thousands of people~They stole the personal information of thousands of people
+G She {hacked into a computer} to find her lost photos.~Cô ấy hack vào máy để tìm lại ảnh bị mất.
+C a computer crashes~ə kəmˌpjuːtər ˈkræʃɪz~máy tính bị treo, sập~computer disk~1~my computer crashed; lose your files~Treo cứng, tắt ngang. Website sập cũng crash.~Điện thoại đứng hình: My phone froze.~my computer died crash~my computer crashed~“crashed” /kræʃt/.~(crash(es|ed|ing)?|(lose|lost|losing) (\w+ )?(\w+ )?files?)
+E My computer crashed on the very last word!~Máy mình sập ngay chữ cuối cùng!
+E If it crashes again, I’m moving to a cave.~Nó mà treo nữa là mình dọn vô hang ở.
+E I lost all my files and found my temper.~Mình mất hết file và nổi cơn tam bành.
+E The website crashed because too many people visited it.~Trang web sập vì quá nhiều người vào.
+T Máy tính của tôi bị treo trong lúc tôi đang làm việc.~My computer crashed while I was working
+T Cô ấy mất hết dữ liệu khi máy tính hỏng.~She lost all [of] her files when her computer crashed
+G {The computer crashes} whenever I say it’s fast.~Cứ khen máy nhanh là nó treo.
+C install software~ɪnˌstɔːl ˈsɔːftwer~cài phần mềm~gear~~install software / an app; a piece of software~Software không đếm được, không thêm s.~Gỡ ra: uninstall.~setup a software~install software~in-STALL, nhấn cuối.~(un)?install(s|ed|ing)?
+E I installed an app to stop using apps.~Mình cài ứng dụng để bớt xài ứng dụng.
+E It’s been installing since breakfast!~Nó cài từ hồi sáng tới giờ!
+E Uninstall that game. You’ve got an exam!~Gỡ trò chơi đó đi. Bạn sắp thi mà!
+E Schools should install software to block harmful sites.~Trường học nên cài phần mềm chặn trang độc hại.
+T Tôi cần cài phần mềm mới.~I need to install [some] new software
+T Bạn đã cài ứng dụng chưa?~Have you installed the app [yet]
+G He {installed software} that turns his face into a potato.~Ảnh cài phần mềm biến mặt mình thành củ khoai.
+C update a program~ˌʌpdeɪt ə ˈproʊɡræm~cập nhật chương trình~counterclockwise arrows button~~update a program / an app regularly~Danh từ: an update /ˈʌpdeɪt/. Upgrade là nâng cấp lên đời.~Phần mềm luôn viết program, kể cả tiếng Anh Anh.~renew a program~update a program~Động từ: up-DATE. Danh từ: UP-date.~updat(e|es|ed|ing)
+E Update now? No. Never at 2 a.m.!~Cập nhật ngay hả? Không. Hai giờ sáng thì không!
+E My phone updated itself and hid the camera.~Điện thoại tự cập nhật rồi giấu luôn máy ảnh.
+E I update my profile picture every ten years.~Mười năm mình mới đổi ảnh đại diện một lần.
+E Update your programs regularly to stay safe.~Hãy cập nhật chương trình thường xuyên để an toàn.
+T Bạn nên cập nhật ứng dụng thường xuyên.~You should update your apps regularly~You should regularly update your apps
+T Tôi quên cập nhật chương trình chống vi rút.~I forgot to update my anti-virus {program|software}
+G “{Update the program},” it said, during the wedding video.~“Hãy cập nhật chương trình,” nó hiện ngay lúc chiếu phim cưới.
+C back up your files~ˌbæk ʌp jər ˈfaɪlz~sao lưu dữ liệu~floppy disk~1~back up your files; upload files to the cloud~Động từ viết rời: back up. Danh từ viết liền: a backup.~Đồ dự phòng: a backup plan.~backup up files~back up your files~Nối “back up” thành /bækˈʌp/.~((back|backs|backed|backing) (\w+ )?(\w+ )?up|backup|upload(s|ed|ing)?)
+E Back up your files! I’m saying it with love.~Sao lưu dữ liệu đi! Mình nhắc vì thương đó.
+E I backed up everything except the thing I needed.~Mình sao lưu hết, trừ cái mình cần.
+E She uploaded the photos to the cloud.~Cổ tải hình lên đám mây rồi.
+E Companies should back up their data every day.~Các công ty nên sao lưu dữ liệu mỗi ngày.
+T Bạn nên sao lưu dữ liệu mỗi tuần.~You should back up your {files|data} every week~Every week[,] you should back up your {files|data}
+T Tôi quên sao lưu hình của mình.~I forgot to back up my photos
+G Grandpa {backs up his files} in a drawer, on paper.~Ông mình sao lưu dữ liệu trong ngăn kéo, bằng giấy.
+C download an app~ˌdaʊnloʊd ən ˈæp~tải ứng dụng~down arrow~~download an app / a film; a free application~Tải xuống: download. Tải lên: upload.~App đọc là /æp/, không đọc từng chữ A-P-P.~take down an app~download an app~DOWN-load, nhấn đầu (nhiều người nói vậy).~download(s|ed|ing)?
+E I downloaded an app that reminds me to breathe.~Mình tải ứng dụng nhắc mình thở.
+E It’s free to download, but the hat costs ten dollars.~Tải miễn phí, mà cái nón giá mười đô.
+E Dad downloaded the same song eleven times.~Ba tải một bài hát mười một lần.
+E Only download apps from companies you trust.~Chỉ tải ứng dụng của công ty bạn tin tưởng.
+T Bạn có thể tải ứng dụng miễn phí.~You can download the app for free~You can download this app for free
+T Tôi tải phim về để xem trên máy bay.~I downloaded {a film|a movie|some films|some movies} to watch on the plane
+G {Download the app}, then forget it like the others.~Tải ứng dụng về, rồi quên nó như mấy cái kia.
+D library~Tra cứu~Hana giúp Zoe làm bài luận trong thư viện.
+Z worry~My essay’s due at five! I need {reliable information}!~Năm giờ mình nộp bài luận! Mình cần thông tin đáng tin!
+H calm~Breathe. First, {do a web search}.~Thở đi. Trước hết, tra mạng đã.
+Z ask~What do I type?~Gõ gì giờ?
+H calm~{A keyword}. Not “please help me”.~Từ khoá. Đừng gõ “làm ơn cứu mình”.
+Z joy~“Whales.” Wow, forty million results!~“Cá voi.” Quao, bốn mươi triệu kết quả!
+H tease~Don’t just {copy and paste}, Zoe. I can see you.~Đừng có chép dán, Zoe. Mình thấy đó nha.
+Z worry~But this one’s so good!~Nhưng bài này hay quá!
+H warm~Write it {in your own words}. Yours are funnier.~Viết bằng lời của bạn đi. Của bạn vui hơn.
+D home~Bấm nhầm rồi~Máy tính của Zoe kêu bíp bíp liên hồi.
+Z worry~Hana? I {clicked on a link}. Now it’s singing.~Hana ơi? Mình bấm vô cái link. Giờ nó hát.
+H wow~Zoe! What did the link say?~Zoe! Cái link ghi gì?
+Z calm~“Free shoes for beautiful people.”~“Giày miễn phí cho người đẹp.”
+H worry~Someone’s trying to {hack into your computer}!~Có người đang tìm cách xâm nhập máy bạn đó!
+Z wow~But I’m beautiful! It was so believable!~Nhưng mình đẹp mà! Nghe tin được quá chừng!
+H calm~Turn it off. I’ll {install some software}.~Tắt đi. Để mình cài phần mềm.
+Z sad~Will it {protect me from} shoes?~Nó có bảo vệ mình khỏi giày không?
+H tease~Nothing can do that.~Cái đó thì không gì làm nổi.
+D office~Mất sạch~Hana làm việc xong thì màn hình tối đen.
+H wow worry~No, no, no! {My computer’s crashed}!~Không, không, không! Máy mình sập rồi!
+Z ask~Did you {back up your files}?~Bạn có sao lưu không?
+H sad~I was going to. Tomorrow.~Mình định làm. Ngày mai.
+Z warm~Don’t cry. Maybe it’s only {updating}.~Đừng khóc. Có khi nó đang cập nhật thôi.
+H worry~For forty minutes? It’s making tea noises!~Bốn mươi phút hả? Nó kêu như ấm trà vậy!
+Z calm~Wait. Is it plugged in?~Khoan. Có cắm điện không?
+H wow~Oh. The cat’s asleep on the switch.~Ủa. Con mèo ngủ trên công tắc.
+Z joy~Case closed! {Keep a record} of that.~Phá án xong! Ghi lại vụ này đi.
+D tea~Kênh của Mimi~Zoe mở kênh cho con mèo.
+Z cheer joy~Everyone! {Subscribe to my channel}!~Mọi người ơi! Đăng ký kênh của mình nha!
+H ask~What’s it about?~Kênh về cái gì vậy?
+Z calm~Mimi sits in boxes. One box a week.~Mimi ngồi trong thùng. Mỗi tuần một thùng.
+H wow~You’ve got nine thousand fans!~Có chín ngàn người hâm mộ rồi nè!
+Z joy~They can {download the app}, too. It meows.~Họ tải ứng dụng được luôn. Nó kêu meo.
+H sad~I can’t {access my email}, and your cat has an app.~Mình vô email còn không được, mà mèo bạn có cả ứng dụng.
+Z tease~She works harder than us.~Nó làm việc chăm hơn tụi mình.
+H warm~That’s true. Pass me the smallest box.~Cũng đúng. Đưa mình cái thùng nhỏ nhất đi.
+M Always ___ up your files.~back/copy/keep/hold~sao lưu (back up)/sao chép/giữ/nắm~Back up your files.
+M Don’t click ___ strange links.~on/to/at/for~vào (click on)/tới/tại/cho~Click on a link.
+M I ___ to three science channels.~subscribe/sign/follow/describe~đăng ký (subscribe to)/ký tên/theo dõi (không có to)/miêu tả~Subscribe to.
+M Explain it ___ your own words.~in/by/with/from~bằng (in)/bởi/với/từ~In your own words.
+M My laptop ___ and I lost everything.~crashed/crushed/clashed/rushed~bị treo/bị nghiền/xung đột/vội vã~Crash.
+M You can search ___ keyword.~by/of/on/at~theo/của/trên/tại~Search by keyword.
+M Someone ___ into my account.~hacked/packed/backed/tracked~xâm nhập/đóng gói/lùi lại/theo dấu~Hack into.
+M We need ___ information for this essay.~reliable/relying/relied/reliably~đáng tin cậy/đang dựa vào/đã dựa vào/một cách đáng tin~Reliable information.
+F The website has reliable informations about whales.~informations~information~Information không đếm được.
+F She subscribed for my channel yesterday.~for~to~Subscribe to.
+F He copied and paste the whole page.~paste~pasted~Hai động từ cùng thì.
+F Write the answer by your own words.~by~in~In your own words.
+F I made a quick search for cheap flights.~made~did~Do a search.
+F A thief hacked onto my account.~onto~into~Hack into.
+F Remember to back on your photos.~on~up~Back up.
+F Click at the red button to start.~at~on~Click on.
+Y Bạn kia sắp bấm link lạ:~Don’t click on that link! / Don’t click to that link! / Don’t press into that link! / Don’t knock that link!~Đừng bấm link đó! / (phải là on) / (sai cụm) / (knock là gõ cửa)~Click on a link.
+Y Máy đang chạy tự nhiên đen thui:~My computer’s just crashed! / My computer’s just crushed! / My computer’s fallen crash! / My computer has accident!~Máy mình vừa bị treo! / (crushed là bị nghiền) / (sai cụm) / (accident dùng cho tai nạn)~A computer crashes.
+Y Cô giáo dặn làm bài nghiên cứu:~Write it in your own words. / Write it by your own word. / Write it with yourself words. / Write it in your self language.~Em viết bằng lời của mình nha. / (phải là in) / (sai ngữ pháp) / (sai cụm)~In your own words.
+Y Người bán khoe kênh nấu ăn:~Subscribe to my channel! / Subscribe my channel! / Sign on my channel! / Register for channel me!~Đăng ký kênh mình nha! / (thiếu to) / (sai cụm) / (sai trật tự)~Subscribe to.
+Y Bạn mất hết hình vì máy hư:~Did you back up your files? / Did you back your files on? / Did you keep back files? / Did you double your files up?~Bạn có sao lưu không? / (sai cụm) / (sai cụm) / (sai cụm)~Back up your files.
+Y Ở quê ngoại sóng yếu:~I can’t access the Internet here. / I can’t access to the Internet here. / I can’t enter in Internet here. / I can’t come Internet here.~Ở đây mình không vào mạng được. / (động từ access không có to) / (sai cụm) / (sai cụm)~Access the Internet.
+V Grandpa’s password~Mật khẩu của ông~When Grandpa was ninety, he {downloaded his first app}. He {subscribed to} a channel about boats and {did a web search} for everybody he had ever known. One day {his computer crashed}. “Did you {back up your files}?” I asked. He smiled and opened a blue notebook. He had {kept a record} of everything {in his own words}: recipes, weather, my first joke. After he died, we couldn’t {access his email}. Nobody knew the password. Then my little sister had an idea. She typed in all our names, from oldest to youngest. It opened.~Năm chín mươi tuổi, ông tải ứng dụng đầu tiên. Ông đăng ký một kênh về thuyền và lên mạng tìm tất cả những người ông từng quen. Một hôm máy ông bị treo. “Ông có sao lưu không?” tôi hỏi. Ông cười, mở một cuốn sổ màu xanh. Ông đã ghi lại hết bằng lời của mình: công thức nấu ăn, thời tiết, câu chuyện cười đầu tiên của tôi. Khi ông mất, cả nhà không vào được email của ông. Không ai biết mật khẩu. Rồi em gái tôi nảy ra một ý. Em gõ tên tất cả tụi tôi, từ lớn nhất tới nhỏ nhất. Máy mở ra.

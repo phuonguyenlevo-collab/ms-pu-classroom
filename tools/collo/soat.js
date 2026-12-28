@@ -4,7 +4,7 @@ const K=require(path.join(D,'key.js'));for(const f of fs.readdirSync(D))if(/^u\d
 const EM=new Set('joy cheer wow ask wh worry sad warm calm tease'.split(' ')),st=fs.readFileSync(D+'/stage.js','utf8'),only=process.argv.slice(2).map(Number);
 const pose=new Set([...st.match(/const POSE=\{[\s\S]*?\n\s*wave[\s\S]*?\};/)[0].matchAll(/(\w+):\[\[/g)].map(m=>m[1]).concat('talk'));
 for(const n in window.CU){if(only.length&&!only.includes(+n))continue;const U=window.CU[n];let bad=0;const e=(...a)=>{bad++;console.log('U'+n,...a)};
- const low=t=>K.clean(t).toLowerCase(),R=U.c.map(c=>new RegExp(c.rx,'i')),hit=(k,t)=>R[k].test(low(t));
+ const low=t=>K.clean(t).toLowerCase(),R=U.c.map(c=>new RegExp(c.rx,'i')),hit=(k,t)=>!!R[k]&&R[k].test(low(t));
  if(U.c.length!==16)e('số cụm',U.c.length);if([...new Set(U.sets.flatMap(s=>s.c))].length!==16)e('sets thiếu cụm');
  for(const key of ['vi','w'])if(new Set(U.c.map(c=>c[key])).size!==16)e('trùng',key);
  U.c.forEach((c,k)=>{if(!fs.existsSync(`${D}/img/${c.e}.webp`))e('thiếu hình',c.e);if(c.ex.length!==4||c.tr.length!==2)e('thiếu câu',c.w);

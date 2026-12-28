@@ -1,0 +1,198 @@
+U 34~Laws and punishments~Tuân thủ luật, lách luật một chút, nộp phạt, ra toà. Nghe nghiêm túc vậy thôi, chứ học bằng chuyện đậu xe sai chỗ và con ngỗng thì vui lắm.
+S Luật lệ~Tuân thủ, phạm luật, ban hành, cấm.
+S Nội quy~Theo quy định, châm chước, áp dụng, bắt buộc.
+S Ra toà~Điều tra, hầu toà, phán quyết, công bằng.
+S Hình phạt~Phạt tiền, phạt nặng, răn đe, chịu hậu quả.
+K enforce the law~thực thi pháp luật
+K act within the law~làm đúng pháp luật
+K win a case~thắng kiện
+K go on trial~bị đưa ra xét xử
+K the death penalty~án tử hình
+K a legal battle~cuộc chiến pháp lý
+C obey the law~əˌbeɪ ðə ˈlɔː~tuân thủ pháp luật~balance scale~1~obey / respect / observe the law~Obey, respect: thường. Observe: trang trọng.~Luật pháp nói chung: the law, có the.~follow to the law~obey the law~o-BEY /əˈbeɪ/.~((obey|respect|observ|enforc|uphold)(e|es|s|ed|d|ing)? (\w+ )?(\w+ )?(laws?|rules)|within the law)
+E My cat obeys only one law: gravity.~Con mèo nhà mình chỉ tuân một luật: trọng lực.
+E Obey the law, even at three in the morning!~Phải tuân thủ luật, kể cả ba giờ sáng!
+E He respects the law and fears his mother.~Ảnh tôn trọng pháp luật và sợ mẹ.
+E Everyone must obey the law, rich or poor.~Ai cũng phải tuân thủ pháp luật, giàu hay nghèo.
+T Mọi người phải tuân thủ pháp luật.~{Everyone|Everybody} must {obey|respect|observe} the law~{Everyone|Everybody} {has to|should} {obey|respect|observe} the law
+T Cảnh sát thực thi pháp luật.~The police enforce the law~Police officers enforce the law
+G Even kings had to {obey the law} on this island.~Trên đảo này tới vua cũng phải tuân thủ luật.
+C break the law~ˌbreɪk ðə ˈlɔː~phạm luật~warning~1~break the law / the rules~Break – broke – broken. Trái nghĩa: obey, keep.~It’s against the law: chuyện đó là phạm luật.~violate to the law~break the law~“law” /lɔː/, khác “low”.~((break|breaks|broke|broken|breaking) (\w+ )?(laws?|rules?)|against the (law|rules))
+E Is it against the law to be this tired?~Mệt cỡ này có phạm luật không?
+E She broke the rules and brought a drum.~Cổ phá luật, mang cả trống vô.
+E I’ve never broken the law. Only plates.~Mình chưa từng phạm luật. Chỉ làm bể dĩa thôi.
+E People who break the law should be punished.~Người phạm luật nên bị trừng phạt.
+T Anh ấy đã phạm luật.~He broke the law~He has broken the law
+T Vứt rác xuống sông là phạm luật.~{It's|It is} against the law to throw {rubbish|trash|litter} into the river~Throwing {rubbish|trash|litter} into the river is against the law
+G You {break the law} if you ride a horse in there.~Cưỡi ngựa vô đó là phạm luật.
+C pass a law~ˌpæs ə ˈlɔː~thông qua, ban hành luật~classical building~~pass / introduce / bring in a new law~Chính phủ, quốc hội là người làm việc này.~Task 2: The government should introduce a law to…~make out a law~pass a law~“pass” /pæs/.~((pass|passes|passed|introduce|introduces|introduced|bring in|brought in|need) (a|the|this|new|stricter) (\w+ )?(\w+ )?laws?|new laws?|law (was|has been) (passed|introduced))
+E They should pass a law against cold soup!~Phải ra luật cấm súp nguội mới được!
+E The new law was passed on a very sleepy Friday.~Luật mới được thông qua vào một thứ sáu buồn ngủ.
+E Mum introduced a new law: no phones at dinner.~Mẹ ban hành luật mới: ăn tối không điện thoại.
+E The government introduced a law to protect animals.~Chính phủ ban hành luật bảo vệ động vật.
+T Chính phủ nên ban hành luật cấm túi nhựa.~The government should {pass|introduce|bring in} a law to ban plastic bags~The government should {pass|introduce|bring in} a law against plastic bags
+T Một luật mới đã được thông qua năm ngoái.~A new law was {passed|introduced} last year
+G The village {passed a law}: every dog gets a birthday.~Làng ra luật: con chó nào cũng được mừng sinh nhật.
+C forbid smoking~fərˌbɪd ˈsmoʊkɪŋ~cấm hút thuốc~no smoking~~the law forbids / prohibits smoking; ban sth~Forbid sb to do sth; prohibit sb from doing.~Trên bảng hiệu: Smoking is prohibited.~forbid to smoking~forbid smoking~for-BID, nhấn cuối.~(forbid(s|den)?|prohibit(s|ed)?|bann?(s|ed|ing)?)
+E Smoking is forbidden. So is my uncle’s singing.~Cấm hút thuốc. Cấm luôn chú mình hát.
+E The sign prohibits ball games, fun, and geese.~Bảng ghi cấm chơi bóng, cấm vui, cấm ngỗng.
+E They banned my scooter from the kitchen!~Họ cấm xe trượt của mình vô bếp!
+E The law forbids smoking in all public places.~Luật cấm hút thuốc ở mọi nơi công cộng.
+T Luật mới cấm hút thuốc trong nhà hàng.~The new law {forbids|prohibits|bans} smoking in restaurants
+T Ở đây cấm hút thuốc.~Smoking is {forbidden|prohibited|banned} here
+G The rules {forbid} shoes, but not dancing.~Nội quy cấm mang giày, chứ không cấm nhảy.
+C follow the rules~ˌfɑːloʊ ðə ˈruːlz~làm theo quy định~clipboard~1~follow / stick to the rules; comply with regulations~Comply WITH: rất trang trọng, hay gặp trong văn bản.~Rules: nội quy, luật chơi. Laws: luật pháp.~follow with the rules~follow the rules~“rules” /ruːlz/.~((follow|stick to|sticks to|stuck to)(s|ed|ing)? (\w+ )?(rules|regulations)|compl(y|ies|ied|ying) with)
+E Follow the rules, or I’m telling Grandma!~Theo đúng luật chơi nha, không là mình méc bà!
+E He follows the rules, even alone in a lift.~Ảnh theo đúng nội quy, kể cả một mình trong thang máy.
+E We stuck to the rules and lost to a cheating duck.~Tụi mình chơi đúng luật rồi thua con vịt ăn gian.
+E All companies must comply with safety regulations.~Mọi công ty phải tuân thủ quy định an toàn.
+T Học sinh phải tuân theo nội quy của trường.~Students must follow the school rules~Students {have to|must} follow the rules of the school
+T Bạn phải tuân thủ các quy định an toàn.~You must {comply with|follow} the safety {regulations|rules}
+G If we {follow the rules}, nobody falls in the pool.~Theo đúng nội quy thì không ai té xuống hồ.
+C bend the rules~ˌbend ðə ˈruːlz~châm chước, lách luật chút xíu~spiral shell~1~bend the rules (for sb)~Bẻ cong chứ không bẻ gãy: phá lệ một chút, không nghiêm trọng.~Break the rules nặng hơn bend the rules.~curve the rules~bend the rules~Bend – bent – bent.~(bend|bends|bent|bending) the rules?
+E Can’t you bend the rules? It’s my birthday!~Châm chước xíu được không? Sinh nhật mình mà!
+E She bent the rules and let the puppy in.~Cổ phá lệ cho con chó con vô.
+E I never bend the rules. I just stretch them.~Mình không bao giờ lách luật. Mình chỉ kéo giãn thôi.
+E Good managers know when to bend the rules.~Quản lý giỏi biết khi nào nên linh động.
+T Bạn có thể châm chước một chút cho tôi được không?~{Can|Could} you bend the rules [a {little|bit}] for me
+T Giáo viên phá lệ và cho cô ấy thi hôm khác.~The teacher bent the rules and let her take the exam on another day
+G Grandparents {bend the rules} every weekend.~Cuối tuần nào ông bà cũng phá lệ.
+C rules apply to~ˌruːlz əˈplaɪ tu~quy định áp dụng cho~busts in silhouette~~the rule applies to everyone~Có TO. Xin việc: apply for a job (Unit 30).~Không bị động: These rules apply, không phải are applied.~rules are for apply~rules apply to~ap-PLY.~(rules?|law|laws|regulations?|that|it|this) (\w+ )?appl(y|ies|ied)
+E Does the no-cake rule apply to me?~Luật cấm bánh có áp dụng cho mình không?
+E These rules apply to everyone. Yes, even you, Gerald.~Nội quy này áp dụng cho mọi người. Cả cậu nữa, Gerald.
+E That rule applied until the dog learned to open doors.~Luật đó có hiệu lực cho tới khi con chó biết mở cửa.
+E The new law applies to all drivers.~Luật mới áp dụng cho mọi tài xế.
+T Những quy định này áp dụng cho tất cả học sinh.~These rules apply to all students~These {regulations|rules} apply to all [the] students
+T Luật này không áp dụng cho trẻ em.~This law {doesn't|does not} apply to children
+G In my house, one {rule applies to} all: wipe your feet.~Nhà mình có một luật cho tất cả: chùi chân.
+C the rules require~ðə ˌruːlz rɪˈkwaɪər~quy định bắt buộc~scroll~~the rules / law require(s) sb to do; allow / permit sb to do~Bắt buộc: require. Cho phép: allow, permit.~Be required to = phải.~the rules demand me doing~the rules require me to do~re-QUIRE.~((require|allow|permit)(s|d|ed|ted)?)
+E The rules require a hat. Mine has fruit.~Quy định phải đội nón. Nón mình có trái cây.
+E The rules don’t allow pets, so meet my “cousin”.~Quy định không cho nuôi thú, nên đây là “em họ” mình.
+E Are ducks permitted on the bus?~Vịt có được lên xe buýt không?
+E The law requires drivers to wear a seat belt.~Luật bắt buộc tài xế phải thắt dây an toàn.
+T Quy định bắt buộc học sinh phải mặc đồng phục.~The rules require students to wear {a uniform|uniforms}
+T Nội quy cho phép khách ở lại tới mười giờ.~The rules {allow|permit} guests to stay until {ten|10} [o'clock]~The rules {allow|permit} visitors to stay until {ten|10} [o'clock]
+G {The rules require} silence. My stomach broke them.~Quy định phải giữ im lặng. Bụng mình phạm quy rồi.
+C carry out an investigation~ˌkæri aʊt ən ɪnˌvestɪˈɡeɪʃn~tiến hành điều tra~detective~1~carry out / launch an investigation into sth~Có INTO. Động từ: investigate (không có giới từ).~Điều tra ai: under investigation.~investigate about~carry out an investigation into~in-ves-ti-GA-tion.~investigat(e|es|ed|ing|ion|ions)
+E I’m investigating the case of the missing chocolate.~Mình đang điều tra vụ mất sô-cô-la.
+E The police carried out an investigation into a stolen gnome.~Cảnh sát điều tra vụ trộm tượng chú lùn sân vườn.
+E After a short investigation, I found my glasses. On my face.~Điều tra một hồi, mình tìm ra cặp kính. Trên mặt mình.
+E Police are carrying out an investigation into the fire.~Cảnh sát đang điều tra vụ cháy.
+T Cảnh sát đang điều tra vụ tai nạn.~{The police|Police} are {investigating|carrying out an investigation into} the accident
+T Cuộc điều tra kéo dài sáu tháng.~The investigation {lasted|took} six months
+G Dogs {carry out an investigation} of every tree.~Chó điều tra từng gốc cây một.
+C appear in court~əˌpɪr ɪn ˈkɔːrt~ra hầu toà~man judge~~appear in court; go on trial; take sb to court~In court: không có the. Đưa ra toà: take sb to court.~Court còn là sân: tennis court.~appear at the court~appear in court~“court” /kɔːrt/.~((in|to) court|on trial)
+E He appeared in court in his best pyjamas.~Ảnh ra toà với bộ đồ ngủ đẹp nhất.
+E They took their neighbour to court over a noisy chicken.~Họ kiện hàng xóm ra toà vì con gà ồn ào.
+E A parrot appeared in court and said too much!~Con vẹt ra toà rồi khai quá nhiều!
+E The witness will appear in court tomorrow.~Nhân chứng sẽ ra toà vào ngày mai.
+T Anh ấy sẽ phải ra toà vào thứ hai.~{He'll|He will} have to appear in court on Monday
+T Cô ấy đưa công ty ra toà.~She took the company to court
+G The baker {appeared in court} over a stolen recipe.~Ông thợ bánh ra toà vì vụ trộm công thức.
+C reach a verdict~ˌriːtʃ ə ˈvɜːrdɪkt~đưa ra phán quyết~hammer~~reach a verdict; a guilty verdict~Bồi thẩm đoàn (the jury) reach a verdict; quan toà cho án: give a sentence.~Guilty: có tội. Not guilty: vô tội.~arrive the verdict~reach a verdict~VER-dict, nhấn đầu.~verdicts?
+E We’ve reached a verdict. The soup needs salt.~Tụi mình đã có phán quyết. Súp cần thêm muối.
+E What’s the verdict on my new hair? Be honest!~Phán quyết về tóc mới của mình là gì? Nói thật đi!
+E Grandma tasted it slowly. Then came the verdict.~Bà nếm thật chậm. Rồi phán quyết tới.
+E The jury took three days to reach a verdict.~Bồi thẩm đoàn mất ba ngày mới đưa ra phán quyết.
+T Bồi thẩm đoàn đã đưa ra phán quyết.~The jury {has reached|reached} a verdict
+T Phán quyết là vô tội.~The verdict was not guilty~The verdict is not guilty
+G Three grandmas {reached a verdict}: he may marry her.~Ba bà ngoại phán quyết: cho cưới.
+C a fair trial~ə ˌfer ˈtraɪəl~phiên toà công bằng~person raising hand~~have / get / receive a fair trial; a legal battle~Fair: công bằng. Unfair: bất công.~Trial còn là dùng thử: a free trial.~an equal trial~a fair trial~“trial” /ˈtraɪəl/.~((fair|unfair|free) trial|fair (chance|hearing)|legal battles?)
+E I want a fair trial! And a biscuit!~Tui đòi phiên toà công bằng! Và một cái bánh quy!
+E Give the broccoli a fair trial. Two bites.~Cho bông cải một phiên toà công bằng đi. Cắn hai miếng.
+E After a long legal battle, she kept the goat.~Sau cuộc chiến pháp lý dài, cổ giữ được con dê.
+E Everyone has the right to a fair trial.~Ai cũng có quyền được xét xử công bằng.
+T Mọi người đều có quyền được xét xử công bằng.~{Everyone|Everybody} has the right to a fair trial
+T Anh ấy đã không được xét xử công bằng.~He {didn't|did not} {have|get|receive} a fair trial
+G You can’t have {a fair trial} if the judge is his mum.~Quan toà là mẹ nó thì sao xử công bằng được.
+C pay a fine~ˌpeɪ ə ˈfaɪn~nộp phạt~money with wings~1~pay / face / get a (heavy) fine; be fined~Heavy fine: phạt nặng tiền. Động từ: He was fined $50.~Phạt đền trong bóng đá là penalty.~pay a punish money~pay a fine~“fine” /faɪn/.~(fine for|fines|(a|the|heavy|small|this|big|hundred-dollar) fine|fined)
+E I got a fine for parking next to a swan.~Mình bị phạt vì đậu xe kế con thiên nga.
+E He paid the fine in very small coins.~Ảnh nộp phạt bằng toàn tiền xu lẻ.
+E They fined me fifty dollars! For yawning!~Họ phạt mình năm mươi đô! Vì ngáp!
+E Drivers who use their phones face a heavy fine.~Tài xế dùng điện thoại sẽ bị phạt nặng.
+T Tôi phải nộp phạt vì đậu xe sai chỗ.~I had to pay a fine for {parking in the wrong place|illegal parking}~I had to pay a parking fine for this
+T Anh ấy bị phạt một trăm đô.~He was fined {a|one} hundred dollars
+G The library made a ghost {pay a fine}.~Thư viện bắt một con ma nộp phạt.
+C severely punished~səˌvɪrli ˈpʌnɪʃt~bị phạt nặng~locked~~be severely punished; a harsh punishment / sentence~Harsh: khắc nghiệt. Light: nhẹ. Punish sb FOR sth.~Danh từ punishment đi với tội: The punishment should fit the crime.~hardly punished~severely punished~se-VERE-ly.~(punish(ed|es|ing|ment|ments)?|harsh (\w+))
+E Whoever ate my pudding will be severely punished!~Ai ăn bánh pudding của mình sẽ bị phạt nặng!
+E My punishment was washing forty cups. Forty!~Hình phạt của mình là rửa bốn mươi cái ly. Bốn mươi!
+E Isn’t no dessert a bit harsh for one sneeze?~Hắt xì có một cái mà cắt tráng miệng thì hơi nặng tay ha?
+E Some people think drunk drivers should be severely punished.~Có người cho rằng tài xế say xỉn nên bị phạt nặng.
+T Những người săn trộm voi nên bị trừng phạt nặng.~People who {kill|hunt} elephants should be severely punished
+T Hình phạt quá khắc nghiệt.~The {punishment|sentence} {was|is} too harsh
+G Nobody was {severely punished} for the pillow fight.~Không ai bị phạt nặng vì trận ném gối.
+C act as a deterrent~ˌækt əz ə dɪˈterənt~có tác dụng răn đe~stop sign~~act as a deterrent (to criminals)~Làm người ta sợ mà không dám làm. Cụm ăn điểm đề Crime.~Động từ: deter sb from doing.~be a scare for people~act as a deterrent~de-TER-rent /dɪˈterənt/.~deter(s|red|rent|rents)?
+E A sleepy dog isn’t a great deterrent.~Con chó buồn ngủ thì răn đe được ai.
+E Grandma’s slipper acts as a deterrent.~Chiếc dép của bà có tác dụng răn đe lắm.
+E Nothing deters him from telling that joke.~Không gì ngăn nổi ảnh kể chuyện cười đó.
+E Heavy fines act as a deterrent to bad drivers.~Phạt nặng có tác dụng răn đe tài xế ẩu.
+T Camera có tác dụng răn đe kẻ trộm.~{Cameras|Security cameras} act as a deterrent to thieves
+T Nhiều người cho rằng nhà tù không có tác dụng răn đe.~Many people {think|believe|say} [that] prison {doesn't|does not} act as a deterrent
+G The scarecrow {acts as a deterrent}. Crows love it.~Bù nhìn dùng để răn đe. Mà quạ mê nó lắm.
+C suffer the consequences~ˌsʌfər ðə ˈkɑːnsɪkwensɪz~gánh chịu hậu quả~upside-down face~~suffer / face the consequences of sth~Thường số nhiều, có the.~Kết quả tốt thì dùng results, không dùng consequences.~receive bad result~suffer the consequences~CON-se-quen-ces, nhấn đầu.~consequences?
+E I ate six chillies. Now I suffer the consequences!~Mình ăn sáu trái ớt. Giờ lãnh hậu quả nè!
+E Tickle the goose and face the consequences.~Cứ chọc lét con ngỗng rồi tự chịu hậu quả.
+E She never thinks about the consequences. She’s so happy!~Cổ chẳng bao giờ nghĩ tới hậu quả. Sướng ghê!
+E Future generations will suffer the consequences of pollution.~Thế hệ sau sẽ gánh chịu hậu quả của ô nhiễm.
+T Bạn phải gánh chịu hậu quả từ hành động của mình.~You {must|have to} {suffer|face} the consequences of your actions
+T Nếu nói dối, bạn sẽ phải chịu hậu quả.~If you lie[,] {you'll|you will} have to {suffer|face} the consequences~If you lie[,] {you'll|you will} {suffer|face} the consequences
+G Wake the baby and {suffer the consequences}.~Đánh thức em bé rồi thì ráng chịu.
+D street~Tờ giấy phạt~Zoe đậu xe đạp ngay trước cổng công viên.
+Z wow~A ticket? I have to {pay a fine}?~Giấy phạt? Mình phải nộp phạt hả?
+H calm~You parked your bike on the flower bed.~Bạn đậu xe lên bồn hoa mà.
+Z sad~But I never {break the law}! I even wave at cameras!~Mà mình có bao giờ phạm luật đâu! Gặp camera mình còn vẫy tay!
+H ask~Did you read the sign?~Bạn có đọc bảng không?
+Z worry~It says bikes are {forbidden}. And also joy, I think.~Bảng ghi cấm xe đạp. Với hình như cấm vui luôn.
+H calm~{The rules apply to} everyone, Zoe.~Quy định áp dụng cho mọi người mà Zoe.
+Z tease~Even to people with baskets?~Cả người có giỏ xe hả?
+H joy~Especially to people with baskets!~Nhất là người có giỏ xe!
+D home~Phiên toà trong phòng khách~Ai làm bể cái bình? Hana làm quan toà.
+H calm~{Appear in court}, please. Sit on the stool.~Mời ra hầu toà. Ngồi lên ghế đẩu đi.
+Z worry~Do I get {a fair trial}? You’re wearing a towel.~Có xử công bằng không? Bạn đang quấn khăn tắm kìa.
+H tease~It’s a robe. I’ve {carried out an investigation}.~Áo choàng quan toà đó. Tôi đã điều tra rồi.
+Z sad~The vase jumped! It wanted to be free!~Cái bình tự nhảy! Nó muốn tự do!
+H calm~The jury has {reached a verdict}. Mimi?~Bồi thẩm đoàn đã có phán quyết. Mimi?
+Z wow~The cat’s the jury? She pushed it!~Con mèo là bồi thẩm đoàn hả? Chính nó đẩy mà!
+H wow joy~Look! She’s doing it again! Guilty!~Nhìn kìa! Nó đẩy cái nữa kìa! Có tội!
+Z cheer~I’m free! Free! Who’s paying for the vase?~Tui tự do rồi! Tự do! Ai đền cái bình đây?
+D school~Nội quy lớp học~Hai bạn soạn nội quy cho câu lạc bộ đọc sách.
+H cheer~Let’s write some rules. Everybody must {follow the rules}.~Mình soạn nội quy đi. Ai cũng phải theo nha.
+Z joy~One: {the club requires} biscuits.~Một: câu lạc bộ bắt buộc phải có bánh quy.
+H ask~And if someone comes without a book?~Còn ai tới mà không mang sách?
+Z tease~They’ll be {severely punished}. They wash the cups.~Sẽ bị phạt nặng. Phải rửa ly.
+H calm~That might {act as a deterrent}.~Vậy chắc cũng răn đe được.
+Z worry~I forgot my book today.~Hôm nay mình quên mang sách.
+H tease~Then {suffer the consequences}. The sink’s there.~Vậy chịu hậu quả đi. Bồn rửa đằng kia.
+Z sad~Can’t we {bend the rules}? Just for the president?~Châm chước được không? Cho chủ tịch thôi?
+D tea~Nếu mình làm thủ tướng~Hai bạn tưởng tượng mình làm luật.
+Z ask~If you could {pass a law}, what would it be?~Nếu được ban hành một luật, bạn chọn gì?
+H warm~Everyone calls their mum on Sundays.~Chủ nhật ai cũng phải gọi cho mẹ.
+Z warm~That’s lovely. People would {obey that law}.~Dễ thương ghê. Luật đó thì người ta chịu theo.
+H ask~And yours?~Còn bạn?
+Z joy~Naps at two. The whole country. Lights off!~Hai giờ chiều ngủ trưa. Cả nước. Tắt đèn!
+H worry~And the pilots?~Còn phi công thì sao?
+Z wow~Oh. The pilots. I hadn’t thought of the pilots.~Ủa. Phi công. Mình chưa nghĩ tới phi công.
+H joy~This is why we have tea and not power.~Bởi vậy tụi mình có trà chứ không có quyền lực.
+M People who ___ the law should be punished.~break/cut/damage/crash~phạm (luật)/cắt/làm hỏng/đâm vào~Break the law.
+M The government has ___ a new law.~passed/made up/done/crossed~thông qua/bịa ra/làm/băng qua~Pass a law.
+M The rules apply ___ everyone.~to/for/on/at~cho (apply to)/cho (sai giới từ)/trên/tại~Apply to.
+M I had to ___ a fine of $80.~pay/buy/give up/spend~nộp/mua/từ bỏ/tiêu xài~Pay a fine.
+M The jury has ___ a verdict.~reached/arrived/touched/caught~đưa ra (reach)/đến nơi/chạm/bắt~Reach a verdict.
+M He will appear in ___ on Friday.~court/yard/law/judge~toà án/cái sân/luật/quan toà~Appear in court.
+M Could you ___ the rules just this once?~bend/fold/turn/twist up~châm chước/gấp/xoay/vặn lên~Bend the rules.
+M We must comply ___ the regulations.~with/to/for/by~(comply with)/tới/cho/bởi~Comply with.
+F The police carried on an investigation into the robbery.~on~out~Carry out an investigation.
+F The government should do a law against this.~do~pass,introduce~Pass a law.
+F These rules apply for all students.~for~to~Apply to.
+F The thief was heavy punished by the judge.~heavy~severely~Severely punished.
+F She has to appear on court tomorrow.~on~in~In court.
+F All companies must comply to the regulations.~to~with~Comply with.
+F Heavy fines act like a deterrent.~like~as~Act as a deterrent.
+F You’ll suffer the consequents of this.~consequents~consequences~Suffer the consequences.
+Y Bạn xin cô cho nộp bài trễ một bữa:~Could you bend the rules just once? / Could you break the law just once? / Could you curve the rules once? / Could you fold the rules just once?~Cô châm chước một lần được không ạ? / (nghĩa là phạm luật) / (sai cụm) / (sai cụm)~Bend the rules.
+Y Task 2: đề xuất chính phủ hành động:~The government should pass a law against this. / The government should do a law against this. / The government should pass over a law of this. / The government should law this.~Chính phủ nên ban hành luật chống việc này. / (sai động từ) / (nghĩa là bỏ qua) / (law không phải động từ)~Pass a law.
+Y Bạn kể vụ đậu xe trên vỉa hè:~I had to pay a fine. / I had to pay a punishment. / I had to pay fine money. / I had to buy a fine.~Mình phải nộp phạt. / (sai từ) / (thiếu a, thừa money) / (sai động từ)~Pay a fine.
+Y Em hỏi luật này có tính mình không:~Yes, it applies to everyone. / Yes, it applies everyone. / Yes, it is applying for everyone. / Yes, it is apply all.~Có, áp dụng cho mọi người. / (thiếu to) / (sai giới từ, sai thì) / (sai ngữ pháp)~Apply to.
+Y Cảnh báo bạn sắp chọc ong:~You’ll suffer the consequences! / You’ll suffer the results good! / You’ll receive consequents! / You’ll pay consequence!~Rồi bạn sẽ lãnh hậu quả! / (sai cụm) / (từ không dùng vậy) / (sai cụm)~Suffer the consequences.
+Y Camera trước tiệm để làm gì?~It acts as a deterrent. / It acts like a determined. / It makes a deterrent. / It plays as deterring.~Nó có tác dụng răn đe. / (determined là quyết tâm) / (sai động từ) / (sai cụm)~Act as a deterrent.
+V The goose on trial~Con ngỗng ra toà~In a small town, a goose named Duchess {broke the law}. She walked into the bank and bit the manager. The police {carried out an investigation}. Duchess {appeared in court} with a ribbon round her neck. “{The rules apply to} everyone,” said the judge, “even poultry.” The manager wanted {a harsh sentence}. An old lady stood up. “That goose stopped a thief,” she said. “The manager was only in the way.” The room went quiet. The jury {reached a verdict} in one minute: not guilty. The thief had to {pay a heavy fine}. Duchess works at the bank now. She {acts as a deterrent}.~Ở một thị trấn nhỏ, con ngỗng tên Nữ Công Tước đã phạm luật. Nó đi vào ngân hàng và cắn ông giám đốc. Cảnh sát điều tra. Nữ Công Tước ra toà, cổ thắt ruy băng. “Luật áp dụng cho mọi người,” quan toà nói, “kể cả gia cầm.” Ông giám đốc đòi án nặng. Một bà cụ đứng lên. “Con ngỗng đó chặn một tên trộm,” bà nói. “Ông giám đốc chỉ xui đứng giữa đường.” Cả phòng im phăng phắc. Bồi thẩm đoàn ra phán quyết trong một phút: vô tội. Tên trộm phải nộp phạt nặng. Giờ Nữ Công Tước làm việc ở ngân hàng. Nó có nhiệm vụ răn đe.

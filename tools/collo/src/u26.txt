@@ -41,7 +41,7 @@ E Cancer is easier to treat when it is diagnosed early.~Ung thư dễ chữa hơ
 T Bà tôi được chẩn đoán mắc bệnh tiểu đường.~My {grandmother|grandma} was diagnosed with diabetes
 T Cậu bé được chẩn đoán mắc chứng tự kỷ lúc ba tuổi.~The boy was diagnosed with autism {at the age of three|when he was three|at age three}
 G She {was diagnosed with} asthma and still became a singer.~Cô ấy được chẩn đoán hen suyễn mà vẫn thành ca sĩ.
-C keep fit~ˌkiːp ˈfɪt~giữ dáng, giữ sức khoẻ~runner~1~keep fit / stay healthy~Giữ sức khoẻ tốt nhờ vận động. Mỹ hay nói stay in shape.~Fit còn nghĩa là vừa vặn: These jeans don’t fit.~keep fitness~keep fit~“fit” /fɪt/ ngắn, khác feet.~(k(eep|eeps|ept|eeping)|stay(s|ed|ing)?) (\w+ )?(fit|healthy)
+C keep fit~ˌkiːp ˈfɪt~giữ dáng, giữ sức khoẻ~person running~1~keep fit / stay healthy~Giữ sức khoẻ tốt nhờ vận động. Mỹ hay nói stay in shape.~Fit còn nghĩa là vừa vặn: These jeans don’t fit.~keep fitness~keep fit~“fit” /fɪt/ ngắn, khác feet.~(k(eep|eeps|ept|eeping)|stay(s|ed|ing)?) (\w+ )?(fit|healthy)
 E I keep fit by running for the bus.~Mình giữ dáng bằng cách chạy theo xe buýt.
 E Grandpa keeps fit by dancing with the broom.~Ông giữ sức khoẻ bằng cách nhảy với cây chổi.
 E Want to keep fit? Get a naughty dog.~Muốn giữ dáng hả? Nuôi một con chó quậy.
@@ -121,7 +121,15 @@ E Pharmacists can help with minor ailments.~Dược sĩ có thể giúp chữa b
 T Anh ấy nghỉ làm vì những bệnh vặt.~He takes {time|days} off [work] for minor ailments~He takes {time|days} off [work] for minor illnesses
 T Đó không phải là một căn bệnh nghiêm trọng.~{It's not|It isn't|It is not} a serious illness
 G Grandma treats every {minor ailment} with ginger.~Bệnh vặt nào bà cũng trị bằng gừng.
-C run in the family~ˌrʌn ɪn ðə ˈfæməli~di truyền trong nhà~family man woman girl boy~1~run in the family / in my family~Dùng cho bệnh, tính cách, tài năng: Good looks run in our family.~Không nói “run in the blood of family”.~inherit in the family~run in the family~Nối “run in” thành /rʌnɪn/.~r(un|uns|an|unning) in (\w+ )?famil(y|ies)
+C suffer serious injuries~ˌsʌfər ˌsɪriəs ˈɪndʒəriz~bị thương nặng~crutch~~suffer / sustain (minor / serious) injuries; be badly injured~Người thì injured, đồ vật thì damaged.~Sustain rất trang trọng, hay gặp trên báo.~the car was injured~the car was damaged, the driver was injured~IN-ju-ry /ˈɪndʒəri/.~((suffer|sustain)(s|ed|ing)? (\w+ )?(\w+ )?(injury|injuries)|(serious|minor|head|sports|knee) injur(y|ies)|injured|damaged)
+E The car was damaged, but nobody was injured.~Xe hư, nhưng không ai bị thương.
+E He suffered a minor injury opening a coconut.~Ảnh bị thương nhẹ lúc bổ dừa.
+E My umbrella sustained serious injuries in that storm.~Cây dù của mình bị trọng thương trong cơn bão đó.
+E Helmets protect riders from serious head injuries.~Mũ bảo hiểm giúp người đi xe tránh chấn thương đầu nặng.
+T Tài xế bị thương nặng trong vụ tai nạn.~The driver {suffered|sustained} serious injuries in the {accident|crash}~The driver was {seriously|badly} injured in the {accident|crash}
+T Chiếc xe bị hư nhưng không ai bị thương.~The car was damaged[,] but {nobody|no one} was injured
+G Luckily, nobody {suffered serious injuries}.~May là không ai bị thương nặng.
+C run in the family~ˌrʌn ɪn ðə ˈfæməli~di truyền trong nhà~dna~1~run in the family / in my family~Dùng cho bệnh, tính cách, tài năng: Good looks run in our family.~Không nói “run in the blood of family”.~inherit in the family~run in the family~Nối “run in” thành /rʌnɪn/.~r(un|uns|an|unning) in (\w+ )?famil(y|ies)
 E Bad eyesight runs in our family. So do cakes.~Mắt kém là của gia truyền. Bánh ngọt cũng vậy.
 E Being late runs in my family. Sorry!~Đi trễ là gen nhà mình. Xin lỗi nha!
 E Does curly hair run in the family?~Tóc xoăn là di truyền hả?
@@ -164,7 +172,7 @@ H wow sad~My castle! Is the king all right?~Lâu đài của mình! Nhà vua có
 Z tease~The king? I’ve {been diagnosed with} a flat foot!~Nhà vua hả? Mình bị chẩn đoán bẹp chân rồi nè!
 H calm~Sit. Ice will {ease the pain}.~Ngồi đi. Chườm đá là đỡ đau.
 Z calm~Oh. That’s better. What’s for midnight snack?~Ồ. Đỡ rồi. Ăn khuya có gì vậy?
-H warm~Toast. Eat it standing on one leg.~Bánh mì nướng. Đứng một chân mà ăn.
+H tease~{Serious injuries} need toast. Eat it standing on one leg.~Bị thương nặng thì phải ăn bánh mì nướng. Đứng một chân mà ăn.
 M I ___ a cold on the plane.~caught/took/got up/held~bị (cảm)/lấy/thức dậy/giữ~Catch a cold.
 M She ___ from asthma.~suffers/has/hurts/pains~bị (bệnh dai dẳng)/có (không đi với from)/làm đau/gây đau~Suffer from.
 M He was ___ with diabetes last year.~diagnosed/discovered/recognised/decided~được chẩn đoán/được phát hiện/được nhận ra/quyết định~Diagnosed with.

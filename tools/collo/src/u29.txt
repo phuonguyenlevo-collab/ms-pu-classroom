@@ -1,0 +1,198 @@
+U 29~Presentations~Đứng trước đám đông, nhìn vào mắt người nghe, giữ họ tỉnh ngủ. Cụm từ cho bài thuyết trình ở lớp, ở công ty, và cho Speaking Part 2.
+S Chuẩn bị~Chuẩn bị bài, ý chính, người nghe, thông điệp.
+S Đứng nói~Nhìn mắt, đứng thẳng, cử chỉ, giọng nói.
+S Hình ảnh~Slide, gạch đầu dòng, biểu đồ, làm cho sinh động.
+S Người nghe~Hồi hộp, giữ chú ý, trả lời câu hỏi, phát tài liệu.
+K core message~thông điệp cốt lõi
+K an interactive presentation~bài thuyết trình có tương tác
+K public speaking~nói trước đám đông
+K a clear font~kiểu chữ dễ đọc
+K a pie chart~biểu đồ tròn
+K follow your argument~hiểu được lập luận của bạn
+C give a presentation~ˌɡɪv ə ˌpreznˈteɪʃn~thuyết trình~bar chart~1~give / do a presentation on sth; prepare a presentation~Động từ chuẩn là give, giống give a talk, give a speech.~Không nói “present a presentation”.~make a presentation about (ít tự nhiên)~give a presentation on~pre-sen-TA-tion, nhấn “ta”.~(presentations?|g(ive|ives|ave|iving|iven) a (\w+ )?(talk|speech))
+E I gave a presentation with my zip open!~Mình thuyết trình mà quên kéo khoá quần!
+E She gave a talk on bread and we all got hungry.~Cổ nói chuyện về bánh mì, cả đám đói bụng.
+E My presentation’s in ten minutes. Where are my shoes?~Mười phút nữa mình thuyết trình. Giày đâu rồi?
+E Students should learn to give presentations at school.~Học sinh nên học cách thuyết trình ở trường.
+T Ngày mai tôi phải thuyết trình.~I have to give a presentation tomorrow~Tomorrow[,] I have to give a presentation
+T Cô ấy thuyết trình về biến đổi khí hậu.~She gave a presentation {on|about} climate change~She's giving a presentation {on|about} climate change
+G He {gave a presentation} to eleven chairs, for practice.~Ảnh thuyết trình cho mười một cái ghế nghe, để tập.
+C the key points~ðə ˌkiː ˈpɔɪnts~những ý chính~key~1~key points / issues / questions / areas~Key ở đây là tính từ: quan trọng nhất.~Tóm lại các ý chính: sum up the key points.~the important main opinions~the key points~“key” /kiː/ dài.~(key|main) (points?|issues?|questions?|areas?|elements?|ideas?|message)
+E Just the key points, please. My soup’s getting cold!~Nói ý chính thôi. Súp mình nguội rồi!
+E My key points are on my hand. It’s raining.~Ý chính mình ghi trên tay. Trời đang mưa.
+E There are three key points, and I forgot two.~Có ba ý chính, mà mình quên hai.
+E Your conclusion should sum up the key points.~Kết bài nên tóm lại các ý chính.
+T Hãy viết các ý chính lên slide.~Write the key points on the slide[s]
+T Có ba điểm chính trong bài nói của cô ấy.~There {are|were} three key points in her {talk|presentation|speech}
+G He repeated {the key points} to the cat.~Ảnh lặp lại mấy ý chính cho con mèo nghe.
+C the target audience~ðə ˈtɑːrɡɪt ˌɔːdiəns~đối tượng người nghe~bullseye~~know / consider your target audience; aimed at sb~Dùng cho quảng cáo, phim, sách, bài nói.~Audience là một tập thể: The audience is / are…~the aim audience~the target audience~TAR-get /ˈtɑːrɡɪt/, g đọc cứng.~(target audience|aimed at)
+E Who’s the target audience? People with three legs?~Đối tượng là ai? Người có ba chân hả?
+E This toy is aimed at babies, so give it back.~Đồ chơi này cho em bé, trả lại đi.
+E My target audience is one person: you.~Khán giả mục tiêu của mình là một người: bạn.
+E Good adverts know their target audience.~Quảng cáo hay thì hiểu rõ đối tượng của mình.
+T Bạn nên nghĩ về đối tượng người nghe trước.~You should {think about|consider} your target audience first
+T Quảng cáo này nhắm tới thanh thiếu niên.~This {advert|ad|advertisement} is aimed at {teenagers|young people}
+G Know {the target audience}, then choose the jokes.~Biết người nghe là ai rồi hãy chọn chuyện cười.
+C get your message across~ˌɡet jər ˈmesɪdʒ əˌkrɔːs~truyền đạt được ý mình~loudspeaker~~get your message across; the core message~Làm cho người khác thật sự hiểu ý bạn.~Across đứng cuối: get it across.~send your message across to understand~get your message across~a-CROSS, nhấn cuối.~(g(et|ets|ot|etting) (\w+ )?(\w+ )?(\w+ )?across|(core|clear|simple) message|communicat(e|es|ed|ing) (\w+ )?(\w+ )?message)
+E I got my message across with one eyebrow.~Mình truyền đạt được ý chỉ bằng một bên chân mày.
+E The baby can’t talk, but she gets her message across.~Em bé chưa biết nói mà vẫn làm người ta hiểu.
+E The core message? Stop feeding the ducks pizza!~Thông điệp chính hả? Đừng cho vịt ăn pizza nữa!
+E Pictures can help you get your message across.~Hình ảnh giúp bạn truyền đạt ý mình.
+T Cô ấy biết cách truyền đạt thông điệp của mình.~She knows how to get her message across
+T Bạn có thể truyền đạt ý mình bằng một câu.~You can get your message across in one sentence
+G A good song can {get your message across}.~Một bài hát hay có thể nói hộ điều bạn muốn nói.
+C make eye contact~ˌmeɪk ˈaɪ ˌkɑːntækt~nhìn vào mắt người nghe~eyes~1~make / keep / avoid eye contact (with sb)~Không có a, không có s.~Kết bạn qua ánh mắt cũng là cụm này.~make an eye contact to~make eye contact with~EYE con-tact, nhấn đầu.~eye contact
+E Make eye contact, but blink sometimes. You look scary!~Nhìn vào mắt, nhưng thỉnh thoảng chớp đi. Ghê quá!
+E I made eye contact with a goose. Big mistake.~Mình nhìn vào mắt con ngỗng. Sai lầm lớn.
+E He avoids eye contact when he’s eaten my yoghurt.~Hễ ăn vụng sữa chua của mình là ảnh né ánh mắt.
+E Speakers should make eye contact with the audience.~Người nói nên nhìn vào mắt khán giả.
+T Bạn nên nhìn vào mắt người nghe.~You should make eye contact with the audience~You should make eye contact with your audience
+T Anh ấy tránh nhìn vào mắt tôi.~He {avoided|avoids|is avoiding} eye contact with me
+G They {made eye contact} over the last cake.~Hai người chạm mắt nhau qua cái bánh cuối cùng.
+C stand up straight~ˌstænd ʌp ˈstreɪt~đứng thẳng lưng~person standing~~stand / sit up straight~Straight ở đây là trạng từ, không thêm -ly.~Lưng gù xuống: slouch.~stand up straightly~stand up straight~“straight” /streɪt/, gh câm.~((stand|stands|stood|standing|sit|sits|sat|sitting) (\w+ )?(up )?straight)
+E Stand up straight! You look like a question mark!~Đứng thẳng lên! Nhìn bạn như dấu chấm hỏi!
+E Grandma still sits up straight at every meal.~Bữa nào bà cũng vẫn ngồi thẳng lưng.
+E I stood up straight and hit my head.~Mình đứng thẳng dậy rồi cụng đầu.
+E If you stand up straight, you will sound more confident.~Đứng thẳng thì giọng bạn nghe tự tin hơn.
+T Hãy đứng thẳng khi bạn nói.~Stand up straight when you {speak|talk|are speaking}
+T Mẹ tôi luôn bảo tôi ngồi thẳng lưng.~My {mother|mum|mom} always tells me to sit up straight
+G He {stood up straight} and became ten centimetres taller.~Ảnh đứng thẳng lên và cao thêm mười phân.
+C body language~ˈbɑːdi ˌlæŋɡwɪdʒ~ngôn ngữ cơ thể~raising hands~1~use / read body language; use hand gestures~Không đếm được. Cử chỉ tay: hand gestures.~Body language cởi mở: open; khép kín: closed.~the languages of body~body language~BO-dy lan-guage, nhấn đầu.~(body language|hand gestures?|gestures?)
+E Your body language says “Help me”.~Ngôn ngữ cơ thể của bạn đang nói “Cứu tui”.
+E I use hand gestures and knock over the water.~Mình vung tay minh hoạ rồi làm đổ nước.
+E Cats have excellent body language. It’s mostly “No”.~Mèo có ngôn ngữ cơ thể tuyệt vời. Chủ yếu là “Không”.
+E Body language can say more than words.~Ngôn ngữ cơ thể có thể nói nhiều hơn lời nói.
+T Ngôn ngữ cơ thể rất quan trọng trong bài thuyết trình.~Body language is [very|really] important in {a presentation|presentations}
+T Cô ấy dùng nhiều cử chỉ tay khi nói.~She uses {a lot of|lots of|many} hand gestures when she {speaks|talks|is speaking|is talking}
+G {Body language} works even when your English doesn’t.~Bí tiếng Anh thì ngôn ngữ cơ thể vẫn xài được.
+C tone of voice~ˌtoʊn əv ˈvɔɪs~giọng điệu~studio microphone~~a calm / friendly tone of voice~Không phải hay dở, mà là thái độ trong giọng.~Đi với in: in a friendly tone.~sound of my voice attitude~tone of voice~Nối “tone of” thành /toʊnəv/.~(tone of (voice|\w+)|(calm|friendly|angry|serious|warm|soft) (tone|voice))
+E Don’t use that tone of voice with the plants!~Đừng nói giọng đó với mấy cái cây!
+E She said “fine” in a scary tone of voice.~Cổ nói “được thôi” bằng cái giọng đáng sợ.
+E His calm voice could sell umbrellas in the desert.~Giọng bình tĩnh của ảnh bán dù giữa sa mạc còn được.
+E A warm tone of voice puts people at ease.~Giọng điệu ấm áp làm người nghe thấy thoải mái.
+T Giọng điệu của bạn rất quan trọng.~Your tone of voice is [very|really] important
+T Anh ấy nói bằng một giọng thân thiện.~He spoke in a friendly {tone of voice|voice|tone}~He speaks in a friendly {tone of voice|voice|tone}
+G Dogs understand {your tone of voice} perfectly.~Chó hiểu giọng điệu của bạn rất rõ.
+C visual aids~ˌvɪʒuəl ˈeɪdz~hình ảnh minh hoạ~framed picture~~use visual aids; PowerPoint slides~Tranh, slide, phim, vật thật. Thường số nhiều.~Keep your slides simple: slide nên đơn giản.~helping pictures things~visual aids~VI-sual /ˈvɪʒuəl/.~(visual aids?|slides?)
+E My visual aid is a real fish. Sorry about the smell.~Đồ minh hoạ của mình là cá thật. Xin lỗi vì mùi nha.
+E Sixty slides? For a five-minute talk?~Sáu mươi slide? Cho bài nói năm phút?
+E The slides are lovely. What do they mean?~Slide đẹp lắm. Mà nghĩa là gì vậy?
+E Clear visual aids make a talk easier to understand.~Hình minh hoạ rõ ràng giúp bài nói dễ hiểu hơn.
+T Bạn nên giữ cho các slide thật đơn giản.~You should keep your slides simple~You should keep the slides simple
+T Giáo viên giỏi hay dùng hình ảnh minh hoạ.~Good teachers often use visual aids
+G Grandpa’s {visual aids} are three spoons and an egg.~Đồ minh hoạ của ông là ba cái muỗng và một quả trứng.
+C bullet points~ˈbʊlɪt ˌpɔɪnts~gạch đầu dòng~clipboard~~use bullet points; in bullet points~Bullet là viên đạn: dấu chấm tròn đầu dòng.~IELTS Writing không được dùng bullet points.~line heads~bullet points~BUL-let /ˈbʊlɪt/.~bullet points?
+E He proposed to her in bullet points!~Ảnh cầu hôn cổ bằng gạch đầu dòng!
+E Three bullet points: eat, sleep, repeat.~Ba gạch đầu dòng: ăn, ngủ, lặp lại.
+E Mum’s texts are all bullet points and hearts.~Tin nhắn của mẹ toàn gạch đầu dòng với trái tim.
+E Bullet points help the audience follow your ideas.~Gạch đầu dòng giúp người nghe theo dõi ý bạn.
+T Hãy dùng gạch đầu dòng trên slide của bạn.~Use bullet points on your slides
+T Tôi viết ghi chú bằng gạch đầu dòng.~I {write|wrote|take|took} [my] notes in bullet points
+G She sums up her whole life in {bullet points}.~Cổ tóm cả cuộc đời mình bằng gạch đầu dòng.
+C a bar chart~ə ˈbɑːr ˌtʃɑːrt~biểu đồ cột~chart increasing~~a bar chart / pie chart / line graph~Bar: cột. Pie: tròn. Line graph: đường. Dùng ngay cho Task 1.~Chart và graph; không nói “schema”.~a column picture~a bar chart~“chart” /tʃɑːrt/.~(bar charts?|pie charts?|line graphs?|charts?)
+E This pie chart shows who ate the pie.~Biểu đồ tròn này cho thấy ai đã ăn cái bánh.
+E I made a bar chart of my naps.~Mình làm biểu đồ cột về giấc ngủ trưa của mình.
+E That’s not a bar chart. That’s a fence.~Đó đâu phải biểu đồ cột. Đó là hàng rào.
+E The bar chart shows the number of tourists in 2020.~Biểu đồ cột cho thấy số khách du lịch năm 2020.
+T Biểu đồ cột cho thấy số học sinh ở ba trường.~The bar chart shows the number of students {in|at} three schools
+T Biểu đồ tròn dễ đọc hơn bảng số liệu.~{A pie chart is|Pie charts are} easier to read than {a table|tables}
+G {A bar chart} is a city with no windows.~Biểu đồ cột là một thành phố không có cửa sổ.
+C bring sth to life~ˌbrɪŋ tə ˈlaɪf~làm cho sinh động~sparkles~1~bring a story / presentation to life~Làm cho thú vị, như sống dậy.~Tự sinh động lên: come to life.~bring life to it alive~bring it to life~“life” /laɪf/, kết /f/.~((bring|brings|brought|bringing) (\w+ )?(\w+ )?(\w+ )?to life|(come|comes|came|coming) to life)
+E Funny voices bring the story to life!~Mấy giọng nói ngộ ngộ làm câu chuyện sống động!
+E One red scarf brought the whole room to life.~Một cái khăn đỏ làm cả căn phòng bừng sáng.
+E At six, the market comes to life.~Sáu giờ là khu chợ nhộn nhịp hẳn lên.
+E Photos can bring a history lesson to life.~Hình ảnh có thể làm bài sử trở nên sinh động.
+T Hình ảnh làm cho bài thuyết trình sinh động hơn.~Pictures {bring|can bring} a presentation to life~Pictures {bring|can bring} the presentation to life
+T Thành phố trở nên nhộn nhịp vào ban đêm.~The city comes to life at night
+G Music can {bring a dull party to life}.~Âm nhạc có thể cứu một bữa tiệc chán ngắt.
+C feel nervous~ˌfiːl ˈnɜːrvəs~hồi hộp, lo lắng~anxious face with sweat~1~feel / get nervous about sth; take a deep breath~Nervous trước khi làm việc gì. Hít sâu: breathe deeply.~Angry vì chờ lâu là impatient, không phải nervous.~have nervous~feel nervous~NER-vous /ˈnɜːrvəs/.~(nervous|deep breaths?|breath(e|es|ed|ing) deeply)
+E I feel so nervous, I said hello to a lamp.~Hồi hộp quá mình chào luôn cái đèn.
+E Breathe deeply. No, breathe out as well!~Hít sâu vô. Khoan, thở ra nữa chớ!
+E Take a deep breath and count to a million.~Hít một hơi sâu rồi đếm tới một triệu.
+E Even famous speakers feel nervous before a talk.~Diễn giả nổi tiếng cũng hồi hộp trước khi nói.
+T Tôi luôn hồi hộp trước khi thuyết trình.~I always {feel|get} nervous before {a presentation|giving a presentation|presentations}~I am always nervous before a presentation
+T Hãy hít một hơi thật sâu.~Take a [very] deep breath
+G He {feels nervous} ordering pizza by phone.~Gọi điện đặt pizza thôi ảnh cũng run.
+C hold their attention~ˌhoʊld ðer əˈtenʃn~giữ được sự chú ý~magnet~~hold / keep sb’s attention; attract / pay attention~Kéo sự chú ý tới: attract. Giữ được lâu: hold.~Chú ý nghe: pay attention TO.~keep the attention from them~hold their attention~a-TTEN-tion, nhấn giữa.~attention
+E A dancing carrot will hold their attention.~Củ cà rốt biết nhảy sẽ giữ được sự chú ý của họ.
+E Pay attention! I’m only going to dance once.~Chú ý nè! Mình chỉ nhảy một lần thôi.
+E You had my attention until lunch arrived.~Mình chú ý bạn cho tới lúc đồ ăn trưa tới.
+E Good stories hold the audience’s attention.~Câu chuyện hay thì giữ được sự chú ý của khán giả.
+T Thật khó để giữ sự chú ý của trẻ nhỏ.~{It's|It is} {hard|difficult} to {hold|keep} young children's attention~{It's|It is} {hard|difficult} to {hold|keep} the attention of young children
+T Hãy chú ý vào tấm bảng.~{Pay|Please pay} attention to the board
+G Whisper something, and you’ll {hold their attention}.~Thử nói thầm, bạn sẽ giữ được sự chú ý của họ.
+C deal with questions~ˌdiːl wɪð ˈkwestʃənz~trả lời, xử lý câu hỏi~thinking face~~deal with / answer / take questions~Không biết câu trả lời thì nói: I’ll get back to you on that.~Deal with cũng là xử lý vấn đề, khách khó tính.~deal the questions~deal with questions~“deal” /diːl/, quá khứ “dealt” /delt/.~(deal|deals|dealt|dealing) with|(answer|take|took|any) (\w+ )?questions
+E Any questions? No? Great, goodbye!~Có câu hỏi gì không? Không hả? Tuyệt, chào nha!
+E She dealt with every question, even the one about cheese.~Câu nào cổ cũng trả lời được, cả câu về phô mai.
+E I can deal with questions, but not with silence.~Mình trả lời câu hỏi được, nhưng sợ sự im lặng.
+E Teachers deal with difficult questions every day.~Giáo viên ngày nào cũng xử lý những câu hỏi khó.
+T Tôi sẽ trả lời câu hỏi ở cuối bài nói.~{I'll|I will} {answer|deal with|take} questions at the end [of {the|my} {talk|presentation}]
+T Cô ấy xử lý các câu hỏi khó rất tốt.~She {dealt|deals} with [the] difficult questions very well
+G Smile first, then {deal with the question}.~Cười trước, rồi mới trả lời câu hỏi.
+C give out handouts~ˌɡɪv aʊt ˈhændaʊts~phát tài liệu~page facing up~~give out / hand out handouts~Handout: tờ giấy phát cho người nghe.~Đừng lẫn với hand in là nộp.~give away the papers~give out the handouts~HAND-out, nhấn đầu.~((give|gives|gave|giving|given|hand|hands|handed|handing) (\w+ )?(\w+ )?out|handouts?)
+E Don’t give out the handouts yet. They’ll draw on them!~Khoan phát tài liệu. Họ vẽ bậy lên đó!
+E I handed out sweets instead of handouts.~Mình phát kẹo thay vì phát tài liệu.
+E He gave out forty maps of the wrong city.~Ảnh phát bốn mươi tấm bản đồ, nhầm thành phố.
+E It is better to give out handouts at the end.~Nên phát tài liệu vào cuối buổi thì hơn.
+T Tôi sẽ phát tài liệu vào cuối buổi.~{I'll|I will} {give|hand} out the handouts at the end
+T Cô ấy phát bài đọc cho cả lớp.~She {gave|handed} out the {reading|texts|text} to the [whole] class
+G They {gave out handouts} shaped like fish.~Họ phát tài liệu hình con cá.
+D home~Tập trước gương~Mai Zoe thuyết trình, tối nay tập với Hana.
+Z worry~I’m {giving a presentation} tomorrow. In front of people!~Mai mình thuyết trình. Trước mặt người ta!
+H calm~Practise on me. I’m a people.~Tập với mình nè. Mình cũng là người mà.
+Z sad~I {feel nervous} just looking at you.~Mới nhìn bạn là mình đã run rồi.
+H calm~{Stand up straight}. Breathe. What’s it about?~Đứng thẳng lên. Thở đi. Nói về gì?
+Z calm~Why our office needs a sofa.~Vì sao văn phòng mình cần sofa.
+H ask~And {your target audience}?~Rồi người nghe là ai?
+Z tease~My boss. And his very hard chair.~Sếp mình. Với cái ghế cứng ngắc của ổng.
+H joy~I’d buy ten sofas. Again, from the top!~Mình mua mười cái sofa luôn. Làm lại, từ đầu nha!
+D office~Slide của Zoe~Hana xem thử slide trên máy tính.
+H wow~Zoe, there’s a cat on every {slide}!~Zoe, slide nào cũng có con mèo!
+Z calm~She {brings it to life}.~Nó làm bài sinh động đó.
+H ask~Where are {the key points}?~Ý chính ở đâu?
+Z calm~Under the cat. In tiny {bullet points}.~Dưới con mèo. Gạch đầu dòng nhỏ xíu đó.
+H worry~And what’s this {bar chart}?~Còn biểu đồ cột này là gì?
+Z tease~That’s how much my back hurts, by day.~Lưng mình đau cỡ nào, theo từng ngày.
+H tease~Friday goes off the screen.~Thứ sáu vọt ra khỏi màn hình luôn.
+Z sad~Friday was a bad chair day.~Thứ sáu là ngày cái ghế hành mình.
+D school~Lên sân khấu~Hana ra hiệu cho Zoe từ hàng ghế cuối.
+Z worry~They’re all staring. Do I {make eye contact}?~Ai cũng nhìn mình. Mình có phải nhìn mắt họ không?
+H calm~Yes. And watch {your body language}. You’re hugging a plant.~Có. Để ý dáng điệu nha. Bạn đang ôm chậu cây kìa.
+Z calm~It’s for support.~Để có chỗ dựa mà.
+H warm~Use a calm {tone of voice}. You’re squeaking.~Nói giọng bình tĩnh thôi. Bạn đang chít chít kìa.
+Z ask~How do I {hold their attention}?~Làm sao giữ họ chú ý?
+H cheer~Sit on the floor! Show them the pain!~Ngồi xuống sàn! Cho họ thấy nỗi đau!
+Z joy~Ha! The boss is laughing! He’s laughing!~Ha! Sếp cười kìa! Ổng cười kìa!
+H joy~Keep going! Tell them about Friday!~Tiếp đi! Kể họ nghe vụ thứ sáu!
+D tea~Kết quả~Buổi chiều, hai bạn ngồi uống trà.
+H ask~So? Did you {get your message across}?~Sao rồi? Họ hiểu ý bạn không?
+Z calm~I {dealt with} nine questions. Nine!~Mình trả lời chín câu hỏi. Chín câu!
+H wow~And {the handouts}?~Còn tài liệu thì sao?
+Z tease~I gave them out. They were pictures of sofas.~Phát rồi. Toàn hình sofa.
+H ask~And what did the boss say?~Rồi sếp nói gì?
+Z sad~He said no.~Ổng nói không.
+H sad warm~Oh, Zoe. I’m sorry.~Ôi Zoe. Buồn ghê.
+Z joy cheer~No to one sofa. We’re getting two!~Không chịu một cái. Mua hai cái luôn!
+M She’s ___ a presentation on Friday.~giving/telling/saying/talking~thuyết trình (give)/kể/nói/trò chuyện~Give a presentation.
+M Try to ___ eye contact with everyone.~make/do/take/look~nhìn vào mắt (make)/làm/lấy/nhìn~Make eye contact.
+M Stand up ___ and smile.~straight/straightly/direct/directly~thẳng/(từ không dùng)/trực tiếp/một cách trực tiếp~Stand up straight.
+M Pictures bring a talk ___ life.~to/for/at/into~(bring to life)/cho/tại/vào trong~Bring to life.
+M A good speaker can ___ your attention for an hour.~hold/take/catch up/stand~giữ/lấy/đuổi kịp/đứng~Hold sb’s attention.
+M Did you get your message ___?~across/along/away/around~(truyền đạt được)/dọc theo/xa ra/quanh~Get your message across.
+M Write the ___ points on the board.~key/lock/door/first name~chính/ổ khoá/cửa/tên riêng~Key points.
+M He ___ out handouts to the class.~gave/took/made/put~phát (give out)/lấy ra/tạo ra/dập tắt~Give out handouts.
+F I have to say a presentation about bees.~say~give,do~Give a presentation.
+F She did eye contact with the boss.~did~made~Make eye contact.
+F Sit up straightly, please!~straightly~straight~Straight là trạng từ.
+F Pay attention at the teacher.~at~to~Pay attention to.
+F The puppets brought the story to live.~live~life~Bring to life.
+F He dealt of all the questions calmly.~of~with~Deal with.
+F I’m feeling nerve about tomorrow.~nerve~nervous~Feel nervous.
+F Please don’t give on the handouts yet.~on~out~Give out.
+Y Sếp hỏi mai bạn bận gì:~I’m giving a presentation at ten. / I’m saying a presentation at ten. / I’m presenting a present at ten. / I’m talking a presentation at ten.~Mười giờ tôi thuyết trình. / (sai động từ) / (nghĩa là tặng quà) / (sai động từ)~Give a presentation.
+Y Trấn an bạn đang run:~Take a deep breath. / Take a deep breathe. / Do a big breath in. / Breathe a deep.~Hít một hơi sâu đi. / (breathe là động từ) / (sai cụm) / (thiếu danh từ)~Take a deep breath.
+Y Bạn nói lí nhí, nhìn xuống đất:~Make eye contact with us! / Do eye contact to us! / Look in contact our eyes! / Make eyes contacts at us!~Nhìn vào mắt tụi mình nè! / (sai động từ) / (sai cụm) / (sai số nhiều)~Make eye contact.
+Y Chê khéo slide quá nhiều chữ:~Just show the key points. / Just show the lock points. / Just show the point keys. / Just show key of points.~Để ý chính thôi. / (sai từ) / (sai trật tự) / (sai cụm)~The key points.
+Y Mở đầu Task 1:~The bar chart shows the number of visitors. / The bar cart shows the number of visitors. / The column paper shows visitors number. / The bar chat shows visitors.~Biểu đồ cột cho thấy số khách. / (cart là xe đẩy) / (sai cụm) / (chat là trò chuyện)~A bar chart.
+Y Hết giờ nói, mời khán giả hỏi:~I’ll take your questions now. / I’ll catch your questions now. / I’ll do your questions now. / I’ll eat your questions now.~Giờ mời các bạn đặt câu hỏi. / (sai cụm) / (sai cụm) / (sai nghĩa)~Take questions, deal with questions.
+V The quiet speaker~Người nói nhỏ~Duy was ten and hated talking. On Monday he had to {give a talk} on his hero. He {felt nervous} and dropped his notes in the toilet. So he had no {slides}, no {bullet points} and no {handouts}. He had a photo of his grandmother selling eggs. He {stood up straight}. He {made eye contact} with one kind girl. Then he told them about four in the morning, cold hands and three buses. His {tone of voice} was very soft, and it {held everyone’s attention}. Nobody had {any questions}. They were all looking at the eggs in the photo. The next day, half the class bought eggs.~Duy mười tuổi và ghét nói chuyện. Thứ hai cậu phải nói về người hùng của mình. Cậu hồi hộp quá làm rớt giấy ghi chú xuống bồn cầu. Vậy là không có slide, không gạch đầu dòng, không tài liệu phát. Cậu có một tấm hình bà ngoại bán trứng. Cậu đứng thẳng lên. Cậu nhìn vào mắt một bạn gái hiền lành. Rồi cậu kể về bốn giờ sáng, đôi tay lạnh và ba chuyến xe buýt. Giọng cậu rất nhẹ, và cả lớp im phăng phắc lắng nghe. Không ai hỏi gì. Ai cũng nhìn mấy quả trứng trong hình. Hôm sau, nửa lớp đi mua trứng.

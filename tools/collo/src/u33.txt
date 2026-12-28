@@ -1,0 +1,198 @@
+U 33~Academic writing 2: structuring an argument~Sắp xếp lập luận, so sánh, nhấn mạnh, rút ra kết luận. Unit này giúp bài luận của bạn có xương sống.
+S Mở vấn đề~Đặt câu hỏi, chạm tới, chia nhóm, nhắc tới.
+S So sánh~Phân biệt, điểm giống, xem xét, đánh giá.
+S Thuyết phục~Nhấn mạnh, ủng hộ, biện hộ, tin chắc.
+S Kết luận~Kết luận, chú ý, không đồng ý, nêu ý kiến.
+K a leading figure~nhân vật hàng đầu
+K argue convincingly~lập luận thuyết phục
+K briefly summarise~tóm tắt ngắn gọn
+K adopt a position~chọn một lập trường
+K a controversial issue~vấn đề gây tranh cãi
+K in the light of~xét theo (thông tin mới)
+C raise a question~ˌreɪz ə ˈkwestʃən~đặt ra câu hỏi, vấn đề~raising hands~1~raise a question / an issue / a problem~Nêu vấn đề cho mọi người suy nghĩ. Hỏi bình thường: ask a question.~Raise (nâng lên, có tân ngữ) khác rise (tự lên).~rise a question~raise a question~“raise” /reɪz/, “rise” /raɪz/.~rais(e|es|ed|ing) (\w+ )?(\w+ )?(\w+ )?(questions?|issues?|problems?|concerns?)
+E This raises a serious question: who ate the soup?~Chuyện này đặt ra câu hỏi nghiêm trọng: ai húp nồi súp?
+E She raised the issue of my singing. Gently.~Cổ nêu vấn đề về giọng hát của mình. Nhẹ nhàng thôi.
+E Your hat raises several questions.~Cái nón của bạn đặt ra vài câu hỏi đó.
+E The article raises important questions about online safety.~Bài báo đặt ra những câu hỏi quan trọng về an toàn trên mạng.
+T Bài viết đặt ra một câu hỏi quan trọng về giáo dục.~The {article|essay} raises an important question about education
+T Cô ấy đã nêu vấn đề tiền bạc trong cuộc họp.~She raised the {issue|problem|question} of money {at|in|during} the meeting
+G One small sock {raised a question}: where’s the other?~Một chiếc vớ nhỏ đặt ra câu hỏi: chiếc kia đâu?
+C touch on an issue~ˌtʌtʃ ɑːn ən ˈɪʃuː~chạm tới, nhắc sơ qua một vấn đề~index pointing up~~touch on an issue / a topic~Nói lướt qua thôi, chưa đi sâu. Ngược với go into detail.~Có ON.~touch an issue~touch on an issue~“touch” /tʌtʃ/, “issue” /ˈɪʃuː/.~(touch(es|ed|ing)? on|controversial issues?)
+E Dad touched on the topic of my phone bill. For an hour.~Ba nói sơ về hoá đơn điện thoại của mình. Một tiếng.
+E Let’s not touch on politics at dinner. Pass the rice!~Đừng đụng tới chính trị trong bữa ăn. Đưa cơm nè!
+E The film only touches on love. It’s mostly cars.~Phim chỉ nhắc sơ tới tình yêu. Chủ yếu là xe.
+E The first chapter touches on air pollution.~Chương đầu có nhắc tới ô nhiễm không khí.
+T Cuốn sách cũng nhắc tới vấn đề nghèo đói.~The book also touches on the {issue|problem} of poverty
+T Chúng tôi chỉ nói sơ qua chủ đề này.~We only touched on this {topic|subject|issue}
+G The speech {touched on} money, love and biscuits.~Bài nói nhắc sơ tới tiền, tình yêu và bánh quy.
+C fall into categories~ˌfɔːl ɪntuː ˈkætəɡɔːriz~chia thành các nhóm~file folder~~fall into two / three main categories~Chủ ngữ là thứ được chia, không cần bị động.~Hay cho mở bài: Reasons fall into two groups.~divide to categories~fall into two categories~CA-te-go-ries, nhấn đầu.~((fall|falls|fell|falling) into (\w+ )?(\w+ )?(categories|groups|types)|categor(y|ies))
+E My socks fall into two categories: lost and odd.~Vớ của mình chia hai loại: mất và lẻ đôi.
+E People fall into two groups. You fold pizza, or you don’t.~Người ta chia hai nhóm: gập pizza hay không gập.
+E Which category do you fall into? Tea or coffee?~Bạn thuộc nhóm nào? Trà hay cà phê?
+E The causes fall into three main categories.~Các nguyên nhân chia thành ba nhóm chính.
+T Các lý do chia thành hai nhóm chính.~The reasons fall into two main {categories|groups}
+T Phim của ông ấy chia thành ba thể loại.~His {films|movies} fall into three {categories|groups}
+G Aunties {fall into two categories}: feeders and pinchers.~Các dì chia hai loại: loại đút ăn và loại nhéo má.
+C make reference to~ˌmeɪk ˈrefrəns tu~nhắc tới, đề cập tới~bookmark~~make reference to sb / sth; refer to~Trang trọng, dùng trong bài viết. Nói thường: mention.~Mention không có to: mention it.~mention about~make reference to~RE-fe-rence, nhấn đầu.~((mak(e|es|ing)|made) (\w+ )?references? to|refer(s|red|ring)? to|mention(s|ed|ing)? (\w+))
+E He made reference to my cooking and hid.~Ảnh nhắc tới món mình nấu rồi đi trốn.
+E Did the letter mention the goat?~Lá thư có nhắc gì tới con dê không?
+E The report makes no reference to the missing cake.~Bản báo cáo không hề nhắc tới cái bánh bị mất.
+E The writer makes reference to several recent studies.~Tác giả nhắc tới vài nghiên cứu gần đây.
+T Tác giả nhắc tới một nghiên cứu nổi tiếng.~The {writer|author} makes reference to a famous study~The {writer|author} refers to a famous study
+T Anh ấy không hề nhắc tới tên tôi.~He made no reference to me~He made no reference to my name~He didn't mention my name~He never mentioned my name
+G Grandpa’s stories always {make reference to} a bear.~Chuyện ông kể lúc nào cũng nhắc tới con gấu.
+C draw a distinction~ˌdrɔː ə dɪˈstɪŋkʃn~phân biệt rạch ròi~scissors~1~draw / make a distinction between A and B~Có between … and …~Draw ở đây không phải là vẽ.~draw a different between~draw a distinction between~dis-TINC-tion.~(distinctions?|distinguish(es|ed|ing)? between)
+E I draw a distinction between a snack and a meal. Plates!~Mình phân biệt ăn vặt với bữa ăn. Là cái dĩa!
+E Dogs make no distinction between your food and theirs.~Chó không phân biệt đồ ăn của bạn với của nó.
+E There’s a clear distinction between early and too early.~Sớm với quá sớm khác nhau rõ ràng nha.
+E We must draw a distinction between needs and wants.~Ta phải phân biệt giữa nhu cầu và mong muốn.
+T Cần phân biệt giữa sự thật và ý kiến.~We {must|need to|should} {draw|make} a distinction between {facts and opinions|fact and opinion}
+T Luật pháp phân biệt giữa trẻ em và người lớn.~The law {draws|makes} a distinction between children and adults
+G Good cooks {draw a distinction} between hot and burnt.~Đầu bếp giỏi phân biệt được nóng với khét.
+C draw parallels~ˌdrɔː ˈpærəlelz~chỉ ra điểm giống nhau~railway track~~draw a parallel / parallels / an analogy between~Parallel: đường song song. Analogy: phép so sánh cho dễ hiểu.~Khác distinction: cái này nói GIỐNG, cái kia nói KHÁC.~draw similar between~draw parallels between~PA-ral-lels, nhấn đầu.~(parallels?|analog(y|ies))
+E She drew parallels between marriage and camping.~Cổ thấy hôn nhân giống đi cắm trại.
+E He drew an analogy between life and a leaking boat.~Ảnh ví cuộc đời như chiếc thuyền bị rò.
+E There are strong parallels between my cat and a king.~Con mèo mình với ông vua giống nhau ghê gớm.
+E The book draws parallels between the two countries.~Cuốn sách chỉ ra điểm tương đồng giữa hai nước.
+T Tác giả chỉ ra điểm tương đồng giữa hai thành phố.~The {writer|author} draws {parallels|a parallel} between the two cities
+T Cô ấy ví não bộ như một chiếc máy tính.~She drew an analogy between the brain and a computer~She draws an analogy between the brain and a computer
+G Teachers often {draw parallels} between maths and music.~Giáo viên hay chỉ ra điểm giống nhau giữa toán và nhạc.
+C take into consideration~ˌteɪk ɪntuː kənˌsɪdəˈreɪʃn~cân nhắc, tính tới~thinking face~1~take sth into consideration / account~Vật dài thì đứng sau: take into account the cost of…~Account hay consideration đều được.~take into considerate~take into consideration~con-si-de-RA-tion.~((take|takes|took|taken|taking) (\w+ )?(\w+ )?(\w+ )?(\w+ )?into (account|consideration))
+E Take the weather into account. You’re wearing slippers!~Tính tới thời tiết chớ. Bạn mang dép lê kìa!
+E Did you take my feelings into consideration? Or my lunch?~Bạn có nghĩ tới cảm xúc của mình không? Hay bữa trưa của mình?
+E We took everything into account except the stairs.~Tụi mình tính hết mọi thứ, trừ cầu thang.
+E Governments should take poor families into consideration.~Chính phủ nên tính tới các gia đình nghèo.
+T Bạn nên cân nhắc giá cả.~You should take the {price|cost} into {account|consideration}
+T Họ không tính tới thời tiết.~They {didn't|did not} take the weather into {account|consideration}
+G The map didn’t {take the river into account}.~Tấm bản đồ quên tính tới con sông.
+C assess the significance of~əˌses ðə sɪɡˈnɪfɪkəns əv~đánh giá tầm quan trọng của~balance scale~~assess the significance / importance / impact of~Assess: đánh giá có căn cứ. Ăn điểm hơn “see how important”.~Assess có hai cặp s: a-ss-e-ss.~access the significance~assess the significance~a-SSESS, sig-NI-fi-cance.~(assess(es|ed|ing)? (\w+ )?(\w+)|significance)
+E Let’s assess the damage. Two plates and my pride.~Đánh giá thiệt hại nha. Hai cái dĩa và lòng tự trọng.
+E Nobody understood the significance of the spoon.~Không ai hiểu ý nghĩa của cái muỗng.
+E The doctor assessed my knee by poking it.~Bác sĩ đánh giá đầu gối mình bằng cách chọt vô.
+E Many studies assess the impact of diet on health.~Nhiều nghiên cứu đánh giá tác động của ăn uống tới sức khoẻ.
+T Nghiên cứu này đánh giá tác động của mạng xã hội.~This study {assesses|assessed} the impact of social media
+T Thật khó để đánh giá tầm quan trọng của sự kiện này.~{It's|It is} {hard|difficult} to assess the {significance|importance} of this event
+G It’s too early to {assess the significance of} the egg.~Còn quá sớm để đánh giá tầm quan trọng của quả trứng.
+C lay emphasis on~ˌleɪ ˈemfəsɪs ɑːn~nhấn mạnh vào~pushpin~1~lay / place / put emphasis on; emphasise sth~Động từ emphasise KHÔNG có on.~Đi với danh từ thì có on: put emphasis on.~emphasise on~put emphasis on~EM-pha-sis /ˈemfəsɪs/.~(emphasis|emphasi[sz](e|es|ed|ing))
+E Mum lays great emphasis on clean ears.~Mẹ rất coi trọng chuyện tai phải sạch.
+E Put more emphasis on “please”. Less on “now”.~Nhấn chữ “làm ơn” nhiều hơn. Bớt chữ “ngay” lại.
+E He emphasised every word with a carrot.~Ảnh nhấn từng chữ bằng củ cà rốt.
+E Modern schools place emphasis on creativity.~Trường học hiện đại chú trọng sự sáng tạo.
+T Trường chúng tôi chú trọng kỹ năng nói.~Our school {lays|places|puts} emphasis on speaking [skills]
+T Bác sĩ nhấn mạnh tầm quan trọng của giấc ngủ.~The doctor {emphasised|emphasized} the importance of sleep
+G The recipe {lays emphasis on} butter, twice.~Công thức nhấn mạnh chuyện bơ, tận hai lần.
+C lend support to~ˌlend səˈpɔːrt tu~củng cố thêm cho (ý kiến)~handshake~~lend support / weight to a theory / the view that~Lend (cho mượn): số liệu “cho mượn” sức nặng.~Lend – lent – lent.~lend a support for~lend support to~“lend” /lend/, rõ /nd/.~((lend|lends|lent|lending) (\w+ )?(support|weight) to)
+E The crumbs lend support to my theory.~Vụn bánh củng cố cho giả thuyết của mình.
+E Your yawning lends weight to the case for coffee.~Bạn ngáp vậy càng chứng tỏ nên đi uống cà phê.
+E Her muddy boots lent support to the story about the pig.~Đôi ủng dính bùn làm câu chuyện con heo càng đáng tin.
+E These figures lend support to the view that crime is falling.~Số liệu này củng cố quan điểm tội phạm đang giảm.
+T Kết quả này củng cố cho giả thuyết của ông ấy.~{These results lend|This result lends} {support|weight} to his theory
+T Số liệu mới củng cố quan điểm rằng nhiệt độ đang tăng.~The new figures lend {support|weight} to the view that temperatures are {rising|increasing|going up}
+G A full ashtray {lent support to} her doubts.~Cái gạt tàn đầy càng làm cô ấy nghi thêm.
+C make a case for~ˌmeɪk ə ˈkeɪs fɔːr~đưa lý lẽ ủng hộ~briefcase~~make / present a (strong) case for / against~Case: bộ lý lẽ, như luật sư bào chữa.~There is a strong case for + V-ing: rất nên.~do a case for~make a case for~“case” /keɪs/.~(case (for|against)|rest my case)
+E She made a strong case for a second dessert.~Cổ đưa lý lẽ rất hay để xin thêm món tráng miệng.
+E Let me make a case for staying in bed.~Để mình biện hộ cho việc nằm lì trên giường.
+E It’s raining. I rest my case.~Trời mưa kìa. Mình nói vậy đủ hiểu rồi ha.
+E There is a strong case for banning cars from the old town.~Rất nên cấm ô tô trong khu phố cổ.
+T Tác giả đưa ra lý lẽ mạnh mẽ ủng hộ giáo dục miễn phí.~The {writer|author} {makes|presents} a strong case for free education
+T Có lý do chính đáng để cấm hút thuốc.~There is a {strong|good} case for banning smoking
+G He {made a case for} pancakes, with a chart.~Ảnh đưa lý lẽ ủng hộ bánh kếp, có cả biểu đồ.
+C a firm belief~ə ˌfɜːrm bɪˈliːf~niềm tin vững chắc~rock~~hold firmly to the belief that…; firmly believe~Động từ: I firmly believe that… (mở bài rất tốt).~Belief (danh từ, /f/) khác believe (động từ, /v/).~a hard believe~a firm belief~be-LIEF /bɪˈliːf/.~(firm(ly)? (belief|believe|believes|believed|to)|beliefs?)
+E It’s my firm belief that dogs can smile.~Mình tin chắc là chó biết cười.
+E I firmly believe in second breakfasts.~Mình tin chắc vào bữa sáng lần hai.
+E She holds firmly to the belief that ghosts like jazz.~Cổ khăng khăng tin là ma thích nhạc jazz.
+E I firmly believe that education should be free for all.~Tôi tin chắc giáo dục nên miễn phí cho mọi người.
+T Tôi tin chắc rằng mọi trẻ em nên được đi học.~I firmly believe [that] {every child|all children} should go to school
+T Đó là niềm tin vững chắc của ông ấy.~{It's|It is|That's|That is|It was} his firm belief
+G He has {a firm belief} in soup.~Ảnh có niềm tin vững chắc vào súp.
+C draw a conclusion~ˌdrɔː ə kənˈkluːʒn~rút ra kết luận~check mark button~1~draw / reach / come to a conclusion~Kết luận vội: jump to conclusions.~Mở kết bài: In conclusion, … chứ không “In a conclusion”.~make out a conclusion~draw a conclusion~con-CLU-sion /kənˈkluːʒn/.~conclusions?
+E Don’t jump to conclusions! It’s ketchup!~Đừng vội kết luận! Tương cà đó!
+E I drew one conclusion: never lend him a ladder.~Mình rút ra một kết luận: đừng bao giờ cho ảnh mượn thang.
+E They came to the conclusion that the map was a menu.~Họ đi tới kết luận tấm bản đồ là tờ thực đơn.
+E We can draw the conclusion that prices will rise.~Ta có thể rút ra kết luận là giá sẽ tăng.
+T Chúng ta có thể rút ra kết luận gì từ những con số này?~What conclusion[s] can we draw from these figures
+T Đừng vội kết luận.~Don't jump to conclusions
+G From one footprint, she {drew a conclusion}.~Chỉ từ một dấu chân, cổ rút ra kết luận.
+C draw attention to~ˌdrɔː əˈtenʃn tu~làm cho người ta chú ý tới~loudspeaker~~draw / call attention to a problem~Unit 29 là hold attention: giữ. Ở đây là kéo sự chú ý.~Draw – drew – drawn.~draw attention on~draw attention to~a-TTEN-tion.~(draw|draws|drew|drawn|drawing|call|calls|called) (\w+ )?(\w+ )?attention
+E May I draw your attention to the fire?~Xin mời bạn để ý đám cháy giùm?
+E His sneeze drew attention to our hiding place.~Ảnh hắt xì làm lộ luôn chỗ tụi mình trốn.
+E Orange trousers draw attention to you. Be ready.~Quần màu cam thu hút ánh nhìn đó. Chuẩn bị tinh thần nha.
+E The film draws attention to the problem of plastic waste.~Bộ phim làm người ta chú ý tới vấn đề rác nhựa.
+T Bài báo làm người ta chú ý tới vấn đề ô nhiễm nước.~The article {draws|drew} attention to the problem of water pollution~The article {draws|drew} attention to water pollution
+T Tôi không muốn làm người khác chú ý tới mình.~I don't want to draw attention to myself
+G One red balloon {drew attention to} the tiny shop.~Một quả bong bóng đỏ làm ai cũng chú ý tới tiệm nhỏ.
+C disagree profoundly~dɪsəˌɡriː prəˈfaʊndli~hoàn toàn không đồng tình~cross mark~~strongly / profoundly / totally disagree with~Disagree WITH sb / a view. Không có be: I disagree.~Mềm hơn: I don’t entirely agree.~I’m strong disagree~I strongly disagree~dis-a-GREE, nhấn cuối.~(disagree(s|d|ing)?)
+E I strongly disagree. Rain is wonderful!~Mình hoàn toàn không đồng ý. Mưa tuyệt vời mà!
+E We disagree about everything except noodles.~Chuyện gì tụi mình cũng bất đồng, trừ mì.
+E My stomach disagrees with that sandwich.~Bụng mình không hợp với ổ bánh mì đó.
+E Some experts profoundly disagree with this theory.~Một số chuyên gia hoàn toàn không đồng tình với thuyết này.
+T Tôi hoàn toàn không đồng ý với quan điểm này.~I {strongly|totally|completely|profoundly} disagree with this {view|opinion|idea}
+T Họ bất đồng sâu sắc về tiền bạc.~They {profoundly|strongly} {disagree|disagreed} about money~They {disagree|disagreed} {profoundly|strongly} about money
+G Two bakers {disagreed profoundly} about raisins.~Hai thợ bánh bất đồng sâu sắc chuyện nho khô.
+C state your opinion~ˌsteɪt jər əˈpɪnjən~nêu rõ ý kiến~speech balloon~1~state / give / express your opinion~Trong bài viết: In my opinion, … (không thêm I think).~Không nói “say my opinion” khi viết.~say my opinion~give my opinion~o-PI-nion.~opinions?
+E In my opinion, that hat is a mistake.~Theo mình, cái nón đó là một sai lầm.
+E Nobody asked, but here’s my opinion. Sit down.~Không ai hỏi, nhưng ý kiến mình đây. Ngồi xuống đi.
+E He states his opinion, then runs to the bus.~Ảnh nêu ý kiến rồi chạy ra xe buýt.
+E State your opinion clearly in the introduction.~Hãy nêu rõ quan điểm trong mở bài.
+T Bạn nên nêu rõ ý kiến của mình trong mở bài.~You should {state|give|express} your opinion clearly in the introduction~You should clearly {state|give|express} your opinion in the introduction
+T Theo ý kiến của tôi, xe đạp là phương tiện tốt nhất.~In my opinion, {bicycles|bikes} are the best {way to travel|means of transport|form of transport}
+G Even the parrot {states its opinion}.~Tới con vẹt cũng nêu ý kiến.
+D street~Đường nào cũng được~Hai bạn lạc đường, đứng giữa ngã tư.
+Z calm~People {fall into two categories}. Map people and me.~Người ta chia hai loại. Loại có bản đồ, và mình.
+H worry~May I {raise a question}? Where are we?~Cho mình nêu câu hỏi nha? Mình đang ở đâu?
+Z ask~Did the guidebook {mention this street}?~Sách hướng dẫn có nhắc tới con đường này không?
+H sad~It only {touches on} the station. We passed it twice.~Nó chỉ nhắc sơ tới nhà ga. Mình đi ngang hai lần rồi.
+Z cheer~I {firmly believe} it’s left.~Mình tin chắc là rẽ trái.
+H tease~You said that about the river.~Lúc ở bờ sông bạn cũng nói vậy.
+Z joy~And we saw a heron!~Nhờ vậy mình thấy con cò đó!
+H calm~Fine. Left. But I want {my opinion} on record.~Thôi được. Trái. Nhưng ghi lại ý kiến của mình đó nha.
+D library~Dàn ý~Hana giúp Zoe sửa dàn bài luận.
+Z worry~My essay’s a soup. Everything’s swimming.~Bài luận của mình như nồi súp. Cái gì cũng bơi lung tung.
+H calm~Then {draw a distinction} between facts and feelings.~Vậy phân biệt sự thật với cảm xúc đi.
+Z ask~“Homework is evil.” Fact?~“Bài tập về nhà là xấu xa.” Sự thật ha?
+H tease~Feeling. Now, {put more emphasis on} your main point.~Cảm xúc. Rồi, nhấn mạnh ý chính hơn nữa.
+Z joy~These numbers {lend support to} it! Look!~Mấy con số này củng cố cho nó nè! Nhìn đi!
+H wow~That’s good! Really good! Where did you find them?~Hay đó! Hay thiệt! Kiếm đâu ra vậy?
+Z calm~On page one. I read page one.~Ở trang một. Mình có đọc trang một.
+H cheer~So, what {conclusion} do you draw?~Vậy bạn rút ra kết luận gì?
+D cinema~Cãi nhau vì phim~Phim vừa hết, hai bạn cãi nhau ngoài sảnh.
+Z joy~That was the best film ever made!~Phim hay nhất từ trước tới giờ!
+H calm~I {strongly disagree}. Three hours of fog?~Mình hoàn toàn không đồng ý. Ba tiếng toàn sương mù?
+Z worry~But the fog was love! He {drew a parallel}!~Nhưng sương mù là tình yêu! Ổng so sánh ngầm mà!
+H tease~Then love needs headlights.~Vậy tình yêu cần đèn pha.
+Z cheer~Let me {make a case for} the ending.~Để mình bênh cái kết nha.
+H ask~The bit where everybody sits down?~Đoạn mà ai cũng ngồi xuống đó hả?
+Z sad~They were tired, Hana. Life is tiring.~Họ mệt mà Hana. Đời mệt lắm.
+H warm~All right. That line, I like.~Rồi. Câu đó thì mình thích.
+D kitchen~Quyết định trọng đại~Mua máy pha cà phê hay sửa cái cũ?
+H calm~Let’s {assess the damage}. It’s leaking.~Đánh giá hư hại coi. Nó rỉ nước.
+Z worry~And it screams at seven every morning.~Với lại sáng nào bảy giờ nó cũng hét.
+H ask~Did you {take the price into account}?~Bạn có tính tới giá tiền không?
+Z sad~Three hundred dollars. I sat on the floor.~Ba trăm đô. Mình ngồi bệt xuống sàn luôn.
+H warm~Can I {draw your attention to} this tape?~Mời bạn để ý cuộn băng keo này nè.
+Z wow~You fixed it! It’s only crying a little!~Bạn sửa được rồi! Nó chỉ khóc chút xíu thôi!
+H joy~Coffee?~Cà phê không?
+Z joy~With tears, please!~Cho mình ly có nước mắt!
+M The report ___ an important question.~raises/rises/arises/lifts~đặt ra/tự tăng lên/phát sinh/nhấc lên~Raise a question.
+M We must ___ a distinction between need and want.~draw/paint/write/cut~phân biệt (draw)/sơn/viết/cắt~Draw a distinction.
+M What ___ can we draw from this graph?~conclusion/end/finish/result line~kết luận/điểm cuối/sự kết thúc/(sai cụm)~Draw a conclusion.
+M You should take the cost ___ account.~into/on/to/at~vào (take into account)/trên/tới/tại~Take into account.
+M The school puts emphasis ___ reading.~on/in/to/at~vào (emphasis on)/trong/tới/tại~Put emphasis on.
+M I ___ disagree with this statement.~strongly/hardly/heavily/tightly~hoàn toàn/hầu như không/nặng nề/chặt~Strongly disagree.
+M These results ___ support to his theory.~lend/borrow/rent/pay~củng cố (lend support)/đi mượn/thuê/trả tiền~Lend support to.
+M The reasons ___ into two groups.~fall/drop/jump/land~chia thành (fall into)/làm rơi/nhảy/đáp xuống~Fall into categories.
+F The writer puts emphasis in hard work.~in~on~Emphasis on.
+F I strong disagree with this idea.~strong~strongly~Strongly disagree.
+F The article rises some interesting questions.~rises~raises~Raise a question.
+F We should take into considerate their age.~considerate~consideration,account~Take into consideration.
+F The author makes reference at a famous poem.~at~to~Make reference to.
+F The book draws parallels among the two wars.~among~between~Parallels between A and B.
+F It is my firm believe that art matters.~believe~belief~A firm belief.
+F She made a strong case of free buses.~of~for~Make a case for.
+Y Mở bài, bạn không đồng ý với đề:~I strongly disagree with this view. / I am strongly disagree with this view. / I strongly disagree this view. / I strong disagree to this view.~Tôi hoàn toàn không đồng ý với quan điểm này. / (thừa am) / (thiếu with) / (sai từ loại)~Disagree with.
+Y Bạn thấy áo dính đỏ, tưởng có án mạng:~Don’t jump to conclusions! / Don’t fall to conclusion! / Don’t run into conclusions! / Don’t jump on the end!~Đừng vội kết luận! / (sai cụm) / (sai cụm) / (sai cụm)~Jump to conclusions.
+Y Nhắc bạn tính cả giá vé:~Take the price into account. / Take the price in the account. / Put the price to account. / Count the price into think.~Nhớ tính tới giá vé nha. / (nghĩa là trong tài khoản) / (sai cụm) / (sai cụm)~Take into account.
+Y Viết: chia các nguyên nhân thành ba nhóm.~The causes fall into three categories. / The causes fall down three categories. / The causes divide in to be three. / The causes are falling three group.~Các nguyên nhân chia thành ba nhóm. / (fall down là té) / (sai ngữ pháp) / (sai cụm)~Fall into categories.
+Y Bênh vực ý kiến trồng thêm cây:~There’s a strong case for planting more trees. / There’s a strong suitcase for planting trees. / There’s a strong case of plant trees. / There’s strongly case for trees.~Rất nên trồng thêm cây. / (suitcase là va li) / (sai cấu trúc) / (sai từ loại)~A case for.
+Y Giải thích hai từ khác nhau:~There’s a clear distinction between the two. / There’s a clear distinct of the two. / There’s a clear instinct between two. / There’s a clearly distinction for two.~Hai cái khác nhau rõ ràng. / (sai từ loại) / (instinct là bản năng) / (sai từ loại)~A distinction between.
+V The town that disagreed~Thị trấn hay cãi~The people of Willow Hill {disagreed} about everything. One spring the mayor {raised a question}: should the old tree be cut down? {Opinions} {fell into two categories}: loud and very loud. The builder {made a strong case for} a car park. The teacher {laid emphasis on} shade. Then little Bao {drew attention to} something nobody had {taken into account}. There was a nest in the tree. Everyone went to look. For ten minutes, the whole town was silent. They all {came to the same conclusion}. The car park is now a garden. They still argue there, every evening, but quietly. The birds are sleeping.~Dân Willow Hill chuyện gì cũng bất đồng. Mùa xuân nọ, thị trưởng đặt câu hỏi: có nên đốn cái cây cổ thụ không? Ý kiến chia hai loại: to tiếng và rất to tiếng. Ông thầu xây dựng đưa lý lẽ rất mạnh cho bãi đậu xe. Cô giáo nhấn mạnh chuyện bóng mát. Rồi bé Bảo làm mọi người chú ý tới một điều chưa ai tính tới. Trên cây có một cái tổ. Ai cũng tới coi. Suốt mười phút, cả thị trấn im lặng. Tất cả cùng đi tới một kết luận. Bãi đậu xe giờ là một khu vườn. Tối nào họ cũng vẫn ra đó cãi nhau, nhưng khẽ thôi. Chim đang ngủ.
