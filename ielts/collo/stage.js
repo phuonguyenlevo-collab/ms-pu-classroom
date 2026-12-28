@@ -303,11 +303,11 @@ export class Stage{
   constructor(el){this.el=el;const r=this.r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:!!window.__shot});r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.12;el.prepend(r.domElement);r.domElement.className='c3';
     this.cam=new T.PerspectiveCamera(36,1.8,.05,60);this.dot=softDot();this.t=0;this.last=0;this.tick=[];this.now=null;this.on=false;this.look=new T.Vector3();this.calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
     this.ro=new ResizeObserver(()=>this.size());this.ro.observe(el);this.size();this.loop=this.loop.bind(this)}
-  size(){const w=this.el.clientWidth||640,h=this.el.clientHeight||360;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.fov=w/h<1.35?46:36;this.cam.updateProjectionMatrix();if(this.scene&&!this.on)this.draw(0)}
+  size(){const w=this.el.clientWidth||640,h=this.el.clientHeight||360;if(w===this.w&&h===this.h)return;this.w=w;this.h=h;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.fov=w/h<1.35?46:36;this.cam.updateProjectionMatrix();if(this.scene)this.draw(0)}
   light(sky,gnd,k,sun,ks,at){const s=this.scene;s.add(new T.HemisphereLight(sky,gnd,k));const d=new T.DirectionalLight(sun,ks);d.position.set(...at);d.castShadow=true;d.shadow.mapSize.set(1024,1024);const c=d.shadow.camera;c.left=-4;c.right=4;c.top=4;c.bottom=-3;c.far=16;d.shadow.bias=-.0006;d.shadow.normalBias=.03;d.shadow.radius=5;s.add(d);const f=new T.DirectionalLight('#fff',.55);f.position.set(0,2.2,5);s.add(f)}
   cams(c){this.C=c}
   place(i,x,z,ry,pose,cold){const g=this.G[i];g.root.position.set(x,pose==='sit'?-.02:0,z);g.root.rotation.y=ry;g.base=pose;g.pose=pose;g.seat=pose==='sit';g.warm.visible=g.hat.visible=!!cold;if(g.bun)g.bun.visible=!cold;if(g.skirt){g.skirt.visible=!g.seat;g.lap.visible=g.seat;g.lapL.forEach(m=>m.visible=g.seat)}g.legs.forEach(l=>{l.rotation.x=g.seat?-1.45:0;l.knee.rotation.x=g.seat?1.4:0});g.cur=POSE[pose].map(a=>[...a])}
-  set(name){if(this.name===name)return;this.name=name;if(this.scene)this.scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const m=o.material;if(m.map&&m.map!==this.dot)m.map.dispose();m.dispose()}});
+  set(name){if(this.name===name)return;if(!SETS[name])throw new Error('chưa có cảnh '+name);this.name=name;if(this.scene)this.scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const m=o.material;if(m.map&&m.map!==this.dot)m.map.dispose();m.dispose()}});
     this.scene=new T.Scene();this.tick=[];this.breath=false;this.rev=0;this.now=null;
     this.G=[girl({skin:'#f7cfae',hair:'#3a2622',style:'bob',top:'#e9b44c',low:'#5f7f73',skirt:1,sock:'#f3e6d0',shoe:'#7a4632',scarf:'#c9553d',earring:1}),girl({skin:'#e8b48e',hair:'#a8552f',style:'bun',top:'#7fa3b5',stripe:'#f7ead2',low:'#4c5673',shoe:'#d98d72',scarf:'#5e8d7c',tie:'#e07a5f',blush:'#e8705c'})];
     this.G.forEach(g=>this.scene.add(g.root));SETS[name](this,this.scene);this.props();this.cut('wide',true);this.draw(0)}
@@ -320,7 +320,7 @@ export class Stage{
   line(l,env,at){this.now=l&&{l,env:env||'',at};this.G.forEach((g,i)=>{const me=l&&l.s===i;g.pose=me?(l.pose||(g.seat?'talk':'talk')):(l&&l.to)||g.base;g.mood=me?(l.face||'smile'):(l&&l.toface)||'smile'});
     this.pc.visible=!!l&&this.G[0].pose==='camera';this.pm.visible=!!l&&this.G[1].pose==='map';this.pb.forEach((b,i)=>b.visible=!!l&&this.G[i].pose==='read');if(!l)this.arr=0;else if(l.fx==='arrive')this.arr=1;if(l){this.cut(l.cam||(l.s?'b':'a'));if(l.fx==='engine')this.rev=1.7;if(l.fx==='flash')this.fxAt=l.ft||.6;else this.fxAt=0;this.G[1-l.s].nod=.9}else this.cut('wide')}
   flash(){this.fl.classList.remove('go');void this.fl.offsetWidth;this.fl.classList.add('go')}
-  loop(ms){if(!this.on)return;const d=Math.min(.05,(ms-this.last)/1000||.016);this.last=ms;this.draw(d);requestAnimationFrame(this.loop)}
+  loop(ms){if(!this.on)return;const d=Math.min(.05,(ms-this.last)/1000||.016);this.last=ms;requestAnimationFrame(this.loop);this.draw(d)}
   start(){if(!this.on){this.on=true;this.last=performance.now();requestAnimationFrame(this.loop)}}
   stop(){this.on=false}
   draw(d){this.dt=d;const t=this.t+=d,k=1-Math.exp(-d*2.6);
@@ -340,5 +340,5 @@ export class Stage{
     if(!this.breath)this.bs=0;
     this.tick.forEach(f=>f(t));if(this.goal){this.cam.position.lerp(this.goal[0],d?k:1);this.look.lerp(this.goal[1],d?k:1)}
     this.cam.lookAt(this.look.x+Math.sin(t*.35)*.02,this.look.y,this.look.z);this.r.render(this.scene,this.cam)}
-  dispose(){this.stop();this.ro.disconnect();this.r.dispose();this.r.domElement.remove()}
+  dispose(){this.stop();this.ro.disconnect();this.r.dispose();this.r.forceContextLoss();this.r.domElement.remove()}
 }
