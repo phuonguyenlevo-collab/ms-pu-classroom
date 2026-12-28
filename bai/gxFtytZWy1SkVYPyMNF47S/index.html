@@ -193,6 +193,7 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:2px solid var(--li
  <button class="hb" id="nbClr">Xoá bảng</button><button class="hb gold" id="nbX">Đóng</button></div>
  <canvas id="nbc"></canvas><textarea id="nbt" placeholder="Gõ ghi chú…"></textarea></div>
 
+<script src="../../pen-kit.js?v=1228"></script>
 <script>if(!window.PU_CONFIG)document.write('<script src="../../config.js"><\/script>')</script>
 <script src="../../yle-kit.js"></script>
 <script src="art.js"></script>
@@ -309,10 +310,15 @@ function curWord(){const L=deckWords();if(!L.length)return null;if(!st.order||!s
  return L.find(x=>x.w===st.order[st.tyi%st.order.length])}
 const hintOf=w=>w.split('').map(c=>/[a-z]/i.test(c)?'_':c===' '?' ':c).join(' ');
 const normW=s=>String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim().replace(/é/g,'e');
+const NC=()=>PEN.n(15);
+PEN.onchange=()=>{if(document.querySelector('.pk-bar'))render()};
+PEN.onfull=()=>{const w=curWord();if(!w||tyState.phase!=='copy')return;tyState.pen=1;sfx('ok');confetti(50);toast('🎉 Viết đủ '+NC()+' lần rồi! '+praise(true));const b=$('#tyNext');b.disabled=false;b.style.opacity=1;st.typ[w.w]='ok';save();tabs()};
+const copied=()=>tyState.pen||tyState.copy.slice(0,NC()).filter(Boolean).length>=NC();
 function typingView(){const w=curWord();const L=deckWords();const done=L.filter(x=>st.typ[x.w]==='ok').length;
  const decks=[['all','Tất cả'],...SC.map(s=>[s.id,s.ic+' '+s.t]),['my','⭐ Từ của cô ('+MY.length+')'],['err','❌ Từ hay sai ('+Object.keys(st.err).length+')']];
- return `<div class="shead"><div><h1 class="title">⌨️ Typing flashcards</h1><div class="lead">Nhìn hình + nghĩa, nghe rồi gõ đúng chính tả. Gõ sai → chép lại <b>15 lần</b> cho thuộc!</div></div>
+ return `<div class="shead"><div><h1 class="title">⌨️ Typing flashcards</h1><div class="lead">Nhìn hình + nghĩa, nghe rồi ${PEN.pen()?'viết':'gõ'} đúng chính tả. Sai → chép lại <b>${NC()} lần</b> cho thuộc!</div></div>
  <div class="row"><select class="inp" id="deck">${decks.map(([k,t])=>`<option value="${k}" ${st.deck===k?'selected':''}>${esc(t)}</option>`).join('')}</select><button class="btn ghost" id="shuf">🔀 Xáo trộn</button><button class="btn ghost" id="tyReset">↺ Làm lại bộ này</button></div></div>
+ <div class="card">${PEN.bar(15)}</div>
  <div class="tygrid"><div>${w?flashHTML(w,L):`<div class="card"><p>Bộ từ này chưa có từ nào. ${st.deck==='my'?'Cô thêm từ ở khung bên phải nhé.':''}</p></div>`}
  <div class="card" style="margin-top:.8em"><div class="row" style="justify-content:space-between"><b>Tiến độ bộ này: ${done}/${L.length} từ đúng</b><span class="pos">Thẻ ${L.length?(st.tyi%L.length)+1:0}/${L.length}</span></div><div class="bar"><i style="width:${L.length?done/L.length*100:0}%"></i></div></div></div>
  <div><div class="card"><h3>⭐ Từ của cô</h3><p class="pos" style="margin:.1em 0 .4em">Thêm từ để luyện gõ (lưu trên máy này).</p>
@@ -320,24 +326,26 @@ function typingView(){const w=curWord();const L=deckWords();const done=L.filter(
   <div class="mylist">${MY.map((m,i)=>`<div class="it">${m.em?`<span style="font-size:1.4em">${esc(m.em)}</span>`:''}<b>${esc(m.w)}</b><span>${esc(m.vi)}</span>${say(m.w)}<button class="btn sm ghost" data-mydel="${i}">✕</button></div>`).join('')||'<p class="pos">Chưa có từ nào.</p>'}</div></div>
   <div class="card"><h3>❌ Từ hay sai</h3><div class="wl">${Object.entries(st.err).sort((a,b)=>b[1].n-a[1].n).map(([w,e])=>`<span class="chip">${esc(w)} <small>×${e.n}${e.who.length?' · '+esc(e.who.join(', ')):''}</small></span>`).join('')||'<p class="pos">Chưa có từ sai. Giỏi quá!</p>'}</div>
   ${Object.keys(st.err).length?'<div class="row" style="margin-top:.5em"><button class="btn sm ghost" id="errClr">Xoá danh sách</button></div>':''}</div></div></div>`}
-function flashHTML(w,L){const ph=tyState.phase;const isEmo=w.em&&!/^[\x00-\x7f]+$/.test(w.em);
+function flashHTML(w,L){const N=NC(),pen=PEN.pen(),cn=tyState.copy.slice(0,N).filter(Boolean).length;const ph=tyState.phase;const isEmo=w.em&&!/^[\x00-\x7f]+$/.test(w.em);
  const img=w.sc!=='my'&&w.em?emImg(w.em,'fimg'):(isEmo?`<div class="femo">${esc(w.em)}</div>`:'<div class="femo">📝</div>');
  return `<div class="flash ${ph==='ok'?'okf':ph==='copy'?'badf':''}" id="flash">${img}
  <div class="fvi">${esc(w.vi||'')}</div><div class="row" style="justify-content:center;margin:.3em 0">${say(w.w)}<span class="pos">Nghe từ</span>${w.ex?`<button class="btn sm ghost" data-say="${esc(w.ex)}">💬 Nghe câu ví dụ</button>`:''}</div>
  <div class="hint">${esc(hintOf(w.w))}</div><div class="pos">${w.w.replace(/[^a-z]/gi,'').length} chữ cái</div>
- ${ph==='ask'?`<div class="row" style="justify-content:center;margin-top:.5em"><input class="inp big" id="tyIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ…"><button class="btn" id="tyChk">Kiểm tra</button></div>`:''}
+ ${ph==='ask'&&pen?PEN.pads('the:'+w.w,1,{big:1})+(tyState.see?`<div style="font-size:1.6em;font-weight:800;color:var(--green)">${esc(w.w)}</div><div class="row" style="justify-content:center"><button class="btn" id="tyYes">✔ Viết đúng</button><button class="btn red" id="tyNo">✗ Chưa đúng, chép lại</button></div>`:`<div class="row" style="justify-content:center;margin-top:.5em"><button class="btn" id="tySee">👀 Xem đáp án</button></div>`):''}
+ ${ph==='ask'&&!pen?`<div class="row" style="justify-content:center;margin-top:.5em"><input class="inp big" id="tyIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ…"><button class="btn" id="tyChk">Kiểm tra</button></div>`:''}
  ${ph==='ok'?`<div style="font-size:2em;font-weight:800;color:var(--green);margin-top:.3em">✔ ${esc(w.w)}</div><div class="row" style="justify-content:center"><button class="btn" id="tyNext">Từ tiếp theo ▶</button></div>`:''}
- ${ph==='copy'?`<div style="font-size:1.2em;margin-top:.3em">Em gõ: <s style="color:var(--red)">${esc(tyState.wrong)}</s> · Đúng là: <b style="font-size:1.5em;color:var(--green)">${esc(w.w)}</b></div>
-  <div class="copy"><h3>✍️ Chép lại 15 lần nhé! <span id="cpN">${tyState.copy.filter(Boolean).length}</span>/15</h3><div class="bar" style="margin-top:.3em"><i id="cpBar" style="width:${tyState.copy.filter(Boolean).length/15*100}%"></i></div>
-  <div class="cgrid">${Array.from({length:15},(_,i)=>`<input class="inp ${tyState.copy[i]?'ok':''}" data-cp="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" ${tyState.copy[i]?`value="${esc(w.w)}" readonly`:''} placeholder="${i+1}">`).join('')}</div>
-  <div class="row" style="justify-content:center;margin-top:.5em"><button class="btn" id="tyNext" ${tyState.copy.filter(Boolean).length<15?'disabled style="opacity:.45"':''}>Xong · Từ tiếp theo ▶</button><button class="btn sm ghost" id="tySkip" title="Dành cho cô">Cô cho qua</button></div></div>`:''}
+ ${ph==='copy'?`<div style="font-size:1.2em;margin-top:.3em">${tyState.wrong?`Em gõ: <s style="color:var(--red)">${esc(tyState.wrong)}</s> · `:''}Đúng là: <b style="font-size:1.5em;color:var(--green)">${esc(w.w)}</b></div>
+  <div class="copy"><h3>✍️ Chép lại ${N} lần nhé!${pen?'':` <span id="cpN">${cn}</span>/${N}`}</h3>${pen?PEN.pads(w.w,N):`<div class="bar" style="margin-top:.3em"><i id="cpBar" style="width:${cn/N*100}%"></i></div>
+  <div class="cgrid">${Array.from({length:N},(_,i)=>`<input class="inp ${tyState.copy[i]?'ok':''}" data-cp="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" ${tyState.copy[i]?`value="${esc(w.w)}" readonly`:''} placeholder="${i+1}">`).join('')}</div>`}
+  <div class="row" style="justify-content:center;margin-top:.5em"><button class="btn" id="tyNext" ${!copied()?'disabled style="opacity:.45"':''}>Xong · Từ tiếp theo ▶</button><button class="btn sm ghost" id="tySkip" title="Dành cho cô">Cô cho qua</button></div></div>`:''}
  </div>`}
 function logErr(w){const n=curName()||'—';const e=st.err[w]||(st.err[w]={n:0,who:[]});e.n++;if(!e.who.includes(n))e.who.push(n)}
+function tyBad(w,v){PEN.clear('the:'+w.w);PEN.clear(w.w);st.typ[w.w]='bad';tyState={i:0,phase:'copy',wrong:v,copy:[]};logErr(w.w);sfx('no');toast(praise(false))}
 function tyCheck(){const w=curWord();const v=$('#tyIn').value;if(!v.trim())return;
  if(normW(v)===normW(w.w)){st.typ[w.w]='ok';tyState.phase='ok';sfx('ok');confetti(30);toast('✔ '+praise(true));speak(w.w)}
- else{st.typ[w.w]='bad';tyState.phase='copy';tyState.wrong=v;tyState.copy=[];logErr(w.w);sfx('no');toast(praise(false))}
+ else tyBad(w,v);
  save();render();if(tyState.phase==='copy')setTimeout(()=>{const f=document.querySelector('[data-cp="0"]');f&&f.focus()},50)}
-function tyNext(){const L=deckWords();st.tyi=(st.tyi+1)%Math.max(1,L.length);tyState={i:0,phase:'ask',copy:[]};save();render();setTimeout(()=>{const f=$('#tyIn');f&&f.focus();const w=curWord();w&&speak(w.w)},60)}
+function tyNext(){const L=deckWords();const w0=curWord();if(w0){PEN.clear('the:'+w0.w);PEN.clear(w0.w)}st.tyi=(st.tyi+1)%Math.max(1,L.length);tyState={i:0,phase:'ask',copy:[]};save();render();setTimeout(()=>{const f=$('#tyIn');f&&f.focus();const w=curWord();w&&speak(w.w)},60)}
 
 /* ================= RESULTS ================= */
 function resView(){let D=0,T=0;const rows=SC.map(s=>{const ans=s.qa.filter(q=>st.spk[q.id]&&st.spk[q.id].r);const ok=ans.filter(q=>st.spk[q.id].r.score>=7).length;const avg=ans.length?(ans.reduce((t,q)=>t+st.spk[q.id].r.score,0)/ans.length).toFixed(1):'–';D+=ok;T+=s.qa.length;
@@ -394,8 +402,11 @@ view.addEventListener('click',e=>{const t=e.target;
  const mc=t.closest('[data-mic]');if(mc){doMic(mc);return}
  const gr=t.closest('[data-grade]');if(gr){doGrade(gr.dataset.grade);return}
  // typing
+ if(t.id==='tySee'){tyState.see=1;render();return}
+ if(t.id==='tyYes'){const w=curWord();PEN.clear('the:'+w.w);st.typ[w.w]='ok';tyState.phase='ok';sfx('ok');confetti(30);toast('✔ '+praise(true));speak(w.w);save();render();return}
+ if(t.id==='tyNo'){tyBad(curWord(),'');save();render();return}
  if(t.id==='tyChk'){tyCheck();return}
- if(t.id==='tyNext'){if(tyState.phase==='copy'&&tyState.copy.filter(Boolean).length<15)return;tyNext();return}
+ if(t.id==='tyNext'){if(tyState.phase==='copy'&&!copied())return;tyNext();return}
  if(t.id==='tySkip'){tyNext();return}
  if(t.id==='shuf'){shuffleDeck();tyState={phase:'ask',copy:[]};render();sfx('pick');return}
  if(t.id==='tyReset'){deckWords().forEach(x=>delete st.typ[x.w]);st.tyi=0;tyState={phase:'ask',copy:[]};save();render();return}
@@ -411,8 +422,8 @@ view.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.ans){const r=st.spk[t.dataset.ans]||(st.spk[t.dataset.ans]={});r.ans=t.value;save();return}
  if(t.dataset.cp!=null){const w=curWord();const i=+t.dataset.cp;const ok=normW(t.value)===normW(w.w);
    if(ok){tyState.copy[i]=1;t.classList.add('ok');t.classList.remove('no');t.readOnly=true;sfx('tap');
-     const n=tyState.copy.filter(Boolean).length;$('#cpN').textContent=n;$('#cpBar').style.width=n/15*100+'%';
-     if(n>=15){sfx('ok');confetti(50);toast('🎉 Chép đủ 15 lần rồi! '+praise(true));const b=$('#tyNext');b.disabled=false;b.style.opacity=1;st.typ[w.w]='ok';save();tabs()}
+     const N=NC(),n=tyState.copy.slice(0,N).filter(Boolean).length;$('#cpN').textContent=n;$('#cpBar').style.width=n/N*100+'%';
+     if(n>=N){sfx('ok');confetti(50);toast('🎉 Chép đủ '+N+' lần rồi! '+praise(true));const b=$('#tyNext');b.disabled=false;b.style.opacity=1;st.typ[w.w]='ok';save();tabs()}
      else{const nx=[...document.querySelectorAll('[data-cp]')].find(x=>!x.readOnly);nx&&nx.focus()}}
    else t.classList.toggle('no',t.value.length>=w.w.length)}});
 const findQ=id=>{for(const s of SC){const q=s.qa.find(x=>x.id===id);if(q)return q}};
