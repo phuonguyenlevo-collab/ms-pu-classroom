@@ -1,7 +1,7 @@
 /* Góc IELTS dùng chung nhạc khu vườn của web chính (../pu-music.js, window.PUM): cùng bài, cùng âm lượng, sang trang nào cũng phát tiếp.
    NHAC.button(nút)       gắn khung chỉnh nhạc (Phố IELTS, Phố Collocation)
    NHAC.taps(kêu, cửa)    bấm nút, link nào cũng có tiếng; NHAC.last = lúc vừa có tiếng khác nên không kêu chồng
-   Đang đọc bài (thẻ audio) thì nhạc tự nhỏ lại. Trang có gọi button() phải nạp pu-music.js trước. */
+   Đang đọc bài (thẻ audio) thì nhạc tự nhỏ lại. Trang có gọi button() phải nạp config.js, pu-chung.js, pu-music.js trước. */
 window.NHAC=(function(){
 const g=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},s=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 /* góc IELTS không nạp vuon.js (có hình riêng) nên chỉ báo cho PUM biết đang là vườn nào, sáng hay tối, có Tết không */
@@ -13,7 +13,9 @@ if(!window.VUON){const fs=[];window.VUON={get vuon(){const v=VN[g('pu-vuon','rau
 let btn=null,box=null;
 /* giọng đọc đang chạy thì nhạc nhỏ còn 1/3; không ghi đè mức chị đã chọn */
 const live=new Set(),PL=HTMLMediaElement.prototype.play;let base=null;
-const vol=v=>{const k=PUM.state.vol;PUM.setVolume(v);return k};
+/* máy tự chỉnh thì không được tính là người dùng chỉnh (pu-nhac-rieng), kẻo máy này thôi theo nhạc chị chọn cho cả web */
+const em=f=>{const r=g('pu-nhac-rieng',null);f();try{r===null?localStorage.removeItem('pu-nhac-rieng'):s('pu-nhac-rieng',r)}catch(e){}};
+const vol=v=>{const k=PUM.state.vol;em(()=>PUM.setVolume(v));return k};
 function duck(){if(!window.PUM||!btn)return;const want=live.size>0&&PUM.on()&&box.hidden;
  if(want&&base===null){base=vol(PUM.state.vol*.4);s('pu-music-vol',base)}else if(!want&&base!==null){const b=base;base=null;vol(b)}}
 HTMLMediaElement.prototype.play=function(){if(!live.has(this)){live.add(this);const f=()=>{live.delete(this);['pause','ended','error'].forEach(n=>this.removeEventListener(n,f));duck()};['pause','ended','error'].forEach(n=>this.addEventListener(n,f));duck()}return PL.apply(this,arguments)};
@@ -28,8 +30,10 @@ function button(b){btn=b;b.classList.add('nh-b');b.setAttribute('aria-haspopup',
  addEventListener('pointerdown',e=>{if(!box.hidden&&!box.contains(e.target)&&!b.contains(e.target))open(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden){open(false);b.focus()}});
  let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;open(false)}});
  /* trình duyệt chỉ cho phát nhạc sau lần chạm đầu tiên; iPad chỉ nhận cú bấm trọn vẹn */
- const wake=()=>{removeEventListener('click',wake,true);if(PUM.on())PUM.set(true)};addEventListener('click',wake,true);
- PUM.onChange(paint);paint();PUM.start()}
+ const wake=()=>{removeEventListener('click',wake,true);if(PUM.on())em(()=>PUM.set(true))};addEventListener('click',wake,true);
+ PUM.onChange(paint);paint();PUM.start();
+ /* lấy vườn và nhạc mới nhất chị chọn ở trang chủ */
+ if(window.CHUNG)CHUNG.tai()}
 const api={last:-1e9,button,taps(tap,door){let x=0,y=0;addEventListener('pointerdown',e=>{x=e.clientX;y=e.clientY},true);
   addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('button,a[href],summary,select,[data-h],[role=button],input[type=checkbox],input[type=radio]');if(!t||t.disabled||(e.detail&&Math.hypot(e.clientX-x,e.clientY-y)>8))return;const at=performance.now();
    setTimeout(()=>{if(api.last<at)(door&&t.matches('[data-h]')?door:tap)()},0)},true)}};
