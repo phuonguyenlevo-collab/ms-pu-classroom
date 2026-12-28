@@ -1,0 +1,198 @@
+U 11~Synonyms 2: gain, win, earn, achieve~Tiếng Việt có một chữ “đạt được”, tiếng Anh có cả nhóm: gain, win, earn, make, achieve, beat. Thêm bộ ba wear, carry, use và chuyện spend time mà ai cũng từng viết sai.
+S Thắng và giành được~win một trận, beat một người.
+S Tiền và thành công~earn, make, achieve.
+S Có thêm, giành được~gain với quyền lực, kinh nghiệm, danh tiếng.
+S Mặc, mang, dùng, dành~wear, carry, use, spend.
+K gain power~giành quyền lực
+K gain publicity~được công chúng chú ý
+K win an election~thắng cử
+K win a battle~thắng trận
+K achieve your aims~đạt mục tiêu
+K defeat your opponent~đánh bại đối thủ
+C win a prize~ˌwɪn ə ˈpraɪz~đoạt giải~trophy~1~win a prize / an award / a medal (for sth)~Giải thưởng, huy chương, cuộc thi: win.~Đoạt giải nhờ cái gì: for. Quá khứ won đọc /wʌn/ như “one”.~get the first prize in~win first prize in~“won” đọc y như “one” /wʌn/.~w(in|ins|on|inning) (\w+ )?(\w+ )?(prize|prizes|award|awards|medal|medals|lottery)
+E I won a prize! It’s a bag of potatoes!~Mình trúng giải rồi! Một bao khoai tây!
+E She won a gold medal in swimming.~Cô ấy đoạt huy chương vàng môn bơi.
+E Did you win a prize for that cake?~Bạn đoạt giải nhờ cái bánh đó hả?
+E The film won three awards last year.~Năm ngoái bộ phim đoạt ba giải thưởng.
+T Cô ấy đã đoạt giải nhất cuộc thi hát.~She won first prize in the singing {competition|contest}
+T Anh ấy đoạt huy chương ở Olympic.~He won a medal {at|in} the Olympics~He won a medal {at|in} the Olympic Games
+G My grandma {won a prize} for her roses.~Bà mình đoạt giải nhờ hoa hồng bà trồng.
+C win the match~ˌwɪn ðə ˈmætʃ~thắng trận đấu~soccer ball~1~win a match / a game / an election / a war~Thắng trận: win. Thắng đội nào: beat.~Không nói “win the other team”.~beat the match~win the match~“match” /mætʃ/, kết bằng /tʃ/.~w(in|ins|on|inning) (the|a|that|this|every|our|another) (\w+ )?(match|game|election|war|battle|race|race|competition)
+E We won the match! In the last minute!~Tụi mình thắng rồi! Ngay phút cuối!
+E Who won the game last night?~Tối qua ai thắng vậy?
+E She won the election by ten votes.~Cô ấy thắng cử với cách biệt mười phiếu.
+E You don’t have to win every game, you know.~Đâu nhất thiết trận nào cũng phải thắng.
+T Đội của chúng tôi đã thắng trận đấu.~Our team won the {match|game}
+T Ai đã thắng cuộc bầu cử?~Who won the election
+G If we {win the match}, dinner’s on me!~Thắng trận này mình đãi ăn tối!
+C beat the other team~ˌbiːt ði ˌʌðər ˈtiːm~đánh bại đội kia~boxing glove~1~beat sb / a team (3–1); beat sb at sth~Beat + người hoặc đội. Trang trọng hơn: defeat an opponent.~Beat – beat – beaten. Thắng ai môn gì: beat me at chess.~win the other team~beat the other team~“beat” /biːt/ dài, khác “bit”.~(beat(s|en|ing)?|defeat(s|ed|ing)?) \w+
+E We beat them three one!~Tụi mình thắng họ ba một!
+E My little sister always beats me at chess.~Em gái mình chơi cờ toàn thắng mình.
+E Nobody can beat her at cards.~Chơi bài không ai thắng nổi cô ấy.
+E She defeated her opponent in the final.~Cô ấy đánh bại đối thủ trong trận chung kết.
+T Chúng tôi đánh bại đội kia hai không.~We beat the other team {two nil|2-0|two zero|2 0|two-nil}
+T Em trai tôi luôn thắng tôi khi chơi cờ.~My [{little|younger}] brother always beats me at chess
+G We {beat the other team} with only nine players.~Tụi mình có chín người mà vẫn thắng đội kia.
+C earn a salary~ˌɜːrn ə ˈsæləri~lãnh lương~money bag~1~earn money / a good salary / $20 an hour~Earn là kiếm nhờ làm việc. Có thêm: earn a living (kiếm sống).~Hay nói earn respect: được nể trọng nhờ công sức.~win a high salary~earn a high salary~“earn” /ɜːrn/, giống “urn”.~earn(s|ed|ing)? (\w+ )?(\w+ )?(\w+ )?(salary|money|living|dollars|respect|more|enough)
+E Do you earn enough to live here?~Bạn có kiếm đủ để sống ở đây không?
+E I earn enough, but I never save.~Mình kiếm đủ mà chẳng để dành được gì.
+E She earns a good salary as a pilot.~Cô ấy làm phi công, lương cao.
+E Teachers should earn more money.~Giáo viên nên được trả lương cao hơn.
+T Cô ấy kiếm được mức lương cao.~She earns a {high|good} salary
+T Anh ấy kiếm sống bằng nghề viết sách.~He earns a living by writing books~He earns {a|his} living [by] writing books
+G He {earns a salary}, but he makes more from his videos.~Anh ấy có lương, nhưng làm video còn được nhiều hơn.
+C make a profit~ˌmeɪk ə ˈprɑːfɪt~có lời~chart increasing~1~make a profit (of $…) / make money / make a loss~Buôn bán, đầu tư có lời. Ngược lại: make a loss.~Make money rộng hơn earn money: bán nhà, đầu tư đều được.~win a profit~make a profit~PRO-fit, nhấn đầu, giống “prophet”.~ma(ke|kes|de|king) (\w+ )?(\w+ )?(profit|profits|money|loss|fortune)
+E We made a profit! Two whole dollars!~Tụi mình có lời rồi! Hẳn hai đô la!
+E It takes years for a café to make a profit.~Quán cà phê phải mấy năm mới có lời.
+E She makes money from old clothes.~Cô ấy kiếm tiền từ quần áo cũ.
+E The company made a huge profit last year.~Năm ngoái công ty lời rất lớn.
+T Công ty đã có lời năm ngoái.~The company made a profit last year~Last year[,] the company made a profit
+T Năm đầu tiên, tiệm bánh không có lời.~In the first year[,] the bakery didn't make a profit~The bakery didn't make a profit in {the|its} first year
+G The bakery {made a profit} in its first month.~Tiệm bánh có lời ngay tháng đầu.
+C achieve your goals~əˌtʃiːv jʊr ˈɡoʊlz~đạt được mục tiêu~bullseye~1~achieve a goal / success / your aims~Achieve là đạt nhờ cố gắng lâu dài, đi với danh từ trừu tượng.~Cụm vàng của bài luận. Không nói “reach success”, nói achieve success.~win your goals~achieve your goals~a-CHIEVE /əˈtʃiːv/, đọc “chi-v”.~achiev(e|es|ed|ing) (\w+ )?(\w+ )?(goal|goals|success|aim|aims|dream|dreams|results|target|targets)
+E Small steps help you achieve your goals.~Bước nhỏ giúp bạn đạt mục tiêu.
+E I achieved my goal. I got up at six!~Mình đạt mục tiêu rồi. Sáu giờ dậy!
+E You can’t achieve success in one week.~Không ai thành công chỉ trong một tuần.
+E Hard work is not the only way to achieve success.~Chăm chỉ không phải con đường duy nhất tới thành công.
+T Tôi đã làm việc chăm chỉ để đạt mục tiêu của mình.~I worked hard to achieve my {goals|goal|aims}
+T Rất khó để đạt được thành công trong thể thao.~It's [very] {difficult|hard} to achieve success in {sport|sports}~It is [very] {difficult|hard} to achieve success in {sport|sports}
+G She {achieved her goal} of running a marathon at sixty.~Cô ấy đạt mục tiêu chạy marathon ở tuổi sáu mươi.
+C gain experience~ˌɡeɪn ɪkˈspɪriəns~có thêm kinh nghiệm~graduation cap~1~gain experience / knowledge / confidence~Gain là có thêm dần dần. Rất hay khi viết CV và Task 2.~Experience (kinh nghiệm) không đếm được, không s.~win experiences~gain experience~ex-PE-rience, nhấn giữa.~gain(s|ed|ing)? (\w+ )?(\w+ )?(\w+ )?(experience|knowledge|confidence|skills)
+E It’s not much money, but I’ll gain experience.~Tiền không nhiều nhưng mình có thêm kinh nghiệm.
+E She’s gained so much confidence this year!~Năm nay cô ấy tự tin hơn hẳn!
+E I gained a lot of knowledge from that job.~Mình học được rất nhiều từ công việc đó.
+E Students gain experience through part-time jobs.~Sinh viên có thêm kinh nghiệm nhờ việc làm thêm.
+T Tôi muốn có thêm kinh nghiệm trước khi mở tiệm riêng.~I want to gain [some|more] experience before I open my own {shop|store}~I want to gain [some|more] experience before opening my own {shop|store}
+T Làm thêm giúp sinh viên có thêm kinh nghiệm.~{Part-time jobs|A part-time job|Working part-time} {help|helps} students [to] gain [more] experience
+G I took the job to {gain experience}, not to get rich.~Mình nhận việc để lấy kinh nghiệm, không phải để giàu.
+C gain a reputation~ˌɡeɪn ə ˌrepjəˈteɪʃən~tạo được danh tiếng~sports medal~~gain a reputation for sth / as sth~Nổi tiếng nhờ cái gì: for. Với tư cách gì: as. Trang trọng.~Gain còn đi với power, control, publicity, recognition.~win a reputation of~gain a reputation for~re-pu-TA-tion, nhấn “ta”.~gain(s|ed|ing)? (\w+ )?(\w+ )?(reputation|recognition|publicity|power|control|access|advantage)
+E You’re gaining a reputation for being late.~Bạn đang nổi tiếng là hay đi trễ đó.
+E The café has gained a reputation for great soup.~Quán đó nổi tiếng nhờ món súp ngon.
+E The band gained publicity after the video.~Ban nhạc được chú ý sau đoạn video.
+E The army gained control of the city.~Quân đội giành quyền kiểm soát thành phố.
+T Nhà hàng đã tạo được danh tiếng nhờ món cá tươi.~The restaurant {has gained|gained} a reputation for {its|} fresh fish~The restaurant {has gained|gained} a reputation for fresh fish
+T Tranh của cô ấy được công nhận sau cuộc triển lãm.~Her {paintings|pictures} gained recognition after the exhibition
+G He {gained a reputation} for telling the truth.~Anh ấy có tiếng là người nói thật.
+C spend time~ˌspend ˈtaɪm~dành thời gian~hourglass done~1~spend time with sb / spend two hours doing sth~Sau thời gian dùng V-ing: spend an hour cooking.~Lỗi kinh điển: “I passed three days in Da Lat”. Phải là spent.~pass three days in the mountains~spend three days in the mountains~“spend” /spend/, “spent” /spent/.~spen(d|ds|t|ding) (\w+ )?(\w+ )?(\w+ )?(time|day|days|hour|hours|weekend|weekends|week|weeks|month|months|summer|evening|afternoon|minutes|night|morning|sunday|years?)
+E I spent two hours looking for my keys!~Mình mất hai tiếng đi tìm chìa khoá!
+E Let’s spend the weekend doing nothing.~Cuối tuần này mình chẳng làm gì hết nha.
+E We spent three days in the mountains.~Tụi mình ở trên núi ba ngày.
+E Parents should spend more time with their children.~Cha mẹ nên dành nhiều thời gian hơn cho con.
+T Tôi đã dành hai tiếng xem phim.~I spent two hours watching {a film|a movie|films|movies}
+T Chúng tôi ở Đà Lạt ba ngày.~We spent three days in Da Lat~We spent three days in Dalat
+G I love {spending time} with my grandparents.~Mình thích dành thời gian bên ông bà.
+C spend money on~ˌspend ˈmʌni ɑːn~tiêu tiền vào~money with wings~1~spend money on sth / on doing sth~Giới từ on, không phải for.~Phần thời gian thì không cần on: spend an hour reading.~spend money for~spend money on~“money” /ˈmʌni/, đọc như “mân-ni”.~spen(d|ds|t|ding) (\w+ )?(\w+ )?(\w+ )?(money|dollars|salary|it|fortune|more|less|much|twenty|fifty|hundred) (\w+ )?on
+E You spent how much money on a hat?~Bạn mua cái nón hết bao nhiêu tiền?
+E I spend too much money on coffee.~Mình tốn tiền cà phê nhiều quá.
+E Don’t spend it all on sweets!~Đừng tiêu hết vào kẹo nha!
+E The government should spend more money on schools.~Chính phủ nên chi nhiều tiền hơn cho trường học.
+T Tôi tiêu quá nhiều tiền vào quần áo.~I spend too much money on clothes
+T Chính phủ nên chi nhiều tiền hơn cho giáo dục.~The government should spend more money on education
+G He {spends all his money on} old records.~Có bao nhiêu tiền anh ấy mua đĩa hát cũ hết.
+C wear a hat~ˌwer ə ˈhæt~đội nón~womans hat~1~wear a hat / glasses / a watch / perfume~Tiếng Việt mặc, đội, đeo, xịt (nước hoa) đều là wear.~Wear là đang mặc trên người. Hành động mặc vào: put on.~dress a hat~wear a hat~“wear” đọc như “where” /wer/.~(w(ear|ears|ore|earing|orn)) (\w+ )?(\w+ )?(\w+ )?(hat|glasses|dress|watch|clothes|shoes|coat|perfume|jacket|jeans|sunglasses|helmet|suit|scarf|shirt|sweater|ring)
+E Why are you wearing a hat inside?~Sao ở trong nhà mà đội nón?
+E She was wearing two different shoes!~Cô ấy mang hai chiếc giày khác nhau!
+E I only wear glasses for reading.~Mình chỉ đeo kính khi đọc.
+E Cyclists should always wear a helmet.~Người đi xe đạp nên luôn đội mũ bảo hiểm.
+T Cô ấy đang mặc một chiếc váy đỏ.~{She's|She is} wearing a red dress~She was wearing a red dress
+T Bạn phải đội mũ bảo hiểm.~You {must|have to|need to} wear a helmet
+G {Wear a hat}, or your ears will freeze.~Đội nón vô, không là lạnh cóng tai đó.
+C carry an umbrella~ˌkæri ən ʌmˈbrelə~mang theo dù~closed umbrella~~carry sth (in your bag) / carry a bag for sb~Cầm hoặc mang theo bên mình. Quần áo mang theo đi xa: take warm clothes.~Carry không dùng cho đồ đang mặc trên người.~wear an umbrella~carry an umbrella~um-BRE-lla, nhấn giữa.~carr(y|ies|ied|ying) (\w+ )?(\w+ )?(\w+ )?(umbrella|bag|bags|box|boxes|phone|cash|passport|water|baby|suitcase|sofa|it|them)
+E I always carry an umbrella. Always.~Mình luôn mang theo dù. Luôn luôn.
+E Let me carry that bag for you.~Để mình xách túi đó cho.
+E Do you carry cash these days?~Dạo này bạn có mang tiền mặt không?
+E Few people carry cash now that phones can pay.~Giờ điện thoại trả tiền được nên ít ai mang tiền mặt.
+T Để tôi xách túi giúp bạn.~Let me carry {your|the|that} bag [for you]~I'll carry {your|the|that} bag [for you]
+T Tôi luôn mang theo dù trong túi.~I always carry an umbrella in my bag
+G He {carried a box} of kittens into the classroom.~Anh ấy ôm một thùng mèo con vô lớp.
+C use a laptop~ˌjuːz ə ˈlæptɑːp~dùng laptop~laptop~~use a laptop / your phone / a knife~Dùng máy, công cụ. Carry là mang theo, use là đang dùng.~Tránh nói “play the phone” hay “play computer”: use my phone.~play my phone~use my phone~Động từ “use” kết /z/, danh từ use kết /s/.~us(e|es|ed|ing) (\w+ )?(\w+ )?(laptop|phone|phones|computer|tablet|knife|map|dictionary|pen)
+E Can I use your laptop for a second?~Cho mình dùng laptop của bạn một lát được không?
+E He was using his phone at the cinema!~Ảnh dùng điện thoại trong rạp phim đó!
+E Try using a dictionary, not your sister.~Thử dùng từ điển đi, đừng dùng chị bạn.
+E Children should not use phones at dinner.~Trẻ em không nên dùng điện thoại lúc ăn tối.
+T Tôi dùng laptop của bạn được không?~{Can|Could|May} I use your laptop
+T Trẻ em dùng điện thoại quá nhiều.~{Children|Kids} use {phones|their phones} too much
+G You can’t {use your phone} during the test.~Trong giờ kiểm tra không được dùng điện thoại.
+C play a sport~ˌpleɪ ə ˈspɔːrt~chơi một môn thể thao~basketball~~play football / do yoga / go swimming~Có bóng: play. Không bóng, tập một mình: do. Đuôi -ing: go.~Đừng dùng “practise sports” kiểu dịch từng chữ.~play yoga~do yoga~“sport” đọc rõ /t/, số nhiều “sports”.~(play(s|ed|ing)? (\w+ )?(sport|sports|football|tennis|basketball|badminton|volleyball)|do(es|ing)? (yoga|judo|karate)|did (yoga|judo|karate)|go(es|ing)? (swimming|running|hiking|skiing|cycling)|went (swimming|running|hiking|skiing|cycling))
+E Do you play a sport? Chess doesn’t count!~Bạn có chơi thể thao không? Đánh cờ không tính nha!
+E I do yoga, and I go swimming on Sundays.~Mình tập yoga, chủ nhật thì đi bơi.
+E We played basketball until it got dark.~Tụi mình chơi bóng rổ tới tối mịt.
+E Playing sports helps teenagers to relax.~Chơi thể thao giúp thanh thiếu niên thư giãn.
+T Tôi tập yoga mỗi sáng.~I do yoga every morning~Every morning[,] I do yoga
+T Họ đi bơi vào chủ nhật.~They go swimming on {Sunday|Sundays}
+G Everyone at this school {plays a sport}.~Ở trường này ai cũng chơi một môn thể thao.
+C lose the match~ˌluːz ðə ˈmætʃ~thua trận~crying face~~lose a match / lose to sb / lose 2–1~Thua ai: lose to. Quá khứ lost.~Lose (thua, mất) khác loose (lỏng). Viết thiếu, dư chữ o là khác nghĩa.~loose the match~lose the match~“lose” /luːz/ kết /z/, “loose” /luːs/ kết /s/.~los(e|es|t|ing) (the|a|this|that|every|our|another|to|my|her|his) (\w+ )?(match|game|race|final|election|\w+)
+E We lost the match, but we had better hats.~Tụi mình thua trận mà nón của tụi mình đẹp hơn.
+E I always lose to my grandma.~Mình toàn thua bà mình.
+E It’s okay to lose a game, you know.~Thua một ván cũng có sao đâu.
+E The team lost every match last season.~Mùa rồi đội đó trận nào cũng thua.
+T Chúng tôi thua trận hai một.~We lost the {match|game} {two one|2-1|two-one|2 1}
+T Anh ấy thua em gái mình.~He lost to his [{little|younger}] sister
+G If you {lose the match}, shake hands and smile.~Nếu thua trận thì bắt tay và mỉm cười.
+C save money~ˌseɪv ˈmʌni~để dành tiền, tiết kiệm~coin~1~save money (for sth) / save up for sth~Để dành mua gì: save up for. Tiết kiệm thời gian: save time.~Ngược với waste money (phí tiền).~keep money for a trip~save money for a trip~“save” /seɪv/, kết /v/ rõ.~sav(e|es|ed|ing) (up|time|(\w+ )?(\w+ )?money)
+E I’m saving up for a new bike.~Mình đang để dành mua xe đạp mới.
+E Cook at home, and you’ll save money.~Nấu ăn ở nhà là tiết kiệm tiền.
+E She saved enough money to see the world.~Cô ấy để dành đủ tiền đi khắp thế giới.
+E Working from home saves time and money.~Làm việc ở nhà tiết kiệm thời gian và tiền bạc.
+T Tôi đang để dành tiền để mua laptop.~{I'm|I am} saving [up] [money] for a [new] laptop~{I'm|I am} saving [up] money to buy a [new] laptop
+T Nấu ăn ở nhà giúp bạn tiết kiệm tiền.~Cooking at home {helps you|helps you to} save money~Cooking at home saves [you] money
+G We {save money} in a jar shaped like a frog.~Tụi mình để dành tiền trong cái hũ hình con ếch.
+D park~Đội Bánh Mì ra sân~Đội bóng của tiệm bánh vừa đá xong.
+Z cheer joy~We {won the match}! We actually won!~Tụi mình thắng rồi! Thắng thiệt luôn!
+H joy wow~I know! We {beat the other team} with nine players!~Ừ! Có chín người mà mình đánh bại đội kia!
+Z tease~Well, they were seven years old, Hana.~Thì tụi nó mới bảy tuổi mà Hana.
+H tease cheer~Some of them were eight! And very fast!~Có mấy đứa tám tuổi rồi! Chạy nhanh lắm!
+Z ask~Do you {play a sport} at all, normally?~Bình thường bạn có chơi thể thao gì không?
+H calm~I do yoga. And I run for the bus.~Mình tập yoga. Với chạy theo xe buýt.
+Z joy~Look, they’re giving us a cup. We’ve {won a prize}!~Nhìn kìa, họ trao cúp cho mình. Mình đoạt giải rồi!
+H wow joy~It’s made of chocolate! Best day ever!~Cúp bằng sô-cô-la! Ngày vui nhất đời!
+D shop~Tiền nào nón đó~Hana đứng trước gương, đội một cái nón to đùng.
+Z wow ask~You’re not going to {wear a hat} that big, are you?~Bạn không định đội cái nón to vậy chứ?
+H joy cheer~I am! If it rains, I won’t need to {carry an umbrella}!~Có chứ! Trời mưa khỏi cần mang dù!
+Z tease~If it rains, you’ll be the umbrella. How much is it?~Trời mưa thì bạn thành cái dù luôn. Bao nhiêu tiền?
+H worry~Eighty. I know, I know. I’m trying to {save money}.~Tám mươi. Biết rồi, biết rồi. Mình đang ráng để dành tiền.
+Z calm~You {spend a lot of money on} hats, you know.~Bạn tốn nhiều tiền mua nón lắm đó.
+H sad warm~I do. Okay, I’m putting it back. Goodbye, beautiful.~Ừ. Thôi, mình trả lại chỗ cũ. Tạm biệt em xinh đẹp.
+Z warm calm~I’m proud of you. Come on, let’s go.~Mình tự hào về bạn. Đi thôi.
+H wow cheer~Wait! It says half price! Take my money!~Khoan! Ghi giảm nửa giá kìa! Lấy tiền đi!
+D tea~Nói chuyện tương lai~Zoe muốn mở tiệm bánh riêng.
+Z worry~I want to open a bakery, but what if we don’t {make a profit}?~Mình muốn mở tiệm bánh, mà lỡ không có lời thì sao?
+H warm~Everyone starts small. You’ll {gain experience}.~Ai cũng bắt đầu từ nhỏ mà. Bạn sẽ có thêm kinh nghiệm.
+Z calm worry~I {earn a good salary} now. It feels safe.~Giờ mình lương tốt. Thấy an toàn.
+H ask warm~Safe, yes. But are you happy?~An toàn thì có. Mà bạn có vui không?
+Z sad joy~I’m happy on Sundays, when I bake.~Mình vui vào chủ nhật, lúc nướng bánh.
+H cheer~See? You’ve already {gained a reputation} for your lemon cake!~Thấy chưa? Bạn nổi tiếng với bánh chanh rồi còn gì!
+Z tease~Only in this house. With one customer.~Nổi trong căn nhà này thôi. Có đúng một khách.
+H joy cheer~One very big customer! Go and {achieve your goals}!~Một khách ăn rất khoẻ! Cứ đi mà đạt mục tiêu của bạn đi!
+D library~Hai tiếng tìm một câu~Hana học cả buổi mà mới có một dòng.
+Z ask~How’s the essay going?~Bài luận sao rồi?
+H sad~I’ve {spent two hours} on one sentence.~Mình mất hai tiếng cho một câu.
+Z wow ask~Two hours? Is it a good sentence?~Hai tiếng? Câu có hay không?
+H tease~It’s “My name is Hana.” So, yes. It’s true.~Câu là “Tên tôi là Hana.” Ừ thì hay. Đúng sự thật.
+Z joy calm~Turn off your phone. You can {use my laptop}.~Tắt điện thoại đi. Dùng laptop của mình nè.
+H worry~I was watching the football. We’re going to {lose the match}.~Mình đang coi đá banh. Đội mình sắp thua rồi.
+Z tease~And you’re going to lose this essay. Write!~Còn bạn sắp thua bài luận này. Viết đi!
+H wow cheer~Okay, okay! Oh! Goal! Sorry. Writing!~Rồi, rồi! Ồ! Vào! Xin lỗi. Viết liền!
+M Our school ___ first prize in the music contest.~won/beat/earned/achieved~đoạt (giải)/đánh bại (người, đội)/kiếm được (nhờ làm việc)/đạt (mục tiêu)~Win a prize.
+M Brazil ___ Italy two one.~beat/won/gained/earned~đánh bại/thắng (trận, giải)/giành được/kiếm được~Beat + đội.
+M She ___ a good salary as an engineer.~earns/wins/achieves/beats~lãnh (lương)/thắng/đạt/đánh bại~Earn a salary.
+M We ___ a week by the sea.~spent/passed/used/stayed at~ở, dành (thời gian)/đi ngang qua/sử dụng/ở lại tại~Spend + thời gian.
+M You need to ___ warm clothes in winter.~wear/carry/use/dress~mặc/mang, xách/dùng/mặc đồ cho (ai)~Quần áo trên người dùng wear.
+M The company ___ a profit of two million.~made/won/did/beat~có (lời)/thắng/làm/đánh bại~Make a profit.
+M An internship helps you ___ experience.~gain/win/beat/spend~có thêm/thắng/đánh bại/tiêu, dành~Gain experience.
+M Don’t spend all your money ___ games.~on/for/in/to~vào/cho/trong/tới~Spend money on.
+F Last summer I passed two weeks in Hue.~passed~spent~Dành thời gian: spend.
+F They won us in the final.~won~beat,defeated~Thắng ai là beat sb.
+F He carries glasses and a blue tie today.~carries~wears~Đeo kính, thắt cà vạt: wear.
+F I spent an hour look for my cat.~look~looking~Spend time + V-ing.
+F My sister won a lot of money as a doctor last year.~won~earned,made~Tiền nhờ làm việc: earn, make.
+F She works hard to win her goals.~win~achieve~Achieve your goals.
+F I use too much money on clothes.~use~spend~Tiêu tiền: spend.
+F We might loose the match tomorrow.~loose~lose~Thua là lose, loose là lỏng.
+Y Trời mưa lất phất, bạn dặn em:~Don’t forget to carry an umbrella. / Don’t forget to wear an umbrella. / Don’t forget to dress an umbrella. / Don’t forget to spend an umbrella.~Nhớ mang dù theo nha. / (wear là mặc) / (dress là mặc đồ) / (spend là tiêu)~Carry an umbrella.
+Y Đội bạn vừa thắng, bạn khoe:~We won the match! / We beat the match! / We earned the match! / We achieved the match!~Tụi mình thắng trận rồi! / (beat đi với người, đội) / (earn đi với tiền) / (achieve đi với mục tiêu)~Win the match.
+Y Bạn hỏi cuối tuần rồi làm gì:~I spent the weekend with my family. / I passed the weekend with my family there. / I used the weekend with my family. / I stayed the weekend my family.~Mình dành cuối tuần bên gia đình. / (dùng spend) / (sai động từ) / (sai cấu trúc)~Spend time with.
+Y Phỏng vấn xin thực tập, bạn nói:~I’d like to gain more experience. / I’d like to win more experience. / I’d like to earn more experiences. / I’d like to beat more experience.~Em muốn có thêm kinh nghiệm. / (sai động từ) / (experience không s) / (sai động từ)~Gain experience.
+Y Mượn máy tính của bạn cùng phòng:~Can I use your laptop for a minute? / Can I play your laptop for a minute? / Can I wear your laptop for a minute? / Can I spend your laptop for a minute?~Cho mình dùng laptop của bạn một lát được không? / (không dùng play) / (wear là mặc) / (spend là tiêu)~Use a laptop.
+Y Bạn rủ mua giày mới, bạn từ chối:~I can’t. I’m trying to save money. / I can’t. I’m trying to keep a money. / I can’t. I’m trying to win money up. / I can’t. I’m trying to gain money away.~Không được. Mình đang ráng để dành tiền. / (dùng save) / (sai động từ) / (sai cụm)~Save money.
+V The slowest runner~Người chạy chậm nhất~Every Saturday, Mrs Lee {spends an hour} running in the park. She is seventy, and she always {wears a hat} with a big yellow flower. She has never {won a race}. In fact, she always comes last. But she has {gained a reputation} in our town, and everyone waits to cheer for her. Last month, a young runner {beat everyone} and {won a medal}. When he saw Mrs Lee, he ran back and {carried her bag} to the finish. Later a newspaper asked how she {achieved success} at her age. She laughed. “I {save money} on taxis,” she said.~Thứ bảy nào bà Lee cũng dành một tiếng chạy bộ trong công viên. Bà bảy mươi tuổi, luôn đội chiếc nón có bông hoa vàng to. Bà chưa thắng cuộc đua nào. Thật ra bà luôn về chót. Nhưng bà nổi tiếng cả thị trấn, ai cũng đợi để cổ vũ bà. Tháng rồi, một chàng trai trẻ thắng tất cả và đoạt huy chương. Thấy bà Lee, anh chạy ngược lại xách túi giúp bà tới đích. Sau đó một tờ báo hỏi sao bà thành công ở tuổi này. Bà cười. “Tôi tiết kiệm tiền taxi,” bà nói.

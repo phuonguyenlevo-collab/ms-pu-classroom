@@ -1,0 +1,198 @@
+U 10~Synonyms 1: close, start, old, alone~Hai từ nghĩa y chang nhau mà chỉ một từ đi được với bạn của nó. Xe thì start, cuộc họp thì close, điện thoại thì charge. Unit này gỡ mấy cặp dễ lộn nhất.
+S Đóng, mở, kết thúc~start hay begin, end hay finish, close hay shut.
+S Cũ, xưa, cổ~old, ancient, antique, elderly mỗi từ một chỗ.
+S Một mình~alone, lonely, only, single, sole.
+S Dễ lộn khi viết bài~charge, load, injure, damage, grow, raise.
+K shut your mouth~câm miệng (rất thô lỗ)
+K ancient history~lịch sử cổ đại
+K a lonely place~nơi hẻo lánh
+K the sole survivor~người sống sót duy nhất
+K load the lorry~chất hàng lên xe tải
+K a solitary figure~một bóng người đơn độc
+C start the car~ˌstɑːrt ðə ˈkɑːr~nổ máy xe~automobile~1~start the car / the engine~Máy móc, xe cộ dùng start, không dùng begin.~Xe không nổ máy: The car won’t start.~begin the car~start the car~“start” đọc rõ /t/ cuối.~(start(s|ed|ing)? (the|my|your|his|her|our) (\w+ )?(car|engine|bike|van|bus)|(car|engine|van|bike) (won't|wouldn't|didn't|doesn't|will) start)
+E Start the car! He’s coming!~Nổ máy đi! Ảnh tới kìa!
+E My car won’t start again.~Xe mình lại không nổ máy rồi.
+E She started the engine and drove off.~Cô ấy nổ máy rồi chạy đi.
+E On cold mornings, it’s hard to start the car.~Sáng lạnh khó nổ máy xe lắm.
+T Tôi không nổ máy xe được.~I {can't|couldn't|cannot} start {the|my} car
+T Xe của tôi không nổ máy.~My car won't start
+G Turn the key and {start the car}.~Vặn chìa khoá rồi nổ máy.
+C close the meeting~ˌkloʊz ðə ˈmiːtɪŋ~kết thúc cuộc họp~briefcase~~close a meeting / discussion / conference~Dùng với việc trang trọng: họp, hội nghị. Shut chỉ dùng cho cửa, mắt, miệng.~Shut your mouth! nghe rất thô. Nha sĩ nói Close your mouth.~shut the meeting~close the meeting~Động từ “close” kết /z/; tính từ close (gần) kết /s/.~clos(e|es|ed|ing) (the|a|this|our) (\w+ )?(meeting|discussion|conference|debate)
+E Can we close the meeting? I’m starving.~Kết thúc họp được chưa? Đói quá rồi.
+E She closed the meeting at half past four.~Cô ấy kết thúc cuộc họp lúc bốn giờ rưỡi.
+E Before I close the meeting, any questions?~Trước khi kết thúc, ai hỏi gì không?
+E The chair closed the discussion with a vote.~Chủ toạ kết thúc thảo luận bằng một cuộc bỏ phiếu.
+T Giám đốc kết thúc cuộc họp lúc năm giờ.~The {manager|director|boss} closed the meeting at {five|5} [o'clock]
+T Chúng ta kết thúc cuộc họp ở đây nhé.~Let's close the meeting here
+G Let’s {close the meeting} and go for lunch.~Kết thúc họp rồi đi ăn trưa thôi.
+C end a relationship~ˌend ə rɪˈleɪʃənʃɪp~chấm dứt một mối quan hệ~broken heart~1~end a relationship / a film ends with…~End là quyết định dừng. Finish là làm cho xong việc: finish my homework.~Phim kết thúc bằng cảnh gì: end with + V-ing.~finish a relationship~end a relationship~re-LA-tion-ship, nhấn “la”.~(end(s|ed|ing)? (the|a|their|our|his|her|my|this) (\w+ )?(relationship|marriage|friendship)|(film|movie|story|book) end(s|ed)? with)
+E They ended their relationship by text!~Họ chia tay nhau bằng tin nhắn!
+E The film ended with a kiss, of course.~Phim kết thúc bằng một nụ hôn, tất nhiên.
+E It’s never easy to end a relationship.~Chấm dứt một mối quan hệ chẳng bao giờ dễ.
+E Money problems can end a marriage.~Chuyện tiền bạc có thể chấm dứt một cuộc hôn nhân.
+T Họ đã chấm dứt mối quan hệ một năm trước.~They ended their relationship {a|one} year ago
+T Bộ phim kết thúc với cảnh người hùng về nhà.~The {film|movie} {ended|ends} with the hero {going|coming|returning} home
+G She {ended the relationship} and moved to Rome.~Cô ấy chia tay rồi dọn tới Rome.
+C finish my homework~ˌfɪnɪʃ maɪ ˈhoʊmwɜːrk~làm xong bài tập~memo~~finish sth / finish doing sth~Finish là hoàn thành. Sau finish dùng V-ing.~Không nói end my homework.~end my homework~finish my homework~FI-nish, nhấn đầu.~finish(es|ed|ing)? (\w+ing\b.*|(my|your|his|her|their|our|the|this) (\w+ )?(homework|work|report|book|essay|letter|dinner|soup|project|cake))
+E I’ll call you when I finish my homework.~Làm xong bài tập mình gọi cho bạn.
+E Have you finished reading that book?~Bạn đọc xong cuốn đó chưa?
+E Finish your soup before it gets cold.~Ăn hết súp đi kẻo nguội.
+E Most students finish the essay in forty minutes.~Hầu hết học sinh viết xong bài luận trong bốn mươi phút.
+T Tôi chưa làm xong bài tập về nhà.~I haven't finished my homework [yet]
+T Cô ấy vừa nấu ăn xong.~She {has|'s} just finished cooking~She just finished cooking
+G I can’t go out until I {finish my homework}.~Chưa làm xong bài tập là mình chưa đi chơi được.
+C an old friend~ən ˌoʊld ˈfrend~bạn cũ, bạn lâu năm~people hugging~1~an old friend / an old building~Old friend là quen lâu, không phải bạn già.~Muốn nói bạn lớn tuổi thì dùng elderly: my elderly friend.~an ancient friend~an old friend~“old friend” đọc rõ /ld/ rồi vào /f/.~old(est)? (\w+ )?(friend|friends|building|buildings)
+E I met an old friend on the bus!~Mình gặp lại bạn cũ trên xe buýt!
+E Anna’s my oldest friend. We met at four.~Anna là bạn lâu năm nhất. Quen nhau từ bốn tuổi.
+E We’re old friends, so I can say it. Bad shirt.~Bạn lâu năm nên mình nói thẳng. Áo xấu.
+E The city should protect its old buildings.~Thành phố nên giữ gìn các toà nhà cũ.
+T Hôm qua tôi gặp lại một người bạn cũ.~I met an old friend yesterday~Yesterday[,] I met an old friend
+T Đó là một toà nhà rất cũ.~{It's|It is|That's|That is} a very old building
+G I’m having dinner with {an old friend} tonight.~Tối nay mình ăn tối với một người bạn cũ.
+C in ancient times~ɪn ˌeɪnʃənt ˈtaɪmz~thời cổ đại~classical building~~in ancient times / ancient history / ancient ruins~Ancient là hàng ngàn năm trước. Đi với history, times, ruins.~Nói đùa chuyện đã qua lâu: That’s ancient history!~in antique times~in ancient times~AN-cient đọc /ˈeɪnʃənt/, “ây”, không phải “an”.~ancient (times|history|city|cities|ruins|temple|temples)
+E Forget it. That’s ancient history!~Quên đi. Chuyện đó xưa như trái đất rồi!
+E In ancient times, people told time by the sun.~Thời cổ đại người ta nhìn mặt trời đoán giờ.
+E She studied ancient history in Athens.~Cô ấy học lịch sử cổ đại ở Athens.
+E Ancient ruins attract millions of visitors.~Di tích cổ thu hút hàng triệu khách tham quan.
+T Thời cổ đại, cuộc sống rất khó khăn.~In ancient times[,] life was very {hard|difficult}~Life was very {hard|difficult} in ancient times
+T Anh ấy học lịch sử cổ đại ở đại học.~He {studied|studies} ancient history at {university|college}
+G {In ancient times}, salt was as good as money.~Thời cổ đại, muối quý như tiền.
+C antique furniture~ænˌtiːk ˈfɜːrnɪtʃər~đồ nội thất cổ~couch and lamp~1~antique furniture / jewellery / shop~Antique là xưa và có giá trị, dành cho đồ vật.~Furniture không đếm được: a piece of antique furniture.~ancient furnitures~antique furniture~an-TIQUE đọc /ænˈtiːk/, “tíc”.~antique (\w+ )?(furniture|jewellery|jewelry|shop|shops|chair|chairs|clock|table|lamp)
+E Don’t sit there! It’s an antique chair!~Đừng ngồi đó! Ghế cổ đó!
+E My aunt sells antique furniture.~Dì mình bán đồ nội thất cổ.
+E I found this ring in an antique shop.~Mình tìm được chiếc nhẫn này ở tiệm đồ cổ.
+E Antique furniture often costs less than people think.~Đồ nội thất cổ thường rẻ hơn mọi người nghĩ.
+T Cửa hàng này bán đồ nội thất cổ.~This {shop|store} sells antique furniture
+T Bà tôi sưu tầm trang sức cổ.~My {grandmother|grandma} collects antique {jewellery|jewelry}
+G The hotel is full of {antique furniture}.~Khách sạn toàn đồ nội thất cổ.
+C an elderly person~ən ˌeldərli ˈpɜːrsn~người lớn tuổi~old man~1~an elderly man / couple / relative; the elderly~Lịch sự hơn old. Viết luận: the elderly hoặc older people.~The elderly là số nhiều: The elderly need care, không thêm s.~an old ages person~an elderly person~EL-der-ly, nhấn đầu.~(elderly (person|people|man|woman|couple|relatives|relative|lady|neighbour|neighbours|parents|patients)|the elderly)
+E An elderly man taught me to play chess.~Một ông cụ đã dạy mình chơi cờ.
+E Give your seat to elderly people, please.~Hãy nhường ghế cho người lớn tuổi.
+E Our elderly neighbour runs faster than me.~Cô hàng xóm lớn tuổi chạy nhanh hơn mình.
+E The elderly should not have to live in poverty.~Người cao tuổi không đáng phải sống trong nghèo khó.
+T Tôi giúp một cụ bà qua đường.~I helped an elderly {woman|lady} {cross|to cross} the {road|street}
+T Chính phủ nên chăm sóc người cao tuổi.~The government should {take care of|look after|care for} {the elderly|elderly people}
+G He helped {an elderly person} with her bags.~Anh ấy xách đồ giúp một cụ bà.
+C live alone~ˌlɪv əˈloʊn~sống một mình~house with garden~1~live alone / travel alone~Alone là một mình, chưa chắc buồn. Lonely là cô đơn, buồn.~Alone không đứng trước danh từ. Không nói an alone man.~live lonely~live alone~a-LONE, nhấn sau.~(liv(e|es|ed|ing)|travel(s|led|ling|ing|ed)?|eat(s|ing)?|ate|sit(s|ting)?|go(es|ing)?|went|be|walk(s|ed|ing)?) (home )?alone
+E I live alone, but I’m never bored.~Mình sống một mình mà không bao giờ chán.
+E Do you like travelling alone?~Bạn có thích đi du lịch một mình không?
+E My cat won’t sit alone for a minute.~Con mèo của mình không chịu ở một mình phút nào.
+E More and more people choose to live alone.~Ngày càng nhiều người chọn sống một mình.
+T Ông tôi sống một mình ở quê.~My {grandfather|grandpa|grandad} lives alone in the {countryside|country}
+T Tôi thích đi du lịch một mình.~I like {travelling|traveling|to travel} alone~I enjoy {travelling|traveling} alone
+G She {lives alone} with six plants and a parrot.~Cô ấy sống một mình với sáu chậu cây và con vẹt.
+C feel lonely~ˌfiːl ˈloʊnli~thấy cô đơn~sad but relieved face~1~feel lonely; a lonely place / road~Lonely tả cảm xúc, hoặc nơi vắng vẻ.~Đuôi -ly nhưng là tính từ: a lonely man.~feel alonely~feel lonely~LONE-ly /ˈloʊnli/.~((feel(s|ing)?|felt) (\w+ )?lonely|lonely (place|road|spot|village|house))
+E Call me if you feel lonely, okay?~Thấy cô đơn thì gọi mình nha?
+E I felt so lonely in my first week here.~Tuần đầu ở đây mình thấy cô đơn lắm.
+E They live in a lonely place in the hills.~Họ sống ở một nơi hẻo lánh trên đồi.
+E Social media can make people feel lonely.~Mạng xã hội có thể làm người ta thấy cô đơn.
+T Tôi cảm thấy cô đơn khi chuyển tới London.~I felt lonely when I moved to London~When I moved to London[,] I felt lonely
+T Nhiều người già cảm thấy cô đơn.~Many {elderly|old|older} people feel lonely
+G You can {feel lonely} in a room full of people.~Giữa phòng đầy người bạn vẫn có thể thấy cô đơn.
+C an only child~ən ˌoʊnli ˈtʃaɪld~con một~child~1~I’m an only child.~Con duy nhất trong nhà. Dùng an vì only bắt đầu bằng nguyên âm.~Không nói “alone child” hay “single child”.~an alone child~an only child~“only” /ˈoʊnli/.~only (child|children)
+E I’m an only child, so I got all the cake.~Mình là con một nên được ăn hết bánh.
+E Is he an only child? That explains it!~Ảnh là con một hả? Hèn chi!
+E Being an only child was a bit quiet.~Làm con một thì hơi buồn buồn.
+E An only child often feels close to their parents.~Con một thường gần gũi với cha mẹ.
+T Tôi là con một.~{I'm|I am} an only child
+T Vì là con một, cô ấy luôn muốn có em gái.~As an only child[,] she always wanted a {sister|little sister|younger sister}~Because she was an only child[,] she always wanted a {sister|little sister|younger sister}
+G He grew up as {an only child} on a farm.~Anh ấy lớn lên là con một ở một nông trại.
+C a single parent~ə ˌsɪŋɡl ˈperənt~cha hoặc mẹ đơn thân~baby~1~a single parent / a single mother / single-parent family~Nuôi con một mình. Rất hay gặp ở đề Family.~Single còn là độc thân: I’m single.~an only parent~a single parent~“parent” /ˈperənt/, nhấn đầu.~single[- ](parent|parents|mother|mothers|father|mum|dad)
+E My mum was a single parent, and she’s amazing.~Mẹ mình nuôi con một mình, và mẹ quá giỏi.
+E Being a single parent means no days off.~Làm cha mẹ đơn thân là không có ngày nghỉ.
+E He’s a single dad with twin girls.~Anh ấy là ba đơn thân của hai bé sinh đôi.
+E Single parents need more help from the state.~Cha mẹ đơn thân cần nhà nước hỗ trợ nhiều hơn.
+T Cô ấy là mẹ đơn thân với hai đứa con.~{She's|She is} a single {mother|mum|mom|parent} with two {children|kids}
+T Cha mẹ đơn thân thường gặp khó khăn về tiền bạc.~Single parents often have {money|financial} {problems|difficulties|difficulty}~Single parents often have problems with money
+G It’s hard for {a single parent} to work full time.~Cha mẹ đơn thân khó mà đi làm toàn thời gian.
+C charge my phone~ˌtʃɑːrdʒ maɪ ˈfoʊn~sạc điện thoại~low battery~1~charge a phone / a battery / a laptop~Đồ điện dùng charge. Xe hàng, tàu, súng dùng load.~Máy hết pin: My phone’s dead.~load my phone~charge my phone~“charge” /tʃɑːrdʒ/, kết bằng /dʒ/.~charg(e|es|ed|ing) (up )?(my|your|his|her|their|our|the|a) (\w+ )?(phone|battery|laptop|cars?|tablet)
+E Can I charge my phone here?~Mình sạc điện thoại ở đây được không?
+E I forgot to charge my laptop.~Mình quên sạc laptop.
+E Two percent! Quick, charge your phone!~Còn hai phần trăm! Lẹ, sạc điện thoại đi!
+E Drivers need more places to charge their cars.~Tài xế cần thêm chỗ để sạc xe.
+T Tôi cần sạc điện thoại.~I need to charge my phone
+T Bạn đã sạc pin chưa?~Have you charged the battery [yet]~Did you charge the battery
+G I always {charge my phone} before bed.~Trước khi ngủ mình luôn sạc điện thoại.
+C injured people~ˌɪndʒərd ˈpiːpl~người bị thương~adhesive bandage~1~injured people / be badly injured~Người thì injured, đồ vật thì damaged.~Bị thương trong chiến tranh, do vũ khí: wounded.~damaged people~injured people~IN-jured, nhấn đầu.~((injured|injuring) (\w+ )?(people|person|players|player|passengers|man|woman|child|driver|bird|dog)|(badly|seriously|slightly) injured|(was|were|been|got|is|be) injured)
+E Don’t worry, nobody was injured.~Đừng lo, không ai bị thương hết.
+E She found an injured bird on the balcony.~Cô ấy thấy một con chim bị thương ngoài ban công.
+E He was badly injured in the crash.~Anh ấy bị thương nặng trong vụ va chạm.
+E The injured people were taken to hospital.~Những người bị thương được đưa tới bệnh viện.
+T Ba người bị thương trong vụ tai nạn.~Three people were injured in the accident
+T Những người bị thương được đưa đến bệnh viện.~The injured people were taken to [the] hospital~{The|Those} injured people were taken to [the] hospital
+G Doctors helped the {injured people} at the station.~Các bác sĩ giúp người bị thương ở nhà ga.
+C a damaged sofa~ə ˌdæmɪdʒd ˈsoʊfə~ghế sofa bị hư~warning~~damaged goods / a damaged car / damage sth badly~Damage là làm hư đồ vật, môi trường, danh tiếng.~Damage danh từ không đếm được: a lot of damage.~an injured sofa~a damaged sofa~DA-maged /ˈdæmɪdʒd/.~(damaged (\w+ )?(sofa|goods|car|phone|bag|box|books|building|buildings|roof|screen)|damag(e|es|ed|ing) (the|our|my|your|his|her) \w+)
+E They sent me a damaged sofa. One leg!~Họ giao cho mình cái sofa hư. Có một chân!
+E Careful! You’ll damage the floor.~Cẩn thận! Hư sàn nhà bây giờ.
+E You can return damaged goods for free.~Hàng hư thì được trả miễn phí.
+E Plastic waste damages the ocean.~Rác nhựa làm hại đại dương.
+T Cửa hàng đã bán cho tôi một chiếc điện thoại bị hư.~The {shop|store} sold me a damaged phone
+T Du lịch có thể gây hại cho môi trường.~Tourism can damage the environment
+G I got twenty dollars off for {a damaged sofa}.~Cái sofa bị hư nên mình được bớt hai mươi đô.
+C grow vegetables~ˌɡroʊ ˈvedʒtəblz~trồng rau~seedling~1~grow crops / vegetables / flowers; raise cattle / children~Cây thì grow, con vật và con người thì raise.~Nuôi con: raise children hoặc bring up children, không nói grow children.~raise vegetables, grow children~grow vegetables, raise children~“vegetables” chỉ có ba âm /ˈvedʒtəblz/.~(gr(ow|ows|ew|owing|own) (\w+ )?(\w+ )?(vegetables|tomatoes|crops|flowers|rice|food|carrots)|rais(e|es|ed|ing) (\w+ )?(\w+ )?(cattle|children|chickens|sheep|kids|child))
+E I grow tomatoes on my balcony.~Mình trồng cà chua ngoài ban công.
+E My grandparents raised chickens, and I named them all.~Ông bà mình nuôi gà, con nào mình cũng đặt tên.
+E Dad grew vegetables, but the rabbits ate them.~Ba trồng rau mà mấy con thỏ ăn hết.
+E It is expensive to raise children in big cities.~Nuôi con ở thành phố lớn rất tốn kém.
+T Bố tôi trồng rau trong vườn.~My {dad|father} grows vegetables in {the|our|his} garden
+T Nuôi con ở thành phố rất tốn kém.~{It's|It is} [very] expensive to raise children in {the|a} city~Raising children in {the|a} city is [very] expensive
+G They left the city to {grow vegetables}.~Họ bỏ phố về trồng rau.
+D shop~Tiệm đồ cũ~Hai bạn đi mua ghế cho phòng khách.
+H wow joy~Ooh, {antique furniture}! I feel like a queen!~Ồ, đồ nội thất cổ! Mình thấy như nữ hoàng!
+Z worry~Careful, don’t sit! Look at the price!~Cẩn thận, đừng ngồi! Nhìn giá kìa!
+H wow~Four thousand? For {a damaged sofa}?~Bốn ngàn? Cho cái sofa hư này?
+Z tease~It’s not damaged. It’s got “history”.~Đâu có hư. Nó có “bề dày lịch sử” đó.
+H tease~A cat did that, Zoe. Last week.~Con mèo cào đó, Zoe. Mới tuần trước.
+Z calm warm~Shh. {An elderly man} is watching us. I think it’s his shop.~Suỵt. Có ông cụ đang nhìn mình. Chắc tiệm của ông.
+H warm cheer~Hello, sir! We love your shop!~Con chào ông! Tụi con thích tiệm của ông lắm!
+Z joy tease~He’s laughing. Oh! He’s showing us the cat!~Ông cười kìa. Ôi! Ông đang chỉ con mèo cho mình coi!
+D road~Xe không nổ máy~Trời tối, hai bạn chuẩn bị về.
+Z ask~Ready? {Start the car}, let’s go home.~Xong chưa? Nổ máy đi, mình về.
+H worry~I’m trying. It just says “click”.~Mình đang thử đây. Nó chỉ kêu “cạch”.
+Z worry ask~Okay, call someone. Did you {charge your phone}?~Rồi, gọi ai đi. Bạn sạc điện thoại chưa?
+H sad worry~One percent. Don’t look at me like that.~Còn một phần trăm. Đừng nhìn mình kiểu đó.
+Z wh~So who do we call with one percent?~Vậy một phần trăm thì gọi cho ai?
+H cheer joy~Marco! He’s {an old friend}, and he fixes cars.~Marco! Bạn cũ của mình, ảnh biết sửa xe.
+Z worry ask~Is it safe here? What if someone gets hurt? I don’t want to see {injured people}!~Ở đây an toàn không? Lỡ ai bị gì thì sao? Mình không muốn thấy người bị thương đâu!
+H tease warm~Zoe, we’re next to a bakery. Nobody’s in danger.~Zoe, mình đang đậu cạnh tiệm bánh mà. Có ai nguy hiểm gì đâu.
+D home~Con một~Ngồi uống trà tối.
+Z ask~Do you like {living alone}?~Bạn có thích sống một mình không?
+H warm calm~Mostly. I’m {an only child}, so I’m used to it.~Phần lớn là thích. Mình là con một nên quen rồi.
+Z ask~Don’t you ever {feel lonely}?~Có khi nào bạn thấy cô đơn không?
+H calm sad~Sometimes, on Sundays. Mum was {a single parent}, so she worked weekends.~Thỉnh thoảng, vào chủ nhật. Mẹ mình nuôi con một mình nên cuối tuần cũng đi làm.
+Z warm~That must have been hard for her.~Chắc mẹ bạn vất vả lắm.
+H warm joy~She’s my hero. She also {grew vegetables} in the bath!~Mẹ là người hùng của mình. Mẹ còn trồng rau trong bồn tắm nữa!
+Z wow ask~In the bath? Where did you wash?~Trong bồn tắm? Vậy bạn tắm ở đâu?
+H tease joy~Next to the carrots!~Kế bên mấy củ cà rốt!
+D office~Cuộc họp dài nhất đời~Bốn giờ rưỡi chiều thứ sáu.
+Z sad~Is he ever going to {close the meeting}?~Chừng nào ổng mới chịu kết thúc họp vậy?
+H tease~I think it started {in ancient times}.~Chắc cuộc họp này bắt đầu từ thời cổ đại.
+Z joy~Stop, don’t make me laugh!~Thôi, đừng chọc mình cười!
+H worry~I need to {finish my report} by five.~Mình phải xong báo cáo trước năm giờ.
+Z wow~By five? You haven’t started it!~Trước năm giờ? Bạn đã bắt đầu đâu!
+H sad tease~I know. And Leo {ended our relationship} by email this morning.~Mình biết. Mà sáng nay Leo chia tay mình bằng email nữa.
+Z wow wh~What? By email? Who does that?~Hả? Bằng email? Ai làm vậy trời?
+H tease cheer~He even wrote “Kind regards”! Ice cream, please. Now!~Ảnh còn ghi “Trân trọng” nữa! Kem đi. Ngay bây giờ!
+M It’s so cold that the car won’t ___.~start/begin/open/close~nổ máy/bắt đầu (không dùng cho xe)/mở/đóng~Xe và máy móc dùng start.
+M I need to ___ my phone before we go.~charge/load/fill/injure~sạc/chất hàng/đổ đầy/làm bị thương~Charge a phone.
+M She collects ___ jewellery.~antique/elderly/ancient times/injured~cổ và có giá trị/lớn tuổi (người)/thời cổ đại/bị thương~Antique jewellery.
+M He’s an ___ child, with no brothers or sisters.~only/alone/lonely/sole~con một/một mình/cô đơn/duy nhất (sole survivor)~An only child.
+M The film ___ with the family together again.~ended/finished off/closed/shut~kết thúc bằng/làm nốt cho xong/đóng/đóng~A film ends with.
+M My uncle ___ sheep in the hills.~raises/grows/rises/charges~nuôi (con vật)/trồng (cây)/mọc, tăng/sạc~Raise animals, grow plants.
+M Two people were badly ___ in the crash.~injured/damaged/broken/antique~bị thương (người)/hư (đồ vật)/bị gãy/cổ~Người thì injured.
+M I ___ lonely after my friends left.~felt/fell/did/lived~thấy/ngã/làm/sống~Feel lonely.
+F She is an alone child.~alone~only~Con một là an only child.
+F Can I load my phone in your room?~load~charge~Sạc điện thoại là charge.
+F I can’t begin the car this morning.~begin~start~Xe dùng start.
+F The chairperson shut the meeting at noon.~shut~closed~Cuộc họp dùng close.
+F My parents grew three children on a farm.~grew~raised~Nuôi con là raise children.
+F Ten people were damaged in the fire.~damaged~injured~Người bị thương là injured.
+F I live lonely in a small flat, but I’m happy.~lonely~alone~Sống một mình là live alone.
+F We should respect ancient people in our family.~ancient~elderly,older~Người lớn tuổi: elderly people.
+Y Đang ở quán cà phê, điện thoại gần hết pin:~Can I charge my phone here? / Can I load my phone here? / Can I fill my phone here? / Can I feed my phone here?~Mình sạc điện thoại ở đây được không? / (load dùng cho hàng hoá) / (sai động từ) / (feed là cho ăn)~Charge my phone.
+Y Bạn hỏi nhà bạn có mấy anh em:~None. I’m an only child. / None. I’m an alone child. / None. I’m a lonely child. / None. I’m a sole child.~Không có ai. Mình là con một. / (alone không đứng trước danh từ) / (là đứa trẻ cô đơn) / (sole dùng cho survivor)~An only child.
+Y Giới thiệu người bạn quen hai mươi năm:~This is Mai, an old friend of mine. / This is Mai, an elderly friend of mine. / This is Mai, an ancient friend of mine. / This is Mai, an antique friend of mine.~Đây là Mai, bạn lâu năm của mình. / (là bạn lớn tuổi) / (cổ đại) / (đồ cổ)~An old friend.
+Y Xe không chạy được, bạn gọi thợ:~Hi, my car won’t start. / Hi, my car won’t begin. / Hi, my car won’t open up. / Hi, my car won’t end.~Chào anh, xe em không nổ máy. / (xe không dùng begin) / (là không mở cửa) / (sai nghĩa)~The car won’t start.
+Y Bạn vừa dọn tới thành phố mới, kể với chị:~I feel lonely here sometimes. / I feel only here sometimes. / I feel single here sometimes. / I feel sole here sometimes.~Ở đây đôi khi em thấy cô đơn. / (only không phải cảm xúc) / (single là độc thân) / (sai nghĩa)~Feel lonely.
+Y Gọi cho cửa hàng vì hàng giao bị hư:~You sent me a damaged sofa. / You sent me an injured sofa. / You sent me a wounded sofa. / You sent me an elderly sofa.~Bên em giao cho chị cái sofa bị hư. / (injured dùng cho người) / (wounded dùng cho người) / (elderly dùng cho người)~A damaged sofa.
+V The clock shop~Tiệm đồng hồ~Mr Bell was {an elderly man} who {lived alone} above his shop. The shop was full of {antique furniture} and old clocks. People thought he {felt lonely}, but he didn’t. “I’m {an only child},” he said. “I like quiet rooms.” One night a van hit the shop window. The driver couldn’t {start the engine} again. He was {a single parent}, and his little girl was asleep in the back. Nobody {was injured}, but there was glass everywhere. Mr Bell made hot chocolate. “It’s only a window,” he said. Now the girl comes every Friday after she {finishes her homework}. She calls him her {oldest friend}.~Ông Bell là một ông cụ sống một mình trên lầu tiệm của mình. Tiệm đầy đồ nội thất cổ và đồng hồ cũ. Người ta nghĩ ông cô đơn, nhưng không phải. “Ông là con một,” ông nói. “Ông thích phòng yên tĩnh.” Một đêm nọ, chiếc xe tải nhỏ tông vào cửa kính tiệm. Người tài xế không nổ máy lại được. Anh là ba đơn thân, cô con gái nhỏ đang ngủ phía sau. Không ai bị thương nhưng kính vỡ khắp nơi. Ông Bell pha sô-cô-la nóng. “Chỉ là cái cửa kính thôi mà,” ông nói. Giờ cứ thứ sáu, làm xong bài tập là cô bé ghé. Cô gọi ông là người bạn lâu năm nhất.

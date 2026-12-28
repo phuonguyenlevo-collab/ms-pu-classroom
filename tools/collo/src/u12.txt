@@ -1,0 +1,198 @@
+U 12~Metaphor: từ mượn hình ảnh~Mặt “sáng” lên, người “đổ” ra đường, cuộc cãi “nóng”. Tiếng Anh mượn ánh sáng, nước và lửa để tả cảm xúc. Học unit này là câu kể chuyện có màu ngay.
+S Ánh sáng: niềm vui~Mặt sáng, mắt sáng, không khí nhẹ đi.
+S Bóng tối: nỗi buồn~Ngày đen tối, ý nghĩ đen tối.
+S Nước: chảy, đổ, rỉ rả~Nước mắt, dòng người, dòng xe.
+S Lửa: cơn giận~Nóng nảy, bùng lên, đỏ bừng.
+K eyes shine with excitement~mắt sáng lên vì háo hức
+K dark thoughts~những ý nghĩ đen tối
+K people trickle in~người ta lác đác đi vào
+K tempers flare~ai nấy nổi nóng
+K violence flares up~bạo lực bùng lên
+K a blaze of publicity~được báo chí rầm rộ
+C a sunny smile~ə ˌsʌni ˈsmaɪl~nụ cười rạng rỡ~sun with face~1~a sunny smile / face / personality~Sunny không chỉ là nắng. Người vui vẻ: a sunny personality.~Không nói “a shining smile”. Có thể nói a bright smile.~a shiny smile~a sunny smile~“sunny” /ˈsʌni/, giống “funny”.~(sunny|bright) (smile|smiles|face|faces|personality)
+E She came in with a sunny smile and a cake.~Cô ấy bước vô với nụ cười rạng rỡ và cái bánh.
+E Your sunny face makes my morning!~Gương mặt tươi rói của bạn làm mình vui cả sáng!
+E He has such a sunny personality.~Tính anh ấy vui vẻ dễ chịu lắm.
+E A sunny smile makes customers feel welcome.~Một nụ cười tươi làm khách thấy được chào đón.
+T Cô ấy có nụ cười rạng rỡ.~She has a {sunny|bright} smile
+T Anh ấy chào chúng tôi bằng một nụ cười rạng rỡ.~He {greeted|welcomed} us with a {sunny|bright} smile
+G The nurse had {a sunny smile}, even at 3 a.m.~Ba giờ sáng mà cô y tá vẫn cười tươi rói.
+C her face lit up~hər ˈfeɪs lɪt ˌʌp~mặt cô ấy sáng lên~glowing star~1~sb’s face / eyes light up (with joy)~Bỗng vui lên trông thấy. Light – lit – lit.~Chủ ngữ là face hoặc eyes, không phải người.~she lighted up her face~her face lit up~Nối “lit up” thành /lɪˈtʌp/.~(face|faces|eyes) (\w+ )?(light(s|ing)? up|lit up|lighting up|sh(one|ine|ines|ining))
+E Her face lit up when she saw the puppy.~Thấy con cún, mặt cô ấy sáng rỡ.
+E Say “pizza” and watch his eyes light up.~Nói “pizza” đi rồi coi mắt ảnh sáng lên.
+E His eyes shone with excitement.~Mắt anh ấy sáng lên vì háo hức.
+E Children’s faces light up when they learn by playing.~Mặt trẻ con sáng lên khi được học mà chơi.
+T Mặt anh ấy sáng lên khi nhìn thấy món quà.~His face lit up when he saw the {gift|present}
+T Mắt cô bé sáng lên vì vui sướng.~{The little girl's|The girl's|Her} eyes {lit up|shone} with {joy|happiness|pleasure}
+G {Her face lit up} when I said the word “holiday”.~Mình vừa nói “đi chơi” là mặt cô ấy sáng rỡ.
+C lighten the mood~ˌlaɪtn ðə ˈmuːd~làm không khí nhẹ nhàng hơn~balloon~1~lighten the mood / the mood lightens~Nói đùa một câu cho bớt căng.~Lighten là làm nhẹ, làm sáng; lightning là tia chớp.~light the mood~lighten the mood~“lighten” /ˈlaɪtn/, chữ “t” gần như nuốt.~(lighten(s|ed|ing)? the (mood|atmosphere)|(mood|atmosphere) (\w+ )?lighten(s|ed)?)
+E Tell a joke or something. Lighten the mood!~Kể chuyện cười hay gì đi. Cho bớt căng!
+E Her silly hat lightened the mood.~Cái nón ngộ nghĩnh của cô ấy làm không khí nhẹ hẳn.
+E The mood lightened when the food arrived.~Đồ ăn ra là không khí nhẹ nhàng liền.
+E Good teachers use games to lighten the mood.~Giáo viên giỏi dùng trò chơi để không khí nhẹ nhàng hơn.
+T Anh ấy kể chuyện cười để làm không khí nhẹ nhàng hơn.~He told {a joke|jokes|some jokes} to lighten the {mood|atmosphere}
+T Không khí nhẹ nhàng hơn sau bữa tối.~The {mood|atmosphere} lightened after dinner
+G He put on music to {lighten the mood}.~Anh ấy bật nhạc cho không khí nhẹ nhàng hơn.
+C dark days~ˌdɑːrk ˈdeɪz~những ngày đen tối~new moon face~~dark days / times / thoughts~Quãng thời gian khó khăn, buồn bã. Ý nghĩ đen tối: dark thoughts.~Đây là nghĩa bóng. Trời tối thì nói it gets dark early.~black days~dark days~“dark” /dɑːrk/, giọng Mỹ có /r/.~(dark(est|er)? (days|times|thoughts|years|moments|period)|days (were|are) dark)
+E Those were dark days, but we had each other.~Những ngày đó tối tăm thật, nhưng tụi mình có nhau.
+E Music helped me through some dark times.~Âm nhạc giúp mình qua những lúc khó khăn.
+E Monday mornings are my darkest days.~Sáng thứ hai là những ngày đen tối nhất của mình.
+E Even in dark times, people help each other.~Ngay cả lúc tối tăm nhất, người ta vẫn giúp nhau.
+T Âm nhạc đã giúp tôi vượt qua những ngày đen tối đó.~Music helped me {through|get through} those dark {days|times}
+T Đó là những ngày đen tối đối với gia đình tôi.~{Those|They} were dark {days|times} for my family
+G Friends are the ones who stay in {dark days}.~Bạn bè là người ở lại trong những ngày đen tối.
+C his face darkened~hɪz ˈfeɪs ˌdɑːrkənd~mặt anh ấy sầm lại~cloud with lightning~~sb’s face / eyes / expression darkens~Mặt sầm lại vì giận hoặc buồn. Ngược với light up.~Không phải mặt đen đi vì nắng: get a tan.~his face became black~his face darkened~DAR-kened, đuôi đọc /nd/.~(face|faces|eyes|expression) (\w+ )?darken(s|ed|ing)?
+E His face darkened when he read the bill.~Đọc hoá đơn, mặt anh ấy sầm lại.
+E Don’t mention Leo. Her face darkens every time.~Đừng nhắc Leo. Lần nào mặt cổ cũng sầm lại.
+E The boss’s expression darkened. Uh-oh.~Mặt sếp sầm lại. Thôi rồi.
+E Her eyes darkened with anger.~Mắt cô ấy tối sầm vì giận.
+T Mặt ông ấy sầm lại khi nghe tin.~His face darkened when he heard the news
+T Nét mặt cô giáo sầm lại.~The teacher's {face|expression} darkened
+G {His face darkened} when I said the word “tax”.~Mình vừa nói tới thuế là mặt ảnh sầm lại.
+C the conversation flows~ðə ˌkɑːnvərˈseɪʃən floʊz~chuyện trò trôi chảy~water wave~1~the conversation / ideas flow(s)~Nói chuyện hợp, ý tưởng tuôn ra dễ dàng.~Tả một bài viết mạch lạc: the essay flows well.~the conversation runs fluent~the conversation flows~“flow” /floʊ/, vần với “go”.~(conversation|conversations|ideas|essay|words|talk) (\w+ )?(\w+ )?flow(s|ed|ing)?
+E With him, the conversation just flows.~Nói chuyện với anh ấy cứ tự nhiên trôi chảy.
+E After two coffees, the ideas started to flow.~Uống hai ly cà phê là ý tưởng tuôn ra.
+E We talked for hours. The conversation flowed.~Tụi mình nói hàng giờ. Chuyện cứ nối chuyện.
+E Linking words help your essay flow.~Từ nối giúp bài luận mạch lạc.
+T Cuộc trò chuyện diễn ra rất trôi chảy.~The conversation flowed [very] {easily|well|naturally|smoothly}~The conversation flowed
+T Các ý tưởng tuôn ra trong cuộc họp.~{The ideas|Ideas} flowed {in|during|at} the meeting
+G Turn off the TV and let {the conversation flow}.~Tắt tivi đi để chuyện trò tự nhiên.
+C in floods of tears~ɪn ˌflʌdz əv ˈtɪrz~khóc như mưa~loudly crying face~1~be in floods of tears~Khóc nức nở. Mỹ hay nói in tears.~Tear (nước mắt) đọc /tɪr/, tear (xé) đọc /ter/.~in flood of tear~in floods of tears~“flood” /flʌd/, vần với “blood”.~((in|into) (floods of )?tears|floods of tears|tears (\w+ )?stream(ed|ing|s)?)
+E I was in floods of tears by the end!~Tới cuối phim mình khóc như mưa!
+E She was in tears over a burnt cake.~Cô ấy khóc vì cái bánh bị cháy.
+E Tears were streaming down his face.~Nước mắt chảy dài trên mặt anh ấy.
+E Half the audience left in floods of tears.~Nửa khán phòng ra về mà khóc nức nở.
+T Cô bé khóc như mưa.~The {little girl|girl} was in floods of tears
+T Nước mắt chảy dài trên mặt cô ấy.~Tears {were streaming|streamed} down her face
+G He rang me {in floods of tears}.~Anh ấy gọi cho mình, khóc nức nở.
+C people pour out~ˌpiːpl pɔːr ˈaʊt~người ta đổ ra~busts in silhouette~~people pour / stream out of + nơi~Rất đông người ra cùng lúc. Ít và chậm: trickle.~Pour vào: pour into.~people flow out~people pour out~“pour” /pɔːr/, giống “more”.~(pour(s|ed|ing)?|stream(s|ed|ing)?|trickl(e|es|ed|ing)) (out|into|in|through|onto|back)( of)?
+E Fans poured out of the stadium, singing.~Cổ động viên đổ ra khỏi sân, vừa đi vừa hát.
+E Kids stream out of school at four.~Bốn giờ con nít ùa ra khỏi trường.
+E People trickled into the hall one by one.~Người ta lác đác bước vào hội trường.
+E Tourists pour into the old town every summer.~Mùa hè nào du khách cũng đổ về phố cổ.
+T Mọi người đổ ra khỏi rạp chiếu phim.~{People|Everyone} poured out of the cinema~{People|Everyone} streamed out of the cinema
+T Du khách đổ về thành phố mỗi mùa hè.~Tourists {pour|stream} into the city every summer~Every summer[,] tourists {pour|stream} into the city
+G When the bell rang, {people poured out} into the sun.~Chuông reo, mọi người đổ ra ngoài nắng.
+C a stream of traffic~ə ˌstriːm əv ˈtræfɪk~dòng xe nối đuôi~vertical traffic light~1~a stream of traffic / visitors / questions~Liên tục không dứt. Hay thêm steady, constant.~Stream gốc là dòng suối.~a river of traffics~a stream of traffic~“stream” /striːm/, đọc đủ /str/.~stream of (\w+ )?(traffic|visitors|people|questions|customers|cars|messages|emails)
+E A stream of traffic kept me awake all night.~Dòng xe nối đuôi làm mình thức trắng đêm.
+E We’ve had a steady stream of customers today.~Hôm nay khách ra vô liên tục.
+E My nephew has an endless stream of questions.~Cháu mình hỏi hoài không hết câu.
+E The road carries a constant stream of traffic.~Con đường này lúc nào cũng có xe nối đuôi.
+T Có một dòng xe liên tục bên ngoài khách sạn.~There {was|is} a {constant|steady} stream of traffic outside the hotel
+T Bảo tàng có dòng khách tham quan liên tục.~The museum {has|had} a {constant|steady} stream of visitors
+G I can’t cross. There’s {a stream of traffic}.~Mình không qua đường được. Xe chạy không dứt.
+C a heated discussion~ə ˌhiːtɪd dɪˈskʌʃən~cuộc tranh luận gay gắt~fire~1~a heated discussion / debate / argument~Tranh luận nóng, hai bên giận nhau.~Heated tả cuộc nói chuyện, không tả người. Người thì angry.~a hot discussion~a heated discussion~HEA-ted /ˈhiːtɪd/, /iː/ dài.~heated (discussion|debate|argument|conversation|discussions|debates)
+E They had a heated discussion about pineapple on pizza.~Họ tranh luận gay gắt về dứa trên pizza.
+E Let’s stop. This is getting into a heated argument.~Thôi dừng đi. Sắp thành cãi nhau to rồi.
+E There was a heated debate at the meeting.~Cuộc họp có một màn tranh luận gay gắt.
+E School uniforms are the subject of heated debate.~Đồng phục học sinh là đề tài tranh cãi sôi nổi.
+T Họ đã có một cuộc tranh luận gay gắt về tiền bạc.~They had a heated {discussion|debate|argument|conversation} about money
+T Có một cuộc tranh luận gay gắt về vấn đề này.~There {is|was} a heated {debate|discussion|argument} about this {issue|problem|topic}
+G Dinner ended in {a heated discussion} about dogs.~Bữa tối kết thúc bằng màn cãi nhau nảy lửa về chó.
+C a fiery temper~ə ˌfaɪəri ˈtempər~tính nóng như lửa~hot pepper~~have a fiery temper; lose your temper~Dễ nổi nóng. Nổi nóng một lần: lose your temper.~“fiery” viết khác “fire”: đảo thành f-i-e-r-y.~a firey temper~a fiery temper~“fiery” /ˈfaɪəri/, “phai-ờ-ri”.~((fiery|bad|quick|hot) temper|(lose|loses|lost|losing) (my|your|his|her|their|our) temper)
+E Don’t wake her. She’s got a fiery temper.~Đừng đánh thức cổ. Tính cổ nóng như lửa.
+E My grandpa had a fiery temper and a soft heart.~Ông mình nóng tính mà mềm lòng.
+E Sorry I lost my temper this morning.~Xin lỗi vì sáng nay mình nổi nóng.
+E A leader with a fiery temper loses good people.~Người lãnh đạo nóng tính sẽ mất người giỏi.
+T Sếp của tôi có tính nóng như lửa.~My boss has a fiery temper
+T Xin lỗi vì tôi đã nổi nóng.~{I'm sorry|Sorry} [that] I lost my temper
+G She has {a fiery temper}, just like her cat.~Cô ấy nóng tính y như con mèo của cổ.
+C tempers flared~ˈtempərz ˌflerd~mọi người nổi nóng~collision~~tempers flare; violence / trouble flares up~Flare là bùng sáng, bùng cháy. Chuyện cũ lại bùng lên: flare up.~Flare khác flair (năng khiếu) dù đọc giống nhau.~tempers fired~tempers flared~“flare” /fler/, vần với “care”.~(tempers (\w+ )?flar(e|ed|ing)|flar(e|es|ed|ing) up)
+E Tempers flared when the last ticket was sold.~Vé cuối bán hết là ai nấy nổi nóng.
+E It was hot, we were tired, and tempers flared.~Trời nóng, ai cũng mệt, thế là nổi quạu.
+E The old argument flared up again at dinner.~Bữa tối, chuyện cãi cũ lại bùng lên.
+E Violence flared up in the city last night.~Đêm qua bạo lực bùng lên trong thành phố.
+T Mọi người nổi nóng trong cuộc họp.~Tempers flared {in|during|at} the meeting
+T Bạo lực lại bùng lên sau trận đấu.~Violence flared up [again] after the {match|game}
+G {Tempers flared} in the queue for ice cream.~Hàng người chờ mua kem bắt đầu nổi nóng.
+C her cheeks burned~hər ˈtʃiːks ˌbɜːrnd~má cô ấy nóng ran~flushed face~~sb’s cheeks burn with embarrassment~Đỏ mặt nóng má vì mắc cỡ.~Burned hay burnt đều đúng, ở đây hay dùng burned.~her cheeks fired~her cheeks burned~“cheeks” /tʃiːks/, âm dài.~(cheeks|face|ears) (\w+ )?(burn(s|ed|ing|t)?)
+E My cheeks burned when he read it out loud.~Ảnh đọc to lên, má mình nóng ran.
+E I called my teacher “Mum”. My face was burning!~Mình lỡ gọi cô giáo là “mẹ”. Mặt nóng ran!
+E Look, his ears are burning! He likes her!~Nhìn kìa, tai ảnh đỏ ran! Ảnh thích cổ!
+E Her cheeks burned with embarrassment.~Má cô ấy nóng ran vì xấu hổ.
+T Má tôi nóng ran vì xấu hổ.~My cheeks {burned|burnt|were burning} with embarrassment
+T Má anh ấy nóng ran khi mọi người cười.~His cheeks {burned|burnt|were burning} when everyone laughed
+G {Her cheeks burned}, but she kept singing.~Má cô ấy nóng ran mà vẫn hát tiếp.
+C a blaze of glory~ə ˌbleɪz əv ˈɡlɔːri~trong ánh hào quang~sparkler~~in a blaze of glory / publicity~Kết thúc thật rực rỡ, ai cũng nhìn thấy.~Glory là vinh quang. Hay đi với go out, end, leave.~a fire of glory~a blaze of glory~“blaze” /bleɪz/, kết /z/.~blaze of (glory|publicity|colour|color|light)
+E He left the job in a blaze of glory, with cake.~Anh ấy nghỉ việc thật hoành tráng, có cả bánh kem.
+E The season ended in a blaze of glory.~Mùa giải khép lại trong vinh quang.
+E In May, the garden is a blaze of colour.~Tháng Năm khu vườn rực rỡ sắc màu.
+E The museum opened in a blaze of publicity.~Bảo tàng khai trương rầm rộ trên báo chí.
+T Cô ấy kết thúc sự nghiệp trong ánh hào quang.~She {ended|finished} her career in a blaze of glory
+T Khu vườn rực rỡ sắc màu.~The garden is a blaze of {colour|color}
+G The old theatre closed in {a blaze of glory}.~Nhà hát cũ đóng cửa trong ánh hào quang.
+C the sun shines~ðə ˌsʌn ˈʃaɪnz~nắng chiếu~sun~1~the sun shines; shine with pleasure~Nghĩa gốc của shine. Mặt rạng ngời: his face shone with pleasure.~Shine – shone – shone. Không nói the sun lights.~the sun is lighting~the sun is shining~“shone” Mỹ /ʃoʊn/, Anh /ʃɒn/.~(sun('s)? (\w+ )?sh(ine|ines|one|ining)|sh(one|ining|ines|ine) with)
+E The sun’s shining! Let’s eat outside!~Nắng rồi! Ra ngoài ăn đi!
+E The sun was shining, but nobody smiled.~Nắng đẹp mà chẳng ai cười.
+E Grandma’s face shone with pleasure.~Gương mặt bà rạng ngời vì vui.
+E When the sun shines, people spend more money.~Trời nắng người ta tiêu tiền nhiều hơn.
+T Mặt trời đang chiếu sáng.~The {sun is|sun's} shining
+T Mặt cô ấy rạng ngời vì vui sướng.~Her face shone with {pleasure|joy|happiness}
+G {The sun shines}, and the whole street wakes up.~Nắng lên, cả con phố thức dậy.
+C feel warm inside~ˌfiːl ˌwɔːrm ɪnˈsaɪd~thấy ấm lòng~red heart~1~feel warm inside; a warm welcome; a warm person~Ấm là thương, lạnh là xa cách: a cold look.~Tiếng Việt cũng “ấm lòng”, dễ nhớ.~feel hot inside heart~feel warm inside~“warm” /wɔːrm/, không đọc “oam”.~((feel|feels|feeling|felt|makes me feel|made me feel) (\w+ )?(\w+ )?warm|warm (welcome|person|smile|inside)|cold (look|voice))
+E Your message made me feel warm inside.~Tin nhắn của bạn làm mình ấm lòng.
+E They gave us such a warm welcome.~Họ đón tụi mình nồng hậu lắm.
+E She gave me a cold look and walked off.~Cô ấy lạnh lùng nhìn mình rồi đi.
+E A warm welcome brings tourists back.~Sự đón tiếp nồng hậu làm du khách quay lại.
+T Lời nói của cô ấy làm tôi ấm lòng.~Her words made me feel warm inside
+T Họ đón tiếp chúng tôi nồng hậu.~They gave us a warm welcome
+G Old photos make me {feel warm inside}.~Ảnh cũ làm mình thấy ấm lòng.
+D cinema~Khóc hết khăn giấy~Phim vừa hết, đèn bật lên.
+Z worry ask~Hana, are you okay? You’re {in floods of tears}!~Hana, ổn không? Bạn khóc như mưa kìa!
+H sad~The dog came home, Zoe. After ten years!~Con chó về nhà rồi, Zoe. Sau mười năm!
+Z warm tease~I know. I was there. I saw it too.~Biết rồi. Mình cũng ngồi đó. Mình cũng coi mà.
+H sad joy~His {face lit up} when he saw the boy!~Thấy cậu bé là mặt nó sáng rỡ!
+Z tease~Shh! Everyone’s {pouring out}, and they’re all looking at us.~Suỵt! Mọi người đổ ra, ai cũng nhìn mình kìa.
+H worry~Oh no. Now my {cheeks are burning}.~Trời ơi. Giờ má mình nóng ran.
+Z warm~Come here. Honestly, it made me {feel warm inside} too.~Lại đây. Nói thiệt, mình cũng thấy ấm lòng.
+H wow joy~Zoe! Is that a tear?~Zoe! Nước mắt đó hả?
+D home~Chiến tranh rửa chén~Hana đi làm về, thấy bồn rửa đầy chén.
+H calm worry~We need to talk about the dishes.~Mình cần nói chuyện chén dĩa.
+Z worry tease~Uh-oh. Your {face just darkened}.~Thôi rồi. Mặt bạn sầm lại kìa.
+H worry~I don’t have {a fiery temper}, you know that.~Mình đâu có nóng tính, bạn biết mà.
+Z tease~You shouted at the toaster this morning.~Sáng nay bạn la cái máy nướng bánh.
+H wow~It started it! Anyway, last time {tempers flared} over one spoon.~Nó gây trước! Mà thôi, lần trước tụi mình nổi nóng vì một cái muỗng.
+Z joy~That was {a heated discussion} about a very small spoon!~Lần đó cãi nhau nảy lửa vì cái muỗng bé xíu!
+H tease joy~Fine. You wash, I dry, and we need to {lighten the mood}. Sing!~Thôi được. Bạn rửa, mình lau, và bạn làm không khí vui lên. Hát đi!
+Z cheer~Any song you like, my lady!~Bài nào cũng được, thưa quý cô!
+D park~Buổi hẹn của Zoe~Zoe vừa đi cà phê với một người mới quen.
+H ask cheer~So? How was the date? Tell me everything!~Sao? Buổi hẹn thế nào? Kể hết đi!
+Z joy warm~Good! {The conversation just flowed}.~Vui lắm! Nói chuyện cứ tự nhiên trôi chảy.
+H ask~And what does he look like?~Ảnh nhìn sao?
+Z warm~Kind eyes. And such {a sunny smile}.~Mắt hiền. Với nụ cười rạng rỡ ghê.
+H joy tease~Zoe, {the sun is shining} on your face right now!~Zoe, mặt bạn đang rạng như nắng luôn!
+Z calm~He was honest too. He’s had some {dark days}, like me.~Ảnh cũng thật lòng. Ảnh từng có những ngày tối tăm, như mình.
+H warm~That’s how people get kind.~Người ta tử tế cũng từ đó mà ra.
+Z joy tease~He also ate half my cake. So he’s not perfect!~Ảnh còn ăn hết nửa cái bánh của mình. Nên cũng không hoàn hảo đâu!
+D street~Ngày cuối của quán~Quán bánh cũ của ông Tom đóng cửa hôm nay.
+Z sad~I can’t believe Tom’s café is closing.~Không tin nổi quán của ông Tom đóng cửa.
+H sad warm~Forty years. Look, there’s {a stream of people} outside.~Bốn mươi năm. Nhìn kìa, người ta xếp dài ngoài cửa.
+Z wow~They all brought flowers!~Ai cũng đem hoa tới!
+H joy~He’s going out in {a blaze of glory}!~Ông nghỉ hưu trong ánh hào quang luôn!
+Z ask~Are you going to say something to him?~Bạn có định nói gì với ông không?
+H sad tease~I’ll try. If I cry, just push me forward.~Mình sẽ ráng. Mình mà khóc thì đẩy mình tới trước.
+Z tease warm~I’ll push. You take the last chocolate cake.~Mình đẩy. Bạn lấy cái bánh sô-cô-la cuối cùng.
+H cheer joy~Now that’s teamwork!~Đó mới là phối hợp chứ!
+M Her face ___ up when she saw us.~lit/burned/poured/turned~sáng (lên)/cháy/đổ/lật~Her face lit up.
+M Thousands of people ___ out of the stadium.~poured/dropped/rained/lit~đổ (ra)/làm rơi/mưa/thắp sáng~Pour out of.
+M We had a ___ debate about homework.~heated/hot/warm/burnt~gay gắt/nóng (nhiệt độ)/ấm/bị cháy~A heated debate.
+M She told a joke to ___ the mood.~lighten/light/lightning/shine~làm nhẹ đi/thắp sáng/tia chớp/chiếu sáng~Lighten the mood.
+M There’s a constant stream ___ traffic here.~of/with/from/in~(dòng) của/với/từ/trong~A stream of traffic.
+M Those were ___ days for my family.~dark/black/shadow/dim~đen tối/màu đen/cái bóng/lờ mờ~Dark days.
+M My uncle has a ___ temper.~fiery/fire/fired/firing~nóng như lửa/lửa/bị sa thải/đang bắn~A fiery temper.
+M He was in floods of ___ after the call.~tears/crying/water/rain~nước mắt/việc khóc/nước/mưa~In floods of tears.
+F They had a hot debate about money.~hot~heated~A heated debate.
+F Her face light up when she saw us yesterday.~light~lit~Quá khứ của light là lit: her face lit up.
+F His face darked when he saw the mess.~darked~darkened~Động từ là darken.
+F My cheeks were fire with embarrassment.~fire~burning~Cheeks burn.
+F Fans were pouring off of the stadium.~off~out~Pour out of.
+F The sun is lighting today, so let’s swim.~lighting~shining~The sun shines.
+F He told a joke to light the mood.~light~lighten~Lighten the mood.
+F She was in flood of tears.~flood~floods~In floods of tears.
+Y Hai người bạn cãi nhau to, bạn kể lại:~They had a heated discussion. / They had a fire discussion. / They had a boiling discussion. / They had a burnt discussion.~Họ tranh luận gay gắt. / (sai tính từ) / (sai tính từ) / (burnt là bị cháy)~A heated discussion.
+Y Bạn kể cảnh em bé nhận quà:~Her face lit up! / Her face lighted on! / Her face fired up! / Her face sunned up!~Mặt bé sáng rỡ! / (sai cụm) / (sai động từ) / (sai động từ)~Her face lit up.
+Y Bạn hỏi vì sao mắt bạn sưng, bạn nhận:~I was in floods of tears last night. / I was in rivers of cry last night. / I was in waters of tears last night. / I was in floods of crying last night.~Đêm qua mình khóc như mưa. / (sai cụm) / (sai cụm) / (cần tears)~In floods of tears.
+Y Bạn lỡ to tiếng, giờ xin lỗi:~Sorry I lost my temper. / Sorry I missed my temper. / Sorry I dropped my temper. / Sorry I broke my temper.~Xin lỗi vì mình nổi nóng. / (sai động từ) / (sai động từ) / (sai động từ)~Lose your temper.
+Y Khen cô lễ tân lúc nào cũng tươi:~She always has a sunny smile. / She always has a sun smile. / She always has a shiny smile on. / She always has a lighting smile.~Cô ấy lúc nào cũng cười rạng rỡ. / (cần tính từ sunny) / (shiny là bóng loáng) / (sai từ)~A sunny smile.
+Y Bạn kể buổi hẹn đầu rất hợp:~The conversation just flowed. / The conversation just poured. / The conversation just watered. / The conversation just rained.~Chuyện trò cứ tự nhiên trôi chảy. / (pour dùng cho đám đông) / (sai động từ) / (sai động từ)~The conversation flows.
+V The quiet waiter~Anh phục vụ ít nói~The new waiter never spoke much, but he had {a sunny smile}. One evening, two customers had {a heated argument} about a table by the window. {Tempers flared}, and a little girl was {in floods of tears}. The waiter didn’t say a word. He put down his tray, sat at the piano, and played her a silly song about a duck. {Her face lit up}. Soon the whole room was laughing, and {the mood lightened}. The two men’s {cheeks burned with} embarrassment, and they shared the table in the end. Now {a stream of customers} comes every night. They say it’s for the food, but {their eyes shine} when he sits down to play.~Anh phục vụ mới không nói nhiều nhưng có nụ cười rạng rỡ. Một tối nọ, hai vị khách cãi nhau gay gắt vì cái bàn cạnh cửa sổ. Ai nấy nổi nóng, một cô bé khóc như mưa. Anh không nói lời nào. Anh đặt khay xuống, ngồi vào đàn và chơi cho bé một bài ngộ nghĩnh về con vịt. Mặt bé sáng rỡ. Chẳng mấy chốc cả phòng cười vang, không khí nhẹ hẳn. Hai người đàn ông nóng ran má vì xấu hổ, cuối cùng ngồi chung bàn. Giờ tối nào khách cũng ra vô không dứt. Họ nói tới vì đồ ăn, nhưng mắt ai cũng sáng lên khi anh ngồi xuống chơi đàn.
