@@ -79,7 +79,7 @@ function mark(n,k,f){const a=steps(n)[k].ok;f(uS(n));const b=steps(n)[k].ok;if(!
 const finish=(n,k)=>`<div class="res g"><b class="t">Xong chặng này!</b>Căn phòng của bạn vừa có thêm ${CART.IT.find(x=>x[0]===k)[1]}.<div class="row mt"><a class="b pri" href="#/u${n}">Xem căn phòng</a></div></div>`;
 
 /* ================= HỘI THOẠI 3D ================= */
-let Stg=null;async function stage(el){if(Stg)return new Stg(el);try{Stg=(await import('./stage.js?v=1')).Stage;return new Stg(el)}catch(e){console.warn(e);el.insertAdjacentHTML('afterbegin','<div class="mu" style="padding:40px;color:#fff;text-align:center">Máy này không mở được hình 3D, bạn vẫn nghe và đọc lời thoại bình thường.</div>');return{set(){},line(){},start(){},stop(){},dispose(){}}}}
+let Stg=null;async function stage(el){if(Stg)return new Stg(el);try{Stg=(await import('./stage.js?v=2')).Stage;return new Stg(el)}catch(e){console.warn(e);el.insertAdjacentHTML('afterbegin','<div class="mu" style="padding:40px;color:#fff;text-align:center">Máy này không mở được hình 3D, bạn vẫn nghe và đọc lời thoại bình thường.</div>');return{set(){},line(){},start(){},stop(){},dispose(){}}}}
 const NM=['Hana','Zoe'],env=l=>{const e=AU[CK.id(l.x,l.s?'b':'h')];return typeof e==='string'?e:''};
 const subHTML=(l,o)=>`<b class="nm">${NM[l.s]}</b><span lang="en">${esc(l.x).replace(/\{(.+?)\}/g,(m,a)=>`<mark data-k="${l.k}" role="button" tabindex="0">${a}</mark>`)}</span>${o.vi?`<span class="vn">${esc(l.v)}</span>`:''}`;
 function vTalk(n){const D=U(n),u=uS(n);let t=D.talk.findIndex((_,i)=>!u.talk[i]);if(t<0)t=0;let i=-1,play=false,st,rate=LS.g('co-rate',1),vi=LS.g('co-vi',false),seen=new Set(),tm=0,dead=false;
