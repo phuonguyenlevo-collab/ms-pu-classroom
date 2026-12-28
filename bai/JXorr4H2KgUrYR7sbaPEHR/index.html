@@ -191,6 +191,7 @@ details.key ol{margin:.3em 0;padding-left:1.4em}
  <button class="hb" id="nbClr">Xoá bảng</button><button class="hb gold" id="nbX">Đóng</button></div>
  <canvas id="nbc"></canvas><textarea id="nbt" placeholder="Gõ ghi chú…"></textarea></div>
 
+<script src="../../pen-kit.js?v=1228"></script>
 <script src="data.js"></script>
 <script src="audio.js"></script>
 <script>
@@ -336,16 +337,20 @@ function rwHTML(s){const qs=s.qs;const groups=[];qs.forEach(q=>{let g=groups.fin
   return `${groups.length>1?`<h2 style="margin-top:.6em;color:var(--red2)">${R.t}</h2>`:''}<div class="split"><div class="pane l">${R.pic?`<div class="row" style="justify-content:center;gap:.3em;margin-bottom:.4em">${pics(R.pic)}</div>`:''}<h3 style="color:var(--green2)">📖 ${R.h||''} ${say(plainT)}</h3><div class="passage">${passage(R.text)}</div>${R.box?`<div class="wbox">${R.box.map(w=>`<span>${w}</span>`).join('')}</div>`:''}</div>
  <div class="pane">${g.qs.map(q=>qHTML(q,n(q))).join('')}</div></div>`}).join('')}
 function lisHTML(s){let out='',last='';s.qs.forEach((q,i)=>{if(q.tr!==last){last=q.tr;out+=trackHTML(q.tr)}out+=qHTML(q,i+1)});return out}
-function typHTML(){const W=Object.entries(st.err).sort((a,b)=>b[1].n-a[1].n);
+const NC=()=>PEN.n(12);
+function typHTML(){const N=NC(),pen=PEN.pen();const W=Object.entries(st.err).sort((a,b)=>b[1].n-a[1].n);
  const vp=w=>{const v=VOCAB.find(x=>x[0]===w)||[];let p='';SEC.forEach(x=>x.qs.forEach(q=>{if(q.w===w&&q.pic&&!p)p=q.pic}));return v[4]||p||''};
- return `<h1 class="title">⌨️ Sửa lỗi chính tả · chép mỗi từ 12 lần</h1><p class="lead">Danh sách tự tạo từ các từ học sinh gõ sai (phần Look & write, Nghe & viết) – từ sai nhiều nhất ở trên. Gõ đúng ô nào ô đó xanh. Cô có thể thêm từ.</p>
+ return `<h1 class="title">⌨️ Sửa lỗi chính tả · chép mỗi từ ${N} lần</h1><p class="lead">Danh sách tự tạo từ các từ học sinh gõ sai (phần Look & write, Nghe & viết) – từ sai nhiều nhất ở trên. ${pen?'Viết vào ô nào ô đó xanh.':'Gõ đúng ô nào ô đó xanh.'} Cô có thể thêm từ.</p>
+ <div class="card">${PEN.bar(12)}</div>
  <div class="card row"><input class="inp" id="addW" placeholder="Thêm từ cần luyện (vd: pineapple, trousers)…" style="flex:1"><button class="btn" id="addWB">＋ Thêm</button>${W.length?`<button class="btn ghost" id="typReset">Xoá bài chép</button><button class="btn ghost" id="errClr">Xoá danh sách</button>`:''}</div>
- ${W.length?W.map(([w,e])=>{const T=st.typ[w]||[];const okN=T.filter(x=>norm(x)===norm(w)).length;
- return `<div class="tw ${okN>=12?'done':''}" id="tw-${esc(w)}"><div class="hd">${pic(vp(w))}<span class="w">${esc(w)}</span>${say(w)}<button class="btn ghost sm" data-spell="${esc(w)}">🔤 Đánh vần</button><span class="badge">sai ${e.n} lần</span><span class="badge" style="background:${okN>=12?'var(--green)':'#ffdf7a'};color:${okN>=12?'#fff':'inherit'}">${okN}/12 ✓</span><span class="who">${e.who.filter(x=>x!=='—').length?'Em sai: '+e.who.filter(x=>x!=='—').map(esc).join(', '):''}</span><span class="sp"></span><button class="btn ghost sm" data-delw="${esc(w)}">✕</button></div>
- <div class="tgrid">${Array.from({length:12},(_,i)=>`<input data-tw="${esc(w)}" data-k="${i}" value="${esc(T[i]||'')}" class="${norm(T[i])===norm(w)?'okf':T[i]?'badf':''}" placeholder="${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`).join('')}</div></div>`}).join(''):'<div class="card"><p>🎉 Chưa có từ sai nào. Làm phần <b>Look & write</b> và <b>Nghe & viết</b> trước, từ sai sẽ tự hiện ở đây.</p></div>'}`}
+ ${W.length?W.map(([w,e])=>{const T=st.typ[w]||[];const okN=pen?PEN.count(w,N):T.slice(0,N).filter(x=>norm(x)===norm(w)).length;
+ return `<div class="tw ${okN>=N?'done':''}" id="tw-${esc(w)}"><div class="hd">${pic(vp(w))}<span class="w">${esc(w)}</span>${say(w)}<button class="btn ghost sm" data-spell="${esc(w)}">🔤 Đánh vần</button><span class="badge">sai ${e.n} lần</span>${pen?'':`<span class="badge" style="background:${okN>=N?'var(--green)':'#ffdf7a'};color:${okN>=N?'#fff':'inherit'}">${okN}/${N} ✓</span>`}<span class="who">${e.who.filter(x=>x!=='—').length?'Em sai: '+e.who.filter(x=>x!=='—').map(esc).join(', '):''}</span><span class="sp"></span><button class="btn ghost sm" data-delw="${esc(w)}">✕</button></div>
+ ${pen?PEN.pads(w,N):`<div class="tgrid">${Array.from({length:N},(_,i)=>`<input data-tw="${esc(w)}" data-k="${i}" value="${esc(T[i]||'')}" class="${norm(T[i])===norm(w)?'okf':T[i]?'badf':''}" placeholder="${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`).join('')}</div>`}</div>`}).join(''):'<div class="card"><p>🎉 Chưa có từ sai nào. Làm phần <b>Look & write</b> và <b>Nghe & viết</b> trước, từ sai sẽ tự hiện ở đây.</p></div>'}`}
 const noteHTML=h=>h.replace(/\{\{(.+?)\}\}/g,(m,t)=>`<b>${t}</b>${say(t)}`);
+PEN.onchange=()=>{if(st.tab==='typ')render()};
+PEN.onfull=(w,p)=>{p.closest('.tw').classList.add('done');sfx('win');confetti(80);toast(`🎉 Viết xong ${NC()} lần “${esc(w)}”!`)};
 function tabs(){$('#tabs').innerHTML=SEC.map((s,i)=>{const sc=secScore(s.id);return `<button data-tab="${s.id}" class="${st.tab===s.id?'on':''}">${i+1}. ${s.ic} ${s.t}<span class="cnt">${sc.d}/${sc.t}</span></button>`}).join('')+
- `<button data-tab="typ" class="${st.tab==='typ'?'on':''}">${SEC.length+1}. ⌨️ Sửa lỗi ×12<span class="cnt">${Object.keys(st.err).length}</span></button><button data-tab="res" class="${st.tab==='res'?'on':''}">${SEC.length+2}. 🏆 Kết quả & Key</button>`}
+ `<button data-tab="typ" class="${st.tab==='typ'?'on':''}">${SEC.length+1}. ⌨️ Sửa lỗi · chép từ<span class="cnt">${Object.keys(st.err).length}</span></button><button data-tab="res" class="${st.tab==='res'?'on':''}">${SEC.length+2}. 🏆 Kết quả & Key</button>`}
 function render(){tabs();view.style.fontSize=(16*st.zoom/100)+'px';$('#zv').textContent=st.zoom+'%';
  if(st.tab==='res'){view.innerHTML=resHTML();return}
  if(st.tab==='typ'){view.innerHTML=typHTML();return}
@@ -357,7 +362,7 @@ function render(){tabs();view.style.fontSize=(16*st.zoom/100)+'px';$('#zv').text
  if(s.qs.some(q=>q.rd))qs=rwHTML(s);else if(s.id==='lis')qs=lisHTML(s);
  else{let shown={};qs=s.qs.map((q,i)=>{let pre='';if(q.scene&&!shown[q.scene]){shown[q.scene]=1;pre=`<div class="card"><h3>👀 Look at the picture</h3>${sceneHTML(q.scene)}</div>`}if(q.h)pre+=`<h2 class="sub">${q.h}</h2>${q.hl?`<p class="lead">${q.hl}</p>`:''}`;return pre+qHTML(q,i+1)}).join('')}
  const i=SEC.indexOf(s);const nx=i<SEC.length-1?SEC[i+1]:null;
- view.innerHTML=head+top+(s.id==='voc'?'<h2 style="margin-top:.8em;color:var(--red2)">⭐ Quick check</h2>':'')+tools+qs+`<div style="text-align:right;margin-top:1em"><button class="btn red" data-tab="${nx?nx.id:'typ'}">Tiếp theo: ${nx?nx.t:'Sửa lỗi ×12'} →</button></div>`}
+ view.innerHTML=head+top+(s.id==='voc'?'<h2 style="margin-top:.8em;color:var(--red2)">⭐ Quick check</h2>':'')+tools+qs+`<div style="text-align:right;margin-top:1em"><button class="btn red" data-tab="${nx?nx.id:'typ'}">Tiếp theo: ${nx?nx.t:'Sửa lỗi · chép từ'} →</button></div>`}
 function resHTML(){let D=0,T=0;const rows=SEC.map(s=>{const sc=secScore(s.id);D+=sc.d;T+=sc.t;return `<tr><td>${s.ic} ${s.t}</td><td style="width:40%"><div class="bar"><i style="width:${sc.d/sc.t*100}%"></i></div></td><td style="text-align:right;white-space:nowrap"><b>${sc.d}</b>/${sc.t}</td></tr>`}).join('');
  const pc=T?Math.round(D/T*100):0;
  return `<h1 class="title">🏆 Kết quả & Key đáp án</h1><div class="card"><div class="row"><span class="big">${pc}%</span><div><b>${D}/${T} ý đúng</b> (tính câu đã Check)<br><span class="pos">${pc>=85?'Sẵn sàng thi Starters rồi! 🌼':pc>=60?'Khá lắm, luyện thêm phần còn sai nha.':'Ôn lại vocab rồi làm lại nhé.'}</span></div></div></div>
@@ -398,10 +403,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
  if(d.fold){st.vfold=!st.vfold;save();render();return}
  if(d.play){playing===d.play?stopPlay():playTrack(d.play,2);return}
  if(d.play1){playTrack(d.play1,1);return}
- if(d.delw){delete st.err[d.delw];delete st.typ[d.delw];save();render();return}
+ if(d.delw){delete st.err[d.delw];delete st.typ[d.delw];PEN.clear(d.delw);save();render();return}
  if(b.id==='addWB'){$('#addW').value.split(/[,\n]/).map(x=>x.trim().toLowerCase()).filter(Boolean).forEach(w=>{if(!st.err[w])st.err[w]={n:0,who:[]}});sfx('pick');save();render();return}
- if(b.id==='typReset'){st.typ={};save();render();return}
- if(b.id==='errClr'){if(b.dataset.sure){st.err={};st.typ={};save();render()}else{b.dataset.sure=1;b.textContent='Bấm lần nữa để xoá';b.className='btn red'}return}
+ if(b.id==='typReset'){st.typ={};PEN.clear();save();render();return}
+ if(b.id==='errClr'){if(b.dataset.sure){st.err={};st.typ={};PEN.clear();save();render()}else{b.dataset.sure=1;b.textContent='Bấm lần nữa để xoá';b.className='btn red'}return}
  if(b.id==='radio'){radioOn?stopRadio():startRadio();return}
  if(b.id==='cele'){sfx('win');confetti(120);return}
  if(b.id==='wipe'){if(b.dataset.sure){st.ans={};st.chk={};st.rev={};save();render()}else{b.dataset.sure=1;b.textContent='Bấm lần nữa để xoá';b.className='btn red'}return}
@@ -411,7 +416,7 @@ view.addEventListener('change',e=>{const t=e.target;if(t.dataset.sel){const iid=
 view.addEventListener('input',e=>{const t=e.target;if(t.dataset.inp){st.ans[t.dataset.inp]=t.value;save()}
  if(t.dataset.gap){st.ans[t.dataset.gap]=t.value;save()}
  if(t.dataset.tw){const w=t.dataset.tw;const T=st.typ[w]||(st.typ[w]=[]);T[+t.dataset.k]=t.value;save();const ok=norm(t.value)===norm(w);t.classList.toggle('okf',ok);t.classList.remove('badf');
-  if(ok){sfx('tap');const nx=t.nextElementSibling;if(nx)nx.focus();const n=T.filter(x=>norm(x)===norm(w)).length;const card=t.closest('.tw');card.querySelectorAll('.badge')[1].textContent=n+'/12 ✓';if(n===12){card.classList.add('done');sfx('win');confetti(80);toast(`🎉 Xong 12 lần “${esc(w)}”!`)}}}});
+  if(ok){sfx('tap');const nx=t.nextElementSibling;if(nx)nx.focus();const N=NC(),n=T.slice(0,N).filter(x=>norm(x)===norm(w)).length;const card=t.closest('.tw');card.querySelectorAll('.badge')[1].textContent=n+'/'+N+' ✓';if(n===N){card.classList.add('done');sfx('win');confetti(80);toast(`🎉 Xong ${N} lần “${esc(w)}”!`)}}}});
 view.addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.dataset.tw&&t.value&&norm(t.value)!==norm(t.dataset.tw)){t.classList.add('badf');sfx('no')}});
 view.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.inp){e.preventDefault();check(e.target.dataset.inp)}if(e.key==='Enter'&&e.target.dataset.gap){e.preventDefault();const n=[...view.querySelectorAll('[data-gap]')];const i=n.indexOf(e.target);if(n[i+1]&&n[i+1].dataset.gap.split('_')[0]===e.target.dataset.gap.split('_')[0])n[i+1].focus();else check(e.target.dataset.gap.split('_')[0])}if(e.key==='Enter'&&e.target.id==='addW')$('#addWB').click()});
 
