@@ -254,7 +254,7 @@ select{border:2px solid var(--coc);border-radius:10px;background:#fff;padding:6p
 </div>
 <div id="pop" hidden></div>
 <dialog id="dlg"></dialog>
-<script src="../pu-kho.js"></script><script src="../config.js"></script><script src="shadow-voc.js?v=2"></script><script src="shadow-audio.js?v=2"></script><script defer src="shadow-ipa.js"></script><script src="shadow-garden.js?v=3"></script>
+<script src="../pu-kho.js"></script><script src="../config.js"></script><script src="shadow-voc.js?v=2"></script><script src="shadow-audio.js?v=2"></script><script defer src="shadow-ipa.js"></script><script src="shadow-garden.js?v=4"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -332,10 +332,10 @@ const all=()=>{const a=[...PRE];[...cloud,...lib].forEach(c=>{if(!a.some(x=>x.id
 const get=q=>fetch(API+'?'+q).then(r=>r.json());
 async function pullCloud(){if(!API)return;try{const j=await get('action=clips');cloudOk=!!j.clips;if(j.clips){cloud=j.clips;LS.set('cloud',cloud)}}catch(e){cloudOk=null}
   await pullClip()}
-async function pullClip(){const c=cloud.find(x=>x.id===clip.id),id=clip.id;if(!c||S.local||S.upd===c.upd)return;
+async function pullClip(){const c=cloud.find(x=>x.id===clip.id),id=clip.id;if(!c||S.upd===c.upd||(S.local&&(S.lt||0)>Date.parse(c.upd)))return; // bản sửa dở trên máy chỉ được giữ khi mới hơn bản chung
   $('#pmsg').textContent='Đang tải script…';
   try{const j=await get('action=clip&id='+encodeURIComponent(id));if(!j.clip||clip.id!==id)return;
-    S.cues=j.clip.cues.map(a=>a[2]?{t:+a[0],x:String(a[1]),v:String(a[2])}:{t:+a[0],x:String(a[1])});S.vcred=(j.clip.cues[0]||[])[3]||'';S.off=j.clip.off;S.voc=j.clip.voc||[];S.upd=j.clip.upd;save();if(!playing()){loadV();build();cur=Math.min(cur,U.length-1);view()}else{loadV();build();view()}}catch(e){}
+    S.cues=j.clip.cues.map(a=>a[2]?{t:+a[0],x:String(a[1]),v:String(a[2])}:{t:+a[0],x:String(a[1])});S.vcred=(j.clip.cues[0]||[])[3]||'';S.off=j.clip.off;S.voc=j.clip.voc||[];S.upd=j.clip.upd;S.local=false;save();if(!playing()){loadV();build();cur=Math.min(cur,U.length-1);view()}else{loadV();build();view()}}catch(e){}
   $('#pmsg').textContent=''}
 function askPin(title,note,fn){dlg.innerHTML='<h2>'+title+'</h2><p>'+note+'</p><label for="pin">Mật khẩu giáo viên</label><input id="pin" type="password" autocomplete="off"><div class="msg b" id="pinm"></div><div class="bar"><button class="btn grn" data-ok>Đồng ý</button><button class="btn" data-x>Đóng</button></div>';
   if(!dlg.open)dlg.showModal();const ok=async()=>{const b=dlg.querySelector('[data-ok]'),m=$('#pinm');b.disabled=true;m.textContent='Đang gửi…';
@@ -606,7 +606,7 @@ function libs(){dlg.innerHTML='<h2>Chọn clip</h2>'+all().map(c=>'<div class="c
   '<h2 style="margin-top:18px">Thêm clip YouTube khác</h2><label for="nu">Link YouTube</label><input id="nu" inputmode="url" placeholder="https://www.youtube.com/watch?v=…"><label for="nt">Tên clip</label><input id="nt"><div class="msg b" id="nm"></div><div class="bar"><button class="btn grn" data-add>Thêm clip</button><button class="btn" data-x>Đóng</button></div>';
   if(!dlg.open)dlg.showModal();dlg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
    if('x'in D)dlg.close();if(D.o){dlg.close();openClip(D.o)}
-   if(D.u){askPin('Gỡ script khỏi web','Người khác sẽ không còn thấy script chung của clip này nữa.',pin=>({action:'delClip',pin,clip:{id:D.u}})).then(()=>{cloud=cloud.filter(x=>x.id!==D.u);LS.set('cloud',cloud);if(clip.id===D.u){S.local=true;S.upd='';save();view()}libs()});return}
+   if(D.u){askPin('Gỡ script khỏi web','Người khác sẽ không còn thấy script chung của clip này nữa.',pin=>({action:'delClip',pin,clip:{id:D.u}})).then(()=>{cloud=cloud.filter(x=>x.id!==D.u);LS.set('cloud',cloud);if(clip.id===D.u){S.local=true;S.lt=Date.now();S.upd='';save();view()}libs()});return}
    if(D.d){if(b.textContent==='Xoá'){b.textContent='Bấm lần nữa để xoá';return}lib=lib.filter(c=>c.id!==D.d);LS.set('lib',lib);localStorage.removeItem('sh-c-'+D.d);if(clip.id===D.d)openClip(PRE[0].id);libs()}
    if('add'in D){const m=$('#nu').value.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);if(!m){$('#nm').textContent='Link chưa đúng, chị chép nguyên link video YouTube nhé.';return}
     if(!all().some(c=>c.id===m[1])){lib.push({id:m[1],title:$('#nt').value.trim()||'Clip '+(lib.length+1)});LS.set('lib',lib)}dlg.close();openClip(m[1])}}}
@@ -632,7 +632,7 @@ $('#bCont').onclick=()=>{cont=!cont;LS.set('cont',cont);stopAt=playing()&&!flow(
 $('#bGo').onclick=()=>{if(U[cur+1])go(cur+1,true)};
 $('#bWrong').onclick=()=>{onlyWrong=!onlyWrong;view()};
 $('#bUnit').onclick=()=>{const k=U[cur]?U[cur].k:0;unit=unit==='short'?'long':'short';LS.set('unit',unit);build();cur=Math.max(0,U.findIndex((u,j)=>u.k<=k&&(!U[j+1]||U[j+1].k>k)));view()};
-const off=d=>{S.off=Math.round((S.off+d)*10)/10;S.local=true;save();view();playUnit()};$('#oM').onclick=()=>off(-.2);$('#oP').onclick=()=>off(.2);
+const off=d=>{S.off=Math.round((S.off+d)*10)/10;S.local=true;S.lt=Date.now();save();view();playUnit()};$('#oM').onclick=()=>off(-.2);$('#oP').onclick=()=>off(.2);
 $('#bRe').onclick=()=>{$('#paste').hidden=false;$('#list').hidden=true;$('#pt').focus()};
 $('#bShare').onclick=share;$('#bChk').onclick=check;$('#bHint').onclick=hint;
 $('#bAns').onclick=()=>{const u=U[cur];if(!u)return;solved=true;cards();$('#tx').innerHTML=words(u.p);mark(false);say('Câu này đã vào mục “Câu cần luyện lại”.')};
@@ -643,7 +643,7 @@ $('#bPaste').onclick=()=>{const v=$('#pt').value;if(!v.trim()){$('#pmsg').textCo
   let c=clip.T?alignTiming(v,readT(clip.T)):null,o=clip.off||0;if(!c&&clip.T){$('#pmsg').textContent='Đây là bản tiếng Việt được Google Dịch sang tiếng Anh, không phải lời gốc. Chị tắt Google Dịch, đổi ngôn ngữ của YouTube ở bước 1 rồi chép lại nhé.';return}
   if(!c){c=parseStamped(v);o=0}
   if(!c){$('#pmsg').textContent='Chưa thấy mốc giờ trong phần vừa dán. Chị chép cả mốc giờ (0:12, 0:23…) giúp em.';return}
-  S.cues=c;S.off=o;S.local=true;S.done={};S.bad={};save();$('#pt').value='';$('#pmsg').textContent='';build();cur=0;snd('ok');view()};
+  S.cues=c;S.off=o;S.local=true;S.lt=Date.now();S.done={};S.bad={};save();$('#pt').value='';$('#pmsg').textContent='';build();cur=0;snd('ok');view()};
 let z=LS.get('z',100);const zoom=d=>{z=Math.max(80,Math.min(210,z+d));LS.set('z',z);document.documentElement.style.setProperty('--z',z/100);$('#zV').textContent=z+'%';$('#app').classList.toggle('one',innerWidth/(z/100)<900)};
 $('#zO').onclick=()=>zoom(-10);$('#zI').onclick=()=>zoom(10);addEventListener('resize',()=>zoom(0));zoom(0);
 
