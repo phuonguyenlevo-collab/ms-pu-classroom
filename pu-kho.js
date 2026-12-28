@@ -8,7 +8,7 @@
    ===================================================================== */
 (function(){
 let KHO='https://pu-kho.mspuclassroom.workers.dev/';
-const BO=/^assets\//;          /* nhạc nền đi qua WebAudio nên giữ trong repo */
+const BO=/^(assets|vuon)\//;   /* nhạc nền, tiếng khu vườn đi qua WebAudio nên giữ trong repo */
 const CHO=6000;                /* kho im lặng quá lâu (ms) thì đổi về repo */
 if(window.PU_KHO)return;
 const ME=document.currentScript;if(!ME||!window.HTMLMediaElement)return;

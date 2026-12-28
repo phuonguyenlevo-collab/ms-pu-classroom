@@ -3,7 +3,7 @@
    - Hỏi tên học sinh trước khi vào bài (hoặc chế độ cả lớp)
    - Ghi nhận lượt vào bài + điểm nộp bài về Google Sheet của cô
    - Đồng hồ đếm ngược, gọi tên ngẫu nhiên chia đều, bảng ghi chú giảng bài
-   - Âm thanh Tết thống nhất (tet.js)
+   - Khu vườn (vuon/vuon.js): cổng vào bài, dải vườn đầu bài, màu theo vườn, tiếng đúng sai; đồ Tết (tet.js) bật tắt được
    Cách gắn vào một bài:
    <script src="../pu-kit.js" data-id="MÃ_BÀI" [data-load="data.js,app.js"] [data-tools="board"]></script>
    ===================================================================== */
@@ -87,8 +87,10 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const loadScript=src=>new Promise(r=>{const s=document.createElement('script');s.src=src;s.onload=r;s.onerror=r;document.head.appendChild(s)});
 
-/* ---------- âm thanh Tết dùng chung (tet.js) ---------- */
-const T=()=>window.TET,snd=k=>{const t=T();if(t)t.snd[k]()};
+/* ---------- âm thanh dùng chung (vuon.js, mùa Tết thêm tet.js) ---------- */
+const T=()=>window.TET,VN=()=>window.VUON,snd=k=>{const v=VN();if(v)return v.sfx(k);const t=T();if(t)t.snd[k]()};
+/* đồ Tết đang bật? (chị bật tắt ở bảng Đổi vườn) */
+const coTet=()=>VN()?VN().tet:true;
 /* ---------- nhạc nền: dùng chung pu-music.js (hộp nhạc hoặc YouTube + âm lượng) ---------- */
 const muLabel=()=>window.PUM&&PUM.on()?'🎵 Nhạc: bật':'🔇 Nhạc: tắt';
 const muSync=()=>document.querySelectorAll('.pu-mu').forEach(b=>{b.textContent=muLabel();b.setAttribute('aria-pressed',!!(window.PUM&&PUM.on()))});
@@ -138,8 +140,9 @@ const CSS=`
 .pu-card{width:min(520px,100%);max-height:92vh;overflow:auto;background:#fff;color:#4a1407;border:3px solid #4a1407;border-radius:22px;box-shadow:8px 8px 0 #4a1407;padding:22px}
 .pu-card h2{margin:0;font:400 clamp(24px,3.6vw,32px)/1.2 "Paytone One","Be Vietnam Pro";letter-spacing:-.02em}
 .pu-card .pu-x{font:400 36px/1.1 "Great Vibes",cursive;color:#c8161d;margin:0 0 6px}
-.pu-ov.pu-tet{background:none;backdrop-filter:none}.pu-ov .tt-nen{position:absolute;inset:0;width:100%;height:100%}.pu-ov .pu-dc{position:absolute;pointer-events:none}.pu-ov .pu-dc svg{display:block;width:100%;height:auto;overflow:visible}.pu-dc.tr{right:0;top:0;width:clamp(150px,26vw,380px)}.pu-dc.bl{left:2vw;bottom:8px;width:clamp(150px,27vw,390px)}.pu-dc.br{right:2vw;bottom:2px;width:clamp(90px,16vw,230px)}.pu-ov .pu-card{position:relative;z-index:2}.pu-ic svg{width:78px;height:78px;display:block}
-@media(max-width:900px){.pu-dc.bl,.pu-dc.br{opacity:.55}}
+.pu-ov.pu-tet{background:#cfe6d6;backdrop-filter:none}.pu-canh{position:absolute;inset:0;overflow:hidden}.pu-ov .pu-card{position:relative;z-index:2}.pu-ov .pu-dv{position:absolute;right:16px;top:16px;z-index:3}.pu-ic svg{width:92px;height:92px;display:block;overflow:visible}
+.pu-dai{position:relative;display:block;height:clamp(160px,28vh,250px);overflow:hidden;background:#cfe6d6}.pu-dai .pu-canh{--cao:clamp(160px,28vh,250px)}.pu-dai .pu-btn{position:absolute;right:16px;top:14px;z-index:2}.pu-dai::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--pv-nen,#fdf8ea);clip-path:ellipse(62% 100% at 50% 100%);pointer-events:none}
+@media print{.pu-dai,.pu-dock,.pu-lights,.pu-snow{display:none!important}}
 .pu-card p{margin:8px 0;color:#4d5a4f;font-size:15px}
 .pu-in{width:100%;min-height:54px;border:3px solid #4a1407;border-radius:14px;padding:8px 16px;font-size:20px;font-weight:800;margin:12px 0}
 .pu-ta{width:100%;min-height:180px;border:3px solid #4a1407;border-radius:14px;padding:10px 14px;font-size:16px;font-weight:600;line-height:1.5}
@@ -209,7 +212,7 @@ const CSS=`
 `;
 function mount(){
   if(!document.getElementById('pu-font')){const l=document.createElement('link');l.id='pu-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,600;0,800;0,900;1,900&family=Great+Vibes&family=Paytone+One&display=swap';document.head.appendChild(l)}
-  const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+  const st=document.createElement('style');st.textContent=VN()?MAU.chu(CSS):CSS;document.head.appendChild(st);
 }
 const el=(h)=>{const d=document.createElement('div');d.className='pu';d.innerHTML=h;document.body.appendChild(d);return d};
 let toastT;function toast(t){let d=document.querySelector('.pu-toast');if(!d){d=document.createElement('div');d.className='pu pu-toast';document.body.appendChild(d)}d.textContent=t;d.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>d.style.display='none',2600)}
@@ -218,6 +221,7 @@ P.toast=toast;
 
 /* ---------- trang trí Tết chung: dây hoa mai treo + hoa mai rơi ---------- */
 function tetDeco(){const t=T();if(!t)return;
+  if(!coTet()){document.querySelectorAll('.pu-lights,.pu-snow').forEach(e=>e.remove());P.snow=null;return}if(document.querySelector('.pu-snow'))return;
   if(!document.querySelector('.pu-lights')){const l=document.createElement('div');l.className='pu pu-lights';l.setAttribute('aria-hidden','true');const n=Math.max(8,Math.round(innerWidth/44));
     l.innerHTML=Array.from({length:n},(_,i)=>`<svg viewBox="0 0 40 50"><path d="M20 0V12" stroke="#e39a00" stroke-width="3"/>${i%4===3?t.U('den',7,0,26,48):t.U('mai',2,10,36,36)}</svg>`).join('');document.body.appendChild(l)}
   let on=LS.get('pu-snow-lesson',!document.querySelector('[class*="snow"],[id*="snow"]'));
@@ -241,21 +245,29 @@ function nameSwap(){ if(document.documentElement.dataset.noswap)return;
   new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fixT(m.target);else m.addedNodes.forEach(n=>{if(n.nodeType===3)fixT(n);else if(n.nodeType===1&&!n.closest('.pu'))fix(n)})}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 }
 
+/* Lời chào và biểu tượng Tết viết sẵn trong bài: tắt đồ Tết thì đổi thành lời chào khu vườn, bật lại thì trả về như cũ */
+function chuTet(){ if(!VN())return;const goc=new WeakMap(),D=[[/Chúc [Mm]ừng [Nn]ăm [Mm]ới/g,'Chào mừng'],[/🐐/gu,'🌻'],[/hoa mai/g,'hoa'],[/Tết Review/g,'Garden Review']],CO=/Chúc [Mm]ừng [Nn]ăm [Mm]ới|🐐|hoa mai|Tết Review/u;
+  const mot=t=>{const cu=goc.get(t);if(cu&&t.data===cu[1])t.data=cu[0];if(!CO.test(t.data)||coTet()||!t.parentElement||t.parentElement.closest('.pu,script,style,textarea'))return;const g=t.data;let m=g;for(const[a,b]of D)m=m.replace(a,b);goc.set(t,[g,m]);t.data=m};
+  const het=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(mot)};
+  het(document.body);VN().onChange(()=>het(document.body));
+  new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>n.nodeType===3?mot(n):n.nodeType===1&&het(n))}).observe(document.body,{childList:true,subtree:true});
+}
+
 /* ---------- cổng vào bài: Lớp đông / Lớp 1 học sinh ---------- */
 const rosterKey=()=>'pu-roster';
 const SS={get(k,d){try{const v=sessionStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function gate(){return new Promise(done=>{
   const m=lessonMeta();const last=LS.get('pu-name','');const sess=SS.get('pu-session',null);
-  const fin=(name,mode,roster,cls)=>{cls=String(cls||(mode==='solo'?name:'Lớp đông')).trim();P.name=name;P.mode=mode;P.roster=roster;P.cls=cls;window.PU_STUDENT=name;window.PU_MODE=mode;window.PU_ROSTER=roster;window.PU_CLASS=cls;SS.set('pu-session',{name,mode,roster,cls});openMark();box.remove();SFX.pick();done()};
+  const fin=(name,mode,roster,cls)=>{cls=String(cls||(mode==='solo'?name:'Lớp đông')).trim();P.name=name;P.mode=mode;P.roster=roster;P.cls=cls;window.PU_STUDENT=name;window.PU_MODE=mode;window.PU_ROSTER=roster;window.PU_CLASS=cls;SS.set('pu-session',{name,mode,roster,cls});openMark();boCanh&&boCanh();box.remove();SFX.pick();done()};let boCanh=null;
   const open=Object.entries(LS.get(OPK(),{})).sort((a,b)=>b[1].t-a[1].t);const clsL=LS.get('pu-classes',[]);
   const ago=t=>{const d=Math.round((Date.now()-t)/864e5);return d<1?'hôm nay':d===1?'hôm qua':d+' ngày trước'};
-  const box=el(`<div class="pu-ov${T()?' pu-tet':''}">${T()?T().scene()+['tr','bl','br'].map(k=>`<div class="pu-dc ${k}">${T().dc[k]()}</div>`).join(''):''}<div class="pu-card">
-   <p class="pu-x">Chúc Mừng Năm Mới!</p><h2>${esc(m.ten||document.title)}</h2>
+  const box=el(`<div class="pu-ov${VN()?' pu-tet':''}">${VN()?'<div class="pu-canh"></div><button class="pu-btn pu-dv" data-k="vuon">Đổi vườn</button>':''}<div class="pu-card">
+   <p class="pu-x">${coTet()?'Chúc Mừng Năm Mới!':'Welcome to the garden!'}</p><h2>${esc(m.ten||document.title)}</h2>
    <div id="puS1"><p>Hôm nay cô dạy lớp nào?</p>
     ${open.length?`<div class="pu-open"><b>📌 Đang học dở bài này</b> <small>(bấm để vào lại đúng chỗ đang học)</small><div class="pu-chips">${open.map(([c,v],i)=>`<button class="pu-pick pu-cont" data-k="op" data-i="${i}"><b>${v.mode==='group'?'👨‍👩‍👧‍👦 ':'⭐ '}${esc(c)}</b><small>${v.mode==='group'?v.roster.length+' HS · ':''}${ago(v.t)}</small></button>`).join('')}</div></div>`:''}
     ${sess&&!open.some(([c])=>c===sess.cls)?`<button class="pu-pick pu-cont" data-k="cont"><b>Tiếp tục như bài trước</b><small>${sess.mode==='group'?esc(sess.cls||'Lớp đông')+' · '+sess.roster.length+' học sinh':'Lớp 1 học sinh · '+esc(sess.name)}</small></button>`:''}
-    <div class="pu-two"><button class="pu-pick" data-k="group"><span class="pu-ic">${T()?T().ic('trong'):'👨‍👩‍👧‍👦'}</span><b>Lớp đông</b><small>Cô nhập tên HS hôm nay · random · thi đua</small></button>
-    <button class="pu-pick" data-k="solo"><span class="pu-ic">${T()?T().ic('lixi'):'⭐'}</span><b>Lớp 1 học sinh</b><small>Nhập tên em đó · nộp bài cho cô</small></button></div></div>
+    <div class="pu-two"><button class="pu-pick" data-k="group"><span class="pu-ic">${VN()?VN().chau(8):'👨‍👩‍👧‍👦'}</span><b>Lớp đông</b><small>Cô nhập tên HS hôm nay · random · thi đua</small></button>
+    <button class="pu-pick" data-k="solo"><span class="pu-ic">${VN()?VN().chau(7):'⭐'}</span><b>Lớp 1 học sinh</b><small>Nhập tên em đó · nộp bài cho cô</small></button></div></div>
    <div id="puS2" style="display:none"><p>Tên của em là gì?</p>
     <input class="pu-in" id="puName" maxlength="40" placeholder="Tên học sinh…" value="${esc(last)}" autocomplete="off">
     <div class="pu-row"><button class="pu-btn main" id="puGo">Vào làm bài →</button><button class="pu-link" data-k="back">← Quay lại</button></div>
@@ -267,10 +279,11 @@ function gate(){return new Promise(done=>{
     <textarea class="pu-ta" id="puRoster" placeholder="Nguyễn Văn An&#10;Trần Bảo Ngọc&#10;…"></textarea>
     <div class="pu-row"><button class="pu-btn lime" id="puGroupGo">Bắt đầu cả lớp →</button><button class="pu-link" data-k="back">← Quay lại</button><span id="puCnt" class="pu-cnt"></span></div></div>
   </div></div>`);
+  if(VN()){boCanh=VN().canh(box.querySelector('.pu-canh'))}
   const $b=s=>box.querySelector(s),show=n=>['puS1','puS2','puS3'].forEach((id,i)=>$b('#'+id).style.display=i===n?'block':'none');
   const inp=$b('#puName'),ta=$b('#puRoster');
   const cnt=()=>{$b('#puCnt').textContent=ta.value.split('\n').filter(x=>x.trim()).length+' học sinh'};ta.oninput=cnt;
-  box.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(!k)return;SFX.tap();const v=k.dataset.k;
+  box.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(!k)return;const v=k.dataset.k;if(v==='vuon')return VN().mo();SFX.tap();
     if(v==='cont')fin(sess.name,sess.mode,sess.roster,sess.cls);
     else if(v==='op'){const [c,o]=open[+k.dataset.i];const r=o.mode==='group'?(LS.get('pu-roster-'+c,null)||o.roster):o.roster;fin(o.name,o.mode,r,c)}
     else if(v==='solo'){show(1);setTimeout(()=>inp.focus(),30)}
@@ -316,15 +329,15 @@ function filesP(){const fs=lessonFiles();const p=openPanel(`<h3>📥 Tài liệu
 async function freshFiles(){const url=CFG().scriptUrl;if(!url||!LID)return;try{const r=await fetch(url+'?action=lessons');const j=await r.json();const m=(j.lessons||[]).find(x=>x.id===LID);if(!m)return;FRESH=m;
   const d=document.querySelector('.pu-dock');if(!d)return;let b=d.querySelector('.pu-fl');const n=lessonFiles().length;
   if(!n){if(b)b.remove();return}if(!b){b=document.createElement('button');b.dataset.a='files';b.className='pu-fl';const sub=d.querySelector('[data-a="submit"]');d.insertBefore(b,sub)}b.textContent='📥 Tài liệu ('+n+')'}catch(e){}}
-function meP(){const p=openPanel(`<h3>${P.mode==='group'?'Cả lớp đang làm':'Xin chào '+esc(P.name)+'!'}</h3><p>Bài: ${esc(lessonMeta().ten||'')}</p><div class="pu-row"><button class="pu-btn" data-x="change">Đổi tên / chế độ</button><button class="pu-btn" data-x="snow">${P.snowOn&&P.snowOn()?'Tắt hoa rơi':'Bật hoa rơi'}</button><button class="pu-btn" data-x="santa">${goatOn()?'🐐 Tắt chú dê khi sai':'🐐 Bật chú dê khi sai'}</button><button class="pu-btn" data-x="lixi">${lixiOn()?'🧧 Tắt tiền rơi khi đúng':'🧧 Bật tiền rơi khi đúng'}</button><button class="pu-btn" data-x="close">Đóng</button></div>`);
-  p.onclick=e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='change'){try{sessionStorage.removeItem('pu-session')}catch(e){}location.reload()}else if(x.dataset.x==='snow'){P.snow();meP()}else if(x.dataset.x==='santa'){LS.set('pu-santa',!goatOn());if(goatOn())goat();meP()}else if(x.dataset.x==='lixi'){LS.set('pu-lixi',!lixiOn());if(lixiOn())lixi(24);meP()}else closePanel()}}
+function meP(){const p=openPanel(`<h3>${P.mode==='group'?'Cả lớp đang làm':'Xin chào '+esc(P.name)+'!'}</h3><p>Bài: ${esc(lessonMeta().ten||'')}</p><div class="pu-row"><button class="pu-btn" data-x="change">Đổi tên / chế độ</button>${VN()?'<button class="pu-btn" data-x="vuon">🌿 Đổi vườn, bật tắt Tết</button>':''}${P.snow?`<button class="pu-btn" data-x="snow">${P.snowOn()?'Tắt hoa rơi':'Bật hoa rơi'}</button>`:''}<button class="pu-btn" data-x="santa">${coTet()?(goatOn()?'🐐 Tắt chú dê khi sai':'🐐 Bật chú dê khi sai'):(goatOn()?'🌧️ Tắt mây tưới cây khi sai':'🌧️ Bật mây tưới cây khi sai')}</button><button class="pu-btn" data-x="lixi">${coTet()?(lixiOn()?'🧧 Tắt tiền rơi khi đúng':'🧧 Bật tiền rơi khi đúng'):(lixiOn()?'🌸 Tắt cánh hoa khi đúng':'🌸 Bật cánh hoa khi đúng')}</button><button class="pu-btn" data-x="close">Đóng</button></div>`);
+  p.onclick=e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='change'){try{sessionStorage.removeItem('pu-session')}catch(e){}location.reload()}else if(x.dataset.x==='vuon'){closePanel();VN().mo()}else if(x.dataset.x==='snow'){P.snow();meP()}else if(x.dataset.x==='santa'){LS.set('pu-santa',!goatOn());if(goatOn())goat();meP()}else if(x.dataset.x==='lixi'){LS.set('pu-lixi',!lixiOn());if(lixiOn())lixi(24);meP()}else closePanel()}}
 
 /* đồng hồ */
 const TM=LS.get('pu-timer-'+LID,{dur:600,left:600,end:null});let tmI=null,clockEl=null;
 const fmt=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const left=()=>TM.end?(TM.end-Date.now())/1000:TM.left;
-function tick(){const l=left();if(!clockEl){clockEl=el('<div class="pu-clock" title="Bấm để mở đồng hồ"></div>').firstElementChild;clockEl.onclick=timerP}
-  clockEl.textContent=fmt(l);clockEl.classList.toggle('warn',TM.end&&l<=60);const d=document.getElementById('puTd');if(d)d.textContent=fmt(l);
+function tick(){const l=left();if(!clockEl){clockEl=el('<div class="pu-clock" title="Bấm để mở đồng hồ"></div>').firstElementChild;clockEl.onclick=timerP;clockEl.innerHTML='<b></b>';clockEl._bo=VN()?VN().bo(clockEl):null}
+  clockEl.querySelector('b').textContent=fmt(l);if(clockEl._bo)clockEl._bo.set(TM.dur?l/TM.dur:1);clockEl.classList.toggle('warn',TM.end&&l<=60);const d=document.getElementById('puTd');if(d)d.textContent=fmt(l);
   if(TM.end&&l<=0){TM.end=null;TM.left=0;LS.set('pu-timer-'+LID,TM);clearInterval(tmI);tmI=null;SFX.end();toast('Hết giờ rồi '+P.call()+'!')}}
 function runT(){if(!tmI)tmI=setInterval(tick,250);tick()}
 function timerP(){const p=openPanel(`<h3>Đồng hồ đếm ngược</h3><div class="pu-big" id="puTd" style="color:#0f3d2a">${fmt(left())}</div>
@@ -566,40 +579,63 @@ function endP(){const who=P.mode==='group'?'lớp '+P.cls:P.name;
 
 /* ---------- khởi động ---------- */
 
-/* ---------- tone màu chung của web: Tết mai vàng (đổi luôn bảng màu Noel cũ CU sang bảng mới) ----------
-   Tự đổi màu bài lúc chạy (bài mới sau này cũng theo). Bài không muốn đổi: <html data-notone>. */
+/* ---------- tone màu chung của web: theo khu vườn đang chọn ----------
+   Mọi màu cũ (Noel, Tết mai vàng, màu lạ cùng họ) đổi thành biến --pv* do vuon.js đặt trên <html>, nên đổi vườn là đổi màu ngay.
+   Tự chạy với mọi bài, kể cả bài mới. Bài không muốn đổi: <html data-notone>. */
 function toneOn(){return !document.documentElement.hasAttribute('data-notone')}
-function retone(){
+const MAU=(()=>{
   const hex=n=>'#'+n.map(x=>x.toString(16).padStart(2,'0')).join('');
-  const CU={"#3a1806":"#4a1407","#562400":"#5a1a0a","#8f0500":"#c8161d","#650300":"#8f0c12","#f7e3de":"#ffe6da","#ecc4bd":"#ffc9b5","#fffbe9":"#fff3c4","#ffecc5":"#ffdf7a","#fff4dc":"#fff8de","#f0d6ad":"#f6cd62","#c8913a":"#e39a00","#9c5a1f":"#86543a","#044529":"#2f7a34","#02301c":"#1f5a26","#e4efe7":"#e6f4d4","#c8ddcf":"#c5e3a0"},OUT=new Set(Object.values(CU));
-  const map=(r,g,b)=>{const h0=hex([r,g,b]);if(CU[h0])return CU[h0];if(OUT.has(h0))return null;r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;
+  /* bảng Noel cũ + bảng Tết -> tên biến */
+  const CU={"#3a1806":"ink","#562400":"cac","#8f0500":"red","#650300":"redd","#f7e3de":"hong","#ecc4bd":"hong2","#fffbe9":"nen","#ffecc5":"soft","#fff4dc":"nen2","#f0d6ad":"soft2","#c8913a":"phu","#9c5a1f":"mut","#044529":"grn","#02301c":"grnd","#e4efe7":"la","#c8ddcf":"la2",
+   "#4a1407":"ink","#5a1a0a":"cac","#c8161d":"red","#8f0c12":"redd","#ffe6da":"hong","#ffc9b5":"hong2","#fff3c4":"nen","#ffdf7a":"soft","#fff8de":"nen2","#f6cd62":"soft2","#e39a00":"phu","#86543a":"mut","#2f7a34":"grn","#1f5a26":"grnd","#e6f4d4":"la","#c5e3a0":"la2","#ffc21a":"vang"};
+  const ten=(r,g,b)=>{const h0=hex([r,g,b]);if(CU[h0])return CU[h0];r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;
     if(d){s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}
-    if(s<.15){return l<.25?'#4a1407':null}
-    if(h<14||h>=330){if(l>=.9)return'#ffe6da';if(l>=.78)return'#ffc9b5';return l<.33?'#8f0c12':'#c8161d'}
-    if(h<60){if(l>=.95)return'#fff3c4';if(l>=.86)return'#ffdf7a';if(l>=.74)return'#f6cd62';if(h>=38&&l>.45)return'#e39a00';return l<.42?'#5a1a0a':'#86543a'}
-    if(h<100){if(l>=.55)return l>=.9?'#fff8de':'#ffdf7a';return'#2f7a34'}
-    if(h<200){if(l>=.9)return'#e6f4d4';if(l>=.78)return'#c5e3a0';return l<.28?'#1f5a26':'#2f7a34'}
+    if(s<.15)return l<.25?'ink':null;
+    if(h<14||h>=330){if(l>=.9)return'hong';if(l>=.78)return'hong2';return l<.33?'redd':'red'}
+    if(h<60){if(l>=.95)return'nen';if(l>=.86)return'soft';if(l>=.74)return'soft2';if(h>=38&&l>.45)return'phu';return l<.42?'cac':'mut'}
+    if(h<100){if(l>=.55)return l>=.9?'nen2':'soft';return'grn'}
+    if(h<200){if(l>=.9)return'la';if(l>=.78)return'la2';return l<.28?'grnd':'grn'}
     return null};
-  const HEX=/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g,RGB=/rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(,\s*[\d.]+\s*)?\)/g;
-  const fix=v=>v.replace(HEX,m=>{let t=m.slice(1);if(t.length<5)t=[...t.slice(0,3)].map(c=>c+c).join('')+(t[3]?t[3]+t[3]:'');const n=map(parseInt(t.slice(0,2),16),parseInt(t.slice(2,4),16),parseInt(t.slice(4,6),16));return n?n+(t.slice(6,8)):m})
-    .replace(RGB,(m,a,b,c,al)=>{const n=map(+a,+b,+c);if(!n)return m;const R=parseInt(n.slice(1,3),16),G=parseInt(n.slice(3,5),16),B=parseInt(n.slice(5,7),16);return al?`rgba(${R},${G},${B}${al})`:`rgb(${R},${G},${B})`});
-  const doStyle=st=>{const t=st.cssText;if(!t||!/#|rgb/.test(t))return;const n=fix(t);if(n!==t)st.cssText=n};
+  const HEX=/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g,RGB=/rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*([\d.]+)\s*)?\)/g;
+  const mau=v=>v.replace(HEX,m=>{let t=m.slice(1);if(t.length<5)t=[...t].map(c=>c+c).join('');const n=ten(...[0,2,4].map(i=>parseInt(t.slice(i,i+2),16)));if(!n)return m;const a=t.slice(6);return a&&a!=='ff'?`rgba(var(--pv-${n}3),${(parseInt(a,16)/255).toFixed(2)})`:`var(--pv-${n})`})
+    .replace(RGB,(m,a,b,c,al)=>{const n=ten(+a,+b,+c);return !n?m:al!==undefined&&+al<1?`rgba(var(--pv-${n}3),${al})`:`var(--pv-${n})`});
+  /* viền đậm và bóng cứng kiểu cũ -> viền nhạt, bóng mềm. dam = biến riêng của bài đang mang màu chữ đậm */
+  const dam=new Set(['--pv-ink','--pv-cac']),D='var\\((--[\\w-]+)(?:,[^()]*)?\\)';
+  const VIEN=new RegExp('(^|[;{\\s])(border(?:-(?:top|left|right|bottom))?:\\s*[^;{}]*?(?:solid|double)\\s+)'+D,'g'),BONG=new RegExp('(-?[\\d.]+)px\\s+(-?[\\d.]+)px\\s+0(?:px)?(?:\\s+0(?:px)?)?\\s+'+D,'g'),
+   BONG2=new RegExp(D+'\\s+(-?[\\d.]+)px\\s+(-?[\\d.]+)px\\s+0px(?:\\s+0px)?','g');
+  const bong=(m,x,y)=>{const k=Math.min(8,Math.max(Math.abs(x),Math.abs(y)));return k?`0 ${Math.ceil(k*.7)}px ${Math.round(k*3)}px rgba(var(--pv-ink3),.15)`:m};
+  const mem=v=>v.replace(VIEN,(m,a,b,c)=>dam.has(c)?a+b+'rgba(var(--pv-ink3),.2)':m).replace(BONG,(m,x,y,c)=>dam.has(c)?bong(m,x,y):m).replace(BONG2,(m,c,x,y)=>dam.has(c)?bong(m,x,y):m);
+  return{mau,mem,dam,chu:v=>mem(mau(v))}})();
+function retone(){
+  const HAS=/#|rgb|var\(/;
+  const doStyle=st=>{const t=st.cssText;if(!t||!HAS.test(t))return;const n=MAU.chu(t);if(n!==t)st.cssText=n};
+  /* biến màu của bài: --ink:#4a1407 … trỏ về màu chữ đậm thì viền dùng biến đó cũng làm mềm */
+  const bien=rs=>{for(const r of rs){if(r.style)for(const k of r.style)if(k.startsWith('--')&&k.indexOf('--pv-')){const v=MAU.mau(r.style.getPropertyValue(k)).trim();if(/^var\(--pv-(ink|cac)\)$/.test(v))MAU.dam.add(k);else MAU.dam.delete(k)}if(r.cssRules)bien(r.cssRules)}};
   const doRules=rs=>{for(const r of rs){if(r.style)doStyle(r.style);if(r.cssRules)doRules(r.cssRules)}};
   const done=new WeakSet();
-  const sheets=()=>{for(const sh of document.styleSheets){if(done.has(sh))continue;try{doRules(sh.cssRules);done.add(sh)}catch(e){done.add(sh)}}};
-  const skip=e=>e.closest&&e.closest('.pu-bbar');/* ô màu bút ghi chú giữ đúng màu */
+  const sheets=()=>{for(const f of [bien,doRules])for(const sh of document.styleSheets){if(done.has(sh))continue;try{f(sh.cssRules)}catch(e){}if(f===doRules)done.add(sh)}};
+  const skip=e=>e===document.documentElement||(e.closest&&e.closest('.pu-bbar'));/* ô màu bút ghi chú giữ đúng màu */
   const inl=root=>{(root.querySelectorAll?root.querySelectorAll('[style]'):[]).forEach(e=>{if(!skip(e))doStyle(e.style)});if(root.style&&!skip(root))doStyle(root.style)};
   sheets();inl(document.documentElement);
   let busy=false;new MutationObserver(ms=>{if(busy)return;busy=true;try{sheets();for(const m of ms){if(m.type==='attributes'){if(m.target.style&&!skip(m.target))doStyle(m.target.style)}else m.addedNodes.forEach(n=>{if(n.nodeType===1)inl(n)})}}finally{busy=false}})
     .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['style']});
 }
 
-/* ---------- ĐÚNG: tiền lì xì rơi · SAI: chú dê phun cỏ / lè lưỡi (tet.js) ----------
+/* ---------- dải vườn ở đầu bài: cuộn xuống là khuất, bấm vào người thì chào. Tắt trong bảng Đổi vườn, hoặc <html data-novuon> ---------- */
+let boDai=null;
+function daiVuon(){const b=document.body,D=document.documentElement;const muon=VN()&&VN().st.canh==='on'&&toneOn()&&!window.PU_GAMEMUSIC&&!D.hasAttribute('data-novuon');
+  if(!muon){if(boDai){boDai();boDai=null}return}if(boDai)return;
+  /* bài khoá khung vừa đúng màn hình thì không chèn, kẻo mất phần dưới */
+  const cs=getComputedStyle(b);if(cs.overflowY==='hidden'||getComputedStyle(D).overflowY==='hidden'||/^(flex|inline-flex|grid)$/.test(cs.display)&&!/column/.test(cs.flexDirection))return;
+  const d=document.createElement('div');d.className='pu pu-dai';d.style.margin=`-${cs.paddingTop} -${cs.paddingRight} 0 -${cs.paddingLeft}`;d.innerHTML='<div class="pu-canh"></div><button class="pu-btn">Đổi vườn</button>';
+  b.insertBefore(d,b.firstChild);const go=VN().canh(d.firstChild,'bai');d.lastChild.onclick=()=>VN().mo();boDai=()=>{go();d.remove()}}
+
+/* ---------- ĐÚNG: cánh hoa tung · SAI: mây tới tưới cây (vuon.js). Khi bật đồ Tết: tiền lì xì rơi · chú dê (tet.js) ----------
    Tự chạy khi bài gọi PU.sfx('ok'|'no'), hoặc khi ô vừa bấm bị đánh dấu đúng / sai bằng class.
    Tắt/bật ở nút tên góc dưới trái (pu-santa = chú dê, pu-lixi = tiền rơi). Bài có <html data-nosanta> thì không có chú dê. */
 const goatOn=()=>!('nosanta' in document.documentElement.dataset)&&LS.get('pu-santa',true),lixiOn=()=>LS.get('pu-lixi',true);
-function goat(){const t=T();if(t&&goatOn())t.goat()}
-function lixi(n){const t=T();if(t&&lixiOn())t.money(n)}
+function goat(){if(!goatOn())return;if(!coTet())return VN().mua();const t=T();if(t)t.goat()}
+function lixi(n){if(!lixiOn())return;if(!coTet())return VN().dung(undefined,undefined,n);const t=T();if(t)t.money(n)}
 P.santa=P.goat=goat;P.lixi=lixi;
 addEventListener('pointerdown',e=>{lastTap=Date.now();tapEl=e.target},true);
 /* bài tự có âm thanh riêng: nhìn class mới gắn vào ô vừa bấm */
@@ -656,11 +692,13 @@ function yleLock(){return new Promise(done=>{
 async function boot(){
   if(!window.PU_CONFIG)await loadScript(ROOT+'config.js');
   if(!window.PU_LESSONS)await loadScript(ROOT+'lessons.js');
-  mount();if(!window.TET)await loadScript(ROOT+'tet.js');try{tetDeco()}catch(e){}if(toneOn())try{retone()}catch(e){}
+  if(!window.TET)await loadScript(ROOT+'tet.js');if(!VN())await loadScript(ROOT+'vuon/vuon.js?v=1');mount();try{tetDeco()}catch(e){}if(VN())VN().onChange(()=>{try{tetDeco();daiVuon()}catch(e){}});if(toneOn())try{retone()}catch(e){}
   await yleLock();
   await gate();
+  try{daiVuon()}catch(e){}
   post(row('Vào bài'));
   try{nameSwap()}catch(e){}
+  try{chuTet()}catch(e){}
   TK='pu-thidua-'+LID+(P.cls?'-'+P.cls:'');
   try{document.dispatchEvent(new CustomEvent('pu:ready',{detail:{mode:P.mode,name:P.name,roster:P.roster.slice(),cls:P.cls}}))}catch(e){}
   for(const s of LOAD)await loadScript(new URL(s,location.href).href);

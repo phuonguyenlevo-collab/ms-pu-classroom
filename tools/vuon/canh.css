@@ -1,0 +1,54 @@
+/* CSS của cảnh vườn, nằm trong Shadow DOM nên không đụng CSS của bài. .vr = khung cảnh, mang data-n (tối), data-tet, data-roi */
+:host{display:block}
+.vr{position:absolute;inset:0;overflow:hidden}
+.vr.tran{overflow:visible}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vr.tran svg{overflow:visible}
+[data-tet="0"] .dtet{display:none}
+.s-night,.glow{opacity:0;transition:opacity 1.2s}[data-n="1"] :is(.s-night,.glow){opacity:1}
+.ff{animation:ff 7s var(--d) ease-in-out infinite}.cl{animation:cl 70s ease-in-out infinite alternate}.cl.b{animation-duration:110s}.brd{animation:brd 60s linear infinite}
+.fly{animation:fly 19s var(--d) ease-in-out infinite}.flap{animation:flap .5s ease-in-out infinite}.sw{animation:sw 5s ease-in-out infinite}.fw{animation:fw 4.5s var(--d) ease-out infinite}
+.nen{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none}.nen.day{object-fit:contain}
+.nen.mid{transform-origin:50% 74%;animation:nga 6.5s ease-in-out infinite}.nen.fg{transform-origin:50% 100%;animation:nga 7.5s -2s ease-in-out infinite}
+.nen:is(.mid,.fg){left:-.6%;width:101.2%;max-width:none}
+.wk{transform:translateX(300px);animation:wk var(--t) var(--d) linear infinite}.wk .lg{animation:lg 1.3s var(--d) ease-in-out infinite}.bb{animation:bb 1.3s ease-in-out infinite}.wh{animation:wh 3s linear infinite}
+.lay{animation:lay 6.5s var(--d) ease-in-out infinite}.cc{animation:cc 6.5s linear infinite}
+.roi{animation:roi var(--t) var(--d) linear infinite}.lat{animation:lat 4.4s var(--d) ease-in-out infinite}
+[data-roi=off] .roi{display:none}[data-roi=few] .roi-g:nth-child(3n+1) .roi,[data-roi=few] .roi-g:nth-child(3n+2) .roi{display:none}
+.gio{stroke-dasharray:32 103;stroke-dashoffset:0;opacity:0;animation:gio 12s var(--d) ease-in infinite}.gn{animation:gn 1s var(--d) linear infinite}
+.duoi{animation:duoi 3.4s ease-in-out infinite;transform-origin:14px -6px}.nhay{animation:nhay 6s var(--d) infinite}
+/* buổi tối: chỉ còn đèn đường, không có người */
+.toi{opacity:0;transition:opacity 1.2s;mix-blend-mode:multiply;-webkit-mask:var(--m) 50% 100%/cover no-repeat;mask:var(--m) 50% 100%/cover no-repeat}.day-t{-webkit-mask-size:contain;mask-size:contain}[data-n="1"] .toi{opacity:1}
+.dem{display:none}[data-n="1"] .dem{display:inline}[data-n="1"] .ngay{display:none}[data-n="1"] .life{opacity:.35}[data-tet="1"] .nt{display:none}
+.hl{transition:filter 1.2s}[data-n="1"] .hl{filter:brightness(.55) saturate(.8) hue-rotate(12deg)}
+/* bấm vào người, con vật */
+.nguoi,.thu{pointer-events:all;cursor:pointer;outline:none}.nguoi:focus-visible>rect,.thu:focus-visible>rect{stroke:#c4571a;stroke-width:4;rx:16}
+.vay{opacity:0}.dung .vay{opacity:1;animation:vay .55s ease-in-out infinite alternate}
+.wk.dung{animation-play-state:paused}.wk.dung :is(.lg,.wh,.bb){animation:none}.nhun{animation:nhun .5s ease-out 2;transform-box:fill-box;transform-origin:50% 100%}
+/* cảnh khuất màn hình thì đứng yên cho nhẹ máy */
+.vr.nghi *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.roi,.gio,.gn{display:none}}
+/* dải cảnh đầu bài */
+.vr.bai>*{--w:max(100vw,1000px);width:var(--w);height:calc(var(--w)*.5625);inset:auto;left:0;top:calc(var(--cao,212px) - var(--w)*.488)}
+@keyframes ff{0%,100%{opacity:0;transform:none}30%{opacity:.95}55%{opacity:.3;transform:translate(26px,-34px)}80%{opacity:.9;transform:translate(-14px,-52px)}}
+@keyframes cl{to{transform:translateX(150px)}}
+@keyframes brd{from{transform:translate(-560px,60px)}to{transform:translate(1300px,-60px)}}
+@keyframes fly{25%{transform:translate(60px,-46px) rotate(14deg)}50%{transform:translate(130px,-10px) rotate(-8deg)}75%{transform:translate(50px,30px) rotate(10deg)}}
+@keyframes flap{50%{transform:scaleX(.35)}}
+@keyframes sw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes fw{0%{transform:scale(.1);opacity:0}15%{opacity:1}55%{transform:scale(1);opacity:.9}80%,100%{transform:scale(1.1);opacity:0}}
+@keyframes wk{0%{transform:translateX(var(--a))}48.5%{transform:translateX(var(--b))}50%{transform:translateX(var(--b)) scaleX(-1)}98.5%{transform:translateX(var(--a)) scaleX(-1)}100%{transform:translateX(var(--a))}}
+@keyframes lg{0%,100%{transform:rotate(20deg)}50%{transform:rotate(-20deg)}}
+@keyframes bb{0%,50%,100%{transform:none}25%,75%{transform:translateY(-3px) rotate(.8deg)}}
+@keyframes wh{to{transform:rotate(360deg)}}
+@keyframes lay{0%,100%{transform:rotate(calc(1deg*var(--g)))}35%{transform:rotate(calc(-5deg*var(--g)))}50%{transform:rotate(calc(-2deg*var(--g)))}62%{transform:rotate(calc(-6deg*var(--g)))}}
+@keyframes cc{0%{transform:rotate(0)}40%{transform:rotate(-900deg)}100%{transform:rotate(-1440deg)}}
+@keyframes roi{0%{transform:none;opacity:0}6%{opacity:1}45%{transform:translate(calc(var(--x)*.35),420px)}60%{transform:translate(calc(var(--x)*1.2),540px)}92%{opacity:1}100%{transform:translate(calc(var(--x)*1.6),930px);opacity:0}}
+@keyframes lat{0%,100%{transform:rotate(0) scaleX(1)}25%{transform:rotate(70deg) scaleX(.4)}50%{transform:rotate(160deg) scaleX(1)}75%{transform:rotate(250deg) scaleX(.5)}}
+@keyframes gio{0%{stroke-dashoffset:0;opacity:0}4%{opacity:.75}20%{opacity:.7}26%,100%{stroke-dashoffset:-135;opacity:0}}
+@keyframes gn{0%{transform:none;opacity:1}100%{transform:translate(14px,58px);opacity:0}}
+@keyframes duoi{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(12deg)}}
+@keyframes nhay{0%,70%,82%,94%,100%{transform:none}76%,88%{transform:translateY(-12px)}}
+@keyframes nga{0%,100%{transform:skewX(.25deg)}35%{transform:skewX(-1.1deg)}50%{transform:skewX(-.6deg)}62%{transform:skewX(-1.3deg)}}
+@keyframes vay{from{transform:rotate(-14deg)}to{transform:rotate(20deg)}}
+@keyframes nhun{40%{transform:translateY(-12px) scale(.98,1.03)}}

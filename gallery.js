@@ -15,86 +15,44 @@ const row=()=>H.LESSONS.find(l=>l.id===GID);
 const list=()=>{const r=row();return r&&Array.isArray(r.files)?r.files:DEF};
 
 const css=document.createElement('style');css.textContent=`
-.wrap{max-width:1600px}
-section.hero.wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(24px,4vw,72px);padding-block:clamp(20px,3vw,44px) clamp(28px,3.5vw,52px)}
-section.hero .copy .xmas{font-size:clamp(30px,3vw,46px)}
-section.hero .copy h1{font-size:clamp(40px,4.6vw,76px)}
-section.hero .copy .sub{margin:22px 0 26px;font:400 clamp(17px,1.75vw,28px)/1.25 "Paytone One","Be Vietnam Pro",sans-serif;white-space:nowrap;color:var(--garland);letter-spacing:.01em}
-@media(max-width:860px){section.hero .copy .sub{font-size:clamp(16px,4.6vw,26px)}}
-.hero .cta{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:0}
-.hero .cta .btn{padding:10px 18px;font-size:16px}
-.hero .stats{display:contents}
-.hero .stats .stat:not(.dlst){display:none}
-.hero .stats .dlst{transform:none!important;min-height:52px;padding:8px 16px;gap:10px;font-size:15px;border-radius:14px;box-shadow:4px 4px 0 var(--cacao)}
-.hero .stats .dlst b{font-size:22px}
-.gthumbs{display:flex;gap:12px;margin-top:30px;overflow-x:auto;padding:4px 6px 10px 2px;scrollbar-width:thin;scroll-snap-type:x mandatory}
-.gthumbs button{flex:0 0 auto;width:clamp(96px,10vw,128px);aspect-ratio:4/3;padding:0;border:3px solid var(--cacao);border-radius:12px;overflow:hidden;background:var(--cookie);cursor:pointer;box-shadow:4px 4px 0 var(--cacao);scroll-snap-align:start;transition:transform .15s,box-shadow .15s,opacity .15s;opacity:.78}
-.gthumbs button:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--cacao);opacity:1}
-.gthumbs button[aria-current=true]{opacity:1;border-color:var(--ribbon);box-shadow:4px 4px 0 var(--ribbon);transform:rotate(-2deg)}
-.gthumbs img{width:100%;height:100%;object-fit:cover;display:block}
-.gal{margin:0;background:var(--garland);border:3px solid var(--cacao);border-radius:26px;padding:clamp(12px,1.6vw,20px) clamp(12px,1.6vw,20px) 14px;box-shadow:7px 7px 0 var(--cacao);position:relative}
-.gstage{position:relative;aspect-ratio:4/3;border:4px solid var(--acc);border-radius:14px;overflow:hidden;background:#1c120c;touch-action:pan-y}
-.gsl{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
-.gsl.on{opacity:1;z-index:1}
-.gsl .bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.7)}
-.gsl .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.gsl.on .fg{animation:gkb 7s ease-out both}
-@keyframes gkb{from{transform:scale(1.04)}to{transform:scale(1)}}
-.garr{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:52px;height:52px;display:grid;place-items:center;border:3px solid var(--cacao);border-radius:50%;background:var(--cookie);color:var(--cacao);font:900 26px/1 system-ui;cursor:pointer;box-shadow:3px 3px 0 var(--cacao);transition:transform .12s}
-.garr:hover{transform:translateY(-50%) scale(1.08)}
-.garr:active{transform:translateY(-50%) scale(.95)}
-.garr.p{left:12px}.garr.n{right:12px}
-.gcnt{position:absolute;right:12px;bottom:12px;z-index:3;background:rgba(90,26,10,.82);color:var(--cookie);font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
-.gplay{position:absolute;left:12px;bottom:12px;z-index:3;width:34px;height:34px;border:0;border-radius:50%;background:rgba(90,26,10,.82);color:var(--cookie);cursor:pointer;font-size:13px}
-.gcap{margin:14px 0 2px;text-align:center;color:var(--cookie);font:400 clamp(19px,2vw,26px)/1.2 "Paytone One","Be Vietnam Pro",sans-serif}
-.gsub{min-height:1.4em;text-align:center;color:var(--cookie);opacity:.85;font-size:14px;margin:2px 0 0}
-.gdots{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:8px}
-.gdots button{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:rgba(255,223,122,.4);cursor:pointer;transition:width .2s,background .2s}
-.gdots button[aria-current=true]{width:26px;background:var(--cookie)}
-.gedit{position:absolute;top:-14px;right:18px;z-index:4;border:3px solid var(--cacao);border-radius:999px;background:var(--cookie);color:var(--cacao);font-weight:800;font-size:13px;padding:5px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--cacao)}
-.gempty{position:absolute;inset:0;display:grid;place-items:center;color:var(--cookie);font-weight:700;text-align:center;padding:20px}
-@media(max-width:860px){section.hero.wrap{grid-template-columns:minmax(0,1fr)}.garr{width:42px;height:42px;font-size:20px}.gthumbs{display:none}}
+.gstage{position:relative;aspect-ratio:4/2.75;border-radius:8px;overflow:hidden;background:#33291f;touch-action:pan-y}
+.gsl{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}.gsl.on{opacity:1;z-index:1}
+.gsl .bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.8)}
+.gsl .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.gsl.on .fg{animation:gkb 7s ease-out both}@keyframes gkb{from{transform:scale(1.04)}to{transform:scale(1)}}
+.gcap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:58px;color:#43301f;font:700 clamp(.95rem,1.5vw,1.3rem)/1.15 Fraunces,serif;text-align:center;text-wrap:balance}
+.garr{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--a2);color:#fff;font:700 1.5rem/1 Fraunces,serif}
+.gplay,.gcnt{position:absolute;bottom:8px;z-index:3;background:#33291fb8;color:#fff;font:800 13px/1 Nunito,sans-serif}.gplay{left:8px;width:36px;height:36px;border:0;border-radius:50%}.gcnt{right:8px;padding:6px 10px;border-radius:99px}
+.gedit{position:absolute;top:8px;right:8px;z-index:4;border:0;border-radius:99px;background:#fffefb;color:#33291f;font-weight:800;font-size:15px;min-height:42px;padding:5px 15px}
+.gempty{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;text-align:center;padding:20px}
 /* trang quản lý kho ảnh */
 .gm-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 16px}
 .gm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
-.gm-it{border:3px solid var(--cacao);border-radius:16px;background:#fffdf4;overflow:hidden;box-shadow:4px 4px 0 var(--cacao);display:flex;flex-direction:column}
-.gm-it.first{border-color:var(--ribbon);box-shadow:4px 4px 0 var(--ribbon)}
-.gm-ph{position:relative;aspect-ratio:4/3;background:#1c120c;overflow:hidden}
-.gm-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.gm-no{position:absolute;left:8px;top:8px;background:var(--cookie);border:2px solid var(--cacao);border-radius:999px;font-weight:900;font-size:13px;padding:1px 9px}
-.gm-it.first .gm-no{background:var(--ribbon);color:var(--cookie)}
-.gm-b{display:flex;flex-wrap:wrap;gap:6px;padding:10px}
-.gm-b input{flex:1 1 100%;min-height:38px;border:2px solid var(--cacao);border-radius:10px;padding:4px 10px;background:#fff;font-size:14px}
-.gm-b button{min-height:38px;padding:4px 10px;border:2px solid var(--cacao);border-radius:10px;background:var(--cookie);font-weight:800;font-size:13px;cursor:pointer}
-.gm-b button:disabled{opacity:.35;cursor:default}
-.gm-b .del{margin-left:auto;background:#f6d3cf}
-.gm-up{display:grid;place-items:center;min-height:200px;border:3px dashed var(--cacao);border-radius:16px;background:var(--lime2);cursor:pointer;font-weight:800;text-align:center;padding:16px;color:var(--cacao)}
-.gm-up:hover{background:var(--cookie)}
+.gm-it{border-radius:20px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}.gm-it.first{outline:4px solid var(--acc)}
+.gm-ph{position:relative;aspect-ratio:4/3;background:#33291f;overflow:hidden}.gm-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.gm-no{position:absolute;left:8px;top:8px;background:var(--card);border-radius:99px;font-weight:800;font-size:14px;padding:3px 11px}.gm-it.first .gm-no{background:var(--acc);color:var(--acT)}
+.gm-b{display:flex;flex-wrap:wrap;gap:6px;padding:10px}.gm-b input{flex:1 1 100%;min-height:42px;border:2px solid var(--line);border-radius:12px;padding:4px 10px;background:none;font-size:15px}
+.gm-b button{min-height:40px;padding:4px 12px;border:0;border-radius:99px;background:var(--soft);font-weight:800;font-size:14px}.gm-b button:disabled{opacity:.35;cursor:default}.gm-b .del{margin-left:auto;background:#b93a28;color:#fff}
+.gm-up{display:grid;place-items:center;min-height:200px;border:3px dashed var(--line);border-radius:20px;background:var(--soft);cursor:pointer;font-weight:800;text-align:center;padding:16px}
 `;document.head.appendChild(css);
 
 let cur=0,timer=null,paused=false,sig='';
-const host=$('gal'),thumbs=$('gThumbs');
+const host=$('gal');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function build(){
   const L=list();sig=JSON.stringify(L);if(cur>=L.length)cur=0;
   host.innerHTML=`${H.TEACH?'<button class="gedit" data-gedit>✏️ Sửa kho ảnh</button>':''}<div class="gstage" tabindex="0">${L.length?L.map((p,i)=>`<div class="gsl" role="group" aria-roledescription="ảnh" aria-label="Ảnh ${i+1} / ${L.length}"><img class="bg" alt="" data-i="${i}"><img class="fg" alt="${esc(p.c||'Ảnh lớp học của Ms. Pu')}" data-i="${i}"></div>`).join(''):'<div class="gempty">Chưa có ảnh nào. Cô sẽ cập nhật sớm nha!</div>'}
-  ${L.length>1?'<button class="garr p" aria-label="Ảnh trước">‹</button><button class="garr n" aria-label="Ảnh sau">›</button><button class="gplay" aria-label="Tạm dừng/tự chạy">❚❚</button>':''}${L.length?`<span class="gcnt"></span>`:''}</div>
-  <figcaption class="gcap">${CAP}</figcaption><p class="gsub"></p>${L.length>1?`<div class="gdots">${L.map((_,i)=>`<button aria-label="Xem ảnh ${i+1}" data-go="${i}"></button>`).join('')}</div>`:''}`;
-  thumbs.innerHTML=L.map((p,i)=>`<button data-go="${i}" aria-label="Xem ảnh ${i+1}"><img loading="lazy" alt="" src="${esc(small(p))}"></button>`).join('');
-  thumbs.querySelectorAll('img').forEach((im,i)=>fb(im,L[i],480));
+  ${L.length>1?'<button class="gplay" aria-label="Tạm dừng/tự chạy">❚❚</button>':''}${L.length?`<span class="gcnt"></span>`:''}</div>
+  <figcaption class="gcap">${L.length>1?'<button class="garr p" aria-label="Ảnh trước">‹</button>':''}<span class="gten">${CAP}</span>${L.length>1?'<button class="garr n" aria-label="Ảnh sau">›</button>':''}</figcaption>`;
   show(cur,true);
 }
 function load(i){const L=list();if(!L.length)return;i=(i+L.length)%L.length;const p=L[i];
   host.querySelectorAll(`img[data-i="${i}"]`).forEach(im=>{if(!im.src){fb(im,p,1600);im.src=im.classList.contains('bg')?small(p):big(p)}})}
 function show(i,quiet){const L=list();if(!L.length)return;cur=(i+L.length)%L.length;
   host.querySelectorAll('.gsl').forEach((s,k)=>s.classList.toggle('on',k===cur));
-  host.querySelectorAll('.gdots button').forEach((b,k)=>b.setAttribute('aria-current',k===cur));
-  thumbs.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===cur));
   const c=host.querySelector('.gcnt');if(c)c.textContent=(cur+1)+' / '+L.length;
-  const s=host.querySelector('.gsub');if(s)s.textContent=L[cur].c||'';
+  host.querySelector('.gten').textContent=L[cur].c||CAP;
   load(cur);load(cur+1);load(cur-1);
-  const tb=thumbs.querySelector(`[data-go="${cur}"]`);if(tb&&!quiet&&thumbs.offsetParent)thumbs.scrollTo({left:tb.offsetLeft-thumbs.offsetLeft-8,behavior:'smooth'});
   if(!quiet&&typeof SFX!=='undefined'&&SFX.tap)SFX.tap();
   arm();
 }
@@ -102,10 +60,8 @@ function arm(){clearTimeout(timer);if(paused||reduce||list().length<2)return;tim
 host.addEventListener('click',e=>{
   if(e.target.closest('.garr.p'))show(cur-1);else if(e.target.closest('.garr.n'))show(cur+1);
   else if(e.target.closest('.gplay')){paused=!paused;e.target.closest('.gplay').textContent=paused?'▶':'❚❚';arm()}
-  else if(e.target.closest('[data-go]'))show(+e.target.closest('[data-go]').dataset.go);
-  else if(e.target.closest('[data-gedit]')){H.TVIEW='gal';render();document.getElementById('bai')?.scrollIntoView({behavior:'smooth'})}
+  else if(e.target.closest('[data-gedit]')){H.TVIEW='gal';render();document.getElementById('head')?.scrollIntoView({behavior:'smooth'})}
 });
-thumbs.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(+b.dataset.go)});
 host.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1)}else if(e.key==='ArrowRight'){e.preventDefault();show(cur+1)}});
 host.addEventListener('pointerenter',()=>clearTimeout(timer));host.addEventListener('pointerleave',arm);
 let sx=null;host.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
