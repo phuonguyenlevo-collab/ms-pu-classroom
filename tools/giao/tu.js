@@ -1,0 +1,11 @@
+/* Gom từ vựng có sẵn trong các bài → giao/tu.js (window.GIAO_TU) cho trang giao bài. Chạy: node tools/giao/tu.js */
+const fs=require('fs'),vm=require('vm'),path=require('path');const R=path.join(__dirname,'../..')+'/',ex=f=>fs.existsSync(R+f);
+const key=t=>String(t).replace(/<[^>]+>/g,'').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),hsh=t=>{let h=5381;for(const c of key(t))h=((h*33)^c.codePointAt(0))>>>0;return h.toString(36)};
+const load=(f,names)=>{const c={window:{}};vm.createContext(c);vm.runInContext(fs.readFileSync(R+f,'utf8')+(names?`;this.__o={${names}}`:''),c);return names?c.__o:c.window.UNIT};
+const out=[];const add=(id,g,t,rows,dir,aud)=>{const w=rows.map(([en,ipa,pos,vi,im,say])=>{const a=aud+hsh(say||en)+'.mp3',p=(im||[]).find(ex)||'';if(!ex(a))miss.push(en);return [en,ipa,pos,vi,p,ex(a)?a:'']});out.push({id,g,t,w})};const miss=[];
+for(let i=0;i<16;i++){const u='u'+String(i).padStart(2,'0'),d='bai/starters-gr/',U=load(d+u+'/data.js');add('grs-'+u,0,`Starters · ${i?'Unit '+i+' · ':''}${U.title}`,U.W.map(w=>[w[0],w[1],w[2],w[3],[`${d}img/${w[4].split('*')[0]}.svg`]]),d,d+'audio/')}
+for(let i=1;i<10;i++){const u='u0'+i,d='bai/movers-sm/',U=load(d+u+'/data.js');add('sm3-'+u,1,`Movers · Unit ${i} · ${U.title}`,U.W.map(w=>[w[0],w[1],w[2],w[3],[w[4].startsWith('b:')?`${d}${u}/img/${w[4].slice(2)}.jpg`:`${d}img/${w[4].split('*')[0]}.svg`]]),d,d+'audio/')}
+for(let i=7;i<13;i++){const d=`bai/ta6/u${String(i).padStart(2,'0')}/`,o=load(d+'data.js','LESSON,LEARN');add('ta6-u'+i,6,'Lớp 6 · '+o.LESSON.title,o.LEARN.sets.flatMap(s=>s.rows).map(r=>[r.w,r.ipa,r.pos,r.vi,[`${d}img/${r.em}.svg`]]),d,d+'audio/')}
+for(const [id,g] of [['LgEEyZzF4jUeQjjvQD4Gp6',7],['S8ktWAYL2PBzrZAmRQgcWe',8],['mBZx610YdKbJXcb4V0rxbe',9]]){const d=`bai/${id}/`,o=load(d+'data.js','LESSON,LEARN'),rows=(o.LEARN.vocab||o.LEARN.groups).flatMap(s=>s.rows||s.w);add(id,g,`Lớp ${g} · ${o.LESSON.title}`,rows.map(r=>[r.w,r.ipa,r.pos,r.m,[r.img?d+r.img:'',`${d}img/${r.em}.svg`],r.say]),d,d+'audio/')}
+fs.writeFileSync(R+'giao/tu.js','/* sinh bằng tools/giao/tu.js: [từ, IPA, loại, nghĩa, hình, mp3] */\nwindow.GIAO_TU=[\n'+out.map(x=>JSON.stringify(x)).join(',\n')+'\n];\n');
+console.log(out.map(x=>x.t+' '+x.w.length+' hình '+x.w.filter(w=>w[4]).length+' mp3 '+x.w.filter(w=>w[5]).length).join('\n'));console.log('thiếu mp3:',miss.join(', '));
