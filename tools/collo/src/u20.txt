@@ -1,0 +1,198 @@
+U 20~Relationships~Kết bạn, giữ liên lạc, yêu từ cái nhìn đầu tiên, rồi cầu hôn. Unit này toàn chuyện tim đập, học một lần là nhớ.
+S Kết bạn~Bắt đầu và lớn dần thành bạn thân.
+S Giữ liên lạc, mất liên lạc~Bạn chung, người quen sơ sơ.
+S Yêu~Từ cái nhìn đầu tiên tới buổi hẹn hò.
+S Gắn bó hay chia tay~Cam kết, cầu hôn, hợp nhau, chia tay.
+K form a friendship~hình thành tình bạn (trang trọng)
+K cement a friendship~làm tình bạn bền chặt hơn
+K spoil a friendship~làm hỏng tình bạn
+K special friends~những người bạn đặc biệt
+K desperately in love~yêu tha thiết
+K love sb unconditionally~yêu vô điều kiện
+C make friends~ˌmeɪk ˈfrendz~kết bạn~waving hand~1~make friends (with sb)~Friends luôn số nhiều: I made friends with her.~“Find friends” là lỗi rất hay gặp.~find friends~make friends~“friends” /frendz/, nghe như “frenz”.~ma(ke|kes|de|king) (\w+ )?(\w+ )?(\w+ )?(friends|friend)
+E Dogs help you make friends in the park.~Nuôi chó giúp bạn có bạn ở công viên.
+E I made friends with the lady at the bakery.~Mình kết bạn với cô ở tiệm bánh.
+E It’s hard to make friends when you’re shy.~Nhút nhát thì khó kết bạn.
+E Students make friends quickly in small classes.~Học sinh kết bạn nhanh ở các lớp nhỏ.
+T Tôi đã kết bạn với cô ấy ở trường đại học.~I made friends with her at {university|college}
+T Bạn sẽ có nhiều bạn mới.~{You'll|You will} make {a lot of|lots of|many} new friends
+G You can {make friends} with one kind question.~Một câu hỏi tử tế là đủ để kết bạn.
+C strike up a friendship~ˌstraɪk ʌp ə ˈfrendʃɪp~bắt đầu làm bạn~handshake~~strike up a friendship / conversation with sb~Bắt chuyện, làm quen một cách tự nhiên. Strike – struck.~Strike up a conversation nghĩa là bắt chuyện, rất hay dùng.~make up a friendship~strike up a friendship~“struck” /strʌk/.~(str(ike|ikes|iking|uck) up a (\w+ )?(friendship|conversation|chat)|friendship (\w+ )?(gr(ew|ows?|owing)))
+E We struck up a friendship over a broken lift.~Tụi mình thành bạn nhờ cái thang máy hư.
+E He can strike up a conversation with a tree.~Ảnh bắt chuyện với cái cây cũng được.
+E Our friendship grew after we left school.~Ra trường rồi tình bạn của tụi mình lại thân hơn.
+E Sport is an easy way to strike up a friendship.~Thể thao là cách dễ dàng để kết bạn.
+T Anh ấy bắt chuyện với tôi trên tàu.~He struck up a {conversation|chat} with me on the train
+T Họ bắt đầu làm bạn trong kỳ nghỉ.~They struck up a friendship {on holiday|on vacation|during the holiday}
+G She {struck up a friendship} with the old fisherman.~Cô ấy kết thân với ông lão đánh cá.
+C have a good relationship~hæv ə ˌɡʊd rɪˈleɪʃənʃɪp~có quan hệ tốt~heart hands~1~have a good / close relationship with sb~Người với người: relationship. Relations dùng cho các nước, công ty.~Không nói “have a good relation with my mom”.~have a good relation with~have a good relationship with~re-LA-tion-ship, nhấn “la”.~(good|close|great|bad|difficult|strong|healthy|better|warm|special) relationship
+E I have a good relationship with my boss. Mostly.~Mình với sếp quan hệ tốt. Phần lớn thời gian.
+E They have a close relationship and share one brain.~Hai đứa thân tới mức xài chung một bộ não.
+E She has a difficult relationship with her printer.~Quan hệ giữa cổ và cái máy in rất căng.
+E A good relationship with teachers helps children learn.~Quan hệ tốt với thầy cô giúp trẻ học tốt hơn.
+T Tôi có mối quan hệ tốt với bố mẹ.~I have a good relationship with my parents
+T Anna và Sam có mối quan hệ rất thân thiết.~Anna and Sam have a very close relationship
+G You need trust to {have a good relationship}.~Muốn có quan hệ tốt phải có lòng tin.
+C a close friend~ə ˌkloʊs ˈfrend~bạn thân~people hugging~1~a close friend / best friend / good friends~Best friend là thân nhất, chỉ một. Close friends có thể nhiều.~Không nói “near friend”. Thân tới mức nào: such close friends.~a near friend~a close friend~“close” kết /s/, “friend” đọc rõ /nd/.~(close|closest|best|good|special|lifelong) (friend|friends)
+E She’s a close friend. She knows where I hide chocolate.~Bạn thân đó. Cổ biết mình giấu sô-cô-la ở đâu.
+E We’ve been best friends since we were five.~Tụi mình là bạn thân từ năm tuổi.
+E A good friend tells you about the spinach.~Bạn tốt là phải nói cho mình biết răng dính rau.
+E Most people have only three or four close friends.~Phần lớn mọi người chỉ có ba bốn người bạn thân.
+T Cô ấy là một trong những người bạn thân của tôi.~{She's|She is} one of my {close|closest|best} friends
+T Chúng tôi là bạn thân từ hồi tiểu học.~{We've|We have} been {close|best|good} friends since {primary|elementary} school
+G {A close friend} can hear a lie in your “hello”.~Bạn thân nghe chữ “a lô” là biết bạn nói dối.
+C keep in touch~ˌkiːp ɪn ˈtʌtʃ~giữ liên lạc~mobile phone~1~keep / stay in touch (with sb)~Câu chào tạm biệt: Let’s keep in touch! Trang trọng: keep in contact.~Bắt đầu liên lạc: get in touch with.~keep contact in touch~keep in touch~“touch” /tʌtʃ/.~(ke(ep|eps|pt|eping)|stay(s|ed|ing)?|get(s|ting)?|got|are|be|is) in (touch|contact)
+E Let’s keep in touch! I mean it this time!~Giữ liên lạc nha! Lần này nói thiệt đó!
+E We keep in touch by sending bad photos.~Tụi mình giữ liên lạc bằng cách gửi hình xấu.
+E Get in touch if you need anything.~Cần gì thì liên lạc nha.
+E Video calls help families stay in touch.~Gọi video giúp các gia đình giữ liên lạc.
+T Chúng ta hãy giữ liên lạc nhé.~Let's {keep|stay} in {touch|contact}
+T Tôi vẫn giữ liên lạc với thầy giáo cũ.~I still {keep|stay} in {touch|contact} with my old teacher~{I'm|I am} still in {touch|contact} with my old teacher
+G Postcards were how we {kept in touch}.~Hồi đó tụi mình giữ liên lạc bằng bưu thiếp.
+C lose touch~ˌluːz ˈtʌtʃ~mất liên lạc~leaf fluttering in wind~1~lose touch / contact (with sb)~Không cãi nhau, chỉ dần dần không gặp nữa.~Không có the, không có my.~lose the contact with~lose touch with~“lose” /luːz/ kết /z/.~los(e|es|t|ing) (touch|contact)
+E We lost touch after college. My fault.~Học xong đại học tụi mình mất liên lạc. Lỗi tại mình.
+E Don’t lose touch with the people who feed you!~Đừng để mất liên lạc với người nấu cho mình ăn!
+E I lost contact with him when he moved.~Anh ấy dọn đi rồi mình mất liên lạc luôn.
+E Many adults lose touch with their school friends.~Nhiều người lớn mất liên lạc với bạn học cũ.
+T Tôi đã mất liên lạc với bạn học cũ.~{I've|I have} lost {touch|contact} with my old school friends~I lost {touch|contact} with my old school friends
+T Chúng tôi mất liên lạc khi cô ấy chuyển đi.~We lost {touch|contact} when she moved [away]
+G They {lost touch}, then met again in a lift.~Họ mất liên lạc, rồi gặp lại trong thang máy.
+C a mutual friend~ə ˌmjuːtʃuəl ˈfrend~bạn chung~busts in silhouette~~a mutual friend; meet through a mutual friend~Người mà cả hai cùng quen.~Mutual còn đi với respect: mutual respect, tôn trọng lẫn nhau.~a common friend both~a mutual friend~“mutual” /ˈmjuːtʃuəl/.~mutual (friend|friends|respect|interest|interests)
+E We met through a mutual friend.~Tụi mình quen nhau qua một người bạn chung.
+E We have nine mutual friends, and they all talk too much.~Tụi mình có chín người bạn chung, ai cũng nói nhiều.
+E A mutual friend told me you can sing.~Một người bạn chung kể mình nghe là bạn hát hay.
+E Good teams are built on mutual respect.~Nhóm tốt được xây trên sự tôn trọng lẫn nhau.
+T Chúng tôi quen nhau qua một người bạn chung.~We met through a mutual friend
+T Họ có nhiều bạn chung.~They have {many|a lot of|lots of} mutual friends
+G {A mutual friend} put us at the same table.~Một người bạn chung xếp tụi mình ngồi cùng bàn.
+C a casual acquaintance~ə ˌkæʒuəl əˈkweɪntəns~người quen sơ~bust in silhouette~~a casual acquaintance~Biết mặt, biết tên, chưa phải bạn.~Đừng dịch “người quen” là “known person”.~a known person~an acquaintance~a-CQUAIN-tance /əˈkweɪntəns/, chữ c câm.~(casual |old |new )?(acquaintance|acquaintances)
+E He’s just a casual acquaintance. I know his dog better.~Quen sơ thôi. Mình thân với con chó của ảnh hơn.
+E I bumped into an old acquaintance at the market.~Mình tình cờ gặp người quen cũ ở chợ.
+E An acquaintance offered me the job.~Một người quen giới thiệu việc cho mình.
+E Many jobs come through casual acquaintances.~Nhiều việc làm có được nhờ người quen sơ.
+T Anh ấy chỉ là người quen sơ của tôi.~{He's|He is} [just|only] a casual acquaintance [of mine]
+T Tôi có nhiều người quen nhưng ít bạn thân.~I have {many|a lot of|lots of} acquaintances but few close friends
+G {A casual acquaintance} lent her his car!~Người quen sơ mà cho cổ mượn xe luôn!
+C fall in love~ˌfɔːl ɪn ˈlʌv~yêu, phải lòng~smiling face with hearts~1~fall (madly) in love with sb~With, không phải to. Đang yêu: be in love with.~Dùng cho cả thành phố, món ăn: I fell in love with Hue.~fall in love to~fall in love with~“fell” /fel/, quá khứ của fall.~(f(all|alls|ell|alling|allen) (\w+ )?in love|(is|are|was|were|be|am|'m|'re) (\w+ )?in love)
+E I fell in love with the city in one day.~Mới một ngày mình đã mê thành phố này.
+E He fell madly in love with his piano teacher.~Ảnh yêu cô giáo dạy đàn say đắm.
+E Are you in love, or just hungry?~Bạn đang yêu hay chỉ đang đói?
+E In many films, enemies fall in love.~Trong nhiều phim, kẻ thù lại yêu nhau.
+T Họ yêu nhau ở đại học.~They fell in love at {university|college}
+T Tôi đã phải lòng thành phố này.~I fell in love with {this|the} city~{I've|I have} fallen in love with {this|the} city
+G They {fell in love} while waiting for a late train.~Họ yêu nhau trong lúc chờ chuyến tàu trễ.
+C love at first sight~ˌlʌv ət ˌfɜːrst ˈsaɪt~yêu từ cái nhìn đầu tiên~heart with arrow~1~It was love at first sight.~Không có a, không có the. Dùng nguyên cụm.~Đùa cũng được: Me and that cake? Love at first sight.~love from the first look~love at first sight~“sight” /saɪt/, gh câm.~(love )?at first sight
+E Me and this sofa? Love at first sight.~Mình với cái sofa này hả? Yêu từ cái nhìn đầu tiên.
+E Do you believe in love at first sight?~Bạn có tin vào tình yêu sét đánh không?
+E It wasn’t love at first sight. He was rude!~Đâu phải yêu từ cái nhìn đầu tiên. Ảnh vô duyên lắm!
+E For my grandparents, it was love at first sight.~Ông bà mình yêu nhau từ cái nhìn đầu tiên.
+T Đó là tình yêu từ cái nhìn đầu tiên.~It was love at first sight
+T Tôi không tin vào tình yêu từ cái nhìn đầu tiên.~I don't believe in love at first sight
+G He says it was {love at first sight}. She says it was rain.~Ảnh nói là tiếng sét ái tình. Cổ nói là tại mưa.
+C the love of my life~ðə ˌlʌv əv maɪ ˈlaɪf~tình yêu của đời tôi~heart with ribbon~~the love of my life~Người (hoặc món) mình yêu nhất đời.~Nhớ the: She’s the love of my life.~a love in my life~the love of my life~Nối “love of” thành /ˈlʌvəv/.~love of (my|your|his|her|their) (life|lives)
+E You’re the love of my life. Now pass the salt.~Em là tình yêu của đời anh. Giờ đưa anh hũ muối.
+E She met the love of her life at a bus stop.~Cô ấy gặp tình yêu đời mình ở trạm xe buýt.
+E Coffee is the love of my life.~Cà phê là tình yêu của đời mình.
+E He never forgot the love of his life.~Ông ấy không bao giờ quên tình yêu của đời mình.
+T Cô ấy là tình yêu của đời tôi.~{She's|She is} the love of my life
+T Anh ấy gặp tình yêu của đời mình ở Hội An.~He met the love of his life in Hoi An
+G Grandpa calls her {the love of his life} at breakfast.~Bữa sáng nào ông cũng gọi bà là tình yêu của đời ông.
+C go on a date~ˌɡoʊ ɑːn ə ˈdeɪt~đi hẹn hò~rose~1~go on a date with sb; ask sb out~Rủ ai đi chơi (ý hẹn hò): ask her out.~Date còn là ngày tháng, và quả chà là!~go to a dating~go on a date~“date” /deɪt/.~((go(es|ing|ne)?|went|been) on (a |our |their |my |her |his )?(\w+ )?dates?|ask(s|ed|ing)? (\w+ )out|(first|second|blind) date)
+E I’m going on a date tonight! What do I wear?~Tối nay mình đi hẹn hò! Mặc gì đây?
+E He asked her out with a paper boat.~Ảnh rủ cổ đi chơi bằng một chiếc thuyền giấy.
+E Our first date was in a car wash.~Buổi hẹn đầu của tụi mình là ở tiệm rửa xe.
+E Many couples go on a date after meeting online.~Nhiều cặp đi hẹn hò sau khi quen nhau trên mạng.
+T Tối nay cô ấy đi hẹn hò với Tom.~{She's|She is} going on a date with Tom tonight
+T Anh ấy đã rủ cô ấy đi chơi.~He asked her out
+G They {went on a date} and talked until the café closed.~Họ đi hẹn hò, nói chuyện tới lúc quán đóng cửa.
+C make a commitment~ˌmeɪk ə kəˈmɪtmənt~cam kết gắn bó~ring~~make a commitment (to sb / to doing sth)~Hứa nghiêm túc và lâu dài: trong tình yêu, công việc, học hành.~Chính tả: hai m, một t rồi ment.~do a commitment~make a commitment~co-MMIT-ment, nhấn giữa.~(commitment|commitments)
+E Buying a dog? That’s making a commitment!~Mua chó hả? Phải cam kết đó nha!
+E He’s ready to make a commitment to her.~Ảnh sẵn sàng gắn bó lâu dài với cổ.
+E Marriage is a big commitment. So is a gym.~Hôn nhân là cam kết lớn. Thẻ phòng gym cũng vậy.
+E The company made a commitment to use less plastic.~Công ty cam kết dùng ít nhựa hơn.
+T Họ đã sẵn sàng cam kết với nhau.~{They're|They are|They were} ready to make a commitment to each other
+T Chính phủ đã cam kết bảo vệ rừng.~The government {made|has made} a commitment to {protect|protecting} {the forests|forests}
+G She {made a commitment} to learn one new word a day.~Cô ấy cam kết mỗi ngày học một từ mới.
+C accept his proposal~əkˌsept hɪz prəˈpoʊzl~nhận lời cầu hôn~gem stone~~propose to sb; accept / turn down a proposal~Cầu hôn ai: propose to her. Nhận lời: accept, say yes.~Proposal còn là bản đề xuất trong công việc.~propose with her~propose to her~pro-PO-sal, nhấn giữa.~(propos(e|es|ed|ing) to|(accept|turn down|make|made)(ed|s|ing)? (\w+ )(\w+ )?(proposal|proposals))
+E He proposed to her in a supermarket!~Ảnh cầu hôn cổ ngay trong siêu thị!
+E She accepted his proposal before he finished.~Ảnh chưa nói hết cổ đã nhận lời.
+E Don’t propose to anyone on a full stomach. Or empty.~Đừng cầu hôn ai lúc no quá. Hay lúc đói quá.
+E The board accepted the proposal for a new park.~Ban quản lý chấp thuận đề xuất làm công viên mới.
+T Anh ấy cầu hôn cô ấy trên bãi biển.~He proposed to her on the beach
+T Cô ấy đã nhận lời cầu hôn của anh ấy.~She accepted his [marriage] proposal
+G She {accepted his proposal} with her mouth full.~Cô ấy nhận lời cầu hôn lúc miệng còn đầy bánh.
+C break up with~ˌbreɪk ˈʌp wɪð~chia tay với~broken heart~1~break up / split up (with sb)~Người yêu thì break up. Vợ chồng ra toà: get divorced.~Đừng lộn với break down (hư) hay break in (đột nhập).~break with my boyfriend~break up with my boyfriend~Nối “break up” thành /breɪˈkʌp/.~(br(eak|eaks|oke|oken|eaking) up|split up)
+E They broke up over a karaoke song.~Họ chia tay chỉ vì một bài karaoke.
+E Leo broke up with me by email!~Leo chia tay mình bằng email!
+E Relax. They split up every June.~Yên tâm. Tháng sáu nào họ chẳng chia tay.
+E Some couples break up because of distance.~Một số cặp chia tay vì khoảng cách.
+T Cô ấy chia tay bạn trai tuần trước.~She {broke up|split up} with her boyfriend last week~Last week[,] she {broke up|split up} with her boyfriend
+T Tại sao họ chia tay?~Why did they {break up|split up}
+G When we {broke up}, he kept the cat and I kept the plants.~Lúc chia tay, ảnh giữ con mèo, mình giữ mấy chậu cây.
+C have a lot in common~hæv ə ˌlɑːt ɪn ˈkɑːmən~có nhiều điểm chung~puzzle piece~1~have a lot / nothing / something in common (with sb)~Cùng sở thích, cùng tính nết.~In common không có s, không có the.~have many commons~have a lot in common~CO-mmon, nhấn đầu.~in common
+E We have a lot in common. We both hate mornings.~Tụi mình có nhiều điểm chung. Đều ghét buổi sáng.
+E They have nothing in common, but it works!~Họ chẳng có gì chung mà vẫn hợp!
+E What do cats and teenagers have in common? Sleep.~Mèo và tuổi teen giống nhau chỗ nào? Ngủ.
+E Successful people have one thing in common: patience.~Người thành công có một điểm chung: sự kiên nhẫn.
+T Chúng tôi có nhiều điểm chung.~We have {a lot|lots} in common
+T Họ không có điểm chung nào.~They have nothing in common~They don't have anything in common
+G You two {have a lot in common}. Same shoes!~Hai người giống nhau ghê. Giày cũng y chang!
+D cinema~Buổi hẹn đầu tiên~Zoe sắp vào rạp với Tom, gọi Hana ra góc.
+Z worry~I haven’t {gone on a date} in two years. My hands are wet!~Hai năm rồi mình chưa đi hẹn hò. Tay ướt mồ hôi nè!
+H calm warm~Breathe. How did you two meet?~Thở đi. Hai người quen nhau sao?
+Z calm~Through {a mutual friend}. We both know Ben.~Qua một người bạn chung. Hai đứa đều quen Ben.
+H joy~And do you {have a lot in common}?~Rồi có nhiều điểm chung không?
+Z joy~We both love old films and hate olives.~Đều mê phim cũ và ghét ô liu.
+H tease cheer~Marry him! That’s enough!~Cưới luôn đi! Vậy là đủ rồi!
+Z worry wow~Shh! He’s coming back. Do I look okay?~Suỵt! Ảnh quay lại kìa. Nhìn mình ổn không?
+H warm~You look like {love at first sight}. Now go!~Nhìn là yêu từ cái nhìn đầu tiên luôn. Đi đi!
+D tea~Gặp lại bạn cũ~Hana nhận được thư từ một người bạn.
+H wow joy~Guess who wrote to me! Mimi! From primary school!~Đoán coi ai viết thư cho mình! Mimi! Hồi tiểu học đó!
+Z ask~Were you {close friends}?~Hồi đó hai người thân nhau hả?
+H warm~Very. We {struck up a friendship} over a stolen banana.~Thân lắm. Tụi mình thành bạn nhờ trái chuối ăn trộm.
+Z joy~Of course you did. So why did you {lose touch}?~Biết ngay. Vậy sao mất liên lạc?
+H sad~She moved to Canada, and I lost her address.~Bạn ấy dọn qua Canada, mình làm mất địa chỉ.
+Z calm~Well, now you can {keep in touch} every day.~Giờ thì ngày nào cũng giữ liên lạc được rồi.
+H joy cheer~She’s coming in July! You’ll love her!~Tháng bảy bạn ấy về! Bạn sẽ thích bạn ấy cho coi!
+Z tease~Fine. But I’m still number one, right?~Được. Mà mình vẫn là số một đúng không?
+D street~Cầu hôn giữa phố~Hai bạn thấy một chàng trai quỳ gối.
+Z wow~Hana, look! He’s going to {propose to} her!~Hana, nhìn kìa! Ảnh sắp cầu hôn cổ!
+H wow joy~Here? Next to the noodle shop?~Ở đây? Kế bên tiệm mì?
+Z warm~Maybe they {fell in love} here.~Chắc họ yêu nhau ở đây.
+H worry~She’s not saying anything. Why isn’t she saying anything?~Cổ không nói gì hết. Sao cổ không nói gì?
+Z joy~She’s crying! She’s nodding! Yes!~Cổ khóc kìa! Cổ gật đầu! Đồng ý rồi!
+H joy warm~I don’t even know them, and I’m crying.~Mình có quen họ đâu mà cũng khóc.
+Z warm~That’s {a big commitment}, you know. Forever.~Cam kết lớn đó nha. Cả đời luôn.
+H cheer tease~The noodle man’s crying too! Free noodles!~Ông bán mì cũng khóc! Mì miễn phí!
+D park~Leo và chuyện cũ~Hana gặp lại Leo ngoài công viên hôm qua.
+H calm~I saw Leo yesterday.~Hôm qua mình gặp Leo.
+Z wow ask~What? The man who {broke up with} you by email?~Hả? Người chia tay bạn bằng email đó hả?
+H calm~He’s okay. He’s just {a casual acquaintance} now.~Ảnh cũng bình thường. Giờ chỉ là người quen sơ thôi.
+Z ask~And it doesn’t hurt?~Mà không buồn hả?
+H warm~No. I thought he was {the love of my life}. He wasn’t.~Không. Hồi đó mình tưởng ảnh là tình yêu đời mình. Mà không phải.
+Z warm~I’m glad you {made friends} with me that week.~Mình mừng là tuần đó bạn kết bạn với mình.
+H joy~You brought soup, and you said his shoes were ugly.~Bạn đem súp tới, còn chê giày ảnh xấu.
+Z tease joy~I have {a good relationship} with the truth!~Mình với sự thật quan hệ tốt lắm!
+M It’s easy to ___ friends at camp.~make/find/do/take~kết (bạn)/tìm thấy/làm/lấy~Make friends.
+M Let’s ___ in touch!~keep/hold/make/take~giữ (liên lạc)/cầm/làm/lấy~Keep in touch.
+M She fell in love ___ a baker.~with/to/for/at~với/tới/cho/tại~Fall in love with.
+M We have a lot ___ common.~in/of/on/with~(điểm) chung (in common)/của/trên/với~Have a lot in common.
+M They ___ up last month, so he’s sad.~broke/fell/dropped/cut~chia tay (break up)/ngã/làm rơi/cắt~Break up.
+M He proposed ___ her on a boat.~to/with/for/at~(cầu hôn) với/cùng/cho/tại~Propose to sb.
+M I have a good ___ with my sister.~relationship/relative/relate/relating~mối quan hệ/người thân/liên quan (động từ)/đang liên quan~A good relationship with.
+M We ___ touch when she changed schools.~lost/missed/dropped/left~mất (liên lạc)/lỡ, nhớ/làm rơi/rời~Lose touch.
+F I found many new friends at university.~found~made~Make friends.
+F He fell in love to a singer.~to~with~Fall in love with.
+F She is my near friend from school.~near~close~A close friend.
+F We have many things on common.~on~in~In common.
+F I have a good relation with my boss.~relation~relationship~Người với người: relationship.
+F It was love in first sight.~in~at~Love at first sight.
+F He proposed with me at the airport.~with~to~Propose to sb.
+F I miss touch with my cousin every time I move.~miss~lose~Lose touch with sb.
+Y Tiễn bạn học cùng lớp về nước:~Let’s keep in touch! / Let’s keep on touch! / Let’s hold the touch! / Let’s keep the contact in!~Giữ liên lạc nha! / (sai giới từ) / (sai cụm) / (sai cấu trúc)~Keep in touch.
+Y Bạn hỏi sao hai người thân nhanh vậy:~We have a lot in common. / We have many common. / We have a lot of commons. / We are a lot in common.~Tụi mình có nhiều điểm chung. / (sai cấu trúc) / (common không s) / (dùng have)~Have a lot in common.
+Y Bạn kể vừa chia tay:~We broke up last week. / We broke down last week. / We broke in last week. / We broke out last week.~Tuần rồi tụi mình chia tay. / (xe hư, suy sụp) / (đột nhập) / (bùng phát)~Break up.
+Y Có người hỏi anh kia có phải bạn bạn không:~Not really. He’s just an acquaintance. / Not really. He’s just a known. / Not really. He’s just an acquainted. / Not really. He’s just a knowing.~Không hẳn. Người quen sơ thôi. / (sai từ) / (acquainted là tính từ) / (sai từ)~An acquaintance.
+Y Bạn hỏi vợ chồng họ gặp nhau thế nào:~We met through a mutual friend. / We met through a both friend. / We met by a mutual friends. / We met across a same friend.~Tụi mình quen qua một người bạn chung. / (sai từ) / (friend số ít) / (sai cụm)~A mutual friend.
+Y Thấy đôi giày đẹp mê ly:~It was love at first sight! / It was love at first look! / It was love in first see! / It was the love at the first sights!~Yêu từ cái nhìn đầu tiên luôn! / (dùng sight) / (sai cụm) / (không the, không s)~Love at first sight.
+V Seat 14A~Ghế 14A~I always {strike up a conversation} on trains. In 2011, the man in seat 14A was reading my favourite book. We {had a lot in common}: books, jazz, bad coffee. It wasn’t {love at first sight}, but I {made a friend}. We {kept in touch} for a year. Then I lost my phone, and we {lost touch}. I {went on dates}, but nobody laughed at the same pages. Four years later, I got on the same train. There he was, in 14A, with the same book. He {proposed to me} the next spring, on that train. The whole carriage clapped. The ticket man told us we were in the wrong seats.~Đi tàu là mình hay bắt chuyện. Năm 2011, người ngồi ghế 14A đang đọc cuốn sách mình thích nhất. Tụi mình có nhiều điểm chung: sách, nhạc jazz, cà phê dở. Không phải yêu từ cái nhìn đầu tiên, nhưng mình có thêm một người bạn. Tụi mình giữ liên lạc một năm. Rồi mình mất điện thoại, hai đứa mất liên lạc. Mình có đi hẹn hò, nhưng không ai cười ở cùng những trang sách đó. Bốn năm sau, mình lên đúng chuyến tàu ấy. Anh ngồi đó, ghế 14A, vẫn cuốn sách cũ. Mùa xuân năm sau anh cầu hôn mình, ngay trên chuyến tàu đó. Cả toa vỗ tay. Chú soát vé nói tụi mình ngồi nhầm ghế.

@@ -1,0 +1,198 @@
+U 51~Starting and finishing~Bắt tay vào làm, sắp xong, kết thúc có hậu. Unit này cho người hay khởi động lâu và kết thúc trễ.
+S Bắt đầu~Bắt đầu làm, khởi hành sớm, người mới hoàn toàn, khởi đầu tốt.
+S Sắp xong~Kết thúc, chấm dứt, hoàn thiện, kết quả cuối cùng.
+S Kết thúc~Kết đẹp, đột ngột, sít sao, khai mạc và bế mạc.
+S Đời thường~Làm lại từ đầu, từ đầu tới cuối, kịp hạn, làm nốt.
+K a promising start~khởi đầu hứa hẹn
+K the beginning of the end~khởi đầu của sự kết thúc
+K a nail-biting finish~kết thúc nghẹt thở
+K draw to a close~dần khép lại
+K the closing date~hạn chót
+K make a fresh start~khởi đầu mới
+C get started~ˌɡet ˈstɑːrtɪd~bắt đầu (làm)~rocket~1~get started (on sth); make a start (on sth)~Let’s get started! Câu mở lớp, mở họp tự nhiên nhất.~Make a start: bắt tay vào việc.~let’s get start~let’s get started~“started” /ˈstɑːrtɪd/, hai âm tiết.~((get|gets|got|getting) started|(make|makes|made|making) (a |an )?start)
+E Let’s get started before the paint dries on Dad.~Bắt đầu thôi, trước khi sơn khô trên người ba.
+E I made a start on the dishes. I named them.~Mình bắt tay vô đống chén rồi. Mình đặt tên cho tụi nó.
+E We can’t get started. The goat has the instructions.~Chưa bắt đầu được. Con dê giữ tờ hướng dẫn.
+E It is two o’clock. Shall we get started?~Hai giờ rồi. Mình bắt đầu nhé?
+T Chúng ta bắt đầu thôi!~Let's get started~Let's make a start
+T Tôi phải bắt đầu làm bài tập về nhà.~I {must|have to|need to} get started on my homework~I {must|have to|need to} make a start on my homework
+G With one spoon they {made a start} on the tunnel.~Với một cái muỗng, họ bắt tay đào đường hầm.
+C an early start~ən ˌɜːrli ˈstɑːrt~khởi hành sớm~sunrise~1~make an early start; have an early start~Đi hoặc bắt đầu từ sáng sớm.~Đừng dịch là “bắt đầu sớm” cho mọi thứ: hay nói về ngày, chuyến đi.~a soon start~an early start~“early” /ˈɜːrli/.~(early start)
+E We made an early start and a very late breakfast.~Tụi mình khởi hành sớm và ăn sáng rất trễ.
+E An early start, he says. The moon’s still working!~Ảnh nói đi sớm. Mặt trăng còn chưa tan ca!
+E The rooster believes in an early start. We don’t.~Con gà trống tin vào việc dậy sớm. Tụi mình thì không.
+E We have an early start tomorrow, so go to bed.~Mai mình đi sớm nên đi ngủ đi.
+T Ngày mai chúng ta phải đi sớm.~We have an early start tomorrow~We need to make an early start tomorrow
+T Họ khởi hành sớm để tránh kẹt xe.~They made an early start to avoid [the] {traffic|traffic jams}
+G {An early start}, a full flask, and the road to ourselves.~Đi thật sớm, bình trà đầy, và con đường của riêng mình.
+C an absolute beginner~ən ˌæbsəluːt bɪˈɡɪnər~người mới hoàn toàn~hatching chick~1~an absolute / a complete beginner~Lớp cho người chưa biết gì: a course for absolute beginners.~Mọi cấp: beginner, intermediate, advanced.~a full beginner~an absolute beginner~be-GI-nner.~(beginners?)
+E I’m an absolute beginner at folding maps.~Mình là người mới toanh trong việc gấp bản đồ.
+E Absolute beginner? You’ve got the violin upside down!~Mới học hả? Bạn cầm ngược cây vĩ cầm rồi!
+E Beginner’s luck: one fish, and it was already cooked.~Vận may người mới: được một con cá, mà nó chín sẵn rồi.
+E This class is for absolute beginners.~Lớp này dành cho người mới hoàn toàn.
+T Khoá học này dành cho người mới bắt đầu.~This course is for [absolute|complete] beginners
+T Tôi là người hoàn toàn mới trong việc nấu ăn.~{I'm|I am} {an absolute|a complete} beginner at cooking~{I'm|I am} {an absolute|a complete} beginner in cooking
+G At eighty she was {an absolute beginner} on skates.~Tám mươi tuổi, bà là người mới toanh trên đôi giày trượt.
+C get off to a good start~ɡet ˌɔːf tu ə ˌɡʊd ˈstɑːrt~khởi đầu tốt đẹp~thumbs up~1~get off to a good / bad / flying start; a promising start~Promising: hứa hẹn. Dùng cho ngày, dự án, công việc.~A flying start: khởi đầu cực thuận lợi.~get up to good start~get off to a good start~Nối “off to a” /ˈɔːftuə/.~((good|bad|great|flying|promising|slow|terrible|strong) start)
+E The day got off to a bad start: I wore the curtain.~Ngày khởi đầu tệ: mình mặc nhầm cái rèm.
+E A promising start! The cake’s only a little bit on fire!~Khởi đầu hứa hẹn! Cái bánh chỉ cháy một chút xíu!
+E Our friendship got off to a good start with stolen chips.~Tình bạn tụi mình khởi đầu đẹp nhờ khoai chiên ăn vụng.
+E The festival got off to a good start this week.~Lễ hội khởi đầu tốt đẹp trong tuần này.
+T Dự án đã khởi đầu tốt đẹp.~The project got off to a {good|great|flying} start~The project has got off to a {good|great|flying} start
+T Một ngày tồi tệ thường bắt đầu không suôn sẻ.~A bad day often gets off to a bad start
+G One kind word, and the day {got off to a good start}.~Một lời tử tế, và ngày mới khởi đầu thật đẹp.
+C come to an end~ˌkʌm tu ən ˈend~kết thúc~chequered flag~1~come to an end; draw to a close~Draw to a close: từ từ khép lại, trang trọng.~Chuyến đi, bữa ăn thì end, không nói finish.~go to end~come to an end~Nối “to an end” /tuənˈend/.~((come|comes|came|coming) to an end|(draw|draws|drew|drawing) to (a close|an end))
+E All good soups must come to an end.~Tô súp ngon nào rồi cũng phải hết.
+E The evening drew to a close around the last dumpling.~Buổi tối khép lại quanh cái há cảo cuối cùng.
+E Our holiday’s come to an end. The towels are crying.~Kỳ nghỉ hết rồi. Mấy cái khăn đang khóc.
+E The meeting came to an end at half past five.~Cuộc họp kết thúc lúc năm rưỡi.
+T Cuộc họp kết thúc lúc năm giờ.~The meeting {came to an end|drew to a close} at five [o'clock]
+T Kỳ nghỉ của chúng tôi sắp kết thúc.~Our holiday is {coming to an end|drawing to a close}
+G The war {came to an end}, and somebody baked.~Chiến tranh kết thúc, và có người nướng bánh.
+C bring sth to an end~ˌbrɪŋ ɪt tu ən ˈend~chấm dứt điều gì~stop sign~~bring sth to an end; put an end to sth~Có người chủ động làm nó kết thúc.~Come to an end: tự kết thúc.~bring to end it~bring it to an end~“bring” – brought – brought.~((bring|brings|brought|bringing) (\w+ ){0,3}to an end|(put|puts|putting) an end to)
+E Grandma put an end to the argument with dessert.~Bà chấm dứt cuộc cãi vã bằng món tráng miệng.
+E One sneeze brought the wedding photo to an end.~Một cái hắt xì chấm dứt luôn tấm ảnh cưới.
+E Put an end to this! Give the pigeon its hat!~Dẹp vụ này đi! Trả nón cho con bồ câu!
+E The agreement brought the strike to an end.~Thoả thuận đó chấm dứt cuộc đình công.
+T Chúng ta phải chấm dứt nạn đói.~We must {put an end to|bring an end to} {hunger|famine}
+T Thoả thuận đã chấm dứt cuộc chiến.~The agreement {brought the war to an end|put an end to the war}
+G A child’s laugh {brought the silence to an end}.~Tiếng cười trẻ thơ chấm dứt khoảng lặng.
+C put the finishing touches to~pʊt ðə ˈfɪnɪʃɪŋ ˌtʌtʃɪz tu~hoàn thiện nốt~artist palette~1~put the finishing touches to / on sth~Những chi tiết cuối làm cho trọn vẹn.~Touches số nhiều.~put the finish touch for~put the finishing touches to~FI-ni-shing TOU-ches.~(finishing touch(es)?)
+E She put the finishing touches to the cake: a moustache.~Cổ hoàn thiện cái bánh: thêm bộ ria mép.
+E Finishing touches! One flower, two flowers, one small dog!~Trang trí nốt! Một bông, hai bông, một con chó nhỏ!
+E I’m putting the finishing touches to my excuse.~Mình đang hoàn thiện lời bào chữa.
+E He is putting the finishing touches to his speech.~Ảnh đang hoàn thiện nốt bài phát biểu.
+T Cô ấy đang hoàn thiện nốt chiếc bánh.~{She's|She is} putting the finishing touches {to|on} the cake
+T Họ đã hoàn thiện nốt kế hoạch hôm qua.~They put the finishing touches {to|on} the plan yesterday
+G God, she said, puts {the finishing touches} on evenings.~Bà nói, buổi chiều tà là do Trời tô điểm nốt.
+C the end result~ði ˌend rɪˈzʌlt~kết quả cuối cùng~bar chart~~the end result (of sth) is …~Sau cả quá trình. Cùng nghĩa: the final result.~In the end: cuối cùng thì. At the end of: ở cuối.~the finish result~the end result~end re-SULT.~((end|final) results?)
+E Six hours, forty tools. The end result: a wobbly stool.~Sáu tiếng, bốn mươi món đồ nghề. Kết quả: cái ghế lung lay.
+E The end result was delicious, and slightly blue.~Kết quả cuối cùng rất ngon, và hơi xanh xanh.
+E We argued for a year. The end result is named Emma.~Tụi mình cãi nhau một năm. Kết quả cuối cùng tên là Emma.
+E The end result was that I got a good mark.~Kết quả cuối cùng là mình được điểm cao.
+T Kết quả cuối cùng rất tuyệt vời.~The {end|final} result was {great|wonderful|amazing|fantastic}
+T Tôi hài lòng với kết quả cuối cùng.~{I'm|I am} {happy|pleased|satisfied} with the {end|final} result
+G Nobody saw the mess, only {the end result}.~Không ai thấy đống bừa bộn, chỉ thấy kết quả cuối cùng.
+C a perfect end to~ə ˌpɜːrfɪkt ˈend tu~kết thúc tuyệt vời cho~sunset~1~a perfect end to the day / holiday~End TO, không phải of, khi nói cái gì khép lại đẹp.~Happy ending: kết có hậu (truyện, phim).~a perfect finish of day~a perfect end to the day~PER-fect.~(perfect (end|ending)|happy endings?)
+E Hot chocolate, a perfect end to an awful parade.~Sô-cô-la nóng, kết thúc tuyệt vời cho cuộc diễu hành tệ hại.
+E I like happy endings, and happy middles with snacks.~Mình thích kết có hậu, và khúc giữa có đồ ăn vặt.
+E Rain, soup, bed: a perfect end to nothing at all.~Mưa, súp, giường: kết thúc hoàn hảo cho một ngày chẳng có gì.
+E The dinner was a perfect end to our holiday.~Bữa tối là kết thúc tuyệt vời cho kỳ nghỉ.
+T Bữa tối là kết thúc tuyệt vời cho một ngày.~[The] dinner was a perfect end to the day~[The] dinner was the perfect end to the day
+T Bộ phim có một kết thúc có hậu.~The {film|movie} has a happy ending~The {film|movie} had a happy ending
+G Two chairs, one sunset: {a perfect end to} a long quarrel.~Hai cái ghế, một hoàng hôn: kết đẹp cho cuộc giận dài.
+C an abrupt end~ən əˌbrʌpt ˈend~kết thúc đột ngột~collision~~come to an abrupt / a sudden end~Abrupt: đột ngột, không báo trước.~An abrupt manner: cách nói cộc lốc.~a suddenly end~an abrupt end~a-BRUPT.~(abrupt(ly)?|sudden (end|stop))
+E The picnic came to an abrupt end: bees.~Buổi dã ngoại kết thúc đột ngột: ong.
+E My modelling career met a sudden end, and a wall.~Sự nghiệp người mẫu của mình kết thúc bất ngờ, bằng bức tường.
+E The song stopped abruptly. Someone had sat on the band.~Bài hát ngưng đột ngột. Có ai ngồi lên ban nhạc.
+E His career came to an abrupt end in 2014.~Sự nghiệp ông kết thúc đột ngột năm 2014.
+T Bữa tiệc kết thúc đột ngột.~The party came to {an abrupt|a sudden} end
+T Chấn thương khiến sự nghiệp của anh ấy kết thúc đột ngột.~{The|An} injury brought his career to {an abrupt|a sudden} end
+G {An abrupt end}, and yet the piano kept humming.~Kết thúc đột ngột, vậy mà cây đàn còn ngân.
+C a close finish~ə ˌkloʊs ˈfɪnɪʃ~về đích sít sao~person running~~a close / nail-biting / exciting finish~Close đọc /kloʊs/. Nail-biting: hồi hộp cắn móng tay.~Dùng cho đua, bóng đá, bầu cử.~a near finishing~a close finish~“close” kết /s/.~((close|nail[ -]?biting|exciting) (finish|ending|race|match|game)|nail[ -]?biting)
+E A close finish! The tortoise won by a neck!~Về đích sít sao! Con rùa thắng nhờ cái cổ!
+E It was a nail-biting match, and I’ve run out of nails.~Trận đấu nghẹt thở, mình hết móng để cắn rồi.
+E In a close finish, my soup beat hers by one bean.~Sít sao lắm, súp mình thắng súp cổ một hạt đậu.
+E The race had a very close finish.~Cuộc đua về đích rất sít sao.
+T Cuộc đua có một cái kết sít sao.~The race had a [very] close finish~It was a [very] close finish
+T Đó là một trận đấu nghẹt thở.~It was a nail biting {match|game|finish}
+G {A close finish}, and both of them apologised.~Về đích sát nút, và cả hai cùng xin lỗi nhau.
+C the opening ceremony~ði ˈoʊpənɪŋ ˌserəmoʊni~lễ khai mạc~sparkler~~the opening / closing ceremony, speech, night~Bế mạc: closing ceremony. Đêm diễn đầu: opening night.~Đọc CE-re-mo-ny, nhấn đầu.~the open ceremony~the opening ceremony~CE-re-mo-ny.~((opening|closing) (ceremony|ceremonies|speech|night|party))
+E The opening ceremony was three trumpets and a wet goose.~Lễ khai mạc gồm ba cây kèn và một con ngỗng ướt.
+E On opening night the hero lost his moustache in the soup.~Đêm diễn đầu, nam chính làm rớt bộ ria vô tô súp.
+E Quiet, the closing ceremony! They’re switching off the moon!~Im nào, lễ bế mạc! Người ta tắt mặt trăng kìa!
+E Millions of people watched the opening ceremony on TV.~Hàng triệu người xem lễ khai mạc trên ti vi.
+T Lễ khai mạc bắt đầu lúc tám giờ.~The opening ceremony {starts|begins|started|began} at eight [o'clock]
+T Chúng tôi xem lễ bế mạc trên ti vi.~We watched the closing ceremony on {TV|television}
+G For {the opening ceremony}, the smallest child cut the ribbon.~Trong lễ khai mạc, đứa bé nhỏ nhất cắt băng khánh thành.
+C start from scratch~ˌstɑːrt frəm ˈskrætʃ~làm lại từ đầu~seedling~1~start (again) from scratch; make a fresh start~From scratch: từ con số không. Nấu ăn: make it from scratch.~A fresh start: khởi đầu mới trong đời.~start at zero point~start from scratch~“scratch” /skrætʃ/.~(from scratch|(fresh|new) start)
+E The cat walked on the pie, so we’re starting from scratch.~Con mèo giẫm lên bánh, nên tụi mình làm lại từ đầu.
+E He built the boat from scratch and forgot the hole.~Ổng tự đóng thuyền từ đầu mà quên cái lỗ.
+E New town, new hat, a fresh start.~Phố mới, nón mới, khởi đầu mới.
+E We lost the file and had to start from scratch.~Tụi mình mất file nên phải làm lại từ đầu.
+T Chúng tôi phải làm lại từ đầu.~We {had|have} to start [again] from scratch
+T Cô ấy chuyển tới một thành phố mới để bắt đầu lại.~She moved to a new city to make a {fresh|new} start~She moved to a new city {for|to have} a {fresh|new} start
+G After the fire, they {started from scratch}, and sang.~Sau trận cháy, họ làm lại từ đầu, và ca hát.
+C from start to finish~frəm ˌstɑːrt tə ˈfɪnɪʃ~từ đầu tới cuối~open book~1~from start to finish; from beginning to end~Không có mạo từ: không nói from the start to the finish.~Khen phim, sách, dịch vụ đều hợp.~from the first to the end line~from start to finish~Nhấn START và FI-nish.~(from (start to finish|beginning to end|the beginning))
+E He told the joke from start to finish, twice, sadly.~Ổng kể câu chuyện cười từ đầu tới cuối, hai lần, tiếc thay.
+E I loved that film from start to finish, asleep.~Mình mê phim đó từ đầu tới cuối, trong lúc ngủ.
+E From start to finish, the llama ran the meeting.~Từ đầu tới cuối, con lạc đà điều hành cuộc họp.
+E She read the letter from beginning to end.~Cổ đọc lá thư từ đầu tới cuối.
+T Tôi thích bộ phim từ đầu đến cuối.~I {loved|liked|enjoyed} the {film|movie} from {start to finish|beginning to end}
+T Cô ấy đọc cuốn sách từ đầu đến cuối trong một ngày.~She read the book from {start to finish|beginning to end} in {one|a} day
+G He knew the river {from start to finish}, by smell.~Ông biết con sông từ đầu tới cuối, nhờ mùi.
+C meet a deadline~ˌmiːt ə ˈdedlaɪn~kịp hạn chót~hourglass done~1~meet / miss a deadline; the closing date~Kịp: meet. Trễ: miss. Deadline FOR sth.~Làm theo hạn gấp: work to a tight deadline.~catch the deadline~meet the deadline~DEAD-line.~(deadlines?|closing dates?)
+E I met the deadline. It looked tired, too.~Mình gặp được hạn chót. Nó nhìn cũng mệt.
+E We missed the deadline by one nap.~Tụi mình trễ hạn đúng một giấc ngủ trưa.
+E The deadline’s today! Glue! Glitter! Prayers!~Hôm nay hạn chót! Keo! Kim tuyến! Cầu nguyện!
+E You must meet the deadline for the essay.~Bạn phải nộp bài luận đúng hạn.
+T Tôi phải làm việc cả đêm để kịp hạn chót.~I {had|have} to work all night to meet the deadline
+T Anh ấy đã lỡ hạn chót.~He {missed|has missed} the deadline
+G The bees {met their deadline}: all flowers visited by June.~Bầy ong kịp hạn: tháng sáu thăm hết các bông hoa.
+C finish off~ˌfɪnɪʃ ˈɔːf~làm nốt, ăn nốt~pie~~finish (sth) off; finish + V-ing~Finish + V-ing, không phải to V.~Đồ ăn: finish off / finish up the cake.~finish to eat~finish eating~Nối “finish off” /ˌfɪnɪˈʃɔːf/.~(finish(es|ed|ing)? (off|up|\w+ing|(\w+ )?(\w+ )?off))
+E Finish off the pie. It’s looking at me.~Ăn nốt cái bánh đi. Nó nhìn mình kìa.
+E Dad finished reading the manual, on the roof, in the rain.~Ba đọc xong sách hướng dẫn, trên mái nhà, dưới mưa.
+E Who’ll finish off the soup? All hands up? Even the dog?~Ai húp nốt súp? Giơ tay hết hả? Con chó nữa hả?
+E I have not finished reading that book yet.~Mình chưa đọc xong cuốn sách đó.
+T Tôi vẫn chưa ăn xong.~I {haven't|have not} finished eating [yet]
+T Hãy ăn nốt cái bánh đi.~{Finish|Please finish} off the cake~{Finish|Please finish} the cake off
+G She {finished off} the scarf on the last cold day.~Bà đan nốt cái khăn đúng vào ngày lạnh cuối cùng.
+D kitchen~Bánh cưới~Đồng hồ chỉ sáu giờ sáng, bột bay khắp bếp.
+H worry~The wedding’s at noon! Can we {meet the deadline}?~Trưa cưới rồi! Mình kịp hạn không?
+Z cheer~Of course! Let’s {get started}!~Kịp chớ! Bắt đầu thôi!
+H ask~Have you ever made one of these?~Bạn làm loại bánh này bao giờ chưa?
+Z calm~I’m {an absolute beginner}. But a confident one.~Mình mới toanh. Mà mới toanh tự tin.
+H wow~The cat! It’s sitting on layer two!~Con mèo! Nó ngồi lên tầng hai kìa!
+Z worry~We’ll have to {start from scratch}!~Phải làm lại từ đầu rồi!
+H calm~No. We’ll put cream on it. And a small cat of sugar.~Khỏi. Mình trét kem lên. Thêm con mèo bằng đường.
+Z joy~{The finishing touch}! Hana, that’s genius!~Điểm nhấn hoàn thiện! Hana, thiên tài quá!
+D road~Khởi hành sớm~Bốn giờ sáng, vali đứng trước cửa.
+H sad~{An early start}, you said. This is still yesterday.~Bạn nói đi sớm. Giờ này vẫn còn là hôm qua.
+Z cheer~The roads are empty! We’re {off to a flying start}!~Đường trống trơn! Khởi đầu quá thuận lợi!
+H ask~Zoe, where are the suitcases?~Zoe, vali đâu?
+Z worry~On the steps! This has come to {a sudden end}.~Trên bậc thềm! Chuyến đi kết thúc đột ngột rồi.
+H tease~Four minutes. That’s our shortest holiday.~Bốn phút. Kỳ nghỉ ngắn nhất của tụi mình.
+Z calm~We go back, we have tea, we try again.~Mình quay về, uống trà, rồi thử lại.
+H warm~With sunrise this time.~Lần này có bình minh nữa.
+Z joy~Then nothing’s lost at all!~Vậy là đâu có mất gì!
+D cinema~Kết có hậu~Phim hết, đèn sáng, Zoe còn khóc.
+Z sad~I cried {from start to finish}.~Mình khóc từ đầu tới cuối.
+H tease~On {opening night}! It was a film about parking.~Ngay đêm công chiếu! Phim về chỗ đậu xe mà.
+Z sad~He waited forty years for that space, Hana!~Ông đợi chỗ đó bốn mươi năm đó Hana!
+H calm~And {the end result} was a lovely red car in it.~Và kết quả là chiếc xe đỏ xinh nằm ở đó.
+Z joy~Such {a close finish}! The bus nearly took it!~Sít sao ghê! Xe buýt suýt giành mất!
+H ask~Will you {finish off} the popcorn?~Bạn ăn nốt bắp rang không?
+Z warm~I can’t. It’s salty with my tears.~Không được. Mặn nước mắt mình rồi.
+H joy~I’ve never loved you more.~Chưa bao giờ mình thương bạn như lúc này.
+D beach~Ngày cuối kỳ nghỉ~Mặt trời sắp lặn, hai bạn ngồi trên cát.
+Z sad~I can’t believe it’s {coming to an end}.~Không tin được là sắp hết rồi.
+H calm~Seven days. One sunburn. Nine ice creams.~Bảy ngày. Một lần cháy nắng. Chín cây kem.
+Z ask~Can’t we {put an end to} Mondays instead?~Hay là mình chấm dứt mấy ngày thứ hai đi?
+H joy~Look at that sky! {A perfect end to} the week.~Nhìn trời kìa! Kết tuyệt vời cho cả tuần.
+Z wow~A dolphin! Did you see it?~Cá heo! Bạn thấy không?
+H tease~It was a man with a hat, Zoe.~Ông chú đội nón đó Zoe.
+Z warm~A very graceful man, then.~Vậy thì ông chú rất duyên dáng.
+H warm~Same beach next year. Give me your hand on it.~Năm sau vẫn bãi này nha. Bắt tay hứa đi.
+M Everyone’s here. Let’s get ___!~started/start/starting up/to start~bắt đầu (get started)/bắt đầu (nguyên mẫu)/(sai cụm)/để bắt đầu~Get started.
+M The holiday came ___ an end too soon.~to/at/in/on~tới (come to an end)/tại/trong/trên~Come to an end.
+M We had to start from ___ after the computer broke.~scratch/zero point/scrap/stretch~con số không/(sai cụm)/mảnh vụn/sự co giãn~Start from scratch.
+M She worked all night to ___ the deadline.~meet/catch/take/join~kịp (hạn)/bắt/lấy/tham gia~Meet a deadline.
+M The sunset was a perfect end ___ the day.~to/of/for/in~cho (end to)/của/cho/trong~A perfect end to.
+M He’s putting the finishing ___ to the cake.~touches/teaches/hands/touching~nét (hoàn thiện)/dạy/bàn tay/đang chạm~Finishing touches.
+M The day got ___ to a bad start.~off/up/on/out~(get off to)/dậy/lên/ra~Get off to a bad start.
+M I haven’t finished ___ this book.~reading/to read/read/reads~đọc (finish + V-ing)/để đọc/đọc/đọc~Finish doing.
+F Let’s get start! It’s already nine.~start~started~Get started.
+F This course is for absolutely beginners.~absolutely~absolute~Absolute beginner.
+F The strike was brought at an end yesterday.~at~to~Bring to an end.
+F I have just finished write my essay.~write~writing~Finish + V-ing.
+F We loved the film from start to finished.~finished~finish~From start to finish.
+F The race had a very closed finish.~closed~close~A close finish.
+F They made an early starting to avoid the traffic.~starting~start~An early start.
+F His career came to an abruptly end.~abruptly~abrupt~An abrupt end.
+Y Mọi người ngồi vô bàn họp đủ rồi:~Let’s get started! / Let’s get starting on it to! / Let’s start up us! / Let’s be start!~Bắt đầu thôi! / (sai cụm) / (sai cấu trúc) / (sai ngữ pháp)~Get started.
+Y Máy hư mất hết bài, bạn thở dài:~We have to start from scratch. / We have to start by scratch. / We have to start from stretch. / We have to scratch the start.~Phải làm lại từ đầu rồi. / (sai giới từ) / (stretch là co giãn) / (sai trật tự)~Start from scratch.
+Y Khen buổi tối bên hồ:~It was a perfect end to the day. / It was a perfect finish for day. / It was a perfect ended to the day. / It was perfectly end of a day.~Kết thúc tuyệt vời cho một ngày. / (sai cụm) / (sai từ loại) / (sai ngữ pháp)~A perfect end to.
+Y Hỏi hạn nộp bài đã kịp chưa:~Did you meet the deadline? / Did you catch the deadline? / Did you meet with the dead line? / Did you met the deadline?~Bạn có kịp hạn không? / (sai động từ) / (sai cụm) / (sai ngữ pháp)~Meet a deadline.
+Y Dặn cả nhà ngủ sớm vì mai đi xa:~We’ve got an early start tomorrow. / We’ve got a soon start tomorrow. / We’ve got an early starting out of tomorrow. / We’ve got start early in tomorrow day.~Mai mình đi sớm. / (soon không đứng trước danh từ) / (sai cụm) / (sai ngữ pháp)~An early start.
+Y Khen cuốn sách cuốn hút suốt:~I loved it from start to finish. / I loved it from the start to finishing. / I loved it since start until finish. / I loved it start by finish.~Mình mê từ đầu tới cuối. / (sai dạng) / (sai giới từ) / (sai cụm)~From start to finish.
+V The bridge of two halves~Cây cầu hai nửa~Two villages agreed to build a bridge, each from its own side. They {got off to a good start}. Then someone’s cow ate someone’s hat, and the work came to {an abrupt end}. For sixty years two half bridges looked at each other. One spring a girl called Mai climbed onto hers with a plank. “I’m {making a start},” she said. She was {an absolute beginner}. Across the water, an old man picked up a hammer. They worked {from start to finish} without one word. Her last plank and his did not fit. The gap was the width of a hat. He took off his own, and {put the finishing touch to} the bridge. The long quarrel {came to an end}, and it was {a perfect end to} the summer.~Hai làng đồng ý xây một cây cầu, mỗi bên xây từ phía mình. Khởi đầu rất tốt đẹp. Rồi con bò nhà này ăn cái nón nhà kia, và công việc kết thúc đột ngột. Suốt sáu mươi năm, hai nửa cây cầu nhìn nhau. Một mùa xuân, cô bé tên Mai leo lên nửa bên mình với một tấm ván. “Con bắt tay vô làm đây,” em nói. Em là người mới toanh. Bên kia sông, một ông cụ cầm búa lên. Họ làm từ đầu tới cuối không nói một câu. Tấm ván cuối của em và của ông không khớp. Khe hở rộng bằng một cái nón. Ông gỡ nón của mình xuống, đặt nét hoàn thiện cho cây cầu. Cuộc cãi vã dài kết thúc, và mùa hè khép lại thật tuyệt vời.

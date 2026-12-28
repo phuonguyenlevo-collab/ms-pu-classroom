@@ -1,0 +1,198 @@
+U 30~Work~Nộp đơn, có việc ổn định, thăng tiến, rồi một ngày đẹp trời nộp đơn nghỉ. Chủ đề Work là câu hỏi đầu tiên của Speaking Part 1.
+S Tìm việc~Nộp đơn, việc ổn định, việc áp lực, bắt đầu.
+S Đi lên~Sự nghiệp, thăng tiến, đam mê, kinh nghiệm.
+S Ở công ty~Lãnh đạo, làm chung, hẹn gặp, ghi biên bản.
+S Vui buồn công sở~Hài lòng, quyền lợi, mục tiêu, xin nghỉ.
+K a high-powered job~công việc chức cao, quyền lớn
+K a promising career~sự nghiệp đầy hứa hẹn
+K generous benefits~phúc lợi hậu hĩnh
+K fill a vacancy~tuyển vào chỗ trống
+K take early retirement~nghỉ hưu sớm
+K field calls~tiếp nhận các cuộc gọi
+C apply for a job~əˌplaɪ fər ə ˈdʒɑːb~nộp đơn xin việc~briefcase~1~apply FOR a job; apply TO a company~Xin việc gì: for. Nộp vào đâu: to.~Đơn xin việc: a job application. Được nhận: get / be offered the job.~apply a job~apply for a job~ap-PLY /əˈplaɪ/.~(appl(y|ies|ied|ying) (for|to)|job applications?|offer(ed)? (\w+ )?(a|the) job)
+E I applied for a job as a cloud watcher.~Mình nộp đơn làm người ngắm mây.
+E She applied to a circus by mistake. She got in!~Cổ nộp nhầm đơn vô gánh xiếc. Và đậu luôn!
+E They offered me the job! In a cheese factory!~Họ nhận mình rồi! Ở xưởng phô mai!
+E Hundreds of people apply for jobs like this.~Hàng trăm người nộp đơn cho những việc như vầy.
+T Tôi đã nộp đơn xin việc ở một khách sạn.~I applied for a job {at|in} a hotel~{I've|I have} applied for a job {at|in} a hotel
+T Cô ấy nộp đơn vào ba công ty.~She applied to three companies~{She's|She has} applied to three companies
+G He {applied for the job} in green ink.~Ảnh viết đơn xin việc bằng mực xanh lá.
+C a steady job~ə ˌstedi ˈdʒɑːb~việc làm ổn định~house with garden~1~have a steady / permanent / full-time job~Steady: đều đặn. Permanent: lâu dài, có hợp đồng.~Have a job, không nói “have a work”.~have a stable work~have a steady job~“steady” /ˈstedi/.~((steady|permanent|full-time|part-time|proper|new|good|great|boring) (\w+ )?jobs?)
+E Mum wants me to get a steady job. I juggle knives.~Mẹ muốn mình có việc ổn định. Mình đang tung hứng dao.
+E A steady job and a slow cat. That’s all I want.~Một việc ổn định và một con mèo lề mề. Mình chỉ cần vậy.
+E He has a part-time job walking other people’s ducks.~Ảnh làm bán thời gian, dắt vịt đi dạo giùm người ta.
+E Many graduates cannot find a permanent job.~Nhiều người tốt nghiệp không tìm được việc lâu dài.
+T Anh trai tôi có công việc ổn định.~My [{older|elder|big}] brother has a steady job~My brother's got a steady job
+T Tôi đang tìm một công việc bán thời gian.~{I'm|I am} looking for a part-time job
+G The bank only smiles if you have {a steady job}.~Có việc ổn định thì ngân hàng mới cười với bạn.
+C a demanding job~ə dɪˌmændɪŋ ˈdʒɑːb~công việc đòi hỏi cao, vất vả~sweat droplets~1~a demanding / stressful / high-powered job~Đòi hỏi nhiều sức, thời gian, kỹ năng.~Lịch sự hơn “hard job”, dùng được khi phỏng vấn.~a much pressure job~a demanding job~de-MAN-ding.~(demanding|high-powered|stressful) (\w+ )?(\w+)
+E Nursing’s a demanding job. Bring her cake.~Y tá là nghề vất vả. Mang bánh cho cổ đi.
+E Being a mum is the most demanding job of all.~Làm mẹ là công việc vất vả nhất.
+E He left a high-powered job to grow mushrooms.~Ảnh bỏ chức cao để về trồng nấm.
+E People in demanding jobs need time to relax.~Người làm việc áp lực cần thời gian thư giãn.
+T Bác sĩ là một công việc rất vất vả.~Being a doctor is a [very] demanding job~A doctor has a [very] demanding job
+T Cô ấy bỏ công việc áp lực để đi du lịch.~She left her {demanding|stressful|high-powered} job to travel~She quit her {demanding|stressful|high-powered} job to travel
+G Feeding six cats is {a demanding job}.~Cho sáu con mèo ăn là việc vất vả lắm.
+C start work~ˌstɑːrt ˈwɜːrk~bắt đầu làm việc, vào làm~alarm clock~~start / finish work; go to work; be at work~Work ở đây không có the, không có a.~Work (công việc nói chung) không đếm được: a lot of work.~start the work at eight~start work at eight~“work” /wɜːrk/, khác “walk” /wɔːk/.~((start|starts|started|starting|finish|finishes|finished|go to|goes to|went to|leave|at|to) work|a lot of work)
+E I start work at eight and start thinking at ten.~Tám giờ mình vô làm, mười giờ mình mới bắt đầu nghĩ.
+E She finished work early and bought a trumpet.~Cổ tan làm sớm rồi đi mua cây kèn.
+E Not now! I’m at work! What kind of cake?~Đừng gọi giờ này! Mình đang làm việc! Bánh gì vậy?
+E Many people now start work later to avoid traffic.~Giờ nhiều người vào làm muộn hơn để tránh kẹt xe.
+T Tôi bắt đầu làm việc lúc tám giờ.~I start work at {eight|8|eight o'clock}
+T Hôm qua anh ấy tan làm trễ.~He finished work late yesterday~Yesterday[,] he finished work late
+G Bakers {start work} while the moon’s still up.~Thợ làm bánh vô làm lúc trăng còn trên trời.
+C have a career in~ˌhæv ə kəˈrɪr ɪn~theo nghề, có sự nghiệp trong ngành~office building~1~have / build / start a career in medicine~Career là con đường nghề nghiệp lâu dài, job là việc đang làm.~Trang trọng: embark on a career.~have a career of doctor~have a career in medicine~ca-REER, nhấn cuối, khác “carrier”.~career(s)? (in|as|took|takes|taking|is|was|started|at|because|began|change)
+E I want a career in naps.~Mình muốn theo nghề ngủ trưa.
+E She has a brilliant career in robot repair.~Cổ có sự nghiệp rực rỡ trong nghề sửa rô bốt.
+E His singing career took off after the shower video.~Sự nghiệp ca hát của ảnh cất cánh sau đoạn phim hát trong nhà tắm.
+E More women are building careers in science.~Ngày càng nhiều phụ nữ theo sự nghiệp khoa học.
+T Cô ấy muốn theo sự nghiệp trong ngành y.~She wants [to have] a career in medicine
+T Sự nghiệp của anh ấy bắt đầu lên như diều.~His career {took|has taken} off~His career {is taking|was taking} off
+G He {has a career in} balloons. It’s going up.~Ảnh theo nghề bong bóng. Đang lên lắm.
+C climb the career ladder~ˌklaɪm ðə kəˈrɪr ˌlædər~leo lên nấc thang sự nghiệp~ladder~~climb the career ladder; get promoted~Lên chức dần dần. Được thăng chức: get a promotion.~Chữ b trong climb câm.~go up the job stairs~climb the career ladder~“climb” /klaɪm/, b câm.~((climb|climbs|climbed|climbing) (\w+ )?(\w+ )?ladder|promot(ed|ion)|height of (\w+ )?career)
+E She’s climbing the career ladder in flat shoes.~Cổ leo thang sự nghiệp bằng giày bệt.
+E I got promoted! I have a door now!~Mình được thăng chức rồi! Giờ mình có cái cửa riêng!
+E He climbed the ladder and missed the ground.~Ảnh leo lên cao rồi lại nhớ mặt đất.
+E Some people climb the career ladder too quickly.~Có người leo nấc thang sự nghiệp quá nhanh.
+T Anh ấy đang leo lên nấc thang sự nghiệp rất nhanh.~{He's|He is} climbing the career ladder [very] {quickly|fast}
+T Cô ấy được thăng chức tháng trước.~She {got|was} promoted last month~She got a promotion last month
+G You can {climb the career ladder} and still be nice.~Vẫn có thể thăng tiến mà tử tế.
+C a fulfilling job~ə fʊlˌfɪlɪŋ ˈdʒɑːb~công việc ý nghĩa, cho mình niềm vui~red heart~1~a fulfilling / rewarding / worthwhile job~Làm xong thấy đời có ý nghĩa, không hẳn vì tiền.~Full of tasks không phải fulfilling: đó là busy.~a full job~a fulfilling job~ful-FI-lling.~(fulfilling|rewarding) (\w+ )?(\w+)|find (\w+ )?(\w+ )?(fulfilling|rewarding)
+E Teaching is a fulfilling job with terrible coffee.~Dạy học là nghề ý nghĩa, cà phê thì dở tệ.
+E Fixing toys for children is such a fulfilling job.~Sửa đồ chơi cho trẻ em là công việc thật ý nghĩa.
+E He gave up money for a more rewarding career.~Ảnh bỏ tiền bạc để theo nghề ý nghĩa hơn.
+E Young people want a fulfilling job, not just a salary.~Người trẻ muốn việc có ý nghĩa, không chỉ là lương.
+T Tôi muốn một công việc ý nghĩa, không chỉ là tiền.~I want a {fulfilling|rewarding} job[,] not just money
+T Làm y tá là một công việc rất ý nghĩa.~Being a nurse is a [very] {fulfilling|rewarding} job~Nursing is a [very] {fulfilling|rewarding} job
+G Growing trees is slow but {a fulfilling job}.~Trồng cây thì chậm, mà là việc ý nghĩa.
+C have experience in~ˌhæv ɪkˈspɪriəns ɪn~có kinh nghiệm về~check mark button~1~have experience in sales; have a good knowledge of~Kinh nghiệm: không đếm được. An experience là một trải nghiệm.~Không thêm s: I have many experience(s) là sai.~have many experiences in sales~have a lot of experience in sales~ex-PE-ri-ence, nhấn “pe”.~((\w+ )?experience (in|of|with|as)|work experience|good knowledge)
+E I have experience in sales. I sold my bike twice.~Mình có kinh nghiệm bán hàng. Mình bán chiếc xe đạp hai lần.
+E He has ten years’ experience in saying sorry.~Ảnh có mười năm kinh nghiệm xin lỗi.
+E Do you have any experience with angry geese?~Bạn có kinh nghiệm với ngỗng dữ không?
+E Employers want people with experience in the field.~Nhà tuyển dụng muốn người có kinh nghiệm trong ngành.
+T Tôi có hai năm kinh nghiệm giảng dạy.~I have two years' experience in teaching~I have two years of experience in teaching~I have two years of teaching experience in schools
+T Bạn có kinh nghiệm bán hàng không?~Do you have [any] experience in sales
+G She {has experience in} calming people and horses.~Cô ấy có kinh nghiệm dỗ người và dỗ ngựa.
+C take charge of~ˌteɪk ˈtʃɑːrdʒ əv~đứng ra lo, chịu trách nhiệm~crown~~take charge of sth; be in charge of sth~Take: bắt đầu lo. Be in charge: đang phụ trách.~Charge còn là tiền phí, và sạc pin.~take charge on~take charge of~“charge” /tʃɑːrdʒ/.~(t(ake|akes|ook|aking|aken) charge|in charge)
+E Who’s in charge here? The parrot?~Ở đây ai phụ trách? Con vẹt hả?
+E Grandma took charge of the kitchen, and the army.~Bà nắm quyền nhà bếp, và cả nhà.
+E I’m in charge of snacks. It’s a serious role.~Mình phụ trách đồ ăn vặt. Vai trò nghiêm túc đó.
+E A good leader takes charge in difficult times.~Người lãnh đạo giỏi đứng ra gánh vác lúc khó khăn.
+T Cô ấy phụ trách bộ phận bán hàng.~{She's|She is} in charge of the sales department~{She's|She is} in charge of sales
+T Ai sẽ đứng ra lo dự án này?~Who will take charge of {this|the} project~Who is going to take charge of {this|the} project
+G When the lights went out, she {took charge}.~Lúc cúp điện, cô ấy đứng ra lo hết.
+C work closely with~ˌwɜːrk ˈkloʊsli wɪð~làm việc sát cánh với~handshake~1~work closely with sb; be a good team player~Team player: người biết làm việc nhóm, hay thấy trong tin tuyển dụng.~Closely, không phải close.~work close with~work closely with~“closely” /ˈkloʊsli/, s không rung.~(work(s|ed|ing)? closely|team players?|close team)
+E I work closely with a man who hums.~Mình làm sát bên một ông hay ngân nga.
+E She’s a real team player. She shares her chips.~Cổ biết làm việc nhóm lắm. Cổ chia khoai chiên.
+E We work closely with the cat. She sits on the plans.~Tụi mình làm việc sát cánh với con mèo. Nó ngồi lên bản kế hoạch.
+E Teachers should work closely with parents.~Giáo viên nên phối hợp chặt chẽ với phụ huynh.
+T Tôi làm việc chặt chẽ với đội thiết kế.~I work closely with the design team
+T Họ đang tìm người biết làm việc nhóm.~{They're|They are} looking for a [good] team player
+G The chef {works closely with} the fisherman.~Đầu bếp làm việc sát cánh với bác đánh cá.
+C make an appointment~ˌmeɪk ən əˈpɔɪntmənt~đặt lịch hẹn~spiral calendar~1~make / have / keep / miss an appointment~Hẹn bác sĩ, thợ, đối tác. Hẹn đi chơi với bạn: arrange to meet.~Hẹn hò yêu đương là a date.~do an appointment~make an appointment~a-PPOINT-ment.~(appointments?|arrang(e|es|ed|ing) (a|the|two|my|our|his|her) (\w+ )?meetings?)
+E I made an appointment with a dentist called Dr Payne.~Mình hẹn nha sĩ tên bác sĩ Payne (nghe như pain).
+E You missed your appointment. Again. With the mirror?~Bạn lỡ hẹn rồi. Lần nữa. Mải soi gương hả?
+E She arranged a meeting in the lift. Very short.~Cổ sắp xếp cuộc họp trong thang máy. Ngắn lắm.
+E You should make an appointment before you visit.~Bạn nên đặt hẹn trước khi tới.
+T Tôi muốn đặt lịch hẹn với bác sĩ.~{I'd|I would} like to make an appointment with the doctor~I want to make an appointment with the doctor
+T Cô ấy có hẹn lúc ba giờ.~She has an appointment at {three|3|three o'clock}
+G Cats never {make an appointment}. They arrive.~Mèo không bao giờ đặt hẹn. Chúng cứ thế mà tới.
+C take the minutes~ˌteɪk ðə ˈmɪnɪts~ghi biên bản cuộc họp~memo~~take the minutes (at a meeting)~Minutes: biên bản. Không liên quan tới phút giây.~Trong lớp học thì nói take notes.~write the minute~take the minutes~“minutes” /ˈmɪnɪts/.~(tak(e|es|ing)|took|read) (the |some |my )?(minutes|notes)
+E He took the minutes and drew a horse on them.~Ảnh ghi biên bản và vẽ con ngựa lên đó.
+E Who’s taking the minutes? Not me. I took the biscuits.~Ai ghi biên bản? Không phải mình. Mình lo bánh quy rồi.
+E I took notes, but I can’t read them.~Mình có ghi chú mà đọc không ra.
+E A secretary usually takes the minutes at meetings.~Thư ký thường ghi biên bản cuộc họp.
+T Hôm nay ai ghi biên bản?~Who {is|'s} taking the minutes today~Who will take the minutes today
+T Cô ấy ghi biên bản ở mọi cuộc họp.~She takes the minutes at every meeting
+G He {takes the minutes} in purple ink.~Ảnh ghi biên bản bằng mực tím.
+C job satisfaction~ˌdʒɑːb sætɪsˈfækʃn~sự hài lòng trong công việc~smiling face with smiling eyes~1~get / have job satisfaction~Không đếm được. Đối lập với job security (sự ổn định).~Cụm vàng cho đề “Money hay happiness ở chỗ làm”.~work satisfy~job satisfaction~sa-tis-FAC-tion.~job (satisfaction|security)
+E The pay’s low, but the job satisfaction’s huge. So are the dogs.~Lương thấp mà vui lắm. Chó ở đó cũng to lắm.
+E My job satisfaction depends on lunch.~Mình có hài lòng với việc hay không là tuỳ bữa trưa.
+E He gets job satisfaction from straight lines.~Ảnh thấy vui với nghề nhờ mấy đường kẻ thẳng.
+E For many people, job satisfaction matters more than money.~Với nhiều người, hài lòng với công việc quan trọng hơn tiền.
+T Sự hài lòng trong công việc quan trọng hơn lương.~Job satisfaction is more important than {salary|a high salary|money|pay}
+T Tôi có được nhiều niềm vui từ công việc này.~I get a lot of job satisfaction [from this job]
+G {Job satisfaction} is a baker’s first customer.~Niềm vui nghề của thợ bánh là người khách đầu tiên.
+C holiday entitlement~ˈhɑːlədeɪ ɪnˌtaɪtlmənt~số ngày phép được hưởng~beach with umbrella~~good holiday entitlement; generous benefits; a pay rise~Benefits: phúc lợi như bảo hiểm, xe công ty, ăn trưa.~Xin nghỉ một ngày: take a day off.~days of permission~holiday entitlement~en-TI-tle-ment.~(holiday entitlement|(generous|great|good|company) benefits|pay rise|days? off)
+E Twenty-five days off! And generous benefits! And a hammock!~Hai mươi lăm ngày phép! Phúc lợi tốt! Có cả võng!
+E I asked for a pay rise and got a plant.~Mình xin tăng lương và được tặng chậu cây.
+E My holiday entitlement is shorter than my to-do list.~Số ngày phép của mình ngắn hơn danh sách việc phải làm.
+E Good companies offer generous benefits to their staff.~Công ty tốt có phúc lợi hậu hĩnh cho nhân viên.
+T Công ty này có phúc lợi rất tốt.~This company {offers|has} {generous|good|great} benefits
+T Tôi muốn xin nghỉ một ngày.~{I'd|I would} like to take a day off~I want to take a day off
+G He read about {holiday entitlement} before the salary.~Ảnh đọc phần ngày phép trước cả phần lương.
+C set yourself targets~ˌset jərˌself ˈtɑːrɡɪts~tự đặt mục tiêu~bullseye~~set (yourself) a target / goal; achieve / reach your goals~Đặt: set. Đạt được: achieve, reach.~Không nói “make a target”.~make targets for me~set myself targets~“target”, “goal” đều đi với set.~((set|sets|setting) (\w+ )?(\w+ )?(\w+ )?(target|targets|goal|goals)|(achiev|reach)(e|es|ed|ing)? (\w+ )?(\w+ )?(goals?|targets?))
+E I set myself a target: one email, then cake.~Mình tự đặt mục tiêu: một email, rồi ăn bánh.
+E She reached her goal and set a sillier one.~Cổ đạt mục tiêu rồi đặt cái khác ngớ ngẩn hơn.
+E Set small goals, like finding both shoes.~Đặt mục tiêu nhỏ thôi, như tìm đủ hai chiếc giày.
+E People who set goals are more likely to succeed.~Người biết đặt mục tiêu dễ thành công hơn.
+T Tôi tự đặt mục tiêu mỗi tuần.~I set myself {a target|targets|a goal|goals} every week~Every week[,] I set myself {a target|targets|a goal|goals}
+T Cô ấy đã đạt được mục tiêu của mình.~She {achieved|reached|has achieved|has reached} her {goal|goals|target|targets}
+G {Set yourself a target} you can reach by Friday.~Đặt cho mình mục tiêu đạt được trước thứ sáu nha.
+C hand in your notice~ˌhænd ɪn jər ˈnoʊtɪs~nộp đơn nghỉ việc~envelope~1~hand in your notice; give notice; quit your job~Hand in: nộp. Báo trước một tháng: give a month’s notice.~Bị đuổi việc: be fired, get the sack.~give my stop letter~hand in my notice~“notice” /ˈnoʊtɪs/.~(notice|quit(s|ting)?|resign(s|ed|ing)?)
+E I’m handing in my notice! After payday!~Mình sẽ nộp đơn nghỉ! Lãnh lương xong đã!
+E He handed in his notice on a paper plane.~Ảnh gấp đơn nghỉ việc thành máy bay giấy rồi phóng qua.
+E She quit her job to sail around the world. She gets seasick.~Cổ nghỉ việc để đi thuyền vòng quanh thế giới. Cổ hay say sóng.
+E Employees must usually give a month’s notice.~Nhân viên thường phải báo trước một tháng.
+T Hôm qua tôi đã nộp đơn nghỉ việc.~I handed in my notice yesterday~Yesterday[,] I handed in my notice
+T Tại sao anh ấy nghỉ việc?~Why did he {quit|quit his job|resign|hand in his notice}
+G She {handed in her notice} with a cake on top.~Cổ nộp đơn nghỉ kèm một cái bánh.
+D home~Tìm việc mới~Zoe lướt tin tuyển dụng trên ghế sofa.
+Z cheer~I’m going to {apply for this job}! Listen!~Mình nộp đơn việc này nha! Nghe nè!
+H ask~What is it?~Việc gì vậy?
+Z joy~Ice cream taster! With {generous benefits}!~Người nếm kem! Phúc lợi hậu hĩnh!
+H tease~Do you {have experience in} ice cream?~Bạn có kinh nghiệm về kem không?
+Z calm~Twenty-six years, Hana.~Hai mươi sáu năm rồi, Hana.
+H ask~Is it {a steady job}?~Có ổn định không?
+Z worry~Only in summer. In winter, you taste soup.~Mùa hè thôi. Mùa đông thì nếm súp.
+H joy~Write the letter. I’ll get two spoons.~Viết đơn đi. Để mình lấy hai cái muỗng.
+D office~Ngày đầu đi làm~Zoe mặc áo ngược, tới sớm một tiếng.
+Z worry~It’s my first day! When do we {start work}?~Ngày đầu tiên! Mấy giờ mình vô làm?
+H calm~At nine. Your shirt’s on backwards.~Chín giờ. Áo bạn mặc ngược kìa.
+Z ask~Who’s {in charge} here?~Ở đây ai là sếp?
+H calm~Mrs Bell. You’ll {work closely with} her.~Bà Bell. Bạn sẽ làm sát cánh với bà.
+Z wow~The lady with the whistle?~Bà đeo cái còi hả?
+H tease~And you’re {taking the minutes} at ten.~Rồi mười giờ bạn ghi biên bản nha.
+Z ask~Taking them where?~Lấy mấy phút đó đem đi đâu?
+H joy~Oh, Zoe. This’ll be a long day.~Trời ơi Zoe. Hôm nay dài lắm đây.
+D tea~Đổi nghề~Hana ngồi nhìn ly trà nguội.
+H sad~I got promoted. I’m {climbing the career ladder}.~Mình được thăng chức. Mình đang leo thang sự nghiệp.
+Z ask~That’s good news! Why the sad face?~Tin vui mà! Sao mặt buồn vậy?
+H sad~It’s {a demanding job}. I dream about spreadsheets.~Việc áp lực lắm. Mình nằm mơ thấy bảng tính.
+Z warm~What would you do if you could choose?~Nếu được chọn, bạn sẽ làm gì?
+H calm warm~Something small. {A fulfilling job}. Maybe books.~Việc gì nho nhỏ. Việc có ý nghĩa. Chắc là sách.
+Z joy~You could have {a career in} quiet places!~Bạn hợp làm nghề ở mấy chỗ yên tĩnh lắm!
+H worry~And the money?~Còn tiền thì sao?
+Z warm~I’ll share my ice cream. All of it. Most of it.~Mình chia kem cho. Chia hết. Gần hết.
+D library~Nộp đơn nghỉ~Hana gặp Zoe ở thư viện, tay cầm phong bì.
+H wow~I did it! I {handed in my notice}!~Mình làm rồi! Mình nộp đơn nghỉ rồi!
+Z wow cheer~You didn’t! Today?~Thiệt hả! Hôm nay luôn?
+H joy~I {made an appointment} with my boss, and I just said it.~Mình hẹn gặp sếp, rồi nói thẳng luôn.
+Z ask~Was he angry?~Ông ấy có giận không?
+H calm~No. He cried. He wants to grow tomatoes.~Không. Ổng khóc. Ổng muốn đi trồng cà chua.
+Z warm~Everybody needs {job satisfaction}.~Ai cũng cần niềm vui trong công việc mà.
+H cheer~I’ve {set myself a target}. A bookshop by spring!~Mình đặt mục tiêu rồi. Mùa xuân mở tiệm sách!
+Z joy~I’ll be your first customer. Do you sell cake?~Mình là khách đầu tiên nha. Có bán bánh không?
+M She applied ___ a job at the zoo.~for/to/on/at~cho (việc gì)/tới (công ty nào)/trên/tại~Apply for a job.
+M I ___ in my notice this morning.~handed/gave/put/took~nộp (hand in)/chịu thua (give in)/đặt vào/tiếp thu~Hand in your notice.
+M He’s in ___ of the whole team.~charge/change/chance/control room~phụ trách/thay đổi/cơ hội/phòng điều khiển~In charge of.
+M Could you ___ the minutes, please?~take/do/make/catch~ghi (biên bản)/làm/tạo ra/bắt~Take the minutes.
+M I’d like to ___ an appointment.~make/do/take/set out~đặt (hẹn)/làm/lấy/lên đường~Make an appointment.
+M We work ___ with the local school.~closely/close/closed/closing~chặt chẽ/gần/đóng/đang đóng~Work closely with.
+M You should ___ yourself a target.~set/make/do/hit~đặt ra/tạo ra/làm/đánh~Set yourself a target.
+M He’s climbing the career ___.~ladder/stairs/hill/tree~cái thang/cầu thang/ngọn đồi/cây~The career ladder.
+F She has a steady work at the bank.~work~job~Job đếm được.
+F I’ve applied to a job in Hanoi.~to~for~Apply for a job.
+F I have many experience in sales.~many~some,much~Experience không đếm được.
+F He wants a career of medicine.~of~in~A career in.
+F I did an appointment with Dr Lee.~did~made~Make an appointment.
+F Who’s taking the minute at today’s meeting?~minute~minutes~Take the minutes.
+F He was so tired that he handed out his notice.~out~in~Hand in your notice.
+F Good job satisfy is important to me.~satisfy~satisfaction~Job satisfaction.
+Y Speaking: Do you like your job?~Yes, it’s demanding but fulfilling. / Yes, it’s demanded but fulfilled. / Yes, it’s demand but full. / Yes, it’s demanding but filling.~Có, nó vất vả mà ý nghĩa. / (sai dạng) / (sai từ loại) / (filling là no bụng)~Demanding, fulfilling.
+Y Phỏng vấn, họ hỏi về kinh nghiệm:~I have experience in sales. / I have many experiences sale. / I am experience of sales. / I did experience for sales.~Tôi có kinh nghiệm bán hàng. / (sai cấu trúc) / (sai từ loại) / (sai động từ)~Have experience in.
+Y Gọi điện tới phòng khám:~I’d like to make an appointment. / I’d like to do an appointment. / I’d like to make a date. / I’d like to open an appointment.~Tôi muốn đặt lịch hẹn. / (sai động từ) / (nghĩa là hẹn hò) / (sai cụm)~Make an appointment.
+Y Báo bạn thân tin nghỉ việc:~I’ve handed in my notice! / I’ve handed out my notice! / I’ve given in my work! / I’ve noticed my hand!~Mình nộp đơn nghỉ rồi! / (nghĩa là phát ra) / (sai cụm) / (nghĩa là để ý bàn tay)~Hand in your notice.
+Y Khách hỏi ai là quản lý:~She’s in charge of the shop. / She’s on charge of the shop. / She’s charging the shop. / She takes a charge the shop.~Chị ấy phụ trách cửa hàng. / (phải là in) / (nghĩa là tính tiền, sạc pin) / (sai cụm)~In charge of.
+Y Xin nghỉ một ngày:~Can I take a day off? / Can I take an off day? / Can I make a day off? / Can I off one day?~Tôi xin nghỉ một ngày được không? / (nghĩa khác) / (sai động từ) / (off không phải động từ)~Take a day off.
+V The lighthouse job~Công việc ở ngọn hải đăng~Leo had {a high-powered job} and a very big desk. He {started work} at six and never {took a day off}. One night he saw a small advert: “Lighthouse keeper. {No experience in} lighthouses needed.” He {applied for the job} as a joke. They called the next day. Leo {handed in his notice} and packed one bag. Now he is {in charge of} one lamp and forty birds. Nobody {takes the minutes}. The pay is terrible, but {the job satisfaction} is as wide as the sea. Every evening he {sets himself one goal}: to turn on the light. He has never missed it.~Leo có chức cao và một cái bàn rất to. Anh vào làm lúc sáu giờ, không bao giờ nghỉ ngày nào. Một đêm anh thấy mẩu tin nhỏ: “Tuyển người giữ hải đăng. Không cần kinh nghiệm về hải đăng.” Anh nộp đơn cho vui. Hôm sau họ gọi. Leo nộp đơn nghỉ việc và gói một túi đồ. Giờ anh phụ trách một ngọn đèn và bốn mươi con chim. Không ai ghi biên bản. Lương thì tệ, nhưng niềm vui rộng như biển. Mỗi tối anh tự đặt một mục tiêu: bật đèn lên. Anh chưa bao giờ quên.

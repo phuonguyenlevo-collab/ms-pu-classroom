@@ -1,0 +1,198 @@
+U 57~Deciding and choosing~Ra quyết định, đổi ý phút chót, cơ hội ngàn năm. Unit dành cho người đứng trước thực đơn hai mươi phút.
+S Quyết định~Ra quyết định, đi tới quyết định, quyết định khó khăn, quyết định sáng suốt.
+S Lưỡng lự~Do dự nghĩ lại, chưa vội phán xét, cân nhắc các lựa chọn, đổi ý.
+S Lựa chọn~Chọn lựa, không còn cách nào, chọn đường dễ, mong muốn cháy bỏng.
+S Cơ hội và lời khuyên~Nghe lời khuyên, khuyên thật lòng, bỏ lỡ cơ hội, cơ hội ngàn năm.
+K a unanimous decision~quyết định nhất trí
+K make up your mind~quyết đi, chọn đi
+K reject sth out of hand~bác thẳng, không cần nghĩ
+K jump at the chance~chộp ngay cơ hội
+K a last-minute decision~quyết định phút chót
+K go against sb’s advice~làm ngược lời khuyên
+C make a decision~ˌmeɪk ə dɪˈsɪʒn~ra quyết định~check mark button~1~make / take a decision (about / on sth)~MAKE (phổ biến), TAKE (Anh, trang trọng). Không dùng DO.~Make up your mind: quyết đi.~do a decision~make a decision~de-CI-sion /dɪˈsɪʒn/.~((make|makes|made|making|take|takes|took|taking|taken) (\w+ )?(\w+ )?(\w+ )?decisions?|(make|makes|made|making) up (\w+ )?minds?)
+E Make up your mind, darling. The restaurant’s closing. Forever.~Quyết đi anh yêu. Nhà hàng sắp đóng cửa. Vĩnh viễn.
+E She makes all her decisions in the bath.~Mọi quyết định cổ đều đưa ra trong bồn tắm.
+E I’ve made a decision! I’ll decide tomorrow!~Mình ra quyết định rồi! Mai mình quyết!
+E We have to make a decision by Friday.~Tụi mình phải ra quyết định trước thứ sáu.
+T Chúng ta phải ra quyết định ngay bây giờ.~We {must|have to|need to} {make|take} a decision [right] now
+T Tôi chưa quyết định được.~I {can't|cannot} make up my mind~I {haven't|have not} made up my mind [yet]~I {haven't|have not} made a decision yet
+G At the crossroads the horse {made the decision}.~Ở ngã tư, con ngựa là đứa ra quyết định.
+C reach a decision~ˌriːtʃ ə dɪˈsɪʒn~đi tới quyết định~chequered flag~1~reach / come to / arrive at a decision~Dùng khi đã bàn bạc, cân nhắc lâu.~Reach không có to; arrive thì có AT.~arrive to a decision~arrive at a decision~REACH; de-CI-sion.~((reach|reaches|reached|came to|come to|arrive at|arrived at) (\w+ )?(\w+ )?(\w+ )?decision|unanimous decision)
+E The jury reached a decision: guilty, but charming.~Bồi thẩm đoàn đi tới quyết định: có tội, nhưng dễ thương.
+E After six meetings we came to a decision about biscuits.~Sau sáu cuộc họp, tụi mình đi tới quyết định về bánh quy.
+E It was a unanimous decision. Even the cat raised a paw.~Đó là quyết định nhất trí. Con mèo cũng giơ chân.
+E The committee has not reached a decision yet.~Uỷ ban vẫn chưa đi tới quyết định.
+T Họ vẫn chưa đi tới quyết định.~They {haven't|have not} {reached|come to|arrived at} a decision yet~They still {haven't|have not} {reached|come to|arrived at} a decision
+T Đó là một quyết định nhất trí.~It was a unanimous decision
+G The leaves {reached a decision}, and let go together.~Những chiếc lá đi tới quyết định, rồi cùng nhau buông.
+C a tough decision~ə ˌtʌf dɪˈsɪʒn~quyết định khó khăn~sweat droplets~1~a tough / difficult / hard decision~Tough đọc /tʌf/.~Quyết định quan trọng: a big / crucial decision.~a heavy decision~a tough decision~“tough” vần với “stuff”.~((tough|difficult|hard|big|crucial|final|last-minute) (decision|choice)s?)
+E Pie or pudding? A tough decision.~Bánh nướng hay pút-đinh? Một quyết định khó khăn.
+E A big decision, a small pen, a long breath.~Một quyết định lớn, một cây bút nhỏ, một hơi thở dài.
+E It was a last-minute decision, like my trousers.~Đó là quyết định phút chót, y như cái quần mình mặc.
+E Leaving my job was a tough decision.~Nghỉ việc là một quyết định khó khăn.
+T Nghỉ việc là một quyết định khó khăn.~{Leaving|Quitting} my job was a {tough|difficult|hard} decision
+T Cô ấy phải đưa ra một quyết định quan trọng.~She {has to|must|had to} make {a big|a crucial|an important} decision
+G Which hand to let go of: {a tough decision} for any bridge.~Buông tay bên nào: quyết định khó cho mọi cây cầu.
+C a wise decision~ə ˌwaɪz dɪˈsɪʒn~quyết định sáng suốt~owl~~a wise / sensible / good / bad decision~Sensible: hợp lý, biết điều. Sensitive: nhạy cảm.~Khen: That was a wise decision.~a clever-headed decision~a wise decision~“wise” /waɪz/.~((wise|sensible|good|bad|right|wrong) (decision|choice|move)s?)
+E Leaving the bees alone was a wise decision.~Để yên cho lũ ong là quyết định sáng suốt.
+E Good choice, sir. The other hat has a snake in it.~Chọn đúng lắm thưa ông. Cái nón kia có rắn.
+E Marrying the dentist: a sensible decision, a sad cake.~Cưới nha sĩ: quyết định hợp lý, cái bánh cưới buồn.
+E Saving some money each month is a wise decision.~Để dành tiền mỗi tháng là quyết định sáng suốt.
+T Đó là một quyết định sáng suốt.~{It was|That was|It is|It's|That's} a {wise|sensible} decision
+T Tôi nghĩ bạn đã chọn đúng.~I think [that] you made the right {choice|decision}
+G Staying home with the rain was {a wise decision}.~Ở nhà với mưa là một quyết định sáng suốt.
+C have second thoughts~hæv ˌsekənd ˈθɔːts~do dự, nghĩ lại~thinking face~1~have second thoughts (about sth); on second thoughts, …~Luôn số nhiều: thoughts. Mỹ nói on second thought.~On second thoughts: à thôi, nghĩ lại thì…~have two thoughts~have second thoughts~SE-cond THOUGHTS.~(second thoughts?)
+E On second thoughts, let’s not wake the bear.~À thôi, nghĩ lại thì đừng đánh thức con gấu.
+E He’s having second thoughts, halfway down the slide.~Ảnh đang do dự, lúc tuột được nửa cầu trượt.
+E I’ll have the snails. On second thoughts, toast!~Cho tôi món ốc. À thôi, bánh mì nướng!
+E She is having second thoughts about the wedding.~Cổ đang do dự về đám cưới.
+T Tôi đang do dự về việc mua căn nhà đó.~{I'm|I am} having second thoughts about buying {that|the} house
+T À thôi, chúng ta ở nhà đi.~On second thoughts {let's|let us} stay {at home|home|in}
+G The wave {had second thoughts} and went back.~Con sóng nghĩ lại rồi rút về.
+C reserve judgement~rɪˌzɜːrv ˈdʒʌdʒmənt~chưa vội phán xét~judge~~reserve judgement (on sth) until …~Reserve ở đây: để dành lại. Trang trọng.~Mỹ viết judgment.~save the judge~reserve judgement~re-SERVE JUDGE-ment.~((reserv(e|es|ed|ing)) (\w+ )?judge?ment)
+E I’ll reserve judgement until the soup stops moving.~Mình chưa vội phán xét, chờ súp ngưng nhúc nhích đã.
+E The cat reserved judgement on the new sofa, then the claws came out.~Con mèo chưa vội phán xét cái sofa mới, rồi nó giơ vuốt.
+E Let’s reserve judgement. Even Dad’s jokes improve by midnight.~Khoan phán xét. Tới nửa đêm thì chuyện cười của ba cũng khá lên.
+E I will reserve judgement until I have read the whole report.~Mình chưa vội đánh giá cho tới khi đọc hết báo cáo.
+T Tôi sẽ chưa vội phán xét cho đến khi gặp anh ấy.~{I'll|I will} reserve judgement until I {meet|have met|see} him
+T Hãy khoan phán xét.~{Let's|Let us} reserve judgement~[Please] reserve judgement
+G The moon has {reserved judgement} for four billion years.~Trăng chưa vội phán xét suốt bốn tỉ năm nay.
+C consider your options~kənˌsɪdər jər ˈɑːpʃnz~cân nhắc các lựa chọn~compass~1~consider / weigh up your options; keep your options open~Keep your options open: chưa chốt, để ngỏ.~Consider + V-ing.~think your options~consider your options~con-SI-der.~((consider(s|ed|ing)?|weigh|weighed|weighing|keep|keeping|kept|have) (\w+ )?(\w+ )?(\w+ )?options)
+E Consider your options. Door one, a tiger. Door two, my mother.~Cân nhắc đi. Cửa một là hổ. Cửa hai là mẹ mình.
+E He’s keeping his options open, and both umbrellas.~Ảnh vẫn để ngỏ lựa chọn, và mở cả hai cây dù.
+E We weighed up our options on a kitchen scale.~Tụi mình cân các lựa chọn bằng cân nhà bếp.
+E You should consider all your options before you decide.~Bạn nên cân nhắc mọi lựa chọn trước khi quyết định.
+T Bạn nên cân nhắc các lựa chọn của mình.~You should {consider|weigh up} [all] your options
+T Tôi muốn để ngỏ các lựa chọn.~I want to keep my options open~{I'd like|I would like} to keep my options open
+G A dandelion {considers its options}, then trusts the wind.~Bồ công anh cân nhắc các lựa chọn, rồi tin vào gió.
+C change your mind~ˌtʃeɪndʒ jər ˈmaɪnd~đổi ý~counterclockwise arrows button~1~change your mind (about sth)~Nhiều người: change their minds.~Khác change your idea (sai).~change your idea~change your mind~CHANGE, MIND.~((chang(e|es|ed|ing)) (\w+ )?(\w+ )?minds?)
+E She changed her mind mid-parachute.~Cổ đổi ý lúc đang nhảy dù nửa chừng.
+E If you change your mind, I’m the one holding the cake.~Nếu bạn đổi ý thì mình là người đang cầm bánh kem đó.
+E Don’t change your mind now! We’ve painted the cow!~Đừng đổi ý lúc này! Tụi mình sơn con bò rồi!
+E I have changed my mind about the job.~Mình đổi ý về công việc đó rồi.
+T Tôi đã đổi ý rồi.~{I've|I have} changed my mind~I changed my mind
+T Điều gì làm bạn đổi ý?~What made you change your mind~What changed your mind
+G The road {changed its mind} at the river.~Tới con sông thì con đường đổi ý.
+C make a choice~ˌmeɪk ə ˈtʃɔɪs~chọn lựa~ballot box with ballot~1~make a choice; have a choice; a wide choice of~Choice: danh từ. Choose – chose – chosen: động từ.~A wide choice of: nhiều lựa chọn.~do a choose~make a choice~“choice” /tʃɔɪs/, “choose” /tʃuːz/.~((ma(ke|kes|de|king)|have|has|had|a wide|wide|by|a|the|your|my|no) (\w+ )?(\w+ )?choices?)
+E Make a choice! The ice cream’s making one for you!~Chọn đi! Cây kem sắp chọn giùm bạn rồi!
+E There’s a wide choice of hats, all of them his.~Có nhiều nón để chọn, nón nào cũng của ổng.
+E I had a choice: the truth or the last dumpling.~Mình có một lựa chọn: sự thật hoặc cái há cảo cuối cùng.
+E Students have to make a choice between art and music.~Học sinh phải chọn giữa mỹ thuật và âm nhạc.
+T Bạn phải chọn giữa trà và cà phê.~You {have to|must|need to} make a choice between tea and coffee
+T Nhà hàng có rất nhiều món để chọn.~The restaurant has a wide choice of {dishes|food}~There is a wide choice of {dishes|food} at the restaurant
+G The compass {made a choice}, and it was north again.~La bàn đã chọn, và lại là hướng bắc.
+C have no option~ˌhæv noʊ ˈɑːpʃn~không còn cách nào khác~stop sign~1~have no option / choice but TO do sth; leave sb no option~Sau but là TO + V.~The best option: cách tốt nhất.~have no option but doing~have no option but to do~O-ption.~((no|best|only|any) (\w+ )?(option|choice|alternative)s?)
+E We had no option but to dance with the bear.~Tụi mình không còn cách nào ngoài khiêu vũ với con gấu.
+E You leave me no option. I’m telling Grandma.~Bạn ép mình đó. Mình méc bà nội.
+E The best option is the one with cheese.~Lựa chọn tốt nhất là cái có phô mai.
+E We had no option but to cancel the trip.~Tụi mình không còn cách nào ngoài huỷ chuyến đi.
+T Chúng tôi không còn cách nào khác ngoài việc chờ đợi.~We had no {option|choice} but to wait~We {have|had} no {option|choice|alternative} but to wait
+T Đi tàu là lựa chọn tốt nhất.~{Taking the train|The train|Going by train} is the best option
+G Snowed in, they {had no option} but to fall in love.~Bị tuyết vùi, họ không còn cách nào khác ngoài yêu nhau.
+C a soft option~ə ˌsɔːft ˈɑːpʃn~lựa chọn dễ dàng, đường dễ~cloud~~a soft option; take the easy way out~Hay dùng phủ định: It’s not a soft option.~Soft ở đây là nhẹ nhàng, ít việc.~a weak option~a soft option~“soft” /sɔːft/.~((soft|easy) (option|choice)s?|easy way out)
+E Yoga’s no soft option. My leg’s still behind my ear.~Yoga không hề dễ ăn. Chân mình còn sau tai nè.
+E He took the soft option and married the baker.~Ảnh chọn đường dễ là cưới cô thợ bánh.
+E Clown school is not a soft option, madam.~Trường dạy chú hề không phải đường dễ đâu thưa cô.
+E Some students think art is a soft option.~Có bạn nghĩ học mỹ thuật là chọn đường dễ.
+T Nhiều người nghĩ đây là một lựa chọn dễ dàng.~Many people think [that] this is a soft option
+T Dạy học không phải là đường dễ.~Teaching {is not|isn't} a soft option
+G Moss took {the soft option}, and inherited the forest.~Rêu chọn đường dễ, và thừa kế cả khu rừng.
+C a burning desire~ə ˌbɜːrnɪŋ dɪˈzaɪər~khao khát cháy bỏng~fire~~have a burning desire to do sth / for sth~Mạnh hơn nhiều so với want.~Desire đi với TO + V hoặc FOR + N.~a hot want~a burning desire~de-SIRE.~((burning|strong|great|no) desires?|desires? (to|for))
+E I have a burning desire to press that button.~Mình khao khát cháy bỏng được bấm cái nút đó.
+E She had one burning desire: a sandwich with no conversation.~Cổ chỉ khao khát một thứ: ổ bánh mì không kèm trò chuyện.
+E He felt a burning desire to sing. The library didn’t.~Ảnh khao khát được hát. Thư viện thì không.
+E He has a burning desire to become an actor.~Ảnh khao khát trở thành diễn viên.
+T Cô ấy khao khát được trở thành bác sĩ.~She has a burning desire to {be|become} a doctor
+T Tôi không hề muốn quay lại đó.~I have no desire to go back [there]~I have no desire to return there
+G A moth has {a burning desire}, and should be careful.~Con thiêu thân có khao khát cháy bỏng, và nên cẩn thận.
+C take advice~ˌteɪk ədˈvaɪs~nghe theo lời khuyên~ear~1~take / follow sb’s advice; go against sb’s advice; ignore~Advice KHÔNG đếm được: some advice, a piece of advice.~Advice /s/ là danh từ; advise /z/ là động từ.~take an advice~take some advice~ad-VICE.~((take|took|taken|taking|follow|followed|ignore|ignored|against|some|of|good|give|gave) (\S+ ){0,3}advice|(piece|bit) of advice)
+E Take my advice: never race a goose.~Nghe mình đi: đừng bao giờ chạy đua với ngỗng.
+E I followed my gran’s advice and married a cook.~Mình nghe lời bà và cưới một đầu bếp.
+E He ignored the map’s advice. Now he farms penguins.~Ảnh phớt lờ lời khuyên của bản đồ. Giờ ảnh nuôi cánh cụt.
+E You should take your doctor’s advice.~Bạn nên nghe lời khuyên của bác sĩ.
+T Bạn nên nghe theo lời khuyên của bác sĩ.~You should {take|follow} {your|the} doctor's advice
+T Cho tôi một lời khuyên được không?~{Can|Could} you give me {some advice|a piece of advice}
+G He {took the river’s advice} and went around.~Ông nghe lời khuyên của dòng sông và đi vòng.
+C strongly advise~ˌstrɔːŋli ədˈvaɪz~khuyên thật lòng~warning~~strongly advise sb (not) TO do sth~Advise + O + to V. Recommend + V-ing.~Advise sb against V-ing: khuyên đừng.~strongly advice you~strongly advise you~ad-VISE /ədˈvaɪz/.~(advis(e|es|ed|ing))
+E I strongly advise you not to lick the statue.~Mình khuyên thật, đừng liếm bức tượng.
+E The sign advised us to turn back. In handwriting.~Tấm bảng khuyên tụi mình quay lại. Bằng chữ viết tay.
+E I’d strongly advise trousers. It’s a funeral.~Mình thật lòng khuyên mặc quần dài. Đám tang mà.
+E I strongly advise you to book early.~Mình khuyên bạn nên đặt sớm.
+T Tôi khuyên bạn thật lòng là nên đặt vé sớm.~I strongly advise you to book [your {ticket|tickets}] early~I strongly advise you to book {a ticket|tickets|the tickets} early
+T Bác sĩ khuyên anh ấy bỏ thuốc lá.~The doctor {advised|has advised} him to {stop|quit|give up} smoking
+G The clouds {strongly advised} an umbrella; the lovers disagreed.~Mây tha thiết khuyên mang dù; hai người yêu nhau thì không chịu.
+C miss an opportunity~ˌmɪs ən ˌɑːpərˈtuːnəti~bỏ lỡ cơ hội~bus stop~1~miss / pass up / take an opportunity~Pass up: cố ý bỏ qua.~Jump at the chance: chộp ngay.~lose an opportunity bus~miss an opportunity~op-por-TU-ni-ty.~((miss|missed|pass up|passed up|take|took|jump at|jumped at|jumps at|waste|wasted) (\w+ )?(\w+ )?(opportunit(y|ies)|chance))
+E Never miss an opportunity to pat a donkey.~Đừng bao giờ bỏ lỡ cơ hội vỗ về một con lừa.
+E We missed our chance to sleep. The owl gives lectures.~Tụi mình bỏ lỡ cơ hội ngủ. Con cú đang giảng bài.
+E Karaoke with a judge? I jumped at the chance!~Hát karaoke với quan toà hả? Mình chộp ngay!
+E You should not miss this opportunity to study abroad.~Bạn không nên bỏ lỡ cơ hội du học này.
+T Đừng bỏ lỡ cơ hội này.~{Don't|Do not} miss this {opportunity|chance}~{Don't|Do not} pass up this {opportunity|chance}
+T Anh ấy đã bỏ lỡ cơ hội gặp cô ấy.~He missed the {opportunity|chance} to meet her
+G The brave little door never {missed an opportunity} to open.~Cánh cửa nhỏ can đảm không bỏ lỡ cơ hội nào để mở ra.
+C the opportunity of a lifetime~ði ˌɑːpərˌtuːnəti əv ə ˈlaɪftaɪm~cơ hội ngàn năm có một~shooting star~1~the opportunity / chance / trip / holiday of a lifetime~Dùng THE, vì chỉ có một lần trong đời.~Có thể thay: the trip of a lifetime.~the chance in one life~the opportunity of a lifetime~LIFE-time.~(of a lifetime)
+E It was the opportunity of a lifetime, and I was asleep.~Cơ hội ngàn năm có một, mà mình lại ngủ.
+E The trip of a lifetime begins with a lost sock.~Chuyến đi để đời bắt đầu bằng một chiếc vớ bị lạc.
+E Free cheese! For a year! It’s the chance of a lifetime!~Phô mai miễn phí! Cả năm! Cơ hội ngàn năm có một!
+E Working in Japan was the opportunity of a lifetime.~Được làm việc ở Nhật là cơ hội ngàn năm có một.
+T Đó là cơ hội ngàn năm có một.~{It's|It is|It was|That's|This is} the {opportunity|chance} of a lifetime
+T Đó là chuyến đi để đời.~{It's|It is|It was|That was} the trip of a lifetime
+G For the mayfly, Tuesday was {the opportunity of a lifetime}.~Với con phù du, thứ ba là cơ hội ngàn năm có một.
+D shop~Hai đôi giày~Zoe ôm hai chiếc giày khác màu.
+Z worry~Red or green? I can’t {make a decision}!~Đỏ hay xanh lá? Mình không quyết được!
+H calm~{Consider your options}. Which one hurts less?~Cân nhắc đi. Đôi nào đỡ đau hơn?
+Z sad~They both hurt. But the red ones hurt beautifully.~Đôi nào cũng đau. Mà đôi đỏ đau một cách đẹp đẽ.
+H tease~Then red’s {a wise decision}, clearly.~Vậy thì chọn đỏ là quá sáng suốt.
+Z worry~Wait. I’m {having second thoughts}.~Khoan. Mình đang do dự.
+H worry~The shop closes in two minutes, Zoe.~Hai phút nữa tiệm đóng cửa đó Zoe.
+Z wow~One of each! I’ll wear one of each!~Mỗi màu một chiếc! Mình mang mỗi màu một chiếc!
+H joy~Now that’s {a choice}!~Vậy mới gọi là lựa chọn chớ!
+D airport~Lời mời~Zoe được mời làm việc trên một con tàu, đi một năm.
+Z wow~A whole year at sea! It’s {the opportunity of a lifetime}!~Nguyên một năm trên biển! Cơ hội ngàn năm có một!
+H calm~So don’t {miss the chance}.~Vậy thì đừng bỏ lỡ.
+Z sad~It’s {a tough decision}. Who’ll steal your chips?~Quyết định khó lắm. Ai ăn vụng khoai của bạn?
+H warm~You’ve had {a burning desire to} go since you were six.~Từ hồi sáu tuổi bạn đã khao khát được đi mà.
+Z ask~Is staying {a soft option}?~Ở lại có phải là chọn đường dễ không?
+H calm~No. But you’d look at every boat like a lost shoe.~Không. Nhưng thấy chiếc thuyền nào bạn cũng nhìn như chiếc giày bị mất.
+Z sad~Will you write?~Bạn có viết thư không?
+H tease~Every week. In chips.~Tuần nào cũng viết. Kèm khoai.
+D cinema~Ban giám khảo~Hai bạn chấm cuộc thi thú cưng.
+H calm~We must {reach a decision}. The dog or the snail?~Mình phải đi tới quyết định. Con chó hay con ốc sên?
+Z cheer~The snail! He did a trick!~Con ốc! Nó biết làm trò!
+H ask~What trick? It just sat there.~Trò gì? Nó ngồi yên mà.
+Z tease~Exactly. “Sit.” Perfect!~Thì đó. “Ngồi.” Hoàn hảo!
+H calm~I’ll {reserve judgement} until it moves.~Mình chưa vội chấm, chờ nó nhúc nhích đã.
+Z wow~It’s moving! Hana, it’s bowing!~Nó nhúc nhích! Hana, nó cúi chào kìa!
+H joy~I’ve {changed my mind}! First prize!~Mình đổi ý rồi! Giải nhất!
+Z cheer~Give him the big cup! He can live in it!~Đưa nó cái cúp lớn đi! Nó vô ở luôn!
+D park~Đường tắt~Trời sắp tối, trước mặt là một bầy ngỗng.
+Z cheer~Short cut! Through the geese!~Đường tắt nè! Đi xuyên qua bầy ngỗng!
+H worry~I {strongly advise} the long way.~Mình thật lòng khuyên đi đường vòng.
+Z tease~When have I ever {taken your advice}?~Mình nghe lời khuyên của bạn hồi nào?
+H calm~Never. That’s how you lost the other hat.~Chưa bao giờ. Vậy nên bạn mới mất cái nón kia.
+Z wow~They’re lining up! Why are they lining up?~Tụi nó đang xếp hàng! Sao tụi nó xếp hàng?
+H worry~We {have no option}, Zoe. Run!~Hết cách rồi Zoe. Chạy!
+Z worry~That big one’s wearing my hat!~Con bự kia đang đội nón của mình!
+H joy~It suits him! Keep running!~Hợp với nó đó! Chạy tiếp đi!
+M We need to ___ a decision soon.~make/do/have/give~ra/làm/có/cho~Make a decision.
+M I’m having ___ thoughts about the trip.~second/two/other/next~thứ hai (nghĩ lại)/hai/khác/kế tiếp~Have second thoughts.
+M We had no option ___ to leave.~but/than/except of/and~ngoài/hơn/(sai cụm)/và~Have no option but to.
+M It’s the opportunity of a ___.~lifetime/life/living/century time~cả đời/cuộc sống/kế sinh nhai/(sai cụm)~Of a lifetime.
+M I strongly ___ you to see a doctor.~advise/advice/recommend/suggest~khuyên/lời khuyên (danh từ)/đề nghị (+ V-ing)/gợi ý (+ V-ing)~Strongly advise sb to do.
+M She has a ___ desire to travel.~burning/boiling/hot/fired~cháy bỏng/sôi/nóng/bị đuổi việc~A burning desire.
+M Sorry, I’ve changed my ___.~mind/idea/thought/brain~ý định/ý tưởng/suy nghĩ/não~Change your mind.
+M I’ll ___ judgement until I see it.~reserve/save/hold on/book~để lại, chưa đưa ra/tiết kiệm/chờ/đặt chỗ~Reserve judgement.
+F You should do a decision today.~do~make,take~Make a decision.
+F She has a burning desire for become a singer.~for~to~A burning desire to do.
+F We had no opinion but to wait.~opinion~option,choice,alternative~Have no option but to.
+F I changed my idea about the job.~idea~mind~Change your mind.
+F They have not arrived a decision yet.~arrived~reached,made~Reach a decision.
+F It was a hard choose between the two.~choose~choice~A hard choice.
+F Don’t fail this opportunity to learn.~fail~miss,waste~Miss an opportunity.
+F Take my advise and go to bed early.~advise~advice~Take sb’s advice.
+Y Gọi món xong lại đổi:~On second thoughts, I’ll have the fish. / On two thoughts, I’ll have the fish. / On second thinking, I’ll have the fish. / By second thoughts, I’ll take fishes.~À thôi, cho tôi món cá. / (sai cụm) / (sai từ loại) / (sai giới từ)~On second thoughts.
+Y Bạn chần chừ mãi, giục:~Come on, make up your mind! / Come on, make up your idea! / Come on, do up your mind! / Come on, make your mind on!~Lẹ đi, quyết đi! / (sai từ) / (sai động từ) / (sai cụm)~Make up your mind.
+Y Khen bạn chọn đúng:~That was a wise decision. / That was a wisdom decision. / That was a sensitive decision. / That was a well decision.~Quyết định sáng suốt đó. / (sai từ loại) / (sensitive là nhạy cảm) / (sai từ loại)~A wise decision.
+Y Hết xe, đành đi bộ:~We have no option but to walk. / We have no option but walking. / We don’t have no option to walk. / We have no opinion but to walk.~Hết cách, đành đi bộ. / (sai dạng động từ) / (phủ định hai lần) / (opinion là ý kiến)~Have no option but to.
+Y Bạn chưa muốn chốt, để ngỏ:~I’m keeping my options open. / I’m keeping my options opened. / I’m holding my opinions open. / I’m keeping open choices me.~Mình vẫn để ngỏ. / (open là tính từ) / (sai từ) / (sai trật tự)~Keep your options open.
+Y Xin bạn một lời khuyên:~Can you give me some advice? / Can you give me an advice? / Can you give me some advices? / Can you give me some advise?~Cho mình lời khuyên được không? / (không đếm được) / (không có số nhiều) / (sai từ loại)~Some advice.
+V The coin that never landed~Đồng xu không rơi xuống~Ana could not {make a decision}. Her sister {made choices} the way birds sing, but Ana {considered her options} until the soup went cold. One day a letter came: a small bakery by the sea, hers if she wanted it. {The opportunity of a lifetime}, said her sister. {A tough decision}, said Ana, who had {a burning desire to} go and {second thoughts} about everything else. Her father, who {gave advice} only on Sundays, handed her a coin. “Heads you go, tails you stay. Throw it.” She threw it high. And while it turned in the light, she caught herself whispering, “Heads, heads, heads.” Her father put it back in his pocket without looking. “{A wise decision},” he said. “I’ll help you pack.”~Ana không sao ra được quyết định. Chị cô chọn lựa dễ như chim hót, còn Ana thì cân nhắc các lựa chọn tới khi súp nguội. Một hôm có lá thư: một tiệm bánh nhỏ bên bờ biển, sẽ là của cô nếu cô muốn. Cơ hội ngàn năm có một, chị cô nói. Quyết định khó quá, Ana nói, cô khao khát được đi, và do dự với tất cả những chuyện còn lại. Ba cô, người chỉ cho lời khuyên vào chủ nhật, đưa cô một đồng xu. “Ngửa thì đi, sấp thì ở. Tung đi con.” Cô tung thật cao. Và khi đồng xu xoay trong nắng, cô bắt gặp mình đang thì thầm: “Ngửa, ngửa, ngửa.” Ba bỏ đồng xu lại vào túi mà không nhìn. “Quyết định sáng suốt đó,” ba nói. “Để ba phụ con xếp đồ.”

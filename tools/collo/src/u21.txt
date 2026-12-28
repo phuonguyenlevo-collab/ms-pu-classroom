@@ -1,0 +1,198 @@
+U 21~Houses, flats and rooms~Phòng rộng, phòng chật, phòng ấm cúng, phòng gió lùa. Học unit này là tả được nhà mình trong Speaking Part 1 mà không chỉ có big với small.
+S Đi thuê nhà~Đọc tin rao, dọn vào, nội thất.
+S Những căn phòng dễ thương~Rộng, sáng, thoáng, ấm cúng.
+S Nhà có vấn đề~Chật, gió lùa, xập xệ, sửa lại.
+S Cảm giác ở nhà~Vay mua nhà, tân gia, nhớ nhà.
+K a studio flat~căn hộ một phòng
+K newly-built~mới xây
+K a fully-fitted kitchen~bếp trang bị đầy đủ
+K a basement flat~căn hộ tầng hầm
+K add an extension~xây nối thêm phòng
+K a second home~ngôi nhà thứ hai (nghỉ mát)
+C move into a flat~ˌmuːv ˌɪntuː ə ˈflæt~dọn vào căn hộ~package~1~move into ↔ move out of~Dọn nhà nói chung: move house. Dọn vô ở chung: move in with sb.~Không nói “move house to”: move to Hanoi.~move in a flat~move into a flat~“move” /muːv/, kết /v/.~mov(e|es|ed|ing) (into|out of|out|in|house|to)
+E We’re moving into a flat with a red door!~Tụi mình sắp dọn vào căn hộ có cánh cửa đỏ!
+E I want to move out of this noisy place.~Mình muốn dọn khỏi chỗ ồn ào này.
+E My brother moved in with me and ate everything.~Anh mình dọn vô ở chung, ăn sạch mọi thứ.
+E Many students move into shared houses.~Nhiều sinh viên dọn vào nhà thuê chung.
+T Tuần sau chúng tôi dọn vào căn hộ mới.~{We're|We are} moving into {a|our} new {flat|apartment} next week~Next week[,] {we're|we are} moving into {a|our} new {flat|apartment}
+T Anh ấy muốn dọn ra khỏi nhà bố mẹ.~He wants to move out of his parents' house
+G They {moved into a flat} above a drum school.~Họ dọn vào căn hộ phía trên một trường dạy trống.
+C available to rent~əˌveɪləbl tə ˈrent~cho thuê, còn trống~key~~a flat available to rent; pay the rent~Trên tin rao: To let (Anh) = For rent (Mỹ).~Người thuê: tenant. Chủ nhà: landlord.~available for renting out it~available to rent~a-VAI-la-ble, nhấn “vai”.~(available (to rent|from|now|soon|in|for)|(pay|paid|paying) (the |my |our )?(\w+ )?rent|to let|for rent)
+E Is the flat still available to rent?~Căn hộ còn cho thuê không ạ?
+E I pay the rent, and the cat gets the bed.~Mình trả tiền nhà, còn con mèo được cái giường.
+E The room’s available from the first of May.~Phòng trống từ mồng một tháng năm.
+E Few cheap homes are available to rent in the centre.~Ở trung tâm hiếm có nhà rẻ cho thuê.
+T Căn hộ này có thể thuê từ tháng chín.~This {flat|apartment} is available [to rent] from September
+T Tôi trả tiền thuê nhà mỗi tháng.~I pay the rent every month~I pay my rent every month~Every month[,] I pay {the|my} rent
+G A tiny shop is {available to rent} on our street.~Đường nhà mình có một tiệm nhỏ xíu đang cho thuê.
+C fully furnished~ˌfʊli ˈfɜːrnɪʃt~đầy đủ nội thất~couch and lamp~1~fully furnished ↔ unfurnished~Có sẵn giường, tủ, bàn. Bếp đủ đồ: a fully-fitted kitchen.~Furniture là danh từ không đếm được, furnished là tính từ.~full furniture flat~fully furnished flat~“furnished” /ˈfɜːrnɪʃt/, kết /ʃt/.~((fully[- ]|partly |beautifully )?(furnished|unfurnished)|fully[- ]fitted)
+E It’s fully furnished. There’s even a teapot!~Nội thất đầy đủ. Có cả bình trà!
+E The flat’s unfurnished, so we ate on the floor.~Căn hộ không có đồ nên tụi mình ngồi ăn dưới sàn.
+E “Fully furnished” means one chair here.~Ở đây “đầy đủ nội thất” nghĩa là có một cái ghế.
+E Students usually prefer a fully furnished flat.~Sinh viên thường thích căn hộ đầy đủ nội thất.
+T Chúng tôi đang tìm một căn hộ đầy đủ nội thất.~{We're|We are} looking for a fully furnished {flat|apartment}
+T Căn phòng không có nội thất.~The room is unfurnished
+G She rents {a fully furnished} room with a piano.~Cô ấy thuê phòng đủ nội thất, có cả đàn dương cầm.
+C affordable housing~əˌfɔːrdəbl ˈhaʊzɪŋ~nhà ở vừa túi tiền~houses~1~affordable housing; a shortage / lack of housing~Housing không đếm được: nhà ở nói chung. Cụm ăn điểm của đề Urbanisation.~Không nói “cheap houses for poor” trong bài luận.~affordable housings~affordable housing~a-FFOR-da-ble, nhấn “ffor”.~(affordable (\w+ )?(housing|homes|flats|flat|rent|prices)|shortage of|lack of (\w+ )?housing)
+E We need affordable housing, not another golf course!~Tụi mình cần nhà vừa túi tiền, không cần thêm sân gôn!
+E There’s no affordable housing near my work.~Gần chỗ làm mình chẳng có nhà nào vừa túi tiền.
+E She found an affordable flat with half a window.~Cô ấy kiếm được căn hộ vừa tiền, có nửa cái cửa sổ.
+E There is a serious shortage of affordable housing.~Đang thiếu nhà ở vừa túi tiền trầm trọng.
+T Thành phố thiếu nhà ở giá phải chăng.~The city has a {shortage|lack} of affordable housing~There is a {shortage|lack} of affordable housing in the city
+T Chính phủ nên xây thêm nhà ở giá phải chăng.~The government should build more affordable {housing|homes}
+G Young nurses can’t find {affordable housing} here.~Các y tá trẻ không tìm được nhà vừa túi tiền ở đây.
+C a spacious living room~ə ˌspeɪʃəs ˈlɪvɪŋ ruːm~phòng khách rộng rãi~couch and lamp~1~a spacious room / kitchen / flat~Spacious là rộng thoáng, hay hơn big rất nhiều khi tả nhà.~Spacious (rộng) khác special (đặc biệt).~a wide living room~a spacious living room~“spacious” /ˈspeɪʃəs/, “spây-shợt” không có âm t.~(spacious|large|big) (\w+ )?(\w+ )?(room|rooms|kitchen|flat|house|bedroom|bedrooms|bathroom|office|accommodation|garden|apartment)
+E What a spacious kitchen! You could dance in here!~Bếp rộng ghê! Nhảy trong này còn được!
+E We have a spacious living room and no sofa.~Tụi mình có phòng khách rộng mà không có sofa.
+E I’d love a spacious bathroom with a window.~Mình mê có phòng tắm rộng, có cửa sổ.
+E Families with children need a spacious flat.~Gia đình có con nhỏ cần căn hộ rộng rãi.
+T Nhà tôi có phòng khách rộng rãi.~My house has a spacious living room~We have a spacious living room
+T Căn hộ có một nhà bếp rộng rãi.~The {flat|apartment} has a spacious kitchen
+G {A spacious living room} means more room for friends.~Phòng khách rộng là có thêm chỗ cho bạn bè.
+C a light, airy bedroom~ə ˌlaɪt ˌeri ˈbedruːm~phòng ngủ sáng sủa, thoáng~window~~light and airy; a light, airy room~Light là nhiều ánh sáng, airy là thoáng khí. Hai từ hay đi đôi.~Đừng viết “bright and windy room”, nghe như có bão.~a windy bedroom~a light, airy bedroom~“airy” /ˈeri/.~(light(,| and) airy|airy|sunny (room|bedroom|kitchen|flat|balcony))
+E My bedroom’s light and airy, except at night.~Phòng ngủ mình sáng và thoáng, trừ ban đêm.
+E They have a sunny kitchen full of herbs.~Bếp nhà họ đầy nắng, đầy cây gia vị.
+E I sleep better in a light, airy room.~Ở phòng sáng, thoáng mình ngủ ngon hơn.
+E Light, airy classrooms help students concentrate.~Phòng học sáng, thoáng giúp học sinh tập trung.
+T Phòng ngủ của tôi sáng sủa và thoáng mát.~My bedroom is light and airy
+T Tôi thích một căn phòng sáng sủa, thoáng đãng.~{I'd like|I like|I want|I would like} a light[,] airy room~{I'd like|I like|I want|I would like} a light and airy room
+G The top floor has two {light, airy bedrooms}.~Tầng trên cùng có hai phòng ngủ sáng, thoáng.
+C a cosy room~ə ˌkoʊzi ˈruːm~căn phòng ấm cúng~hot beverage~1~a cosy room / study / café~Nhỏ mà ấm, muốn cuộn mình trong đó. Mỹ viết cozy.~Người bán nhà dùng cosy để nói khéo là “chật”!~a warm small feeling room~a cosy room~“cosy” /ˈkoʊzi/.~(cosy|cozy) (\w+ )?(room|study|café|corner|home|flat|kitchen|bed|chair|house|place|evening|bedroom)
+E It’s a cosy little café. Let’s stay all day.~Quán nhỏ ấm cúng. Ngồi cả ngày đi.
+E I read in a cosy corner by the heater.~Mình đọc sách ở góc ấm cúng cạnh máy sưởi.
+E “A cosy flat” means your knees touch the wall.~“Căn hộ ấm cúng” nghĩa là đầu gối đụng tường.
+E Soft light makes a cosy room.~Ánh sáng dịu làm căn phòng ấm cúng.
+T Chúng tôi có một phòng đọc sách ấm cúng.~We have a {cosy|cozy} study
+T Tôi thích ngồi trong một góc ấm cúng và đọc sách.~I {like|love} sitting in a {cosy|cozy} corner and reading~I {like|love} to sit in a {cosy|cozy} corner and read
+G {A cosy room}, a blanket, some rain. Perfect.~Phòng ấm cúng, cái mền, chút mưa. Tuyệt vời.
+C overlook the garden~ˌoʊvərˈlʊk ðə ˈɡɑːrdn~nhìn ra vườn~blossom~~a room overlooks the garden / the sea~Chủ ngữ là phòng, cửa sổ, ban công. Cùng nghĩa: have a view of.~Overlook còn nghĩa là bỏ sót: overlook a mistake.~look over to the garden~overlook the garden~Động từ nhấn “LOOK”: o-ver-LOOK.~(overlook(s|ed|ing)?|view of)
+E My window overlooks the car park. Very romantic.~Cửa sổ phòng mình nhìn ra bãi xe. Lãng mạn lắm.
+E The balcony overlooks the river.~Ban công nhìn ra sông.
+E We’ve got a lovely view of the park.~Nhà mình nhìn ra công viên rất đẹp.
+E Rooms overlooking the sea cost twice as much.~Phòng nhìn ra biển giá gấp đôi.
+T Phòng ngủ của tôi nhìn ra khu vườn.~My bedroom overlooks the garden
+T Ban công nhìn ra biển.~The balcony overlooks the {sea|beach}
+G The kitchen {overlooks the garden}, so I watch the birds.~Bếp nhìn ra vườn nên mình ngắm chim.
+C a cramped room~ə ˌkræmpt ˈruːm~phòng chật chội~yawning face~1~a cramped room / flat / bus~Chật tới bó tay bó chân. Ngược với spacious.~Tả người đông thì dùng crowded: a crowded room.~a tight room~a cramped room~“cramped” /kræmpt/, một âm tiết.~(cramped (\w+ )?(room|flat|office|kitchen|conditions|space|bus|seat|place)|(so|too|very|really|is|was|a bit) cramped)
+E My room’s so cramped, I open the door sideways.~Phòng mình chật tới mức mở cửa phải lách ngang.
+E Four of us shared one cramped office.~Bốn đứa tụi mình chen trong một văn phòng chật.
+E Yes, it’s a bit cramped, but it’s mine!~Ừ, hơi chật, nhưng là của mình!
+E Many workers live in cramped conditions.~Nhiều công nhân sống trong điều kiện chật chội.
+T Tôi sống trong một căn phòng chật chội.~I live in a cramped room
+T Văn phòng quá chật chội cho năm người.~The office is too cramped for {five|5} people
+G We cooked for ten in {a cramped} little kitchen.~Tụi mình nấu cho mười người trong căn bếp nhỏ chật chội.
+C a draughty hall~ə ˌdræfti ˈhɔːl~hành lang gió lùa~wind face~~a draughty hall / a chilly corridor~Gió lạnh lùa qua khe cửa. Mỹ viết drafty.~Chữ gh ở đây đọc /f/, giống laugh.~a windy hall~a draughty hall~“draughty” /ˈdræfti/, gh đọc /f/.~(draughty|drafty|chilly|cold and damp|damp)( \w+)?
+E This draughty hall is freezing!~Hành lang gió lùa lạnh cóng!
+E Wear socks. It’s a chilly corridor.~Mang vớ vô. Hành lang lạnh lắm.
+E Old houses are lovely, but they’re draughty.~Nhà cổ thì đẹp mà gió lùa.
+E Living in damp, draughty homes makes people ill.~Sống trong nhà ẩm thấp, gió lùa làm người ta sinh bệnh.
+T Ngôi nhà cũ rất gió lùa vào mùa đông.~The old house is very {draughty|drafty} in {winter|the winter}
+T Chúng tôi đi qua một hành lang lạnh lẽo.~We {walked|went} {down|through|along} a {chilly|draughty|drafty} {corridor|hall}
+G The ghost only visits {the draughty hall}.~Con ma chỉ ghé cái hành lang gió lùa.
+C a dilapidated building~ə dɪˌlæpɪdeɪtɪd ˈbɪldɪŋ~toà nhà đổ nát~derelict house~~a dilapidated building / house~Trang trọng hơn run-down. Tường nứt, mái dột.~Từ dài mà dễ: di-LA-pi-da-ted.~a broken building~a dilapidated building~di-LA-pi-da-ted, nhấn “la”.~(dilapidated|run-down) (\w+ )?(building|buildings|house|houses|flat|hotel|school|farm)
+E They bought a dilapidated farm for one dollar!~Họ mua cái nông trại đổ nát với giá một đô!
+E I live in a dilapidated building with friendly mice.~Mình ở toà nhà xập xệ với mấy con chuột thân thiện.
+E That dilapidated house was once a cinema.~Căn nhà đổ nát đó từng là rạp phim.
+E The council should repair dilapidated buildings.~Chính quyền nên sửa các toà nhà xuống cấp.
+T Anh ấy sống trong một toà nhà đổ nát.~He lives in a dilapidated building
+T Họ biến một ngôi nhà đổ nát thành quán cà phê.~They turned a dilapidated house into a {café|cafe|coffee shop}
+G Cats love {the dilapidated building} by the canal.~Mấy con mèo mê toà nhà đổ nát cạnh con kênh.
+C do up a house~ˌduː ˈʌp ə ˌhaʊs~sửa sang lại căn nhà~hammer and wrench~1~do up / renovate / refurbish a house~Do up: thân mật. Renovate, refurbish: trang trọng.~Do up còn nghĩa là cài nút: do up your coat.~make up a house~do up a house~Nhấn UP.~((do|does|did|doing|done) (it |the \w+ |this \w+ )?up|renovat(e|es|ed|ing)|refurbish(ed|ing|es)?)
+E We’re doing up an old house. Everything is dust.~Tụi mình đang sửa nhà cũ. Bụi khắp nơi.
+E She did up the whole kitchen by herself.~Cô ấy tự sửa lại cả căn bếp.
+E Do up your coat, then we’ll do up the house.~Cài áo vô đi, rồi mình đi sửa nhà.
+E It is greener to renovate old homes than to build new ones.~Sửa nhà cũ thân thiện môi trường hơn xây mới.
+T Họ đang sửa sang lại một ngôi nhà cũ.~{They're|They are} {doing up|renovating|refurbishing} an old house
+T Chúng tôi đã sửa lại nhà bếp mùa hè năm ngoái.~We {did up|renovated|refurbished} the kitchen last summer~Last summer[,] we {did up|renovated|refurbished} the kitchen
+G He {does up} old houses and gives them silly names.~Anh ấy sửa nhà cũ rồi đặt cho chúng mấy cái tên ngộ.
+C take out a mortgage~ˌteɪk aʊt ə ˈmɔːrɡɪdʒ~vay tiền mua nhà~bank~~take out a mortgage / loan; pay off a mortgage~Vay: take out. Trả hết: pay off.~Chữ t trong mortgage câm.~borrow a mortgage~take out a mortgage~“mortgage” /ˈmɔːrɡɪdʒ/, t câm.~(mortgage|mortgages|take out a loan)
+E We took out a mortgage, so now we eat rice.~Tụi mình vay mua nhà nên giờ ăn cơm trắng.
+E Twenty-five years! That’s how long my mortgage is!~Hai mươi lăm năm! Khoản vay của mình dài vậy đó!
+E They paid off the mortgage and danced in the hall.~Họ trả xong nợ nhà, nhảy múa ngoài hành lang.
+E Few young people can afford to take out a mortgage.~Ít người trẻ đủ khả năng vay mua nhà.
+T Họ đã vay tiền để mua nhà.~They took out a mortgage [to buy {a|their|the} house]
+T Tôi không muốn vay một khoản lớn để mua nhà.~I don't want to take out a {big|large|huge} mortgage
+G You need a steady job to {take out a mortgage}.~Phải có việc ổn định mới vay mua nhà được.
+C a house-warming party~ə ˈhaʊs wɔːrmɪŋ ˌpɑːrti~tiệc tân gia~party popper~1~have / throw a house-warming party~Mời bạn bè tới mừng nhà mới. Tổ chức: have, throw.~Không dùng make a party hay do a party.~make a new house party~have a house-warming party~HOUSE-warming, nhấn đầu.~(house-?warming( party)?|(have|had|having|throw|threw|throwing) (a|the) (\w+ )?party)
+E Come to our house-warming party! Bring a chair!~Tới tiệc tân gia nhà mình nha! Mang theo ghế!
+E They’re throwing a party in the empty flat.~Họ mở tiệc trong căn hộ trống trơn.
+E What do you take to a house-warming? Bread and salt.~Đi tân gia thì mang gì? Bánh mì và muối.
+E A house-warming party helps you meet your neighbours.~Tiệc tân gia giúp bạn làm quen hàng xóm.
+T Chúng tôi sẽ tổ chức tiệc tân gia vào thứ bảy.~{We're|We are} {having|throwing} a {house-warming|housewarming} party on Saturday~{We'll|We will} {have|throw} a {house-warming|housewarming} party on Saturday
+T Cảm ơn bạn đã đến dự tiệc tân gia của chúng tôi.~{Thank you|Thanks} for coming to our {house-warming|housewarming} party
+G At {the house-warming party}, the lights went out.~Đang tiệc tân gia thì cúp điện.
+C make yourself at home~ˌmeɪk jərˌself ət ˈhoʊm~cứ tự nhiên như ở nhà~house with garden~1~Make yourself at home! / feel at home~Câu chủ nhà nói với khách. Nhiều khách: Make yourselves at home.~Trả lời khách tự nhiên quá: Not that much at home!~do yourself like home~make yourself at home~Nối “at home” thành /əˈtoʊm/.~((make|makes|made|making) (yourself|yourselves|himself|herself|themselves|myself) at home|f(eel|eels|elt|eeling) (\w+ )?at home)
+E Come in! Make yourself at home!~Vô đi! Cứ tự nhiên như ở nhà!
+E He made himself at home and opened my fridge.~Ảnh tự nhiên như ở nhà, mở luôn tủ lạnh của mình.
+E I feel at home here already.~Mới vậy mà mình đã thấy thân thuộc ở đây rồi.
+E Good hosts make foreign students feel at home.~Chủ nhà tốt làm du học sinh thấy như ở nhà.
+T Mời vào, cứ tự nhiên như ở nhà nhé.~Come in[,] [and] make yourself at home
+T Tôi đã cảm thấy như ở nhà khi sống ở đây.~I [already] feel at home here~I felt at home here
+G “{Make yourself at home},” she said, and gave me slippers.~“Cứ tự nhiên nha,” cô ấy nói rồi đưa mình đôi dép.
+C feel homesick~ˌfiːl ˈhoʊmsɪk~nhớ nhà~sad but relieved face~~feel / be / get homesick~Homesick là tính từ, không nói “I miss home sick”.~Không phải bị bệnh ở nhà đâu nha.~have homesick~feel homesick~HOME-sick, nhấn đầu.~(homesick|leav(e|es|ing) home|left home|miss(es|ed|ing)? home)
+E I felt homesick every time it rained.~Hễ trời mưa là mình nhớ nhà.
+E Are you homesick? I’ll make your mum’s soup.~Nhớ nhà hả? Để mình nấu món súp của mẹ bạn.
+E She only gets homesick at dinner time.~Cô ấy chỉ nhớ nhà lúc tới giờ cơm.
+E First-year students often feel homesick.~Sinh viên năm nhất hay nhớ nhà.
+T Tháng đầu tiên tôi rất nhớ nhà.~I felt [very|really] homesick {in|during} the first month~{In|During} the first month[,] I felt [very|really] homesick
+T Cô ấy rời nhà để đi học đại học.~She left home to go to {university|college}
+G He {felt homesick} until he found a good noodle shop.~Anh ấy nhớ nhà cho tới khi tìm được quán mì ngon.
+D street~Đi xem nhà~Hana đọc tin rao, Zoe đi theo góp ý.
+H joy~Here it is! Number nine. It’s still {available to rent}.~Đây rồi! Số chín. Vẫn còn cho thuê.
+Z worry~Hana. This is {a dilapidated building}.~Hana. Toà nhà này đổ nát rồi.
+H calm~It has character. And it’s {fully furnished}!~Nhà có cá tính mà. Lại đầy đủ nội thất!
+Z tease~One chair and a mushroom. On the wall.~Một cái ghế và một cây nấm. Mọc trên tường.
+H worry sad~I can’t find {affordable housing} anywhere, Zoe.~Mình kiếm đâu cũng không ra nhà vừa túi tiền, Zoe ơi.
+Z warm ask~I know. How much is this one?~Mình biết. Căn này bao nhiêu?
+H calm~Four hundred. The mushroom’s free.~Bốn trăm. Cây nấm miễn phí.
+Z joy cheer~Come and live with me! We’ll fight over the bathroom!~Về ở với mình đi! Tụi mình giành nhau phòng tắm!
+D home~Dọn nhà~Hana dọn đồ vào nhà Zoe.
+Z cheer~Welcome! {Make yourself at home}!~Chào mừng! Cứ tự nhiên như ở nhà!
+H wow joy~What {a spacious living room}! Look at the light!~Phòng khách rộng ghê! Nhìn ánh sáng kìa!
+Z warm~Your room’s small, but it’s {light and airy}.~Phòng bạn nhỏ, nhưng sáng và thoáng.
+H joy~And it {overlooks the garden}! There’s a cat out there!~Lại nhìn ra vườn! Có con mèo ngoài kia!
+Z tease~That’s Gerald. He pays no rent.~Đó là Gerald. Nó không trả tiền nhà.
+H ask~Where do I put my nineteen boxes?~Mười chín cái thùng của mình để đâu?
+Z wow~Nineteen? You’re {moving into a flat}, not a castle!~Mười chín? Bạn dọn vào căn hộ chứ đâu phải lâu đài!
+H tease~Twelve of them are hats.~Mười hai thùng là nón.
+D kitchen~Tiệc tân gia~Hai bạn chuẩn bị tiệc.
+H cheer~Tonight’s {our house-warming party}! How many are coming?~Tối nay tiệc tân gia! Bao nhiêu người tới?
+Z worry~Thirty. And the kitchen’s {a bit cramped}.~Ba mươi. Mà bếp hơi chật.
+H calm~They can stand in the hall.~Họ đứng ngoài hành lang được mà.
+Z tease~{The draughty hall}? They’ll freeze like fish!~Hành lang gió lùa đó hả? Họ đông như cá luôn!
+H joy~Then we dance! That’s how you warm a house.~Vậy thì nhảy! Người ta làm ấm nhà bằng cách đó mà.
+Z ask~What are you putting in the oven?~Bạn bỏ gì vô lò vậy?
+H calm~Mini pizzas. It’s for {a cosy evening}.~Pizza mini. Cho một buổi tối ấm cúng.
+Z joy cheer~Thirty people, one oven. What could go wrong?~Ba mươi người, một cái lò. Có gì mà trục trặc được chứ?
+D tea~Nhớ nhà~Mưa rơi, Hana ngồi im bên cửa sổ.
+Z warm ask~You’re quiet. Are you {homesick}?~Bạn im quá. Nhớ nhà hả?
+H sad~A little. Mum’s {doing up} my old room. It’ll be an office.~Một chút. Mẹ đang sửa lại phòng cũ của mình. Thành phòng làm việc.
+Z calm~That’s hard. But you’ve got a home here, too.~Buồn ha. Nhưng ở đây cũng là nhà của bạn mà.
+H calm worry~One day I want my own place. But {a mortgage}? Me?~Một ngày nào đó mình muốn có nhà riêng. Mà vay mua nhà? Mình á?
+Z tease~You once forgot to pay for a sandwich.~Bạn từng quên trả tiền một ổ bánh mì.
+H joy~I went back! With flowers!~Mình quay lại trả rồi mà! Còn mang hoa nữa!
+Z warm~See? The bank will love you. More tea?~Thấy chưa? Ngân hàng sẽ mê bạn. Thêm trà không?
+H warm~Yes, please. And maybe your mum’s soup?~Có. Với món súp của mẹ bạn được không?
+M They ___ out a mortgage last year.~took/made/did/gave~vay (take out)/làm/làm/cho~Take out a mortgage.
+M The flat is ___ furnished.~fully/full/filled/fuller~đầy đủ (trạng từ)/đầy (tính từ)/được làm đầy/đầy hơn~Fully furnished.
+M My window ___ the park.~overlooks/looks/oversees/sees over~nhìn ra/nhìn/giám sát/(sai cụm)~Overlook sth, không giới từ.
+M ___ yourself at home!~Make/Do/Take/Have~cứ (tự nhiên)/làm/lấy/có~Make yourself at home.
+M Five of us work in this ___ little office.~cramped/spacious/airy/tightly~chật chội/rộng rãi/thoáng/một cách chặt~Cramped, trái nghĩa spacious.
+M We’re ___ into our new house on Friday.~moving/changing/going out/removing~dọn (vào)/thay đổi/đi ra/gỡ bỏ~Move into.
+M There’s a ___ of affordable housing.~shortage/short/shorten/shortly~sự thiếu hụt/ngắn/rút ngắn/sắp tới~A shortage of.
+M She felt ___ in her first term abroad.~homesick/homeless/homemade/homely~nhớ nhà/vô gia cư/tự làm ở nhà/giản dị~Feel homesick.
+F We have a wide living room.~wide~spacious,large,big~Phòng rộng: spacious.
+F My new room overlook the river.~overlook~overlooks~Chủ ngữ số ít: overlooks.
+F We’re doing a house-warming party on Sunday.~doing~having,throwing~Have / throw a party.
+F I always have homesick at Christmas.~have~feel,get~Homesick là tính từ.
+F Do yourself at home, please.~Do~Make~Make yourself at home.
+F The flat is full furnished with new beds.~full~fully~Fully furnished.
+F They are making up an old farmhouse.~making~doing~Do up a house.
+F We need more affordable housings.~housings~housing~Housing không đếm được.
+Y Khách tới nhà lần đầu, bạn nói:~Come in! Make yourself at home! / Come in! Do yourself like home! / Come in! Make you home! / Come in! Take yourself home!~Vô đi! Cứ tự nhiên như ở nhà! / (sai cụm) / (sai cụm) / (nghĩa là về nhà đi!)~Make yourself at home.
+Y Gọi hỏi chủ nhà:~Is the flat still available to rent? / Is the flat still ability to rent? / Is the flat still available for renting me it? / Is the flat still have to rent?~Căn hộ còn cho thuê không ạ? / (ability là khả năng) / (sai cấu trúc) / (sai ngữ pháp)~Available to rent.
+Y Bạn khen phòng ngủ nhiều nắng:~It’s so light and airy! / It’s so lighting and windy! / It’s so lightly and aired! / It’s so light and airing up!~Sáng và thoáng ghê! / (nghe như có gió bão) / (sai dạng từ) / (sai dạng từ)~Light and airy.
+Y Bạn học ở Úc, tháng đầu gọi về:~I feel homesick, Mum. / I feel home sickness, Mum. / I have homesick, Mum. / I am sick home, Mum.~Con nhớ nhà, mẹ ơi. / (sai dạng) / (dùng feel) / (sai trật tự)~Feel homesick.
+Y Khoe cuối tuần đang sửa bếp:~We’re doing up the kitchen. / We’re making up the kitchen. / We’re doing over up the kitchen. / We’re fixing on the kitchen up.~Tụi mình đang sửa lại bếp. / (make up là bịa, trang điểm) / (sai cụm) / (sai cụm)~Do up.
+Y Mời bạn mừng nhà mới:~Come to our house-warming party! / Come to our house-hot party! / Come to our new house’s warm party! / Come to our home-heating party!~Tới tiệc tân gia nhà mình nha! / (sai từ) / (sai cụm) / (là tiệc sưởi nhà)~A house-warming party.
+V The room with no window~Căn phòng không cửa sổ~When Linh {left home}, she could only afford {a cramped room} in {a run-down building}. It had no window. She {felt homesick}, so she painted one: blue sky, a mango tree, her mother’s chickens. The old man next door knocked. “May I look at your garden?” he asked. Soon the whole floor came to sit in her room. It was never {a spacious room}, but it became {a cosy place}. Years later, she {took out a mortgage} on a house that {overlooks} a real garden. Everyone came to {the house-warming party}. The old man brought a gift. It was her painted window, in a wooden frame.~Hồi rời nhà, Linh chỉ đủ tiền thuê một căn phòng chật trong toà nhà xập xệ. Phòng không có cửa sổ. Cô nhớ nhà, nên cô vẽ một cái: trời xanh, cây xoài, đàn gà của mẹ. Ông cụ phòng bên gõ cửa. “Cho tôi ngắm vườn nhà cô được không?” ông hỏi. Chẳng bao lâu cả tầng lầu kéo tới ngồi trong phòng cô. Phòng chưa bao giờ rộng, nhưng trở thành một chỗ ấm cúng. Nhiều năm sau, cô vay tiền mua một căn nhà nhìn ra khu vườn thật. Ai cũng tới tiệc tân gia. Ông cụ mang theo một món quà. Đó là khung cửa sổ cô vẽ năm nào, đóng trong khung gỗ.

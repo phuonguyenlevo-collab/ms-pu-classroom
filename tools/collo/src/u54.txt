@@ -1,0 +1,198 @@
+U 54~Remembering and sensing~Nhớ mang máng, quên khuấy, linh cảm. Unit này dành cho ai hay để quên chìa khoá trong tủ lạnh.
+S Trí nhớ~Trí nhớ tốt, ký ức đầu tiên, ký ức ùa về, ký ức phai dần.
+S Nhớ~Nhớ rõ, nhớ mang máng, nhớ in từng nét, nếu nhớ không lầm.
+S Quên~Quên khuấy, đầu óc trống rỗng, để quên ở đâu, gợi nhớ tới.
+S Giác quan~Có cảm giác, linh cảm, nhạy cảm, phân biệt được.
+K short-term memory~trí nhớ ngắn hạn
+K stir up memories~khơi dậy ký ức
+K blot out a memory~cố xoá một ký ức
+K an unforgettable experience~trải nghiệm khó quên
+K give me a clue~gợi ý cho mình đi
+K a sixth sense~giác quan thứ sáu
+C have a good memory~ˌhæv ə ˌɡʊd ˈmeməri~có trí nhớ tốt~brain~1~have a good / bad / terrible memory (for names)~Memory FOR + thứ hay nhớ. Long-term, short-term memory.~Người hay quên: forgetful.~have a well memory~have a good memory~ME-mo-ry.~((good|bad|terrible|great|excellent|short|long|awful|photographic)([ -]term)? memor(y|ies)|memory for)
+E I have a terrible memory. Have I told you that?~Trí nhớ mình tệ lắm. Mình nói bạn nghe chưa?
+E She has a great memory for debts and birthdays.~Cổ nhớ rất dai chuyện nợ nần và sinh nhật.
+E My goldfish has a good memory. Who are you?~Con cá vàng của mình có trí nhớ tốt lắm. Bạn là ai vậy?
+E He has a good memory for faces.~Ảnh nhớ mặt người rất giỏi.
+T Bà tôi có trí nhớ rất tốt.~My {grandmother|grandma} has a [very] good memory~My {grandmother|grandma} has {a great|an excellent} memory
+T Tôi nhớ tên người rất tệ.~I have a {bad|terrible} memory for names
+G An elephant with {a bad memory} is simply a grey tourist.~Con voi trí nhớ kém thì chỉ là một du khách màu xám.
+C earliest memory~ˌɜːrliɪst ˈmeməri~ký ức đầu tiên~baby~1~my earliest / happiest memory (of sth)~Mở bài Speaking Part 2 về tuổi thơ cực hay.~My earliest memory is OF + V-ing.~my first remember~my earliest memory~EAR-li-est.~((earliest|happiest|childhood|fondest|painful|happy|vivid) memor(y|ies))
+E My earliest memory is of a very large sandwich.~Ký ức đầu tiên của mình là một ổ bánh mì rất to.
+E Her happiest memory smells of petrol and strawberries.~Ký ức hạnh phúc nhất của bà có mùi xăng và mùi dâu.
+E My earliest memory? The dog and I had the same haircut.~Ký ức đầu tiên hả? Mình với con chó cùng kiểu tóc.
+E My earliest memory is of my grandfather’s garden.~Ký ức đầu tiên của mình là khu vườn của ông.
+T Ký ức đầu tiên của tôi là về khu vườn của bà.~My earliest memory is of my {grandmother's|grandma's} garden
+T Tôi có nhiều ký ức tuổi thơ hạnh phúc.~I have many happy childhood memories~I have {many|a lot of} happy memories of my childhood
+G {His earliest memory} was a yellow door, and it was open.~Ký ức đầu tiên của ông là cánh cửa vàng, và nó mở.
+C memories come flooding back~ˌmeməriz kʌm ˌflʌdɪŋ ˈbæk~ký ức ùa về~water wave~1~the memories came flooding back; bring back / stir up memories~Bring back memories: gợi lại kỷ niệm. This song brings back memories.~Flood đọc /flʌd/.~memories run back me~memories came flooding back~“flooding” /ˈflʌdɪŋ/.~((come|came|coming|comes) flooding back|(br(ing|ings|ought)|stir|stirs|stirred) (back |up )(\w+ )?(\w+ )?memories|memories back)
+E One sniff of the school soup and it all came flooding back.~Ngửi súp trường một cái là mọi thứ ùa về.
+E This hat brings back memories. Mostly of wind.~Cái nón này gợi lại kỷ niệm. Chủ yếu là gió.
+E Play that song again! The memories are coming flooding back!~Mở lại bài đó đi! Ký ức đang ùa về!
+E When I saw the photo, the memories came flooding back.~Thấy tấm hình là ký ức ùa về.
+T Khi tôi nghe bài hát đó, ký ức ùa về.~When I {heard|hear} that song the memories {came|come} flooding back
+T Những bức ảnh này gợi lại nhiều kỷ niệm.~These {photos|pictures} bring back {many|a lot of|so many} memories
+G The kettle sang, and the {memories came flooding back}.~Ấm nước reo, và ký ức ùa về.
+C memories fade~ˌmeməriz ˈfeɪd~ký ức phai dần~fog~~memories fade (as time passes); blot out a memory~Blot out: cố xoá đi vì đau lòng.~Never fade: mãi không phai.~memory goes blur away~memories fade~“fade” /feɪd/.~(memor(y|ies)(\W?s)? (\w+ ){0,3}(fade|fades|faded|fading)|blot(s|ted|ting)? out)
+E Memories fade, but Dad’s trumpet solo hasn’t.~Ký ức thì phai, mà màn độc tấu kèn của ba thì không.
+E I’ve blotted out the camping trip, except the badger.~Mình xoá hết ký ức chuyến cắm trại, trừ con lửng.
+E Her memories of the quarrel faded; the recipe stayed.~Ký ức về trận cãi nhau phai đi, còn công thức nấu ăn thì ở lại.
+E Memories fade as time passes.~Ký ức phai dần theo thời gian.
+T Ký ức phai dần theo thời gian.~Memories fade {as time passes|as time goes by|with time|over time}
+T Cô ấy cố quên đi ký ức đau buồn đó.~She tried to blot out {that|the} painful memory
+G {Memories fade}, so she knitted hers.~Ký ức phai dần, nên bà đan chúng thành len.
+C remember clearly~rɪˌmembər ˈklɪrli~nhớ rõ~check mark button~1~clearly / distinctly remember; remember sth well~Trạng từ đứng trước remember; WELL thì đứng sau.~Remember + V-ing: nhớ là đã làm.~remember strongly~clearly remember~CLEAR-ly, DIS-tinct-ly.~((clearly|distinctly|well) remember(s|ed|ing)?|remember(s|ed|ing)? (\w+ )?(\w+ )?(\w+ )?(well|clearly|distinctly))
+E I clearly remember hiding the cake. Not where, though.~Mình nhớ rõ là đã giấu cái bánh. Mà không nhớ ở đâu.
+E I distinctly remember you saying “no more llamas”.~Mình nhớ rõ bạn nói “không nuôi lạc đà nữa”.
+E She remembers the war well, and the first orange after it.~Bà nhớ rõ chiến tranh, và trái cam đầu tiên sau đó.
+E I clearly remember my first day at school.~Mình nhớ rõ ngày đầu đi học.
+T Tôi nhớ rõ ngày đầu tiên đi học.~I {clearly|distinctly} remember my first day at school~I remember my first day at school {well|clearly}
+T Bạn có nhớ rõ anh ấy không?~Do you remember him {well|clearly}
+G The river {clearly remembers} every boat it kept.~Dòng sông nhớ rõ từng con thuyền nó đã giữ.
+C vaguely remember~ˌveɪɡli rɪˈmembər~nhớ mang máng~cloud~1~vaguely remember (doing sth); a vague memory~Vague: mơ hồ. Đọc /veɪɡ/.~Trái nghĩa: vividly, clearly.~remember a little bit not clear~vaguely remember~“vaguely” /ˈveɪɡli/.~(vague(ly)?)
+E I vaguely remember agreeing to eleven kittens.~Mình nhớ mang máng là có đồng ý nuôi mười một con mèo con.
+E I have a vague memory of a tuba and a priest.~Mình nhớ mang máng có cây kèn tuba và một ông cha.
+E Vaguely! I vaguely remember the way! Is that the sea?~Mang máng! Mình nhớ mang máng đường! Kia là biển hả?
+E I vaguely remember meeting her at a party.~Mình nhớ mang máng từng gặp cổ ở một bữa tiệc.
+T Tôi nhớ mang máng là đã gặp anh ấy.~I vaguely remember {meeting|seeing} him
+T Tôi chỉ nhớ mang máng về chuyến đi đó.~I only have a vague memory of {that|the} trip~I only vaguely remember {that|the} trip
+G He {vaguely remembered} a promise, and bought flowers.~Ông nhớ mang máng một lời hứa, rồi mua hoa.
+C vividly remember~ˌvɪvɪdli rɪˈmembər~nhớ như in~rainbow~~vividly remember; a vivid memory / imagination~Vivid: sống động như đang thấy trước mắt.~A vivid imagination: trí tưởng tượng phong phú.~remember lively~vividly remember~VI-vid-ly.~(vivid(ly)?)
+E I vividly remember the soup. It was moving.~Mình nhớ như in tô súp. Nó nhúc nhích.
+E He has a vivid imagination and a very dull hat.~Ảnh có trí tưởng tượng phong phú và cái nón rất chán.
+E She vividly remembers his blue socks. Not his name.~Bà nhớ như in đôi vớ xanh của ông. Tên thì không.
+E I can vividly remember the day my sister was born.~Mình nhớ như in ngày em gái chào đời.
+T Tôi nhớ như in ngày em trai tôi chào đời.~I [can] vividly remember the day my {brother|little brother|younger brother} was born
+T Trẻ con có trí tưởng tượng phong phú.~Children have [a] vivid {imagination|imaginations}
+G All her life she {vividly remembered} the snow inside.~Cả đời bà nhớ như in lần tuyết rơi trong nhà.
+C if I remember rightly~ɪf aɪ rɪˌmembər ˈraɪtli~nếu mình nhớ không lầm~thinking face~~if I remember rightly / correctly, …~Câu đệm rất tự nhiên cho Speaking.~Cũng nói: if my memory serves me right.~if I don’t remember wrong~if I remember rightly~RIGHT-ly.~(remember (rightly|correctly|right)|serves me)
+E If I remember rightly, you owe me a goat.~Nếu mình nhớ không lầm, bạn nợ mình con dê.
+E It was a Tuesday, if I remember rightly, and raining frogs.~Hôm đó thứ ba, nếu nhớ không lầm, và trời mưa ra ếch.
+E If I remember correctly, the bride was late and so was the river.~Nếu mình nhớ đúng thì cô dâu tới trễ, dòng sông cũng vậy.
+E If I remember rightly, the film came out in 2010.~Nếu mình nhớ không lầm thì phim ra năm 2010.
+T Nếu tôi nhớ không lầm, cô ấy đến từ Huế.~If I remember {rightly|correctly} she {is|comes|came} from Hue~If I remember {rightly|correctly} {she's} from Hue
+T Nếu tôi nhớ không lầm thì nhà hàng ở gần đây.~If I remember {rightly|correctly} the restaurant is near here~If I remember {rightly|correctly} the restaurant is {nearby|around here}
+G {If I remember rightly}, the moon was closer then.~Nếu ta nhớ không lầm, hồi đó mặt trăng gần hơn.
+C clean forget~ˌkliːn fərˈɡet~quên khuấy, quên béng~face with open mouth~1~I clean forgot (about sth); completely forget~Clean ở đây là trạng từ: hoàn toàn. Thân mật.~Thường ở quá khứ: I clean forgot!~forget cleanly~clean forgot~Nhấn CLEAN.~((clean|completely|totally|nearly) forg(et|ot|otten))
+E I clean forgot the wedding. Mine, unfortunately.~Mình quên khuấy đám cưới. Đám cưới của mình, xui thay.
+E Sorry, I clean forgot! Who are we burying?~Xin lỗi, mình quên béng! Hôm nay đưa tang ai vậy?
+E She completely forgot her lines and recited the menu.~Cổ quên sạch lời thoại rồi đọc luôn thực đơn.
+E I clean forgot about the meeting.~Mình quên khuấy cuộc họp.
+T Tôi quên khuấy sinh nhật của cô ấy.~I {clean|completely|totally} forgot [about] her birthday~{I'd|I had} {clean|completely} forgotten [about] her birthday
+T Tôi hoàn toàn quên tên anh ấy.~{I've|I have} {completely|clean|totally} forgotten his name~I {completely|clean|totally} forgot his name
+G They {clean forgot} why they were angry, and ate.~Họ quên khuấy vì sao giận nhau, rồi ngồi ăn.
+C my mind goes blank~maɪ ˌmaɪnd ɡoʊz ˈblæŋk~đầu óc trống rỗng~face without mouth~1~my mind went blank~Đang thi, đang nói mà không nhớ gì hết.~Blank: trống. Khác blind (mù).~my head went empty~my mind went blank~“blank” /blæŋk/.~(mind(\W?s)? (\w+ )?(\w+ )?blank|(go|goes|went|gone|going) blank)
+E My mind went blank. I told the king about my knee.~Đầu mình trống rỗng. Mình kể vua nghe về cái đầu gối.
+E Every time she smiles, his mind goes blank.~Cổ cười lần nào là đầu ảnh trống rỗng lần đó.
+E Don’t ask me now! I’ve gone blank! What’s a spoon?~Đừng hỏi lúc này! Đầu mình trống trơn! Cái muỗng là gì?
+E During the exam, my mind went completely blank.~Trong lúc thi, đầu mình trống rỗng hoàn toàn.
+T Đầu óc tôi trống rỗng trong lúc thi.~My mind went [completely] blank {during|in} the exam
+T Khi tôi đứng trên sân khấu, đầu óc tôi trống rỗng.~When I {was|stood|got} on [the] stage my mind went [completely] blank
+G His {mind went blank}, so he simply bowed.~Đầu ông trống rỗng, nên ông chỉ cúi chào.
+C leave sth at home~ˌliːv ɪt ət ˈhoʊm~để quên ở nhà~house~1~leave sth at home / on the bus; forget sth~Có nơi chốn thì dùng LEAVE, không dùng forget.~I’ve forgotten my keys. / I’ve left my keys at home.~forget my book at home~leave my book at home~Leave – left – left.~((leave|leaves|left|leaving) (\w+ ){1,5}?(at home|at work|at school|on the|in the|on a|in a|in Rome)|left (\w+ )?(on|in) \w+)
+E I’ve left my glasses on the horse.~Mình để quên mắt kính trên con ngựa.
+E She left her heart in Rome and her umbrella on the bus.~Cổ để trái tim ở Rome và cây dù trên xe buýt.
+E You left the baby at home? Oh. He’s at work. In a tie.~Bạn để em bé ở nhà hả? Ồ. Nó đi làm. Đeo cà vạt nữa.
+E I left my homework at home.~Em để quên bài tập ở nhà.
+T Tôi để quên bài tập ở nhà.~{I've|I have} left my homework at home~I left my homework at home
+T Anh ấy để quên điện thoại trên xe buýt.~He left his phone on the bus~{He's|He has} left his phone on the bus
+G Somebody {left a letter on the train}, addressed to anyone.~Ai đó để quên lá thư trên tàu, đề gửi cho bất kỳ ai.
+C remind sb of~rɪˌmaɪnd ju ˈʌv~làm ai nhớ tới~framed picture~1~sb / sth reminds me (strongly) of …~Remind … OF: gợi nhớ, trông giống. Remind … TO do: nhắc làm.~Remember: tự mình nhớ.~remember me of my mum~remind me of my mum~re-MIND.~(remind(s|ed|ing|er)?)
+E That cloud reminds me of my landlord. Look, it’s raining.~Đám mây đó làm mình nhớ ông chủ nhà. Nhìn kìa, mưa rồi.
+E Remind me to breathe when the bill comes.~Khi hoá đơn tới thì nhắc mình thở nha.
+E He reminds her of a kind, slightly burnt loaf.~Ông làm bà nhớ tới ổ bánh mì hiền lành, hơi khét.
+E She reminds me of my sister.~Cổ làm mình nhớ tới chị mình.
+T Bài hát này làm tôi nhớ đến mùa hè năm ngoái.~This song reminds me of last summer
+T Nhắc tôi gọi cho mẹ nhé.~Remind me to {call|phone|ring} my {mum|mother|mom}~[Please] remind me to {call|phone|ring} {mum|mom}
+G The smell of rain {reminded them of} each other.~Mùi mưa làm họ nhớ tới nhau.
+C get the impression~ˌɡet ði ɪmˈpreʃn~có cảm giác rằng~detective~~get / have the impression (that) …~Cảm nhận qua quan sát, chưa chắc.~Khác make an impression: gây ấn tượng.~take the impression~get the impression~im-PRE-ssion.~((get|gets|got|getting|have|has|had) (the|a) (\w+ )?impression)
+E I get the impression this chair doesn’t like me.~Mình có cảm giác cái ghế này không ưa mình.
+E We got the impression he was a ghost. He was just polite.~Tụi mình có cảm giác ổng là ma. Ổng chỉ lịch sự thôi.
+E I had the impression that the soup was lying.~Mình có cảm giác món súp đang nói dối.
+E I got the impression that he was unhappy.~Mình có cảm giác ảnh không vui.
+T Tôi có cảm giác rằng cô ấy không vui.~I {got|get|had|have} the impression [that] she {was not|wasn't|is not|isn't} happy~I {got|get|had|have} the impression [that] she {was|is} unhappy
+T Bạn có cảm giác là họ đang giấu gì đó không?~{Do|Did} you get the impression [that] {they're|they are|they were} hiding something
+G He {got the impression} the garden had been waiting.~Ông có cảm giác khu vườn đã đợi sẵn từ lâu.
+C have a feeling~ˌhæv ə ˈfiːlɪŋ~linh cảm~crystal ball~1~have a (funny / strange) feeling that …; a gut feeling~Linh cảm trong bụng: a gut feeling. Giác quan thứ sáu: a sixth sense.~Feelings số nhiều: tình cảm.~feel a feeling~have a feeling~FEE-ling.~((funny|strange|gut|good|bad|a) feeling|sixth sense)
+E I have a feeling we’ve been adopted by this cat.~Mình linh cảm là tụi mình được con mèo này nhận nuôi.
+E My gut feeling says cake. It always says cake.~Linh cảm trong bụng mình nói bánh kem. Nó luôn nói vậy.
+E I’ve got a funny feeling about that snowman.~Mình thấy người tuyết đó cứ kỳ kỳ.
+E I have a feeling that something is wrong.~Mình linh cảm có gì đó không ổn.
+T Tôi có linh cảm rằng trời sẽ mưa.~I have a feeling [that] {it will|it's going to|it is going to} rain~{I've} got a feeling [that] {it will|it's going to|it is going to} rain
+T Mẹ có giác quan thứ sáu.~{Mothers|My mother|Mums|Mum|My mum} {have|has} a sixth sense
+G She {had a feeling}, set two plates, and heard the gate.~Bà có linh cảm, dọn hai cái dĩa, rồi nghe tiếng cổng.
+C sensitive to~ˈsensətɪv tu~nhạy cảm với~cherry blossom~1~be sensitive to light / heat / criticism~Sensitive TO. Sensible nghĩa là biết điều, khác hẳn!~Sense (động từ): cảm nhận được.~sensible with cold~sensitive to cold~SEN-si-tive.~(sensitive|sens(ed|es|ing)|could sense|can sense)
+E My teeth are sensitive to cold and to bad jokes.~Răng mình nhạy cảm với đồ lạnh và với chuyện cười dở.
+E The dog could sense a biscuit through concrete.~Con chó cảm nhận được bánh quy xuyên qua bê tông.
+E I sensed some tension. Someone had touched the thermostat.~Mình thấy hơi căng. Có ai đụng vô máy chỉnh nhiệt độ.
+E My skin is very sensitive to the sun.~Da mình rất nhạy cảm với nắng.
+T Mắt tôi nhạy cảm với ánh sáng.~My eyes are [very] sensitive to light
+T Anh ấy rất nhạy cảm với những lời chỉ trích.~{He's|He is} [very] sensitive to criticism
+G Snails are {sensitive to} sadness, and carry it slowly.~Ốc sên nhạy cảm với nỗi buồn, và mang nó đi chậm rãi.
+C tell the difference~ˌtel ðə ˈdɪfrəns~phân biệt được~balance scale~~tell the difference between A and B; notice / taste the difference~Tell ở đây là nhận ra, không phải kể.~I can’t tell: mình không biết chắc.~say the difference~tell the difference~DI-ffe-rence.~((tell|tells|told|telling|taste|tasted|notice|noticed|hear|see) (the|any|a) difference|(can|could)(\W?t|not)? tell)
+E Can you tell the difference between tea and hot regret?~Bạn phân biệt được trà với hối hận nóng không?
+E They’re twins. Only the dog can tell the difference.~Tụi nó sinh đôi. Chỉ con chó phân biệt được.
+E I taste the difference! This one has actual fish in it!~Mình nếm ra sự khác biệt! Cái này có cá thiệt!
+E I can’t tell the difference between the two pictures.~Mình không phân biệt được hai bức tranh.
+T Tôi không thể phân biệt được hai anh em sinh đôi.~I {can't|cannot|can not} tell the difference between the [two] twins
+T Bạn có phân biệt được không?~Can you tell the difference
+G Blind Mrs Moon could {tell the difference} between red and blue.~Bà Moon khiếm thị phân biệt được màu đỏ với màu xanh.
+D home~Chìa khoá~Zoe lục tung căn phòng.
+Z worry~My keys! {My mind’s gone blank}! Where are they?~Chìa khoá! Đầu mình trống trơn! Tụi nó đâu rồi?
+H calm~You {left them on the fridge} yesterday.~Hôm qua bạn để quên trên tủ lạnh.
+Z ask~On, or in?~Trên, hay trong?
+H tease~{If I remember rightly}, in. Next to the eggs.~Nếu mình nhớ không lầm thì trong. Cạnh mấy quả trứng.
+Z joy~They’re cold! You {have a good memory}!~Lạnh ngắt luôn! Bạn có trí nhớ tốt ghê!
+H warm~I don’t. I just know you.~Đâu có. Tại mình hiểu bạn thôi.
+Z wow~Oh! And I {clean forgot}: we’ve got a train!~Ồ! Mình quên khuấy: mình phải đi tàu!
+H worry~When?~Khi nào?
+D school~Trường cũ~Hai bạn đứng giữa sân trường vắng.
+H warm~Oh, the smell of chalk. {Memories come flooding back}.~Ôi, mùi phấn. Ký ức ùa về.
+Z ask~What’s your {earliest memory}?~Ký ức đầu tiên của bạn là gì?
+H calm~A girl with one shoe, crying under that tree.~Một bạn nữ mang một chiếc giày, khóc dưới gốc cây đó.
+Z wow~That was me!~Mình đó!
+H joy~I know! I {vividly remember} your sock. It had ducks.~Biết chớ! Mình nhớ như in chiếc vớ của bạn. Có hình vịt.
+Z ask~And you gave me something. I only {vaguely remember}.~Rồi bạn cho mình cái gì đó. Mình chỉ nhớ mang máng.
+H warm~My other shoe.~Chiếc giày còn lại của mình.
+Z warm~So we both had one. And we hopped home.~Vậy là mỗi đứa một chiếc. Rồi nhảy lò cò về nhà.
+D bus~Người đàn ông quen quen~Zoe nhìn chằm chằm một ông trên xe.
+Z ask~Doesn’t he {remind you of} someone?~Ông đó có làm bạn nhớ tới ai không?
+H calm~{I can’t tell}. Give me a clue.~Mình không nhận ra. Gợi ý coi.
+Z calm~I {have a feeling} it’s the beard.~Mình linh cảm là tại bộ râu.
+H ask~Father Christmas? In June?~Ông già Noel hả? Tháng sáu mà?
+Z worry~Shh! He’s {very sensitive to} heat. Look, he’s got a fan.~Suỵt! Ông nhạy với nóng lắm. Nhìn kìa, ông cầm quạt.
+H tease~I {get the impression} he can hear us.~Mình có cảm giác ông nghe tụi mình đó.
+Z wow~He winked! Hana, he winked at me!~Ông nháy mắt! Hana, ông nháy mắt với mình!
+H joy~Quick, be good until December!~Lẹ, ngoan tới tháng mười hai đi!
+D library~Cuốn nhật ký~Bà của Zoe hay quên. Hai bạn đọc lại cho bà nghe.
+Z sad~Her {memory’s fading}. She called me by Mum’s name.~Trí nhớ bà phai dần. Bà gọi mình bằng tên mẹ.
+H warm~Read to her. She {remembers songs well}.~Đọc cho bà nghe đi. Bà nhớ rõ mấy bài hát mà.
+Z calm~“June. He brought me a yellow bird, made of paper.”~“Tháng sáu. Anh ấy tặng mình con chim vàng, bằng giấy.”
+H wow~Look! She’s folding the napkin!~Nhìn kìa! Bà đang xếp cái khăn giấy!
+Z wow~A bird. Gran, you made a bird!~Con chim. Bà ơi, bà xếp được con chim!
+H warm~Her hands remember.~Đôi tay bà còn nhớ.
+Z ask~Do you think she knows who I am?~Bạn nghĩ bà có biết mình là ai không?
+H warm~She gave you the bird, Zoe.~Bà đưa con chim cho bạn mà Zoe.
+M My mind went ___ in the exam.~blank/black/blind/blink~trống rỗng/đen/mù/chớp mắt~My mind goes blank.
+M This song ___ me of my childhood.~reminds/remembers/memorises/recalls~gợi nhớ/nhớ (tự mình)/học thuộc/nhớ lại~Remind sb of.
+M I ___ my umbrella on the bus.~left/forgot/lost of/missed~để quên (+ nơi chốn)/quên (không kèm nơi)/(sai cụm)/lỡ~Leave sth on the bus.
+M I ___ forgot about the meeting.~clean/clear/cleaning/cleaner~hoàn toàn (clean forgot)/rõ/dọn dẹp/sạch hơn~Clean forget.
+M The memories came ___ back.~flooding/raining/swimming/flowing out~ùa (về)/mưa/bơi/(sai cụm)~Come flooding back.
+M He has a good memory ___ names.~for/of/on/at~về (memory for)/của/trên/tại~A memory for.
+M My eyes are ___ to light.~sensitive/sensible/sense/senseless~nhạy cảm/biết điều/giác quan/vô nghĩa~Sensitive to.
+M I ___ remember meeting him, but I’m not sure.~vaguely/vividly/exactly/loudly~mang máng/như in/chính xác/to tiếng~Vaguely remember.
+F I forgot my book at home.~forgot~left~Leave sth at home.
+F She remembers me of my aunt.~remembers~reminds~Remind sb of.
+F He is very sensible to criticism.~sensible~sensitive~Sensitive to.
+F My mind went blind and I said nothing.~blind~blank~Go blank.
+F If I remind rightly, it was a Monday.~remind~remember~If I remember rightly.
+F I took the impression that they were tired.~took~got,had~Get the impression.
+F I have a feel that we are lost.~feel~feeling~Have a feeling.
+F Memories feed as time passes.~feed~fade~Memories fade.
+Y Quên khuấy lịch hẹn, xin lỗi bạn:~Sorry, I clean forgot! / Sorry, I cleaned forgot! / Sorry, I forgot cleanly! / Sorry, I was forget clean!~Xin lỗi, mình quên khuấy! / (sai dạng) / (sai trật tự) / (sai ngữ pháp)~Clean forget.
+Y Cô hỏi bài tập đâu, em trả lời:~I’ve left it at home. / I’ve forgotten it at home. / I’ve leaved it at home. / I’ve let it at home.~Em để quên ở nhà. / (forget không kèm nơi chốn) / (V3 là left) / (let là cho phép)~Leave sth at home.
+Y Speaking Part 2: kỷ niệm tuổi thơ đầu tiên.~My earliest memory is of a yellow door. / My earlier memory is of a yellow door. / My earliest remember is a yellow door. / My most early memory is with a door.~Ký ức đầu tiên của mình là cánh cửa vàng. / (sai so sánh nhất) / (sai từ loại) / (sai cụm)~Earliest memory.
+Y Bạn nghi trời sắp mưa:~I have a feeling it’s going to rain. / I have a felt it’s going to rain. / I make a feeling it’s raining. / I have feelings of it rain.~Mình linh cảm trời sắp mưa. / (sai từ loại) / (sai động từ) / (feelings là tình cảm)~Have a feeling.
+Y Thấy tấm hình cũ, bạn xúc động:~It brings back so many memories. / It brings back so many remembers. / It takes back so many memories. / It brings memories behind.~Nó gợi lại bao kỷ niệm. / (sai từ loại) / (sai động từ) / (sai cụm)~Bring back memories.
+Y Không chắc lắm, bạn nói rào trước:~If I remember rightly, it’s on the left. / If I remember rights, it’s on the left. / If I remind rightly, it’s on the left. / If I memory right, it’s on the left.~Nếu mình nhớ không lầm thì bên trái. / (sai từ) / (remind là nhắc) / (memory là danh từ)~If I remember rightly.
+V The lost property office~Phòng đồ thất lạc~Mr Abel kept everything people {left on trains}: gloves, a cello, one wedding cake. He {had an excellent memory} and could match a hat to a head. But one winter his {mind went blank}. He could not recall his own street. His {memories were fading}, and he hid it well. He {clean forgot} his own birthday. Then a woman came in for a red scarf. “It {reminds me of} my father,” she said. Mr Abel {had a feeling} he should stand up. She was not looking at the scarf. “{If I remember rightly},” she said slowly, “you hum when you’re lost.” He began to hum. {It all came flooding back}: a small girl, a red scarf, a platform. She held out her hand. “I’ve come to collect you, Dad.”~Ông Abel giữ mọi thứ người ta để quên trên tàu: găng tay, cây đàn cello, một cái bánh cưới. Ông có trí nhớ tuyệt vời, nhìn nón là biết của đầu nào. Nhưng một mùa đông, đầu ông bỗng trống rỗng. Ông không nhớ nổi con đường nhà mình. Ký ức ông phai dần, và ông giấu rất khéo. Ông quên khuấy cả sinh nhật mình. Rồi có người phụ nữ tới tìm cái khăn đỏ. “Nó làm tôi nhớ tới ba tôi,” cô nói. Ông Abel có linh cảm là mình nên đứng dậy. Cô không hề nhìn cái khăn. “Nếu con nhớ không lầm,” cô nói chậm rãi, “khi đi lạc thì ba hay ngân nga.” Ông bắt đầu ngân nga. Mọi thứ ùa về: một cô bé, cái khăn đỏ, sân ga. Cô chìa tay ra. “Con tới đón ba về đây.”

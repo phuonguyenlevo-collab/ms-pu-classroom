@@ -1,0 +1,72 @@
+/* 60 unit chia 10 ngôi nhà trên phố. [số, chủ đề tiếng Anh, nói về gì, 3 cụm tiêu biểu] */
+window.COLLO_MAP=[
+{n:'Tiệm trà',en:'Tea House',t:'Làm quen với collocation',u:[
+[1,'What is a collocation?','Collocation là gì, vì sao nói “make an effort” mà không nói “do an effort”',['make an effort','bitterly cold','a quick glance']],
+[2,'Finding and learning collocations','Cách nhận ra, ghi lại và nhớ cụm từ khi đọc hoặc nghe',['give sb a lift','a sharp pain','get in the way']],
+[3,'Using your dictionary','Tra từ điển để biết từ nào đi với từ nào',['ease the pain','accept an offer','relieve pain']],
+[4,'Types of collocation','Các kiểu ghép: tính từ + danh từ, động từ + danh từ, trạng từ + tính từ',['a brief chat','burst into tears','fully aware']],
+[5,'Register','Cụm nào thân mật, cụm nào trang trọng, cụm nào chỉ có trên báo',['bored stiff','slash prices','raise capital']]]},
+{n:'Tiệm bánh',en:'Bakery',t:'Động từ quen thuộc và từ nhấn mạnh',u:[
+[6,'Intensifying adverbs','Thay “very” bằng trạng từ mạnh và tự nhiên hơn',['highly unlikely','utterly ridiculous','strongly object']],
+[7,'Everyday verbs 1','Make và do',['make a mistake','do your best','do damage']],
+[8,'Everyday verbs 2','Go, get, become, fall, turn khi nói về thay đổi',['go bald','fall ill','become extinct']],
+[9,'Everyday verbs 3','Have, take, give, pay',['have fun','take action','pay a compliment']]]},
+{n:'Tiệm gốm',en:'Pottery',t:'Từ gần nghĩa và ẩn dụ',u:[
+[10,'Synonyms and confusable words 1','Từ gần nghĩa hay dùng lẫn: close / shut, only / single, antique / ancient',['close a meeting','antique furniture','an only child']],
+[11,'Synonyms and confusable words 2','Gain / win / achieve, charge / load, defeat / beat',['gain power','achieve your goals','defeat an opponent']],
+[12,'Metaphor','Cụm mang nghĩa bóng: ánh nắng, dòng chảy, sức nóng',['a sunny smile','ideas flow','a heated discussion']]]},
+{n:'Nhà ga nhỏ',en:'Little Station',t:'Du lịch và môi trường',u:[
+[13,'Weather','Thời tiết: gió, sương, mưa, lũ',['strong wind','a blanket of fog','heavy rain']],
+[14,'Travel','Chuyến đi, máy bay, khách sạn',['a tiring journey','an aisle seat','a family-run hotel']],
+[15,'Countryside','Phong cảnh và thiên nhiên',['surrounding countryside','well worth seeing','breathtaking views']],
+[16,'Towns and cities','Phố xá, giao thông, đời sống đô thị',['lined with shops','a sprawling city','the volume of traffic']]]},
+{n:'Tiệm hoa',en:'Flower Shop',t:'Con người và các mối quan hệ',u:[
+[17,'Character and behaviour','Tính cách và cách cư xử',['a vivid imagination','lose your patience','keep a promise']],
+[18,'Physical appearance','Tả ngoại hình',['a slender waist','immaculately groomed','shoulder-length hair']],
+[19,'Families','Gia đình, họ hàng, sinh con',['a distant cousin','expecting a baby','a stable home']],
+[20,'Relationships','Bạn bè và tình yêu',['a casual acquaintance','love at first sight','fall madly in love']]]},
+{n:'Rạp phim cũ',en:'Old Cinema',t:'Giải trí và lối sống',u:[
+[21,'Houses, flats and rooms','Nhà cửa, dọn nhà, phòng ốc',['move into a flat','a spacious living room','off the beaten track']],
+[22,'Eating and drinking','Ăn uống, sức khoẻ trong bữa ăn',['a nourishing meal','spoil your appetite','dying of hunger']],
+[23,'Films and books','Phim và sách',['a film critic','go on the stage','be engrossed in a book']],
+[24,'Music','Âm nhạc và biểu diễn',['give a performance','go on tour','strum a guitar']],
+[25,'Sport','Thể thao và thi đấu',['go snowboarding','take a penalty','break a record']],
+[26,'Health and illness','Bệnh, tập luyện, giữ sức khoẻ',['catch a cold','vigorous exercise','be taken ill']]]},
+{n:'Thư viện',en:'Library',t:'Công việc và học hành',u:[
+[27,'Using the Internet','Tìm kiếm, tải file, mạng xã hội',['refine your search','open an attachment','go viral']],
+[28,'Study and learning','Học tập, thi cử, luận văn',['do research','attend a lecture','a first draft']],
+[29,'Presentations','Thuyết trình',['a target audience','prepare handouts','public speaking']],
+[30,'Work','Công việc, nghỉ việc, thăng tiến',['a high-powered job','hand in your notice','make a living']],
+[31,'Business','Kinh doanh và mở tiệm',['set up a business','launch a product','a rival company']],
+[32,'Academic writing 1','Viết học thuật: yếu tố, lý thuyết, nghiên cứu',['a key factor','challenge a theory','carry out research']],
+[33,'Academic writing 2','Viết học thuật: lập luận và dẫn chứng',['make reference to','argue convincingly','research suggests']]]},
+{n:'Toà báo',en:'News Office',t:'Xã hội',u:[
+[34,'Laws and punishments','Luật lệ và hình phạt',['break the law','bend the rules','a fair trial']],
+[35,'Crime','Tội phạm và cách xử lý',['a hardened criminal','juvenile crime','tackle crime']],
+[36,'News','Tin tức, đàm phán, sự kiện nóng',['hit the headlines','hold talks','take sb hostage']],
+[37,'Money','Tiêu tiền, giá cả, giàu nghèo',['squander money','prices soar','go cheap']],
+[38,'War and peace','Chiến tranh và hoà bình',['war breaks out','restore order','call a truce']],
+[39,'Global problems','Nghèo đói, di cư, thiên tai',['eradicate poverty','forced migration','a devastating earthquake']]]},
+{n:'Tiệm đồng hồ',en:'Clock Shop',t:'Những khái niệm hằng ngày',u:[
+[40,'Time','Thời gian: tiết kiệm, lãng phí, sớm khuya',['save time','ungodly hours','from dawn till dusk']],
+[41,'Sound','Âm thanh và tiếng động',['break the silence','excessive noise','an almighty bang']],
+[42,'Distance and size','Khoảng cách và kích cỡ',['within commuting distance','painfully thin','a considerable amount']],
+[43,'Colour and light','Màu sắc và ánh sáng',['a bright colour','a beam of light','shed some light on']],
+[44,'Texture','Bề mặt, độ cứng mềm',['a choppy sea','a soft pillow','ice melts']],
+[45,'Taste and smell','Mùi và vị',['fragrant perfume','have a taste','smell danger']],
+[46,'Number and frequency','Số lượng và mức độ thường xuyên',['a significant number','come to a total of','a rare species']],
+[47,'Movement and speed','Chuyển động và tốc độ',['prompt payment','painfully slow','lose your balance']],
+[48,'Change','Thay đổi, thói quen',['make an adjustment','break a habit','change the subject']],
+[49,'Ways of speaking','Nói chuyện, gợi ý, nêu vấn đề',['a brief chat','raise a subject','drop a hint']],
+[50,'Ways of walking','Các kiểu đi đứng',['pace up and down','wander aimlessly','faltering steps']]]},
+{n:'Nhà hát nhỏ',en:'Little Theatre',t:'Nói cho đúng ý mình',u:[
+[51,'Starting and finishing','Bắt đầu và kết thúc',['a promising start','bring sth to an end','come to a standstill']],
+[52,'Success and failure','Thành công và thất bại',['make a breakthrough','fail miserably','a dismal failure']],
+[53,'Cause and effect','Nguyên nhân và ảnh hưởng',['cause alarm','adverse effects','have a major impact']],
+[54,'Remembering and sensing','Ký ức và cảm giác',['vaguely remember','blot out a memory','have a feeling']],
+[55,'Agreeing and disagreeing','Đồng ý và phản đối',['settle a dispute','agree to differ','a heated argument']],
+[56,'Beliefs and opinions','Niềm tin và ý kiến',['firmly believe','a matter of opinion','colour sb’s judgement']],
+[57,'Deciding and choosing','Quyết định và lựa chọn',['arrive at a decision','have second thoughts','a tough choice']],
+[58,'Claiming and denying','Khẳng định và phủ nhận',['make the point that','contradictory evidence','flatly deny']],
+[59,'Liking and disliking','Thích và không thích',['have a liking for','state a preference','take offence']],
+[60,'Praising and criticising','Khen và chê',['offer your congratulations','speak highly of','harsh criticism']]]}];

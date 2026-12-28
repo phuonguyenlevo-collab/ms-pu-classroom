@@ -1,0 +1,198 @@
+U 36~News~Tin nóng, lên trang nhất, chuyện bị lộ ra ngoài. Học cách kể tin tức và đọc báo tiếng Anh mà không bị ngợp.
+S Tin mới~Tin mới nhất, tin nổ ra, tin rò rỉ, cập nhật.
+S Lên báo~Trang nhất, gây chú ý, đăng bài, lật báo.
+S Chính trị và đời sống~Nắm quyền, đàm phán, từ chức, phát động.
+S Sự cố~Bốc cháy, sét đánh, bất ngờ, thiệt mạng.
+K news comes in~tin vừa tới
+K an item of news~một mẩu tin
+K be taken hostage~bị bắt làm con tin
+K interested parties~các bên liên quan
+K outline a plan~trình bày sơ lược kế hoạch
+K give the go-ahead~bật đèn xanh cho phép
+C the latest news~ðə ˌleɪtɪst ˈnuːz~tin mới nhất~newspaper~1~the latest news; good news; a piece of news~News không đếm được, đi với IS: The news is good.~Không nói “the last news”: nghe như tin cuối cùng.~the last news~the latest news~LA-test /ˈleɪtɪst/.~((latest|good|bad|great|terrible|big|local|old|the|this) news|(piece|item)s? of news|news (is|has just))
+E What’s the latest news? Has she said yes?~Có tin gì mới? Cổ đồng ý chưa?
+E Good news: the cat’s back. Bad news: she’s brought friends.~Tin tốt: con mèo về rồi. Tin xấu: nó dắt bạn theo.
+E I heard a piece of news that made me drop my toast.~Mình nghe một tin mà rớt luôn miếng bánh mì.
+E Many people get the latest news from their phones.~Nhiều người đọc tin mới nhất trên điện thoại.
+T Có tin gì mới từ bệnh viện không?~What is the latest news from the hospital~What's the latest news from the hospital
+T Tôi có tin vui cho bạn.~I have [some] good news for you~{I've|I have} got [some] good news for you
+G Grandpa reads {the latest news}, two days late.~Ông đọc tin mới nhất, trễ hai ngày.
+C a story breaks~ə ˈstɔːri breɪks~tin nổ ra~collision~1~a (news) story breaks; when the news broke~Tin lần đầu được công bố. Break the news to sb: báo tin (thường là tin buồn).~Break – broke – broken.~the news exploded~the news broke~“broke” /broʊk/.~((story|stories|news) (\w+ )?(break|breaks|broke|broken|breaking)|(break|breaks|broke|broken|breaking) (the )?(news|story))
+E I was in the bath when the story broke!~Mình đang tắm thì tin nổ ra!
+E Who’s going to break the news to Dad? His car floats.~Ai báo tin cho ba đây? Xe ba nổi trên nước rồi.
+E Breaking news: a duck has entered the bank.~Tin nóng: một con vịt vừa vào ngân hàng.
+E The singer was abroad when the story broke.~Ca sĩ đang ở nước ngoài lúc tin nổ ra.
+T Tôi đang ngủ khi tin này nổ ra.~I was {asleep|sleeping} when the {news|story} broke
+T Ai sẽ báo tin cho cô ấy?~Who will break the news to her~Who is going to break the news to her
+G {The story broke} at noon, and by one, there were T-shirts.~Trưa tin nổ ra, một giờ đã có áo thun in hình.
+C news leaks out~ˌnuːz liːks ˈaʊt~tin bị rò rỉ ra ngoài~droplet~~news / the secret leaks out; leak a story~Leak: rỉ nước. Tin cũng “rỉ” được.~Lỡ miệng nói ra: let it slip.~news goes leak~the news leaked out~“leak” /liːk/ dài.~leak(s|ed|ing)?
+E The news leaked out before the cake was ready.~Tin lộ ra khi bánh còn chưa xong.
+E Who leaked our secret? It’s the parrot, isn’t it?~Ai làm lộ bí mật vậy? Con vẹt đúng không?
+E Secrets leak out faster than soup.~Bí mật rò rỉ nhanh hơn súp.
+E News of the wedding soon leaked out.~Tin về đám cưới nhanh chóng lộ ra.
+T Tin tức về bữa tiệc bất ngờ đã bị lộ ra ngoài.~News of the surprise party [has] leaked out~The news of the surprise party [has] leaked out
+T Ai đó đã làm lộ câu chuyện cho báo chí.~{Someone|Somebody} leaked the story to the {press|newspapers}
+G {News leaked out} that the king was wearing slippers.~Tin rò rỉ là nhà vua đang mang dép lê.
+C keep sb informed~ˌkiːp ɪnˈfɔːrmd~cập nhật tin cho ai~bell~~keep me informed / posted / up to date~Đời thường: Keep me posted!~Theo dõi sát: keep a close watch on.~keep me information~keep me informed~in-FORMED.~(k(eep|eeps|ept|eeping) (\w+ )?(\w+ )?(informed|posted|up to date)|close (watch|eye) on)
+E Good luck with the date! Keep me posted!~Đi hẹn hò vui nha! Có gì nhớ báo mình!
+E I’m keeping a close watch on that sandwich.~Mình đang canh chừng ổ bánh mì đó.
+E She kept us informed about her cold. Hourly.~Cổ cập nhật cho tụi mình vụ cảm cúm của cổ. Mỗi tiếng.
+E Good managers keep their staff informed.~Quản lý giỏi luôn thông báo đầy đủ cho nhân viên.
+T Nhớ báo tin cho tôi nhé!~Keep me {posted|informed}~Please keep me {posted|informed}
+T Bệnh viện cập nhật thông tin cho gia đình.~The hospital {keeps|kept} the family {informed|up to date}
+G The old lady upstairs {keeps us informed}.~Bà cụ tầng trên cập nhật tin cho cả tụi mình.
+C front-page news~ˌfrʌnt peɪdʒ ˈnuːz~tin trang nhất~rolled-up newspaper~1~be front-page / headline news~Chuyện lớn tới mức nằm trang đầu.~In the news: đang được nhắc trên báo đài.~first page news~front-page news~FRONT-page NEWS.~((front[- ]page|headline) (news|story|headline)|the front page|in the news)
+E Our street’s in the news! For the biggest puddle!~Đường mình lên báo rồi! Vì vũng nước to nhất!
+E A lost tortoise was front-page news here for a week.~Con rùa đi lạc nằm trang nhất ở đây cả tuần.
+E I’m on the front page! Behind that man’s ear!~Mình lên trang nhất nè! Sau lỗ tai ông đó đó!
+E The election was front-page news around the world.~Cuộc bầu cử là tin trang nhất khắp thế giới.
+T Câu chuyện là tin trang nhất ở mọi tờ báo.~The story was {front-page|front page|headline} news in {every newspaper|all the newspapers}~The story was on the front page of {every newspaper|all the newspapers}
+T Hình của cô ấy ở trên trang nhất.~Her {photo|picture} {is|was} on the front page
+G In a quiet town, a new bench is {front-page news}.~Ở thị trấn yên bình, băng ghế mới cũng là tin trang nhất.
+C hit the headlines~ˌhɪt ðə ˈhedlaɪnz~lên tít báo, gây chú ý lớn~high voltage~1~hit / make the headlines~Headline: tít báo. Cả hai động từ hit, make đều đúng.~Hit không đổi ở quá khứ.~get on headline~hit the headlines~HEAD-lines, nhấn đầu.~((hit|hits|hitting|make|makes|made|making|in) (the )?headlines|headlines?)
+E She hit the headlines by marrying a lighthouse.~Cổ lên tít báo vì cưới một ngọn hải đăng.
+E My uncle made headlines. Small ones. Page twelve.~Chú mình lên báo. Tít nhỏ thôi. Trang mười hai.
+E Read me the headlines while I butter this.~Đọc tít báo cho mình nghe trong lúc mình phết bơ nha.
+E The scandal hit the headlines last week.~Vụ bê bối lên tít báo tuần trước.
+T Câu chuyện của cô bé lên tít báo khắp thế giới.~The girl's story {hit the headlines|made headlines|made the headlines} {around|all over} the world
+T Tôi chỉ đọc các tít báo.~I only read the headlines
+G A tiny dog {hit the headlines} for saving a big one.~Con chó tí hon lên tít báo vì cứu con chó to.
+C run a story~ˌrʌn ə ˈstɔːri~đăng bài (báo, đài)~notebook~~run / publish / cover a story~Cover a story: phóng viên đi đưa tin.~Không phải “chạy câu chuyện” đâu nha.~post a story in newspaper~run a story~Run – ran – run.~((run|runs|ran|running|publish|publishes|published|cover|covers|covered|covering) (a|an|the|this|that|my|his|her|our) (\w+ )?(\w+ )?(story|article|news))
+E The paper ran a story about my giant pumpkin.~Báo đăng bài về trái bí khổng lồ của mình.
+E They won’t run the story. The goat ate the photos.~Họ không đăng bài nữa. Con dê ăn mất mấy tấm hình.
+E He covers the local news on a scooter.~Ảnh chạy xe tay ga đi săn tin địa phương.
+E Newspapers should not run a story without checking it.~Báo chí không nên đăng bài khi chưa kiểm chứng.
+T Tờ báo đã đăng một bài về trường chúng tôi.~The {newspaper|paper} {ran|published} a story about our school~The {newspaper|paper} {ran|published} an article about our school
+T Ai đang đưa tin về vụ này?~Who is covering {this|the} story~Who's covering {this|the} story
+G They {ran a story} about a man who talks to rain.~Họ đăng bài về người đàn ông nói chuyện với mưa.
+C the media~ðə ˈmiːdiə~báo chí, truyền thông~television~~the media; social media; attract media attention~Gồm báo, đài, mạng. Social media: mạng xã hội, không có the.~Medium là số ít của media.~the medias~the media~ME-di-a /ˈmiːdiə/.~(media|(the|local) press)
+E The media loves her. She once kissed a shark.~Báo chí mê cổ lắm. Cổ từng hôn cá mập.
+E I’ve left social media. Did anybody notice?~Mình nghỉ mạng xã hội rồi. Có ai để ý không?
+E His hat attracted more media attention than his film.~Cái nón của ảnh được báo chí chú ý hơn cả phim.
+E The media has a strong influence on public opinion.~Truyền thông ảnh hưởng mạnh tới dư luận.
+T Mạng xã hội là nơi người trẻ đọc tin tức.~Young people {get|read} [their] news on social media~Social media is where young people {get|read} [the|their] news
+T Vụ này thu hút sự chú ý của truyền thông.~The case {attracted|has attracted} media attention~This case {attracted|has attracted} media attention
+G {The media} followed him home, so he made them tea.~Báo chí theo về tận nhà, nên ảnh pha trà mời luôn.
+C hold talks~ˌhoʊld ˈtɔːks~đàm phán, hội đàm~handshake~~hold talks with sb; peace talks; talks break down~Break down: đổ vỡ. Talks ở đây luôn số nhiều.~Không phải nói chuyện phiếm: have a chat.~make a talk with~hold talks with~Hold – held – held.~((hold|holds|held|holding) (\w+ )?talks|peace talks|talks (\w+ )?(broke|break|broken|ended|failed|with))
+E My parents held talks about the dog. The dog won.~Ba mẹ hội đàm về con chó. Con chó thắng.
+E The talks broke down when someone took the last cake.~Đàm phán đổ vỡ khi có người lấy cái bánh cuối cùng.
+E They’re holding talks in the kitchen. Don’t go in!~Họ đang đàm phán trong bếp. Đừng vô!
+E The two leaders will hold talks next month.~Hai nhà lãnh đạo sẽ hội đàm vào tháng tới.
+T Hai công ty đang đàm phán.~The two companies are holding talks
+T Các cuộc đàm phán đã đổ vỡ đêm qua.~{The talks|Talks|Peace talks} broke down last night~Last night[,] the talks broke down
+G Cats {hold talks} on the wall at midnight.~Nửa đêm mấy con mèo hội đàm trên bờ tường.
+C launch a campaign~ˌlɔːntʃ ə kæmˈpeɪn~phát động chiến dịch~megaphone~1~launch / run a campaign (against / for / to)~An anti-smoking campaign: chiến dịch chống hút thuốc.~Chữ g trong campaign câm.~open a campaign~launch a campaign~cam-PAIGN /kæmˈpeɪn/, g câm.~campaigns?
+E We launched a campaign for longer lunches!~Tụi mình phát động chiến dịch đòi nghỉ trưa lâu hơn!
+E Her campaign to save the old tree has two thousand fans.~Chiến dịch cứu cây cổ thụ của cổ có hai ngàn người ủng hộ.
+E A one-man campaign against cold coffee? I’m in.~Chiến dịch một mình chống cà phê nguội hả? Mình tham gia.
+E The city launched a campaign to reduce plastic waste.~Thành phố phát động chiến dịch giảm rác nhựa.
+T Trường chúng tôi đã phát động chiến dịch trồng cây.~Our school {launched|has launched} a campaign to plant trees~Our school {launched|has launched} a tree-planting campaign
+T Chính phủ sẽ phát động chiến dịch chống hút thuốc.~The government will launch {an anti-smoking campaign|a campaign against smoking}
+G Ten children {launched a campaign}. The mayor gave up.~Mười đứa nhỏ phát động chiến dịch. Thị trưởng chịu thua.
+C resign from a job~rɪˌzaɪn frəm ə ˈdʒɑːb~từ chức~waving hand~~resign from; quit (thân mật)~Tít báo thích chữ ngắn: Minister quits.~Danh từ: resignation. Chữ g câm.~resign out his job~resign from his job~re-SIGN /rɪˈzaɪn/, s đọc /z/.~(resign(s|ed|ing|ation)?|quit(s|ting)?)
+E He resigned as club president and took the biscuits.~Ảnh từ chức chủ tịch câu lạc bộ và xách theo bánh quy.
+E I quit! You can’t quit, you’re my brother!~Tui nghỉ! Không nghỉ được, bạn là anh tui mà!
+E Her resignation letter was a drawing of a boat.~Đơn từ chức của cổ là bức vẽ một chiếc thuyền.
+E The minister resigned after only six months.~Vị bộ trưởng từ chức chỉ sau sáu tháng.
+T Bộ trưởng đã từ chức tuần trước.~The minister {resigned|quit} last week~Last week[,] the minister {resigned|quit}
+T Cô ấy từ chức sau vụ bê bối.~She {resigned|quit} after the scandal
+G The clown {resigned from} politics to be taken seriously.~Chú hề từ bỏ chính trường để được coi trọng.
+C take control of~ˌteɪk kənˈtroʊl əv~nắm quyền kiểm soát~video game~~take / seize / lose control of~Seize: giành lấy bằng vũ lực. Lose control: mất kiểm soát.~Out of control: ngoài tầm kiểm soát.~get control on~take control of~con-TROL, nhấn cuối.~(control of|under control|out of control|los(e|t|ing) control|tak(e|es|ing) control|took control)
+E The twins have taken control of the television!~Hai đứa sinh đôi chiếm quyền điều khiển ti vi rồi!
+E I lost control of the trolley. Sorry about the eggs.~Mình mất lái cái xe đẩy. Xin lỗi vụ mấy quả trứng nha.
+E It’s all under control. Why’s the curtain on fire?~Mọi chuyện trong tầm kiểm soát. Sao rèm cháy vậy?
+E The government has lost control of the area.~Chính phủ đã mất quyền kiểm soát khu vực.
+T Anh ấy mất kiểm soát chiếc xe.~He lost control of the car
+T Mọi thứ đều trong tầm kiểm soát.~Everything is under control
+G One goose {took control of} the whole lake.~Một con ngỗng nắm quyền cả cái hồ.
+C catch fire~ˌkætʃ ˈfaɪər~bốc cháy~fire~1~catch fire; be on fire; set fire to sth~Catch fire: bắt đầu cháy. Be on fire: đang cháy.~Không có a hay the: catch fire.~catch a fire~catch fire~“fire” /ˈfaɪər/.~((catch|catches|caught|catching) fire|on fire|set fire to)
+E My toast caught fire! Again! On my birthday!~Bánh mì nướng của mình bốc cháy! Nữa! Ngay sinh nhật!
+E Your sleeve’s on fire. Stay calm. Walk to the sink.~Tay áo bạn đang cháy. Bình tĩnh. Đi tới bồn rửa.
+E The fireworks set fire to his hat.~Pháo hoa làm cháy cái nón của ảnh.
+E The old factory caught fire last night.~Nhà máy cũ bốc cháy đêm qua.
+T Nhà bếp bốc cháy lúc nửa đêm.~The kitchen caught fire at midnight
+T Toà nhà đang cháy!~The building is on fire~The building's on fire
+G The curtain {caught fire}, and Grandma used the soup.~Tấm rèm bốc cháy, và bà dập bằng nồi súp.
+C lightning strikes~ˈlaɪtnɪŋ straɪks~sét đánh~cloud with lightning~~lightning strikes; be struck by lightning~Strike – struck – struck. Sấm là thunder.~Không đếm được: a flash of lightning.~lightning beats~lightning struck~“lightning” chỉ hai âm: LIGHT-ning.~lightning
+E Lightning struck the tree and missed my picnic!~Sét đánh trúng cái cây, hụt bữa ăn ngoài trời của mình!
+E He was struck by lightning and now he loves jazz.~Ảnh bị sét đánh và giờ mê nhạc jazz.
+E One flash of lightning, and the dog moved into my bed.~Chớp một cái là con chó dọn lên giường mình.
+E Lightning struck a farm in the north yesterday.~Hôm qua sét đánh trúng một nông trại ở phía bắc.
+T Hôm qua sét đánh trúng một cái cây gần trường.~Lightning struck a tree near {the|our} school yesterday~Yesterday[,] lightning struck a tree near {the|our} school
+T Người nông dân bị sét đánh.~The farmer was struck by lightning
+G {Lightning struck} the clock, and it’s been right ever since.~Sét đánh trúng đồng hồ, từ đó nó chạy đúng luôn.
+C a surprising turn of events~ə sərˌpraɪzɪŋ ˌtɜːrn əv ɪˈvents~diễn biến bất ngờ~face with open mouth~~in a surprising / dramatic / strange turn of events~Hay đứng đầu câu kể chuyện: In a surprising turn of events, …~Events số nhiều.~a surprised turning event~a surprising turn of events~e-VENTS, nhấn cuối.~turn of events
+E In a surprising turn of events, the turtle won.~Diễn biến bất ngờ: con rùa thắng.
+E What a strange turn of events! Dad’s cooking!~Chuyện lạ ghê! Ba nấu ăn kìa!
+E In a dramatic turn of events, it was his twin.~Diễn biến kịch tính: thì ra đó là anh em sinh đôi của ảnh.
+E In a surprising turn of events, the company closed.~Thật bất ngờ, công ty đã đóng cửa.
+T Trong một diễn biến bất ngờ, anh ấy đã từ chức.~In a surprising turn of events[,] he {resigned|quit}
+T Đó là một diễn biến kỳ lạ.~It was a strange turn of events~That was a strange turn of events
+G The wedding had {a surprising turn of events}: the groom fainted.~Đám cưới có diễn biến bất ngờ: chú rể xỉu.
+C loss of life~ˌlɔːs əv ˈlaɪf~thiệt hại về người~broken heart~~no / heavy loss of life; the death toll~Cách nói trang trọng trên bản tin. Death toll: số người chết.~Không có a: loss of life.~lost of life~loss of life~“loss” /lɔːs/, kết /s/.~(loss of life|death toll)
+E Thankfully, there was no loss of life.~May mắn là không có thiệt hại về người.
+E The boat sank slowly, with no loss of life or hats.~Thuyền chìm từ từ, không mất người, cũng không mất nón.
+E A quick warning prevented loss of life.~Cảnh báo kịp thời đã giúp tránh thiệt hại về người.
+E The earthquake caused a heavy loss of life.~Trận động đất gây thiệt hại lớn về người.
+T May mắn thay, không có thiệt hại về người.~{Fortunately|Luckily|Thankfully}[,] there was no loss of life
+T Trận lũ gây thiệt hại lớn về người.~The flood[s] caused {a heavy|heavy|a great|great} loss of life
+G The roof fell, but there was {no loss of life}.~Mái nhà sập, nhưng không có thiệt hại về người.
+D tea~Tin nóng hổi~Hana đọc báo, Zoe chạy vào thở hổn hển.
+Z wow~Have you heard {the latest news}?~Bạn nghe tin mới nhất chưa?
+H calm~I’m reading it now. A goose is mayor.~Mình đang đọc nè. Con ngỗng làm thị trưởng.
+Z joy~{The story broke} this morning! I was still in the shower!~Sáng nay tin nổ ra! Lúc đó mình còn đang tắm!
+H ask~Did the old mayor really {resign}?~Thị trưởng cũ từ chức thiệt hả?
+Z calm~Yes! In {a surprising turn of events}, he wants to paint.~Thiệt! Bất ngờ chưa, ổng muốn đi vẽ.
+H tease~And nobody else wanted the job?~Rồi không ai khác muốn làm hả?
+Z tease~The goose had better hair.~Con ngỗng có mái tóc đẹp hơn.
+H joy~I’d vote for her again.~Mình sẽ bầu cho nó lần nữa.
+D office~Toà soạn báo~Zoe thực tập ở toà báo phường, Hana ghé chơi.
+Z joy cheer~They’re going to {run my story}!~Họ sẽ đăng bài của mình!
+H wow ask~On {the front page}?~Trang nhất hả?
+Z calm~Page nine. Next to the onions.~Trang chín. Kế bên mục giá hành.
+H ask~What’s it about?~Bài viết về gì?
+Z cheer~We {launched a campaign} to save the old cinema!~Tụi mình phát động chiến dịch cứu rạp phim cũ!
+H warm~Zoe, that’s wonderful. {The media} should hear this.~Zoe, hay quá. Báo đài phải biết chuyện này.
+Z worry~The owner’s {holding talks} with a car park company.~Ông chủ đang đàm phán với công ty bãi xe.
+H calm~Then write faster. I’ll bring coffee.~Vậy viết nhanh lên. Để mình mang cà phê.
+D street~Cháy!~Khói bốc lên phía cuối đường.
+H wow worry~Look at that smoke! The bakery’s {caught fire}!~Nhìn khói kìa! Tiệm bánh bốc cháy rồi!
+Z worry~Oh no! Is anyone inside?~Trời ơi! Có ai trong đó không?
+H calm~No, everybody’s out. It was {lightning}.~Không, mọi người ra hết rồi. Do sét đánh.
+Z sad~Poor Mr Bun. Thank goodness there’s no {loss of life}.~Tội chú Bun. May mà không ai bị gì.
+H warm~The firefighters have it {under control}.~Lính cứu hoả kiểm soát được rồi.
+Z ask~What can we do?~Tụi mình làm gì được đây?
+H cheer~He can bake at our place tomorrow!~Mai cho chú nướng bánh ở nhà mình!
+Z warm~Yes. Get the flour. All of it.~Đúng rồi. Đi lấy bột. Lấy hết luôn.
+D home~Bí mật bị lộ~Zoe đang chuẩn bị tiệc bất ngờ cho Hana.
+H tease~So, am I having a surprise party on Friday?~Vậy thứ sáu mình có tiệc bất ngờ ha?
+Z wow~What? Who told you? Who {leaked it}?~Gì? Ai nói? Ai làm lộ?
+H joy~You did. You sent me the invitation.~Bạn đó. Bạn gửi thiệp mời cho mình mà.
+Z sad~Noooo! This’ll {hit the headlines}. Worst friend ever!~Khônggg! Vụ này lên báo mất. Bạn tệ nhất đời!
+H warm~I’ll act surprised. Watch. Oh! A cake!~Mình sẽ giả bộ bất ngờ. Coi nè. Ôi! Bánh kem!
+Z worry~That’s terrible. Practise.~Dở quá. Tập thêm đi.
+H tease~{Keep me posted} about the flavour.~Vị gì nhớ báo mình nha.
+Z tease~No comment.~Miễn bình luận.
+M Have you heard the ___ news?~latest/last/lately/later~mới nhất/cuối cùng/dạo gần đây/sau đó~The latest news.
+M I was at work when the story ___.~broke/cut/opened/tore~nổ ra (tin)/cắt/mở ra/xé~A story breaks.
+M The kitchen ___ fire while we were out.~caught/took/got up/held~bắt (lửa)/lấy/thức dậy/giữ~Catch fire.
+M News of the secret wedding ___ out.~leaked/dripped/poured/washed~rò rỉ/nhỏ giọt/đổ/rửa~News leaks out.
+M The driver lost ___ of the bus.~control/power/order/charge~quyền điều khiển/điện, sức mạnh/trật tự/phí~Lose control of.
+M The two countries are ___ talks.~holding/catching/saying/keeping up~tiến hành (hold talks)/bắt/nói/theo kịp~Hold talks.
+M The school has ___ a campaign against bullying.~launched/lunched/landed/laughed~phát động/ăn trưa/hạ cánh/cười~Launch a campaign.
+M The scandal ___ the headlines on Monday.~hit/beat/knocked/kicked~lên (tít báo)/đánh bại/gõ/đá~Hit the headlines.
+F What’s the last news about your job?~last~latest~The latest news.
+F The news are very good today.~are~is~News đi với is.
+F The curtain catched fire.~catched~caught~Catch – caught.
+F He was struck with lightning.~with~by~Struck by lightning.
+F Please keep me inform about the exam.~inform~informed,posted~Keep me informed.
+F The medias love this singer.~medias~media~Media không có s.
+F The newspaper made a story about our dog.~made~ran,published~Run a story.
+F The minister resigned of his job.~of~from~Resign from.
+Y Bạn thân đi phỏng vấn, bạn dặn:~Good luck! Keep me posted! / Good luck! Keep me the post! / Good luck! Hold me posting! / Good luck! Post me the keep!~May mắn nha! Có gì báo mình! / (sai cấu trúc) / (sai cụm) / (sai trật tự)~Keep me posted.
+Y Bếp bốc khói mù mịt:~Help! The pan’s on fire! / Help! The pan’s in a fire! / Help! The pan’s firing! / Help! The pan’s fired!~Cứu! Cái chảo cháy rồi! / (sai cụm) / (nghĩa là bắn) / (nghĩa là bị đuổi việc)~On fire.
+Y Bạn phải báo tin buồn cho mẹ:~I have to break the news to Mum. / I have to break Mum the new. / I have to crash the news to Mum. / I have to open the news at Mum.~Mình phải báo tin cho mẹ. / (sai cụm) / (sai cụm) / (sai cụm)~Break the news.
+Y Speaking: How do you get the news?~I read the latest news on social media. / I read the last news on the social medias. / I read latest new in social media. / I take news at the social.~Tôi đọc tin mới trên mạng xã hội. / (last là cuối cùng) / (new là mới, thiếu the) / (sai cụm)~The latest news.
+Y Kể chuyện có kết bất ngờ:~In a surprising turn of events, he said yes. / In a surprised turn event, he said yes. / By a surprise turning, he said yes. / In surprising event turns, he said yes.~Bất ngờ là anh ấy đồng ý. / (sai dạng từ) / (sai cụm) / (sai trật tự)~A turn of events.
+Y Khoe hình cả lớp trên báo:~We’re on the front page! / We’re in the first page face! / We’re at the head page! / We’re on the page front!~Tụi mình lên trang nhất! / (sai cụm) / (sai cụm) / (sai trật tự)~The front page.
+V The girl who wrote good news~Cô bé viết tin vui~Every day {the news} was sad, so Lan, aged nine, made her own paper. Her first {headline} was “Dog Finds Slipper”. She {ran a story} about a kind bus driver. She drew it by hand and put it under every door. Then {the news leaked out}. A big newspaper put her {on the front page}. {The media} came with cameras. “What’s your secret?” they asked. “I look for it,” said Lan. One night {lightning struck} the old school, and it {caught fire}. There was no {loss of life}. The next day Lan’s paper said: “Everybody Came With Buckets.” People still keep that page.~Ngày nào tin tức cũng buồn, nên Lan, chín tuổi, tự làm tờ báo của mình. Tít đầu tiên của em là “Chó tìm được chiếc dép”. Em đăng bài về một chú tài xế xe buýt tốt bụng. Em vẽ tay rồi nhét dưới cửa từng nhà. Rồi tin lan ra ngoài. Một tờ báo lớn đưa em lên trang nhất. Báo đài vác máy quay tới. “Bí quyết của con là gì?” họ hỏi. “Con đi tìm,” Lan nói. Một đêm, sét đánh trúng ngôi trường cũ, trường bốc cháy. Không ai thiệt mạng. Hôm sau, báo của Lan ghi: “Ai Cũng Mang Xô Tới”. Tới giờ người ta vẫn giữ trang báo đó.

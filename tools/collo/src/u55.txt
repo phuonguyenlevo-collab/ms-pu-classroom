@@ -1,0 +1,198 @@
+U 55~Agreeing and disagreeing~Đồng ý hai tay, đồng ý một phần, cãi nhau rồi làm hoà. Unit cứu nguy cho Task 2 dạng agree or disagree.
+S Đồng ý~Hoàn toàn đồng ý, có phần đồng ý, cùng quan điểm, hiểu ý bạn.
+S Đi tới thống nhất~Đạt thoả thuận, nhượng bộ, thuận theo, hoà giải.
+S Không đồng ý~Phản đối mạnh, tranh cãi nảy lửa, cãi nhau, chuyện gây tranh cãi.
+S Khép lại~Mỗi người một ý, theo phe, bất đồng ý kiến, nói câu chốt.
+K a bitter dispute~tranh chấp gay gắt
+K a head-on clash~đụng độ trực diện
+K in complete agreement~hoàn toàn nhất trí
+K differences arise~nảy sinh bất đồng
+K a fundamental disagreement~bất đồng căn bản
+K broker an agreement~đứng ra dàn xếp
+C entirely agree~ɪnˌtaɪərli əˈɡriː~hoàn toàn đồng ý~thumbs up~1~entirely / totally / completely agree (with sb about sth)~Agree là động từ: I agree, KHÔNG nói I am agree.~Strongly agree dùng được trong Task 2.~I’m entirely agree~I entirely agree~a-GREE.~((entirely|totally|completely|wholeheartedly|quite|strongly) agree(s|d)?|agree(s|d)? (entirely|totally|completely|wholeheartedly|with (you|him|her|them|me|the)))
+E I entirely agree. The duck should be captain.~Mình hoàn toàn đồng ý. Con vịt nên làm thuyền trưởng.
+E We totally agree, which is why nobody’s talking.~Tụi mình hoàn toàn đồng ý, nên mới chẳng ai nói gì.
+E I agree with you completely! What did you say?~Mình hoàn toàn đồng ý! Mà bạn vừa nói gì?
+E I entirely agree with you on this question.~Về vấn đề này mình hoàn toàn đồng ý với bạn.
+T Tôi hoàn toàn đồng ý với bạn.~I {entirely|totally|completely|quite} agree with you~I agree with you {entirely|totally|completely}
+T Cô ấy không đồng ý với tôi về tiền bạc.~She {doesn't|does not} agree with me about money
+G The old trees {entirely agree}: no hurry.~Mấy cây cổ thụ hoàn toàn đồng ý: không việc gì phải vội.
+C agree up to a point~əˌɡriː ʌp tu ə ˈpɔɪnt~đồng ý một phần~pinching hand~1~agree up to a point; partly agree; tend to agree~Tend to agree: có xu hướng đồng ý, nói mềm.~Task 2 dạng partly agree dùng ngay được.~agree to some points end~agree up to a point~Nối “up to a” /ˈʌptuə/.~(up to a point|part(ly|ially) (agree|disagree)s?|tend to (agree|disagree))
+E I agree up to a point. The point is my foot. Off!~Mình đồng ý tới một điểm. Điểm đó là chân mình. Xê ra!
+E I tend to agree with anyone holding a cake.~Mình hay đồng ý với bất kỳ ai đang cầm bánh kem.
+E She partly agrees: yes to the boat, no to the bagpipes.~Cổ đồng ý một phần: thuyền thì được, kèn túi thì không.
+E I agree with you up to a point, but there are other factors.~Mình đồng ý một phần, nhưng còn yếu tố khác nữa.
+T Tôi đồng ý với bạn một phần.~I agree with you up to a point~I partly agree with you~I agree up to a point [with you]
+T Tôi có xu hướng đồng ý với ý kiến đó.~I tend to agree with {that|this|the} {opinion|idea|view}
+G The tide {agrees up to a point}, then takes the sandcastle.~Thuỷ triều đồng ý một phần, rồi cuốn lâu đài cát đi.
+C share your view~ˌʃer jər ˈvjuː~cùng quan điểm với bạn~people hugging~1~share sb’s view / opinion (that …)~Share: có chung. Trang trọng hơn agree.~In my view: theo quan điểm của mình.~have same view you~share your view~“view” /vjuː/.~(shar(e|es|ed|ing) (\w+ )?(\w+ )?(\w+ )?(views?|opinions?)|in my (view|opinion))
+E I share your view that soup is a hug.~Mình cùng quan điểm rằng súp là một cái ôm.
+E In my opinion, that’s not a dog. It’s a bear with manners.~Theo mình đó không phải chó. Đó là gấu biết lễ phép.
+E They share an opinion and one pair of glasses.~Hai ông bà chung một ý kiến và một cặp mắt kính.
+E I share your view that sport is too expensive.~Mình cùng quan điểm rằng thể thao quá tốn tiền.
+T Tôi cùng quan điểm với bạn.~I share your {view|opinion|views|opinions}
+T Theo quan điểm của tôi, trẻ em nên học nấu ăn.~In my {opinion|view} children should learn {to cook|how to cook|cooking}
+G From this bench, everyone {shares the same view}.~Từ băng ghế này, ai cũng có chung một góc nhìn.
+C see your point~ˌsiː jər ˈpɔɪnt~hiểu ý bạn~eyes~1~see / take sb’s point; appreciate sb’s point of view~Hay dùng trước BUT: I see your point, but …~Khen ý hay: That’s a good point.~look your point~see your point~“point” /pɔɪnt/.~(((see|saw|take|took|get) (\w+ )?point|good point|point of view))
+E I see your point. Please put the sword down.~Mình hiểu ý bạn rồi. Làm ơn để thanh kiếm xuống.
+E Good point! We do need trousers for this.~Nói đúng ghê! Vụ này đúng là cần mặc quần.
+E From the snail’s point of view, we’re all weather.~Theo góc nhìn của ốc sên, tụi mình đều là thời tiết.
+E I can see your point, but I still disagree.~Mình hiểu ý bạn, nhưng vẫn không đồng ý.
+T Tôi hiểu ý bạn, nhưng tôi không đồng ý.~I [can] see your point but I {disagree|don't agree|do not agree}
+T Đó là một ý hay.~{That's|That is} a good point
+G He {saw her point} at last, forty years down the road.~Cuối cùng ông cũng hiểu ý bà, sau bốn mươi năm.
+C reach an agreement~ˌriːtʃ ən əˈɡriːmənt~đạt được thoả thuận~handshake~1~reach / come to an agreement; be in (complete) agreement~Danh từ: agreement. Reach không có to.~Người đứng ra dàn xếp: broker an agreement.~reach to agreement~reach an agreement~a-GREE-ment.~((reach|reaches|reached|come to|came to|sign|signed|broker|brokered) (a|an|the) (\w+ )?agreement|in (\w+ )?agreement)
+E We’ve reached an agreement: he snores, I sing.~Tụi mình đạt thoả thuận: ảnh ngáy, mình hát.
+E After nine hours and one pizza, they came to an agreement.~Sau chín tiếng và một cái pizza, họ đạt được thoả thuận.
+E We’re in complete agreement. That’s never happened! Write it down!~Tụi mình hoàn toàn nhất trí. Chưa từng có! Ghi lại đi!
+E The two sides finally reached an agreement.~Cuối cùng hai bên cũng đạt được thoả thuận.
+T Hai bên đã đạt được thoả thuận.~{The two|Both} sides {reached|have reached|came to|have come to} an agreement
+T Chúng tôi hoàn toàn nhất trí về vấn đề này.~{We're|We are} in complete agreement {on|about|over} this {issue|problem|question|matter}
+G The cat and the armchair {reached an agreement}.~Con mèo và cái ghế bành đã đạt được thoả thuận.
+C reach a compromise~ˌriːtʃ ə ˈkɑːmprəmaɪz~đạt thoả hiệp, mỗi bên nhường một chút~balance scale~1~reach / come to a compromise~Compromise nhấn đầu, đuôi đọc /maɪz/.~Cũng là động từ: We compromised.~do a compromise~reach a compromise~COM-pro-mise.~(compromis(e|es|ed|ing))
+E Our compromise: a dog, but a very small, silent one.~Thoả hiệp của tụi mình: nuôi chó, nhưng nhỏ xíu và im lặng.
+E We compromised. The wall is half blue and half furious.~Tụi mình nhường nhau. Bức tường nửa xanh, nửa giận dữ.
+E Marriage is a compromise about windows.~Hôn nhân là sự thoả hiệp về chuyện mở cửa sổ.
+E I am sure we can reach a compromise.~Mình chắc là ta có thể thoả hiệp.
+T Tôi chắc chúng ta có thể đạt được thoả hiệp.~{I'm|I am} sure [that] we can {reach|come to} a compromise
+T Cuối cùng họ đã đạt được thoả hiệp.~They finally {reached|came to} a compromise~{Finally|In the end} they {reached|came to} a compromise
+G Dusk is {a compromise} between day and night.~Hoàng hôn là sự thoả hiệp giữa ngày và đêm.
+C go along with~ˌɡoʊ əˈlɔːŋ wɪð~thuận theo, đồng tình~dog~~go along with an idea / a plan / sb~Đồng ý theo, dù có khi chưa thích lắm.~Không phải đi cùng ai (go with sb).~go together with idea~go along with the idea~Nhấn a-LONG.~((go|goes|went|going|gone) along with)
+E I’ll go along with the plan if there’s a hat in it.~Mình theo kế hoạch nếu trong đó có cái nón.
+E He goes along with everything, even the goat.~Cái gì ảnh cũng thuận theo, kể cả vụ con dê.
+E We went along with Grandpa’s idea, and here we are. In Peru.~Tụi mình nghe theo ý ông, và giờ thì đây. Ở Peru.
+E I am happy to go along with your suggestion.~Mình sẵn lòng làm theo đề nghị của bạn.
+T Tôi sẵn lòng làm theo kế hoạch của bạn.~{I'm|I am} happy to go along with your {plan|idea|suggestion}
+T Mọi người đều đồng tình với ý tưởng của cô ấy.~{Everyone|Everybody} went along with her idea
+G The river {goes along with} any stone that asks nicely.~Dòng sông thuận theo hòn đá nào biết xin lịch sự.
+C settle your differences~ˌsetl jər ˈdɪfrənsɪz~hoà giải bất đồng~dove~~settle a dispute / an argument / your differences~Settle: giải quyết cho xong. Differences luôn số nhiều.~Bất đồng nảy sinh: differences arise.~settle your different~settle your differences~SE-ttle.~(settl(e|es|ed|ing) (\w+ )?(\w+ )?(differences|disputes?|arguments?|it|this)|differences (\w+ )?(arise|arose|arisen))
+E They settled their differences with a pie-eating contest.~Họ hoà giải bằng cuộc thi ăn bánh nướng.
+E Let’s settle this like adults. Rock, paper, scissors!~Giải quyết như người lớn đi. Oẳn tù tì!
+E The parrot settled the dispute. She’d seen everything.~Tranh chấp được con vẹt giải quyết, vì nó thấy hết.
+E I hope they can settle their differences soon.~Mình mong họ sớm hoà giải được.
+T Tôi hy vọng họ có thể giải quyết những bất đồng.~I hope they can settle their differences
+T Tranh chấp cuối cùng đã được giải quyết.~The dispute {was|has been} finally settled~The dispute was settled {in the end|at last}~They finally settled the dispute
+G Rain on the roof {settled their differences}.~Mưa trên mái nhà hoà giải cho họ.
+C strongly disagree~ˌstrɔːŋli ˌdɪsəˈɡriː~phản đối mạnh mẽ~thumbs down~1~strongly / totally / fundamentally disagree (with)~Task 2: I strongly disagree with this view.~Disagree là động từ, không có am.~strong disagree~strongly disagree~dis-a-GREE.~(disagree(s|d|ing|ments?)?)
+E I strongly disagree with this chair.~Mình cực kỳ phản đối cái ghế này.
+E My stomach disagrees with the oysters. Loudly.~Bụng mình không đồng tình với mấy con hàu. Ầm ĩ luôn.
+E I totally disagree! Socks do go with sandals!~Mình hoàn toàn phản đối! Vớ mang với xăng-đan được mà!
+E I strongly disagree with the idea of banning phones.~Mình phản đối mạnh mẽ ý tưởng cấm điện thoại.
+T Tôi hoàn toàn không đồng ý với ý kiến này.~I {strongly|totally|completely} disagree with this {opinion|idea|view|statement}
+T Chúng tôi bất đồng về tiền bạc.~We {disagree|disagreed} {about|over|on} money
+G Two compasses {strongly disagreed}, so they followed the geese.~Hai cái la bàn cãi nhau kịch liệt, nên họ đi theo đàn ngỗng.
+C a heated argument~ə ˌhiːtɪd ˈɑːrɡjumənt~tranh cãi nảy lửa~fire~1~have a heated argument / debate / discussion about sth~Heated: nóng lên vì giận. HAVE an argument.~A bitter dispute: tranh chấp gay gắt, lâu dài.~a hot argument~a heated argument~HEA-ted AR-gu-ment.~(heated (\w+)|bitter (dispute|argument|quarrel))
+E We had a heated argument about the thermostat.~Tụi mình cãi nhau nảy lửa về máy chỉnh nhiệt độ.
+E A heated debate about soup, cold soup.~Tranh luận nảy lửa về súp, súp nguội.
+E The bitter dispute over the hedge is older than the hedge.~Vụ tranh chấp hàng rào còn già hơn cả cái hàng rào.
+E They had a heated argument about politics.~Họ tranh cãi nảy lửa về chính trị.
+T Họ đã tranh cãi nảy lửa về tiền bạc.~They had a heated {argument|debate|discussion} about money
+T Đó là một cuộc tranh luận sôi nổi.~It was a heated {debate|discussion|argument}
+G {A heated argument} dried all the washing.~Cuộc cãi nhau nảy lửa hong khô hết đồ phơi.
+C have a row~ˌhæv ə ˈraʊ~cãi nhau một trận~face with steam from nose~~have a row / quarrel (with sb about sth)~Row (cãi nhau) đọc /raʊ/, khác row (hàng) /roʊ/.~Dùng ở Anh, thân mật.~make a row together~have a row~“row” vần với “now”.~((have|has|had|having) (\w+ )?(a|another) (\w+ )?(row|quarrel)|quarrel(s|led|ling|ed|ing)?)
+E We had a row about whose turn it was to be right.~Tụi mình cãi nhau xem tới lượt ai đúng.
+E The swans are having a row. Don’t take sides.~Mấy con thiên nga đang cãi nhau. Đừng theo phe nào.
+E Every Christmas they quarrel over the same potato.~Giáng sinh nào họ cũng cãi nhau vì đúng củ khoai đó.
+E They had a row about who should do the dishes.~Họ cãi nhau xem ai phải rửa chén.
+T Tối qua họ cãi nhau một trận lớn.~They had a {big|huge|terrible} {row|quarrel} last night
+T Tôi đã cãi nhau với chị gái.~I had a {row|quarrel|fight} with my sister~I quarrelled with my sister
+G They {had a row}, slammed two doors, and met in the garden.~Họ cãi nhau, đóng sầm hai cánh cửa, rồi gặp nhau ngoài vườn.
+C a controversial issue~ə ˌkɑːntrəˌvɜːrʃl ˈɪʃuː~vấn đề gây tranh cãi~scroll~1~a controversial issue / decision; cause controversy~Mở bài Task 2: This is a controversial issue.~Controversy: danh từ, cuộc tranh cãi.~an argue problem~a controversial issue~con-tro-VER-sial.~(controvers(y|ial))
+E Raisins in salad: a controversial issue in our family.~Nho khô trong món rau trộn: chuyện gây tranh cãi trong nhà mình.
+E His hat is controversial, but his heart is square.~Cái nón ổng gây tranh cãi, mà bụng dạ thì ngay thẳng.
+E There’s great controversy about who hugged the bear first.~Có tranh cãi lớn về chuyện ai ôm con gấu trước.
+E Animal testing is a controversial issue.~Thử nghiệm trên động vật là vấn đề gây tranh cãi.
+T Đây là một vấn đề gây nhiều tranh cãi.~This is a [very|highly] controversial {issue|topic|subject}
+T Quyết định này đã gây tranh cãi.~{This|The} decision {caused|has caused} controversy~{This|The} decision {was|is} controversial
+G {A controversial} statue, a nest on its head, and peace.~Một bức tượng gây tranh cãi, tổ chim trên đầu, và bình yên.
+C agree to differ~əˌɡriː tə ˈdɪfər~chấp nhận mỗi người một ý~person shrugging~1~agree to differ / disagree~Thôi không cãi nữa, mỗi người giữ ý mình.~Let’s agree to differ: câu khép lại lịch sự.~agree for different~agree to differ~DI-ffer.~(agree(d|s)? to (differ|disagree)|differ(s|ed)?)
+E He likes marmalade. We agree to differ, at separate tables.~Ảnh thích mứt cam. Tụi mình mỗi người một ý, mỗi người một bàn.
+E Let’s agree to differ. You keep the ghost, I’ll keep the house.~Thôi mỗi người một ý. Bạn giữ con ma, mình giữ căn nhà.
+E They agreed to disagree and to share the bus home.~Họ chấp nhận bất đồng và cùng đi chung xe buýt về.
+E We will just have to agree to differ.~Chắc tụi mình đành mỗi người một ý thôi.
+T Chúng ta hãy chấp nhận mỗi người một ý.~Let's [just] agree to {differ|disagree}
+T Ý kiến của họ khác nhau về vấn đề này.~Their opinions differ on this {issue|matter|subject|question|problem}
+G East and west {agreed to differ}, and shared one sun.~Đông và tây mỗi bên một ý, mà chung một mặt trời.
+C take sides~ˌteɪk ˈsaɪdz~theo phe, bênh một bên~person raising hand~~take sides; be on sb’s side~Sides số nhiều. Không bênh ai: not take sides.~Whose side are you on? Bạn theo phe ai?~choose the side~take sides~“sides” /saɪdz/.~((take|takes|took|taking) sides|on (\w+ )?side|whose side)
+E Don’t make the cat take sides. She’ll choose the fish.~Đừng bắt con mèo theo phe. Nó sẽ chọn con cá.
+E I’m on your side! I’m just standing on theirs for the shade!~Mình theo phe bạn mà! Mình đứng bên họ cho mát thôi!
+E Whose side are you on, moon?~Trăng ơi, trăng theo phe ai?
+E Parents should not take sides when children argue.~Cha mẹ không nên bênh ai khi con cái cãi nhau.
+T Tôi không muốn theo phe nào cả.~I {don't|do not} want to take sides
+T Bạn theo phe ai vậy?~Whose side are you on
+G The wind {took sides}, and all the hats went west.~Gió theo một phe, và nón bay hết về hướng tây.
+C a difference of opinion~ə ˌdɪfrəns əv əˈpɪnjən~bất đồng ý kiến~speech balloon~~have a difference of opinion (with sb)~Cách nói giảm, lịch sự của “cãi nhau”.~Có ý kiến mạnh mẽ: strong opinions.~a different opinion of~a difference of opinion~o-PI-nion.~(differences? of opinions?|(have|has) (\w+ )?(strong|different) opinions?)
+E We had a small difference of opinion. The plates lost.~Tụi mình có bất đồng ý kiến nho nhỏ. Mấy cái dĩa thua.
+E She has strong opinions and stronger tea.~Cổ có ý kiến mạnh mẽ và trà còn đậm hơn.
+E A difference of opinion, a slice of lemon, and a truce.~Một bất đồng ý kiến, một lát chanh, và một lần đình chiến.
+E I had a difference of opinion with my boss.~Mình có bất đồng ý kiến với sếp.
+T Tôi có bất đồng ý kiến với sếp.~I had a difference of opinion with my boss~I have a difference of opinion with my boss
+T Anh ấy có ý kiến rất mạnh mẽ về giáo dục.~He has [very] strong opinions {about|on} education
+G Spring and winter have {a difference of opinion} each March.~Tháng ba nào xuân với đông cũng bất đồng ý kiến.
+C have the last word~ˌhæv ðə ˌlæst ˈwɜːrd~nói câu chốt, luôn phải thắng khi cãi~megaphone~~have the last word; lose / win an argument~Người hay cãi: She always has to have the last word.~Win / lose an argument: cãi thắng, cãi thua.~have a final speak~have the last word~“word” /wɜːrd/.~(last word|(win|won|lose|lost|winning|losing) (\w+ )?(\w+ )?arguments?)
+E My gran always has the last word. It’s usually “pie”.~Bà mình luôn nói câu chốt. Thường là “ăn bánh”.
+E He won the argument and lost the sofa.~Ảnh cãi thắng và mất cái ghế sofa.
+E I had the last word! It was “sorry”.~Mình nói câu chốt đó! Câu đó là “xin lỗi”.
+E She always has to have the last word.~Lúc nào cổ cũng phải nói câu chốt.
+T Anh ấy luôn phải nói câu chốt.~He always has to have the last word~He must always have the last word
+T Tôi không bao giờ thắng khi cãi với chị tôi.~I never win an argument with my sister~I never win arguments with my sister
+G The echo {had the last word}, as echoes do.~Tiếng vọng nói câu chốt, như tiếng vọng vẫn vậy.
+D home~Máy lạnh~Hana mặc áo len, Zoe quạt phành phạch.
+H worry~It’s freezing! Twenty-six degrees, please!~Lạnh quá! Hai mươi sáu độ đi!
+Z worry~I {strongly disagree}! I’m melting! Eighteen!~Mình phản đối kịch liệt! Mình chảy ra rồi! Mười tám!
+H calm~{I see your point}, but my nose is blue.~Mình hiểu ý bạn, mà mũi mình xanh lè rồi.
+Z calm~Can we {reach a compromise}? Twenty-two?~Thoả hiệp được không? Hai mươi hai?
+H tease~Twenty-two, and you make the cocoa.~Hai mươi hai, và bạn pha ca cao.
+Z joy~{I entirely agree}! With marshmallows!~Hoàn toàn đồng ý! Có kẹo dẻo nữa!
+H warm~See? We can {settle our differences} with sugar.~Thấy chưa? Có đường là mình hoà giải được hết.
+Z warm~Always. Come here, you’re shaking.~Lúc nào cũng vậy. Lại đây, bạn run kìa.
+D office~Đặt tên cho con mèo~Cả văn phòng họp khẩn vì một con mèo hoang.
+H calm~We’re here to name the cat. {It’s a controversial issue}.~Ta họp để đặt tên mèo. Vấn đề gây tranh cãi lắm.
+Z cheer~Captain Whiskers! All {in agreement}?~Thuyền trưởng Ria Mép! Ai cũng nhất trí hả?
+H sad~Accounts wants “Invoice”. There was {a heated argument}.~Bên Kế toán muốn “Hoá Đơn”. Cãi nhau nảy lửa rồi đó.
+Z wow~Invoice! Whose side are you on?~Hoá Đơn! Bạn theo phe ai?
+H calm~I don’t {take sides}. I take biscuits.~Mình không theo phe nào. Mình theo bánh quy.
+Z ask~I’ll {go along with} the cat. What does she think?~Mình nghe theo con mèo. Nó nghĩ sao?
+H wow~She’s asleep on the word “Soup”.~Nó ngủ ngay trên chữ “Súp”.
+Z joy~Soup! The cat {has the last word}!~Súp! Con mèo nói câu chốt rồi!
+D bus~Hai vợ chồng già~Hai cụ ngồi hàng trước, không nhìn nhau.
+Z worry~I think they’ve {had a row}.~Chắc hai cụ vừa cãi nhau.
+H calm~A little {difference of opinion}. About the map.~Bất đồng ý kiến chút thôi. Về cái bản đồ.
+Z ask~Which way does he want to go?~Ông muốn đi hướng nào?
+H tease~Left. She says right. The bus goes straight.~Trái. Bà nói phải. Xe thì chạy thẳng.
+Z sad~Do people ever stop?~Người ta có bao giờ thôi cãi không?
+H warm~Look at his hand.~Nhìn tay ông kìa.
+Z wow~He’s holding hers! He never let go!~Ông nắm tay bà! Nãy giờ không buông!
+H warm~They {agreed to differ} fifty years ago.~Năm mươi năm trước hai cụ chịu mỗi người một ý rồi.
+D tea~Phim nào?~Tối thứ sáu, một cái điều khiển.
+Z cheer~A horror film! With a clown!~Phim ma! Có chú hề!
+H calm~I agree {up to a point}. No clown, no blood, no horror.~Mình đồng ý một phần. Không hề, không máu, không ma.
+Z tease~So, a cooking show.~Vậy là chương trình nấu ăn.
+H joy~I’m glad you {share my view}!~Mừng là bạn cùng quan điểm!
+Z worry~Hana! That soufflé’s falling! I can’t look!~Hana! Cái bánh đó đang xẹp! Mình không dám nhìn!
+H wow~Oh no! The oven door! He’s opening it!~Ôi không! Cửa lò! Ổng mở ra kìa!
+Z worry~This is scarier than the clown!~Còn ghê hơn chú hề nữa!
+H joy~Hold my hand! Three minutes left!~Nắm tay mình! Còn ba phút!
+M I ___ agree with you.~entirely/am/was/entire~hoàn toàn/(thừa: I am agree sai)/(sai cụm)/toàn bộ (tính từ)~Entirely agree.
+M They had a ___ argument about money.~heated/hot/warm/boiled~nảy lửa/nóng/ấm/luộc~A heated argument.
+M In the end we reached a ___.~compromise/promise/comprise/surprise~thoả hiệp/lời hứa/gồm có/bất ngờ~Reach a compromise.
+M I see your ___, but I don’t agree.~point/spot/dot/end~ý/chỗ/chấm/cuối~See your point.
+M I agree with you up to a ___.~point/line/place/limit of~mức nào đó/hàng/nơi/(sai cụm)~Up to a point.
+M We’ll have to agree to ___.~differ/different/difference/differently~khác ý/khác (tính từ)/sự khác biệt/(trạng từ)~Agree to differ.
+M Parents shouldn’t take ___.~sides/parts/hands/corners~phe/phần/tay/góc~Take sides.
+M The two sides ___ an agreement last night.~reached/arrived/got to/touched~đạt được/tới (arrive at)/đi tới/chạm~Reach an agreement.
+F I tend to agreeing with your idea.~agreeing~agree~Tend to agree.
+F I strong disagree with this statement.~strong~strongly~Strongly disagree.
+F They made a row about the car.~made~had~Have a row.
+F It is a very controversy issue in my country.~controversy~controversial~A controversial issue.
+F We finally arrived an agreement last week.~arrived~reached~Reach an agreement.
+F I share your point that sport is good for us.~point~view,opinion~Share your view.
+F She is happy to go long with our plan.~long~along~Go along with.
+F I hope they settle their different soon.~different~differences~Settle your differences.
+Y Task 2: bạn phản đối hoàn toàn.~I strongly disagree with this view. / I am strongly disagree with this view. / I strong disagreement with this view. / I disagree strong this view.~Mình phản đối mạnh mẽ quan điểm này. / (thừa am) / (sai từ loại) / (thiếu with)~Strongly disagree.
+Y Cãi hoài không ai chịu ai, bạn cười:~Let’s agree to differ. / Let’s agree to difference. / Let’s agree for differ. / Let’s be agree different.~Thôi mỗi người một ý. / (sai từ loại) / (sai giới từ) / (sai ngữ pháp)~Agree to differ.
+Y Bạn nói một ý hay, mình khen:~That’s a good point! / That’s a good spot of idea! / That’s a well point! / That’s a good pointed!~Ý hay đó! / (sai cụm) / (sai từ loại) / (sai từ loại)~A good point.
+Y Task 2: đồng ý một phần.~I agree up to a point. / I agree up to point. / I agree to a some point. / I am agree by a point.~Mình đồng ý một phần. / (thiếu a) / (sai cụm) / (sai ngữ pháp)~Agree up to a point.
+Y Kể tối qua hai đứa cãi nhau:~We had a big row. / We made a big row. / We did a big quarrelling. / We had big rowing.~Tụi mình cãi nhau một trận lớn. / (sai động từ) / (sai cụm) / (rowing là chèo thuyền)~Have a row.
+Y Đề nghị mỗi bên nhường một chút:~Can we reach a compromise? / Can we reach a promise? / Can we do a compromise? / Can we arrive compromise?~Mình thoả hiệp được không? / (promise là lời hứa) / (sai động từ) / (sai cấu trúc)~Reach a compromise.
+V The wall that both sides painted~Bức tường hai bên cùng sơn~Between two houses stood a wall, and nobody knew whose it was. Mr Ito and Mrs Bello {had a row} about it every spring. He said it was his; she {strongly disagreed}. Judges {took sides}. A cousin tried to {settle their differences} and moved to another country. One night a storm knocked the wall down. In the morning they stood in their slippers and saw, for the first time, each other’s gardens. His had only stones. Hers had only roses. “{I see your point},” she said, looking at the quiet. “{I share your view},” he said, looking at the red. They {reached a compromise}. The wall went up again, as high as a knee. On good evenings they sit on it and {agree to differ} about tea.~Giữa hai căn nhà có bức tường, mà không ai biết là của ai. Mùa xuân nào ông Ito và bà Bello cũng cãi nhau vì nó. Ông nói của ông; bà phản đối kịch liệt. Các vị thẩm phán chia phe. Một người em họ cố hoà giải cho họ rồi dọn luôn sang nước khác. Một đêm bão làm sập bức tường. Sáng ra, hai người đứng mang dép lê, lần đầu nhìn thấy khu vườn của nhau. Vườn ông chỉ có đá. Vườn bà chỉ có hoa hồng. “Tôi hiểu ý ông rồi,” bà nói, nhìn sự tĩnh lặng. “Tôi cùng quan điểm với bà,” ông nói, nhìn sắc đỏ. Họ đạt được thoả hiệp. Bức tường dựng lại, cao tới đầu gối. Những chiều đẹp trời, họ ngồi lên đó và mỗi người một ý về chuyện pha trà.

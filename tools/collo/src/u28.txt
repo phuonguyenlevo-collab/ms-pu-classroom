@@ -1,0 +1,198 @@
+U 28~Study and learning~Đi thi, nộp bài, nghe giảng, lấy bằng. Unit này đổi mấy chữ do, get quen thuộc thành những cụm ăn điểm hơn trong đề Education.
+S Thi cử~Đi thi, đậu, điểm, ôn bài.
+S Bài vở~Bài về nhà, bài luận, bản nháp, nộp bài.
+S Ở đại học~Nghe giảng, ghi danh, học bằng, nghiên cứu.
+S Học lên cao~Bằng cấp, phản hồi, giáo dục, bỏ học.
+K continuous assessment~đánh giá cả quá trình
+K submit an application~nộp đơn xin học
+K be awarded a diploma~được cấp bằng
+K further education~học tiếp (nghề, chứng chỉ)
+K a class is held~lớp được tổ chức
+K recognise a qualification~công nhận bằng cấp
+C take an exam~ˌteɪk ən ɪɡˈzæm~đi thi, dự thi~memo~1~take / sit / do an exam~Take an exam mới là đi thi, chưa biết đậu hay rớt.~Sit an exam là kiểu Anh. Không nói “make an exam”.~make an exam~take an exam~“exam” /ɪɡˈzæm/.~((tak|sitt|do)(e|es|ing)|took|taken|take|sit|sits|sat|do|did) (a|an|too many|my|the|her|his|two|five|this|your|their|our) (\w+ )?(\w+ )?(exams?|tests?)
+E I’m taking an exam tomorrow. Hold me!~Mai mình đi thi. Ôm mình cái!
+E She sat her exam in her lucky pyjamas.~Cổ đi thi mặc bộ đồ ngủ may mắn.
+E I took a driving test and hit a cone. Politely.~Mình đi thi lái xe và tông cọc tiêu. Một cách lịch sự.
+E Students take too many exams these days.~Ngày nay học sinh phải thi quá nhiều.
+T Tuần sau tôi đi thi tiếng Anh.~{I'm|I am} {taking|sitting} an English exam next week~I have an English exam next week
+T Cô ấy thi hai môn trong một ngày.~She {took|sat} two exams in one day
+G He {took the exam} with a pencil shaped like a carrot.~Ảnh đi thi với cây bút chì hình củ cà rốt.
+C pass an exam~ˌpæs ən ɪɡˈzæm~thi đậu~party popper~1~pass ↔ fail an exam; pass with flying colours~Pass là đậu, không phải chỉ đi thi.~Đậu xuất sắc: with flying colours.~pass from the exam~pass the exam~“passed” đọc giống “past” /pæst/.~((pass|passes|passed|passing|fail|fails|failed|failing) (\w+ )?(\w+ )?(\w+ )?(exams?|tests?|it)|with flying colours)
+E I passed! I passed the exam! Call Grandma!~Đậu rồi! Mình thi đậu rồi! Gọi bà đi!
+E He failed his test because of one tiny snail.~Ảnh rớt vì một con ốc sên bé xíu.
+E She passed with flying colours and no sleep.~Cổ đậu xuất sắc mà không ngủ chút nào.
+E Students who sleep well are more likely to pass exams.~Ngủ đủ giấc thì dễ thi đậu hơn.
+T Tôi hy vọng thi đậu.~I hope [that] I pass the exam~I hope to pass the exam~I hope [that] I'll pass the exam
+T Anh ấy thi rớt hai lần.~He failed the exam {twice|two times}
+G Everyone {passed the exam}, even the class fish.~Ai cũng đậu, kể cả con cá của lớp.
+C get a good grade~ˌɡet ə ˌɡʊd ˈɡreɪd~được điểm cao~hundred points~1~get / receive / be given a good grade~Grade: xếp loại A, B, C. Mark: điểm số (Anh).~Không nói “take good point”.~take a high point~get a good grade~“grade” /ɡreɪd/.~((good|bad|high|low|top|better|best|great|poor) (grade|grades|mark|marks)|an? (a|b|c)[- ]grade)
+E I got a good grade for my spider essay!~Bài luận về nhện của mình được điểm cao!
+E Mum framed my only top mark.~Mẹ đóng khung con điểm cao duy nhất của mình.
+E Good grades or good sleep? Choose one.~Điểm cao hay ngủ ngon? Chọn một thôi.
+E Good grades do not always lead to a good job.~Điểm cao chưa chắc có việc tốt.
+T Cô ấy được điểm cao trong bài luận.~She {got|received} a {good|high} {grade|mark} for her essay
+T Tôi luôn bị điểm thấp môn toán.~I always {get|got} {bad|low|poor} {grades|marks} in {maths|math}
+G Nobody {gets a good grade} by crying on the paper.~Khóc lên bài thi không làm điểm cao hơn đâu.
+C revise for a test~rɪˌvaɪz fər ə ˈtest~ôn bài thi~alarm clock~~revise / study for a test~Anh: revise. Mỹ: study for a test (review).~Có FOR trước tên bài thi.~revise to the test~revise for the test~re-VISE /rɪˈvaɪz/.~((revis(e|es|ed|ing)|stud(y|ies|ied|ying)) (\w+ )?(\w+ )?(\w+ )?(\w+ )?(\w+ )?for)
+E I revised for the test in the bath.~Mình ôn thi trong bồn tắm.
+E Are you studying for the test or drawing cats?~Bạn đang ôn thi hay vẽ mèo vậy?
+E We revised all night for the wrong subject.~Tụi mình ôn nguyên đêm, nhầm môn.
+E It is better to revise a little every day for exams.~Ôn thi mỗi ngày một ít thì tốt hơn.
+T Tôi phải ôn bài cho kỳ thi.~I have to {revise|study} for the exam~I must {revise|study} for the exam
+T Tối qua họ ôn thi trong thư viện.~They {revised|studied} for the {exam|test} in the library last night~Last night[,] they {revised|studied} for the {exam|test} in the library
+G You can’t {revise for a test} with the TV on.~Mở ti vi thì ôn thi sao được.
+C do your homework~ˌduː jər ˈhoʊmwɜːrk~làm bài tập về nhà~pencil~1~do homework; a lot of homework~Homework không đếm được, không thêm s.~Luôn là DO, không bao giờ MAKE.~make my homework~do my homework~HOME-work, nhấn đầu.~homework
+E I did my homework, but the goat ate it.~Con làm bài rồi, mà con dê ăn mất.
+E Dad did my homework and got a D.~Ba làm bài tập giùm mình và bị điểm D.
+E No phone until you’ve done your homework!~Làm bài xong mới được chơi điện thoại!
+E Young children should not have too much homework.~Trẻ nhỏ không nên có quá nhiều bài tập về nhà.
+T Tôi làm bài tập về nhà trước bữa tối.~I {do|did} my homework before dinner
+T Giáo viên cho chúng tôi quá nhiều bài tập.~The teacher {gives|gave} us too much homework~Our teacher {gives|gave} us too much homework
+G She {did her homework} on the bus, in the dark.~Cổ làm bài tập trên xe buýt, trong bóng tối.
+C write an essay~ˌraɪt ən ˈeseɪ~viết bài luận~page facing up~1~write / do an essay on / about sth~Đề bài là a topic / a title; bài luận về: an essay on.~Assignment là bài được giao nói chung.~make an essay~write an essay~ES-say, nhấn đầu.~((essay|essays) (on|about|in|by|for|title|with|before|at)|(wr(ite|ites|ote|itten|iting)|do|did|finish|finished) (a|an|my|the|her|his|this|your|two) (\w+ )?essays?|assignments?)
+E I wrote an essay about soup and got hungry.~Mình viết bài luận về súp rồi đói bụng.
+E My essay on happiness made me cry.~Bài luận về hạnh phúc làm mình phát khóc.
+E Which assignment? There’s an assignment?~Bài nào? Có bài phải làm hả?
+E In Task 2, you have to write an essay in forty minutes.~Ở Task 2, bạn phải viết bài luận trong bốn mươi phút.
+T Chúng tôi phải viết một bài luận về giáo dục.~We have to write an essay {on|about} education
+T Anh ấy viết bài luận trong hai tiếng.~He wrote {the|his|an} essay in two hours
+G It takes me a week to {write an essay} about nothing.~Viết bài luận về chuyện không đâu mình mất cả tuần.
+C the first draft~ðə ˌfɜːrst ˈdræft~bản nháp đầu tiên~wastebasket~~the first / rough / final draft of an essay~Nháp đầu: first draft. Bản cuối: final draft.~Draft (Anh hay viết draught cho gió lùa, bia tươi).~the first paper test~the first draft~“draft” /dræft/.~(first|rough|final|second|last|third) draft
+E My first draft is mostly question marks.~Bản nháp đầu của mình toàn dấu hỏi.
+E This is the final draft. No, this one. No, this!~Đây là bản cuối. Không, bản này. Không, bản này nè!
+E She writes a rough draft on napkins.~Cổ viết nháp lên khăn giấy.
+E Good writers always improve their first draft.~Người viết giỏi luôn sửa bản nháp đầu.
+T Tôi viết bản nháp đầu tiên tuần trước.~I wrote the first draft last week~I wrote my first draft last week~Last week[,] I wrote the first draft
+T Đây là bản cuối cùng của bài luận.~This is the final draft of the essay
+G {The first draft} is allowed to be terrible.~Bản nháp đầu được phép dở tệ.
+C hand in an essay~ˌhænd ˈɪn ən ˌeseɪ~nộp bài~inbox tray~1~hand in / submit an essay; meet the deadline~Hand in: thân mật. Submit: trang trọng, dùng cả cho đơn từ.~Phát bài thì ngược lại: hand out.~give in to my essay (give in là chịu thua)~hand in my essay~Nhấn IN: hand it IN.~((hand|hands|handed|handing) (\w+ )?(\w+ )?(\w+ )?in|submit(s|ted|ting)?)
+E I handed it in with one minute left!~Mình nộp bài khi còn đúng một phút!
+E He handed in his essay and a shopping list.~Ảnh nộp bài luận kèm luôn tờ danh sách đi chợ.
+E Can I hand it in on Monday? This Monday, or another?~Thứ hai em nộp được không? Thứ hai này, hay thứ hai khác?
+E Applications must be submitted before 1 December.~Đơn phải nộp trước ngày một tháng mười hai.
+T Bạn phải nộp bài luận vào thứ sáu.~You have to {hand in|submit} your essay[s] on Friday~You must {hand in|submit} your essay[s] on Friday
+T Tôi quên nộp bài tập.~I forgot to hand in my homework~I forgot to submit my {homework|assignment}
+G He {handed in his essay} and slept until Sunday.~Ảnh nộp bài rồi ngủ tới chủ nhật.
+C attend a lecture~əˌtend ə ˈlektʃər~đi nghe giảng~classical building~~attend / go to a lecture; give a lecture~Sinh viên attend, giáo sư give.~Attend không có to. Chú ý: attention là sự chú ý.~attend to a lecture~attend a lecture~LEC-ture, nhấn đầu.~((attend)(s|ed|ing)? (\w+)|lectures?)
+E I attended a lecture on sleep and fell asleep.~Mình đi nghe giảng về giấc ngủ rồi ngủ luôn.
+E She gave a lecture to forty people and a pigeon.~Bà ấy giảng cho bốn mươi người và một con bồ câu.
+E Did you go to the lecture? What did I miss?~Bạn đi nghe giảng không? Mình bỏ lỡ gì vậy?
+E Students must attend all the lectures to complete the course.~Sinh viên phải dự hết các buổi giảng mới hoàn thành khoá học.
+T Sinh viên phải đi nghe tất cả các bài giảng.~Students {must|have to} attend all the lectures~Students {must|have to} attend all lectures
+T Giáo sư đã giảng một bài về lịch sử.~The professor gave a lecture {on|about} history
+G Even the cleaner {attends her lectures}.~Cả cô lao công cũng vô nghe bà ấy giảng.
+C take a course~ˌteɪk ə ˈkɔːrs~học một khoá~books~1~take / do / enrol on a course~Đăng ký vào học: enrol on (Anh), enroll in (Mỹ).~Không nói “learn a course”.~learn a course~take a course~“course” /kɔːrs/.~((tak|do)(e|es|ing)|took|taken|do|did|enrol(l|s|led|ling|ls|led)?|complete(d|s)?|withdraw(n)?|withdrew|start(ed)?) (on |in |from )?(a|an|the|this|my|her|his) (\w+ )?(\w+ )?(\w+ )?(course|class)
+E I’m taking a course in cake. Yes, it’s real.~Mình đang học khoá làm bánh. Có thật đó.
+E He enrolled on a cooking course to impress her.~Ảnh ghi danh học nấu ăn để gây ấn tượng với cổ.
+E She did a course and now she fixes roofs.~Cổ học một khoá, giờ đi sửa mái nhà.
+E Many adults take an online course after work.~Nhiều người lớn học khoá trực tuyến sau giờ làm.
+T Tôi đang học một khoá thiết kế.~{I'm|I am} {taking|doing} a design course~{I'm|I am} {taking|doing} a course in design
+T Anh ấy đã ghi danh vào một khoá học nấu ăn.~He {enrolled|has enrolled} {on|in} a {cooking|cookery} course~He {enrolled|has enrolled} {on|in} a course in cooking
+G Dad {took a course} in jokes. It didn’t help.~Ba học khoá kể chuyện cười. Không ăn thua.
+C do a degree~ˌduː ə dɪˈɡriː~học lấy bằng đại học~graduation cap~1~do / take / study for a degree in law~Đang học: do a degree IN. Đã lấy được: have / get a degree.~Bachelor’s degree (cử nhân), master’s degree (thạc sĩ).~learn a degree of law~do a degree in law~de-GREE, nhấn cuối.~(degree|degrees)
+E She’s doing a degree in space. Real space!~Cổ đang học ngành vũ trụ. Vũ trụ thiệt!
+E I have a degree in history and a job in cheese.~Mình có bằng sử học và việc làm ở tiệm phô mai.
+E He’s studying for a degree at sixty-eight.~Ông ấy đang học đại học ở tuổi sáu mươi tám.
+E A degree does not guarantee a good job.~Bằng đại học không đảm bảo có việc tốt.
+T Chị tôi đang học ngành luật.~My [{older|elder}] sister is {doing|taking|studying for} a degree in law~My [{older|elder}] sister is doing a law degree
+T Anh ấy có bằng kỹ sư.~He has a degree in engineering~He has an engineering degree~He's got a degree in engineering
+G You don’t need {a degree} to be kind.~Tử tế thì không cần bằng cấp.
+C carry out research~ˌkæri aʊt ˈriːsɜːrtʃ~nghiên cứu~microscope~1~do / carry out / conduct research into sth~Do: thường. Carry out, conduct: trang trọng.~Research không đếm được: a piece of research, a research project.~make researches about~do research into~RE-search hoặc re-SEARCH đều được.~(research|researchers?)
+E I’m doing research into sofas. Don’t disturb.~Mình đang nghiên cứu sofa. Đừng làm phiền.
+E They carried out research on why toast falls down.~Họ nghiên cứu vì sao bánh mì hay rớt úp.
+E My research shows that cake is good.~Nghiên cứu của mình cho thấy bánh thì ngon.
+E Scientists have conducted research into sleep and memory.~Các nhà khoa học đã nghiên cứu về giấc ngủ và trí nhớ.
+T Họ đang nghiên cứu về biến đổi khí hậu.~{They're|They are} {doing|carrying out|conducting} research {into|on} climate change
+T Lớp tôi đã làm một dự án nghiên cứu về lịch sử của trường.~Our class {did|carried out|conducted} a research project {into|on|about} the history of {our|the} school~My class {did|carried out|conducted} a research project {into|on|about} the history of {our|the} school
+G Cats {carry out research} on every open bag.~Mèo nghiên cứu mọi cái túi đang mở.
+C get a qualification~ˌɡet ə ˌkwɑːlɪfɪˈkeɪʃn~lấy bằng cấp, chứng chỉ~scroll~~get / obtain / acquire a qualification~Qualification: bằng cấp, chứng chỉ nói chung.~Obtain, acquire ăn điểm hơn get trong Writing.~have a qualify~have a qualification~qua-li-fi-CA-tion.~qualifications?
+E I’ve got a qualification in scuba diving. In the desert.~Mình có chứng chỉ lặn biển. Ở giữa sa mạc.
+E What qualifications do you need to be a clown?~Làm chú hề thì cần bằng cấp gì?
+E She has no qualifications, but her soup is art.~Cổ không có bằng cấp gì, nhưng món súp là nghệ thuật.
+E Some jobs require professional qualifications.~Vài công việc đòi hỏi bằng cấp chuyên môn.
+T Bạn cần có bằng cấp để làm công việc này.~You need a qualification to do this job~You need a qualification for this job
+T Cô ấy lấy được chứng chỉ giảng dạy năm ngoái.~She {got|obtained|acquired} a teaching qualification last year~She {got|obtained|acquired} her teaching qualification last year
+G He {got a qualification} in tea tasting.~Ảnh có chứng chỉ nếm trà.
+C give feedback~ˌɡɪv ˈfiːdbæk~nhận xét, góp ý~speech balloon~1~give sb feedback on sth; useful / positive feedback~Không đếm được: some feedback, không phải a feedback.~Nhận góp ý: get feedback.~give me a feedback~give me some feedback~FEED-back, nhấn đầu.~feedback
+E Can you give me some feedback? Be gentle.~Cho mình xin góp ý được không? Nhẹ nhàng thôi.
+E Her feedback was one word: “Hmm.”~Lời nhận xét của cổ có một chữ: “Hừm.”
+E The dog gave honest feedback on my cooking.~Con chó góp ý thật lòng về món mình nấu.
+E Teachers should give students regular feedback.~Giáo viên nên góp ý thường xuyên cho học sinh.
+T Giáo viên nhận xét bài luận của chúng tôi.~The teacher {gave|gives} us feedback on our essays~Our teacher {gave|gives} us feedback on our essays
+T Tôi cần vài lời góp ý về bài nói của mình.~I need some feedback on my {talk|speech|speaking|presentation}
+G {Give feedback} the way you’d like to get it.~Hãy góp ý theo cách bạn muốn được góp ý.
+C receive an education~rɪˌsiːv ən ˌedʒuˈkeɪʃn~được học hành~school~~get / receive an education; higher education~Có AN: get a good education. Đại học: higher education.~Đề IELTS Education nào cũng dùng được.~receive education good~receive a good education~e-du-CA-tion.~education
+E My real education started in Grandma’s kitchen.~Việc học thật sự của mình bắt đầu ở bếp của bà.
+E She got a good education and a bad haircut.~Cổ được học hành tử tế, và một kiểu tóc xấu.
+E Travel is an education with better snacks.~Du lịch là đi học mà đồ ăn vặt ngon hơn.
+E Every child has the right to receive a basic education.~Trẻ em nào cũng có quyền được học hành cơ bản.
+T Mọi trẻ em nên được hưởng một nền giáo dục tốt.~{Every child|All children} should {receive|get} a good education
+T Nhiều người học lên đại học.~Many people go on to higher education~Many people go into higher education
+G They walked for miles to {get an education}.~Họ đi bộ hàng cây số để được đi học.
+C drop out of school~ˌdrɑːp aʊt əv ˈskuːl~bỏ học giữa chừng~door~~drop out of school / university; withdraw from a course~Thân mật: drop out OF. Trang trọng: withdraw from.~Trốn học một buổi: skip school, skip a class.~drop school out~drop out of school~Nối “out of” thành /aʊtəv/.~(drop(s|ped|ping)? out|dropouts?|skip(s|ped|ping)? (school|class|a class)|withdr(aw|ew|awn) from)
+E Don’t drop out! You’ve only got two weeks left!~Đừng bỏ học! Còn có hai tuần nữa thôi!
+E He dropped out of school and opened a noodle bar.~Ảnh bỏ học rồi mở quán mì.
+E We skipped class once. Mum was at the café.~Tụi mình trốn học đúng một lần. Mẹ ngồi ngay quán đó.
+E Some teenagers drop out of school to earn money.~Một số thiếu niên bỏ học để kiếm tiền.
+T Anh ấy bỏ học năm mười sáu tuổi.~He dropped out of school at {sixteen|the age of sixteen|16}~He dropped out of school when he was sixteen
+T Nhiều sinh viên bỏ học vì thiếu tiền.~Many students drop out of {university|college|school} because they don't have enough money~Many students drop out [of {university|college|school}] because of a lack of money
+G She {dropped out of school}, then went back at forty.~Cổ bỏ học, rồi bốn mươi tuổi đi học lại.
+D library~Đêm trước ngày thi~Zoe ngồi giữa một núi sách.
+Z worry~I {take my exam} at nine! I know nothing!~Chín giờ sáng mình thi! Mình không biết gì hết!
+H ask~Haven’t you {revised for it}?~Bạn chưa ôn hả?
+Z sad~I made a very pretty timetable. With stickers.~Mình làm cái thời khoá biểu xinh lắm. Có dán hình.
+H calm~Okay. Page one. Four hours. Biscuits.~Được rồi. Trang một. Bốn tiếng. Bánh quy.
+Z ask~What if I don’t {pass the exam}?~Lỡ mình thi rớt thì sao?
+H warm~Then you try again. The sun still comes up.~Thì thi lại. Mặt trời vẫn mọc mà.
+Z tease~Not before nine, I hope.~Mong nó đừng mọc trước chín giờ.
+H cheer~Read! I want you to {get a good grade}!~Đọc đi! Mình muốn bạn được điểm cao!
+D office~Hạn chót~Còn mười phút là hết giờ nộp bài.
+H worry~Have you {written the essay}?~Bạn viết bài luận chưa?
+Z calm~I’ve got {a first draft}. It’s very short.~Mình có bản nháp đầu rồi. Ngắn lắm.
+H ask~How short?~Ngắn cỡ nào?
+Z tease~It’s the title.~Có cái tựa thôi.
+H wow~Zoe! You have to {hand it in} at five!~Zoe! Năm giờ phải nộp rồi!
+Z calm~Relax. I {did my homework}. In my head.~Bình tĩnh. Mình làm bài rồi. Ở trong đầu.
+H cheer~Then type! Type like the wind!~Vậy gõ đi! Gõ nhanh như gió!
+Z joy~Done! Sent! Oh no, that was my recipe.~Xong! Gửi rồi! Chết, đó là công thức nấu ăn.
+D school~Đi học lại~Bà Mai, bảy mươi tuổi, ngồi ở bàn đầu.
+Z wow~Who’s that lady? Is she {giving the lecture}?~Bà nào kia? Bà giảng bài hả?
+H warm~No, she’s a student. She’s {doing a degree}!~Không, bà là sinh viên đó. Bà đang học đại học!
+Z ask~At seventy? Why now?~Bảy mươi tuổi? Sao giờ mới học?
+H calm~She {dropped out of school} to feed five children.~Hồi xưa bà bỏ học để nuôi năm đứa con.
+Z sad warm~And now it’s finally her turn.~Và giờ cuối cùng cũng tới lượt bà.
+H joy~She asks the best questions in the room.~Bà hỏi hay nhất lớp luôn.
+Z warm~I want to sit next to her.~Mình muốn ngồi cạnh bà.
+H tease~Bring your own pen. She lends nothing.~Nhớ mang bút. Bà không cho mượn gì đâu.
+D tea~Học để làm gì~Hai bạn uống trà, bàn chuyện tương lai.
+Z ask~Should I {take a course}? I want to do something new.~Mình học một khoá nha? Mình muốn làm gì đó mới.
+H cheer~Yes! What kind of {qualification} do you want?~Có chớ! Bạn muốn lấy bằng gì?
+Z calm~Is there one in cheese?~Có bằng về phô mai không?
+H joy~You could {do research} into toast!~Bạn nghiên cứu về bánh mì nướng cũng được!
+Z tease~I’ve been doing that for years. Every morning.~Mình làm việc đó nhiều năm rồi. Sáng nào cũng làm.
+H ask~Do you want my honest {feedback}?~Muốn nghe góp ý thật lòng không?
+Z worry~Is it going to hurt?~Có đau không?
+H warm~The best {education} is doing what you love. Eat.~Học hay nhất là làm điều mình yêu. Ăn đi.
+M I’m ___ an exam on Monday.~taking/making/passing out/writing up~dự (thi)/làm ra/ngất xỉu/viết lại~Take an exam.
+M Have you ___ your homework?~done/made/worked/taken~làm (do)/tạo ra/làm việc/lấy~Do your homework.
+M Please ___ in your essays by noon.~hand/give/put/send~nộp (hand in)/chịu thua (give in)/đặt vào/gửi~Hand in.
+M She ___ out of university last year.~dropped/fell/left/jumped~bỏ học (drop out)/té/rời đi/nhảy~Drop out of.
+M The professor ___ a lecture on whales.~gave/made/told/said~giảng (give)/làm/kể/nói~Give a lecture.
+M They’re carrying ___ research into sleep.~out/on/off/up~thực hiện (carry out)/tiếp tục/xoay xở được/nhặt lên~Carry out research.
+M He’s doing a degree ___ law.~in/of/on/for~ngành (in)/của/trên/cho~A degree in.
+M Can you give me ___ feedback?~some/a/many/few~một ít/một (đếm được)/nhiều (đếm được)/ít (đếm được)~Feedback không đếm được.
+F I must make my homework tonight.~make~do~Do homework.
+F Please hand on your essays before lunch.~on~in~Hand in.
+F The professor told a lecture about bees.~told~gave~Give a lecture.
+F The teacher gave us useful feedbacks on our essays.~feedbacks~feedback~Feedback không có s.
+F She enrolled at a cooking course.~at~on,in~Enrol on / in a course.
+F They made research into old maps.~made~did,conducted~Do / conduct research.
+F I revised to the test all weekend.~to~for~Revise for.
+F She made a degree in music at college.~made~did,took~Do / take a degree.
+Y Bạn vừa có kết quả thi, đậu rồi:~I passed the exam! / I took the exam! / I sat the exam! / I passed over the exam!~Mình thi đậu rồi! / (chỉ là đi thi) / (chỉ là đi thi) / (sai cụm)~Pass an exam.
+Y Xin cô cho nộp bài trễ:~Can I hand in my essay on Monday? / Can I hand out my essay on Monday? / Can I give up my essay on Monday? / Can I hand over up my essay Monday?~Thứ hai em nộp bài được không ạ? / (nghĩa là phát bài) / (nghĩa là bỏ bài) / (sai cụm)~Hand in.
+Y Speaking: What do you study?~I’m doing a degree in economics. / I’m learning a degree of economics. / I’m making economics degree. / I study a degree economics.~Tôi đang học ngành kinh tế. / (sai động từ) / (không dùng make) / (sai cấu trúc)~Do a degree in.
+Y Nhờ bạn góp ý bài nói:~Could you give me some feedback? / Could you give me a feedback? / Could you feed me back? / Could you do me feedbacks?~Góp ý cho mình được không? / (không đếm được) / (nghĩa kỳ cục) / (không có s)~Give feedback.
+Y Mẹ hỏi sao chưa ngủ:~I’m still doing my homework. / I’m still making my homework. / I’m still working my homework. / I’m still doing my homeworks.~Con còn làm bài tập. / (không dùng make) / (sai động từ) / (không có s)~Do homework.
+Y Kể về người bạn nghỉ học sớm:~He dropped out of school at fifteen. / He dropped the school at fifteen. / He fell out of school at fifteen. / He threw out school at fifteen.~Nó bỏ học năm mười lăm tuổi. / (sai cụm) / (nghĩa là rớt khỏi trường) / (sai cụm)~Drop out of school.
+V The empty chair~Chiếc ghế trống~Every year Miss Thu left one chair empty in the front row. It was for Nam, who had {dropped out of school} at fourteen to work. He had always {done his homework}, on the boat, by lamplight. Twenty years later, a man in a suit sat down in it. “Sorry I’m late,” he said. He had {taken an evening course}, {passed his exams} and {done a degree} in engineering. Now he wanted to {give a lecture} to her class. It was not about bridges. It was about {getting an education}. At the end he {handed in an essay}, twenty years late. She {gave it a good grade}. Then she took off three marks for lateness.~Năm nào cô Thu cũng để trống một chiếc ghế ở hàng đầu. Ghế đó của Nam, cậu bé bỏ học năm mười bốn tuổi để đi làm. Hồi đó Nam luôn làm bài tập, trên ghe, dưới ánh đèn dầu. Hai mươi năm sau, một người đàn ông mặc com lê ngồi xuống ghế. “Em xin lỗi, em tới trễ,” anh nói. Anh đã học lớp ban đêm, thi đậu và lấy bằng kỹ sư. Giờ anh muốn giảng một buổi cho lớp của cô. Bài giảng không nói về cầu đường. Nó nói về chuyện được đi học. Cuối buổi anh nộp một bài luận, trễ hai mươi năm. Cô cho điểm cao. Rồi cô trừ ba điểm vì nộp trễ.

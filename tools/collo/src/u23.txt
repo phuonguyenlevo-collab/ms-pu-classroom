@@ -1,0 +1,197 @@
+U 23~Films and books~Phim dựa trên chuyện có thật, sách đọc không dứt ra được, vé bán sạch. Đề Speaking tả một bộ phim, một cuốn sách rất hay gặp.
+S Khen chê~Phê bình, giới thiệu, đáng xem.
+S Trong rạp~Màn ảnh rộng, kỹ xảo, cháy vé.
+S Làm phim, đóng phim~Vai chính, diễn xuất, quay phim.
+S Mê đọc sách~Chìm vào sách, lướt qua, viết hay.
+K capture an atmosphere~lột tả được không khí
+K a cameo role~vai khách mời
+K go on the stage~theo nghiệp diễn sân khấu
+K cast a film~chọn diễn viên cho phim
+K download an audiobook~tải sách nói
+K the opening scene~cảnh mở đầu
+C a film review~ə ˈfɪlm rɪˌvjuː~bài phê bình phim~newspaper~~write / read a film review; get a good / bad review~Người viết: film critic, book reviewer. Động từ: review a film.~Criticise là chê. Khen chê công bằng là review.~criticise a film (muốn nói bình phim)~review a film~re-VIEW /rɪˈvjuː/.~((the|film|book|good|bad|great|terrible|glowing|mixed|online) (reviews?|critics?|reviewers?)|review(s|ed|ing)? (a|the|it|this|films|books|three))
+E It got terrible reviews. Let’s see it anyway!~Phim bị chê tơi tả. Cứ đi coi đi!
+E I never read film reviews before I go.~Mình không bao giờ đọc phê bình trước khi đi coi.
+E She reviews films for a tiny magazine.~Cô ấy viết phê bình phim cho một tạp chí nhỏ xíu.
+E Online book reviews influence what people buy.~Đánh giá sách trên mạng ảnh hưởng tới việc mua sách.
+T Bộ phim nhận được nhiều lời khen từ giới phê bình.~The {film|movie} got {good|great} reviews~The {film|movie} received {good|great} reviews
+T Tôi luôn đọc bài phê bình phim trước khi đi xem.~I always read film reviews before I go {to the cinema|to see a film}~I always read film reviews before {going to the cinema|seeing a film}
+G He wrote {a film review} with only one word: “Why?”~Ảnh viết bài phê bình phim chỉ có một từ: “Tại sao?”
+C based on a true story~ˌbeɪst ɑːn ə ˌtruː ˈstɔːri~dựa trên câu chuyện có thật~scroll~1~be based on a true story / a novel~Bị động, đi với on. Chuyển từ sách: based on the book by…~Không nói “based in a true story”.~based from a real story~based on a true story~Nối “based on” thành /beɪst ɑːn/.~based on
+E It’s based on a true story? Even the bear?~Dựa trên chuyện có thật hả? Cả con gấu luôn?
+E The film’s based on my favourite novel.~Phim dựa trên cuốn tiểu thuyết mình thích nhất.
+E My excuse is based on a true story.~Lý do của mình dựa trên một câu chuyện có thật.
+E Films based on true stories can teach us history.~Phim dựa trên chuyện thật có thể dạy ta lịch sử.
+T Bộ phim dựa trên một câu chuyện có thật.~The {film|movie} is based on a true story
+T Bộ phim này dựa trên một cuốn tiểu thuyết nổi tiếng.~This {film|movie} is based on a famous novel
+G Of course I cried. It’s {based on a true story}.~Dĩ nhiên mình khóc. Phim dựa trên chuyện thật mà.
+C highly recommended~ˌhaɪli ˌrekəˈmendɪd~rất đáng xem, rất đáng đọc~thumbs up~1~It’s highly recommended. / recommend a film to sb~Recommend + đồ vật + to + người.~Đừng nói “recommend me a film to”, viết bài thì: recommend it to everyone.~very recommended~highly recommended~re-com-MEND, nhấn cuối.~recommend(s|ed|ing)?
+E Highly recommended, especially for people with big hearts.~Rất đáng coi, nhất là ai dễ mủi lòng.
+E Who recommended this film? I want my money back!~Ai giới thiệu phim này vậy? Trả tiền lại cho tui!
+E I’d recommend it to anyone who loves dogs.~Ai mê chó thì mình khuyên nên xem.
+E The book is highly recommended by many teachers.~Cuốn sách được nhiều giáo viên khuyên đọc.
+T Cuốn sách này rất đáng đọc.~This book is highly recommended~I highly recommend this book
+T Tôi sẽ giới thiệu bộ phim này cho bạn bè.~I would recommend this {film|movie} to my friends~{I'd|I'll|I will} recommend this {film|movie} to my friends
+G The soup scene is {highly recommended}.~Cảnh ăn súp thì rất đáng xem.
+C a happy ending~ə ˌhæpi ˈendɪŋ~kết thúc có hậu~hugging face~1~have a happy / sad ending~Nói phim, sách: beginning và end, không nói start và finish.~Ending là cái kết của truyện; end là chỗ hết.~a happy finish~a happy ending~HA-ppy EN-ding.~(happy|sad|surprise|better|strange|terrible|perfect) ending
+E Tell me it has a happy ending. Please!~Nói mình nghe là kết có hậu đi. Làm ơn!
+E I hate sad endings. I want a sad ending refund.~Mình ghét kết buồn. Kết buồn thì hoàn tiền cho mình.
+E Nobody expected that surprise ending.~Không ai ngờ cái kết đó.
+E Children’s stories usually have a happy ending.~Truyện thiếu nhi thường có kết thúc có hậu.
+T Bộ phim có một kết thúc có hậu.~The {film|movie} {has|had} a happy ending
+T Tôi không thích phim có kết thúc buồn.~I don't like {films|movies} with {a sad ending|sad endings}
+G The dog lives, so it’s {a happy ending}.~Con chó sống, vậy là kết có hậu.
+C on the big screen~ɑːn ðə ˌbɪɡ ˈskriːn~trên màn ảnh rộng, ở rạp~cinema~~see sth on the big screen~The big screen = điện ảnh. TV là the small screen.~See a film at the cinema; watch a film on TV.~in the big screen~on the big screen~“screen” /skriːn/ dài.~(on|to) the big screen
+E You have to see it on the big screen!~Phim này phải coi ngoài rạp mới đã!
+E He looks shorter on the big screen.~Lên màn ảnh rộng nhìn ảnh lùn hơn.
+E My street was on the big screen for two seconds.~Con đường nhà mình lên màn ảnh rộng được hai giây.
+E Historical dramas work well on the big screen.~Phim cổ trang chiếu rạp rất hợp.
+T Bạn nên xem bộ phim này trên màn ảnh rộng.~You should {see|watch} this {film|movie} on the big screen
+T Cô ấy muốn thấy tiểu thuyết của mình trên màn ảnh rộng.~She wants to see her novel on the big screen
+G Space looks amazing {on the big screen}.~Vũ trụ lên màn ảnh rộng nhìn mê hồn.
+C special effects~ˌspeʃl ɪˈfekts~kỹ xảo điện ảnh~collision~~use / have amazing special effects~Luôn số nhiều. Làm bằng máy tính: computer-generated.~Effect (danh từ) khác affect (động từ).~special affects~special effects~e-FFECTS /ɪˈfekts/.~(special effects?)
+E The special effects are great. The story? What story?~Kỹ xảo đỉnh. Cốt truyện hả? Cốt truyện nào?
+E Our special effects are a torch and some flour.~Kỹ xảo của tụi mình là cái đèn pin với ít bột mì.
+E They spent millions on special effects.~Họ chi hàng triệu đô cho kỹ xảo.
+E Special effects cannot save a weak story.~Kỹ xảo không cứu được câu chuyện dở.
+T Kỹ xảo trong phim này thật tuyệt vời.~The special effects in this {film|movie} are {amazing|great|fantastic|wonderful}
+T Bộ phim có quá nhiều kỹ xảo.~The {film|movie} {has|had|uses|used} too many special effects
+G No {special effects}, just two people and a door.~Không kỹ xảo, chỉ có hai người và một cánh cửa.
+C a box-office hit~ə ˌbɑːks ɔːfɪs ˈhɪt~phim ăn khách, thắng lớn phòng vé~money bag~1~be / become a box-office hit~Box office là phòng vé. Trái nghĩa: a flop.~Có thể nói gọn: It was a huge hit.~a hot sell film~a box-office hit~BOX-office HIT.~(box[- ]office|(huge|big|massive|surprise) hit)
+E A film about a potato was a box-office hit!~Phim về củ khoai mà thắng lớn phòng vé!
+E It cost nothing and became a surprise hit.~Phim làm gần như không tốn tiền mà nổi bất ngờ.
+E My cooking show won’t be a huge hit.~Chương trình nấu ăn của mình chắc không nổi nổi đâu.
+E Not every good film is a box-office hit.~Không phải phim hay nào cũng ăn khách.
+T Bộ phim trở thành một cú hit phòng vé.~The {film|movie} became a {box-office|box office} hit
+T Bộ phim đầu tay của anh ấy rất ăn khách.~His first {film|movie} was a {box-office|box office|huge|big} hit
+G {A box-office hit} doesn’t need clever words.~Phim ăn khách đâu cần lời thoại thông minh.
+C play to full houses~ˌpleɪ tə ˌfʊl ˈhaʊzɪz~diễn kín chỗ~ticket~~play to full houses; a full house; sold out~Full house: rạp hết sạch ghế.~Full house còn là một tay bài trong poker.~play to full rooms~play to full houses~“houses” /ˈhaʊzɪz/, s giữa đọc /z/.~(full houses?|sold out)
+E We’re sold out! My mum bought forty tickets.~Cháy vé rồi! Mẹ mình mua bốn mươi vé.
+E The play has run to full houses all month.~Vở kịch kín chỗ suốt cả tháng.
+E It’s a full house tonight. I feel sick.~Tối nay kín rạp. Mình run muốn ói.
+E Old plays can still fill theatres with full houses.~Kịch cũ vẫn có thể kín rạp.
+T Vở kịch diễn kín chỗ suốt một tuần.~The play {ran|played} to full houses for a week
+T Vé cho buổi chiếu tối nay đã bán hết.~Tonight's show is sold out~Tickets for {tonight|tonight's show} are sold out
+G The puppet show {played to full houses}.~Vở múa rối diễn đêm nào cũng kín chỗ.
+C play the lead~ˌpleɪ ðə ˈliːd~đóng vai chính~star~1~play the (male / female) lead; play the role of Hamlet~Lead là vai chính. Vai khách mời ngắn: a cameo role.~Dùng play, không dùng act a role hay do a role.~act the main character role~play the lead~“lead” /liːd/, khác lead (chì) /led/.~play(s|ed|ing)? (the|a) ((\w+ )?(\w+ )?(lead|role|part)|role of)
+E I’m playing the lead! It’s a talking tree!~Mình đóng vai chính! Một cái cây biết nói!
+E He played the role of a very sad king.~Anh ấy đóng vai một ông vua rất buồn.
+E Who plays the female lead? I know her face.~Ai đóng nữ chính vậy? Nhìn mặt quen quá.
+E Older actresses rarely play the lead.~Nữ diễn viên lớn tuổi hiếm khi đóng vai chính.
+T Cô ấy đóng vai chính trong bộ phim mới.~She {plays|is playing|played} the [female] lead in the new {film|movie}
+T Anh ấy đóng vai một bác sĩ.~He {plays|played} the role of a doctor
+G Every cat believes it’s {playing the lead}.~Con mèo nào cũng tin mình đang đóng vai chính.
+C star in a film~ˌstɑːr ɪn ə ˈfɪlm~đóng chính trong phim~film projector~~star in sth; a film starring Emma Stone~Star là động từ. Quá khứ: starred, gấp đôi r.~Stare (nhìn chằm chằm): stared. Đừng lẫn với starred.~stare in a film~star in a film~“starred” /stɑːrd/, “stared” /sterd/.~(star(s|red|ring)? (in|as|my|me|tom|a \w+ \w+|two|emma|the))
+E My uncle starred in a film about cheese.~Chú mình đóng chính trong phim về phô mai.
+E She’s starring in two films this year.~Năm nay cô ấy đóng chính hai phim.
+E It’s a comedy starring a real goat.~Phim hài có con dê thật đóng chính.
+E Few actors star in films in two languages.~Ít diễn viên đóng chính phim ở hai ngôn ngữ.
+T Anh ấy đóng chính trong nhiều phim hài.~He {has starred|starred|stars} in many comedies~{He's|He has} starred in {many|a lot of} comedies
+T Cô ấy muốn đóng chính trong một bộ phim hành động.~She wants to star in an action {film|movie}
+G He {starred in a film} and still takes the bus.~Anh ấy đóng chính trong phim mà vẫn đi xe buýt.
+C shoot a film~ˌʃuːt ə ˈfɪlm~quay phim~movie camera~~shoot / make a film; shoot a scene~Shoot – shot – shot. Quay ở đâu: shot in Hanoi.~Shoot còn là bắn. Nghe ngữ cảnh nha.~do a film~shoot a film~“shoot” /ʃuːt/ dài, “shot” /ʃɑːt/.~(shoot|shot|shooting|make|making|made) (a|the|this|their|our|his|her|my|it|two|three|short)( \w+)? ?(film|films|movie|scene|in|video|cartoon)
+E They’re shooting a film outside my house!~Người ta đang quay phim trước nhà mình!
+E We shot the scene forty times. It rained thirty.~Tụi mình quay cảnh đó bốn mươi lần. Ba mươi lần mưa.
+E My students made a film on one old phone.~Học trò mình làm phim bằng cái điện thoại cũ.
+E Shooting a film in a town brings in tourists.~Quay phim ở một thị trấn sẽ kéo khách du lịch tới.
+T Họ đang quay một bộ phim ở Hội An.~{They're|They are} {shooting|making} a {film|movie} in Hoi An
+T Họ quay cảnh này trong rừng.~They shot {this|the} scene in {the|a} forest
+G We {shot the scene} at five, before the birds woke up.~Tụi mình quay cảnh đó lúc năm giờ, trước khi chim dậy.
+C give an excellent performance~ˌɡɪv ən ˌeksələnt pərˈfɔːrməns~diễn xuất sắc~performing arts~1~give / deliver a great performance~Diễn viên, ca sĩ đều dùng được. Động từ là give, không phải do hay make.~Tính từ hay đi cùng: moving, brilliant, terrible.~make a good performance~give an excellent performance~per-FOR-mance, nhấn giữa.~(g(ive|ives|ave|iven|iving)|deliver(s|ed)?) (\w+ )?(a|an|the|his|her|their) (\w+ )?(\w+ )?performances?
+E The baby gave the best performance in the film.~Em bé diễn hay nhất phim.
+E She gave a brilliant performance with a broken toe.~Cô ấy diễn xuất sắc với một ngón chân gãy.
+E You gave an excellent performance. I nearly believed you.~Bạn diễn hay lắm. Xém nữa mình tin.
+E Both actors give a moving performance.~Cả hai diễn viên đều diễn rất xúc động.
+T Cô ấy đã diễn xuất sắc.~She gave {an excellent|a brilliant} performance
+T Nam chính diễn rất dở.~The {male lead|lead actor|main actor} gave a {terrible|bad|poor} performance
+G He {gave an excellent performance} as a chair.~Anh ấy vào vai cái ghế mà diễn xuất sắc.
+C be engrossed in a book~bi ɪnˌɡroʊst ɪn ə ˈbʊk~mải mê đọc sách~books~1~be engrossed / absorbed in a book~Chăm chú tới mức không nghe ai gọi. Dùng được cho phim, game.~Đi với in, không phải with.~engrossed with a book~engrossed in a book~“engrossed” /ɪnˈɡroʊst/, kết /st/.~(engrossed|absorbed|lost|buried) in
+E I was so engrossed in my book, I missed my stop.~Mê đọc sách quá mình đi lố trạm luôn.
+E Don’t talk to her. She’s absorbed in chapter nine.~Đừng nói chuyện với cổ. Cổ đang chìm trong chương chín.
+E He was engrossed in the menu for an hour.~Ảnh mải mê đọc thực đơn cả tiếng đồng hồ.
+E Children who are engrossed in a story learn faster.~Trẻ mải mê với câu chuyện thì học nhanh hơn.
+T Cô ấy mải mê đọc sách đến nỗi không nghe thấy tôi.~She was so {engrossed|absorbed} in her book that she didn't hear me~She was so {engrossed|absorbed} in her book[,] she didn't hear me
+T Tôi đang mải mê đọc một cuốn tiểu thuyết.~{I'm|I am|I was} {engrossed|absorbed} in a novel
+G The cook was {engrossed in a book}. The rice burned.~Đầu bếp mê đọc sách. Cơm khét.
+C bedtime reading~ˈbedtaɪm ˌriːdɪŋ~sách đọc trước khi ngủ~zzz~~good bedtime reading; an easy read; compulsive reading~An easy read: sách dễ đọc. Compulsive reading: hay tới mức không ngừng được.~A read là danh từ: It’s a good read.~sleeping reading~bedtime reading~BED-time, nhấn đầu.~(bedtime (reading|story|stories)|(easy|good|great|quick|interesting) read|compulsive reading)
+E A book about spiders? Not great bedtime reading.~Sách về nhện hả? Đọc trước khi ngủ thì không ổn.
+E It’s an easy read. I finished it on the train.~Sách dễ đọc lắm. Mình đọc xong trên xe lửa.
+E My tax letter is my bedtime reading now.~Giờ mình đọc thư thuế trước khi ngủ.
+E Bedtime stories help children fall asleep.~Truyện đọc trước giờ ngủ giúp trẻ dễ ngủ.
+T Truyện kinh dị không hợp để đọc trước khi ngủ.~Horror stories are not good bedtime reading~Horror stories {don't|do not} make good bedtime reading~Horror stories aren't good bedtime reading
+T Cuốn sách này dễ đọc.~This book is an easy read
+G Dictionaries make excellent {bedtime reading}.~Từ điển là sách ru ngủ tuyệt vời.
+C flick through a book~ˌflɪk θruː ə ˈbʊk~lật lướt qua cuốn sách~open book~1~flick / skim through a book / magazine~Lật nhanh, không đọc kỹ. Skim cũng là kỹ năng IELTS Reading.~Không nói “look quickly a book”.~flick a book~flick through a book~“through” /θruː/, thè lưỡi.~(flick|skim)(s|ed|med|king|ing|ming)? through
+E I flicked through the book for pictures.~Mình lật cuốn sách tìm hình.
+E Skim through the text first, then answer.~Đọc lướt bài trước, rồi mới trả lời.
+E She flicked through my diary! And laughed!~Cổ lật nhật ký của mình! Rồi còn cười!
+E Many people flick through books before buying them.~Nhiều người lật xem sách trước khi mua.
+T Tôi lật lướt qua cuốn tạp chí trong lúc chờ.~I {flicked|skimmed} through {the|a} magazine while [I was] waiting
+T Bạn nên đọc lướt bài văn trước.~You should skim through the text first
+G He {flicked through a book} he was holding upside down.~Anh ấy lật lướt cuốn sách đang cầm ngược.
+C beautifully written~ˌbjuːtɪfli ˈrɪtn~viết rất hay, văn đẹp~fountain pen~~a beautifully / badly / well written book~Khen văn phong. Trạng từ đứng trước written.~Không nói “beautiful written”.~beautiful written~beautifully written~BEAU-ti-fu-lly /ˈbjuːtɪfli/.~(beautifully|badly|well|cleverly|poorly)[- ]written
+E It’s beautifully written. I read it twice.~Văn đẹp lắm. Mình đọc hai lần.
+E Your shopping list is beautifully written.~Danh sách đi chợ của bạn viết hay ghê.
+E The story’s good, but it’s badly written.~Truyện hay mà viết dở.
+E A well-written essay is easy to follow.~Bài luận viết tốt thì dễ theo dõi.
+T Cuốn tiểu thuyết được viết rất hay.~The novel is beautifully written
+T Câu chuyện thú vị nhưng viết dở.~The story is interesting[,] but [it's|it is] badly written
+G Her goodbye note was {beautifully written}.~Lá thư chia tay của cô ấy viết rất hay.
+D cinema~Trước giờ chiếu~Hai bạn vừa mua bắp vừa cãi nhau.
+Z cheer~I got the last two tickets! It’s {a full house}!~Mình mua được hai vé cuối! Kín rạp luôn!
+H ask~What’s it about? Did you read {the reviews}?~Phim nói về gì vậy? Bạn đọc phê bình chưa?
+Z calm~It’s {based on a true story}. A man, a boat, a duck.~Dựa trên chuyện có thật. Một người đàn ông, chiếc thuyền, con vịt.
+H worry~Is it sad? Tell me there’s {a happy ending}.~Có buồn không? Nói mình nghe là kết có hậu đi.
+Z tease~I can’t tell you. Take a tissue.~Không nói được. Cầm khăn giấy nè.
+H worry sad~Oh no. It’s the duck, isn’t it?~Trời ơi. Con vịt có chuyện đúng không?
+Z warm~Ducks are strong, Hana. Hold my popcorn.~Vịt mạnh mẽ lắm Hana. Cầm bắp giùm mình.
+H joy~I’ve never seen a duck {on the big screen}!~Mình chưa từng thấy con vịt nào trên màn ảnh rộng!
+D street~Ra khỏi rạp~Hana còn thút thít.
+H sad~That duck {gave an excellent performance}.~Con vịt đó diễn xuất sắc.
+Z joy~It didn’t even blink! Give it an Oscar!~Nó còn không chớp mắt! Trao Oscar cho nó đi!
+H ask~Were those waves {special effects}?~Mấy con sóng đó là kỹ xảo hả?
+Z calm~No, they {shot the film} in a real storm.~Không, họ quay phim giữa bão thật.
+H wow~In a storm? Poor duck!~Giữa bão? Tội con vịt!
+Z cheer~It’s going to be {a huge hit}. I can feel it.~Phim này sẽ nổi lắm. Mình cảm nhận được.
+H warm~I’ll {recommend it} to everyone with a heart.~Mình sẽ giới thiệu cho tất cả những ai có trái tim.
+D park~Phim của Zoe~Zoe cầm máy quay, muốn làm đạo diễn.
+Z joy cheer~I’m making a film! And you’re {playing the lead}!~Mình làm phim! Bạn đóng vai chính!
+H wow ask~Me? What’s it about?~Mình á? Phim nói về gì?
+Z calm~A woman who loses her keys. Very deep.~Một người phụ nữ bị mất chìa khoá. Sâu sắc lắm.
+H tease~So it’s a film {starring me}, about me.~Vậy là phim do mình đóng, về chính mình.
+Z joy~Exactly! You won’t even need to act.~Chuẩn! Bạn khỏi cần diễn luôn.
+H ask~And who plays the keys?~Rồi ai đóng vai chùm chìa khoá?
+Z worry~Oh. I think I’ve lost them.~Ủa. Hình như mình làm mất rồi.
+H joy~Keep the camera on! This is the best scene!~Quay tiếp đi! Đây là cảnh hay nhất đó!
+D library~Suỵt~Hana ngồi trong thư viện, Zoe gọi mãi không nghe.
+Z ask~Hana? Hana! It’s five o’clock!~Hana? Hana ơi! Năm giờ rồi!
+H wow~Sorry! I was so {engrossed in this book}.~Xin lỗi! Mình mê cuốn này quá.
+Z ask~Let me {flick through it}. Is it a love story?~Cho mình lật thử coi. Truyện tình cảm hả?
+H calm~It’s about bread. But it’s {beautifully written}.~Nó nói về bánh mì. Nhưng viết hay lắm.
+Z tease~Four hundred pages about bread?~Bốn trăm trang nói về bánh mì?
+H warm~It’s perfect {bedtime reading}. I dream about toast.~Đọc trước khi ngủ là nhất. Mình mơ thấy bánh mì nướng.
+Z calm~Now I’m hungry. Is there a chapter on butter?~Giờ mình đói rồi. Có chương nào về bơ không?
+H joy~Chapter six. Sit down!~Chương sáu. Ngồi xuống đi!
+M The film is based ___ a true story.~on/in/from/at~dựa trên/trong/từ/tại~Based on.
+M She ___ the lead in the school play.~plays/does/acts/makes~đóng (vai)/làm/diễn (không đi với the lead)/tạo ra~Play the lead.
+M He ___ a brilliant performance last night.~gave/did/made/took~trình diễn (give)/làm/tạo ra/lấy~Give a performance.
+M I was so ___ in my book that I missed dinner.~engrossed/interesting/fond/keen~mải mê/thú vị/thích (đi với of)/thích (đi với on)~Engrossed in.
+M The novel is ___ written.~beautifully/beautiful/beauty/beautify~một cách đẹp đẽ/đẹp (tính từ)/vẻ đẹp/làm đẹp~Beautifully written.
+M All seats sold! It’s a ___ house tonight.~full/filled/whole/busy~đầy (kín chỗ)/được làm đầy/toàn bộ/bận rộn~A full house.
+M I love films with a happy ___.~ending/finish/stop/final~cái kết/chỗ hoàn thành/điểm dừng/trận chung kết~A happy ending.
+M This book is ___ recommended.~highly/tall/heavily/deeply~rất (highly)/cao (vóc dáng)/nặng nề/sâu sắc~Highly recommended.
+F The film is based in a true story.~in~on~Based on.
+F She made an excellent performance as the queen.~made~gave~Give a performance.
+F I flicked across the magazine at the dentist’s.~across~through~Flick through.
+F He was engrossed with a comic book.~with~in~Engrossed in.
+F The special affects were amazing.~affects~effects~Special effects.
+F It’s a true story with a happy finish.~finish~ending~A happy ending.
+F You should see it in the big screen.~in~on~On the big screen.
+F She did the role of a spy.~did~played~Play the role of.
+Y Bạn hỏi phim lấy ý tưởng từ đâu:~It’s based on a true story. / It’s based from a truth story. / It’s basic on a true story. / It’s a base of true story.~Phim dựa trên chuyện có thật. / (dùng on, và true) / (basic là cơ bản) / (sai cụm)~Based on.
+Y Khen diễn viên chính:~She gave a brilliant performance. / She did a brilliant acting. / She made brilliant perform. / She played a performance brilliant.~Cô ấy diễn quá xuất sắc. / (acting không đếm được) / (sai từ loại) / (sai trật tự)~Give a performance.
+Y Rủ bạn ra rạp thay vì coi ở nhà:~Let’s see it on the big screen! / Let’s see it in the large wall! / Let’s see it at the wide screen! / Let’s see it on the big TV cinema!~Ra rạp coi màn hình lớn đi! / (cái tường lớn) / (dùng on the big screen) / (sai cụm)~On the big screen.
+Y Mẹ hỏi sao gọi hoài không trả lời:~Sorry, I was engrossed in my book. / Sorry, I was engrossing my book. / Sorry, I was interesting in my book. / Sorry, I was deep my book.~Con xin lỗi, con mải đọc sách quá. / (sai dạng) / (phải là interested) / (thiếu in)~Engrossed in.
+Y Giới thiệu sách cho bạn:~I highly recommend it. / I very recommend it. / I recommend you it highly much. / I strong recommend.~Mình thấy rất đáng đọc. / (dùng highly) / (sai trật tự) / (sai từ loại)~Highly recommend.
+Y Vé hết sạch, bạn báo tin:~Sorry, it’s sold out. / Sorry, it’s sell off. / Sorry, it’s sold up tickets. / Sorry, it’s full sold.~Tiếc quá, hết vé rồi. / (sai cụm) / (sai cụm) / (sai cụm)~Sold out.
+V The last cinema~Rạp phim cuối cùng~The Moon Cinema had forty seats and a broken heater. It never {played to full houses}. One winter, old Mrs Hoa decided to close it. Before that, she wanted to {make a film}. It was {based on a true story}: hers. There were no {special effects}. Her grandson {played the lead}, and the baker {gave a brilliant performance} as the baker. Mrs Hoa couldn’t find anyone to write {a film review}, so she wrote it herself: “{Highly recommended}. Bring a blanket.” On Friday the queue went round the corner. People saw their own street {on the big screen} and cried. The cinema is still open. That is {the happy ending}.~Rạp Mặt Trăng có bốn mươi ghế và một cái máy sưởi hỏng. Rạp chưa bao giờ kín chỗ. Một mùa đông, bà Hoa quyết định đóng cửa. Trước đó, bà muốn làm một bộ phim. Phim dựa trên một câu chuyện có thật: chuyện của bà. Không có kỹ xảo. Cháu trai bà đóng vai chính, còn chú thợ làm bánh diễn xuất sắc trong vai thợ làm bánh. Bà Hoa không tìm được ai viết phê bình nên bà tự viết: “Rất đáng xem. Nhớ mang mền.” Thứ sáu, hàng người xếp vòng qua góc phố. Người ta thấy con đường của mình trên màn ảnh rộng và khóc. Rạp vẫn còn mở cửa. Đó là cái kết có hậu.

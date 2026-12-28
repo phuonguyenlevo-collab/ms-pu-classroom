@@ -1,0 +1,198 @@
+U 32~Academic writing 1: giving opinions~Nêu ý kiến, đưa dẫn chứng, bảo vệ lập luận. Đây là bộ cụm giúp bài Task 2 của bạn nghe chững chạc hẳn.
+S Đưa bằng chứng~Dẫn chứng, ủng hộ ý kiến, ví dụ, đi vào chi tiết.
+S Vai trò và ảnh hưởng~Yếu tố chính, đóng vai trò, đóng góp, định hình.
+S Lập luận~Lý lẽ mạnh, bảo vệ, phản bác, tấn công.
+S Viết cho đàng hoàng~Đưa ra thuyết, tóm tắt, ghi nguồn, đạo văn.
+K a concise summary~bản tóm tắt ngắn gọn
+K irrefutable proof~bằng chứng không thể chối cãi
+K a tentative explanation~lời giải thích tạm thời
+K a strong tendency~xu hướng rõ rệt
+K establish a connection~chỉ ra mối liên hệ
+K a detailed study~nghiên cứu chi tiết
+C provide evidence~prəˌvaɪd ˈevɪdəns~đưa ra bằng chứng~magnifying glass tilted left~1~provide / offer / gather evidence~Evidence không đếm được: a piece of evidence.~Không nói “show an evidence”.~give an evidence~provide evidence~E-vi-dence, nhấn đầu.~evidence
+E The crumbs provide clear evidence. You ate it!~Vụn bánh là bằng chứng rõ ràng. Bạn ăn rồi!
+E We need evidence, not just a feeling in your knee.~Cần bằng chứng, chứ không phải linh cảm ở đầu gối.
+E The cat destroyed the evidence. Very professional.~Con mèo tiêu huỷ bằng chứng rồi. Chuyên nghiệp ghê.
+E The study provides evidence that sleep improves memory.~Nghiên cứu đưa ra bằng chứng giấc ngủ giúp cải thiện trí nhớ.
+T Bài báo đưa ra bằng chứng cho ý kiến này.~The article {provides|offers} evidence for this {opinion|idea|view}~The article {provides|offers} evidence to support this {opinion|idea|view}
+T Không có bằng chứng nào cho thấy điều này là đúng.~There is no evidence that this is true
+G A good essay {provides evidence}, then stops talking.~Bài luận hay thì đưa bằng chứng rồi dừng.
+C support the view that~səˌpɔːrt ðə ˈvjuː ðæt~ủng hộ quan điểm rằng~thumbs up~1~support / share / take the view that…~View là ý kiến có suy nghĩ. Mở bài hay: I support the view that…~Không nói “support with the view”.~agree the view that~support the view that~“view” /vjuː/.~((support|supports|supported|share|shares|take|hold) (\w+ )?(\w+ )?(view|views|claim|idea|theory|argument))
+E I support the view that breakfast can be cake.~Mình ủng hộ quan điểm bữa sáng có thể là bánh kem.
+E Nobody shares my view that socks are optional.~Không ai đồng ý với mình là vớ thì mang cũng được, không cũng được.
+E Your face doesn’t support your claim. You look guilty!~Mặt bạn không ủng hộ lời bạn nói. Nhìn tội lỗi quá!
+E The figures support the view that prices are rising.~Các con số ủng hộ quan điểm rằng giá đang tăng.
+T Tôi ủng hộ quan điểm rằng giáo dục nên miễn phí.~I support the view that education should be free
+T Số liệu này ủng hộ quan điểm của cô ấy.~{These figures|The figures|This data|These statistics} {support|supports} her view
+G Many parents {support the view that} homework is too much.~Nhiều phụ huynh cho rằng bài tập về nhà quá nhiều.
+C a perfect example of~ə ˌpɜːrfɪkt ɪɡˈzæmpl əv~ví dụ điển hình của~sparkles~~a perfect / good / clear example of; a clear illustration of~Illustration trang trọng hơn example.~Mở câu: For example, chứ không “By example”.~an example typical for~a perfect example of~ex-AM-ple /ɪɡˈzæmpl/.~((perfect|clear|good|great|classic|typical) (example|illustration))
+E This sandwich is a perfect example of true love.~Ổ bánh mì này là ví dụ điển hình của tình yêu đích thực.
+E He’s a classic example of a man with no map.~Ảnh là ví dụ điển hình của người đi không có bản đồ.
+E Your desk is a clear illustration of chaos.~Bàn của bạn minh hoạ rất rõ cho sự hỗn loạn.
+E Singapore is a good example of a clean city.~Singapore là ví dụ điển hình về một thành phố sạch.
+T Đây là một ví dụ điển hình của lòng tốt.~This is a perfect example of kindness~This is a perfect example of human kindness
+T Phần Lan là một ví dụ tốt về nền giáo dục miễn phí.~Finland is a good example of free education
+G The octopus is {a perfect example of} a clever animal.~Bạch tuộc là ví dụ điển hình của loài vật thông minh.
+C go into detail~ˌɡoʊ ɪntuː ˈdiːteɪl~đi sâu vào chi tiết~microscope~~go into (great / more) detail~Detail ở đây số ít, không có the.~Writing Task 2 không nên go into too much detail.~go in details~go into detail~DE-tail (Mỹ hay nhấn de-TAIL).~((go|goes|went|going|gone) into (\w+ )?(\w+ )?details?|in detail)
+E Don’t go into detail. I’m eating.~Đừng kể chi tiết. Mình đang ăn.
+E She went into great detail about her toe.~Cổ kể hết sức chi tiết về cái ngón chân.
+E Tell me in detail. What kind of cheese?~Kể chi tiết coi. Phô mai loại nào?
+E The writer goes into great detail to support her argument.~Tác giả đi rất sâu vào chi tiết để bảo vệ lập luận.
+T Anh ấy không đi sâu vào chi tiết.~He {didn't|doesn't} go into detail~He {didn't|doesn't} go into [much|any] detail
+T Bạn có thể giải thích chi tiết hơn không?~{Can|Could} you explain it in more detail~{Can|Could} you go into more detail
+G Doctors on TV always {go into detail} at dinner time.~Bác sĩ trên ti vi toàn kể chi tiết đúng giờ cơm.
+C a key factor in~ə ˌkiː ˈfæktər ɪn~yếu tố then chốt trong~key~1~a key / major / important factor in sth~Đi với in, không phải of.~Viết: Money is a key factor in choosing a job.~a key factor of (kém tự nhiên)~a key factor in~FAC-tor, nhấn đầu.~(key|major|important|main|deciding) factors?
+E Snacks are a key factor in any friendship.~Đồ ăn vặt là yếu tố then chốt trong mọi tình bạn.
+E The key factor was the dog. It’s always the dog.~Yếu tố quyết định là con chó. Lúc nào cũng tại nó.
+E Is luck a major factor in love? I hope so.~May mắn có quan trọng trong tình yêu không? Mong là có.
+E Cost is a key factor in choosing a university.~Chi phí là yếu tố then chốt khi chọn trường đại học.
+T Tiền là yếu tố then chốt khi chọn việc làm.~Money is a key factor in choosing a job
+T Giấc ngủ là một yếu tố quan trọng để có sức khoẻ tốt.~Sleep is {an important|a key|a major} factor in good health
+G Shoes are {a key factor in} a good holiday.~Giày là yếu tố then chốt của một kỳ nghỉ vui.
+C play a role in~ˌpleɪ ə ˈroʊl ɪn~đóng vai trò trong~performing arts~1~play a central / key / important role in~Cũng nói play a part in. Cụm Task 2 kinh điển.~Không dùng take a role, act a role.~act an important role~play an important role in~“role” /roʊl/.~(play(s|ed|ing)? (a|an|the|no) (\w+ )?(\w+ )?(role|part))
+E Butter plays a central role in my life.~Bơ đóng vai trò trung tâm trong đời mình.
+E I played no part in the cake’s disappearance.~Mình không dính gì tới vụ cái bánh biến mất.
+E A pigeon played a key role in our wedding.~Một con bồ câu đóng vai trò quan trọng trong đám cưới tụi mình.
+E Teachers play an important role in society.~Giáo viên đóng vai trò quan trọng trong xã hội.
+T Công nghệ đóng vai trò quan trọng trong giáo dục.~Technology plays {an important|a key|a major|a central} role in education
+T Cha mẹ đóng một vai trò lớn trong cuộc đời của trẻ.~Parents play a {big|major|huge} {role|part} in {children's lives|a child's life}
+G Grandparents {play a role in} every good story.~Ông bà luôn có mặt trong mọi câu chuyện hay.
+C make a contribution to~ˌmeɪk ə ˌkɑːntrɪˈbjuːʃn tu~đóng góp cho~gift~1~make a significant / major contribution to~Động từ: contribute to.~To + danh từ / V-ing.~do a contribution for~make a contribution to~con-tri-BU-tion.~contribut(e|es|ed|ing|ion|ions)
+E My contribution to dinner was the napkins.~Phần đóng góp của mình cho bữa tối là khăn giấy.
+E She made a huge contribution to science, in slippers.~Cổ đóng góp lớn cho khoa học, chân mang dép lê.
+E He contributed one carrot to the soup.~Ảnh góp một củ cà rốt cho nồi súp.
+E Immigrants make a significant contribution to the economy.~Người nhập cư đóng góp đáng kể cho nền kinh tế.
+T Cô ấy đã có đóng góp lớn cho khoa học.~She {made|has made} a {major|big|great|huge|significant} contribution to science
+T Mọi người có thể đóng góp cho cộng đồng của mình.~Everyone can contribute to their community~Everyone can make a contribution to their community
+G One old teacher {made a contribution to} a whole town.~Một thầy giáo già đã đóng góp cho cả thị trấn.
+C shape our thinking~ˌʃeɪp aʊr ˈθɪŋkɪŋ~định hình suy nghĩ của ta~brain~~shape sb’s thinking / views / future~Shape làm động từ: nhào nặn, ảnh hưởng lâu dài.~Thay cho influence để bài viết đa dạng.~make the shape of thinking~shape our thinking~“shape” /ʃeɪp/.~shap(e|es|ed|ing) (\w+ )?(\w+ )?(\w+)
+E Grandma’s stories shaped my view of ghosts.~Chuyện bà kể định hình cách mình nhìn về ma.
+E One book shaped my thinking. It was about jam.~Một cuốn sách định hình suy nghĩ của mình. Sách về mứt.
+E What shaped your views on pineapple pizza?~Điều gì khiến bạn nghĩ vậy về pizza dứa?
+E Social media shapes the way young people think.~Mạng xã hội định hình cách nghĩ của người trẻ.
+T Những cuốn sách này đã định hình suy nghĩ của tôi.~These books {shaped|have shaped} my thinking
+T Trường học định hình tương lai của trẻ em.~Schools shape {children's futures|children's future|the future of children}
+G Small choices {shape our} future without telling us.~Lựa chọn nhỏ âm thầm định hình tương lai của ta.
+C a powerful argument~ə ˌpaʊərfl ˈɑːrɡjumənt~lập luận mạnh, thuyết phục~flexed biceps~1~set out a powerful / strong argument for / against~Argument là lý lẽ, cũng là cuộc cãi nhau: have an argument.~For: ủng hộ. Against: chống.~a strong argue~a strong argument~AR-gu-ment, nhấn đầu.~(powerful|strong|weak|good|convincing|main|best) arguments?
+E “It’s raining” is a powerful argument for soup.~“Trời mưa” là lý do mạnh để ăn súp.
+E That’s a weak argument, but nice shoes.~Lý lẽ yếu quá, mà giày đẹp.
+E She had a strong argument and a louder voice.~Cổ có lý lẽ mạnh và cái giọng còn mạnh hơn.
+E There are strong arguments for banning plastic bags.~Có những lập luận mạnh ủng hộ việc cấm túi nhựa.
+T Có những lập luận mạnh mẽ chống lại việc thi cử.~There are {strong|powerful} arguments against exams
+T Tác giả đưa ra một lập luận thuyết phục.~The {writer|author} {gives|makes|presents|sets out} a {powerful|strong|convincing} argument
+G Free cake is {a powerful argument} for going.~Có bánh miễn phí là lý do mạnh để đi.
+C defend a theory~dɪˌfend ə ˈθɪəri~bảo vệ một học thuyết~shield~~strongly / strenuously defend a theory / an idea~Strenuously: quyết liệt, trang trọng.~Trái nghĩa: attack, challenge.~protect my theory (kém tự nhiên)~defend my theory~“theory” /ˈθɪəri/, thè lưỡi.~defend(s|ed|ing)?
+E I’ll defend this theory with my last biscuit.~Mình sẽ bảo vệ thuyết này tới cái bánh quy cuối cùng.
+E He defended his idea and his terrible hat.~Ảnh bảo vệ ý tưởng và cả cái nón xấu xí.
+E She strongly defends the right to nap.~Cổ quyết liệt bảo vệ quyền ngủ trưa.
+E The professor defended her theory at the conference.~Vị giáo sư bảo vệ học thuyết của mình ở hội nghị.
+T Cô ấy bảo vệ học thuyết của mình rất quyết liệt.~She {strongly|strenuously} {defended|defends} her theory~She {defended|defends} her theory {strongly|strenuously}
+T Bạn phải biết bảo vệ ý kiến của mình.~You {must|have to|should} know how to defend your {opinion|opinions|views|ideas}
+G You can {defend a theory} politely, with tea.~Có thể bảo vệ quan điểm một cách lịch sự, bên tách trà.
+C challenge a theory~ˌtʃælɪndʒ ə ˈθɪəri~phản bác, đặt nghi vấn~collision~~challenge a theory / an idea / a view~Challenge ở đây là động từ: đặt câu hỏi xem có đúng không.~Challenging là khó mà thú vị.~make challenge with a theory~challenge a theory~CHAL-lenge, nhấn đầu.~challeng(e|es|ed|ing) (\w+)
+E May I challenge your theory about my yoghurt?~Cho mình phản bác giả thuyết của bạn về hộp sữa chua nha?
+E A six-year-old challenged his idea and won.~Một bé sáu tuổi phản bác ý của ảnh và thắng.
+E Nobody challenges Grandma’s recipe.~Không ai dám cãi công thức của bà.
+E New research challenges the old view of dinosaurs.~Nghiên cứu mới đặt nghi vấn quan niệm cũ về khủng long.
+T Nghiên cứu này phản bác quan điểm cũ.~This {study|research} challenges the old {view|idea|theory}
+T Sinh viên nên dám đặt câu hỏi với những gì họ đọc.~Students should challenge what they read
+G One small fossil can {challenge a theory}.~Một hoá thạch nhỏ cũng đủ lật lại một học thuyết.
+C come under attack~ˌkʌm ʌndər əˈtæk~bị chỉ trích dữ dội~fire~~come under attack / criticism (from sb)~Dùng cho ý kiến, chính sách, người nổi tiếng.~Nghĩa đen: bị tấn công.~get attack from people~come under attack~a-TTACK, nhấn cuối.~(c(ome|omes|ame|oming) under (\w+ )?(attack|criticism|fire))
+E My soup came under attack from both grandmas.~Món súp của mình bị cả hai bà chỉ trích.
+E The plan came under attack before breakfast.~Kế hoạch bị chê tơi tả từ trước bữa sáng.
+E His dancing has come under heavy criticism.~Điệu nhảy của ảnh bị chê dữ lắm.
+E The new law has come under attack from students.~Luật mới bị sinh viên chỉ trích dữ dội.
+T Kế hoạch này bị nhiều chuyên gia chỉ trích.~{This|The} plan {came|has come} under {attack|criticism} from many experts
+T Quan điểm của ông ấy gần đây bị chỉ trích dữ dội.~His {view|views} {has|have} [recently] come under attack~His {view|views} {came|has come|have come} under attack recently
+G Every brave idea {comes under attack} at first.~Ý tưởng táo bạo nào lúc đầu cũng bị chê.
+C put forward a theory~ˌpʊt ˌfɔːrwərd ə ˈθɪəri~đưa ra giả thuyết, ý kiến~light bulb~1~put forward a theory / an idea / a suggestion~Trang trọng: propose a theory. Không dùng give a theory.~Dùng trong họp: I’d like to put forward an idea.~give a theory~put forward a theory~FOR-ward, nhấn đầu.~((put|puts|putting) (\w+ )?(\w+ )?forward|propos(e|es|ed|ing))
+E Let me put forward a theory: the fridge is haunted.~Cho mình đưa ra giả thuyết: cái tủ lạnh có ma.
+E He put forward an idea nobody could say no to: lunch.~Ảnh đưa ra ý kiến không ai từ chối nổi: ăn trưa.
+E Two scientists proposed a theory over a game of cards.~Hai nhà khoa học đưa ra thuyết trong lúc đánh bài.
+E Several theories have been put forward to explain this.~Nhiều giả thuyết đã được đưa ra để giải thích điều này.
+T Ông ấy đưa ra một giả thuyết mới về giấc ngủ.~He {put forward|proposed} a new theory {about|of|on} sleep
+T Tôi muốn đưa ra một ý kiến.~{I'd|I would} like to put forward an idea~I want to put forward an idea
+G She {put forward a theory} about why socks disappear.~Cô ấy đưa ra giả thuyết vì sao vớ hay biến mất.
+C a brief summary~ə ˌbriːf ˈsʌməri~bản tóm tắt ngắn~memo~~give / write a brief / concise summary of~Concise: ngắn mà đủ ý. Mở kết bài: In summary, …~Động từ: summarise.~a shortly summary~a brief summary~SUM-ma-ry, nhấn đầu.~(summar(y|ies)|summari[sz](e|es|ed|ing))
+E Here’s a brief summary: we’re lost.~Tóm tắt nhanh nè: tụi mình lạc rồi.
+E Can you summarise the film? In one snack?~Tóm tắt phim đi? Trong thời gian ăn một gói snack thôi?
+E Her summary was longer than the book.~Bản tóm tắt của cổ dài hơn cả cuốn sách.
+E The report ends with a concise summary of the results.~Báo cáo kết thúc bằng phần tóm tắt ngắn gọn kết quả.
+T Hãy viết một bản tóm tắt ngắn về bài báo.~Write a {brief|short|concise} summary of the article
+T Cô ấy tóm tắt những điểm chính.~She {summarised|summarized} the main points~She gave a summary of the main points
+G Mum’s {brief summary} of my childhood: “Loud.”~Mẹ tóm tắt tuổi thơ của mình: “Ồn.”
+C acknowledge your sources~əkˌnɑːlɪdʒ jər ˈsɔːrsɪz~ghi rõ nguồn tham khảo~books~~acknowledge / cite your sources~Nói rõ ý này lấy từ ai, sách nào.~Chữ k thứ hai trong acknowledge câm.~thank to the sources~acknowledge your sources~ac-KNOW-ledge /əkˈnɑːlɪdʒ/.~((acknowledg|cit)(e|es|ed|ing) (\w+ )?(\w+ )?(sources?|help|source)|(your|my|the|his|her) sources?)
+E Acknowledge your sources! This joke is my dad’s.~Nhớ ghi nguồn! Chuyện cười này của ba mình.
+E My source is a taxi driver in Hue.~Nguồn của mình là một chú tài xế ở Huế.
+E She cited her sources, including the cat.~Cổ ghi nguồn đầy đủ, có cả con mèo.
+E Always acknowledge your sources in academic writing.~Viết học thuật thì luôn phải ghi rõ nguồn.
+T Bạn luôn phải ghi rõ nguồn tài liệu.~You must always {acknowledge|cite} your sources
+T Anh ấy quên ghi nguồn trong bài luận.~He forgot to {acknowledge|cite} his sources in {his|the} essay
+G {Acknowledge your sources}, even for a soup recipe.~Nhớ ghi nguồn, kể cả công thức nấu súp.
+C commit plagiarism~kəˌmɪt ˈpleɪdʒərɪzəm~đạo văn~no entry~1~commit plagiarism; plagiarise an essay~Commit đi với việc xấu: crime, plagiarism, a mistake thì không (make).~Đổi lời của người ta mà không ghi nguồn vẫn là đạo văn.~do plagiarism~commit plagiarism~PLA-gia-rism /ˈpleɪdʒərɪzəm/.~plagiari(sm|se|ze|sed|zed|sing)
+E He plagiarised my essay and my spelling mistakes!~Nó đạo bài mình, chép luôn cả lỗi chính tả!
+E Is it plagiarism if I copy my own diary?~Tự chép nhật ký mình thì có phải đạo văn không?
+E She didn’t commit plagiarism. She just has no ideas.~Cổ không đạo văn. Cổ chỉ là hết ý thôi.
+E Students who commit plagiarism may fail the course.~Sinh viên đạo văn có thể bị rớt môn.
+T Đạo văn là một lỗi nghiêm trọng.~Plagiarism is a serious {mistake|problem|offence|matter}~Committing plagiarism is a serious {mistake|offence|matter}
+T Anh ấy bị đuổi học vì đạo văn.~He was expelled for {plagiarism|committing plagiarism}
+G Parrots {commit plagiarism} all day long.~Con vẹt đạo văn cả ngày.
+D home~Vụ án cái bánh~Cái bánh kem biến mất, Hana mở cuộc điều tra.
+H worry~The cake’s gone. I’d like to {put forward a theory}.~Cái bánh mất rồi. Mình xin đưa ra một giả thuyết.
+Z calm~Go on, Professor.~Mời giáo sư nói.
+H tease~You ate it. The crumbs {provide evidence}.~Bạn ăn. Vụn bánh là bằng chứng.
+Z worry~I {challenge that theory}! Look at the dog!~Mình phản bác thuyết đó! Nhìn con chó kìa!
+H ask~The dog’s asleep. And why’s there cream on your nose?~Con chó đang ngủ. Còn sao mũi bạn dính kem?
+Z sad~I’m {coming under attack} in my own kitchen!~Mình bị công kích ngay trong bếp nhà mình!
+H calm~Can you {defend yourself}?~Bạn có gì để tự bào chữa không?
+Z tease~It was a very small cake. By the end.~Cái bánh nhỏ xíu à. Lúc gần hết.
+D library~Bài luận về giấc ngủ~Zoe viết Task 2, Hana ngồi sửa.
+Z worry~Is this {a strong argument}? “Naps are nice.”~Lập luận này mạnh không? “Ngủ trưa thì thích.”
+H calm~It’s true, but you need to {go into detail}.~Đúng đó, nhưng phải đi vào chi tiết.
+Z ask~“Naps are nice, with a blanket”?~“Ngủ trưa thì thích, có mền”?
+H warm~Try this. “Sleep {plays a key role in} learning.”~Thử câu này nè. “Giấc ngủ đóng vai trò then chốt trong việc học.”
+Z wow~Ooh! I sound like I own glasses!~Ồ! Nghe như mình đeo kính trí thức vậy!
+H ask~And {a good example of} that?~Rồi ví dụ điển hình?
+Z joy~Babies! They sleep all day and learn a whole language!~Em bé! Ngủ cả ngày mà học nguyên một ngôn ngữ!
+H cheer~Zoe! That’s brilliant! Write it down!~Zoe! Hay quá! Viết liền đi!
+D school~Bài của ai đây~Hana chấm chéo bài luận của Zoe.
+H worry~Zoe, this paragraph’s beautiful. Did you write it?~Zoe, đoạn này hay ghê. Bạn viết hả?
+Z worry~Well. The Internet and I wrote it together.~Ờ. Internet với mình viết chung.
+H wow~That’s {plagiarism}! You could fail!~Đó là đạo văn! Rớt như chơi đó!
+Z sad~I just forgot to {acknowledge my sources}.~Tại mình quên ghi nguồn thôi.
+H calm~Then write {a brief summary} in your own words.~Vậy viết tóm tắt ngắn bằng lời của bạn đi.
+Z calm~“People are sleepy. It’s bad.” Like that?~“Người ta buồn ngủ. Không tốt.” Vậy hả?
+H tease~Shakespeare is shaking.~Shakespeare đang run kìa.
+Z joy~Shaking with joy!~Run vì vui đó!
+D tea~Điều gì làm nên bạn~Buổi tối, hai bạn nói chuyện nghiêm túc hơn thường ngày.
+Z ask~Who {shaped your thinking}, Hana?~Ai đã định hình suy nghĩ của bạn vậy Hana?
+H warm~My aunt. She read to me every night, in the dark.~Dì mình. Tối nào dì cũng đọc sách cho mình nghe, trong bóng tối.
+Z wow~In the dark? How?~Trong bóng tối? Sao đọc được?
+H warm~She was blind. She knew the books by heart.~Dì bị mù. Dì thuộc lòng mấy cuốn sách.
+Z sad warm~Oh, Hana. That’s the best thing I’ve ever heard.~Ôi, Hana. Mình chưa từng nghe chuyện nào hay hơn.
+H calm~I think kindness is {the key factor in} everything.~Mình nghĩ lòng tốt là yếu tố then chốt của mọi thứ.
+Z warm~I {share your view}. Is there any tea left?~Mình cũng nghĩ vậy. Còn trà không?
+H joy~Pass me your cup. That’s {my contribution to} tonight.~Đưa ly đây. Đó là phần đóng góp của mình tối nay.
+M Exercise ___ an important role in staying healthy.~plays/takes/does/makes~đóng (vai trò)/lấy/làm/tạo ra~Play a role in.
+M We need more ___ before we decide.~evidence/evident/evidences/evidently~bằng chứng/hiển nhiên (tính từ)/(sai, không có s)/một cách hiển nhiên~Evidence không đếm được.
+M She put ___ a new theory.~forward/ahead/on/along~đưa ra (put forward)/phía trước/mặc vào/dọc theo~Put forward a theory.
+M Copying without a source is called ___.~plagiarism/journalism/tourism/criticism~đạo văn/nghề báo/du lịch/sự chỉ trích~Commit plagiarism.
+M The writer goes ___ great detail.~into/for/at/on~vào (go into detail)/cho/tại/tiếp tục~Go into detail.
+M Time is a key ___ in this decision.~factor/factory/fact/fraction~yếu tố/nhà máy/sự thật/phân số~A key factor in.
+M This town is a ___ example of good planning.~perfect/complete/whole/total~điển hình/hoàn thành/toàn bộ/tổng cộng~A perfect example of.
+M The idea came ___ attack from experts.~under/below/down/over~bị (come under)/ở dưới/xuống/qua~Come under attack.
+F Parents play an important role on education.~on~in~Play a role in.
+F She gave a theory about ghosts.~gave~proposed~Propose / put forward a theory.
+F The police found some evidences in the garden.~evidences~evidence~Evidence không có s.
+F He made a big contribution for science.~for~to~A contribution to.
+F I support the view who exams are useful.~who~that~Support the view that.
+F Always say your sources in an essay.~say~acknowledge,cite~Acknowledge your sources.
+F Cost is a key factor of choosing a phone.~of~in~A key factor in.
+F Please write a shortly summary of the story.~shortly~short,brief~A brief summary.
+Y Mở bài Task 2, bạn đồng ý với đề:~I support the view that students need more sleep. / I support with the view students need sleep more. / I am support the view of students sleep. / I support the look that students need sleep.~Tôi ủng hộ quan điểm rằng học sinh cần ngủ nhiều hơn. / (thừa with, thiếu that) / (sai ngữ pháp) / (sai từ)~Support the view that.
+Y Nói về vai trò của giáo viên:~Teachers play a key role in children’s lives. / Teachers take a key role in children’s lives act. / Teachers do an important play in lives. / Teachers make the role of children.~Giáo viên đóng vai trò then chốt trong đời trẻ. / (sai cụm) / (sai cụm) / (sai nghĩa)~Play a role in.
+Y Thầy cô nhắc về bài có đoạn chép mạng:~This is plagiarism. / This is a plagiarist. / This is copying crime. / This is stealing paste.~Đây là đạo văn. / (nghĩa là kẻ đạo văn) / (sai cụm) / (sai cụm)~Plagiarism.
+Y Đưa dẫn chứng một thành phố xanh:~Singapore is a good example of a green city. / Singapore is a good example for green city. / Singapore is a well example of green. / By example is Singapore green.~Singapore là ví dụ tốt về thành phố xanh. / (dùng of, thiếu a) / (sai từ loại) / (sai cấu trúc)~A good example of.
+Y Trong cuộc họp, bạn góp một ý:~I’d like to put forward an idea. / I’d like to put on an idea. / I’d like to put up an idea forward. / I’d like to throw out my idea.~Tôi muốn đưa ra một ý kiến. / (nghĩa là mặc vào) / (sai cụm) / (nghĩa là vứt ý đi)~Put forward an idea.
+Y Hai người bạn tranh cãi, bạn khen lý lẽ:~That’s a strong argument! / That’s a strong argue! / That’s a heavy argument! / That’s a muscle argument!~Lý lẽ thuyết phục đó! / (argue là động từ) / (sai tính từ) / (sai cụm)~A strong argument.
+V The smallest professor~Vị giáo sư nhỏ nhất~At the conference, a famous man {put forward a theory}: cats cannot count. He {went into great detail}. He had graphs. Then Mai, aged seven, raised her hand. She wanted to {challenge his theory}. “My cat has four kittens,” she said. “If I hide one, she looks for it.” The room was silent. “Do you have {any evidence}?” asked the man. Mai opened her bag. Five heads came out. It was {a powerful argument}. The man laughed until he cried. In his next book he {acknowledged his sources}. “Mai and her cat {made a major contribution to} this work,” he wrote. “They {shaped my thinking}.”~Ở hội nghị, một ông nổi tiếng đưa ra giả thuyết: mèo không biết đếm. Ông trình bày hết sức chi tiết. Ông có cả biểu đồ. Rồi Mai, bảy tuổi, giơ tay. Em muốn phản bác giả thuyết của ông. “Mèo của con có bốn con con,” em nói. “Con giấu một con là nó đi tìm.” Cả phòng im lặng. “Con có bằng chứng không?” ông hỏi. Mai mở túi ra. Năm cái đầu ló lên. Đó là một lập luận quá mạnh. Ông cười chảy nước mắt. Trong cuốn sách kế tiếp, ông ghi rõ nguồn. “Mai và con mèo đã đóng góp lớn cho công trình này,” ông viết. “Họ đã định hình suy nghĩ của tôi.”

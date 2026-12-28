@@ -1,0 +1,198 @@
+U 14~Travel~Trip, journey, travel: ba từ mà ai học tiếng Anh cũng từng lộn. Thêm bộ cụm ở sân bay và khách sạn, học xong là xách vali đi được.
+S Trip, journey, travel~Chuyến đi, chặng đường, việc đi lại.
+S Trên máy bay~Chỗ ngồi, nối chuyến, bay êm.
+S Khách sạn và chỗ ở~Từ sang trọng tới bình dân.
+S Lên kế hoạch~Đặt trước, sắp xếp, tham quan.
+K a business trip~chuyến công tác
+K an outward journey~lượt đi
+K a travel agent~nhân viên hoặc công ty du lịch
+K in-flight entertainment~giải trí trên máy bay
+K a domestic flight~chuyến bay nội địa
+K a bumpy flight~chuyến bay xóc
+C a day trip~ə ˈdeɪ ˌtrɪp~chuyến đi trong ngày~backpack~1~go on / take a day trip to + nơi~Trip là chuyến đi và về, có mục đích: a business trip, a camping trip, a boat trip.~Travel không đếm được, không nói “a travel”.~a day travel to~a day trip to~“trip” /trɪp/ ngắn, cắn /p/.~(day|business|boat|camping|school|road|weekend|field|bus|great|good|long|lovely) (trip|trips)
+E Let’s take a day trip to the island!~Đi đảo chơi một ngày đi!
+E She’s away on a business trip.~Cô ấy đang đi công tác.
+E We went on a camping trip, and it rained.~Tụi mình đi cắm trại và trời mưa.
+E Schools should organise more field trips.~Trường nên tổ chức nhiều chuyến đi thực tế hơn.
+T Chúng tôi đã đi chơi trong ngày tới Vũng Tàu.~We {went on|took} a day trip to Vung Tau
+T Tuần sau tôi đi công tác.~{I'm|I am} going on a business trip next week~Next week[,] {I'm|I am} going on a business trip
+G We took {a day trip} and came home with sand everywhere.~Tụi mình đi chơi một ngày, về nhà dính cát khắp nơi.
+C a long journey~ə ˌlɔːŋ ˈdʒɜːrni~chặng đường dài~railway track~1~a long / tiring / overnight journey~Journey là quãng đường từ A tới B, thường xa.~Chúc người sắp đi: Have a safe journey! hoặc Safe journey!~a far journey~a long journey~“journey” /ˈdʒɜːrni/, hai âm.~(long|tiring|overnight|safe|return|outward|train|good|bus|car|terrible|easy) (journey|journeys)
+E Safe journey! Text me when you land.~Đi bình an nha! Đáp xuống nhắn mình.
+E It was a long journey, but the view was worth it.~Đường xa thật nhưng cảnh đáng công.
+E After an overnight journey, I need a shower.~Đi suốt đêm xong, mình cần đi tắm.
+E Long journeys to work make people unhappy.~Đi làm đường xa khiến người ta không vui.
+T Đó là một chặng đường dài và mệt mỏi.~It was a long[,] [and] tiring journey~It was a long and tiring journey
+T Chúc bạn đi đường bình an!~Have a safe journey~Safe journey
+G Take a book. It’s {a long journey}.~Mang sách theo. Đường xa đó.
+C travel arrangements~ˈtrævl əˌreɪndʒmənts~việc sắp xếp chuyến đi~calendar~~make travel arrangements / a travel agent~Đặt vé, đặt phòng, xe đón. Travel đứng trước danh từ.~Luôn số nhiều: arrangements.~do travel arrangement~make travel arrangements~a-RRANGE-ments, nhấn giữa.~travel (arrangements|agent|agency|agents|plans|insurance)
+E Have you made your travel arrangements yet?~Bạn sắp xếp chuyến đi xong chưa?
+E My travel plans changed again. Don’t ask.~Kế hoạch đi của mình lại đổi. Đừng hỏi.
+E Our travel agent found us a cheaper hotel.~Nhân viên du lịch tìm cho tụi mình khách sạn rẻ hơn.
+E Travel insurance can save you thousands.~Bảo hiểm du lịch có thể giúp bạn khỏi mất hàng ngàn đô.
+T Tôi đã sắp xếp xong chuyến đi.~{I have|I've} made [my|the] travel arrangements~I made [my|the] travel arrangements
+T Công ty du lịch đã đặt vé cho chúng tôi.~The travel {agent|agency} booked {the|our} tickets for us~The travel {agent|agency} booked our tickets
+G She makes all the {travel arrangements} for the band.~Cô ấy lo hết việc đi lại cho ban nhạc.
+C board the plane~ˌbɔːrd ðə ˈpleɪn~lên máy bay~airplane~1~board a plane / train / ship~Get on thì thân mật, board thì trang trọng. Thẻ lên máy bay: boarding pass.~Không có giới từ: board the plane.~board on the plane~board the plane~“board” /bɔːrd/, giống “bored”.~(board(s|ed|ing)? (the|a|our|your|my) (\w+ )?(plane|train|ship|flight)|boarding (pass|passes|now)|(get|got|getting|gets) on the (plane|bus|train))
+E They’re boarding the plane! Run!~Họ lên máy bay rồi! Chạy!
+E Where did I put my boarding pass?~Mình để thẻ lên máy bay đâu rồi?
+E We boarded the plane, then waited an hour.~Lên máy bay rồi tụi mình ngồi đợi cả tiếng.
+E Passengers must show a passport before boarding the plane.~Hành khách phải trình hộ chiếu trước khi lên máy bay.
+T Hành khách đang lên máy bay.~{Passengers|The passengers} are boarding the plane
+T Tôi làm mất thẻ lên máy bay rồi.~{I've|I have} lost my boarding pass~I lost my boarding pass
+G We {boarded the plane} in the dark and landed in the sun.~Lên máy bay lúc trời tối, đáp xuống lúc nắng lên.
+C fasten your seatbelt~ˌfæsn jər ˈsiːtbelt~thắt dây an toàn~seat~~fasten ↔ undo / unfasten your seatbelt~Nói thường ngày: put your seatbelt on.~Chữ t trong fasten câm.~tie your seatbelt~fasten your seatbelt~“fasten” /ˈfæsn/, t câm.~(fasten(s|ed|ing)?|put on|wear|wearing|undo) (your|my|his|her|their|our|a|the) (seatbelt|seatbelts|seat belt)
+E Fasten your seatbelt. I’ve just learned to drive.~Thắt dây an toàn vô. Mình mới biết lái xe đó.
+E Please fasten your seatbelts for landing.~Vui lòng thắt dây an toàn để hạ cánh.
+E He can’t fasten his seatbelt after that lunch.~Ăn trưa xong ảnh cài dây an toàn không nổi.
+E Everyone in the car must wear a seatbelt.~Ai ngồi trong xe cũng phải thắt dây an toàn.
+T Vui lòng thắt dây an toàn.~Please fasten your {seatbelt|seatbelts|seat belt|seat belts}
+T Bạn quên thắt dây an toàn rồi.~You forgot to fasten your {seatbelt|seat belt}
+G {Fasten your seatbelt}. It’s going to be bumpy.~Thắt dây an toàn đi. Sắp xóc đó.
+C a window seat~ə ˈwɪndoʊ ˌsiːt~ghế cạnh cửa sổ~window~1~a window seat ↔ an aisle seat~Aisle seat là ghế cạnh lối đi.~“aisle” có chữ s câm, đọc y như “I’ll”.~a seat window~a window seat~“aisle” /aɪl/, s câm.~(window|aisle|middle|front|back) (seat|seats)
+E Can I have a window seat, please?~Cho mình ghế cạnh cửa sổ nha?
+E I always take an aisle seat. Long legs.~Mình luôn chọn ghế lối đi. Tại chân dài.
+E You got the window seat last time!~Lần trước bạn ngồi cửa sổ rồi!
+E Airlines often charge extra for a window seat.~Hãng bay thường tính thêm tiền ghế cửa sổ.
+T Tôi muốn ghế cạnh cửa sổ.~{I'd like|I would like|I want} a window seat[, please]
+T Bạn thích ghế cửa sổ hay ghế lối đi?~{Do|Would} you {prefer|like} a window seat or an aisle seat~{Would|Do} you {prefer|like} a window or an aisle seat
+G I fell asleep in {a window seat} and missed the Alps.~Mình ngủ quên ở ghế cửa sổ, lỡ mất dãy Alps.
+C a connecting flight~ə kəˌnektɪŋ ˈflaɪt~chuyến bay nối chuyến~round pushpin~~catch / miss a connecting flight~Bay chặng hai. Bay thẳng: a direct flight. Nội địa: a domestic flight.~Trễ chuyến là miss a flight, không phải lose.~lose my connecting flight~miss my connecting flight~co-NNEC-ting, nhấn giữa.~(connecting|domestic|direct|international|charter|scheduled|cheap|delayed|early|next) (flight|flights)
+E We’ve got ten minutes for our connecting flight!~Còn mười phút nữa là chuyến bay nối cất cánh!
+E She missed her connecting flight in Doha.~Cô ấy trễ chuyến bay nối ở Doha.
+E Is it a direct flight? No? Then bring snacks.~Bay thẳng không? Không hả? Vậy mang đồ ăn vặt.
+E Domestic flights are sometimes dearer than international ones.~Bay nội địa đôi khi mắc hơn bay quốc tế.
+T Tôi đã trễ chuyến bay nối ở Singapore.~I missed my connecting flight in Singapore
+T Đây có phải chuyến bay thẳng không?~Is {this|it} a direct flight
+G Our {connecting flight} left without us.~Chuyến bay nối cất cánh bỏ lại tụi mình.
+C a smooth flight~ə ˌsmuːð ˈflaɪt~chuyến bay êm~cloud~~a smooth ↔ a bumpy flight~Bay êm là smooth, xóc là bumpy.~Smooth còn đi với skin (da mịn), voice.~a soft flight~a smooth flight~“smooth” /smuːð/, kết bằng /ð/ rung lưỡi.~(smooth|bumpy|long|terrible|good) (flight|flights|ride|landing)
+E Did you have a smooth flight?~Bạn bay có êm không?
+E It was such a bumpy flight. I held a stranger’s hand!~Bay xóc quá trời. Mình nắm tay người lạ luôn!
+E We expect a smooth flight to Hanoi today.~Chuyến bay ra Hà Nội hôm nay dự kiến êm.
+E A bumpy flight is scary but rarely dangerous.~Bay xóc thì sợ nhưng hiếm khi nguy hiểm.
+T Chuyến bay rất êm.~It was a [very] smooth flight~We had a [very] smooth flight
+T Đó là một chuyến bay rất xóc.~It was a very bumpy flight
+G The captain promised {a smooth flight}. He was wrong.~Cơ trưởng hứa bay êm. Ông ấy nhầm rồi.
+C make a reservation~ˌmeɪk ə ˌrezərˈveɪʃən~đặt chỗ, đặt phòng~bellhop bell~1~make a reservation / a booking (for two)~Nhà hàng: for two at seven. Động từ gọn: book.~Đổi: change a reservation. Huỷ: cancel a reservation.~do a reservation~make a reservation~re-ser-VA-tion, nhấn “va”.~(ma(ke|kes|de|king)|cancel(led|ling|ed)?|ha(ve|s|d)|change(d)?) (a|my|our|the|your) (\w+ )?(reservation|booking)
+E Hi, I’d like to make a reservation for two.~Chào anh, em muốn đặt bàn hai người.
+E Did you make a reservation, or are we eating chips?~Bạn đặt bàn chưa, hay mình ăn khoai tây chiên?
+E We have a reservation under Hana.~Tụi mình có đặt chỗ tên Hana.
+E Make a reservation early for the holidays.~Mùa lễ nên đặt chỗ sớm.
+T Tôi muốn đặt bàn cho bốn người.~{I'd like|I would like} to make a {reservation|booking} for {four|4} [people]
+T Chúng tôi quên đặt phòng.~We forgot to make a {reservation|booking}
+G Always {make a reservation} before you go.~Nhớ đặt chỗ trước khi đi.
+C fully booked~ˌfʊli ˈbʊkt~hết phòng, kín chỗ~hotel~1~be / get fully booked~Khách sạn, tour, phòng khám hết chỗ. Vé bán hết: sold out.~Fully + booked, không nói “full booked”.~full booked~fully booked~“booked” /bʊkt/, đuôi /t/.~(fully|all|completely) booked
+E Sorry, we’re fully booked tonight.~Xin lỗi, tối nay bên em hết phòng rồi.
+E Every place is fully booked! Even the ugly one!~Chỗ nào cũng hết! Kể cả chỗ xấu nhất!
+E The hotels get fully booked in July.~Tháng bảy khách sạn kín phòng.
+E The course is fully booked until May.~Khoá học kín chỗ tới tháng năm.
+T Khách sạn đã hết phòng.~The hotel is fully booked~The hotel was fully booked
+T Mùa hè các khách sạn đều kín phòng.~The hotels {are|get} fully booked in {summer|the summer}~In {summer|the summer}[,] the hotels {are|get} fully booked
+G The boat was {fully booked}, so we swam.~Thuyền hết chỗ nên tụi mình bơi.
+C a luxury hotel~ə ˌlʌkʃəri hoʊˈtel~khách sạn hạng sang~crown~~a luxury / smart / five-star hotel~Luxury là danh từ dùng như tính từ. Không nói “luxurious class hotel”.~Đồ xa xỉ: luxury goods.~a luxury’s hotel~a luxury hotel~LUX-u-ry, nhấn đầu.~(luxury|smart|expensive|five-star|fancy|big|cheap) (hotel|hotels|goods|flat|car|cars)
+E One night in a luxury hotel, and I felt like a star.~Ngủ khách sạn sang một đêm mà thấy mình như ngôi sao.
+E She only stays in luxury hotels. For work, lucky her.~Cô ấy toàn ở khách sạn sang. Đi công việc, sướng ghê.
+E I can’t afford smart hotels.~Mình không đủ tiền ở khách sạn sang.
+E Luxury hotels use a huge amount of water.~Khách sạn hạng sang dùng một lượng nước khổng lồ.
+T Họ ở trong một khách sạn hạng sang gần biển.~They stayed {in|at} a luxury hotel near the {sea|beach}~They are staying {in|at} a luxury hotel near the {sea|beach}
+T Tôi không đủ tiền ở khách sạn sang trọng.~I can't afford [to stay in|to stay at] {luxury|smart|expensive} hotels~I can't afford [to stay {in|at}] a {luxury|smart|expensive} hotel
+G They got married in {a luxury hotel} by the lake.~Họ cưới ở một khách sạn sang bên hồ.
+C a family-run hotel~ə ˌfæməli rʌn hoʊˈtel~khách sạn do gia đình quản lý~house~1~a family-run hotel / restaurant / business~Nhỏ, ấm cúng, chủ nhà nhớ tên bạn. Ngược lại: a hotel chain.~Có gạch nối khi đứng trước danh từ.~a family running hotel~a family-run hotel~“run” ở đây là “điều hành”.~family-run (\w+ )?(hotel|restaurant|business|café|place|places|shop|hotels)
+E It’s a tiny family-run hotel, and Nonna cooks.~Khách sạn gia đình nhỏ xíu, bà nội nấu ăn.
+E I love family-run places. They remember your name.~Mình mê mấy chỗ gia đình tự quản. Họ nhớ tên mình.
+E We ate at a family-run restaurant by the harbour.~Tụi mình ăn ở quán gia đình cạnh bến cảng.
+E Family-run hotels keep money in the local area.~Khách sạn gia đình giữ tiền lại cho địa phương.
+T Chúng tôi ở trong một khách sạn nhỏ do gia đình quản lý.~We stayed {in|at} a small[,] family-run hotel
+T Đây là một nhà hàng do gia đình quản lý.~{This|It} is a family-run restaurant~It's a family-run restaurant
+G {A family-run hotel} feels like your aunt’s house.~Khách sạn gia đình cho cảm giác như nhà dì mình.
+C a run-down hotel~ə ˌrʌn daʊn hoʊˈtel~khách sạn xập xệ~derelict house~~a run-down hotel / area / building~Cũ kỹ, không ai sửa. Người thì run-down là mệt mỏi, kiệt sức.~Đừng lộn với run down (động từ): chạy xuống.~a running-down hotel~a run-down hotel~Nhấn “DOWN”: run-DOWN.~run-down (\w+ )?(hotel|area|areas|building|buildings|house|place|part|café)
+E The photos lied. It was a run-down hotel by a motorway.~Hình trên mạng xạo. Khách sạn xập xệ cạnh đường cao tốc.
+E They turned a run-down house into a café.~Họ biến căn nhà xập xệ thành quán cà phê.
+E It’s a run-down place, but the owner’s lovely.~Chỗ này xập xệ mà ông chủ dễ thương.
+E The city is improving its run-down areas.~Thành phố đang cải tạo các khu xuống cấp.
+T Đó là một khách sạn xập xệ gần nhà ga.~It {was|is} a run-down hotel near the [train] station
+T Họ sống trong một khu xuống cấp của thành phố.~They live in a run-down {area|part} of the city
+G Artists live in {a run-down building} by the river.~Các hoạ sĩ sống trong toà nhà xập xệ cạnh sông.
+C budget accommodation~ˌbʌdʒɪt əˌkɑːməˈdeɪʃən~chỗ ở giá rẻ~camping~1~budget accommodation / airline / holiday~Accommodation không đếm được ở Anh, có hai c và hai m.~Budget trước danh từ = giá bình dân.~cheap accomodations~budget accommodation~a-cco-mmo-DA-tion, nhấn “da”.~((budget|cheap|affordable) (accommodation|hotel|hotels|airline|airlines|rooms|hostel|hostels)|accommodation)
+E We’re looking for budget accommodation near the beach.~Tụi mình đang tìm chỗ ở giá rẻ gần biển.
+E Budget accommodation means you share the bathroom.~Chỗ ở giá rẻ nghĩa là dùng chung phòng tắm.
+E The hostel is cheap accommodation, with free pancakes!~Nhà trọ rẻ mà có bánh kếp miễn phí!
+E Students need affordable accommodation in big cities.~Sinh viên cần chỗ ở vừa túi tiền tại các thành phố lớn.
+T Chúng tôi đang tìm chỗ ở giá rẻ.~{We're|We are} looking for {budget|cheap} accommodation
+T Khó tìm được chỗ ở giá rẻ vào mùa hè.~{It's|It is} {hard|difficult} to find {budget|cheap} accommodation in {summer|the summer}
+G The guidebook lists {budget accommodation} by area.~Sách hướng dẫn liệt kê chỗ ở giá rẻ theo khu.
+C do some sightseeing~ˌduː səm ˈsaɪtsiːɪŋ~đi tham quan~statue of liberty~1~do some sightseeing / go sightseeing~Sightseeing không đếm được, không có a. Điểm tham quan: the sights.~Sight (cảnh) khác site (địa điểm).~make a sightseeing~do some sightseeing~SIGHT-seeing, nhấn đầu.~((do|does|did|doing|go|goes|went|going) (\w+ )?sightseeing|see the sights)
+E Let’s drop the bags and do some sightseeing.~Bỏ đồ xuống rồi đi tham quan đi.
+E We did a bit of walking and went sightseeing.~Tụi mình đi bộ một chút rồi tham quan.
+E Five hours? That’s enough time to see the sights!~Năm tiếng? Đủ đi tham quan luôn!
+E Most visitors go sightseeing by bus.~Phần lớn du khách đi tham quan bằng xe buýt.
+T Chúng ta đi tham quan sau bữa trưa nhé.~Let's {do some|go} sightseeing after lunch
+T Tôi không có thời gian đi tham quan.~I {didn't|don't} have time to {do any|do|go} sightseeing
+G He had a free day in Paris to {do some sightseeing}.~Anh ấy có một ngày rảnh ở Paris để tham quan.
+C lose my luggage~ˌluːz maɪ ˈlʌɡɪdʒ~thất lạc hành lý~luggage~1~the airline lost my luggage; hand luggage~Luggage (Anh), baggage (Mỹ), đều không đếm được: a piece of luggage.~Trong Speaking kể chuyến đi xui, dùng cụm này là trúng.~lose my luggages~lose my luggage~“luggage” /ˈlʌɡɪdʒ/.~((los(e|es|t|ing)|pack(ed|ing)?|carry|check(ed)? in|hand|heavy|find|found|unpack(ed|ing)?) (\w+ )?(luggage|baggage|suitcase|bags))
+E They lost my luggage! All my shoes are gone!~Họ làm mất hành lý của mình rồi! Mất hết giày!
+E I only take hand luggage. It’s quicker.~Mình chỉ mang hành lý xách tay. Nhanh hơn.
+E Pack your bags! We leave at five!~Xếp đồ đi! Năm giờ đi đó!
+E The airline must pay if it loses your luggage.~Hãng bay phải đền nếu làm mất hành lý.
+T Hãng hàng không đã làm mất hành lý của tôi.~The airline lost my {luggage|baggage}
+T Tôi chỉ mang theo hành lý xách tay.~I only {take|have|carry|bring} hand {luggage|baggage}~{I'm|I am} only {taking|carrying|bringing} hand {luggage|baggage}
+G If they {lose your luggage}, keep all your receipts.~Nếu họ làm mất hành lý, nhớ giữ hoá đơn.
+D airport~Trễ rồi, chạy!~Hana và Zoe ở sân bay, giờ bay sát nút.
+Z worry cheer~Hana, they’re {boarding the plane}! Come on!~Hana, họ lên máy bay rồi! Nhanh lên!
+H worry~Wait! I can’t find my passport!~Khoan! Mình tìm không ra hộ chiếu!
+Z wow~It’s in your hand!~Nó trong tay bạn kìa!
+H joy tease~Oh! There you are, little friend.~Ồ! Em đây rồi, bạn nhỏ.
+Z ask~Which seat do you want?~Bạn muốn ghế nào?
+H cheer~{A window seat}! I want to see the clouds.~Ghế cửa sổ! Mình muốn ngắm mây.
+Z tease~You’ll be asleep in five minutes.~Năm phút sau là bạn ngủ liền.
+H warm calm~Maybe. It’s {a long journey}, you know.~Chắc vậy. Đường xa mà.
+D bus~Trên chuyến bay xóc~Hai bạn ngồi kể lại chuyến bay lúc đi xe về khách sạn.
+H sad worry~Never again. That was not {a smooth flight}.~Không bao giờ nữa. Chuyến bay đó đâu có êm.
+Z tease~The sign said “{Fasten your seatbelt}”. You were dancing.~Đèn báo “Thắt dây an toàn”. Mà bạn đang nhảy.
+H wow~I was not dancing! The plane was dancing!~Mình đâu có nhảy! Máy bay nhảy đó!
+Z joy~Well, at least we caught our {connecting flight}.~Thôi, ít ra mình kịp chuyến bay nối.
+H sad~We did. But our bags didn’t. They {lost my luggage}!~Mình thì kịp. Mà vali thì không. Họ làm mất hành lý của mình rồi!
+Z warm~I’ve got two of everything. You can borrow my socks.~Cái gì mình cũng có hai. Bạn mượn vớ của mình đi.
+H ask worry~The ones with the ducks?~Đôi có mấy con vịt hả?
+Z joy cheer~The best ones! Only for you!~Đôi đẹp nhất! Dành riêng cho bạn!
+D street~Khách sạn trong hình~Hai bạn đứng trước khách sạn đã đặt.
+Z wow~Is this it? It said “{luxury hotel}” on the website!~Chỗ này hả? Trên mạng ghi “khách sạn hạng sang” mà!
+H worry~It’s {a run-down hotel} with a dead plant.~Khách sạn xập xệ với một cái cây chết.
+Z ask~Can we go somewhere else?~Mình đi chỗ khác được không?
+H sad~I’ve called six places. Everything’s {fully booked}.~Mình gọi sáu chỗ rồi. Chỗ nào cũng kín.
+Z calm ask~Even the {budget accommodation} near the station?~Cả chỗ giá rẻ gần nhà ga luôn hả?
+H wow joy~Wait, look! Across the road! “Rosa’s. {Family-run hotel}.”~Khoan, nhìn kìa! Bên kia đường! “Nhà Rosa. Khách sạn gia đình.”
+Z joy warm~There’s a lady waving at us. With soup!~Có bà kia đang vẫy mình. Bưng súp nữa!
+H cheer~I love her. Run!~Mình yêu bà ấy rồi. Chạy!
+D tea~Lên kế hoạch~Cuối tuần, hai bạn mở bản đồ ra bàn.
+H cheer ask~So, who’s making the {travel arrangements} this time?~Vậy lần này ai lo sắp xếp chuyến đi?
+Z tease~Not you. Last time we slept in a car park.~Không phải bạn. Lần trước mình ngủ ở bãi xe.
+H joy~It had stars! Okay, you {make a reservation}, then.~Có sao trời mà! Thôi được, vậy bạn đặt phòng đi.
+Z calm~Fine. Friday we arrive. Saturday we {do some sightseeing}.~Được. Thứ sáu tới nơi. Thứ bảy đi tham quan.
+H ask~And Sunday? Can we take {a day trip} to the island?~Còn chủ nhật? Đi đảo chơi một ngày được không?
+Z warm~By boat? You get sick on a boat.~Đi thuyền hả? Bạn say sóng mà.
+H tease~I get sick on everything. I’m used to it.~Đi gì mình cũng say. Quen rồi.
+Z joy~Then I’m packing ten plastic bags!~Vậy mình mang theo mười cái bao ni lông!
+M We went on a school ___ to the zoo.~trip/travel/journey way/voyage~chuyến đi/việc đi lại (không đếm được)/chặng đường/chuyến hải trình~A school trip.
+M I’d like to ___ a reservation for tonight.~make/do/put/take~đặt (chỗ)/làm/để/lấy~Make a reservation.
+M Sorry, the hotel is ___ booked.~fully/full/filling/fuller~hoàn toàn (kín phòng)/đầy (tính từ)/đang làm đầy/đầy hơn~Fully booked.
+M Would you like a window seat or an ___ seat?~aisle/island/exit way/end~lối đi/hòn đảo/lối ra/phần cuối~An aisle seat, đọc /aɪl/.
+M We nearly ___ our connecting flight.~missed/lost/dropped/failed~trễ, lỡ/làm mất/làm rơi/rớt~Miss a flight.
+M Have a ___ journey!~safe/save/safely/saving~bình an (tính từ)/tiết kiệm/một cách an toàn/đang tiết kiệm~Safe journey!
+M It was a ___ flight, and I spilled my tea.~bumpy/smooth/soft/fat~xóc/êm/mềm/mập~A bumpy flight.
+M We spent the day ___ sightseeing.~doing/making/seeing/taking~làm, đi (tham quan)/tạo ra/thấy/lấy~Do / go sightseeing.
+F We had a long travel by train.~travel~journey~Travel không đếm được, dùng journey.
+F Please boarding the plane at gate nine.~boarding~board~Mệnh lệnh dùng động từ nguyên mẫu: board.
+F I lost my connecting flight in Dubai.~lost~missed~Trễ chuyến là miss.
+F The hotel is full booked this week.~full~fully~Fully booked.
+F She did a reservation for six people.~did~made~Make a reservation.
+F We need cheap accommodations for a week.~accommodations~accommodation~Accommodation không đếm được (Anh).
+F She’s on a business travel in Japan.~travel~trip~Chuyến công tác: a business trip.
+F I found my luggages under the bed.~luggages~luggage,baggage~Luggage không đếm được.
+Y Bạn tiễn người bạn ra sân bay:~Have a safe journey! / Have a safe travel! / Have a save trip on! / Have a safely journey!~Đi bình an nha! / (travel không đếm được) / (save là tiết kiệm) / (cần tính từ safe)~Safe journey.
+Y Gọi nhà hàng đặt bàn:~I’d like to make a reservation for two. / I’d like to do a reservation for two. / I’d like to have booked for two. / I’d like to put a reservation of two.~Cho em đặt bàn hai người. / (sai động từ) / (sai cấu trúc) / (sai động từ)~Make a reservation.
+Y Ở quầy làm thủ tục, bạn muốn ngắm mây:~Could I have a window seat, please? / Could I have a seat window, please? / Could I have a windows chair, please? / Could I have an aisle seat, please?~Cho em ghế cạnh cửa sổ được không? / (ngược thứ tự) / (chair là ghế rời) / (là ghế lối đi)~A window seat.
+Y Bạn ở quầy hành lý thất lạc:~You’ve lost my luggage. / You’ve lost my luggages. / You’ve missed my luggage. / You’ve failed my luggage.~Hãng làm mất hành lý của tôi rồi. / (luggage không s) / (miss là lỡ, nhớ) / (sai động từ)~Lose luggage.
+Y Bạn hỏi khách sạn thế nào, thật ra rất cũ:~Honestly, it’s a run-down place. / Honestly, it’s a running-down place. / Honestly, it’s a down-run place. / Honestly, it’s a run-off place.~Nói thiệt, chỗ này xập xệ. / (sai dạng) / (ngược thứ tự) / (sai từ)~Run-down.
+Y Vừa tới thành phố mới, bạn rủ:~Let’s do some sightseeing! / Let’s make some sightseeing! / Let’s do a sightseeings! / Let’s see some sightseeing!~Đi tham quan đi! / (sai động từ) / (không đếm được) / (dùng do hoặc go)~Do some sightseeing.
+V The wrong hotel~Nhầm khách sạn~We wanted a cheap weekend, so I {made a reservation} at a small {family-run hotel}. After {a long journey} and {a bumpy flight}, we got in a taxi and fell asleep. The driver took us to the wrong place. It was {a luxury hotel} with a gold door. “Welcome,” said the man at the desk. “We are {fully booked}, but your room is ready.” We were too tired to ask. We slept in a huge bed with a view of the sea. In the morning we {did some sightseeing}, and then the real guests arrived. My face went red. The manager only laughed. “You were our quietest guests all year,” he said. “{Safe journey}!”~Tụi mình muốn đi cuối tuần cho rẻ nên mình đặt một khách sạn gia đình nhỏ. Sau chặng đường dài và chuyến bay xóc, tụi mình lên taxi rồi ngủ quên. Tài xế chở nhầm chỗ. Đó là khách sạn hạng sang có cánh cửa vàng. “Chào mừng quý khách,” người ở quầy nói. “Khách sạn kín phòng, nhưng phòng của quý khách đã sẵn sàng.” Tụi mình mệt quá nên không hỏi. Tụi mình ngủ trên chiếc giường khổng lồ nhìn ra biển. Sáng ra tụi mình đi tham quan, rồi khách thật tới. Mặt mình đỏ bừng. Quản lý chỉ cười. “Hai bạn là khách im lặng nhất năm nay,” ông nói. “Đi bình an nhé!”

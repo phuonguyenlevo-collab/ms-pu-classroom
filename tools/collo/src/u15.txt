@@ -1,0 +1,200 @@
+U 15~Countryside~Đồng quê, biển vắng, núi non. Unit này cho bạn cả hộp màu để tả cảnh: view thì admire, scenery thì breathtaking, bãi biển thì secluded.
+S Ngắm nhìn~View, sight, glimpse và cách nhìn thấy.
+S Cảnh đẹp~Tính từ đi với scenery, landscape, countryside.
+S Rừng, sông, núi~Từ tả địa hình.
+S Biển và nơi nghỉ~Ngôn ngữ quảng cáo du lịch.
+K a bleak landscape~khung cảnh hoang vắng, ảm đạm
+K open fields~cánh đồng trống trải
+K come into view~hiện ra trước mắt
+K lie in ruins~nằm trong đống đổ nát
+K dominate the landscape~nổi bật giữa cảnh vật
+K stretch for miles~trải dài hàng dặm
+C admire the view~ədˌmaɪr ðə ˈvjuː~ngắm cảnh~sunrise over mountains~1~admire / enjoy the view (of sth)~Dừng lại ngắm cho đã. View là cảnh nhìn từ một chỗ.~Không nói “look the view”. Có thể nói look at the view.~look the view~admire the view~“view” /vjuː/, môi chu ra.~((admir|enjoy)(e|es|ed|ing|s)? the (\w+ )?view)
+E Stop the car! I want to admire the view.~Dừng xe! Mình muốn ngắm cảnh.
+E We sat on a rock and enjoyed the view.~Tụi mình ngồi trên tảng đá ngắm cảnh.
+E Are you admiring the view or my sandwich?~Bạn ngắm cảnh hay ngắm bánh mì của mình?
+E Hikers often stop here to admire the view.~Người đi bộ đường dài hay dừng ở đây ngắm cảnh.
+T Chúng tôi dừng lại vài phút để ngắm cảnh.~We stopped for {a few|some} minutes to {admire|enjoy} the view
+T Họ ngồi trên đồi và ngắm cảnh.~They sat on the hill and {admired|enjoyed} the view
+G Put your phone down and {admire the view}.~Bỏ điện thoại xuống ngắm cảnh đi.
+C a spectacular view~ə spekˌtækjələr ˈvjuː~cảnh tuyệt đẹp~camera~1~a spectacular / panoramic view of sth~Panoramic là nhìn được toàn cảnh rộng. Không bị che: uninterrupted.~View of cái gì, view from chỗ nào.~a view to the sea~a view of the sea~spec-TA-cu-lar, nhấn “ta”.~((spectacular|panoramic|uninterrupted|amazing|great|beautiful|lovely|wonderful|stunning) (view|views)|view of (the|a) \w+)
+E There’s a spectacular view from the roof!~Trên mái nhìn xuống đẹp tuyệt!
+E Our room has a view of the car park.~Phòng tụi mình nhìn ra bãi xe.
+E You get a panoramic view of the whole valley.~Bạn thấy được toàn cảnh cả thung lũng.
+E Tourists pay more for a room with a great view.~Du khách trả thêm tiền cho phòng có cảnh đẹp.
+T Phòng của tôi có cảnh nhìn ra biển tuyệt đẹp.~My room has a {spectacular|beautiful|stunning|wonderful|great} view of the sea
+T Từ trên đỉnh có cảnh tuyệt đẹp của ngọn núi.~There {is|was} a {spectacular|beautiful|stunning|wonderful|great} view of the mountain from the top~From the top[,] there {is|was} a {spectacular|beautiful|stunning|wonderful|great} view of the mountain
+G The café has {a spectacular view} and terrible coffee.~Quán có cảnh đẹp mê hồn và cà phê dở tệ.
+C catch sight of~ˌkætʃ ˈsaɪt əv~chợt nhìn thấy~eye~~catch sight of / catch a glimpse of~Catch sight of: chợt thấy. Catch a glimpse of: thoáng thấy trong tích tắc.~Sight không có a, glimpse có a.~catch a sight of~catch sight of~“caught” /kɔːt/, giống “court”.~c(atch|aught|atches|atching) (sight of|a glimpse of|a \w+ glimpse of)
+E I caught sight of you in the crowd!~Mình chợt thấy bạn trong đám đông!
+E We caught a glimpse of a fox. It was tiny!~Tụi mình thoáng thấy một con cáo. Nhỏ xíu!
+E The cat caught sight of us and ran.~Con mèo thấy tụi mình liền chạy.
+E Visitors come to catch a glimpse of rare birds.~Du khách tới mong thấy thoáng qua các loài chim quý.
+T Tôi chợt thấy cô ấy trong đám đông.~I caught sight of her in the crowd
+T Chúng tôi thoáng thấy hồ nước qua hàng cây.~We caught a glimpse of the lake through the trees
+G When he {caught sight of} the sea, he started singing.~Vừa thấy biển là anh ấy cất tiếng hát.
+C take a picture of it~ˌteɪk ə ˈpɪktʃər əv ɪt~chụp hình nó~framed picture~~take a picture of sth~Nhắc lại từ Unit 9: chụp là take. Vẽ mới là draw / paint a picture.~“picture” khác “pitcher” (bình nước).~make a picture~take a picture~“picture” /ˈpɪktʃər/.~(ta(ke|kes|king|ken)|took) (\w+ )?(\w+ )?(picture|pictures|photo|photos)
+E Quick, take a picture before it flies off!~Lẹ, chụp đi trước khi nó bay mất!
+E I took a picture of the lake, not of you.~Mình chụp cái hồ, không phải chụp bạn.
+E She takes pictures of every flower.~Bông hoa nào cô ấy cũng chụp.
+E Visitors may not take pictures inside.~Khách không được chụp hình bên trong.
+T Tôi cố chụp hình con chim nhưng nó bay mất.~I tried to take a {picture|photo} of the bird[,] but it flew {away|off}
+T Đừng quên chụp hình ngôi nhà gỗ.~Don't forget to take {a picture|a photo|pictures|photos} of the {wooden house|cottage|cabin}
+G He {took a picture of} a cow, and the cow smiled.~Anh ấy chụp con bò, và con bò cười.
+C breathtaking scenery~ˌbreθteɪkɪŋ ˈsiːnəri~phong cảnh đẹp nghẹt thở~desert island~1~breathtaking / beautiful scenery~Scenery không đếm được: không a, không s.~View đếm được, scenery thì không. Đây là chỗ hay sai nhất.~a beautiful scenery~beautiful scenery~“scenery” /ˈsiːnəri/, chữ c câm.~(breathtaking|beautiful|wonderful|amazing|lovely|spectacular|mountain|same) (\w+ )?scenery
+E I took the slow train for the breathtaking scenery.~Mình đi tàu chậm để ngắm cảnh đẹp nghẹt thở.
+E The road is terrible, but what beautiful scenery!~Đường xấu kinh mà cảnh đẹp quá!
+E He slept through all the beautiful scenery.~Cảnh đẹp vậy mà ảnh ngủ suốt.
+E The region is famous for its breathtaking scenery.~Vùng này nổi tiếng nhờ phong cảnh đẹp nghẹt thở.
+T Miền núi có phong cảnh đẹp nghẹt thở.~The {mountains have|mountain region has|mountain area has} breathtaking scenery
+T Du khách đến đây vì phong cảnh đẹp.~{Tourists|Visitors} come here for the {beautiful|wonderful|lovely|breathtaking|amazing} scenery
+G You don’t need a filter with {breathtaking scenery} like this.~Cảnh đẹp nghẹt thở thế này đâu cần chỉnh màu.
+C unspoilt countryside~ʌnˌspɔɪlt ˈkʌntrisaɪd~đồng quê còn nguyên sơ~sunrise~1~unspoilt countryside / beach / island~Chưa bị xây dựng, chưa bị du lịch làm hư. Mỹ viết unspoiled.~Countryside không đếm được: the countryside.~a natural countryside~unspoilt countryside~“unspoilt” kết /lt/.~((unspoilt|unspoiled|peaceful|tranquil|surrounding|open|beautiful) (countryside|beach|beaches|island|islands|village)|in the countryside)
+E We walked for hours through unspoilt countryside.~Tụi mình đi bộ hàng giờ qua miền quê nguyên sơ.
+E It’s an unspoilt island. No shops at all!~Đảo còn hoang sơ lắm. Không có tiệm nào hết!
+E My grandparents live in the countryside.~Ông bà mình sống ở quê.
+E New roads are destroying the unspoilt countryside.~Những con đường mới đang phá huỷ miền quê nguyên sơ.
+T Ngôi nhà nằm giữa vùng quê còn nguyên sơ.~The house is in {unspoilt|unspoiled} countryside~The {house|cottage} {stands|lies} in {unspoilt|unspoiled} countryside
+T Tôi muốn sống ở vùng quê yên bình.~{I want|I'd like|I would like} to live in the peaceful countryside~{I want|I'd like|I would like} to live in peaceful countryside
+G They bought a cottage in {unspoilt countryside}.~Họ mua căn nhà nhỏ giữa vùng quê nguyên sơ.
+C destroy the countryside~dɪˌstrɔɪ ðə ˈkʌntrisaɪd~phá huỷ miền quê~factory~~destroy ↔ protect the countryside / environment~Cặp đối nhau này dùng hoài trong đề Environment.~Environment khi nói thiên nhiên luôn có the: the environment.~protect environment~protect the environment~en-VI-ron-ment, chữ n giữa đọc nhẹ.~((destroy|protect|damage|save|harm)(s|ed|ing)? (the|our) (\w+ )?(countryside|environment|forest|forests|landscape))
+E A factory here? It’ll destroy the countryside!~Xây nhà máy ở đây? Phá nát miền quê mất!
+E Small habits can protect the environment.~Thói quen nhỏ cũng bảo vệ được môi trường.
+E They want to destroy the forest for a car park!~Họ muốn phá rừng làm bãi xe!
+E Mass tourism can destroy the countryside.~Du lịch ồ ạt có thể phá huỷ vùng quê.
+T Nhà máy đó sẽ phá huỷ miền quê.~{The|That} factory will destroy the countryside
+T Chúng ta nên bảo vệ môi trường.~We should protect the environment
+G The village fought to {protect the countryside}.~Cả làng đấu tranh để bảo vệ miền quê.
+C the surrounding area~ðə səˌraʊndɪŋ ˈeriə~khu vực xung quanh~world map~~the surrounding area / countryside / villages~Vùng bao quanh một nơi. Đứng trước danh từ, không có s.~Surroundings (danh từ, có s): in beautiful surroundings.~the surroundings area~the surrounding area~su-RROUN-ding, nhấn giữa.~((surrounding (\w+ )?(area|areas|countryside|villages|hills|mountains|streets))|surroundings)
+E Rent a bike and explore the surrounding area.~Thuê xe đạp đi khám phá xung quanh nha.
+E The surrounding hills turn purple in June.~Tháng sáu mấy ngọn đồi xung quanh hoá tím.
+E We got lost in the surrounding countryside. Twice!~Tụi mình lạc ở vùng quê xung quanh. Hai lần!
+E The airport is noisy for the surrounding area.~Sân bay gây ồn cho khu vực xung quanh.
+T Chúng tôi thuê xe đạp để khám phá khu vực xung quanh.~We {rented|hired} {bikes|bicycles} to explore the surrounding {area|areas}
+T Những ngôi làng xung quanh rất yên bình.~The surrounding villages are very {peaceful|quiet|tranquil}
+G There is one doctor for the town and {the surrounding villages}.~Thị trấn và các làng xung quanh chỉ có một bác sĩ.
+C a dense forest~ə ˌdens ˈfɔːrɪst~khu rừng rậm~evergreen tree~~a dense / thick forest; on the edge of the forest~Rậm là dense hoặc thick. Dense còn đi với fog.~Rìa rừng: the edge of the forest.~a crowded forest~a dense forest~“dense” /dens/, kết /s/.~((dense|thick|deep|dark) (forest|forests|wood|woods)|edge of (the|a) (\w+ )?(forest|wood|woods))
+E The cabin’s in a dense forest. No wifi!~Căn nhà gỗ nằm trong rừng rậm. Không có wifi!
+E We camped on the edge of the forest.~Tụi mình cắm trại ở bìa rừng.
+E It’s a dense forest, so stay on the path.~Rừng rậm đó, nhớ đi đúng đường mòn.
+E Dense forests are home to thousands of species.~Rừng rậm là nhà của hàng ngàn loài.
+T Họ sống ở bìa một khu rừng rậm.~They live on the edge of a {dense|thick} forest
+T Chúng tôi bị lạc trong khu rừng rậm.~We got lost in {the|a} {dense|thick} forest
+G A narrow path goes through {the dense forest}.~Một lối mòn nhỏ xuyên qua khu rừng rậm.
+C a winding river~ə ˌwaɪndɪŋ ˈrɪvər~dòng sông uốn lượn~motorway~~a river / road winds through sth~Uốn khúc qua: wind through. Quá khứ wound /waʊnd/.~Chữ “wind” này đọc /waɪnd/, không phải gió.~the river turns through the forest~the river winds through the forest~“wind” /waɪnd/, vần với “find”.~((winding|narrow|fast-flowing) (river|road|path|street|roads|streets|stream)|(river|road|path|stream|it) (\w+ )?w(inds|ound|ind))
+E The road winds through the hills. I feel sick.~Đường uốn lượn qua đồi. Mình muốn ói.
+E Follow the path as it winds down to the lake.~Đi theo lối mòn. Nó uốn xuống hồ.
+E We drove along narrow roads, behind a tractor.~Tụi mình chạy trên đường hẹp, sau chiếc máy cày.
+E The river winds through three countries.~Con sông uốn khúc qua ba nước.
+T Con sông uốn lượn qua khu rừng.~The river winds through the forest
+T Con đường uốn khúc qua những ngọn núi.~The road winds through the mountains
+G {A winding river} runs past the old mill.~Dòng sông uốn lượn chảy qua cối xay cũ.
+C snow-covered mountains~ˌsnoʊ kʌvərd ˈmaʊntnz~núi phủ tuyết~snow-capped mountain~1~snow-covered / rocky mountains; mountains tower above~Núi đá: rocky. Sừng sững: tower above.~Có gạch nối khi đứng trước danh từ.~snow cover mountains~snow-covered mountains~“mountains” /ˈmaʊntnz/, chữ “tai” gần như mất.~((snow-covered|rocky|high|steep) (mountain|mountains|hills|roofs|slope|slopes)|mountains (\w+ )?tower)
+E Look! Snow-covered mountains! In real life!~Nhìn kìa! Núi phủ tuyết! Ngoài đời luôn!
+E We climbed a steep slope with our bikes. Never again!~Tụi mình vác xe đạp leo dốc đứng. Chừa luôn!
+E Rocky mountains tower above the village.~Núi đá sừng sững phía trên ngôi làng.
+E Snow-covered mountains attract skiers all winter.~Núi phủ tuyết thu hút người trượt tuyết suốt mùa đông.
+T Từ cửa sổ, tôi có thể thấy những ngọn núi phủ tuyết.~From {the|my} window[,] I can see [the] snow-covered mountains~I can see [the] snow-covered mountains from {the|my} window
+T Ngôi làng nằm dưới những ngọn núi đá.~The village {lies|is|stands|sits} {below|under} [the] rocky mountains
+G The lake sits below {snow-covered mountains}.~Hồ nằm dưới những ngọn núi phủ tuyết.
+C round a bend~ˌraʊnd ə ˈbend~qua khúc cua~motorcycle~~round a bend / turn a corner; come into view~Đi hết khúc quanh thì cảnh mới hiện ra: come into view.~Round ở đây là động từ: rounded the bend.~go a corner~turn a corner~“bend” /bend/, đọc rõ /nd/.~((round|turn)(s|ed|ing)? (a|the|that|this) (\w+ )?(bend|corner)|c(omes?|ame|oming) into view)
+E Turn the corner, and you’ll see my house.~Quẹo góc đường là thấy nhà mình.
+E We rounded a bend, and there was a cow!~Qua khúc cua thì gặp ngay con bò!
+E Then the castle came into view. Wow!~Rồi lâu đài hiện ra. Chà!
+E Drivers should slow down before they round a bend.~Tài xế nên giảm tốc trước khi vào khúc cua.
+T Chúng tôi qua khúc cua và nhìn thấy hồ nước.~We {rounded a bend|rounded the bend|turned a corner|turned the corner} and saw the lake
+T Tu viện cũ hiện ra trước mắt.~The old {abbey|monastery} came into view
+G We {rounded a bend}, and the sea came out of nowhere.~Qua khúc cua, biển bỗng hiện ra.
+C a sandy beach~ə ˌsændi ˈbiːtʃ~bãi cát~beach with umbrella~1~a sandy beach / golden sands~Bãi đá sỏi: a stony beach. Cát vàng: golden sands.~“beach” phải đọc dài /iː/, đọc ngắn dễ thành từ bậy.~a sand beach~a sandy beach~“beach” /biːtʃ/, kéo dài âm /iː/.~((sandy|golden|long|quiet|empty|white|private|beautiful) (beach|beaches|sands)|beach stretches)
+E It’s a sandy beach, so take your shoes off!~Bãi cát mịn đó, cởi giày ra đi!
+E The beach stretches for miles. Let’s race!~Bãi biển trải dài hàng dặm. Chạy đua đi!
+E We walked along the golden sands at sunset.~Tụi mình dạo trên bãi cát vàng lúc hoàng hôn.
+E Long sandy beaches bring in most of the tourists.~Những bãi cát dài mang về phần lớn du khách.
+T Khách sạn có bãi cát riêng.~The hotel has its own sandy beach
+T Bãi biển trải dài hàng dặm.~The beach stretches for miles
+G Kids built a whale on {the sandy beach}.~Bọn trẻ đắp con cá voi trên bãi cát.
+C a secluded beach~ə sɪˌkluːdɪd ˈbiːtʃ~bãi biển vắng vẻ~canoe~~a secluded beach / spot / cottage~Vắng, kín đáo, theo nghĩa hay. Lonely thì nghe buồn.~Quảng cáo du lịch rất chuộng từ này.~an alone beach~a secluded beach~se-CLU-ded, nhấn giữa.~secluded (\w+ )?(beach|beaches|spot|cottage|garden|corner|bay)
+E I know a secluded beach. Don’t tell anyone.~Mình biết một bãi biển vắng. Đừng nói ai nha.
+E We found a secluded spot and ate lunch.~Tụi mình kiếm được chỗ vắng rồi ăn trưa.
+E It was a secluded beach until your video!~Bãi đó vắng lắm, cho tới khi bạn đăng video!
+E Rich visitors look for secluded beaches.~Khách giàu tìm những bãi biển vắng vẻ.
+T Chúng tôi tìm thấy một bãi biển vắng.~We found a secluded beach
+T Bạn sẽ thích những bãi biển vắng ở đây.~{You'll|You will} love the secluded beaches here
+G Only boats can reach {the secluded beach}.~Chỉ có thuyền mới tới được bãi biển vắng đó.
+C hustle and bustle~ˌhʌsl ən ˈbʌsl~sự hối hả, nhộn nhịp~cityscape~1~the hustle and bustle of the city~Hay dùng với escape, get away from: trốn khỏi ồn ào phố thị.~Chữ t trong hai từ đều câm.~the hustling and bustling~the hustle and bustle~“hustle” /ˈhʌsl/, “bustle” /ˈbʌsl/.~hustle and bustle
+E I need a break from the hustle and bustle.~Mình cần trốn khỏi cảnh hối hả này.
+E She loves the hustle and bustle of the market.~Cô ấy mê cái nhộn nhịp của chợ.
+E Goodbye, hustle and bustle! Hello, chickens!~Tạm biệt phố xá ồn ào! Chào mấy con gà!
+E Many people move away from the hustle and bustle of the city.~Nhiều người dọn đi xa khỏi sự hối hả của thành phố.
+T Tôi muốn thoát khỏi sự ồn ào của thành phố.~{I want|I'd like} to {escape|get away from} the hustle and bustle of the city
+T Cô ấy thích sự nhộn nhịp của thành phố.~She {likes|loves|enjoys} the hustle and bustle of the city
+G Ten minutes from {the hustle and bustle}, you hear only birds.~Rời phố xá ồn ào mười phút là chỉ nghe tiếng chim.
+C fall into ruin~ˌfɔːl ˌɪntuː ˈruːɪn~thành phế tích, hoang tàn~castle~~fall into ruin / lie in ruins~Fall into ruin: dần đổ nát. Lie in ruins: đang là phế tích.~Ruin số ít sau into, ruins số nhiều sau in.~fall in ruins down~fall into ruin~“ruin” /ˈruːɪn/, hai âm.~(f(all|alls|ell|alling|allen) into ruin|(lies?|lay|be|is|was) in ruins|(old|ancient|castle) ruins)
+E The castle fell into ruin years ago.~Lâu đài thành phế tích từ nhiều năm trước.
+E My garden is in ruins. Thanks, dog.~Vườn mình tan hoang. Cảm ơn nha, chó cưng.
+E We ate lunch in the old ruins.~Tụi mình ăn trưa giữa khu phế tích cũ.
+E Without money, historic buildings fall into ruin.~Không có tiền, các công trình lịch sử sẽ thành phế tích.
+T Lâu đài đã trở thành phế tích hai trăm năm trước.~The castle fell into ruin {two hundred|200} years ago
+T Ngôi đền nằm trong đống đổ nát.~The temple {lies|is|lay|was} in ruins
+G If nobody helps, the mill will {fall into ruin}.~Không ai giúp thì cối xay sẽ hoang tàn.
+D road~Dừng xe ngắm cảnh~Hai bạn lái xe về miền quê.
+H wow cheer~Stop! Pull over! I want to {admire the view}!~Dừng lại! Tấp vô đi! Mình muốn ngắm cảnh!
+Z tease~That’s the fourth time, Hana.~Lần thứ tư rồi đó Hana.
+H joy~But look! {Snow-covered mountains}! Real ones!~Mà nhìn kìa! Núi phủ tuyết! Núi thiệt luôn!
+Z warm~Okay, that is pretty. And {the river winds} all the way down.~Ừ, đẹp thiệt. Con sông uốn lượn xuống tận dưới kia.
+H ask cheer~Can you {take a picture of} me with the river?~Bạn chụp mình với con sông được không?
+Z calm~Step back a bit. A bit more. Stop! Not that much!~Lùi lại chút. Chút nữa. Dừng! Đừng lùi nữa!
+H wow worry~Oh! Wet shoes. Very wet shoes.~Ối! Ướt giày. Ướt sũng luôn.
+Z joy tease~Got it! Best photo of the year!~Chụp được rồi! Tấm hình đẹp nhất năm!
+D ruins~Toà lâu đài cũ~Hai bạn đi bộ tới phế tích lâu đài.
+Z joy~{Round a bend}, and there it is! The old castle!~Qua khúc cua là thấy! Lâu đài cổ!
+H ask~Finally! How old is it?~Cuối cùng cũng tới! Nó bao nhiêu tuổi rồi?
+Z calm~The sign says the castle {fell into ruin} in 1702.~Bảng ghi lâu đài thành phế tích năm 1702.
+H warm~It’s still beautiful. And what {breathtaking scenery}!~Vẫn đẹp. Mà cảnh đẹp nghẹt thở!
+Z ask worry~Shh. Did you see that? By the trees?~Suỵt. Bạn thấy không? Chỗ hàng cây kìa?
+H worry~By {the dense forest}? No. What was it?~Chỗ rừng rậm hả? Không. Cái gì vậy?
+Z wow~I {caught a glimpse of} something white!~Mình thoáng thấy cái gì trắng trắng!
+H worry wow~A ghost? Zoe, is it a ghost?~Ma hả? Zoe, ma phải không?
+Z joy~It’s a goat! It’s eating your scarf!~Con dê! Nó đang ăn khăn choàng của bạn!
+H sad tease~I miss the ghost.~Mình thà gặp ma còn hơn.
+D beach~Bãi biển bí mật~Hai bạn trải khăn trên cát.
+H joy warm~A real {secluded beach}. Nobody here but us.~Bãi biển vắng thiệt. Chỉ có hai đứa mình.
+Z warm~Goodbye, {hustle and bustle}!~Tạm biệt phố xá ồn ào!
+H calm~Mm. Such {a sandy beach}, too. Like sugar.~Ừm. Cát mịn quá. Như đường vậy.
+Z ask worry~Hana, why is that big bus stopping?~Hana, sao chiếc xe buýt to kia dừng lại vậy?
+H wow~Oh no. How many people are on it?~Trời ơi. Trên đó bao nhiêu người vậy?
+Z sad tease~Fifty. And they’ve brought drums.~Năm mươi. Họ còn mang theo trống.
+H ask~Did you tell anyone about this place?~Bạn có kể ai về chỗ này không?
+Z worry~I may have posted {a spectacular view} online. Sorry!~Hình như mình có đăng một tấm cảnh đẹp lên mạng. Xin lỗi!
+D kitchen~Dọn về quê~Hana mơ chuyện về quê sống.
+H warm~I want to live in {unspoilt countryside}, with chickens.~Mình muốn sống ở miền quê nguyên sơ, nuôi gà.
+Z tease ask~You? You’re afraid of pigeons.~Bạn hả? Bạn sợ cả bồ câu mà.
+H joy~Chickens don’t fly at my face!~Gà đâu có bay vô mặt mình!
+Z sad calm~They’re building a factory there. It’ll {destroy the countryside}.~Người ta đang xây nhà máy ở đó. Nó sẽ phá nát miền quê.
+H wow sad~What? No! Can’t anyone stop it?~Hả? Không! Không ai ngăn được sao?
+Z cheer~People from {the surrounding villages} are meeting tonight.~Người ở mấy làng xung quanh họp tối nay đó.
+H cheer~Then we’re going! Get your coat!~Vậy mình đi! Lấy áo khoác đi!
+Z joy tease~I’ll bring biscuits. Nobody can say no to biscuits!~Mình mang bánh quy. Không ai từ chối được bánh quy!
+M We stopped at the top to ___ the view.~admire/look/see at/watch out~ngắm/nhìn (cần at)/thấy/coi chừng~Admire the view.
+M The north has some ___ scenery.~breathtaking/breathing/a beautiful/many~đẹp nghẹt thở/đang thở/một … đẹp (scenery không có a)/nhiều (không đếm được)~Breathtaking scenery, không a.
+M I caught ___ of a deer between the trees.~sight/view/look/scene~(chợt) thấy/tầm nhìn/cái nhìn/cảnh phim~Catch sight of.
+M The road ___ through the hills.~winds/winds up/turns off/rounds~uốn lượn/kết thúc/rẽ khỏi/vòng~A road winds through.
+M The beach ___ for miles.~stretches/pulls/grows/extends out of~trải dài/kéo/lớn lên/vươn ra khỏi~A beach stretches for miles.
+M We must ___ the environment.~protect/keep on/guard at/safe~bảo vệ/tiếp tục/canh gác/an toàn (tính từ)~Protect the environment.
+M The old abbey ___ into ruin long ago.~fell/dropped/broke/went down~(thành phế tích)/làm rơi/vỡ/đi xuống~Fall into ruin.
+M Our hotel has a lovely view ___ the lake.~of/to/for/at~ra, của/tới/cho/tại~A view of sth.
+F Sa Pa has a beautiful scenery.~a~some,very~Scenery không đếm được, không đi với a.
+F We stopped to look the view.~look~admire,enjoy~Admire the view.
+F I caught view of my teacher at the market.~view~sight~Catch sight of.
+F The room has a view to the sea.~to~of~A view of the sea.
+F They live near a crowd forest.~crowd~dense,thick~Rừng rậm: a dense forest.
+F Tourists love this sand beach.~sand~sandy~A sandy beach.
+F I want to escape the hustle and busy of the city.~busy~bustle~The hustle and bustle.
+F We rode through the surroundings villages.~surroundings~surrounding~Trước danh từ dùng surrounding, không s.
+Y Đi xe ngang đèo, cảnh quá đẹp:~Can we stop and admire the view? / Can we stop and look the view? / Can we stop and see at the view? / Can we stop and watch out the view?~Dừng lại ngắm cảnh được không? / (look cần at) / (see không có at) / (watch out là coi chừng)~Admire the view.
+Y Bạn kể vừa thấy người nổi tiếng thoáng qua:~I caught a glimpse of her! / I caught a look at of her! / I took a glimpse her! / I made a sight of her!~Mình thoáng thấy cổ! / (sai cụm) / (dùng catch, có of) / (sai cụm)~Catch a glimpse of.
+Y Gọi lễ tân hỏi phòng:~Do you have a room with a view of the sea? / Do you have a room with a view to sea? / Do you have a room with a sight of sea? / Do you have a room with a sea scenery?~Có phòng nhìn ra biển không? / (dùng of the) / (sai từ) / (scenery không có a)~A view of the sea.
+Y Bạn mệt vì phố xá, rủ đi trốn:~Let’s escape the hustle and bustle. / Let’s escape the hustling and busy. / Let’s escape the hurry and bus. / Let’s escape the hustle and busy.~Trốn khỏi ồn ào phố xá đi. / (sai cụm) / (sai cụm) / (sai: bustle)~The hustle and bustle.
+Y Bạn khen Ninh Bình với khách nước ngoài:~The scenery is breathtaking. It’s beautiful scenery! / The sceneries are breathtaking there! / It is a breathtaking sceneries! / It has a very scenery!~Phong cảnh đẹp nghẹt thở. Cảnh đẹp lắm! / (scenery không s) / (không a, không s) / (sai nghĩa)~Breathtaking scenery.
+Y Họp dân cư, bạn phản đối xây nhà máy:~It will destroy the countryside. / It will destroy countrysides. / It will break the countryside. / It will kill down the countryside.~Nó sẽ phá huỷ miền quê. / (không s) / (break là làm vỡ) / (sai cụm)~Destroy the countryside.
+V The red boat~Chiếc thuyền đỏ~We were lost. {The narrow road} wound along {the edge of a dense forest}, and it was getting dark. Then we rounded a bend and {caught sight of} the sea. Below us was {a secluded beach} with one red boat on it. An old man was sitting there, {enjoying the view}. “You’re lost,” he said. “Everyone who finds this place is lost.” He gave us fish and bread. Behind him, an old lighthouse {lay in ruins}. “I kept the light for thirty years,” he said. We {took a picture of} him with his boat. We’ve looked for {that quiet beach} three times since then. We have never found it again.~Tụi mình bị lạc. Con đường hẹp uốn dọc bìa rừng rậm, trời thì tối dần. Rồi qua khúc cua, tụi mình chợt thấy biển. Bên dưới là một bãi biển vắng với một chiếc thuyền đỏ. Một ông cụ ngồi đó ngắm cảnh. “Các cháu bị lạc rồi,” ông nói. “Ai tìm ra chỗ này cũng là người đi lạc.” Ông cho tụi mình cá và bánh mì. Sau lưng ông, ngọn hải đăng cũ nằm trong đổ nát. “Ông giữ ngọn đèn đó ba mươi năm,” ông nói. Tụi mình chụp hình ông với chiếc thuyền. Từ đó tụi mình đã đi tìm bãi biển ấy ba lần. Chưa lần nào tìm lại được.

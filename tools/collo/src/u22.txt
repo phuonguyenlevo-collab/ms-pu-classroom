@@ -1,0 +1,199 @@
+U 22~Eating and drinking~Đói muốn xỉu, ăn vặt lót dạ, bữa cơm nhà nấu, món chế biến sẵn. Chủ đề này ngày nào cũng nói, học xong là tả bữa ăn nghe ngon hẳn.
+S Các loại đồ ăn~Đồ ăn vặt, đồ ăn sẵn, đồ tươi.
+S Bữa ăn~Ăn nhẹ, ăn đàng hoàng, cơm nhà.
+S Đói và khát~Đói muốn xỉu, ăn khoẻ, ngang bụng.
+S Đi ăn ngoài~Giá cả, ẩm thực, và chuyện xui.
+K a hearty breakfast~bữa sáng no nê
+K organic food~thực phẩm hữu cơ
+K food additives~phụ gia thực phẩm
+K GM foods~thực phẩm biến đổi gien
+K perishable food~đồ ăn mau hỏng
+K a slap-up meal~bữa ăn hoành tráng (Anh)
+C junk food~ˈdʒʌŋk ˌfuːd~đồ ăn nhanh, không tốt~hamburger~1~eat too much junk food~Đồ nhiều đường, mỡ, ít chất. Không đếm được: không nói “junk foods”.~Fast food là làm nhanh, junk food là không tốt cho sức khoẻ.~bad food~junk food~“junk” /dʒʌŋk/.~(junk|fast) food
+E No more junk food! Starting tomorrow. Maybe.~Không ăn vặt linh tinh nữa! Bắt đầu từ mai. Chắc vậy.
+E He lives on junk food and cola.~Ảnh sống bằng đồ ăn nhanh và nước ngọt.
+E Junk food tastes best at midnight.~Đồ ăn vặt ngon nhất lúc nửa đêm.
+E Schools should stop selling junk food.~Trường học nên ngừng bán đồ ăn không lành mạnh.
+T Trẻ em ăn quá nhiều đồ ăn nhanh không tốt.~{Children|Kids} eat too much junk food
+T Trường học không nên bán đồ ăn vặt không lành mạnh.~Schools {shouldn't|should not} sell junk food
+G My dentist loves {junk food}. It pays for his boat.~Nha sĩ của mình mê đồ ăn vặt. Nhờ nó mà ông mua được thuyền.
+C a ready meal~ə ˌredi ˈmiːl~đồ ăn làm sẵn, chỉ cần hâm~bento box~~a ready meal~Mua ở siêu thị, bỏ lò vi sóng là xong. Mỹ hay nói TV dinner, frozen dinner.~Instant noodles là mì gói, không phải ready meal.~a finished meal~a ready meal~“ready” /ˈredi/, “meal” /miːl/ dài.~ready (meal|meals)
+E I’m too tired to cook. Ready meal?~Mệt quá không nấu nổi. Ăn đồ làm sẵn nha?
+E This ready meal looks nothing like the picture.~Món làm sẵn này chẳng giống hình chút nào.
+E She can turn a ready meal into a dinner party.~Cô ấy biến đồ ăn sẵn thành bữa tiệc được luôn.
+E Many ready meals contain a lot of salt.~Nhiều món làm sẵn chứa rất nhiều muối.
+T Tôi thường mua đồ ăn làm sẵn khi bận.~I [often|usually] buy {ready meals|a ready meal} when {I'm|I am} busy
+T Đồ ăn làm sẵn chứa nhiều muối.~Ready meals {contain|have} {a lot of|lots of} salt
+G {A ready meal} takes four minutes and no love.~Đồ ăn sẵn mất bốn phút và không cần tình yêu.
+C processed food~ˌprɑːsest ˈfuːd~thực phẩm chế biến sẵn~canned food~~processed food(s) ↔ fresh food~Xúc xích, đồ hộp, bánh gói. Từ khoá của đề Health.~Processed là đã qua xử lý, khác cooked là nấu chín.~made-ready foods~processed food~PRO-cessed, nhấn đầu.~processed (\w+ )?(food|foods|meat)
+E If it lasts ten years, it’s processed food.~Cái gì để được mười năm thì là đồ chế biến sẵn.
+E I’ve stopped eating processed meat.~Mình ngưng ăn thịt chế biến sẵn rồi.
+E Grandma calls processed food “plastic dinner”.~Bà gọi đồ chế biến sẵn là “bữa tối bằng nhựa”.
+E Eating too much processed food can cause obesity.~Ăn quá nhiều đồ chế biến sẵn có thể gây béo phì.
+T Thực phẩm chế biến sẵn không tốt cho sức khoẻ.~Processed {food is|foods are} {bad for|not good for} [your|our|the] health~Processed {food isn't|foods aren't} good for [your|our] health~Processed {food is|foods are} bad for {you|us}
+T Tôi cố ăn ít thực phẩm chế biến sẵn hơn.~I try to eat less processed food~{I'm|I am} trying to eat less processed food
+G Our great-grandparents never saw {processed food}.~Ông bà cố của mình chưa từng thấy đồ chế biến sẵn.
+C fresh produce~ˌfreʃ ˈproʊduːs~rau củ, nông sản tươi~leafy green~1~fresh / dairy / local produce~Danh từ produce (nông sản) nhấn đầu, động từ produce nhấn sau.~Produce không đếm được. Hàng công nghiệp mới là products.~fresh products of farm~fresh produce~PRO-duce (danh từ), pro-DUCE (động từ).~((fresh|dairy|local|organic) (\w+ )?(produce|vegetables|fruit|food|fish|bread|milk))
+E The market has amazing fresh produce.~Chợ có rau củ tươi ngon lắm.
+E We buy fresh fish from a man called Fred.~Tụi mình mua cá tươi của chú tên Fred.
+E Local produce tastes of real sunshine.~Rau trái địa phương có vị của nắng thật.
+E Buying local produce supports farmers.~Mua nông sản địa phương là ủng hộ nông dân.
+T Chợ này bán rau củ rất tươi.~This market sells very fresh {vegetables|produce}~This market sells [very] fresh {produce|vegetables}
+T Tôi thích mua nông sản địa phương.~I {like|prefer} {buying|to buy} local produce
+G Get up early for {the fresh produce}.~Muốn mua rau củ tươi thì dậy sớm.
+C a quick snack~ə ˌkwɪk ˈsnæk~ăn nhẹ lót dạ~pretzel~1~have / grab a quick snack; a light meal~Snack là món ăn vặt giữa bữa. Bữa nhẹ: a light meal.~Grab a snack nghe rất đời thường.~a fast snack meal~a quick snack~“quick” /kwɪk/.~((quick|healthy|light|little|late-night|grab a|have a) (\w+ )?(snack|snacks|meal|lunch|bite|supper))
+E Let’s grab a snack before the film.~Kiếm gì ăn lót dạ trước khi vô phim đi.
+E A quick snack? You ate a whole chicken!~Ăn nhẹ hả? Bạn ăn nguyên con gà mà!
+E I just want a light meal tonight.~Tối nay mình chỉ muốn ăn nhẹ thôi.
+E Nuts are a healthy snack for children.~Các loại hạt là món ăn vặt lành mạnh cho trẻ.
+T Chúng ta ăn nhẹ gì đó đi.~Let's {have|grab|get} a [quick] snack
+T Tôi chỉ ăn một bữa trưa nhẹ.~I only {had|have|eat|ate} a light lunch~I just {had|have} a light lunch
+G There’s time for {a quick snack} before class.~Còn kịp ăn nhẹ trước giờ học.
+C a decent meal~ə ˌdiːsnt ˈmiːl~bữa ăn đàng hoàng~pot of food~1~a decent / proper / substantial meal~Decent: tử tế, đủ no. Than đói thì nói: I need a proper meal!~Substantial là nhiều, no; decent là ra hồn.~a good-manner meal~a decent meal~DE-cent /ˈdiːsnt/.~(decent|proper|substantial|slap-up|hearty|big) (\w+ )?(meal|meals|lunch|breakfast|dinner)
+E I haven’t had a decent meal all week.~Cả tuần nay mình chưa ăn bữa nào ra hồn.
+E Crisps aren’t dinner. Eat a proper meal!~Khoai tây chiên đâu phải bữa tối. Ăn cho đàng hoàng!
+E They serve a hearty breakfast until noon.~Họ bán bữa sáng no nê tới tận trưa.
+E Every child deserves a decent meal at school.~Trẻ nào cũng đáng được ăn đàng hoàng ở trường.
+T Tôi cần một bữa ăn đàng hoàng.~I need a {decent|proper} meal
+T Chúng tôi đã ăn một bữa sáng no nê.~We {had|ate} a {hearty|big|substantial} breakfast
+G After the hike, we wanted {a decent meal}.~Leo núi xong, tụi mình muốn ăn một bữa ra trò.
+C home-cooked food~ˌhoʊm kʊkt ˈfuːd~cơm nhà, đồ ăn nhà nấu~cooking~1~home-cooked food / a home-cooked meal~Tự nấu ở nhà. Bánh, mứt, sữa chua thì hay nói homemade.~Không nói “house food”.~house cooking food~home-cooked food~HOME-cooked /kʊkt/.~((home-cooked|homemade|home-made) (\w+ )?(food|meal|meals|soup|bread|cake|jam|pizza|dishes))
+E Nothing beats home-cooked food.~Không gì bằng cơm nhà.
+E I miss Mum’s home-cooked meals so much.~Mình nhớ cơm mẹ nấu quá.
+E Is this homemade soup? Can I live here?~Súp nhà nấu hả? Cho mình ở đây luôn được không?
+E Families who share home-cooked meals talk more.~Gia đình ăn cơm nhà cùng nhau trò chuyện nhiều hơn.
+T Tôi nhớ những bữa cơm nhà.~I miss home-cooked {food|meals}
+T Đồ ăn nhà nấu tốt cho sức khoẻ hơn đồ ăn nhanh.~Home-cooked food is healthier than fast food~Home-cooked meals are healthier than fast food
+G The café sells {home-cooked food} on old plates.~Quán bán đồ ăn nhà nấu, bày trên mấy cái dĩa cũ.
+C a balanced diet~ə ˌbælənst ˈdaɪət~chế độ ăn cân bằng~green salad~1~eat / have a balanced diet~Diet là những gì bạn ăn hằng ngày. Ăn kiêng: go on a diet.~Dùng eat hoặc have, không dùng do.~do a balance diet~eat a balanced diet~BA-lanced, kết /nst/.~((balanced|healthy|poor|vegetarian) diet|on a diet|healthy eating)
+E I eat a balanced diet. A cake in each hand.~Mình ăn uống cân bằng. Mỗi tay một cái bánh.
+E She’s on a diet, so hide the chocolate.~Cổ đang ăn kiêng, giấu sô-cô-la đi.
+E A healthy diet doesn’t have to be boring.~Ăn uống lành mạnh đâu nhất thiết phải chán.
+E Doctors advise people to eat a balanced diet.~Bác sĩ khuyên mọi người ăn uống cân bằng.
+T Bạn nên ăn uống cân bằng.~You should {eat|have} a balanced diet
+T Cô ấy đang ăn kiêng.~{She's|She is} on a diet
+G Sleep, water, and {a balanced diet}. That’s the secret.~Ngủ, uống nước, ăn uống cân bằng. Bí quyết chỉ vậy.
+C dying of hunger~ˌdaɪɪŋ əv ˈhʌŋɡər~đói muốn xỉu~drooling face~1~I’m dying of hunger / I’m starving!~Nói quá cho vui. Khát: I’m dying of thirst.~Of hunger, không phải because hunger.~dying because hungry~dying of hunger~HUN-ger /ˈhʌŋɡər/, đọc rõ /ɡ/.~(d(ie|ies|ied|ying) of (hunger|thirst|boredom)|starving)
+E I’m dying of hunger! When’s dinner?~Mình đói muốn xỉu! Chừng nào ăn tối?
+E We’re starving. Is that cake for anyone?~Tụi mình đói quá. Bánh đó có ai ăn không?
+E I’m dying of thirst. Any water?~Mình khát khô cổ. Có nước không?
+E Nobody should die of hunger today.~Thời nay không ai đáng phải chết đói.
+T Tôi đói muốn xỉu.~{I'm|I am} dying of hunger~{I'm|I am} starving
+T Tôi khát khô cổ.~{I'm|I am} dying of thirst
+G “{I’m dying of hunger},” said the cat, after lunch.~“Đói muốn xỉu,” con mèo nói, sau bữa trưa.
+C a healthy appetite~ə ˌhelθi ˈæpɪtaɪt~ăn khoẻ, ăn ngon miệng~meat on bone~~have a healthy / good appetite; lose your appetite~Khen (hoặc chọc khéo) ai ăn khoẻ.~Trước khi ăn người Anh nói Enjoy your meal, không nói “Good appetite”.~eat very strong~have a healthy appetite~AP-pe-tite /ˈæpɪtaɪt/.~((healthy|good|big|huge|small) appetite|(lose|lost|losing) (my|your|his|her) appetite)
+E Your baby has a healthy appetite. That’s my finger!~Em bé ăn khoẻ ghê. Ngón tay mình đó!
+E I lost my appetite when I saw the bill.~Thấy hoá đơn xong mình hết muốn ăn.
+E Swimming gives me a huge appetite.~Bơi xong mình ăn như hổ.
+E A good appetite is often a sign of good health.~Ăn ngon miệng thường là dấu hiệu khoẻ mạnh.
+T Em trai tôi ăn rất khoẻ.~My [{little|younger}] brother has a {healthy|good|big|huge} appetite
+T Tôi mất cảm giác thèm ăn khi bị ốm.~I {lose|lost} my appetite when {I'm|I am|I was} {ill|sick}
+G Farm work gives you {a healthy appetite}.~Làm nông thì ăn rất khoẻ.
+C spoil your appetite~ˌspɔɪl jər ˈæpɪtaɪt~làm ngang bụng~cookie~~Crisps will spoil your appetite.~Ăn vặt trước bữa làm mất ngon. Câu mẹ nói với con cả thế giới.~Spoil còn là làm hư: spoil a child, spoil a film.~destroy your eating~spoil your appetite~“spoil” /spɔɪl/.~(spoil(s|ed|t|ing)?|ruin(s|ed|ing)?) (your|my|his|her|the|their|our) (\w+ )?(appetite|dinner|lunch|meal|evening|film|party|fun)
+E No biscuits! You’ll spoil your appetite.~Không ăn bánh quy! Ngang bụng bây giờ.
+E Don’t spoil the film! I haven’t seen it.~Đừng nói trước nội dung phim! Mình chưa coi.
+E Six samosas spoiled my appetite. Worth it.~Sáu cái bánh gối làm mình ngang bụng. Mà đáng.
+E Sweet drinks before meals can spoil your appetite.~Uống nước ngọt trước bữa ăn làm mất ngon miệng.
+T Đừng ăn kẹo, con sẽ bị ngang bụng đó.~Don't eat {sweets|candy}[,] {it'll|it will|they'll|they will|you'll|you will} spoil your appetite
+T Trời mưa làm hỏng bữa trưa ngoài trời của chúng tôi.~The rain spoiled our {picnic lunch|lunch outside|outdoor lunch|lunch}~The rain ruined our lunch
+G One big cookie can {spoil your appetite}.~Một cái bánh quy to là đủ ngang bụng.
+C a soft drink~ə ˌsɔːft ˈdrɪŋk~nước ngọt, nước không cồn~cup with straw~1~a soft drink ↔ an alcoholic drink; a refreshing drink~Không có cồn: cola, nước cam, trà đá.~“Sweet water” là dịch từng chữ, người ta không hiểu.~a sweet water~a soft drink~“soft” đọc rõ /ft/.~((soft|refreshing|cold|hot|fizzy|alcoholic|sugary) (drink|drinks))
+E Do you want a soft drink or a coffee?~Bạn uống nước ngọt hay cà phê?
+E I need a cold drink and a chair. In that order.~Mình cần đồ uống lạnh và cái ghế. Theo thứ tự đó.
+E Coconut water is such a refreshing drink.~Nước dừa uống mát ghê.
+E Governments could put a tax on soft drinks.~Chính phủ có thể đánh thuế nước ngọt.
+T Bạn có muốn uống nước ngọt không?~{Would you like|Do you want} a soft drink
+T Trẻ em không nên uống quá nhiều nước ngọt.~{Children|Kids} {shouldn't|should not} drink too many soft drinks
+G All {soft drinks} are half price before six.~Trước sáu giờ nước ngọt giảm nửa giá.
+C Vietnamese cuisine~viˌetnəmiːz kwɪˈziːn~ẩm thực Việt Nam~steaming bowl~1~Vietnamese / French / international cuisine~Nói chung về ẩm thực một nước: cuisine, food, cooking. Một bữa ở quán: a Chinese meal.~Không nói “world-wide food”: international food.~Vietnam cuisine~Vietnamese cuisine~cui-SINE /kwɪˈziːn/, nhấn sau.~((vietnamese|french|chinese|thai|mexican|indian|italian|japanese|korean|international|local) (cuisine|food|cooking|meal|dishes))
+E Vietnamese food is my answer to everything.~Đồ ăn Việt là câu trả lời của mình cho mọi chuyện.
+E We had a Mexican meal, and my mouth’s on fire.~Tụi mình ăn đồ Mexico, miệng mình cháy luôn.
+E Her French cooking is mostly butter.~Món Pháp cô ấy nấu toàn bơ.
+E Vietnamese cuisine is famous for its fresh herbs.~Ẩm thực Việt Nam nổi tiếng nhờ rau thơm tươi.
+T Ẩm thực Việt Nam nổi tiếng khắp thế giới.~Vietnamese {cuisine|food} is famous {all over|around|throughout} the world
+T Tối qua chúng tôi ăn đồ Ý.~We {had|ate} {an Italian meal|Italian food} last night~Last night[,] we {had|ate} {an Italian meal|Italian food}
+G Every city has its own idea of {Vietnamese cuisine}.~Mỗi thành phố hiểu ẩm thực Việt một kiểu.
+C reasonably priced~ˌriːznəbli ˈpraɪst~giá phải chăng~coin~1~reasonably priced; the set menu~Giá hợp lý. Set menu: thực đơn cố định giá, thường rẻ hơn gọi món lẻ.~Trạng từ reasonably + priced. Không nói “reasonable priced”.~reasonable priced~reasonably priced~REA-so-na-bly, nhấn đầu.~(reasonably[- ]priced|reasonable prices?|set menu)
+E It’s tasty, quick and reasonably priced.~Ngon, nhanh, giá phải chăng.
+E The set menu’s only eight dollars!~Thực đơn cố định có tám đô thôi!
+E They sell reasonably priced fish by the sea.~Họ bán cá giá phải chăng ngay bờ biển.
+E Workers need reasonably priced places to eat.~Người đi làm cần chỗ ăn giá phải chăng.
+T Nhà hàng này ngon và giá phải chăng.~This restaurant is {good|tasty|delicious} and reasonably priced~The food {at|in} this restaurant is {good|tasty|delicious} and reasonably priced
+T Tôi sẽ chọn thực đơn cố định.~{I'll|I will} have the set menu
+G {Reasonably priced} and full of students. A good sign.~Giá mềm, toàn sinh viên. Dấu hiệu tốt.
+C food poisoning~ˈfuːd ˌpɔɪzənɪŋ~ngộ độc thực phẩm~face vomiting~1~get / have food poisoning (from sth)~Không có a. Do ăn món gì: from.~Đồ mau hỏng: perishable food, nhớ cất tủ lạnh.~have a poison food~get food poisoning~FOOD poi-so-ning, nhấn đầu.~food poisoning
+E I got food poisoning from an egg sandwich.~Mình bị ngộ độc vì bánh mì trứng.
+E Don’t eat that! Do you want food poisoning?~Đừng ăn cái đó! Muốn ngộ độc hả?
+E Half the wedding had food poisoning.~Nửa đám cưới bị ngộ độc thực phẩm.
+E Dirty kitchens are a common cause of food poisoning.~Bếp bẩn là nguyên nhân phổ biến gây ngộ độc.
+T Tôi bị ngộ độc thực phẩm sau bữa tiệc.~I {got|had} food poisoning after the party
+T Anh ấy bị ngộ độc thực phẩm vì ăn hải sản.~He {got|had} food poisoning from [eating|the] seafood~He {got|had} food poisoning from seafood
+G Keep fish cold, or you’ll get {food poisoning}.~Nhớ để cá lạnh, không là ngộ độc.
+C a gourmet meal~ə ˌɡʊrmeɪ ˈmiːl~bữa ăn cao cấp, tinh tế~fork and knife with plate~~a gourmet meal / restaurant / burger~Đồ ăn ngon, nấu cầu kỳ, bày đẹp.~Chữ t trong gourmet câm vì gốc Pháp.~a gourmet’s meal~a gourmet meal~“gourmet” /ˈɡʊrmeɪ/, t câm.~gourmet (\w+ )?(meal|meals|food|restaurant|burgers?|coffee|dinner|kitchen|chef)
+E Three peas on a huge plate. A gourmet meal!~Ba hạt đậu trên cái dĩa to. Bữa ăn cao cấp đó!
+E My brother makes gourmet burgers in a van.~Anh mình làm burger cao cấp trên xe bán hàng.
+E I can’t cook a gourmet meal, but I can fry an egg.~Mình không nấu được món cầu kỳ, nhưng chiên trứng thì được.
+E Gourmet food is not always better for you.~Đồ ăn cao cấp chưa chắc tốt cho sức khoẻ hơn.
+T Anh ấy nấu cho chúng tôi một bữa ăn thượng hạng.~He {cooked|made} us a gourmet meal~He {cooked|made} a gourmet meal for us
+T Họ mở một nhà hàng cao cấp trên xe tải.~They opened a gourmet restaurant in a {truck|van}
+G He turned old bread into {a gourmet meal}.~Anh ấy biến bánh mì cũ thành món thượng hạng.
+D street~Đi tìm chỗ ăn~Hai bạn đứng giữa phố ẩm thực.
+Z sad~Hana, I’m {dying of hunger}. Pick a place, any place.~Hana, mình đói muốn xỉu. Chọn đại chỗ nào đi.
+H calm~How about {a quick snack} first? And then we think.~Ăn nhẹ gì trước nha? Rồi mình tính.
+Z worry~No! It’ll {spoil my appetite}!~Không! Ngang bụng mất!
+H calm~You’re right. We need {a decent meal}.~Bạn nói đúng. Tụi mình cần ăn đàng hoàng.
+Z ask~That noodle place? It’s {reasonably priced}.~Quán mì kia thì sao? Giá mềm lắm.
+H worry~Isn’t that where I got {food poisoning}?~Chỗ đó không phải mình từng bị ngộ độc hả?
+Z calm~That was the old fridge. They’ve bought a new one.~Đó là tại cái tủ lạnh cũ. Họ mua cái mới rồi.
+H tease~I’ve never been so happy about a fridge.~Chưa bao giờ mình vui vì một cái tủ lạnh vậy.
+Z cheer~Two big bowls, please! And one for my friend!~Cho em hai tô lớn! Với một tô cho bạn em!
+D kitchen~Món cầu kỳ~Zoe xem ti vi rồi muốn nấu món sang.
+Z cheer~Tonight, I’m cooking {a gourmet meal}!~Tối nay mình nấu món thượng hạng!
+H ask wow~You? You burn cereal!~Bạn á? Bạn làm cháy cả ngũ cốc mà!
+Z calm~I’ve got {fresh produce}, French music, and a tall hat.~Mình có rau củ tươi, nhạc Pháp, và cái nón cao.
+H worry~Zoe. Is the pan supposed to be on fire?~Zoe. Cái chảo cháy vậy là đúng bài hả?
+Z wow~It’s called flambé! No, wait. Water! Water!~Cái đó gọi là flambé! Khoan. Nước! Nước!
+H calm~Okay, it’s out. So is the dinner.~Rồi, tắt lửa rồi. Bữa tối cũng tắt luôn.
+Z sad ask~Do we have any {ready meals}?~Nhà mình có đồ ăn làm sẵn không?
+H joy~Two lasagnes. I bought them this morning. I know you.~Hai phần mì Ý. Mua hồi sáng. Mình rành bạn quá mà.
+D clinic~Đi khám sức khoẻ~Bác sĩ hỏi Zoe ăn uống thế nào.
+H ask~So, what did the doctor say?~Rồi bác sĩ nói sao?
+Z sad~No more junk food. No more {soft drinks}.~Không đồ ăn vặt. Không nước ngọt.
+H warm~She’s right. You need {a balanced diet}.~Bác sĩ nói đúng đó. Bạn cần ăn uống cân bằng.
+Z tease~{Junk food}? Me? Mint ice cream is green.~Đồ ăn vặt á? Mình á? Kem bạc hà màu xanh.
+H calm~That’s {processed food} with a leaf on the box.~Cái đó là đồ chế biến sẵn có hình chiếc lá trên hộp.
+Z worry~She also said I have {a healthy appetite}. Was that an insult?~Bác sĩ còn nói mình ăn khoẻ. Đó là chê hả?
+H joy~You ate her biscuits, didn’t you?~Bạn ăn bánh quy của bác sĩ rồi đúng không?
+Z calm~They were on the desk. I’m only human.~Bánh để trên bàn. Mình cũng là người thôi mà.
+D tea~Cơm mẹ nấu~Mẹ Hana gửi lên một thùng đồ ăn.
+H wow joy~Mum sent a box! Look how heavy it is!~Mẹ gửi cho mình một thùng nè! Nặng chưa kìa!
+Z ask~Is that {home-cooked food}? For us?~Cơm nhà nấu hả? Cho tụi mình hả?
+H warm~Braised fish, pickles, and a letter about scarves.~Cá kho, dưa chua, với một lá thư nhắc quàng khăn.
+Z warm~{Vietnamese food} makes me want to call my mum.~Đồ ăn Việt làm mình muốn gọi cho mẹ.
+H sad warm~The fish tastes exactly like Sundays.~Món cá có vị y như ngày chủ nhật.
+Z calm~Then let’s eat it slowly.~Vậy mình ăn chậm chậm thôi.
+H ask~Slowly? Where did the pickles go?~Chậm hả? Dưa chua đâu mất rồi?
+Z tease~What pickles?~Dưa chua nào?
+M I’m ___ of hunger. Let’s eat!~dying/dead/death/died~đang chết (đói muốn xỉu)/đã chết/cái chết/đã chết (quá khứ)~Dying of hunger.
+M Sweets will ___ your appetite.~spoil/break/hurt/fall~làm hỏng/làm vỡ/làm đau/rơi~Spoil your appetite.
+M She got food ___ from old rice.~poisoning/poisonous/poisoned/poisoner~sự ngộ độc/có độc/bị bỏ độc/kẻ đầu độc~Food poisoning.
+M It’s important to eat a ___ diet.~balanced/balancing/equal/flat~cân bằng/đang giữ thăng bằng/bằng nhau/phẳng~A balanced diet.
+M The food was tasty and ___ priced.~reasonably/reasonable/reason/reasoning~một cách hợp lý/hợp lý (tính từ)/lý do/lập luận~Reasonably priced.
+M You can’t live on ___ food!~junk/trash/dust/poor~(đồ ăn) không lành mạnh/rác/bụi/nghèo~Junk food.
+M The farm shop sells fresh ___.~produce/producer/production/producing~nông sản/người sản xuất/sự sản xuất/đang sản xuất~Fresh produce.
+M I haven’t had a ___ meal since Monday.~decent/describe/descent/recent~ra hồn/miêu tả/sự đi xuống/gần đây~A decent meal.
+F I’m dying from hunger. Is lunch ready?~from~of~Die of hunger.
+F The menu is reasonable priced.~reasonable~reasonably~Trạng từ reasonably.
+F She has a strong appetite for a small girl.~strong~healthy,good,big,huge~A healthy appetite.
+F Mum’s house-cooked food is the best.~house-cooked~home-cooked~Home-cooked food.
+F He is in a diet, so no cake.~in~on~On a diet.
+F She got food poison after the picnic.~poison~poisoning~Food poisoning.
+F We had a fast snack at the station.~fast~quick,light~A quick snack.
+F I always eat a balance diet.~balance~balanced~Tính từ balanced.
+Y Bạn đói lả, vô nhà là la lên:~I’m dying of hunger! / I’m dead for hungry! / I’m so hunger! / I have very hungry!~Đói muốn xỉu! / (sai cụm) / (hunger là danh từ) / (dùng be hungry)~Dying of hunger.
+Y Con nít xin kẹo trước giờ cơm:~No, you’ll spoil your appetite. / No, you’ll break your eating. / No, you’ll damage your hungry. / No, you’ll lost your stomach.~Không, ngang bụng bây giờ. / (sai cụm) / (sai từ loại) / (sai ngữ pháp)~Spoil your appetite.
+Y Khen quán mới mở gần trường:~It’s tasty and reasonably priced. / It’s tasty and reasonable money. / It’s tasty and the price is cheaply. / It’s tasty and right costing.~Ngon mà giá phải chăng. / (sai cụm) / (sai từ loại) / (sai cụm)~Reasonably priced.
+Y Bạn nghỉ học vì ăn nhằm sò cũ:~I got food poisoning from the seafood. / I got poison foods by the seafood. / I was a food poison. / I ate poisoning.~Mình bị ngộ độc vì hải sản. / (sai cụm) / (sai nghĩa) / (sai cụm)~Get food poisoning from.
+Y Rủ bạn ăn nhẹ trước giờ học:~Let’s grab a quick snack. / Let’s catch a fast eat. / Let’s do a small food. / Let’s take a speed meal.~Kiếm gì ăn nhẹ đi. / (sai cụm) / (sai cụm) / (sai cụm)~Grab a quick snack.
+Y Speaking: bạn giữ sức khoẻ ra sao?~I try to eat a balanced diet. / I try to do a balance diet. / I try to make a diet balance. / I try to eat balancedly.~Tôi cố ăn uống cân bằng. / (dùng eat, và balanced) / (sai trật tự) / (từ không có thật)~Eat a balanced diet.
+V The noodle cart~Xe mì~Mr Ba’s noodle cart was old, slow and {reasonably priced}. One night a famous critic stopped there, {starving}. He was tired of {gourmet meals} with three peas. He only wanted {a decent meal}. Mr Ba gave him soup made with {local produce} and his mother’s recipe. The critic had {lost his appetite} years ago. That night he ate three bowls. “What’s your secret?” he asked. “{Fresh vegetables}, no {processed food},” said Mr Ba. “And no hurry.” The critic wrote only one line in his newspaper: “I have found {home-cooked food} on wheels.” He never said where. He didn’t want to queue.~Xe mì của ông Ba cũ, chậm và giá phải chăng. Một đêm, một nhà phê bình ẩm thực nổi tiếng ghé lại, đói lả. Ông chán những bữa ăn cao cấp có ba hạt đậu. Ông chỉ muốn một bữa ra hồn. Ông Ba cho ông tô mì nấu bằng rau trái địa phương theo công thức của mẹ. Nhà phê bình đã mất cảm giác ngon miệng từ nhiều năm trước. Đêm đó ông ăn ba tô. “Bí quyết của ông là gì?” ông hỏi. “Rau tươi, không dùng đồ chế biến sẵn,” ông Ba nói. “Và không vội.” Nhà phê bình chỉ viết một dòng trên báo: “Tôi đã tìm thấy cơm nhà trên bốn bánh xe.” Ông không nói ở đâu. Ông không muốn phải xếp hàng.

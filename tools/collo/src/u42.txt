@@ -1,0 +1,198 @@
+U 42~Distance and size~Xa gần, to nhỏ, cao thấp. Học xong là hết phân vân high hay tall, big hay large.
+S Xa và gần~Đi bộ tới được, khá xa, nơi xa xôi, nhìn thật gần.
+S Lớn và nhỏ~Số lượng lớn, tăng nhẹ, giá thấp, quy mô lớn.
+S High hay tall~Toà nhà cao, núi cao, rất nhiều, vấn đề lớn.
+S Người và lời nói~Em trai, tán gẫu, gầy nhom, sách dày cộp.
+K a neighbouring town~thị trấn lân cận
+K high heels~giày cao gót
+K high tide~lúc triều cường
+K a slim book~cuốn sách mỏng
+K a minor difference~khác biệt nhỏ
+K make someone look small~làm ai bẽ mặt
+C within walking distance~wɪˌðɪn ˈwɔːkɪŋ ˌdɪstəns~trong tầm đi bộ~footprints~1~within walking / commuting distance (of sth)~Within: trong phạm vi. Theo sau là OF.~Commuting distance: đi làm hằng ngày được.~in the walk distance~within walking distance~WAL-king DIS-tance, l câm.~((walking|commuting|driving|cycling) distance)
+E I live within walking distance of three bakeries. Help.~Nhà mình đi bộ tới được ba tiệm bánh. Cứu.
+E Is the moon within walking distance? Asking for my son.~Đi bộ tới mặt trăng được không? Hỏi giùm con trai mình.
+E Everything she loves is within walking distance.~Mọi thứ bà yêu đều đi bộ là tới.
+E The hotel is within walking distance of the beach.~Khách sạn đi bộ ra biển được.
+T Trường học cách nhà tôi vài bước đi bộ.~The school is within walking distance of my {house|home}~My school is within walking distance of my {house|home}
+T Khách sạn của chúng tôi gần biển, đi bộ được.~Our hotel is within walking distance of the {beach|sea}
+G They chose a house {within walking distance} of the lake.~Họ chọn căn nhà đi bộ ra hồ được.
+C a long distance~ə ˌlɔːŋ ˈdɪstəns~quãng đường xa~motorway~~a long / short / considerable distance (from); cover a distance~Considerable distance: khá xa, trang trọng. Đi được bao xa: cover.~From a distance: nhìn từ xa.~a far distance~a long distance~“distance” /ˈdɪstəns/.~((long|short|considerable|great|safe) distance|cover(s|ed|ing)? (a |the |about |over )?(\w+ )?(\w+ )?(distance|kilometres|miles)|(from|in|at) (a|the) distance)
+E The snail covered a long distance: my whole salad.~Con ốc sên đi được quãng đường dài: hết dĩa rau của mình.
+E From a distance, that scarecrow looks like my ex.~Nhìn từ xa, con bù nhìn đó giống người yêu cũ của mình.
+E Keep a safe distance! She’s icing the cake!~Giữ khoảng cách an toàn! Cổ đang phủ kem bánh!
+E The village is a long distance from the nearest hospital.~Ngôi làng cách bệnh viện gần nhất rất xa.
+T Nông trại cách thị trấn khá xa.~The farm is a {considerable|long} distance from the town
+T Chúng tôi đi được một quãng đường dài mỗi ngày.~We {covered|cover|travelled|travel} a long distance every day
+G Birds cover {a long distance} without a single map.~Chim bay quãng đường dài mà không cần tấm bản đồ nào.
+C far-off places~ˌfɑːr ɔːf ˈpleɪsɪz~những nơi xa xôi~globe showing europe-africa~~far-off / far-flung places; to the far corners of the world~Có chút lãng mạn, hay gặp trong truyện du lịch.~Đứng trước danh từ. Không nói: the place is far-off.~far away of places~far-off places~“far-off” nối /ˈfɑːrɔːf/.~(far[ -]?off|far[ -]?flung|farflung)
+E He sends postcards from far-off places, like the attic.~Ông gửi bưu thiếp từ những nơi xa xôi, như gác mái.
+E Dreaming of far-off places? Your bus is here.~Đang mơ những nơi xa xôi hả? Xe buýt tới rồi kìa.
+E Her spice drawer smells of far-flung islands.~Ngăn gia vị của bà có mùi của những hòn đảo xa.
+E She loves travelling to far-off places.~Cổ mê đi du lịch tới những nơi xa xôi.
+T Anh ấy luôn đi du lịch tới những nơi xa xôi.~{He's|He is} always travelling to {far-off|far-flung} places~He always travels to {far-off|far-flung} places
+T Tôi mơ về những nơi xa xôi.~I dream {of|about} {far-off|far-flung} places
+G The stamps told her of {far-off places} and cold hands.~Mấy con tem kể cho cổ nghe về nơi xa và những bàn tay lạnh.
+C at close range~ət ˌkloʊs ˈreɪndʒ~ở khoảng cách rất gần~magnifying glass tilted left~~see / photograph sth at close range~Close đọc /kloʊs/ (gần), không phải /kloʊz/ (đóng).~Hay dùng cho ảnh thú, súng, người nổi tiếng.~in close distance~at close range~“close” kết /s/.~(close range)
+E At close range, the famous painting has a fly on it.~Nhìn thật gần thì bức tranh nổi tiếng có con ruồi đậu.
+E I met a camel at close range. It ate my hat.~Mình gặp lạc đà ở cự ly gần. Nó ăn cái nón của mình.
+E She photographs bees at close range and says please.~Cổ chụp ong ở cự ly gần và có nói làm ơn.
+E We saw the lions at close range from the jeep.~Tụi mình ngồi xe jeep nhìn sư tử thật gần.
+T Tôi chưa bao giờ nhìn thấy voi gần như vậy.~{I've|I have} never seen an elephant at such close range~{I've|I have} never seen elephants at such close range
+T Anh ấy chụp ảnh con hổ ở cự ly gần.~He {photographed the tiger|took a photo of the tiger|took photos of the tiger} at close range
+G {At close range}, every grumpy face has a story.~Nhìn thật gần, gương mặt cau có nào cũng có chuyện.
+C a large number of~ə ˌlɑːrdʒ ˈnʌmbər əv~số lượng lớn~input numbers~1~a large number OF + đếm được; a large amount OF + không đếm được~Number: people, cars. Amount: money, water.~Large, KHÔNG dùng big number of.~a big number of people~a large number of people~LARGE NUM-ber.~((large|small|huge|tiny) (numbers?|amounts?|quantit(y|ies)) of|in (large|small) (numbers|quantities|amounts))
+E A large number of ducks have opinions about bread.~Một số lượng lớn vịt có ý kiến về bánh mì.
+E He put a small amount of soup in his large amount of salt.~Ảnh bỏ một ít súp vào một đống muối.
+E We bought ribbon in large quantities. Don’t ask.~Tụi mình mua ruy băng số lượng lớn. Đừng hỏi.
+E A large number of students study abroad.~Một số lượng lớn sinh viên đi du học.
+T Một số lượng lớn người sống ở thành phố.~A large number of people live in {cities|the city}
+T Họ đã chi một số tiền lớn cho bữa tiệc.~They spent a large amount of money on the party
+G {A large number of} umbrellas danced across the square.~Rất nhiều cây dù nhảy múa băng qua quảng trường.
+C a small increase~ə ˌsmɔːl ˈɪŋkriːs~tăng nhẹ~chart increasing~1~a small / large increase IN sth~Không nói a little increase. Vàng cho Task 1.~Danh từ nhấn IN-crease, động từ nhấn in-CREASE.~a little increase of price~a small increase in price~IN-crease.~(((small|large|slight|sharp|huge|big) (increase|decrease|rise|drop|fall)))
+E A small increase in cake led to a large increase in joy.~Tăng nhẹ lượng bánh dẫn tới tăng mạnh niềm vui.
+E There’s been a small increase in cats. Nine, to be exact.~Mèo có tăng nhẹ. Chính xác là chín con.
+E My salary saw a small increase and so did my shoes.~Lương mình tăng nhẹ, giày mình cũng vậy.
+E There was a small increase in the number of tourists.~Số lượng khách du lịch tăng nhẹ.
+T Có sự tăng nhẹ về số lượng học sinh.~There was a {small|slight} increase in the number of students
+T Giá cả tăng mạnh vào năm 2010.~There was a {large|sharp|big|huge} increase in prices in 2010
+G {A small increase} in kindness was noted on our street.~Trên đường mình, lòng tốt được ghi nhận là tăng nhẹ.
+C low prices~ˌloʊ ˈpraɪsɪz~giá thấp~money with wings~~low prices / wages / levels; high prices~Price đi với low, high. Không nói small, cheap price.~Đồ thì cheap, giá thì low.~cheap price~low price~“low” /loʊ/.~((low|high|lower|higher|lowest|highest) (prices?|wages?|levels?|salar(y|ies)|interest rates?))
+E Low prices, high shelves: I need a ladder.~Giá thấp, kệ cao: mình cần cái thang.
+E The low price made me suspicious. So did the smell.~Giá thấp làm mình nghi. Mùi cũng vậy.
+E Such high prices! Is the soup made of gold?~Giá cao dữ! Súp nấu bằng vàng hả?
+E Many people here have to live on low wages.~Nhiều người ở đây phải sống với mức lương thấp.
+T Siêu thị này nổi tiếng vì giá thấp.~This supermarket is famous for its low prices
+T Nhiều công nhân nhận lương thấp.~Many workers {get|earn|receive|have} low wages
+G {Low prices} and a warm hello kept the shop alive.~Giá thấp và lời chào ấm áp giữ cho tiệm sống được.
+C on a large scale~ɑːn ə ˌlɑːrdʒ ˈskeɪl~trên quy mô lớn~factory~~on a large / small scale; a large-scale project~Giới từ ON. Tính từ ghép: large-scale.~Bản đồ chi tiết: a large-scale map.~in a big scale~on a large scale~“scale” /skeɪl/.~((large|small|smaller|larger|grand|huge|global)[ -]?scale)
+E He makes mistakes, but on a small scale.~Ảnh cũng phạm lỗi, mà quy mô nhỏ thôi.
+E Grandma knits on a large scale. The bus has a jumper.~Bà đan len quy mô lớn. Xe buýt cũng có áo.
+E We need a large-scale plan and small-scale snacks!~Tụi mình cần kế hoạch quy mô lớn và đồ ăn vặt quy mô nhỏ!
+E Rice is grown on a large scale in the south.~Lúa được trồng trên quy mô lớn ở miền Nam.
+T Họ sản xuất cà phê trên quy mô lớn.~They {produce|make} coffee on a large scale
+T Đó là cùng một vấn đề nhưng trên quy mô nhỏ hơn.~{It's|It is} the same problem but on a smaller scale
+G They dreamed {on a large scale} in a very small kitchen.~Họ mơ quy mô lớn trong căn bếp rất nhỏ.
+C a tall building~ə ˌtɔːl ˈbɪldɪŋ~toà nhà cao~office building~1~tall people / trees / buildings~Tall: cao và mảnh, đo từ chân lên. Người luôn là tall.~Núi, giá, sóng thì dùng high.~a high man~a tall man~“tall” /tɔːl/.~((tall|taller|tallest) (\w+)|tall)
+E A very tall man sat in front of me. I watched his hat.~Một chú rất cao ngồi trước mình. Mình coi cái nón của chú.
+E She’s tall enough to talk to the giraffe properly.~Cổ đủ cao để nói chuyện đàng hoàng với hươu cao cổ.
+E Tall trees, short walk, long nap.~Cây cao, dạo ngắn, ngủ dài.
+E It is the tallest building in the city.~Đó là toà nhà cao nhất thành phố.
+T Anh trai tôi cao và gầy.~My {brother|older brother} is tall and {thin|slim}
+T Có nhiều toà nhà cao ở trung tâm thành phố.~There are {many|a lot of|lots of} tall buildings in the city centre
+G Between two {tall buildings}, someone hung a small moon.~Giữa hai toà nhà cao, ai đó treo một mặt trăng nhỏ.
+C a high mountain~ə ˌhaɪ ˈmaʊntən~ngọn núi cao~snow-capped mountain~1~high mountains / heels / tide; the high jump~High: cao so với mặt đất, mặt biển, hoặc mức độ.~Low tide: triều xuống.~tall mountains~high mountains~“mountain” /ˈmaʊntən/.~((high|highest|higher) (mountains?|walls?|hills?|heels|tide|jump|ceilings?)|low tide)
+E Grandma crossed a high mountain in high heels.~Bà băng qua núi cao bằng giày cao gót.
+E High tide stole our picnic and returned the forks.~Triều cường cuốn mất bữa dã ngoại rồi trả lại mấy cái nĩa.
+E He built a high wall, then asked for a window.~Ổng xây bức tường cao, rồi đòi mở cửa sổ.
+E Fansipan is the highest mountain in Vietnam.~Fansipan là ngọn núi cao nhất Việt Nam.
+T Fansipan là ngọn núi cao nhất Việt Nam.~Fansipan is the highest mountain in Vietnam
+T Tôi không thể đi bộ bằng giày cao gót.~I {can't|cannot} walk in high heels
+G Behind {the high mountains}, the radio only sings.~Sau những ngọn núi cao, radio chỉ biết hát.
+C a great deal of~ə ˌɡreɪt ˈdiːl əv~rất nhiều~money bag~1~a great deal of time / money / energy / enthusiasm~+ danh từ KHÔNG đếm được. Không nói large deal.~A great deal đứng cuối câu: rất nhiều. I miss you a great deal.~a big deal of time~a great deal of time~Nối “deal of” /ˈdiːləv/.~(great deal)
+E It takes a great deal of patience to dress a cat.~Mặc áo cho mèo cần rất nhiều kiên nhẫn.
+E He has a great deal of money and one friend: his fish.~Ổng có rất nhiều tiền và một người bạn: con cá.
+E She sang with a great deal of energy and no tune.~Cổ hát đầy năng lượng và không trúng nốt nào.
+E The project needs a great deal of time and money.~Dự án cần rất nhiều thời gian và tiền bạc.
+T Cô ấy có rất nhiều năng lượng.~She has a great deal of energy
+T Họ đã dành rất nhiều thời gian cho dự án.~They spent a great deal of time on the project
+G The smallest dog has {a great deal of} confidence.~Con chó nhỏ nhất có rất nhiều tự tin.
+C a major problem~ə ˌmeɪdʒər ˈprɑːbləm~vấn đề lớn~warning~1~a major / minor problem / difference / change / factor~Major: lớn, quan trọng. Minor: nhỏ. Từ vàng cho Task 2.~A little problem: nói nhẹ đi, đôi khi là đùa.~a main big problem~a major problem~MA-jor /ˈmeɪdʒər/.~((major|minor) (\w+)|little problem)
+E We have a minor problem. The oven’s on the roof.~Có vấn đề nhỏ thôi. Cái lò nướng đang trên mái nhà.
+E A major change: he now says “please” to the kettle.~Thay đổi lớn: giờ ảnh nói “làm ơn” với ấm nước.
+E There’s a little problem. How well can you swim?~Có vấn đề nhỏ xíu. Bạn bơi giỏi không?
+E Traffic is a major problem in big cities.~Giao thông là vấn đề lớn ở các thành phố lớn.
+T Ô nhiễm là một vấn đề lớn ở thành phố này.~Pollution is a major problem in this city
+T Chỉ có vài khác biệt nhỏ giữa hai cái này.~There are only a few minor differences between {the two|them}
+G {A major problem} looks smaller after breakfast.~Vấn đề lớn nhìn nhỏ hơn sau bữa sáng.
+C a little brother~ə ˌlɪtl ˈbrʌðər~em trai~boy~1~little / younger brother; big / older brother~Little: em. Không nói small brother.~Kiểu thương mến: poor little dog, nice little room.~my small brother~my little brother~“little” /ˈlɪtl/.~((little|big) (brother|sister|bro)|(poor|nice|dear|sweet|funny|cosy) little)
+E My little brother sold me my own bicycle.~Em trai mình bán cho mình chiếc xe đạp của mình.
+E Poor little umbrella. It tried its best.~Cây dù nhỏ tội nghiệp. Nó đã cố hết sức.
+E It’s a nice little café with one big opinionated cat.~Quán nhỏ xinh, có một con mèo to lắm ý kiến.
+E My little sister is afraid of the dark.~Em gái mình sợ bóng tối.
+T Em trai tôi học lớp sáu.~My little brother is in {Grade|grade|Year|year} {six|6}
+T Chị gái tôi sống trong một căn phòng nhỏ xinh.~My {big sister|older sister|sister} lives in a nice little room
+G {A little brother} is a spy who shares your cereal.~Em trai là điệp viên ăn chung ngũ cốc với bạn.
+C make small talk~ˌmeɪk ˈsmɔːl tɔːk~nói chuyện xã giao~speech balloon~1~make small talk (with sb about sth)~Chuyện thời tiết, công việc cho đỡ ngượng.~Không có a: small talk không đếm được.~do little talk~make small talk~SMALL talk, l câm ở talk.~(small talk)
+E I made small talk with a priest and his parrot.~Mình nói chuyện xã giao với một ông cha và con vẹt của ổng.
+E I hate small talk. Tell me about your worst haircut!~Mình ghét xã giao. Kể mình nghe kiểu tóc tệ nhất của bạn đi!
+E We made small talk until the lift finally moved.~Tụi mình nói chuyện xã giao cho tới khi thang máy chịu chạy.
+E He is not very good at making small talk.~Ảnh không giỏi nói chuyện xã giao lắm.
+T Tôi không giỏi nói chuyện xã giao.~{I'm|I am} not [very] good at making small talk~{I'm|I am} not [very] good at small talk
+T Họ nói chuyện xã giao về thời tiết.~They made small talk about the weather
+G Even the statues {make small talk} when it snows.~Tới mấy bức tượng cũng tán gẫu khi tuyết rơi.
+C painfully thin~ˌpeɪnfəli ˈθɪn~gầy trơ xương~bone~~painfully thin; plump; skinny; slim~Slim: thon, khen. Skinny: gầy nhom. Plump: mũm mĩm.~Chỉ người, vật nuôi mới skinny, plump. Sách thì slim, fat.~sickly small body~painfully thin~“thin” /θɪn/, thè lưỡi.~(painfully thin|skinny|plump)
+E The stray dog was painfully thin. Now he’s a sofa.~Con chó hoang từng gầy trơ xương. Giờ nó thành cái sofa.
+E Who are you calling plump? I’m upholstered!~Ai mũm mĩm? Mình được bọc nệm nha!
+E Skinny legs, big boots, bigger heart.~Chân nhỏ xíu, giày bự, tim còn bự hơn.
+E After his illness, he was painfully thin.~Sau trận bệnh, ảnh gầy trơ xương.
+T Con mèo gầy trơ xương khi chúng tôi tìm thấy nó.~The cat was painfully thin when we found {it|him|her}
+T Em bé có đôi má mũm mĩm.~The baby has plump cheeks
+G {Painfully thin} in spring, the bear was round by autumn.~Mùa xuân con gấu gầy trơ xương, tới thu thì tròn quay.
+C a fat book~ə ˌfæt ˈbʊk~cuốn sách dày cộp~books~~a fat / slim / thick book~Fat book: sách dày, kiểu nói vui. Trang trọng: thick.~Slim book: sách mỏng.~a plump book~a fat book~“fat” /fæt/, khác “fact”.~((fat|slim|thick|thin) (\w+ )?(books?|novels?|volumes?))
+E I use that fat book as a stair.~Mình xài cuốn sách dày cộp đó làm bậc thang.
+E He hid the love letter in a fat book on drains.~Ảnh giấu thư tình trong cuốn sách dày cộp về cống rãnh.
+E A slim book of poems saved my whole winter.~Một cuốn thơ mỏng cứu cả mùa đông của mình.
+E She was reading a fat book about the history of tea.~Cổ đang đọc cuốn sách dày cộp về lịch sử trà.
+T Anh ấy đang đọc một cuốn sách dày cộp.~{He's|He is} reading a {fat|thick} book~He was reading a {fat|thick} book
+T Đó là một cuốn thơ mỏng.~{It's|It is} a {slim|thin} book of {poems|poetry}
+G {A fat book} fell open at a pressed daisy.~Cuốn sách dày cộp rơi mở ra ngay trang có bông cúc ép.
+D street~Đi bộ được mà~Zoe mang giày cao gót, tin lời bản đồ.
+Z joy~The café’s {within walking distance}! Look at the map!~Quán đi bộ tới được! Nhìn bản đồ nè!
+H ask~In those? They’re {very high heels}.~Mang đôi đó hả? Gót cao lắm.
+Z tease~I’m finally {tall}. Let me enjoy it.~Cuối cùng mình cũng cao. Để mình tận hưởng.
+H worry~It’s {a long distance}, Zoe. The map’s from 1960.~Xa lắm đó Zoe. Bản đồ năm 1960 mà.
+Z sad~Ow. Ow. Is that why there’s a horse on it?~Ui. Ui. Hèn chi trên đó có con ngựa?
+H warm~Here. I brought your slippers.~Nè. Mình có mang dép của bạn.
+Z wow~You carried slippers? The whole way?~Bạn mang theo dép hả? Suốt đường luôn?
+H calm~I’ve known you for nine years.~Mình quen bạn chín năm rồi mà.
+D office~Vấn đề nhỏ xíu~Sáng thứ hai, Zoe gõ cửa phòng Hana.
+Z worry~Hana? There’s {a minor problem}.~Hana? Có vấn đề nhỏ xíu.
+H ask~How minor?~Nhỏ cỡ nào?
+Z calm~You wanted {a small amount of} paper. Ten boxes, right?~Bạn cần một ít giấy đúng không? Mười thùng hả?
+H worry~Ten sheets, Zoe. Ten.~Mười tờ, Zoe. Mười.
+Z sad~Oh. Then I ordered it {on a large scale}.~Ồ. Vậy mình đặt quy mô lớn rồi.
+H wow~Is that why I can’t see the window?~Hèn chi mình không thấy cửa sổ?
+Z cheer~On the bright side: {low prices}!~Mặt tốt là: giá thấp!
+H tease~Start folding. We’re opening a paper plane museum.~Gấp đi. Mình mở bảo tàng máy bay giấy.
+D shop~Tiệm sách cũ~Một con mèo nằm ngủ trên chồng sách.
+H calm~This is my favourite {fat book}. It’s about lighthouses.~Đây là cuốn sách dày mình thích nhất. Về hải đăng.
+Z ask~Who’s this? She’s {painfully thin}!~Ai đây? Bé này gầy trơ xương!
+H sad~She came in from the rain. No collar.~Nó trốn mưa vô đây. Không có vòng cổ.
+Z warm~{Poor little thing}. Can we make her plump?~Tội nghiệp nhỏ. Tụi mình nuôi nó mập được không?
+H warm~It’ll take {a great deal of} fish.~Phải tốn rất nhiều cá đó.
+Z joy~I’ve seen that look {at close range}. She’s chosen us!~Mình nhìn ánh mắt đó thật gần rồi. Nó chọn mình rồi!
+H joy~Then she needs a name. Lighthouse?~Vậy phải đặt tên. Hải Đăng nha?
+Z cheer~Lighthouse! Come on, let’s go home!~Hải Đăng! Đi, về nhà thôi!
+D road~Thang máy lên núi~Hai bạn ngồi cáp treo cùng một người lạ.
+Z worry~That’s {a very high mountain}, Hana.~Núi cao lắm đó Hana.
+H calm~Don’t look down. {Make small talk} with that man.~Đừng nhìn xuống. Bắt chuyện với chú kia đi.
+Z worry~Hello! Do you travel to {far-off places} often?~Chào chú! Chú hay đi tới những nơi xa xôi không?
+H tease~He’s the driver, Zoe. He goes up and down.~Chú là người lái đó Zoe. Chú đi lên rồi đi xuống.
+Z ask~{A large number of} times?~Rất nhiều lần hả chú?
+H wow~He says forty thousand. With {a small increase} in summer.~Chú nói bốn mươi ngàn lần. Mùa hè tăng nhẹ.
+Z wow~That’s the moon and back!~Vậy là tới mặt trăng rồi về luôn!
+H warm~He takes his {little brother} up every Sunday, just to look.~Chủ nhật nào chú cũng chở em trai lên, chỉ để ngắm.
+M The station is within walking ___.~distance/length/range up/space~khoảng cách (đi bộ)/độ dài/(sai cụm)/không gian~Within walking distance.
+M Mount Everest is the ___ mountain in the world.~highest/tallest up/longest/biggest high~cao nhất/(sai cụm)/dài nhất/(sai cụm)~High mountains.
+M My father is very ___.~tall/high/long/upper~cao (người)/cao (núi, giá)/dài/phía trên~Tall people.
+M A ___ number of people came to the show.~large/heavy/fat/tall~lớn/nặng/mập/cao~A large number of.
+M There was a small increase ___ prices.~in/for/on/to~về (increase in)/cho/trên/tới~An increase in.
+M She has a great ___ of patience.~deal/number/size/amounts~nhiều (a great deal of)/con số/kích cỡ/lượng (số nhiều)~A great deal of.
+M We made ___ talk about the weather.~small/tiny/low/short~xã giao (small talk)/tí hon/thấp/ngắn~Make small talk.
+M Rice is grown ___ a large scale here.~on/in/at/by~trên (on a scale)/trong/tại/bởi~On a large scale.
+F He is the highest boy in our class.~highest~tallest~Tall people.
+F My small brother is seven years old.~small~little,younger~Little brother.
+F A big number of students failed the test.~big~large~A large number of.
+F This shop is popular for its cheap prices.~cheap~low~Low prices.
+F There was a little increase in sales.~little~small,slight~A small increase.
+F It takes a large deal of time to learn a language.~large~great~A great deal of.
+F We saw the bear in close range.~in~at~At close range.
+F They did small talk in the lift.~did~made~Make small talk.
+Y Khách hỏi biển có xa không:~It’s within walking distance. / It’s in walk distance. / It’s inside the walking length. / It’s a walk distance near.~Đi bộ là tới. / (sai ngữ pháp) / (sai cụm) / (sai cụm)~Within walking distance.
+Y Task 1: số học sinh tăng nhẹ.~There was a small increase in student numbers. / There was a little increase of students. / There was a low increase for students. / There was small increasing student.~Số học sinh tăng nhẹ. / (sai từ) / (sai từ) / (sai ngữ pháp)~A small increase in.
+Y Tả anh trai mình:~He’s tall and slim. / He’s high and slim. / He’s long and slim. / He’s tall and slimming.~Ảnh cao và thon. / (high không dùng cho người) / (long là dài) / (sai nghĩa)~Tall people.
+Y Bạn không thích tám chuyện thời tiết:~I hate small talk. / I hate little talk. / I hate small talking of. / I hate short speak.~Mình ghét nói chuyện xã giao. / (sai cụm) / (sai cấu trúc) / (sai cụm)~Small talk.
+Y Task 2: vấn đề giao thông rất nghiêm trọng.~Traffic is a major problem. / Traffic is a high problem. / Traffic is a tall problem. / Traffic is a majority problem.~Giao thông là vấn đề lớn. / (sai từ) / (sai từ) / (majority là đa số)~A major problem.
+Y Khen siêu thị rẻ:~The prices are low here. Low prices! / The prices are cheap here. Cheap price! / The prices are small here. Small price! / The prices are down short!~Ở đây giá thấp. / (giá không đi với cheap) / (sai từ) / (sai cụm)~Low prices.
+V The smallest hotel in the world~Khách sạn nhỏ nhất thế giới~On the side of {a high mountain} stands a hotel with one room. It is {a long distance} from anywhere. There is no lift, no pool, and {a great deal of} silence. The owner is {tall}; the door is not. He doesn’t {make small talk}. He puts down soup, {a fat book} and a lamp. {A large number of} rich people write to him every week. They want to build it again, {on a large scale}. He answers each one: “Come and sleep here first.” Few do. Last winter one of them came. She stayed nine nights. She left {a small amount of} money and all three of her telephones.~Bên sườn một ngọn núi cao có một khách sạn chỉ có một phòng. Chỗ đó cách xa mọi nơi. Không thang máy, không hồ bơi, và rất nhiều tĩnh lặng. Ông chủ thì cao, cái cửa thì không. Ông không nói chuyện xã giao. Ông đặt xuống tô súp, một cuốn sách dày cộp và cây đèn. Tuần nào cũng có rất nhiều người giàu viết thư cho ông. Họ muốn xây lại nó, trên quy mô lớn. Ông trả lời từng người: “Tới đây ngủ một đêm trước đã.” Ít ai tới. Mùa đông rồi có một người tới. Bà ở chín đêm. Bà để lại một ít tiền và cả ba cái điện thoại.

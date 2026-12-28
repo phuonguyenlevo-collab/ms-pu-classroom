@@ -1,0 +1,198 @@
+U 35~Crime~Trộm vặt, tội phạm, camera, cảnh sát. Đề Crime trong IELTS hay làm học viên bí từ, nên ở đây mình học bằng vụ trộm bánh và con quạ.
+S Trộm và cướp~Trộm đồ, cướp ai, đột nhập, phạm tội.
+S Tội phạm~Tội nặng, tội vặt, tội phạm trẻ, làn sóng tội phạm.
+S Chống tội phạm~Đẩy lùi, tỉ lệ, đường phố, bắt giữ.
+S Kết án~Ngồi tù, tiền án, tái phạm, phá hoại.
+K a convicted criminal~người đã bị kết án
+K a political prisoner~tù nhân chính trị
+K vehicle theft~trộm xe
+K drug abuse~lạm dụng ma tuý
+K crime figures~số liệu tội phạm
+K an act of terrorism~hành động khủng bố
+C steal a car~ˌstiːl ə ˈkɑːr~trộm xe~automobile~1~steal sth (from sb); My bike was stolen.~STEAL + đồ vật. Hay dùng bị động: was stolen.~Steal – stole – stolen.~my car was robbed~my car was stolen~“steal” /stiːl/ dài.~(st(eal|eals|ole|olen|ealing))
+E Someone stole my bike and left a thank-you note!~Ai đó trộm xe đạp của mình rồi để lại giấy cảm ơn!
+E That crow has stolen three spoons. It’s building something.~Con quạ đó trộm ba cái muỗng rồi. Nó đang xây gì đó.
+E My umbrella was stolen on a sunny day. Strange thief.~Dù của mình bị trộm giữa ngày nắng. Tên trộm lạ ghê.
+E Thousands of phones are stolen every year.~Mỗi năm hàng ngàn điện thoại bị trộm.
+T Xe đạp của tôi bị trộm hôm qua.~My {bike|bicycle} was stolen yesterday~Yesterday[,] my {bike|bicycle} was stolen
+T Có người đã trộm ví của cô ấy.~{Someone|Somebody} stole her {wallet|purse}
+G A monkey {stole a car} key and threw it in the lake.~Con khỉ trộm chìa khoá xe rồi quăng xuống hồ.
+C rob a bank~ˌrɑːb ə ˈbæŋk~cướp ngân hàng~bank~1~rob a bank / a shop / sb (of sth)~ROB + nơi chốn, người. STEAL + đồ vật.~Danh từ: a robbery. Người: a robber.~rob a wallet~steal a wallet, rob a person~“robbed” /rɑːbd/, gấp đôi b.~(rob(s|bed|bing)?|robber(y|ies|s)?)
+E He robbed a bank with a banana!~Ảnh cướp ngân hàng bằng trái chuối!
+E They robbed a cake shop and left crumbs all the way home.~Tụi nó cướp tiệm bánh rồi rớt vụn bánh suốt đường về nhà.
+E I was robbed by a goat. It took my map.~Mình bị con dê trấn lột. Nó lấy bản đồ của mình.
+E Two men robbed an elderly woman in the street.~Hai người đàn ông cướp của một bà cụ ngoài đường.
+T Ba người đàn ông đã cướp ngân hàng sáng nay.~Three men robbed {a|the} bank this morning~This morning[,] three men robbed {a|the} bank
+T Cô ấy bị cướp trên đường về nhà.~She was robbed on {her|the} way home
+G In films, people {rob a bank} without sweating.~Trong phim, người ta cướp nhà băng mà không đổ mồ hôi.
+C break into a house~ˌbreɪk ɪntuː ə ˈhaʊs~đột nhập vào nhà~window~1~break into a house / a car; a burglary~Trộm đột nhập: a burglar. Vụ trộm: a burglary.~Có INTO. Break in không có tân ngữ: Someone broke in.~break in my house~break into my house~“broke into” nối thành /broʊˈkɪntuː/.~((break|breaks|broke|broken|breaking) in(to)?|burglar(y|ies|s)?)
+E Someone broke into my house and did the washing-up!~Ai đó đột nhập nhà mình rồi rửa chén giùm!
+E I broke into my own flat. The police were kind.~Mình phải đột nhập vô nhà của chính mình. Cảnh sát dễ thương lắm.
+E The burglar was scared of our kitten.~Tên trộm sợ con mèo con nhà mình.
+E Burglars often break into empty houses during the holidays.~Trộm hay đột nhập nhà vắng chủ vào dịp lễ.
+T Đêm qua có người đột nhập vào nhà tôi.~{Someone|Somebody} broke into my house last night~Last night[,] {someone|somebody} broke into my house
+T Tên trộm đột nhập vào qua cửa sổ.~The {thief|burglar} broke in through the window
+G Bears {break into} cars if they smell honey.~Gấu đột nhập xe hơi nếu nghe mùi mật ong.
+C commit a crime~kəˌmɪt ə ˈkraɪm~phạm tội~locked~1~commit a crime / an offence / murder~Offence: hành vi phạm pháp. Commit luôn đi với việc xấu.~Đừng dùng do, make a crime.~make a crime~commit a crime~com-MIT; quá khứ “committed” gấp đôi t.~commit(s|ted|ting)? (\w+ )?(\w+ )?(\w+)
+E Wearing those socks isn’t committing a crime. Nearly.~Mang đôi vớ đó không phải phạm tội. Gần thôi.
+E He committed a terrible crime: he ate the last dumpling.~Ảnh phạm tội tày trời: ăn cái há cảo cuối cùng.
+E Who committed this offence against my sofa?~Ai đã phạm tội này với cái sofa của mình?
+E People who commit crimes should go to prison.~Người phạm tội nên vào tù.
+T Anh ấy đã phạm một tội nghiêm trọng.~He {committed|has committed} a serious {crime|offence}
+T Tại sao một số người trẻ phạm tội?~Why do some young people commit {crimes|crime}
+G Nobody saw the penguin {commit the crime}.~Không ai thấy con chim cánh cụt phạm tội.
+C serious crime~ˌsɪriəs ˈkraɪm~tội nghiêm trọng~warning~~serious / violent crime ↔ petty crime~Nói chung: crime không đếm được. Một vụ: a crime.~Violent: bạo lực. Organised crime: tội phạm có tổ chức.~heavy crime~serious crime~“serious” /ˈsɪriəs/.~(serious|violent|organi[sz]ed|terrible) (crimes?|offences?)
+E Cutting pizza with scissors is a serious crime in Italy!~Cắt pizza bằng kéo là tội nặng ở Ý đó!
+E There’s no serious crime here. Just one rude parrot.~Ở đây không có tội phạm gì nghiêm trọng. Chỉ có con vẹt hỗn.
+E Is it a serious offence to nap at work?~Ngủ trưa ở chỗ làm có phải tội nặng không?
+E Longer sentences may reduce serious crime.~Án tù dài hơn có thể làm giảm tội phạm nghiêm trọng.
+T Giết người là một tội nghiêm trọng.~Murder is a serious {crime|offence}
+T Tội phạm bạo lực rất hiếm ở thị trấn này.~Violent crime is [very] rare in this town
+G Detectives love {serious crime} and strong coffee.~Thám tử mê án lớn và cà phê đậm.
+C petty crime~ˌpeti ˈkraɪm~tội vặt~coin~~petty crime, e.g. shoplifting, pickpocketing~Petty: nhỏ nhặt. Trộm trong tiệm: shoplifting. Móc túi: pickpocketing.~Không nói “small crime” trong bài viết.~mini crime~petty crime~“petty” đọc gần giống “pretty” bỏ r.~(petty (\w+)|shoplift(ing|ers?)|pickpocket(s|ing)?)
+E Taking hotel soap isn’t petty crime. Is it?~Lấy xà bông khách sạn đâu phải tội vặt. Phải không ta?
+E A pickpocket took my wallet and returned the photos.~Tên móc túi lấy ví mình rồi trả lại mấy tấm hình.
+E My grandma’s only petty crime is stealing plant cuttings.~Tội vặt duy nhất của bà mình là ngắt trộm nhánh cây về trồng.
+E Petty crime is common in crowded tourist areas.~Tội vặt thường gặp ở khu du lịch đông đúc.
+T Tội vặt như móc túi rất phổ biến ở đây.~Petty crime such as pickpocketing is [very] common here~Petty crime like pickpocketing is [very] common here
+T Anh ấy từng vào tù vì những tội vặt.~He went to {prison|jail} for petty crime[s]
+G Seagulls live on chips and {petty crime}.~Hải âu sống bằng khoai chiên và trộm vặt.
+C juvenile crime~ˌdʒuːvənl ˈkraɪm~tội phạm vị thành niên~teddy bear~~juvenile / youth crime; young offenders~Trang trọng. Người trẻ phạm tội: a young offender.~Task 2 hay hỏi: nguyên nhân của youth crime.~baby crime~juvenile crime~JU-ve-nile, nhấn đầu.~(juvenile (\w+)|youth crime|young offenders?)
+E The youngest young offender was four. He stole a moon rock.~Tội phạm nhí trẻ nhất bốn tuổi. Bé trộm cục đá mặt trăng.
+E Juvenile crime fell when the skate park opened.~Tội phạm vị thành niên giảm từ khi có sân trượt ván.
+E The young offenders learned to bake, and to laugh.~Mấy bạn trẻ phạm tội học làm bánh, và học cười.
+E Boredom is one cause of juvenile crime.~Buồn chán là một nguyên nhân của tội phạm vị thành niên.
+T Tội phạm vị thành niên đang gia tăng.~{Juvenile|Youth} crime is {increasing|rising|on the rise|going up}
+T Người trẻ phạm tội cần được giáo dục, không phải nhà tù.~Young offenders need education[,] not prison
+G Football clubs can cut {juvenile crime}.~Câu lạc bộ bóng đá có thể làm giảm tội phạm vị thành niên.
+C a crime wave~ə ˈkraɪm weɪv~làn sóng tội phạm~water wave~~a crime wave; a spate of burglaries~Spate of + việc xấu xảy ra dồn dập.~Nói vui: a crime wave of missing pens.~crime flood~a crime wave~CRIME wave, nhấn đầu.~(crime waves?|spate of)
+E There’s a crime wave in the fridge. Yoghurts are missing!~Trong tủ lạnh có làn sóng tội phạm. Sữa chua mất hết!
+E A spate of burglaries, and every thief took cheese.~Trộm liên tiếp mấy vụ, mà tên nào cũng lấy phô mai.
+E The crime wave ended when the raccoon moved away.~Làn sóng tội phạm chấm dứt khi con gấu mèo dọn đi.
+E The city has experienced a crime wave this year.~Năm nay thành phố hứng chịu làn sóng tội phạm.
+T Một loạt vụ trộm đã xảy ra ở khu vực này.~There has been a spate of burglaries in this area~There was a spate of burglaries in this area
+T Cảnh sát lo lắng về làn sóng tội phạm mới.~{The police|Police} are worried about the new crime wave
+G {A crime wave} hit the garden: twelve gnomes gone.~Làn sóng tội phạm ập tới khu vườn: mất mười hai chú lùn.
+C fight crime~ˌfaɪt ˈkraɪm~chống tội phạm~police officer~1~fight / combat / tackle crime~Tackle, combat: trang trọng, ăn điểm hơn fight.~Không có against khi là động từ: fight crime.~fight against with crime~fight crime~“fight” /faɪt/, “fought” /fɔːt/.~(fight(s|ing)? (against )?crime|fought crime|fight against|(combat|tackl)(e|es|ed|ing)? (\w+ )?(\w+))
+E By day she bakes. By night she fights crime!~Ban ngày cổ làm bánh. Ban đêm cổ chống tội phạm!
+E We tackled crime with better lights and louder dogs.~Tụi mình trị tội phạm bằng đèn sáng hơn và chó sủa to hơn.
+E He wants to fight crime, but he’s afraid of the dark.~Ảnh muốn chống tội phạm mà lại sợ bóng tối.
+E Governments spend millions trying to combat crime.~Các chính phủ chi hàng triệu đô để chống tội phạm.
+T Chính phủ phải làm nhiều hơn để chống tội phạm.~The government must do more to {fight|combat|tackle} crime
+T Camera an ninh giúp cảnh sát chống tội phạm.~Security cameras help [the] police [to] {fight|combat|tackle} crime
+G Street lights {fight crime} without a uniform.~Đèn đường chống tội phạm mà không cần đồng phục.
+C the crime rate~ðə ˈkraɪm reɪt~tỉ lệ tội phạm~chart decreasing~1~a high / low crime rate; the crime rate rises / falls~Cao hay thấp: high, low. Số liệu: crime figures.~Task 1 cũng dùng được.~the crime rating~the crime rate~“rate” /reɪt/.~crime (rates?|figures|statistics)
+E The crime rate’s so low here, the police knit.~Ở đây tội phạm ít tới mức cảnh sát ngồi đan len.
+E The crime rate fell to zero, so they gave the sheriff a garden.~Tỉ lệ tội phạm về không, nên họ cho cảnh sát trưởng một mảnh vườn.
+E Bad news: the crime rate in the biscuit tin is rising.~Tin xấu: tỉ lệ tội phạm trong hộp bánh đang tăng.
+E Cities with more jobs often have a lower crime rate.~Thành phố nhiều việc làm thường có tỉ lệ tội phạm thấp hơn.
+T Tỉ lệ tội phạm đã giảm trong mười năm qua.~The crime rate has {fallen|dropped|decreased|gone down} {in|over} the {last|past} {ten|10} years
+T Thành phố này có tỉ lệ tội phạm cao.~This city has a high crime rate
+G Music in the station lowered {the crime rate}.~Mở nhạc ở nhà ga làm tỉ lệ tội phạm giảm.
+C street crime~ˈstriːt kraɪm~tội phạm đường phố~oncoming automobile~~street crime; make the streets safer~Cướp giật, móc túi ngoài đường. Khác white-collar crime của dân công sở.~Vehicle crime: tội phạm về xe cộ.~road crime~street crime~STREET crime, nhấn đầu.~(street crime|streets? (\w+ )?safer?|safer? streets?|vehicle (crime|theft))
+E Street crime? The worst thing here is the karaoke.~Tội phạm đường phố hả? Tệ nhất ở đây là karaoke thôi.
+E Grandmas on plastic chairs make the streets safer.~Mấy bà ngồi ghế nhựa làm đường phố an toàn hơn.
+E Street crime went down when the noodle carts came.~Từ hồi có xe mì, tội phạm đường phố giảm.
+E More police officers can reduce street crime.~Thêm cảnh sát có thể làm giảm tội phạm đường phố.
+T Đèn đường làm cho đường phố an toàn hơn vào ban đêm.~Street lights make the streets safer at night
+T Tội phạm đường phố là một vấn đề ở nhiều thành phố lớn.~Street crime is a problem in many {big|large} cities
+G {Street crime} hates a street full of children.~Tội phạm đường phố sợ con đường đầy trẻ con.
+C arrest a suspect~əˌrest ə ˈsʌspekt~bắt nghi phạm~police car light~~arrest sb for sth; be under arrest~Arrested FOR + tội. Suspect (danh từ) nhấn SUS-pect.~Không nói “catched”: catch – caught.~arrest him because steal~arrest him for stealing~a-RREST; SUS-pect.~(arrest(s|ed|ing)?|suspects?)
+E You’re under arrest for being too cute!~Bạn bị bắt vì quá dễ thương!
+E The main suspect has whiskers and cream on her chin.~Nghi phạm chính có ria và dính kem trên cằm.
+E He was arrested for dancing in a fountain.~Ảnh bị bắt vì nhảy múa trong đài phun nước.
+E Police have arrested two suspects.~Cảnh sát đã bắt hai nghi phạm.
+T Cảnh sát đã bắt anh ấy vì tội trộm xe.~The police arrested him for stealing a car~The police arrested him for stealing cars
+T Cô ấy bị bắt tối qua.~She was arrested last night~Last night[,] she was arrested
+G They {arrested a suspect} who was only sleepwalking.~Họ bắt một nghi phạm, mà người ta chỉ mộng du.
+C go to prison~ˌɡoʊ tə ˈprɪzn~vào tù~door~1~go to prison; serve a sentence; be sent to prison~Không có the khi nói đi tù. Go to THE prison là đi thăm.~Ngồi tù bao lâu: serve a ten-year sentence.~go to the prison for five years (tội phạm)~go to prison for five years~PRI-son /ˈprɪzn/.~((prison|jail)|serv(e|es|ed|ing) (\w+ )?(\w+[- ])?(\w+ )?sentences?)
+E You can’t go to prison for bad singing. I checked.~Hát dở không bị đi tù. Mình tra rồi.
+E He served a two-year sentence and learned the flute.~Ảnh ngồi tù hai năm và học được thổi sáo.
+E Mum visits the prison every week to teach drawing.~Tuần nào mẹ cũng vô trại giam dạy vẽ.
+E He went to prison for robbing a bank.~Anh ta vào tù vì cướp ngân hàng.
+T Anh ta vào tù năm năm.~He went to {prison|jail} for {five|5} years
+T Tội phạm nghiêm trọng nên vào tù.~People who commit serious crimes should go to {prison|jail}
+G A singer {went to prison} to give a free concert.~Một ca sĩ vào trại giam hát miễn phí.
+C a criminal record~ə ˌkrɪmɪnl ˈrekərd~tiền án~file folder~~have a criminal record; have no criminal record~Hồ sơ những tội đã phạm. Có tiền án thì khó xin việc.~Convicted of: bị kết án vì tội.~a crime history paper~a criminal record~CRI-mi-nal RE-cord.~(criminal records?|convict(ed|ion|ions))
+E My dog has a criminal record: eleven sausages.~Con chó mình có tiền án: mười một cây xúc xích.
+E She has no criminal record, just a bad haircut.~Cổ không có tiền án, chỉ có kiểu tóc xấu.
+E They gave him a job in spite of his criminal record.~Họ vẫn nhận ảnh dù có tiền án.
+E It is hard to find work if you have a criminal record.~Có tiền án thì rất khó tìm việc.
+T Anh ấy không có tiền án.~He {has no|doesn't have a|does not have a} criminal record
+T Người có tiền án thường khó tìm việc làm.~People with a criminal record often find it {hard|difficult} to get a job
+G He has {a criminal record} and a very soft heart.~Anh ấy có tiền án và một trái tim rất mềm.
+C a hardened criminal~ə ˌhɑːrdnd ˈkrɪmɪnl~tội phạm cáo già, chai lì~smirking face~~a hardened / common / convicted criminal~Hardened: đã “cứng” vì phạm tội nhiều lần.~Criminal vừa là danh từ (tội phạm) vừa là tính từ (hình sự).~a hard criminal~a hardened criminal~“hardened” /ˈhɑːrdnd/.~((hardened|common|convicted|dangerous|famous) criminals?|criminals)
+E Look at that face! A hardened criminal, aged three.~Nhìn cái mặt kìa! Tội phạm cáo già, ba tuổi.
+E Even hardened criminals cry at that film.~Coi phim đó tới tội phạm chai lì còn khóc.
+E They sent a common criminal to steal a very rare fish.~Họ cử một tên trộm tầm thường đi trộm con cá rất hiếm.
+E Prison may turn young people into hardened criminals.~Nhà tù có thể biến người trẻ thành tội phạm chai lì.
+T Ông ta là một tội phạm nguy hiểm.~He is a dangerous criminal~He's a dangerous criminal
+T Nhà tù đầy những tội phạm chai lì.~The {prison|jail} is full of hardened criminals
+G {A hardened criminal} would never say “sorry” first.~Tội phạm cáo già đâu bao giờ xin lỗi trước.
+C mindless vandalism~ˌmaɪndləs ˈvændəlɪzəm~phá hoại vô ý thức~hammer and wrench~~(an act of) mindless vandalism~Đập phá, vẽ bậy nơi công cộng. Người phá: a vandal.~Mindless: không nghĩ suy, vô cớ.~no brain vandalism~mindless vandalism~VAN-da-lism, nhấn đầu.~(vandal(ism|s|ise|ised|ize|ized)|graffiti)
+E They painted a moustache on the statue. Mindless vandalism!~Ai vẽ ria mép lên bức tượng. Phá hoại vô ý thức!
+E Is it vandalism if the snowman was mine?~Người tuyết của mình thì đạp có tính là phá hoại không?
+E The graffiti said “Eat more vegetables”.~Chữ vẽ trên tường ghi “Ăn thêm rau đi”.
+E Mindless vandalism costs the city a lot of money.~Phá hoại vô ý thức làm thành phố tốn nhiều tiền.
+T Phá hoại vô ý thức là một vấn đề ở công viên này.~Mindless vandalism is a problem in this park
+T Bức tường bị vẽ bậy đầy.~The wall {was|is} covered in graffiti~The wall {was|is} covered with graffiti
+G One night of {mindless vandalism} broke forty windows.~Một đêm phá hoại vô cớ làm vỡ bốn mươi ô kính.
+D kitchen~Vụ trộm sữa chua~Hana mở tủ lạnh rồi la lên.
+H wow~{My yoghurt’s been stolen}! Again!~Sữa chua của mình bị trộm! Lại nữa!
+Z calm~Terrible. There’s {a crime wave} in this flat.~Kinh khủng. Căn hộ này đang có làn sóng tội phạm.
+H ask~Who {committed the crime}? There are two of us.~Ai phạm tội? Nhà có hai đứa.
+Z worry~Maybe someone {broke in}! Through the tiny window!~Chắc có người đột nhập! Qua cái cửa sổ tí hon!
+H tease~A burglar who only wants strawberry?~Tên trộm chỉ thích vị dâu hả?
+Z sad~Everyone has a story, Hana.~Ai cũng có nỗi khổ riêng mà Hana.
+H calm~You’re {under arrest}. Put the spoon down.~Bạn đã bị bắt. Bỏ muỗng xuống.
+Z joy~You’ll never take me alive! Mmm. Strawberry.~Đừng hòng bắt sống tui! Ưm. Vị dâu.
+D bus~Tin tức buổi sáng~Hai bạn đọc báo trên xe buýt.
+H wow~Listen! Someone {robbed the bank} on our street!~Nghe nè! Có người cướp ngân hàng ngay đường mình!
+Z worry~No! With a gun?~Trời! Có súng không?
+H tease~With a cucumber in a sock.~Bằng trái dưa leo bỏ trong chiếc vớ.
+Z wow~That’s still {a serious crime}, isn’t it?~Vậy cũng là tội nặng đúng không?
+H calm~Yes. He could {go to prison} for ten years.~Ừ. Có thể ngồi tù mười năm.
+Z sad~Poor man. Does he {have a criminal record}?~Tội ổng. Ổng có tiền án không?
+H calm~No. He was a maths teacher.~Không. Ổng là thầy dạy toán.
+Z warm~Somebody should’ve asked him if he was okay.~Phải chi có ai hỏi thăm ổng một câu.
+D street~Đường phố an toàn~Khu phố vừa lắp đèn mới.
+H joy~Look at the new lights! {The street feels safer}.~Nhìn đèn mới kìa! Đường phố thấy an toàn hơn.
+Z ask~Has {the crime rate} really gone down?~Tỉ lệ tội phạm có giảm thật không?
+H calm~Yes. Mostly {petty crime} and one rude goose.~Có. Chủ yếu là tội vặt với một con ngỗng hỗn.
+Z sad~And {the graffiti} on the school wall?~Còn mấy hình vẽ bậy trên tường trường?
+H warm~The kids who did it are painting a mural now.~Mấy đứa vẽ bậy giờ đang vẽ tranh tường.
+Z wow~{The young offenders}? Look, that’s a whale!~Mấy bạn trẻ phạm tội đó hả? Nhìn kìa, con cá voi!
+H joy~A whale in a hat! It’s beautiful!~Cá voi đội nón! Đẹp quá!
+Z warm~That’s the best way to {fight crime}. Paint.~Đó là cách chống tội phạm hay nhất. Sơn màu.
+D park~Tên trộm có cánh~Hai bạn ăn trưa ngoài công viên.
+Z worry~Don’t move. {A hardened criminal} is behind you.~Đừng nhúc nhích. Có tên tội phạm cáo già sau lưng bạn.
+H worry ask~Where? What does he look like?~Đâu? Nhìn ra sao?
+Z calm~Black coat. Small eyes. He’s looking at your chips.~Áo khoác đen. Mắt nhỏ. Đang nhìn khoai chiên của bạn.
+H joy~It’s a crow, Zoe!~Con quạ mà Zoe!
+Z tease~That’s what he wants you to think.~Nó muốn bạn nghĩ vậy đó.
+H wow~My chips! He took the whole box!~Khoai của mình! Nó lấy nguyên hộp luôn!
+Z joy~I told you! Stop, thief!~Mình nói rồi mà! Đứng lại, tên trộm!
+H tease~He’s sharing them with the ducks. Good crow.~Nó chia cho mấy con vịt kìa. Quạ ngoan ghê.
+M Somebody has ___ my phone!~stolen/robbed/thief/burgled~trộm (đồ vật)/cướp (người, nơi)/tên trộm/đột nhập trộm (nhà)~Steal + đồ vật.
+M They ___ a bank in the city centre.~robbed/stole/thieved/took off~cướp (nơi)/trộm (đồ vật)/(ít dùng)/cất cánh~Rob + nơi, người.
+M He has ___ several serious crimes.~committed/done up/made/acted~phạm (tội)/sửa sang/làm ra/diễn~Commit a crime.
+M A thief broke ___ our car last night.~into/on/at/up~vào (break into)/trên/tại/chia tay (break up)~Break into.
+M The crime ___ has fallen this year.~rate/rating/speed/range~tỉ lệ/xếp hạng/tốc độ/phạm vi~The crime rate.
+M She was ___ for stealing cheese.~arrested/arrived/rested/arranged~bị bắt/tới nơi/nghỉ ngơi/sắp xếp~Arrest sb for.
+M He went to ___ for three years.~prison/the prison/a prison/prisoner~tù (đi tù, không the)/trại giam (đi thăm)/một nhà tù/tù nhân~Go to prison.
+M Stealing sweets is ___ crime.~petty/pretty/tiny/pity~(tội) vặt/xinh đẹp/tí hon/đáng tiếc~Petty crime.
+F My bag was robbed on the train.~robbed~stolen~Đồ vật: stolen.
+F Two men stole a bank yesterday.~stole~robbed~Rob a bank.
+F He did a terrible crime.~did~committed~Commit a crime.
+F Someone broke out my house and took the TV.~out~into~Break into.
+F They arrested him from stealing cars.~from~for~Arrest for.
+F The city has a tall crime rate.~tall~high~A high crime rate.
+F She has a crime record, so no one will hire her.~crime~criminal~A criminal record.
+F The police try to combine crime in big cities.~combine~combat,fight,tackle~Combat crime.
+Y Bạn mất xe đạp, gọi cho cảnh sát:~My bike has been stolen. / My bike has been robbed. / My bike has been thief. / I have been stolen my bike.~Xe đạp của tôi bị trộm. / (rob dùng cho người, nơi) / (thief là tên trộm) / (sai cấu trúc)~Be stolen.
+Y Về tới nhà thấy cửa sổ bể:~Someone’s broken into the house! / Someone’s broken up the house! / Someone’s broken out the house! / Someone’s robbed into the house!~Có người đột nhập vào nhà! / (sai cụm) / (sai cụm) / (sai cụm)~Break into.
+Y Task 2: giải pháp chống tội phạm:~More jobs can help to tackle crime. / More jobs can help to attack crimes away. / More jobs help fight with criminal. / More jobs can crime down.~Thêm việc làm giúp chống tội phạm. / (sai cụm) / (sai từ loại) / (sai ngữ pháp)~Tackle crime.
+Y Speaking: Is your city safe?~Yes, the crime rate is low. / Yes, the crime rate is short. / Yes, the crime speed is low. / Yes, the criminal rate is small.~An toàn, tỉ lệ tội phạm thấp. / (short là ngắn, lùn) / (sai từ) / (sai từ)~The crime rate.
+Y Kể về người từng ngồi tù:~He went to prison for five years. / He went to the prison five years. / He was prisoner in five years. / He sat the jail five years.~Anh ấy ngồi tù năm năm. / (thiếu for, thừa the) / (sai cấu trúc) / (sai cụm)~Go to prison.
+Y Thấy ghế công viên bị đập nát:~What mindless vandalism! / What brainless vandal it! / What a no-mind breaking! / What vandals mind!~Đúng là phá hoại vô ý thức! / (sai cấu trúc) / (sai cụm) / (sai cụm)~Mindless vandalism.
+V The thief who returned~Tên trộm quay lại~One winter, someone {broke into} the bakery every Friday. Nothing big {was stolen}: two loaves, some milk. “{Petty crime},” said the policeman. The baker didn’t want to {arrest anyone}. She left a note by the bread: “The soup is still warm.” The next Friday, the soup was gone and the floor was clean. In spring, a boy of fifteen knocked on the door. He was shaking. “I {committed the crime},” he said. “Will I {go to prison}?” She gave him an apron. He had {no criminal record} and cold hands. {The crime wave} was over. He makes the best bread in town now, and on Fridays he leaves the door open.~Mùa đông nọ, thứ sáu nào cũng có người đột nhập tiệm bánh. Không mất gì lớn: hai ổ bánh, ít sữa. “Tội vặt thôi,” chú cảnh sát nói. Cô thợ bánh không muốn bắt ai. Cô để lại mảnh giấy cạnh ổ bánh: “Súp vẫn còn nóng.” Thứ sáu sau, súp hết, sàn nhà sạch bong. Mùa xuân, một cậu bé mười lăm tuổi gõ cửa. Cậu run lẩy bẩy. “Con là người trộm,” cậu nói. “Con có phải đi tù không?” Cô đưa cậu cái tạp dề. Cậu không có tiền án, chỉ có đôi tay lạnh. Làn sóng tội phạm chấm dứt. Giờ cậu làm bánh ngon nhất thị trấn, và mỗi thứ sáu cậu để cửa mở.

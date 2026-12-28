@@ -1,0 +1,200 @@
+U 25~Sport~Do yoga, play chess, go swimming: đi với động từ nào mới đúng? Thêm chuyện thắng thua, tập luyện, ghi bàn để nói về thể thao thật tự nhiên.
+S Do, play hay go~Ba động từ, ba nhóm môn.
+S Tập luyện~Tập nặng, dự thi, vượt chính mình.
+S Thắng và thua~Thắng, thua sít sao, ghi bàn, dẫn trước.
+S Cổ vũ~Trận sân nhà, đá hết mình, phá kỷ lục.
+K a free kick~cú đá phạt
+K take a penalty~đá phạt đền
+K blow the whistle~thổi còi
+K bring on a substitute~thay người
+K foul an opponent~phạm lỗi với đối thủ
+K fail a drugs test~dính chất cấm
+C do yoga~ˌduː ˈjoʊɡə~tập yoga~person in lotus position~1~do yoga / judo / gymnastics / aerobics~DO + môn tập một mình, không bóng, không đuôi -ing.~Đi học lớp yoga: go to yoga.~play yoga~do yoga~“yoga” /ˈjoʊɡə/.~(do|does|did|doing|done|go to|goes to|went to) (some |a little )?(yoga|judo|karate|gymnastics|aerobics|weightlifting|athletics|archery)
+E I do yoga every morning. The cat does it better.~Sáng nào mình cũng tập yoga. Con mèo tập đẹp hơn.
+E She did judo as a child, so be nice.~Hồi nhỏ cổ tập judo, nên nhớ cư xử tử tế.
+E I went to yoga and fell asleep.~Mình đi học yoga rồi ngủ quên.
+E Older people do yoga to stay flexible.~Người lớn tuổi tập yoga để giữ dẻo dai.
+T Mẹ tôi tập yoga ba lần một tuần.~My {mother|mum|mom} does yoga three times a week
+T Hồi nhỏ tôi tập thể dục dụng cụ.~I did gymnastics {when I was a child|as a child|when I was little|when I was young}
+G He {does yoga} on the roof, very carefully.~Anh ấy tập yoga trên mái nhà, rất cẩn thận.
+C play badminton~ˌpleɪ ˈbædmɪntən~chơi cầu lông~badminton~1~play badminton / tennis / chess / cards / games~PLAY + môn có bóng, cầu, hoặc trò chơi. Không có the.~Computer games cũng play, không phải do.~do badminton~play badminton~BAD-min-ton, nhấn đầu.~play(s|ed|ing)? (\w+ )?(badminton|tennis|table tennis|chess|cards|golf|computer games|games|hockey|rugby|basketball|darts|football)
+E Let’s play badminton! I’ve got two rackets and no net.~Chơi cầu lông đi! Mình có hai cây vợt, không có lưới.
+E My grandparents play cards for biscuits.~Ông bà mình đánh bài ăn bánh quy.
+E He plays chess with himself and still loses.~Anh ấy tự đánh cờ với mình mà vẫn thua.
+E Teenagers spend hours playing computer games.~Thiếu niên bỏ hàng giờ chơi trò chơi điện tử.
+T Chúng tôi chơi cầu lông mỗi cuối tuần.~We play badminton every weekend~Every weekend[,] we play badminton
+T Anh trai tôi chơi cờ rất giỏi.~My [{older|elder|big}] brother plays chess very well
+G They {play badminton} in the street after dinner.~Ăn tối xong họ ra đường chơi cầu lông.
+C go swimming~ˌɡoʊ ˈswɪmɪŋ~đi bơi~person swimming~1~go swimming / cycling / jogging / skiing / climbing~GO + môn đuôi -ing. Không có to ở giữa.~Câu cá cũng vậy: go fishing.~go to swimming~go swimming~“swimming” gấp đôi m.~(go|goes|went|going|gone) (swimming|cycling|jogging|skiing|climbing|surfing|fishing|bowling|sailing|skateboarding|hiking)
+E We went swimming, and a goose stole my towel.~Tụi mình đi bơi, rồi con ngỗng trộm khăn của mình.
+E Do you want to go cycling on Sunday?~Chủ nhật đi đạp xe không?
+E I go jogging, but only when a dog helps.~Mình có chạy bộ, nhưng chỉ khi có chó đuổi.
+E More people go cycling when streets are safe.~Đường an toàn thì nhiều người đạp xe hơn.
+T Tôi đi bơi mỗi sáng thứ bảy.~I go swimming every Saturday morning~Every Saturday morning[,] I go swimming
+T Hôm qua chúng tôi đi chạy bộ trong công viên.~We went jogging in the park yesterday~Yesterday[,] we went jogging in the park
+G My aunt {goes swimming} in December. In a lake!~Dì mình đi bơi giữa tháng mười hai. Trong hồ!
+C do sport~ˌduː ˈspɔːrt~chơi thể thao (nói chung)~sports medal~1~do / play sport; do exercises; do activities~Mỹ thường nói play sports.~Tuyệt đối không dùng make: make sport là sai.~make sport~do sport~“sport” /spɔːrt/, kết /t/ nhẹ.~(do|does|did|doing|play|plays|played|playing) (\w+ )?(\w+ )?(sports?|exercises?|activities)
+E I don’t do any sport. I watch it bravely.~Mình không chơi thể thao. Mình dũng cảm ngồi coi.
+E Do you play any sport, or just the lottery?~Bạn có chơi thể thao không, hay chỉ chơi vé số?
+E She does her exercises while the rice cooks.~Cổ tập thể dục trong lúc đợi cơm chín.
+E Children who play sport sleep better.~Trẻ chơi thể thao thì ngủ ngon hơn.
+T Bạn có chơi môn thể thao nào không?~Do you {do|play} any {sport|sports}
+T Trẻ em nên chơi thể thao thường xuyên.~{Children|Kids} should {do|play} {sport|sports} regularly
+G People who {do sport} together become friends.~Người chơi thể thao chung sẽ thành bạn.
+C train hard~ˌtreɪn ˈhɑːrd~tập luyện chăm chỉ~person lifting weights~1~train hard; a training session~Buổi tập: a training session.~Không nói “train hardly”: hardly là hầu như không.~train hardly~train hard~“train” /treɪn/, “hard” đọc rõ /d/.~(train(s|ed|ing)? (\w+ )?hard|training sessions?|train(s|ed|ing)? (for|every|five|twice|with))
+E We train hard, then we eat harder.~Tụi mình tập nặng, rồi ăn còn nặng hơn.
+E I missed one training session and got replaced!~Mình nghỉ có một buổi tập mà bị thay luôn!
+E They’re training for the race with a fast chicken.~Họ đang tập cho cuộc đua cùng một con gà chạy nhanh.
+E Professional athletes train hard all year.~Vận động viên chuyên nghiệp tập nặng quanh năm.
+T Đội chúng tôi tập luyện rất chăm chỉ.~Our team trains [very|really] hard
+T Họ có năm buổi tập mỗi tuần.~They {have|do|attend} {five|5} training sessions {a|every|each|per} week
+G She {trained hard} and still laughed at every fall.~Cô ấy tập rất chăm mà té lần nào cũng cười.
+C practise taking penalties~ˌpræktɪs ˌteɪkɪŋ ˈpenltiz~luyện đá phạt đền~goal net~~practise + V-ing; practise a shot / a move~Lặp lại nhiều lần để giỏi hơn. Động từ practise (Anh), practice (Mỹ).~Không dùng practise với nghĩa “chơi”: play sport, không phải practise sport.~practise to take penalties~practise taking penalties~PRAC-tise, đuôi đọc /s/.~practi[sc](e|es|ed|ing) (\w+)
+E I practise taking penalties against my fridge.~Mình tập đá phạt đền với cái tủ lạnh.
+E She practised one shot for a whole summer.~Cổ tập một cú đánh suốt cả mùa hè.
+E Don’t practise throwing near the window!~Đừng tập ném gần cửa sổ!
+E Players practise passing the ball every day.~Cầu thủ tập chuyền bóng mỗi ngày.
+T Chúng tôi luyện đá phạt đền sau giờ học.~We {practise|practice} taking penalties after school
+T Cô ấy luyện giao bóng mỗi sáng.~She {practises|practices} serving every morning~She {practises|practices} her serve every morning
+G He {practises taking penalties} in his sleep.~Anh ấy tập đá phạt đền cả trong lúc ngủ.
+C enter a competition~ˌentər ə ˌkɑːmpəˈtɪʃn~dự thi, tham gia cuộc thi~1st place medal~1~enter / go in for a competition; fierce competition~Đăng ký dự thi: enter. Không có to hay into.~Fierce competition: cạnh tranh khốc liệt, dùng cho cả việc làm.~join in to a competition~enter a competition~com-pe-TI-tion, nhấn “ti”.~((enter|go in for|going in for|went in for|win|won)(s|ed|ing)? (a|the|this|an|every|my first) (\w+ )?(\w+ )?(competition|contest|race)|(fierce|intense|strong) competition)
+E I entered a competition and won a frozen duck.~Mình đi thi và trúng con vịt đông lạnh.
+E Go in for the race! What’s the worst thing?~Đăng ký chạy đi! Tệ nhất thì sao chứ?
+E There’s fierce competition for the last slice.~Cạnh tranh khốc liệt giành miếng cuối cùng.
+E Young players face intense competition.~Cầu thủ trẻ đối mặt cạnh tranh gay gắt.
+T Cô ấy sẽ tham gia một cuộc thi bơi.~{She'll|She will} enter a swimming competition~{She's|She is} going to enter a swimming competition~{She's|She is} entering a swimming competition
+T Có sự cạnh tranh khốc liệt trong thể thao.~There is {fierce|intense} competition in sport[s]
+G He {entered a competition} for the loudest snore.~Anh ấy dự cuộc thi ngáy to nhất.
+C a personal best~ə ˌpɜːrsənl ˈbest~thành tích tốt nhất của mình~sparkles~~achieve / beat your personal best~So với chính mình, không so với ai.~Vận động viên viết tắt là PB.~my own best number~my personal best~PER-so-nal BEST.~personal best
+E Ten minutes! That’s my personal best!~Mười phút! Kỷ lục cá nhân của mình đó!
+E My personal best is six dumplings a minute.~Kỷ lục cá nhân của mình là sáu cái há cảo một phút.
+E Forget the others and beat your personal best.~Kệ người khác, vượt kỷ lục của mình thôi.
+E She achieved a personal best at the age of sixty.~Cô ấy đạt thành tích tốt nhất ở tuổi sáu mươi.
+T Tôi vừa đạt thành tích tốt nhất của mình.~{I've|I have} just achieved my personal best~I just achieved my personal best~{I've|I have} just achieved a personal best
+T Anh ấy cố gắng vượt qua thành tích tốt nhất của mình.~{He's trying|He is trying|He tries|He tried} to beat his personal best
+G Fifth place, but {a personal best}. She danced.~Hạng năm, nhưng là thành tích tốt nhất. Cổ nhảy múa luôn.
+C win a match~ˌwɪn ə ˈmætʃ~thắng một trận~trophy~~win / lose a match; beat sb; deserve to win~Win + trận, giải. Beat + người, đội.~Đừng nói “win him”: phải là beat him.~win the other team~beat the other team, win the match~“win” /wɪn/, “won” /wʌn/.~((win|wins|won|winning|lose|loses|lost|losing) (\w+ )?(\w+ )?(match|matches|game|games|final|race)|(beat|beats|beaten|beating) (\w+)|deserve(s|d)? to win)
+E We won the match! Nobody knows how!~Tụi mình thắng rồi! Không ai hiểu vì sao!
+E My grandma beat me at table tennis. Again.~Bà lại thắng mình môn bóng bàn. Lần nữa.
+E They lost the game but won the song contest.~Họ thua trận mà thắng cuộc thi hát.
+E The best team does not always deserve to win.~Đội mạnh nhất không phải lúc nào cũng xứng đáng thắng.
+T Đội chúng tôi đã thắng trận đấu hôm qua.~Our team won the {match|game} yesterday~Yesterday[,] our team won the {match|game}
+T Họ đánh bại chúng tôi ba không.~They beat us {three nil|3-0|three-nil|three zero}
+G We {won the match}, then missed the bus home.~Tụi mình thắng trận, rồi lỡ xe về nhà.
+C narrowly defeated~ˌneroʊli dɪˈfiːtɪd~thua sít sao~pinching hand~~be narrowly defeated / beaten; a narrow defeat~Suýt thắng. Thua đậm: be thrashed.~Narrowly còn là suýt: narrowly missed.~nearly defeated (nghĩa là suýt thua)~narrowly defeated~NAR-row-ly, nhấn đầu.~narrow(ly)? (\w+)
+E We were narrowly defeated by a team of nurses.~Tụi mình thua sít sao đội y tá.
+E He narrowly missed the ball and hit the cake.~Ảnh sút trượt bóng trong gang tấc và trúng cái bánh.
+E It was a narrow defeat, so we ate loudly.~Thua sít sao, nên tụi mình ăn cho đã.
+E The champion was narrowly beaten in the final.~Nhà vô địch thua sít sao ở trận chung kết.
+T Đội của họ thua sít sao trong trận chung kết.~Their team was narrowly {defeated|beaten} in the final~They were narrowly {defeated|beaten} in the final
+T Đó là một trận thua sít sao.~It was a narrow defeat
+G {Narrowly defeated}, but still smiling.~Thua sít sao mà vẫn cười tươi.
+C score a goal~ˌskɔːr ə ˈɡoʊl~ghi bàn~soccer ball~1~score a goal / two goals / a point~Đá phản lưới nhà: score an own goal.~Không dùng make a goal hay kick a goal.~make a goal~score a goal~“goal” /ɡoʊl/.~score(s|d)?|scoring|own goal
+E She scored a goal with her eyes closed!~Cổ nhắm mắt mà ghi bàn!
+E I scored! Oh. That was our side.~Mình ghi bàn rồi! Ủa. Đó là khung thành đội mình.
+E He scored two goals and lost one shoe.~Ảnh ghi hai bàn và mất một chiếc giày.
+E The team has scored in every game this season.~Mùa này trận nào đội cũng ghi bàn.
+T Anh ấy ghi hai bàn trong trận đấu.~He scored {two|2} goals in the {match|game}
+T Cô ấy ghi bàn ở phút cuối cùng.~She scored [a goal] in the last minute
+G Dad {scored a goal} and ran three laps of the park.~Ba ghi bàn rồi chạy ba vòng công viên.
+C take the lead~ˌteɪk ðə ˈliːd~vươn lên dẫn trước~person running~1~take the lead; be in the lead~Dẫn trước trong trận, hoặc đứng ra dẫn đầu một việc.~Speaking nhóm: Our class took the lead in recycling.~take lead~take the lead~“lead” /liːd/ dài.~(t(ake|akes|ook|aken|aking)|in|have|has|had) the lead
+E The snail has taken the lead!~Con ốc sên vươn lên dẫn đầu rồi!
+E We were in the lead until lunch.~Tụi mình dẫn trước cho tới giờ ăn trưa.
+E Somebody has to take the lead, so follow me!~Phải có người dẫn đầu chớ, theo mình!
+E Rich countries should take the lead on climate change.~Nước giàu nên đi đầu về vấn đề khí hậu.
+T Đội khách vươn lên dẫn trước sau mười phút.~The {away|visiting} team took the lead after {ten|10} minutes
+T Ai đang dẫn đầu?~Who is in the lead~Who's in the lead
+G On the last hill, she {took the lead}.~Tới con dốc cuối, cô ấy vươn lên dẫn đầu.
+C a home match~ə ˌhoʊm ˈmætʃ~trận sân nhà~stadium~~a home / away match; have / play a match~Đá ở sân đội mình: home. Đi đá xa: away.~Match (Anh), game (Mỹ).~a house match~a home match~HOME match, AWAY match.~((home|away|football|tennis|friendly) (match|matches|game|games)|(have|had|having|play|playing|played) a (match|game))
+E It’s a home match, so Mum brings soup.~Trận sân nhà nên mẹ mang súp tới.
+E We played a match in the rain and loved it.~Tụi mình đá một trận dưới mưa, vui quá trời.
+E They sing even louder at away games.~Đi sân khách họ còn hát to hơn.
+E Teams usually play better in home matches.~Các đội thường chơi hay hơn trên sân nhà.
+T Thứ bảy này chúng tôi có một trận sân nhà.~We have a home {match|game} this Saturday~This Saturday[,] we have a home {match|game}
+T Họ đã thắng cả ba trận sân khách.~They won all three away {matches|games}
+G After {the home match}, the whole town eats noodles.~Sau trận sân nhà, cả phố đi ăn mì.
+C put up a fight~ˌpʊt ʌp ə ˈfaɪt~chiến đấu hết mình~boxing glove~~put up a (good / real) fight~Không dễ dàng chịu thua, dù cuối cùng có thua.~Dùng được cho đồ vật: This jar is putting up a fight!~make up a fight~put up a fight~Nối “put up a” thành /pʊtʌpə/.~put(s|ting)? up (a|an) (\w+ )?(\w+ )?fight
+E We lost, but we put up a good fight.~Tụi mình thua, nhưng đã đánh hết sức.
+E This jar’s putting up a real fight!~Cái hũ này lì lợm ghê!
+E The fish put up a fight and stole my rod.~Con cá chống cự dữ dội rồi giật luôn cần câu.
+E Small teams often put up a brave fight.~Đội nhỏ thường chiến đấu rất kiên cường.
+T Họ thua nhưng đã chiến đấu hết mình.~They lost[,] but [they] put up a {good|great|brave|real} fight
+T Đội trẻ đã chiến đấu kiên cường.~The young team put up a {brave|good|great} fight
+G My cat {puts up a fight} at every bath time.~Lần nào tắm con mèo cũng chống cự dữ dội.
+C fierce rivals~ˌfɪrs ˈraɪvlz~đối thủ không đội trời chung~angry face~~fierce / old rivals; come up against sb~Hai đội, hai người đua nhau lâu năm. Come up against: chạm trán.~Rival là danh từ; tính từ đứng trước: a rival team.~hot enemies~fierce rivals~“fierce” /fɪrs/, “rival” /ˈraɪvl/.~((fierce|old|biggest|main|friendly|great) rivals?|rival (\w+)|c(ome|omes|ame|oming) up against)
+E We’re fierce rivals on the court and cousins at dinner.~Trên sân là kình địch, về bàn ăn là anh em họ.
+E They came up against a team of giants.~Họ đụng độ một đội toàn người khổng lồ.
+E My biggest rival is my alarm clock.~Đối thủ lớn nhất của mình là cái đồng hồ báo thức.
+E The two schools have been fierce rivals for years.~Hai trường là kình địch nhiều năm nay.
+T Hai đội là đối thủ không đội trời chung.~The two teams are fierce rivals
+T Chúng tôi chạm trán một đội rất mạnh trong trận chung kết.~We came up against a very strong team in the final
+G {Fierce rivals} shake hands when the game ends.~Kình địch cũng bắt tay khi trận đấu kết thúc.
+C break the world record~ˌbreɪk ðə ˌwɜːrld ˈrekərd~phá kỷ lục thế giới~stopwatch~1~break / set / hold a (world) record~Phá: break. Lập: set. Đang giữ: hold.~Danh từ RE-cord, động từ re-CORD.~cross the world record~break the world record~RE-cord, nhấn đầu.~((break|breaks|broke|broken|breaking|set|sets|setting|hold|holds|held|beat) (a|the|his|her|their|my|our|every) (\w+ )?(\w+ )?records?|record holder)
+E She broke the world record in odd socks!~Cổ phá kỷ lục thế giới, chân mang vớ cọc cạch!
+E I hold the family record for eating mangoes.~Mình giữ kỷ lục gia đình môn ăn xoài.
+E He set a new record and asked for a nap.~Ảnh lập kỷ lục mới rồi xin đi ngủ.
+E Few athletes ever break a world record.~Ít vận động viên phá được kỷ lục thế giới.
+T Cô ấy đã phá kỷ lục thế giới năm ngoái.~She broke the world record last year~Last year[,] she broke the world record
+T Anh ấy lập kỷ lục mới ở Tokyo.~He set a new [world] record in Tokyo
+G They {broke the world record} for the longest pizza.~Họ phá kỷ lục thế giới về chiếc pizza dài nhất.
+D park~Đi tập nè~Zoe mặc đồ thể thao mới tinh.
+Z cheer~Up, Hana! Today we {do sport}!~Dậy đi Hana! Hôm nay chơi thể thao!
+H worry~Can’t we {play cards}? Cards is a sport.~Đánh bài được không? Đánh bài cũng là thể thao mà.
+Z tease~It’s not a sport if you eat crisps.~Vừa chơi vừa ăn khoai chiên thì đâu phải thể thao.
+H ask~Shall we {go swimming}, then?~Vậy đi bơi nha?
+Z worry~The lake’s full of angry geese.~Hồ đầy ngỗng hung dữ.
+H calm~Fine. We can {do yoga} on the grass.~Thôi được. Mình tập yoga trên cỏ vậy.
+Z joy~Lying down with my eyes closed? I’m a champion!~Nằm nhắm mắt hả? Môn đó mình vô địch!
+H tease~Zoe? Zoe. She’s asleep.~Zoe? Zoe ơi. Ngủ mất tiêu rồi.
+D school~Ngày hội thể thao~Hai bạn huấn luyện đội bóng thiếu nhi.
+H cheer~We’ve {trained hard}! Are you ready, team?~Tụi mình tập chăm lắm rồi! Sẵn sàng chưa cả đội?
+Z calm~They’ve {practised taking penalties} all week.~Tụi nhỏ tập đá phạt đền cả tuần nay.
+H ask~Who are we playing today?~Hôm nay mình gặp đội nào?
+Z worry~We’re playing Hill School. They’re our {fierce rivals}.~Mình gặp trường Hill. Kình địch của mình đó.
+H calm~They’re eight years old, Zoe.~Mấy bé tám tuổi thôi mà Zoe.
+Z wow~One of them has a moustache!~Có đứa để ria mép kìa!
+H joy wow~Look! Mia’s {scored a goal}!~Nhìn kìa! Mia ghi bàn rồi!
+Z cheer~We’ve {taken the lead}! Run, Mia, run!~Mình dẫn trước rồi! Chạy đi Mia!
+H worry~She’s running home. Somebody stop her!~Con bé chạy về nhà luôn kìa. Ai cản lại giùm!
+Z joy~Let her go. She’s a star!~Để bé đi. Ngôi sao mà!
+D home~Sau trận đấu~Hai bạn về nhà, giày dính đầy bùn.
+Z sad~{Narrowly defeated}. Five to four.~Thua sít sao. Năm bốn.
+H warm~But they {put up a great fight}.~Nhưng tụi nhỏ đá hết mình.
+Z worry~We nearly {won the match}, Hana! I can’t sleep!~Xém thắng rồi Hana! Mình ngủ không nổi!
+H ask~When’s the next one?~Trận tới khi nào?
+Z cheer~Saturday. {A home match}! I’m making a flag.~Thứ bảy. Trận sân nhà! Mình đang may cờ.
+H tease~That’s my tablecloth.~Đó là khăn trải bàn của mình.
+Z calm~It’s a flag now. Be proud.~Giờ nó là lá cờ. Tự hào đi.
+H joy~Fine. Paint a goose on it!~Được. Vẽ con ngỗng lên đó đi!
+D beach~Kỷ lục mới~Zoe muốn lập kỷ lục trên bãi biển.
+Z joy~I’m going to {break the world record}!~Mình sẽ phá kỷ lục thế giới!
+H ask~For what? Losing sunglasses?~Kỷ lục gì? Làm mất kính mát hả?
+Z calm~Standing on one leg. Eighty hours.~Đứng một chân. Tám mươi tiếng.
+H wow~Eighty? What’s {your personal best}?~Tám mươi? Kỷ lục cá nhân của bạn là bao nhiêu?
+Z tease~Nine seconds. But there was wind.~Chín giây. Nhưng lúc đó có gió.
+H joy~Did you really {enter a competition} for this?~Bạn đăng ký thi thật hả?
+Z worry~I paid ten dollars! Oh no, a crab. A crab!~Mình đóng mười đô rồi! Ối, con cua. Con cua!
+H cheer~Eleven seconds! A new record!~Mười một giây! Kỷ lục mới!
+M I ___ yoga twice a week.~do/play/go/make~tập (môn không bóng)/chơi (môn có bóng)/đi (môn -ing)/làm ra~Do yoga.
+M We ___ swimming after school.~go/do/play/make~đi/làm/chơi/tạo ra~Go + -ing.
+M She ___ a goal in the first minute.~scored/made/shot/won~ghi (bàn)/làm/sút/thắng~Score a goal.
+M They ___ us two–one.~beat/won/defeat/gained~đánh bại/thắng (đi với trận)/đánh bại (thiếu thì)/giành được~Beat + người.
+M He ___ the world record last week.~broke/cut/tore/cracked~phá/cắt/xé/làm nứt~Break a record.
+M The red team has taken the ___.~lead/first/front/top~vị trí dẫn đầu/thứ nhất/phía trước/đỉnh~Take the lead.
+M We lost, but we put ___ a good fight.~up/on/out/off~(put up: thể hiện)/mặc vào/dập tắt/hoãn lại~Put up a fight.
+M Ten minutes! That’s my personal ___.~best/better/good/top~tốt nhất/tốt hơn/tốt/đỉnh~A personal best.
+F I make sport three times a week.~make~do,play~Do / play sport.
+F We won the other team easily.~won~beat~Beat + đội.
+F She trains very hardly for the race.~hardly~hard~Train hard.
+F He does chess with his grandfather.~does~plays~Play chess.
+F They play judo in the school gym.~play~do~Do judo.
+F My uncle plays fishing every Sunday.~plays~goes~Go fishing.
+F Our team made two goals today.~made~scored~Score a goal.
+F Next week we have a house match.~house~home~A home match.
+Y Speaking: Do you do any sport?~I play badminton and go swimming. / I do badminton and play swimming. / I make badminton and do swim. / I go badminton and make swimming.~Tôi chơi cầu lông và đi bơi. / (sai cả hai động từ) / (không dùng make) / (sai cả hai động từ)~Play badminton, go swimming.
+Y Đội bạn thua có một bàn, an ủi:~You put up a great fight! / You made up a great fight! / You put on a great fighting! / You did up a big fight!~Các bạn chơi hết mình rồi! / (nghĩa là bịa ra) / (sai cụm) / (sai cụm)~Put up a fight.
+Y Khoe chạy nhanh hơn hôm qua:~I beat my personal best! / I won my personal best! / I broke my person best! / I passed my own goodest!~Mình vượt kỷ lục cá nhân rồi! / (win không đi với best) / (sai từ) / (từ không có thật)~Beat your personal best.
+Y Bình luận: đội xanh dẫn trước.~The blue team has taken the lead! / The blue team has taken lead first! / The blue team is having front! / The blue team leads the up!~Đội xanh vươn lên dẫn trước! / (thiếu the) / (sai cụm) / (sai cụm)~Take the lead.
+Y Bạn rủ đi thi chạy:~Let’s enter the race! / Let’s enter to the race! / Let’s go into for the race! / Let’s join with to the race!~Tụi mình đăng ký chạy đi! / (thừa to) / (phải là go in for) / (thừa giới từ)~Enter a race.
+Y Hai đội ghét nhau lâu năm:~They’re fierce rivals. / They’re hot rivals of enemy. / They’re fiercely competitions. / They’re hard arrivals.~Họ là kình địch. / (sai cụm) / (sai từ loại) / (arrivals là sự đến nơi)~Fierce rivals.
+V The slowest runner~Người chạy chậm nhất~Ben was the slowest runner at school. He {trained hard}, but he never {won a race}. One spring he {entered the big race} anyway. On the hill, the two favourites, {old rivals}, pushed each other and fell into a pond. For one minute Ben {took the lead}. The crowd went wild. Then he stopped, turned back and pulled them out. All three walked to the finish together. Ben didn’t {break the record}, but it was still {his personal best}. The next day the two rivals came to his door. “Do you want to {go swimming}?” they asked. “We already know the pond.”~Ben là người chạy chậm nhất trường. Cậu tập rất chăm, nhưng chưa bao giờ thắng cuộc đua nào. Mùa xuân nọ, cậu vẫn đăng ký cuộc đua lớn. Tới con dốc, hai ứng viên sáng giá, vốn là kình địch lâu năm, xô nhau rồi rớt xuống ao. Trong một phút, Ben vươn lên dẫn đầu. Đám đông vỡ oà. Rồi cậu dừng lại, quay về kéo họ lên. Cả ba cùng đi bộ về đích. Ben không phá kỷ lục, nhưng đó vẫn là thành tích tốt nhất của cậu. Hôm sau, hai kình địch tới gõ cửa nhà cậu. “Đi bơi không?” họ hỏi. “Tụi này rành cái ao đó rồi.”

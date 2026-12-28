@@ -1,0 +1,200 @@
+U 13~Weather~Mưa thì heavy chứ không strong, gió thì strong chứ không heavy. Học unit này để mở đầu câu chuyện nào cũng được, và để hiểu bản tin dự báo thời tiết.
+S Nắng và nóng~Nắng đẹp, nắng gắt, nóng cháy da.
+S Mưa~Mưa to, mưa xối xả, sắp mưa.
+S Gió, sương, tuyết, lạnh~Mỗi thứ một tính từ riêng.
+S Thời tiết cực đoan~Dành cho đề Environment.
+K unbroken sunshine~nắng suốt, không gợn mây
+K driving rain~mưa quất mạnh
+K a biting wind~gió lạnh cắt da
+K crisp snow~tuyết mới, giòn
+K the weather deteriorates~thời tiết xấu đi (trang trọng)
+K freak weather~thời tiết bất thường
+C heavy rain~ˌhevi ˈreɪn~mưa to~cloud with lightning and rain~1~heavy rain / it’s raining heavily~Heavy đi với rain, snow, traffic. Động từ rain thì thêm heavily.~Strong chỉ dùng cho gió, nắng, cà phê.~strong rain~heavy rain~“heavy” /ˈhevi/, âm /e/ ngắn.~(heavy (rain|snow|shower|showers)|(rain|rains|raining|rained|snowing|snowed) (heavily|hard))
+E Take a coat. There’s heavy rain coming.~Mang áo khoác theo. Sắp mưa to đó.
+E It rained heavily all day yesterday.~Hôm qua mưa to cả ngày.
+E We got lost in heavy snow.~Tụi mình lạc đường giữa trận tuyết dày.
+E Heavy rain caused floods in the north.~Mưa to gây ngập lụt ở miền bắc.
+T Trận đấu bị hoãn vì mưa to.~The match was {cancelled|canceled|postponed} because of [the] heavy rain
+T Hôm qua trời mưa to.~It rained heavily yesterday~Yesterday[,] it rained heavily~There was heavy rain yesterday
+G {Heavy rain} woke the whole street.~Mưa to làm cả con phố thức giấc.
+C pouring with rain~ˌpɔːrɪŋ wɪð ˈreɪn~mưa như trút~umbrella with rain drops~1~It’s pouring (with rain).~Khẩu ngữ. Nói gọn: It’s pouring!~Không nói “it’s pouring of rain”.~it’s pouring of rain~it’s pouring with rain~“pouring” /ˈpɔːrɪŋ/.~pour(ing|ed|s)( down)?( with rain)?
+E Don’t go out! It’s pouring with rain!~Đừng ra ngoài! Mưa như trút!
+E It’s pouring, and I left the window open.~Mưa quá trời mà mình quên đóng cửa sổ.
+E It poured all weekend, so we baked.~Cuối tuần mưa miết nên tụi mình nướng bánh.
+E It was pouring with rain when the bus broke down.~Xe buýt hư đúng lúc trời mưa như trút.
+T Trời đang mưa như trút.~{It's|It is} pouring [with rain]
+T Khi chúng tôi đến nơi, trời đang mưa như trút.~When we arrived[,] it was pouring [with rain]~It was pouring [with rain] when we arrived
+G It was {pouring with rain}, and nobody had a coat.~Trời mưa như trút mà chẳng ai có áo khoác.
+C torrential rain~təˌrenʃəl ˈreɪn~mưa xối xả~droplet~~torrential rain~Mạnh hơn heavy rain, hay gặp trên bản tin.~Dùng cho bài viết về thiên tai, khí hậu.~torrent rain~torrential rain~to-RREN-tial, nhấn giữa.~torrential (rain|rains|downpour)
+E We drove home in torrential rain. Never again!~Tụi mình lái xe về trong mưa xối xả. Chừa luôn!
+E Torrential rain washed the road away.~Mưa xối xả cuốn trôi con đường.
+E The wedding went ahead in torrential rain.~Đám cưới vẫn diễn ra giữa mưa xối xả.
+E Torrential rain destroyed crops across the region.~Mưa xối xả phá huỷ mùa màng khắp vùng.
+T Mưa xối xả đã gây ra lũ lụt.~{Torrential|The torrential} rain caused {floods|flooding}
+T Chúng tôi bị kẹt trong cơn mưa xối xả.~We {got|were} {stuck|caught} in [the] torrential rain
+G After two days of {torrential rain}, the river rose.~Sau hai ngày mưa xối xả, nước sông dâng.
+C get soaked~ˌɡet ˈsoʊkt~ướt sũng~sweat droplets~1~get soaked (to the skin)~Ướt như chuột lột. Nhẹ hơn: get wet.~Soak up the sun là chuyện khác: tắm nắng cho đã.~be soaking by rain~get soaked~“soaked” /soʊkt/, đọc rõ /kt/.~((get|gets|got|getting|be|was|were|are|is|am|i'm|we're|you're|he's|she's|all|absolutely|completely) (\w+ )?(soaked|soaking wet)|soak(ing|ed)? up the (sun|sunshine))
+E You’re soaked! What happened to your umbrella?~Bạn ướt sũng rồi! Dù của bạn đâu?
+E We got soaked waiting for the bus.~Đứng đợi xe buýt mà tụi mình ướt sũng.
+E I just want to lie here and soak up the sun.~Mình chỉ muốn nằm đây tắm nắng cho đã.
+E The fans got soaked, but nobody left.~Cổ động viên ướt sũng mà không ai về.
+T Chúng tôi bị ướt sũng trên đường về nhà.~We got soaked on {the|our} way home
+T Họ nằm trên bãi biển và tắm nắng.~They {lay|were lying} on the beach[,] {soaking up|and soaked up} the {sun|sunshine}
+G Run, or we’ll {get soaked}!~Chạy đi, không là ướt sũng!
+C look like rain~ˌlʊk laɪk ˈreɪn~trời như sắp mưa~cloud~1~It looks like rain. / It’s going to rain.~Nhìn mây là đoán. Look like + danh từ.~Không nói “the sky wants to rain”.~it looks rain~it looks like rain~Nối “looks like” trơn một hơi.~(look(s|ed|ing)? like (rain|snow|it's going to rain)|going to rain)
+E It looks like rain. Bring the washing in!~Trời sắp mưa rồi. Đem đồ phơi vô!
+E Does it look like rain to you?~Bạn thấy có giống sắp mưa không?
+E It looked like rain, so we stayed in.~Trời có vẻ sắp mưa nên tụi mình ở nhà.
+E My knee hurts. It’s going to rain.~Đầu gối mình đau. Trời sắp mưa đó.
+T Trời có vẻ sắp mưa.~It looks like rain~It looks like {it's|it is} going to rain
+T Mang theo dù đi, trời sắp mưa rồi.~Take an umbrella[,] {it's|it is} going to rain~Take an umbrella[,] it looks like rain
+G {It looks like rain}, so let’s eat inside.~Trời có vẻ sắp mưa, mình ăn trong nhà đi.
+C strong wind~ˌstrɔːŋ ˈwɪnd~gió mạnh~wind face~1~a strong / light / biting wind; the wind blows~Strong wind (mạnh), light wind (nhẹ), biting wind (lạnh cắt da).~Nói heavy wind là sai.~heavy wind~strong wind~“wind” (gió) /wɪnd/, khác “wind” (quấn) /waɪnd/.~((strong|light|biting|high|cold|icy) (winds?)|winds? (\w+ )?(bl(ow|ows|ew|owing)|whistl(e|es|ed|ing)))
+E Hold your hat! There’s a strong wind.~Giữ nón lại! Gió mạnh lắm.
+E The wind blew my sandwich away.~Gió thổi bay cái bánh mì của mình.
+E A biting wind was blowing off the sea.~Gió lạnh cắt da thổi từ biển vào.
+E Strong winds brought down several trees.~Gió mạnh làm đổ mấy cái cây.
+T Hôm nay có gió mạnh.~There is a strong wind today~There's a strong wind today~There are strong winds today
+T Gió thổi bay chiếc nón của tôi.~The wind blew my hat {away|off}
+G {A strong wind} closed the door behind us.~Cơn gió mạnh đóng sập cửa sau lưng tụi mình.
+C the wind picks up~ðə ˌwɪnd pɪks ˈʌp~gió mạnh lên~kite~~the wind picks up / dies down~Mạnh dần: pick up. Lặng dần: die down.~Die down dùng cho cả tiếng ồn, cơn giận.~the wind takes up~the wind picks up~Nhấn UP, nhấn DOWN.~(winds?|storm|breeze)('s)? (\w+ )?(\w+ )?(pick(s|ed|ing)? up|di(e|es|ed) down|dying down)
+E The wind’s picking up. Let’s go back.~Gió mạnh lên rồi. Mình về thôi.
+E We’ll go when the wind dies down.~Gió lặng rồi mình đi.
+E The wind picked up, and the kite flew off.~Gió mạnh lên, con diều bay mất.
+E By evening the storm had died down.~Tới tối thì cơn bão đã dịu.
+T Gió sẽ mạnh lên vào buổi tối.~The wind will pick up in the evening
+T Chúng ta hãy đợi đến khi gió lặng.~Let's wait until the wind dies down
+G When {the wind picks up}, the boats come in.~Khi gió mạnh lên, thuyền kéo nhau vào bờ.
+C thick fog~ˌθɪk ˈfɔːɡ~sương mù dày~fog~1~thick / dense fog; the fog lifts~Sương dày: thick, dense. Tan: lift. Kéo xuống: come down.~Từng vạt sương: patches of fog.~strong fog~thick fog~“thick” /θɪk/, đặt lưỡi giữa răng.~((thick|dense) (fog|cloud|clouds|mist|snow|smoke)|patches of (fog|mist)|(fog|mist) (\w+ )?(lift(s|ed)?|c(omes?|ame) down))
+E I can’t see my feet in this thick fog!~Sương dày quá, mình không thấy chân mình luôn!
+E Wait until the fog lifts.~Đợi sương tan đã.
+E There are patches of fog on the hills.~Trên đồi có từng vạt sương mù.
+E All flights were delayed by thick fog.~Mọi chuyến bay bị hoãn vì sương mù dày.
+T Chuyến bay bị hoãn vì sương mù dày đặc.~The flight was delayed {because of|by|due to} [the] {thick|dense} fog
+T Sương mù sẽ tan vào buổi trưa.~The fog will lift {by midday|by noon|at midday|at noon}
+G {Thick fog} covered the bridge.~Sương mù dày phủ kín cây cầu.
+C freezing cold~ˌfriːzɪŋ ˈkoʊld~lạnh cóng~cold face~1~It’s freezing (cold)!~Khẩu ngữ, nói rất nhiều. Trong phòng lạnh cũng dùng.~Freezing đã là “rất lạnh” nên không nói “very freezing”.~very freezing~freezing cold~“freezing” /ˈfriːzɪŋ/, âm dài.~freezing( cold)?
+E It’s freezing cold in here! Who opened the window?~Trong này lạnh cóng! Ai mở cửa sổ vậy?
+E My hands are freezing!~Tay mình lạnh cóng rồi!
+E The water was freezing cold, but we jumped.~Nước lạnh cóng mà tụi mình vẫn nhảy xuống.
+E Nobody should have to sleep outside when it is freezing cold.~Không ai đáng phải ngủ ngoài trời khi lạnh cóng.
+T Nước lạnh cóng.~The water {is|was} freezing [cold]
+T Ở đây lạnh cóng! Đóng cửa sổ lại đi.~{It's|It is} freezing [cold] in here[!] {Close|Shut} the window[, please]
+G It was {freezing cold}, so we shared one blanket.~Trời lạnh cóng nên tụi mình đắp chung một cái mền.
+C a hard frost~ə ˌhɑːrd ˈfrɔːst~sương giá dày~snowflake~~a hard frost ↔ a light frost~Ngược với hard là light, không phải soft.~Frost là lớp băng mỏng trên cỏ, kính xe buổi sáng.~a soft frost~a light frost~“frost” đọc đủ /st/.~((hard|heavy|light) frost|crisp (\w+ )?snow|crisp morning)
+E There was a hard frost last night.~Đêm qua sương giá dày lắm.
+E Cover the plants. We’ll have a hard frost.~Che cây lại đi. Sắp có sương giá đó.
+E Even a light frost can kill tomatoes.~Sương giá nhẹ thôi cũng làm chết cà chua.
+E A hard frost damaged the coffee crop.~Sương giá làm hư vụ cà phê.
+T Đêm nay sẽ có sương giá dày.~There will be a hard frost tonight
+T Sáng nay có sương giá nhẹ.~There was a light frost this morning
+G After {a hard frost}, the grass looks like glass.~Sau đêm sương giá, cỏ nhìn như thuỷ tinh.
+C scorching hot~ˌskɔːrtʃɪŋ ˈhɑːt~nóng cháy da~hot face~1~It’s scorching (hot)!~Nóng như đổ lửa. Cũng nói boiling hot.~Đi với hot, không nói “scorching warm”.~very scorching~scorching hot~“scorching” /ˈskɔːrtʃɪŋ/.~((scorching|boiling)( hot)?)
+E It’s scorching hot! The butter’s melting!~Nóng cháy da! Bơ chảy ra rồi kìa!
+E Don’t leave the dog in a scorching hot car.~Đừng để con chó trong xe nóng hầm hập.
+E I’m boiling! Can we turn the fan on?~Nóng quá! Mở quạt được không?
+E Working outside in scorching hot weather is dangerous.~Làm việc ngoài trời khi nắng nóng cháy da rất nguy hiểm.
+T Hôm nay nóng cháy da.~{It's|It is} {scorching|boiling} [hot] today~Today[,] {it's|it is} {scorching|boiling} [hot]
+T Cát nóng cháy chân.~The sand {is|was} {scorching|boiling} hot
+G The sand was {scorching hot}, so we ran to the sea.~Cát nóng cháy chân nên tụi mình chạy ào xuống biển.
+C strong sun~ˌstrɔːŋ ˈsʌn~nắng gắt~sun~~the strong sun / the sun is strong~Strong dùng cho nắng, gió, cà phê, mùi. Nắng yếu: weak sun.~Nắng suốt không gợn mây: unbroken sunshine.~heavy sun~strong sun~“sun” đọc y như “son”.~((strong|weak|hot|midday) sun|sun (is|was|gets) (\w+ )?(strong|strongest)|unbroken sunshine|bright sunshine)
+E Wear a hat. The sun is strong today.~Đội nón vô. Hôm nay nắng gắt.
+E We had two weeks of unbroken sunshine!~Tụi mình có hai tuần nắng đẹp liên tục!
+E My skin hates strong sun.~Da mình ghét nắng gắt lắm.
+E Avoid the strong sun at midday.~Nên tránh nắng gắt buổi trưa.
+T Bạn nên tránh nắng gắt vào buổi trưa.~You should {avoid|stay out of} the strong sun at {midday|noon}
+T Hôm nay nắng rất gắt.~The sun is very strong today
+G {Strong sun} turned the curtains white.~Nắng gắt làm rèm cửa bạc trắng.
+C warm clothes~ˌwɔːrm ˈkloʊðz~quần áo ấm~scarf~~take / bring / wear warm clothes~Đi xứ lạnh thì take warm clothes, không phải “hot clothes”.~“Clothes” luôn số nhiều, không có “a clothe”.~hot clothes~warm clothes~“clothes” đọc gần như “close” /kloʊz/.~(warm|warmer|dry) (clothes|coat|socks|jacket|sweater)
+E Bring warm clothes. It gets cold at night.~Mang đồ ấm theo. Ban đêm lạnh lắm.
+E Take off that shirt and put on dry clothes.~Cởi áo đó ra, mặc đồ khô vô.
+E She packed warm clothes and one bikini.~Cô ấy xếp đồ ấm và một bộ bikini.
+E The charity gives warm clothes to families.~Tổ chức phát quần áo ấm cho các gia đình.
+T Nhớ mang theo quần áo ấm.~{Remember to|Don't forget to} {bring|take} [some] warm clothes
+T Bạn sẽ cần quần áo ấm ở Sa Pa.~{You'll|You will} need [some] warm clothes in {Sa Pa|Sapa}
+G Pack {warm clothes} for the mountains.~Đi núi thì xếp đồ ấm theo.
+C extreme weather~ɪkˌstriːm ˈweðər~thời tiết cực đoan~tornado~1~extreme weather (events)~Weather không đếm được: không có a, không s. Đếm thì nói extreme weather events.~Cụm vàng của đề Climate Change.~an extreme weather~extreme weather~“weather” đọc y như “whether”.~(extreme|bad|terrible|awful|lovely|good|freak|nice|this) weather|weather conditions
+E What terrible weather! Let’s watch a film.~Trời xấu kinh! Coi phim đi.
+E We’ve had such lovely weather this week.~Tuần này thời tiết đẹp quá.
+E Freak weather hit the coast on Sunday.~Chủ nhật thời tiết bất thường ập vào bờ biển.
+E Climate change causes more extreme weather.~Biến đổi khí hậu gây ra nhiều thời tiết cực đoan hơn.
+T Thời tiết cực đoan đang trở nên phổ biến hơn.~Extreme weather is becoming more common
+T Thời tiết đẹp quá!~What {lovely|nice|beautiful|good} weather~{It's|It is} {lovely|nice|beautiful|good} weather
+G Farmers are afraid of {extreme weather}.~Nông dân sợ thời tiết cực đoan.
+C the river bursts its banks~ðə ˌrɪvər ˈbɜːrsts ɪts ˌbæŋks~sông tràn bờ~national park~~a river bursts its banks; a storm hits / strikes~Burst – burst – burst, không đổi. Bão đổ bộ: hit, strike.~Bank ở đây là bờ sông.~the river breaks its bank~the river bursts its banks~“burst” /bɜːrst/, đọc đủ /st/.~(burst(s|ing)? its banks|burst their banks|(storm|storms|typhoon|floods?) (\w+ )?(hit(s)?|struck|strikes?))
+E Our river burst its banks last night!~Đêm qua sông chỗ mình tràn bờ!
+E A big storm hit the coast on Friday.~Thứ sáu một cơn bão lớn đổ bộ vào bờ.
+E If the river bursts its banks, go upstairs.~Sông mà tràn bờ thì chạy lên lầu.
+E Several rivers burst their banks after the storm.~Sau bão, mấy con sông tràn bờ.
+T Con sông đã tràn bờ sau trận mưa to.~The river burst its banks after the heavy rain
+T Một cơn bão lớn đã đổ bộ vào miền Trung.~A {big|strong|huge} storm {hit|struck} central Vietnam~A {big|strong|huge} storm {hit|struck} the centre of Vietnam
+G {The river burst its banks}, and ducks swam in the street.~Sông tràn bờ, vịt bơi ngoài đường.
+C gale-force winds~ˌɡeɪl fɔːrs ˈwɪndz~gió giật cấp bão~cyclone~~gale-force winds; tear the roof off~Trên bản tin: gió giật mạnh làm tốc mái, đổ cây.~Gale đọc /ɡeɪl/, không đọc “ga-le”.~gale-forced wind~gale-force winds~“gale” vần với “pale”.~(gale-force winds?|(blown|blew|torn|tore|bring|brought) (\w+ )?(\w+ )?(\w+ )?(down|off))
+E The whole roof was blown off!~Cả mái nhà bị thổi bay!
+E Gale-force winds are coming. Bring the plants in!~Gió giật sắp tới. Đem chậu cây vô!
+E The storm brought our old tree down.~Bão làm đổ cái cây già nhà mình.
+E Gale-force winds caused damage to many homes.~Gió giật gây hư hại nhiều ngôi nhà.
+T Gió giật mạnh làm tốc mái nhà.~Gale-force winds {tore|blew} the {roof|roofs} off
+T Gió giật mạnh sẽ đến vào tối nay.~Gale-force winds will {arrive|come|hit} tonight~Gale-force winds are coming tonight
+G {Gale-force winds} kept the ferry in the harbour.~Gió giật nên phà phải nằm lại bến.
+D bus~Đợi xe dưới mưa~Hai bạn đứng ở trạm xe buýt.
+H worry~{It looks like rain}. Did you bring an umbrella?~Trời sắp mưa rồi. Bạn có mang dù không?
+Z calm tease~No, but I brought sunglasses.~Không, nhưng mình có mang kính mát.
+H wow sad~Oh! There it goes. It’s {pouring with rain}!~Ối! Mưa rồi đó. Mưa như trút!
+Z wow~That’s not rain. That’s {torrential rain}!~Đâu phải mưa. Mưa xối xả luôn!
+H sad worry~We’re going to {get soaked}, and my hair took an hour!~Mình sắp ướt sũng rồi, mà tóc mình làm cả tiếng!
+Z tease cheer~Come here. Two heads, one newspaper!~Lại đây. Hai cái đầu, một tờ báo!
+H joy~This is very romantic, Zoe.~Lãng mạn ghê, Zoe.
+Z wow sad~The bus! No, no, stop! He didn’t see us!~Xe buýt! Khoan, dừng lại! Ổng không thấy mình!
+D beach~Nắng cháy da~Hana trùm kín mít trên bãi biển.
+Z ask joy~Why are you wearing a jumper? It’s {scorching hot}!~Sao bạn mặc áo len? Nóng cháy da luôn!
+H worry~The sun’s dangerous. {The sun is really strong} today.~Nắng nguy hiểm lắm. Hôm nay nắng gắt.
+Z tease~You look like a sad burrito.~Nhìn bạn như cái bánh cuốn buồn.
+H calm tease~A safe burrito. You’ll be red by dinner.~Bánh cuốn an toàn. Tối nay bạn đỏ như tôm cho coi.
+Z wow~Whoa! {The wind’s picking up}. Hold the umbrella!~Úi! Gió mạnh lên rồi. Giữ cây dù!
+H wow worry~It’s going! Zoe, it’s flying away!~Nó bay kìa! Zoe, nó bay mất rồi!
+Z joy cheer~Run, burrito, run!~Chạy đi, bánh cuốn, chạy!
+H sad tease~I can’t run in this jumper!~Mặc áo len này sao mà chạy!
+D airport~Kẹt vì sương mù~Chuyến bay bị hoãn, hai bạn ngồi đợi.
+Z sad~Delayed again. {Thick fog}, they say.~Lại hoãn. Người ta nói sương mù dày.
+H ask~When will it clear?~Chừng nào mới tan?
+Z calm~Maybe at noon. And there’s {a strong wind} up north.~Chắc trưa. Với lại trên miền bắc gió mạnh.
+H worry ask~Did you pack {warm clothes}? It’ll be cold there.~Bạn có mang đồ ấm không? Trên đó lạnh lắm.
+Z tease~I packed one scarf and six books.~Mình mang một cái khăn choàng với sáu cuốn sách.
+H wow~Zoe! It’s {freezing cold} up there!~Zoe! Trên đó lạnh cóng!
+Z calm ask~How cold can it be? It’s April!~Lạnh cỡ nào được? Tháng tư rồi mà!
+H worry~There was {a hard frost} last night! In April!~Đêm qua có sương giá dày đó! Ngay tháng tư!
+Z tease warm~Then I’ll burn a book. Kidding! Kidding!~Vậy mình đốt một cuốn sách. Giỡn thôi! Giỡn thôi!
+H warm~You can have my second coat. I packed for two.~Bạn mặc áo khoác thứ hai của mình đi. Mình xếp đồ cho hai người mà.
+D home~Đêm bão~Tivi báo bão, hai bạn ngồi trong nhà.
+H worry~Listen to that. {Heavy rain} on the roof all day.~Nghe kìa. Mưa to trên mái cả ngày.
+Z calm sad~The news says {the river burst its banks} near your mum’s.~Tin nói sông gần nhà mẹ bạn tràn bờ rồi.
+H worry wow~What? I’m calling her! Mum? Are you okay?~Hả? Mình gọi mẹ liền! Mẹ? Mẹ ổn không?
+Z ask worry~What’s she saying?~Mẹ nói gì?
+H calm joy~She’s fine. She’s upstairs with nine neighbours and a cake.~Mẹ ổn. Mẹ ở trên lầu với chín người hàng xóm và một cái bánh.
+Z warm joy~Of course she is.~Biết ngay mà.
+H calm worry~She says {gale-force winds} are coming next.~Mẹ nói sắp có gió giật nữa.
+Z calm sad~We get more {extreme weather} every year. It’s scary.~Mỗi năm thời tiết cực đoan một nhiều. Sợ thiệt.
+M There was ___ rain all night.~heavy/strong/hard/big~to (mưa)/mạnh (gió, nắng)/cứng, dày (sương giá)/lớn~Heavy rain.
+M A ___ wind blew the tent over.~strong/heavy/thick/large~mạnh (gió)/to (mưa)/dày (sương)/rộng~Strong wind.
+M Drivers can’t see in this ___ fog.~thick/strong/heavy/hard~dày/mạnh/nặng/cứng~Thick / dense fog.
+M It’s ___ with rain, so stay inside.~pouring/dropping/falling/blowing~trút xuống/làm rơi/rơi/thổi~Pour with rain.
+M It’s ___ cold. Put a coat on.~freezing/scorching/boiling/pouring~(lạnh) cóng/(nóng) cháy da/(nóng) sôi/(mưa) trút~Freezing cold.
+M The wind will die ___ by tomorrow.~down/off/up/away from~(lặng) xuống/(chết) dần hết/lên/khỏi~The wind dies down.
+M A huge storm ___ the island last night.~hit/kicked/punched/fell~đổ bộ vào/đá/đấm/ngã~A storm hits a place.
+M We got ___ on the way home.~soaked/soaking/soak/soaks~ướt sũng/đang ngâm/ngâm/(dạng số ít)~Get soaked.
+F We had strong rain all weekend.~strong~heavy~Mưa đi với heavy.
+F The heavy wind broke our window.~heavy~strong~Gió đi với strong.
+F It looks as rain, so take a coat.~as~like~Look like rain.
+F It’s pouring of rain outside.~of~with~Pour with rain.
+F There was a soft frost this morning.~soft~light~Ngược với hard frost là light frost.
+F We need hot clothes for the snow trip.~hot~warm~Quần áo ấm: warm clothes.
+F The river broke its banks last night.~broke~burst~Burst its banks.
+F Climate change brings extremely weather to many places.~extremely~extreme~Extreme weather.
+Y Nhìn mây đen kéo tới, bạn nói:~It looks like rain. / It looks as rain. / It seems a rain. / It watches like rain.~Trời sắp mưa rồi. / (cần like) / (sai cấu trúc) / (watch là xem)~Look like rain.
+Y Vô phòng máy lạnh quá lạnh, bạn kêu:~It’s freezing in here! / It’s very frozen in here! / It’s so freeze in here! / It’s a cold in here!~Trong này lạnh cóng! / (frozen là đông đá) / (cần tính từ) / (a cold là cơn cảm)~Freezing.
+Y Bạn vừa chạy mưa về nhà:~I got soaked! / I got soaking of! / I got a soak wet! / I got pouring!~Mình ướt sũng rồi! / (sai dạng từ) / (sai cụm) / (pour là mưa trút)~Get soaked.
+Y Trời 39 độ, bạn than:~It’s scorching hot today! / It’s scorching cold today! / It’s pouring hot today! / It’s freezing hot today!~Hôm nay nóng cháy da! / (scorching đi với hot) / (pour đi với rain) / (freezing đi với cold)~Scorching hot.
+Y Bạn hỏi sao chuyến bay trễ:~Because of thick fog. / Because of strong fog. / Because of hard fog. / Because of heavy wind fog.~Vì sương mù dày. / (sương không đi với strong) / (hard đi với frost) / (sai cụm)~Thick fog.
+Y Bạn chuẩn bị đi thuyền, gió đang mạnh:~Let’s wait until the wind dies down. / Let’s wait until the wind falls ill. / Let’s wait until the wind sits down. / Let’s wait until the wind picks down.~Đợi gió lặng rồi đi. / (fall ill là ngã bệnh) / (sai động từ) / (pick up, không có pick down)~The wind dies down.
+V The wedding in the storm~Đám cưới trong bão~On Friday it was {scorching hot}, with {unbroken sunshine} all day. “Perfect,” said the bride. On Saturday morning {the wind picked up}, and {it looked like rain}. By noon it was {pouring with rain}. {A strong wind} took the tent, the flowers, and one uncle’s hat. Everyone {got soaked}. The bride looked at the grey sky, and then she laughed. She took off her shoes and danced in the mud. Soon we were all dancing in {heavy rain}. That evening {the wind died down}, and somebody found {dry clothes} for everyone. We ate the cake in the kitchen. They still say it was perfect.~Thứ sáu trời nóng cháy da, nắng suốt cả ngày. “Tuyệt vời,” cô dâu nói. Sáng thứ bảy gió mạnh lên, trời có vẻ sắp mưa. Tới trưa thì mưa như trút. Gió mạnh cuốn mất lều, hoa, và cái nón của một ông chú. Ai cũng ướt sũng. Cô dâu nhìn bầu trời xám rồi bật cười. Cô cởi giày, nhảy múa trong bùn. Chẳng mấy chốc tụi mình cùng nhảy dưới mưa to. Tối đó gió lặng, có người kiếm được đồ khô cho mọi người. Tụi mình ăn bánh cưới trong bếp. Tới giờ họ vẫn nói ngày đó thật hoàn hảo.

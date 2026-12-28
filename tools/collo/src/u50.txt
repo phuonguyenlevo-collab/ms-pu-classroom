@@ -1,0 +1,198 @@
+U 50~Ways of walking~Đi dạo, sải bước, lang thang, rón rén. Unit này cho đôi chân, và cho cả những bước đi trong đời.
+S Đi bộ~Đi bằng chân, đi dạo, tản bộ, chạy bộ.
+S Dáng đi~Đi tới đi lui, bước nặng nề, sải bước, dò từng bước.
+S Thong thả và vội~Lang thang, đi nhẹ, dễ đi, đi nhanh.
+S Bước đi trong đời~Tiến bộ vượt bậc, mọi tầng lớp, khởi đầu trục trặc, lao đầu vào.
+K a walking encyclopaedia~cuốn bách khoa di động
+K run into problems~gặp rắc rối
+K faltering steps~những bước chập chững
+K follow in sb’s footsteps~nối nghiệp ai
+K walk an exam~thi dễ như chơi
+K take long steps~bước những bước dài
+C go on foot~ˌɡoʊ ɑːn ˈfʊt~đi bộ (thay vì đi xe)~footprints~1~go on foot; go for a walk~ON foot, nhưng BY car, BY bus.~Foot số ít, không nói on feet.~go by foot~go on foot~“foot” /fʊt/, u ngắn.~(on foot)
+E I went on foot, and my shoes have gone on strike.~Mình đi bộ, và đôi giày đình công rồi.
+E On foot, the city has forty more bakeries.~Đi bộ thì thành phố có thêm bốn mươi tiệm bánh.
+E We crossed the desert on foot. Fine, the car park.~Tụi mình đi bộ băng sa mạc. Thôi được, băng bãi giữ xe.
+E She usually goes to work on foot.~Cổ thường đi bộ đi làm.
+T Cô ấy thường đi bộ đi làm.~She usually goes to work on foot~She usually goes on foot to work
+T Đi bộ thì mất mười phút.~It takes {ten|10} minutes on foot
+G News travelled {on foot} then, and stayed for supper.~Hồi đó tin tức đi bộ, và ở lại ăn tối.
+C go for a walk~ˌɡoʊ fər ə ˈwɔːk~đi dạo~person walking~1~go for a walk / run / swim / drive; take the dog for a walk~Go FOR A + danh từ: đi một vòng cho vui.~Hoặc: have / take a walk.~go to walk around~go for a walk~“walk” /wɔːk/, l câm.~((go|goes|going|went|gone|come|take|takes|took|have|had) (\w+ ){0,2}(for )?a (\w+ )?walk)
+E Let’s go for a walk before the cake wins.~Đi dạo đi, trước khi cái bánh kem thắng.
+E The dog took me for a walk. In a river.~Con chó dắt mình đi dạo. Dưới sông.
+E I went for a walk to think, and thought about dinner.~Mình đi dạo để suy nghĩ, rồi nghĩ về bữa tối.
+E Shall we go for a walk in the park?~Mình đi dạo công viên nha?
+T Chúng ta đi dạo trong công viên nhé.~Let's go for a walk in the park~Shall we go for a walk in the park
+T Tôi dắt chó đi dạo mỗi sáng.~I take {my|the} dog for a walk every morning
+G They {went for a walk} and came back engaged.~Họ đi dạo rồi trở về với chiếc nhẫn đính hôn.
+C a leisurely stroll~ə ˌliːʒərli ˈstroʊl~tản bộ thong dong~deciduous tree~1~go for / take a (leisurely / gentle) stroll~Stroll chậm và thư giãn hơn walk.~Động từ: stroll along the beach.~go a stroll~go for a stroll~“stroll” /stroʊl/.~(stroll(s|ed|ing)?)
+E We strolled through the museum and into someone’s kitchen.~Tụi mình tản bộ qua viện bảo tàng rồi vô luôn bếp nhà ai.
+E A gentle stroll, he said. I’ve met two mountain goats.~Ảnh nói tản bộ nhẹ nhàng. Mình gặp hai con dê núi rồi.
+E Grandpa strolls. The bus waits.~Ông thong dong tản bộ. Xe buýt đứng đợi.
+E We went for a leisurely stroll along the beach.~Tụi mình tản bộ thong dong dọc bãi biển.
+T Chúng tôi tản bộ dọc bãi biển.~We {went for|took|had} a [leisurely|gentle] stroll along the beach~We strolled along the beach
+T Mọi người thích tản bộ ở đây vào buổi tối.~People {like|love|enjoy} strolling here in the evening~People {like|love} to stroll here in the evening
+G {A leisurely stroll} round the lake took nineteen years.~Buổi tản bộ thong dong quanh hồ kéo dài mười chín năm.
+C go for a run~ˌɡoʊ fər ə ˈrʌn~đi chạy bộ~person running~1~go for a run; go running / jogging~Go for a run = go running. Không nói go to run.~Hai cách đều dùng được mỗi ngày.~go to running~go for a run~“run” /rʌn/.~((go|goes|going|went|gone) (for a (\w+ )?(run|jog)|running|jogging))
+E I went for a run. The ice cream van was faster.~Mình đi chạy bộ. Xe kem chạy nhanh hơn.
+E He goes jogging in a cape. Nobody asks.~Ảnh mặc áo choàng đi chạy bộ. Không ai hỏi.
+E Going for a run? In those slippers? Be brave!~Đi chạy hả? Mang dép đó hả? Can đảm lên!
+E I go for a run three times a week.~Mình chạy bộ ba lần một tuần.
+T Tôi chạy bộ ba lần một tuần.~I go for a run three times a week~I go {running|jogging} three times a week
+T Cô ấy thích chạy bộ vào buổi tối.~She {likes|prefers} to go for a run in the evening~She {likes|prefers} to go {running|jogging} in the evening
+G She {went for a run} and left her worries at the gate.~Cổ đi chạy bộ, bỏ nỗi lo lại ngoài cổng.
+C pace up and down~ˌpeɪs ʌp ən ˈdaʊn~đi tới đi lui~anxious face with sweat~~pace up and down (the room)~Đi qua đi lại khi lo lắng hoặc đang nghĩ.~Cũng nói walk up and down.~go here go there~pace up and down~“pace” /peɪs/.~((pac(e|es|ed|ing)|walk(s|ed|ing)?) up and down)
+E Dad paced up and down until the carpet complained.~Ba đi tới đi lui tới khi tấm thảm than thở.
+E Stop pacing up and down! It’s a boiled egg!~Đừng đi tới đi lui nữa! Luộc quả trứng thôi mà!
+E The penguin walked up and down like a tiny lawyer.~Con cánh cụt đi tới đi lui như ông luật sư tí hon.
+E He was pacing up and down outside the exam room.~Ảnh đi tới đi lui bên ngoài phòng thi.
+T Anh ấy đi tới đi lui trong bệnh viện.~He {was pacing|paced} up and down {in|outside} the hospital~He {was walking|walked} up and down in the hospital
+T Đừng đi tới đi lui nữa!~Stop {pacing|walking} up and down
+G All night the lighthouse keeper {paced up and down}.~Suốt đêm người gác hải đăng đi tới đi lui.
+C heavy steps~ˌhevi ˈsteps~bước chân nặng nề~hiking boot~~heavy / light steps, footsteps~Nặng nề: to con, mệt, buồn, giận. Nhẹ nhàng: light steps.~Footsteps: tiếng bước chân.~hard steps~heavy steps~“steps” /steps/.~((heavy|light|heavier|lighter|loud|soft) (foot)?steps?|footsteps?)
+E Heavy steps on the stairs. It’s either Dad or the piano.~Tiếng bước nặng nề trên cầu thang. Hoặc là ba, hoặc cây đàn.
+E She left with light steps and my umbrella.~Cổ rời đi với bước chân nhẹ tênh và cây dù của mình.
+E Footsteps! Quick, look innocent! Hide the spoon!~Tiếng bước chân! Lẹ, làm mặt ngây thơ! Giấu cái muỗng!
+E I could hear his heavy steps in the corridor.~Mình nghe tiếng bước chân nặng nề của ảnh ngoài hành lang.
+T Tôi nghe thấy tiếng bước chân nặng nề trên cầu thang.~I {heard|could hear} heavy {steps|footsteps} on the stairs
+T Cô ấy bước vào phòng với những bước chân nhẹ nhàng.~She {came into|entered|walked into} the room with light steps
+G {Heavy steps} going out, light ones coming home.~Bước nặng nề lúc đi, bước nhẹ nhõm lúc về.
+C stride confidently~ˌstraɪd ˈkɑːnfɪdəntli~sải bước tự tin~man dancing~1~stride confidently / angrily / purposefully; take long strides~Stride – strode. Bước dài, có mục đích.~Danh từ: a stride.~walk big confident~stride confidently~“stride” /straɪd/, “strode” /stroʊd/.~(stride(s)?|striding|strode)
+E He strode confidently into the wrong wedding.~Ảnh sải bước tự tin vô nhầm đám cưới.
+E She strides into rooms like a trumpet with legs.~Cổ sải bước vô phòng như cây kèn có chân.
+E The duck strode purposefully toward my chips.~Con vịt sải bước đầy chủ ý về phía khoai chiên của mình.
+E The president strode confidently across the room.~Tổng thống sải bước tự tin băng qua phòng.
+T Cô ấy sải bước tự tin vào phòng.~She strode confidently into the room
+T Anh ấy giận dữ sải bước ra khỏi văn phòng.~He strode angrily out of the office~He strode out of the office angrily
+G In her mother’s boots, she {strode confidently} to school.~Mang đôi ủng của mẹ, cô bé sải bước tự tin tới trường.
+C pick your way~ˌpɪk jər ˈweɪ~dò từng bước~construction~~pick your way (cautiously) along / through / across~Đi cẩn thận qua chỗ trơn, bừa bộn, nguy hiểm.~Way theo chủ ngữ: her way, his way.~choose the way slowly~pick her way~“pick your” nối nhẹ.~((pick|picks|picked|picking) (my|your|his|her|its|our|their) way|cautious(ly)?)
+E I picked my way through the toys. Ow. Ow. Dinosaur.~Mình dò từng bước qua đống đồ chơi. Ui. Ui. Khủng long.
+E The cat picks her way between raindrops, disgusted.~Con mèo dò bước giữa mấy giọt mưa, vẻ ghê tởm.
+E He cautiously opened the email. It was from his mum.~Ảnh dè dặt mở email. Của mẹ ảnh.
+E She picked her way cautiously along the icy path.~Cổ dò từng bước dọc con đường đóng băng.
+T Cô ấy dò từng bước trên con đường đóng băng.~She picked her way [cautiously|carefully] along the icy {path|road|street}
+T Chúng tôi dò từng bước qua đám bùn.~We picked our way [cautiously|carefully] {through|across} the mud
+G By moonlight they {picked their way} down to the boats.~Dưới ánh trăng, họ dò từng bước xuống bến thuyền.
+C wander aimlessly~ˌwɑːndər ˈeɪmləsli~lang thang không mục đích~compass~1~wander (aimlessly) around / through~Wander /ˈwɑːndər/ (lang thang) khác wonder /ˈwʌndər/ (tự hỏi).~Aim: mục tiêu. Aimlessly: vô định.~wonder around the town~wander around the town~WAN-der.~(wander(s|ed|ing)?|aimless(ly)?)
+E I wandered aimlessly and bought a trombone.~Mình lang thang vô định rồi mua cây kèn trombone.
+E A cow has wandered into the library. She’s reading.~Có con bò đi lạc vô thư viện. Nó đang đọc.
+E My mind wandered off and sent a postcard.~Đầu óc mình đi lang thang rồi gửi bưu thiếp về.
+E We wandered aimlessly around town all morning.~Tụi mình lang thang quanh phố cả buổi sáng.
+T Tôi lang thang quanh thành phố cả ngày.~I wandered [aimlessly] {around|through} the city all day~I wandered [aimlessly] {around|through} town all day
+T Chúng tôi thích lang thang qua những con phố cổ.~We {like|love|enjoy} wandering {through|around} the old streets
+G Clouds {wander aimlessly}, and nobody calls them lazy.~Mây lang thang vô định mà chẳng ai chê lười.
+C tiptoe~ˈtɪptoʊ~đi nhón chân~cat~1~tiptoe past / into; walk on tiptoe~Đi nhẹ để không ai nghe. ON tiptoe.~Tip (đầu) + toe (ngón chân).~walk by toes~walk on tiptoe~TIP-toe.~(tip ?toe(s|d|ing)?|tiptoeing)
+E I tiptoed past the baby and into a drum.~Mình nhón chân qua em bé rồi đá trúng cái trống.
+E She stood on tiptoe to kiss the giraffe.~Cổ nhón chân để hôn con hươu cao cổ.
+E Tiptoe! Tiptoe! That’s not tiptoeing, that’s a parade!~Nhón chân! Nhón chân! Vậy đâu phải nhón, là diễu hành!
+E He tiptoed out of the room so as not to wake her.~Ảnh nhón chân ra khỏi phòng để không đánh thức cổ.
+T Tôi nhón chân đi qua phòng em bé.~I tiptoed past the baby's room
+T Cô ấy đứng nhón chân để nhìn rõ hơn.~She stood on tiptoe to see better~She stood on tiptoe to get a better view
+G Morning {tiptoed} in and sat on the edge of the bed.~Buổi sáng nhón chân vào, ngồi xuống mép giường.
+C an easy walk~ən ˌiːzi ˈwɔːk~quãng đi bộ dễ~sunrise over mountains~~an easy / a gentle walk (from, into town)~Easy: không dài, không khó. Gentle: chậm và nhẹ.~Khoảng cách: a ten-minute walk.~a simple walking~an easy walk~“easy” /ˈiːzi/.~((easy|gentle|long|short|\w+[ -]minute) walk)
+E It’s an easy walk, if you’re a goat.~Quãng đường dễ đi, nếu bạn là dê.
+E A ten-minute walk, said the man on the horse.~Đi bộ mười phút thôi, ông cưỡi ngựa nói.
+E After a long walk, even the bench looked delicious.~Đi bộ xa về, tới cái băng ghế nhìn cũng ngon.
+E It is an easy walk into town from here.~Từ đây đi bộ vô thị trấn dễ lắm.
+T Từ đây đi bộ vào thị trấn rất dễ.~{It's|It is} an easy walk into town from here~{It's|It is} an easy walk from here into town~{It's|It is} an easy walk [from here] to {the town|town} [from here]
+T Trường cách nhà tôi năm phút đi bộ.~The school is a five minute walk from my {house|home}~My school is a five minute walk from my {house|home}
+G {An easy walk} becomes a pilgrimage when you carry cake.~Quãng đường dễ đi hoá hành hương khi bạn bưng bánh kem.
+C walk briskly~ˌwɔːk ˈbrɪskli~đi bộ nhanh nhẹn~stopwatch~~walk briskly / swiftly / quickly~Thay cho walk fast khi viết. Danh từ: a brisk walk.~Trạng từ khác: slowly, quietly.~walk with brisk~walk briskly~BRISK-ly.~(walk(s|ed|ing)? (\w+ )?(briskly|swiftly|quickly|slowly|quietly|fast)|brisk walk)
+E Nurses walk briskly; doctors walk importantly.~Y tá đi nhanh nhẹn; bác sĩ đi oai vệ.
+E Walk quickly, the bakery closes at five!~Đi lẹ lên, năm giờ tiệm bánh đóng cửa!
+E He walked briskly away from the broken window.~Ảnh đi nhanh khỏi cái cửa sổ bị vỡ.
+E The nurse walked briskly over to the bed.~Cô y tá đi nhanh tới giường bệnh.
+T Cô y tá đi nhanh tới giường.~The nurse walked {briskly|quickly|swiftly} [over] to the bed
+T Đi bộ nhanh mỗi ngày rất tốt cho bạn.~Walking {briskly|quickly} every day is good for you
+G She {walked briskly} so the sadness could not keep up.~Cô đi thật nhanh để nỗi buồn không theo kịp.
+C make great strides~ˌmeɪk ˌɡreɪt ˈstraɪdz~tiến bộ vượt bậc~trophy~1~make great strides (in sth)~Nghĩa bóng, trang trọng: thay cho make big progress.~Strides số nhiều.~do big step~make great strides~“strides” /straɪdz/.~((make|makes|made|making) (\w+ )?(great|huge|big|enormous) strides|faltering steps)
+E The baby’s made great strides. Toward the cake, naturally.~Em bé tiến bộ vượt bậc. Hướng về cái bánh, dĩ nhiên.
+E I’ve made huge strides in doing nothing.~Mình tiến bộ vượt bậc trong việc không làm gì.
+E After a few faltering steps, she ran at the swans.~Chập chững vài bước rồi bé chạy ào tới đàn thiên nga.
+E Medicine has made great strides in the last 50 years.~Y học đã tiến bộ vượt bậc trong 50 năm qua.
+T Y học đã đạt được những tiến bộ vượt bậc.~Medicine has made {great|huge} strides
+T Cô ấy tiến bộ vượt bậc trong tiếng Anh.~She {has made|is making|made} {great|huge} strides in [her] English
+G Slowly, the shy choir {made great strides}.~Từ từ, dàn hợp xướng nhút nhát tiến bộ vượt bậc.
+C all walks of life~ˌɔːl ˌwɔːks əv ˈlaɪf~mọi tầng lớp, ngành nghề~globe showing europe-africa~1~people from all walks of life~Giới từ FROM. Hay dùng trong Speaking và Task 2.~Walk of life: nghề nghiệp, vị trí xã hội.~people in every life walk~people from all walks of life~Nối “walks of” /ˈwɔːksəv/.~(walks? of life)
+E His bus carries people from all walks of life, and one hen.~Xe buýt của ổng chở đủ mọi tầng lớp, và một con gà mái.
+E People from all walks of life hate wet socks.~Người thuộc mọi tầng lớp đều ghét vớ ướt.
+E Her soup kitchen feeds every walk of life.~Bếp ăn của bà cho mọi tầng lớp ăn.
+E The club has members from all walks of life.~Câu lạc bộ có thành viên từ mọi ngành nghề.
+T Tôi gặp gỡ nhiều người từ mọi tầng lớp.~I meet people from all walks of life~I {met|have met} people from all walks of life
+T Câu lạc bộ chào đón mọi người thuộc mọi tầng lớp.~The club welcomes people from all walks of life
+G At the barber’s, {all walks of life} wear the same cape.~Ở tiệm hớt tóc, mọi tầng lớp khoác chung một kiểu áo.
+C get off on the wrong foot~ɡet ˌɔːf ɑːn ðə ˌrɔːŋ ˈfʊt~khởi đầu không suôn sẻ~cross mark~1~get off on the wrong foot (with sb)~Mới gặp mà đã không hợp nhau. Ngược lại: the right foot.~Gặp rắc rối: run into problems.~start by bad leg~get off on the wrong foot~Nối “off on” /ˌɔːfˈɑːn/.~((wrong|right) foot|(run|runs|ran|running) into (\w+ )?(problems|trouble|difficulties))
+E We got off on the wrong foot. I stood on hers.~Tụi mình khởi đầu trục trặc. Mình giẫm chân cổ.
+E Let’s start on the right foot. Hello. Nice goose.~Bắt đầu cho suôn sẻ nha. Chào bạn. Ngỗng đẹp ghê.
+E We ran into trouble when the map ate the sandwich.~Tụi mình gặp rắc rối khi cái bản đồ dính hết bánh mì.
+E He got off on the wrong foot with his new boss.~Ảnh khởi đầu không suôn sẻ với sếp mới.
+T Tôi khởi đầu không suôn sẻ với giáo viên mới.~I got off on the wrong foot with my new teacher~I got off on the wrong foot with the new teacher
+T Họ gặp nhiều rắc rối vào phút cuối.~They ran into [many|a lot of] {problems|difficulties} at the last minute
+G They {got off on the wrong foot}, then learned to dance.~Họ khởi đầu trục trặc, rồi học nhảy cùng nhau.
+C rush headlong into~ˌrʌʃ ˈhedlɔːŋ ɪntu~lao đầu vào~dashing away~~rush headlong into sth; follow in sb’s footsteps~Làm vội mà không nghĩ kỹ: hôn nhân, công việc, quyết định.~Không vội: Don’t rush into it.~run head to~rush headlong into~HEAD-long.~(rush(es|ed|ing)? (headlong )?into|headlong|in (\w+ )?(father|mother|grandmother|grandfather|brother|sister|mum|dad)?\W?s? ?footsteps)
+E He rushed headlong into marriage, and a glass door.~Ảnh lao đầu vô hôn nhân, và vô cánh cửa kính.
+E Don’t rush into it. Smell the cheese first.~Đừng vội. Ngửi miếng phô mai trước đã.
+E I rushed headlong into knitting. Send help. And scissors.~Mình lao đầu vô đan len. Cứu với. Mang theo kéo nữa.
+E Do not rush headlong into a decision.~Đừng lao đầu vào một quyết định.
+T Đừng vội vàng lao vào hôn nhân.~Don't rush [headlong] into marriage~Do not rush [headlong] into marriage
+T Anh ấy lao đầu vào công việc mới.~He rushed headlong into {the|his|a} new job
+G Spring {rushes headlong into} everything, even snow.~Mùa xuân lao đầu vào mọi thứ, kể cả tuyết.
+D park~Đi dạo buổi tối~Hai bạn tản bộ quanh hồ, trăng lên.
+H warm~I love {a leisurely stroll} after dinner.~Mình thích tản bộ thong dong sau bữa tối.
+Z ask~Who’s that? {Pacing up and down} by the lake?~Ai kia? Đi tới đi lui bên hồ đó?
+H calm~He’s holding a box. A very small box.~Chú cầm cái hộp. Hộp nhỏ xíu.
+Z wow~A ring! Hana, he’s going to ask her!~Nhẫn! Hana, ảnh sắp cầu hôn!
+H cheer~{Tiptoe}! Behind the tree! Quiet!~Nhón chân! Ra sau cái cây! Im!
+Z worry~She’s coming! I hear {light steps}!~Cổ tới kìa! Mình nghe bước chân nhẹ nhàng!
+H worry~Zoe, don’t sneeze. Please don’t sneeze.~Zoe, đừng hắt xì. Làm ơn đừng hắt xì.
+Z joy~She said yes! Achoo!~Cổ đồng ý rồi! Hắt xì!
+D road~Mười phút đi bộ~Xe đạp hư, hai bạn phải đi bộ về.
+Z calm~No problem, we’ll {go on foot}.~Không sao, mình đi bộ về.
+H tease~“{An easy walk}”, you said. Two hours ago.~Bạn nói “đường dễ đi”. Hai tiếng trước rồi đó.
+Z worry~My legs are {walking slowly} without me.~Chân mình tự đi chầm chậm, không cần mình luôn.
+H worry~Careful, it’s all mud. {Pick your way}.~Coi chừng, toàn bùn. Dò từng bước nha.
+Z sad~Too late. My shoe lives here now.~Trễ rồi. Chiếc giày của mình định cư ở đây luôn.
+H joy~Look, a tractor! He’s stopping!~Nhìn kìa, xe máy cày! Chú dừng lại!
+Z joy~I {strode} up and said please, didn’t I?~Mình sải bước tới, nói làm ơn liền, thấy chưa?
+H tease~You fell up, Zoe. But yes, very politely.~Bạn té nhào tới đó Zoe. Mà ừ, rất lịch sự.
+D office~Ngày đầu tiên~Zoe về nhà sau ngày làm đầu tiên.
+H ask~How was it? Tell me everything!~Sao rồi? Kể hết đi!
+Z sad~We {got off on the wrong foot}. I called the boss “Grandad”.~Khởi đầu trục trặc. Mình lỡ gọi sếp là “ông nội”.
+H wow~Zoe! What did he do?~Zoe! Rồi sếp làm gì?
+Z calm~He {went for a walk}. Then he came back with cake.~Ổng đi dạo một vòng. Rồi về mang theo bánh kem.
+H warm~Really? Why?~Thiệt hả? Sao vậy?
+Z warm~He became one this morning. I was the first to say it.~Sáng nay ổng lên chức ông. Mình là người đầu tiên gọi.
+H joy~Oh, Zoe! You {rushed headlong into} his heart!~Trời ơi Zoe! Bạn lao thẳng vô tim ổng rồi!
+Z joy~And I’ve {made great strides} with the printer!~Với lại mình tiến bộ vượt bậc với cái máy in!
+D cinema~Câu lạc bộ chạy bộ~Zoe khoe hội chạy buổi sáng của mình.
+Z cheer~I {went for a run}! With forty people!~Mình đi chạy bộ đó! Với bốn mươi người!
+H wow~You? Before breakfast?~Bạn hả? Trước bữa sáng luôn?
+Z joy~They’re from {all walks of life}: a judge, a baker, two nuns!~Đủ mọi ngành nghề: thẩm phán, thợ bánh, hai bà xơ!
+H ask~Who’s the fastest?~Ai chạy nhanh nhất?
+Z tease~The nuns. They never stop to talk.~Hai bà xơ. Họ không bao giờ dừng lại tám.
+H tease~And you?~Còn bạn?
+Z calm~I {wander} at the back and learn everybody’s secrets.~Mình lang thang phía sau, nghe hết bí mật của mọi người.
+H joy~That’s your kind of sport!~Đúng môn thể thao của bạn rồi!
+M I go to school ___ foot.~on/by/with/in~bằng (on foot)/bằng (by car)/với/trong~On foot.
+M Shall we go ___ a walk?~for/to/on/at~(go for a walk)/tới/trên/tại~Go for a walk.
+M He was so nervous that he ___ up and down.~paced/passed/placed/raced~đi (tới lui)/đi ngang/đặt/đua~Pace up and down.
+M We ___ aimlessly around the old town.~wandered/wondered/wanted/waited~lang thang/tự hỏi/muốn/đợi~Wander aimlessly.
+M She ___ past the sleeping baby.~tiptoed/typed/tripped/tipped~nhón chân/gõ máy/vấp/lật nghiêng~Tiptoe past.
+M People from all ___ of life came to help.~walks/ways/steps/roads~tầng lớp/cách/bước/con đường~All walks of life.
+M I got off on the wrong ___ with my boss.~foot/leg/shoe/step up~bàn chân (thành ngữ)/chân/giày/(sai cụm)~Get off on the wrong foot.
+M Science has made great ___ this century.~strides/steps out/walks/runs~tiến bộ/(sai cụm)/đi bộ/chạy~Make great strides.
+F It’s not far. We can go by foot.~by~on~On foot.
+F She likes to wonder around the market.~wonder~wander~Wander.
+F Let’s go to a run before breakfast.~to~for~Go for a run.
+F He strided confidently into the room.~strided~strode~Stride – strode.
+F People in all walks of life use this app.~in~from~From all walks of life.
+F I heard hard footsteps on the stairs.~hard~heavy~Heavy steps.
+F She picked her road along the icy path.~road~way~Pick your way.
+F Don’t rush headlong onto marriage.~onto~into~Rush headlong into.
+Y Rủ bạn đi dạo sau bữa tối:~Shall we go for a walk? / Shall we go to walk? / Shall we go a walking? / Shall we do a walk out?~Mình đi dạo nha? / (sai cấu trúc) / (sai ngữ pháp) / (sai cụm)~Go for a walk.
+Y Khách hỏi đường, bạn nói gần thôi:~It’s an easy walk from here. / It’s an easily walk from here. / It’s a simple foot from here. / It’s easy walking foot here.~Từ đây đi bộ dễ lắm. / (sai từ loại) / (sai cụm) / (sai cụm)~An easy walk.
+Y Kể người mới không hợp sếp ngay từ đầu:~They got off on the wrong foot. / They got out on the bad leg. / They started in wrong feet. / They went off the wrong foot in.~Họ khởi đầu không suôn sẻ. / (sai thành ngữ) / (sai cụm) / (sai cụm)~Get off on the wrong foot.
+Y Speaking: buổi tối bạn thường làm gì?~I go for a leisurely stroll. / I go for a leisure strolling. / I go a leisurely stroll. / I do leisurely stroll out.~Mình tản bộ thong dong. / (sai từ loại) / (thiếu for) / (sai động từ)~A leisurely stroll.
+Y Em bé vừa ngủ, bạn nói nhỏ:~Let’s tiptoe out. / Let’s walk toes out. / Let’s type toe out. / Let’s tip out toes.~Mình nhón chân ra nha. / (sai cụm) / (sai từ) / (sai trật tự)~Tiptoe.
+Y Task 2: y học phát triển nhiều.~Medicine has made great strides. / Medicine has done great strides. / Medicine has made great stride walking. / Medicine has walked great.~Y học đã tiến bộ vượt bậc. / (sai động từ) / (sai cụm) / (sai cụm)~Make great strides.
+V The man who walked to say sorry~Người đi bộ để xin lỗi~He could have taken a train. But some things you must do {on foot}. Fifty years ago, Anton had {strode angrily} out of his sister’s house. Now he {picked his way} through three countries with one bag. He met people from {all walks of life}. A judge gave him socks. A thief gave him bread. Some days he {wandered aimlessly}; some nights he {paced up and down} in barns, practising one word. At last he reached her street, and there his {heavy steps} stopped. The door opened. She was wearing her coat. “I was coming to you,” she said. “I was {going for a walk}.” They had both packed the same jam.~Ông có thể đi tàu. Nhưng có những chuyện phải đi bằng đôi chân. Năm mươi năm trước, Anton giận dữ sải bước ra khỏi nhà em gái. Giờ ông dò từng bước qua ba nước với một cái túi. Ông gặp người thuộc mọi tầng lớp. Một vị thẩm phán cho ông đôi vớ. Một tên trộm cho ông bánh mì. Có ngày ông lang thang vô định; có đêm ông đi tới đi lui trong mấy chuồng bò, tập nói đúng một chữ. Cuối cùng ông tới con đường nhà bà, và bước chân nặng nề của ông dừng lại. Cửa mở. Bà đang mặc sẵn áo khoác. “Em đang định đi tới chỗ anh,” bà nói. “Em đang đi dạo.” Hai người mang theo cùng một loại mứt.

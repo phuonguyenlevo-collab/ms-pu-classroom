@@ -1,0 +1,198 @@
+U 47~Movement and speed~Nhanh như chớp, chậm như rùa, kẹt cứng, đi tắt. Unit này chạy đủ mọi tốc độ.
+S Nhanh~Liếc nhanh, đi bộ nhanh, tiến bộ nhanh, tốc độ chóng mặt.
+S Vội và gọn~Quyết định vội, trả lời nhanh, mau khoẻ, hành động ngay.
+S Chậm~Kẹt cứng, quay chậm, thong thả, chậm rì.
+S Đổi hướng~Tăng tốc, đi tắt, mất thăng bằng, lộn ngược.
+K the fast lane~làn đường nhanh
+K top speed~tốc độ tối đa
+K slow to a crawl~chậm như bò
+K go astray~thất lạc
+K lose your footing~trượt chân
+K make a detour~đi đường vòng
+C a quick look~ə ˌkwɪk ˈlʊk~liếc nhanh một cái~eyes~1~have a quick look / glance / shower / lunch~Quick: làm trong thời gian ngắn. Fast: tốc độ cao (a fast car).~Have a quick look AT sth.~a fast look~a quick look~“quick” /kwɪk/.~(quick (\w+)|(fast|faster) (car|train|lane|food|computer|runner))
+E Have a quick look. Is there spinach in my soul?~Nhìn lẹ coi. Tâm hồn mình có dính rau không?
+E A quick shower, he said. The dinosaurs came back.~Ảnh nói tắm lẹ thôi. Khủng long quay lại rồi.
+E Quick question: why’s the goat in a tie?~Hỏi lẹ: sao con dê đeo cà vạt?
+E I had a quick look at the menu and ordered soup.~Mình liếc nhanh thực đơn rồi gọi súp.
+T Tôi xem nhanh thực đơn.~I {had|took} a quick look at the menu
+T Tôi sẽ đi tắm nhanh.~{I'll|I will} have a quick shower~{I'm|I am} going to have a quick shower
+G {A quick look} in the oven became a long relationship.~Liếc lò nướng một cái mà thành mối tình dài.
+C a brisk walk~ə ˌbrɪsk ˈwɔːk~đi bộ nhanh~person walking~1~a brisk walk / pace~Đi nhanh, khoẻ khoắn. Lời khuyên sức khoẻ hay dùng.~Cũng nói a brisk wind: gió mạnh và lạnh.~a speed walk~a brisk walk~“brisk” /brɪsk/.~(brisk(ly)?)
+E A brisk walk fixes most things, except shoes.~Đi bộ nhanh chữa được đủ thứ, trừ đôi giày.
+E She led us briskly up the hill, singing hymns.~Bà dẫn tụi mình đi phăm phăm lên đồi, vừa đi vừa hát thánh ca.
+E My tortoise prefers a brisk nap.~Con rùa mình thích ngủ trưa năng động hơn.
+E We went for a brisk walk before lunch.~Tụi mình đi bộ nhanh trước bữa trưa.
+T Chúng tôi đi bộ nhanh trước bữa sáng.~We {went for|had|took} a brisk walk before breakfast
+T Đi bộ nhanh rất tốt cho tim.~A brisk walk is good for {your|the} heart~Brisk walking is good for {your|the} heart
+G {A brisk walk}, red cheeks, and a sensible argument.~Đi bộ nhanh, má đỏ, và một cuộc tranh luận hợp lý.
+C make rapid progress~meɪk ˌræpɪd ˈprɑːɡres~tiến bộ nhanh~rocket~1~make rapid / good / steady progress; rapid growth, change~Progress không đếm được: không a, không s.~Rapid trang trọng hơn fast.~do a fast progress~make rapid progress~PRO-gress.~(progress|rapid(ly)? (\w+)|rapidly)
+E I’m making rapid progress. The scarf has a side now.~Mình tiến bộ nhanh lắm. Cái khăn có một cạnh rồi.
+E Good progress! You only hit the tree once!~Tiến bộ đó! Bạn chỉ tông cây có một lần!
+E My son’s rapid growth is eating the furniture.~Con trai lớn nhanh tới mức sắp ăn luôn bàn ghế.
+E She made rapid progress in English.~Cổ tiến bộ nhanh trong môn tiếng Anh.
+T Cô ấy tiến bộ nhanh trong tiếng Anh.~She {made|is making|has made} {rapid|good} progress in English
+T Có sự thay đổi nhanh chóng về công nghệ.~There {was|is|has been} [a] rapid change in technology~Technology is changing rapidly
+G The baby {made rapid progress} toward the cake.~Em bé tiến nhanh về phía cái bánh kem.
+C at breakneck speed~ət ˌbreɪknek ˈspiːd~với tốc độ chóng mặt~racing car~1~at breakneck speed; at top / high / full speed~Break your neck: nhanh tới gãy cổ. Giới từ AT.~Top speed: tốc độ tối đa của xe.~in a neck breaking fast~at breakneck speed~BREAK-neck.~((breakneck|top|high|full|lightning) speed)
+E He eats at breakneck speed and tastes nothing.~Ảnh ăn với tốc độ chóng mặt mà chẳng nếm được gì.
+E Grandma’s scooter has a top speed of “hold on”.~Xe điện của bà có tốc độ tối đa là “bám chặt vô”.
+E The gossip crossed town at full speed!~Tin đồn chạy khắp phố hết tốc lực!
+E The thief drove away at breakneck speed.~Tên trộm lái xe đi với tốc độ chóng mặt.
+T Anh ấy lái xe với tốc độ chóng mặt.~He {drove|drives|was driving} at breakneck speed
+T Chiếc xe này có tốc độ tối đa 180 cây số một giờ.~This car has a top speed of 180 {kilometres|kilometers} {an|per} hour
+G {At breakneck speed}, the snail finished second.~Với tốc độ chóng mặt, con ốc sên về nhì.
+C a hasty decision~ə ˌheɪsti dɪˈsɪʒn~quyết định vội vàng~collision~1~make a hasty decision; a hasty exit~Hasty: vội, thường hối hận sau đó.~Quyết định nhanh mà tốt: a quick decision.~do a hurry decision~make a hasty decision~HA-sty /ˈheɪsti/.~(hast(y|ily)|(quick|snap) decisions?)
+E My fringe was a hasty decision.~Tóc mái của mình là một quyết định vội vàng.
+E He made a hasty exit through the wrong window.~Ảnh chuồn vội qua nhầm cửa sổ.
+E Don’t be hasty! We’ve only met four llamas!~Đừng vội! Mình mới gặp có bốn con lạc đà thôi!
+E You should not make a hasty decision.~Bạn không nên quyết định vội vàng.
+T Đừng đưa ra quyết định vội vàng.~Don't make {a hasty decision|hasty decisions}
+T Anh ấy hối hận vì quyết định vội vàng của mình.~He {regretted|regrets} his hasty decision
+G {A hasty decision}, two tickets, and thirty good years.~Một quyết định vội vàng, hai tấm vé, và ba mươi năm đẹp.
+C a prompt reply~ə ˌprɑːmpt rɪˈplaɪ~trả lời nhanh~incoming envelope~1~a prompt reply / response / payment~Prompt: đúng hẹn, không chậm. Dùng trong email công việc.~Thank you for your prompt reply: câu mẫu.~a fast answering~a prompt reply~“prompt” /prɑːmpt/.~(prompt(ly)?)
+E Thank you for your prompt reply, two years later.~Cảm ơn bạn đã trả lời sớm, sau hai năm.
+E Her prompt reply was one word: “Soup?”~Bà trả lời liền, đúng một chữ: “Súp?”
+E Dinner’s at six, promptly. The cat has a watch.~Ăn tối đúng sáu giờ. Con mèo có đồng hồ đó.
+E Thank you for your prompt reply to my email.~Cảm ơn bạn đã trả lời email của tôi nhanh chóng.
+T Cảm ơn vì bạn đã trả lời nhanh chóng.~Thank you for your prompt {reply|response}~Thanks for your prompt {reply|response}
+T Cô ấy luôn trả lời email nhanh chóng.~She always {replies to|answers} {emails|her emails} promptly
+G To every letter to Santa came {a prompt reply}.~Thư nào gửi ông già Noel cũng được trả lời nhanh.
+C a speedy recovery~ə ˌspiːdi rɪˈkʌvəri~mau khoẻ lại~adhesive bandage~1~make / wish sb a speedy recovery~Câu chúc người bệnh: I wish you a speedy recovery!~Thân mật: Get well soon!~a fast health back~a speedy recovery~re-CO-ve-ry.~(recover(y|ed|ing|s)?|get well)
+E We wish your teapot a speedy recovery.~Chúc ấm trà của bạn mau lành.
+E Get well soon! Here’s a hat for your foot!~Mau khoẻ nha! Tặng cái nón cho bàn chân của bạn nè!
+E He made a speedy recovery when the bill arrived.~Hoá đơn vừa tới là ổng khoẻ liền.
+E We wish you a speedy recovery.~Chúc bạn mau bình phục.
+T Tôi chúc bạn mau khoẻ lại.~I wish you a speedy recovery
+T Ông ấy hồi phục nhanh sau ca mổ.~He made a {speedy|quick} recovery after the operation~He recovered quickly after the operation
+G Forty cards, one parrot, {a speedy recovery}.~Bốn mươi tấm thiệp, một con vẹt, và mau khoẻ lại.
+C take swift action~ˌteɪk ˌswɪft ˈækʃn~hành động ngay~fire engine~~take swift action; a swift response / reaction~Swift trang trọng, hay gặp trên báo.~Đi với take, không phải do, make.~do quickly action~take swift action~“swift” /swɪft/.~(swift(ly)?|(take|takes|took|taken|taking) (\w+ )?action)
+E Mum took swift action with a broom.~Mẹ hành động ngay với cây chổi.
+E A swift response! The pigeon signed for the parcel!~Phản hồi nhanh ghê! Con bồ câu ký nhận gói hàng luôn!
+E Someone must take action. The jelly’s moving.~Phải có ai ra tay thôi. Cục thạch đang nhúc nhích.
+E The government must take swift action.~Chính phủ phải hành động ngay.
+T Chính phủ phải hành động nhanh chóng.~The government must take swift action~The government {has to|should} take swift action
+T Cảnh sát đã phản ứng rất nhanh.~There was a swift response from the police~The police took swift action
+G When the ice cream fell, the dog {took swift action}.~Khi cây kem rơi, con chó hành động ngay.
+C come to a standstill~ˌkʌm tu ə ˈstændstɪl~kẹt cứng, dừng hẳn~stop sign~1~come to a standstill; slow-moving traffic; stuck in traffic~Trước đó xe chậm dần: slow to a crawl.~Dùng cho cả công việc, nền kinh tế.~stop to standing~come to a standstill~STAND-still.~(standstill|slow[ -]?moving|crawl(s|ed|ing)?|stuck in (\w+ )?(traffic|a jam))
+E Traffic came to a standstill for a family of ducks.~Xe cộ đứng hết lại vì một gia đình vịt.
+E We’re stuck in traffic, and I know everyone’s name now.~Kẹt xe lâu tới mức giờ mình biết tên hết mọi người.
+E My diet slowed to a crawl at the bakery.~Tới tiệm bánh thì vụ ăn kiêng chậm như bò.
+E Traffic in the city came to a standstill.~Giao thông trong thành phố dừng hẳn.
+T Giao thông đã dừng hẳn lại.~[The] traffic {came|has come} to a standstill
+T Chúng tôi bị kẹt xe suốt một tiếng.~We were stuck in traffic for an hour
+G The parade {came to a standstill}: the drummer was in love.~Đoàn diễu hành đứng hẳn lại: anh đánh trống biết yêu rồi.
+C in slow motion~ɪn ˌsloʊ ˈmoʊʃn~quay chậm, như phim chậm~movie camera~1~see / watch sth in slow motion~Giới từ IN. Khoảnh khắc kịch tính cũng tả vậy.~Motion: chuyển động.~by slow moving~in slow motion~MO-tion.~(slow motion)
+E The spaghetti flew in slow motion.~Mì Ý bay như phim quay chậm.
+E In slow motion, his yawn looks like opera.~Quay chậm lại thì cái ngáp của ảnh giống hát opera.
+E I saw the vase fall in slow motion. I was the wind.~Mình thấy cái bình rơi như quay chậm. Mình là cơn gió đó.
+E They showed the goal again in slow motion.~Họ chiếu lại bàn thắng bằng hình quay chậm.
+T Chúng tôi xem lại bàn thắng quay chậm.~We watched the goal again in slow motion~We watched the goal in slow motion again
+T Mọi thứ dường như xảy ra trong chuyển động chậm.~Everything seemed to happen in slow motion
+G He bowed {in slow motion}, and his back said no.~Ông cúi chào như quay chậm, còn cái lưng thì nói không.
+C a leisurely breakfast~ə ˌliːʒərli ˈbrekfəst~bữa sáng thong thả~croissant~~a leisurely breakfast / walk; at a leisurely pace~Leisurely là TÍNH TỪ dù đuôi -ly.~In an unhurried manner: không vội vàng.~eat breakfast leisure~have a leisurely breakfast~LEI-sure-ly.~(leisurely|unhurried)
+E A leisurely breakfast that ended with dinner.~Bữa sáng thong thả tới tận giờ ăn tối.
+E The cat crossed the road at a leisurely pace.~Con mèo băng qua đường với tốc độ thong thả.
+E He runs for the bus in an unhurried manner.~Ảnh chạy theo xe buýt một cách không vội vàng.
+E On Sundays we have a leisurely breakfast.~Chủ nhật tụi mình ăn sáng thong thả.
+T Chủ nhật, chúng tôi ăn sáng thong thả.~On Sundays we have a leisurely breakfast~We have a leisurely breakfast on Sundays
+T Họ đi dạo thong thả dọc bãi biển.~They {went for|had|took} a leisurely walk along the beach
+G {A leisurely breakfast} is a small, buttery holiday.~Bữa sáng thong thả là kỳ nghỉ nhỏ thơm mùi bơ.
+C painfully slow~ˌpeɪnfəli ˈsloʊ~chậm phát khổ~sloth~~painfully slow; My progress is painfully slow.~Painfully đi với slow, thin, shy.~Internet chậm cũng dùng được.~very pain slow~painfully slow~PAIN-ful-ly.~(painfully (slow|slowly))
+E My Wi-Fi’s painfully slow. The email’s aged like cheese.~Wi-Fi chậm phát khổ. Cái email ủ lâu như phô mai.
+E Painfully slowly, Dad told the joke again.~Ba kể lại câu chuyện cười, chậm muốn khóc.
+E Learning the violin is painfully slow, say the neighbours.~Hàng xóm nói học vĩ cầm chậm phát khổ.
+E The service in that restaurant is painfully slow.~Phục vụ ở nhà hàng đó chậm phát khổ.
+T Mạng ở đây chậm kinh khủng.~The internet here is painfully slow
+T Tiến độ thì chậm phát khổ.~{Progress|The progress} {is|was} painfully slow
+G {Painfully slow}, but the glacier has never missed a day.~Chậm phát khổ, mà sông băng chưa nghỉ ngày nào.
+C pick up speed~ˌpɪk ʌp ˈspiːd~tăng tốc dần~locomotive~1~pick up / gather speed~Trái nghĩa: slow down. Speed không đếm được.~Tàu, xe, tuyết lở, cả dự án đều gather speed.~take up the speed~pick up speed~Nối “pick up” /ˈpɪkʌp/.~((pick|picks|picked|picking|gather|gathers|gathered|gathering) (up )?(\w+ )?speed)
+E The shopping trolley picked up speed and chose freedom.~Chiếc xe đẩy hàng tăng tốc và chọn tự do.
+E Help! We’re gathering speed, and I’m steering with a baguette!~Cứu! Xe đang tăng tốc mà mình lái bằng ổ bánh mì!
+E Love gathers speed downhill.~Tình yêu xuống dốc thì tăng tốc.
+E The train picked up speed as it left the city.~Tàu tăng tốc khi rời thành phố.
+T Con tàu tăng tốc khi rời ga.~The train {picked up|gathered} speed {as|when} it left the station
+T Chiếc xe bắt đầu tăng tốc.~The car {started|began} to {pick up|gather} speed~The car {started|began} {picking up|gathering} speed
+G Rolling down the hill, the cheese {picked up speed}.~Lăn xuống đồi, bánh phô mai tăng tốc.
+C take a shortcut~ˌteɪk ə ˈʃɔːrtkʌt~đi đường tắt~compass~1~take a shortcut (through sth); make a detour~Đi vòng: make / take a detour.~Shortcut trên máy tính: phím tắt.~go a short way~take a shortcut~SHORT-cut.~(short ?cuts?|detours?)
+E Grandpa’s shortcut took us through two weddings.~Đường tắt của ông dẫn tụi mình ngang hai đám cưới.
+E Trust me, it’s a shortcut! Mind the bull!~Tin mình đi, đường tắt đó! Coi chừng con bò!
+E We made a detour for ice cream. A long, happy detour.~Tụi mình đi vòng để ăn kem. Vòng xa mà vui.
+E We took a shortcut through the park.~Tụi mình đi tắt qua công viên.
+T Chúng tôi đi tắt qua công viên.~We took a shortcut through the park
+T Đường bị đóng nên chúng tôi phải đi vòng.~The road was closed so we had to {make|take} a detour
+G Every {shortcut} in this town ends at her bakery.~Đường tắt nào ở phố này cũng dẫn tới tiệm bánh của cổ.
+C lose your balance~ˌluːz jər ˈbæləns~mất thăng bằng~person biking~1~lose / keep your balance; lose your footing~Footing: chỗ đặt chân. Lose your footing: trượt chân.~Lose /luːz/ – lost – lost.~drop my balance~lose my balance~BA-lance.~((lose|loses|lost|losing|keep|kept|keeping) (\w+ )?(balance|footing))
+E I lost my balance and gained a duck pond.~Mình mất thăng bằng và có thêm cái ao vịt.
+E Keep your balance! One plate, two plates, three… oh.~Giữ thăng bằng! Một dĩa, hai dĩa, ba… ôi.
+E She lost her footing and landed in his salad.~Cổ trượt chân rồi rơi ngay dĩa rau của ảnh.
+E He lost his balance and fell off his bike.~Ảnh mất thăng bằng và té xe đạp.
+T Tôi mất thăng bằng và ngã khỏi xe đạp.~I lost my balance and fell off my {bike|bicycle}
+T Cô ấy trượt chân trên cầu thang.~She lost her footing on the stairs
+G On the wire he {lost his balance}, and found the net.~Trên dây anh mất thăng bằng, và gặp tấm lưới.
+C turn sth upside down~ˌtɜːrn ˌʌpsaɪd ˈdaʊn~lật ngược~upside-down face~~turn sth upside down; upside down~Nghĩa bóng: lục tung nhà lên, hoặc đảo lộn cuộc sống.~Inside out: lộn trái áo.~turn up side the down~turn it upside down~UP-side DOWN.~(upside[ -]?down|inside out)
+E Your map’s upside down. That’s why it’s summer.~Bản đồ bạn cầm ngược kìa. Hèn chi ra mùa hè.
+E I turned the house upside down for keys in my hand.~Mình lục tung cả nhà tìm chìa khoá đang cầm trên tay.
+E The baby turned our lives upside down and went to sleep.~Em bé đảo lộn cuộc sống tụi mình rồi ngủ ngon lành.
+E He turned the bike upside down to repair it.~Ảnh lật ngược xe đạp để sửa.
+T Anh ấy lật ngược chiếc xe đạp để sửa nó.~He turned the {bike|bicycle} upside down to {repair|fix} it
+T Bức tranh bị treo ngược.~The {picture|painting} {is|was} [hanging] upside down
+G {Turn it upside down}, and the sad clown is laughing.~Lật ngược lại thì chú hề buồn đang cười.
+D road~Đường tắt của Zoe~Xe chạy trên đường đèo, trời nắng.
+Z cheer~Trust me! It’s {a shortcut}!~Tin mình đi! Đường tắt đó!
+H worry~Zoe, there’s a cow on the back seat.~Zoe, có con bò ở ghế sau.
+Z calm~She needed a lift. {Have a quick look at} the map.~Nó xin đi nhờ. Bạn coi lẹ bản đồ đi.
+H wow~It’s {upside down}! We’re going north!~Bản đồ ngược mà! Mình đang đi hướng bắc!
+Z wow~Is that why there’s snow?~Hèn chi có tuyết?
+H worry~We’re {picking up speed}! Brake! Brake!~Xe đang tăng tốc! Thắng! Thắng!
+Z cheer~Everybody lean left! You too, cow!~Mọi người nghiêng trái! Bò nữa!
+H joy~Ha! That was terrible! Do it again!~Ha! Ghê quá! Làm lại đi!
+D street~Kẹt xe~Taxi đứng im, còn mười phút nữa phim chiếu.
+H sad~The traffic’s {come to a complete standstill}.~Xe cộ đứng im re luôn rồi.
+Z worry~This is {painfully slow}. A pigeon’s just overtaken us.~Chậm phát khổ. Con bồ câu vừa vượt mặt mình kìa.
+H ask~Shall we get out? It’s only {a brisk walk}.~Mình xuống đi bộ không? Đi nhanh là tới.
+Z worry~In these shoes? That’s {a hasty decision}.~Mang giày này hả? Quyết định vội quá.
+H tease~You run faster in slippers, I know.~Mang dép là bạn chạy nhanh hơn, mình biết mà.
+Z cheer~That’s why they’re in my bag!~Nên mình bỏ sẵn trong túi nè!
+H wow~You planned this?~Bạn tính trước hả?
+Z joy~I’m never hasty! Now run!~Mình có bao giờ vội đâu! Chạy!
+D clinic~Cú ngã đẹp nhất~Zoe ngồi giường bệnh, chân bó bột.
+H worry~How did it happen?~Sao mà bị vậy?
+Z calm~I {lost my balance}. At the talent show.~Mình mất thăng bằng. Ngay buổi thi tài năng.
+H ask~Did it hurt?~Có đau không?
+Z joy~It was beautiful, {in slow motion}. They clapped!~Đẹp lắm, như quay chậm. Họ vỗ tay nữa!
+H tease~They thought it was part of the show.~Họ tưởng nằm trong tiết mục.
+Z sad~The nurse {took swift action}. No more dancing. Six weeks.~Cô y tá xử lý liền. Khỏi nhảy nữa. Sáu tuần.
+H warm~I wish you {a speedy recovery}. Here’s soup.~Chúc bạn mau khoẻ. Súp nè.
+Z warm~I’m better already. Sign my foot?~Mình thấy đỡ liền. Ký tên lên chân mình nha?
+D tea~Bữa sáng ba tiếng~Chủ nhật, hai bạn chưa thay đồ ngủ.
+H joy~{A leisurely breakfast}, no phones. Bliss.~Bữa sáng thong thả, không điện thoại. Sướng.
+Z calm~More tea? We’ve made {rapid progress} with the pancakes.~Thêm trà không? Tụi mình tiến nhanh với dĩa bánh kếp.
+H tease~You eat {at breakneck speed}, that’s why.~Tại bạn ăn với tốc độ chóng mặt đó.
+Z ask~Did he write back? The bookshop man?~Ảnh trả lời chưa? Cái anh tiệm sách đó?
+H warm~{A very prompt reply}. Four minutes.~Trả lời nhanh lắm. Bốn phút.
+Z wow~Four! What did he say?~Bốn phút! Ảnh nói gì?
+H joy~“Do you like leisurely walks?”~“Em có thích đi dạo thong thả không?”
+Z cheer~Say yes! Say it at top speed!~Nói có đi! Nói hết tốc lực luôn!
+M Can I have a ___ look at your notes?~quick/fast/rapid/speed~nhanh (quick look)/nhanh (tốc độ)/nhanh (trang trọng)/tốc độ~A quick look.
+M She is ___ rapid progress in English.~making/doing/taking/getting~đạt (make progress)/làm/lấy/được~Make progress.
+M We watched the goal in ___ motion.~slow/slowly/late/lazy~chậm/(trạng từ)/trễ/lười~In slow motion.
+M He drove at breakneck ___.~speed/fast/pacing/hurry~tốc độ/nhanh/(sai cụm)/vội~At breakneck speed.
+M Thank you for your ___ reply.~prompt/hasty/brisk/sudden~nhanh, đúng hẹn/vội vàng/khoẻ khoắn/(sai cụm)~A prompt reply.
+M Let’s take a ___ through the park.~shortcut/short hair/shortage/shorts~đường tắt/tóc ngắn/sự thiếu/quần đùi~Take a shortcut.
+M I lost my ___ and fell off the wall.~balance/balloon/bracelet/ballet~thăng bằng/bong bóng/vòng tay/múa ba lê~Lose your balance.
+M Traffic came to a ___ on the motorway.~standstill/standup/stand/statue~sự dừng hẳn/diễn hài/quầy/bức tượng~Come to a standstill.
+F We went for a speed walk before lunch.~speed~brisk~A brisk walk.
+F She has made a rapid progresses this year.~progresses~progress~Progress không đếm được.
+F I wish you a speeding recovery!~speeding~speedy~A speedy recovery.
+F He made a hastily decision and regretted it.~hastily~hasty~A hasty decision.
+F The train picked on speed and left the city.~on~up~Pick up speed.
+F The internet here is painful slow.~painful~painfully~Painfully slow.
+F Look, your T-shirt is outside out!~outside~inside~Inside out: lộn trái áo.
+F The government must do swift action.~do~take~Take action.
+Y Bạn bị bệnh, mình nhắn tin:~I wish you a speedy recovery! / I wish you a speedy recover! / I wish you recovery fastly! / I wish you quick back health!~Chúc bạn mau khoẻ! / (sai từ loại) / (không có fastly) / (sai cụm)~A speedy recovery.
+Y Email công việc, cảm ơn vì trả lời sớm:~Thank you for your prompt reply. / Thank you for your hasty reply. / Thank you for you reply fast. / Thank you for your brisk reply.~Cảm ơn bạn đã trả lời nhanh. / (hasty là vội, hơi chê) / (sai ngữ pháp) / (brisk nghe cộc)~A prompt reply.
+Y Xin coi bài của bạn một chút:~Can I have a quick look? / Can I have a fast look? / Can I make a quick look? / Can I quick looking?~Cho mình coi lẹ được không? / (sai từ) / (sai động từ) / (sai ngữ pháp)~Have a quick look.
+Y Kẹt xe cứng ngắc, gọi báo trễ:~I’m stuck in traffic! / I’m sticking in the traffic! / I’m stuck on traffic jam! / I’m standing traffic still!~Mình bị kẹt xe! / (sai dạng) / (sai giới từ) / (sai cụm)~Stuck in traffic.
+Y Khuyên bạn đừng quyết vội:~Don’t make a hasty decision. / Don’t do a hasty decision. / Don’t make a haste decide. / Don’t take a hurry decision.~Đừng quyết định vội. / (sai động từ) / (sai từ loại) / (sai từ)~Make a hasty decision.
+Y Kể lúc mình té xe:~I lost my balance. / I lose my balance yesterday. / I missed my balance. / I lost my balancing act.~Mình mất thăng bằng. / (sai thì) / (sai từ) / (sai nghĩa)~Lose your balance.
+V The slow postman~Bác đưa thư chậm~The new manager loved speed. Machines sorted letters {at top speed}. Only Jonas, on his old bike, went {at a leisurely pace}. “{Painfully slow},” wrote the manager, and followed him to make {a quick decision}. At the first house, Jonas waited while an old man found his glasses. At the third he {made a detour} to feed a horse. {Traffic came to a standstill} because he was teaching a boy to whistle. On the hill the manager {lost his balance}, and his papers flew away {in slow motion}. Twelve people came running to help. Every one of them knew Jonas. In the evening the manager wrote again: “He delivers more than the machines do.”~Ông quản lý mới rất mê tốc độ. Máy phân loại thư chạy hết tốc lực. Chỉ có Jonas, trên chiếc xe đạp cũ, là đi thong thả. “Chậm phát khổ,” ông quản lý ghi, rồi đi theo để ra quyết định cho nhanh. Ở căn nhà đầu, Jonas đứng đợi ông cụ tìm mắt kính. Tới căn thứ ba, bác đi vòng để cho ngựa ăn. Xe cộ đứng im vì bác đang dạy một cậu bé huýt sáo. Trên đồi, ông quản lý mất thăng bằng, giấy tờ bay đi như phim quay chậm. Mười hai người chạy tới giúp. Ai cũng quen Jonas. Chiều đó ông quản lý ghi lại: “Bác ấy giao được nhiều thứ hơn mấy cái máy.”

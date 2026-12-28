@@ -1,0 +1,200 @@
+U 18~People: appearance~Mặt trái xoan, vai rộng, tóc rối bù, trông trẻ hơn tuổi. Tả người trong Speaking mà có mấy cụm này là giám khảo hình dung ra liền.
+S Khuôn mặt~Mặt, mũi, da, má.
+S Mái tóc~Màu, độ dài, kiểu.
+S Dáng người~Cao, gầy, mập, vai rộng.
+S Ấn tượng chung~Trông ra sao, giống ai.
+K a droopy moustache~ria mép rủ xuống
+K an upturned nose~mũi hếch
+K jet-black hair~tóc đen nhánh
+K auburn hair~tóc nâu đỏ
+K a portly gentleman~quý ông to béo (hơi cổ)
+K immaculately groomed~chải chuốt chỉn chu
+C an oval face~ən ˈoʊvl ˌfeɪs~mặt trái xoan~slightly smiling face~1~a round / oval / pointed face~Mặt tròn, mặt trái xoan, mặt nhọn cằm.~Dùng have: She has a round face. Không nói “her face is circle”.~a circle face~a round face~“oval” /ˈoʊvl/, giống “o-vồ”.~((oval|round|pointed|square|long|thin|kind|friendly|happy) (face|faces))
+E He has a round face and tiny glasses.~Anh ấy mặt tròn, đeo cặp kính nhỏ xíu.
+E This hat suits an oval face.~Cái nón này hợp mặt trái xoan.
+E All my cousins have the same round face.~Anh em họ mình ai cũng mặt tròn y nhau.
+E My grandmother had an oval face and kind eyes.~Bà mình có gương mặt trái xoan và đôi mắt hiền.
+T Cô ấy có khuôn mặt trái xoan.~She has an oval face
+T Em bé có khuôn mặt tròn.~The baby has a round face
+G She drew {an oval face} with no mouth.~Cô ấy vẽ một gương mặt trái xoan không có miệng.
+C a straight nose~ə ˌstreɪt ˈnoʊz~mũi cao thẳng~nose~~a straight / upturned / big nose~Upturned: hơi hếch lên. “Mũi cao” trong tiếng Anh là a straight nose, không phải high nose.~Người Anh không khen “high nose”, nói vậy họ không hiểu.~a high nose~a straight nose~“straight” /streɪt/, gh câm.~((straight|upturned|big|small|long|red|little|crooked) (nose|noses|teeth))
+E She’s got her dad’s straight nose.~Cô ấy thừa hưởng cái mũi thẳng của ba.
+E My upturned nose is great for rain!~Mũi hếch của mình hứng mưa rất tốt!
+E He has a long nose and he smells everything.~Ảnh mũi dài, cái gì cũng ngửi.
+E The statue has a straight nose and curly hair.~Bức tượng có mũi thẳng và tóc xoăn.
+T Anh ấy có mũi cao thẳng giống bố.~He has a straight nose[,] like his {father|dad}~He has his {father's|dad's} straight nose
+T Em gái tôi có cái mũi hơi hếch.~My [{little|younger}] sister has {an|a slightly} upturned nose
+G The prince on the coin has {a straight nose}.~Hoàng tử trên đồng xu có mũi thẳng.
+C a lovely complexion~ə ˌlʌvli kəmˈplekʃən~làn da mặt đẹp~sparkles~1~a lovely / clear / fair / dark complexion~Complexion là màu da và chất da tự nhiên trên mặt.~Skin dùng cho cả người, complexion chỉ cho mặt.~a beautiful skin colour face~a lovely complexion~com-PLE-xion, nhấn giữa.~((lovely|clear|fair|dark|healthy|pale|good|beautiful|perfect) (complexion|skin))
+E You have a lovely complexion. What’s your secret?~Da mặt bạn đẹp ghê. Bí quyết gì vậy?
+E Sleep gives you a healthy complexion, they say.~Người ta nói ngủ đủ thì da đẹp.
+E She has fair skin, so she burns easily.~Da cô ấy trắng nên dễ bị cháy nắng.
+E Smoking is bad for a clear complexion.~Hút thuốc làm hại làn da đẹp.
+T Chị tôi có làn da rất đẹp.~My [{older|elder|big}] sister has a {lovely|beautiful} complexion~My [{older|elder|big}] sister has {lovely|beautiful} skin
+T Anh ấy có làn da ngăm.~He has {a dark complexion|dark skin}
+G All that carrot juice gave her {a lovely complexion}.~Uống nước ép cà rốt miết nên da cô ấy đẹp hẳn.
+C chubby cheeks~ˌtʃʌbi ˈtʃiːks~má phúng phính~baby~1~chubby cheeks / a chubby baby~Mập đáng yêu, dùng cho em bé. Người lớn nói cẩn thận nha.~Fat nghe thô. Chubby nhẹ nhàng hơn.~fat cheeks~chubby cheeks~“chubby” /ˈtʃʌbi/.~((chubby|rosy|pink|red) (\w+ )?(cheeks|baby|legs|face|hands))
+E Look at those chubby cheeks!~Nhìn đôi má phúng phính kìa!
+E I had chubby cheeks until I was twenty.~Tới hai mươi tuổi mình vẫn còn má phúng phính.
+E Everyone pinched my chubby cheeks at weddings.~Đi đám cưới ai cũng véo má phúng phính của mình.
+E The painting shows a child with rosy cheeks.~Bức tranh vẽ một đứa bé má hồng.
+T Em bé có đôi má phúng phính.~The baby has chubby cheeks
+T Hồi nhỏ tôi có má phúng phính.~I had chubby cheeks {as a child|when I was little|when I was a child|when I was young|when I was small}
+G The angel in the picture has {chubby cheeks}.~Thiên thần trong tranh có đôi má phúng phính.
+C shoulder-length hair~ˌʃoʊldər leŋθ ˈher~tóc dài ngang vai~scissors~1~shoulder-length / long / short hair~Hair không đếm được khi nói mái tóc: không a, không s.~A hair là một sợi tóc: There’s a hair in my soup!~a long hair~long hair~“length” /leŋθ/, le lưỡi ở /θ/.~((shoulder-length|long|short|curly|straight|wavy|sleek|thick|messy) (\w+ )?(\w+ )?(hair|eyebrows|beard))
+E I want shoulder-length hair, not a mushroom!~Em muốn tóc ngang vai, không phải cây nấm!
+E She has short, curly hair and big earrings.~Cô ấy tóc ngắn xoăn, đeo bông tai to.
+E He’s got thick hair, and he’s very proud of it.~Ảnh tóc dày và rất tự hào.
+E Employees with long hair must tie it back.~Nhân viên tóc dài phải buộc gọn lại.
+T Cô ấy có mái tóc ngang vai.~She has shoulder-length hair
+T Anh ấy có mái tóc xoăn ngắn.~He has short[,] curly hair
+G With {shoulder-length hair}, she looks like her mum.~Để tóc ngang vai, cô ấy giống mẹ.
+C fair hair~ˌfer ˈher~tóc vàng nhạt~girl~~fair / dark / blonde / ginger / grey hair~Fair là sáng màu. Ginger (đỏ cam) và blonde chỉ dùng cho tóc.~Không nói “yellow hair” hay “orange hair”. Áo thì không gọi là ginger.~yellow hair~fair hair~“fair” và “hair” vần với nhau.~((fair|dark|blonde|blond|ginger|auburn|grey|gray|jet-black|black|brown|red|white) hair)
+E My brother has fair hair, and I have dark hair.~Anh mình tóc vàng, mình tóc đen.
+E Look for a tall man with ginger hair.~Tìm người đàn ông cao, tóc đỏ cam nha.
+E Is that jet-black hair real?~Tóc đen nhánh đó là thật hả?
+E Fair hair is common in northern Europe.~Tóc vàng nhạt phổ biến ở Bắc Âu.
+T Bạn tôi có mái tóc đỏ cam.~My friend has ginger hair
+T Phía nhà bố tôi, nhiều người có tóc sáng màu.~On my {father's|dad's} side[,] many people have fair hair~Many people on my {father's|dad's} side have fair hair
+G The twins both have {fair hair} and loud voices.~Hai đứa sinh đôi đều tóc vàng và to mồm.
+C bushy eyebrows~ˌbʊʃi ˈaɪbraʊz~lông mày rậm~face with raised eyebrow~~bushy eyebrows / beard / tail~Rậm như bụi cây (bush). Đuôi sóc cũng là a bushy tail.~Tóc rậm thì nói thick hair, không nói bushy hair để khen.~crowded eyebrows~bushy eyebrows~“eyebrow” /ˈaɪbraʊ/, “ai-brao”.~((bushy|thick|thin|dark) (eyebrows?|moustache|beard|tail)|droopy moustache)
+E His bushy eyebrows move when he lies.~Ảnh nói xạo là cặp lông mày rậm nhúc nhích.
+E Grandad’s bushy eyebrows scared my friends.~Cặp lông mày rậm của ông làm bạn mình sợ.
+E A squirrel with a bushy tail stole my lunch.~Con sóc đuôi rậm ăn trộm bữa trưa của mình.
+E The detective has bushy eyebrows and a thin moustache.~Viên thám tử có lông mày rậm và ria mỏng.
+T Ông tôi có lông mày rậm.~My {grandfather|grandpa|grandad} has bushy eyebrows
+T Thầy giáo có bộ râu rậm.~The teacher has a bushy beard
+G You can’t miss him. {Bushy eyebrows}, green coat.~Dễ nhận ra lắm. Lông mày rậm, áo khoác xanh.
+C dishevelled hair~dɪˌʃevld ˈher~tóc tai rối bù~yawning face~~dishevelled hair / clothes / appearance~Vừa ngủ dậy, vừa chạy ngoài gió. Mỹ viết disheveled.~Nói thường ngày: messy hair.~disorder hair~dishevelled hair~di-SHE-velled, chữ s-h đọc /ʃ/.~((dishevelled|disheveled|messy|untidy) (hair|clothes|appearance)|look(s|ed|ing)? (\w+ )?(dishevelled|disheveled|messy))
+E He arrived with dishevelled hair and one shoe.~Ảnh tới nơi tóc rối bù, mang có một chiếc giày.
+E I look so dishevelled in the mornings.~Buổi sáng mình nhìn bù xù lắm.
+E Messy hair is my style, thank you.~Tóc rối là phong cách của mình, cảm ơn.
+E A dishevelled appearance gives a bad first impression.~Vẻ ngoài lôi thôi gây ấn tượng đầu không tốt.
+T Anh ấy đến với mái tóc rối bù.~He {arrived|came} with {dishevelled|disheveled|messy} hair
+T Tôi không muốn mọi người thấy tôi với tóc tai rối bù.~I don't want people to see me with {dishevelled|disheveled|messy} hair
+G The wind left us with {dishevelled hair} and red noses.~Gió làm tụi mình tóc rối bù, mũi đỏ.
+C broad shoulders~ˌbrɔːd ˈʃoʊldərz~vai rộng~coat~1~broad shoulders / hips~Broad đi với vai, hông, lưng. Phố, sông thì wide.~Hỏi vì sao áo không vừa: My shoulders are too broad.~wide shoulders~broad shoulders~“broad” /brɔːd/, không đọc “rốt”.~((broad|narrow|strong) (shoulders|hips|back)|shoulders (are|were) (\w+ )?(broad|narrow))
+E He has broad shoulders from swimming.~Ảnh vai rộng nhờ bơi lội.
+E Nice jacket, but my shoulders are too broad.~Áo đẹp mà vai mình rộng quá.
+E She carried me on her broad shoulders.~Cô ấy cõng mình trên đôi vai rộng.
+E Swimmers often have broad shoulders.~Vận động viên bơi thường có vai rộng.
+T Bố tôi có đôi vai rộng.~My {father|dad} has broad shoulders
+T Hai anh trai tôi đều có vai rộng.~Both [of] my [older] brothers have broad shoulders~My two [older] brothers [both] have broad shoulders
+G Dad’s {broad shoulders} were my first horse.~Đôi vai rộng của ba là con ngựa đầu tiên của mình.
+C a slim figure~ə ˌslɪm ˈfɪɡjər~vóc dáng thon thả~dress~1~a slim figure / a slender waist~Slim, slender là thon đẹp. Skinny là gầy nhom. Thin là gầy, trung tính.~Figure là vóc dáng; figures còn là số liệu.~a thin body shape~a slim figure~“slim” /slɪm/, “figure” Anh đọc /ˈfɪɡə/.~((slim|slender|good|great|lovely) (figure|waist)|(is|was|are|look(s)?|so|very|really|tall and) (slim|slender))
+E She keeps a slim figure by dancing.~Cô ấy giữ dáng thon nhờ khiêu vũ.
+E He was slim until he met my mum’s cooking.~Ảnh thon cho tới khi gặp đồ ăn mẹ mình nấu.
+E The dress shows off her slender waist.~Chiếc váy tôn vòng eo thon của cô ấy.
+E Adverts tell girls they must have a slim figure.~Quảng cáo nói với các cô gái là phải có dáng thon.
+T Chị ấy có vóc dáng thon thả.~She has a {slim|slender} figure
+T Cô ấy cao và thon thả.~{She's|She is} tall and {slim|slender}
+G You don’t need {a slim figure} to be beautiful.~Không cần dáng thon mới đẹp.
+C well-built~ˌwel ˈbɪlt~vạm vỡ~flexed biceps~~a well-built man; tall and well-built~To khoẻ, chắc. Dùng cho đàn ông là chính.~Nhà mới xây là newly-built, đừng lộn.~good-built~well-built~Nhấn “BUILT” khi đứng cuối câu.~(well-built|muscular)
+E He’s tall and well-built, and he’s scared of moths.~Ảnh cao to vạm vỡ mà sợ bướm đêm.
+E Two well-built men carried the piano upstairs.~Hai người vạm vỡ khiêng cây đàn lên lầu.
+E My dad’s well-built, but Mum’s the boss.~Ba mình vạm vỡ, nhưng mẹ mới là sếp.
+E The suspect is well-built with short, dark hair.~Nghi phạm vạm vỡ, tóc ngắn, sẫm màu.
+T Các anh trai tôi đều vạm vỡ.~My [older] brothers are {all|both|} well-built~My [older] brothers are well-built
+T Anh ấy cao và vạm vỡ.~{He's|He is} tall and well-built
+G A {well-built} woman lifted the car like a box.~Một phụ nữ vạm vỡ nhấc chiếc xe như cái thùng.
+C a lanky youth~ə ˌlæŋki ˈjuːθ~cậu thanh niên cao lêu nghêu~giraffe~~a lanky boy / youth; short and dumpy~Lanky: cao gầy, đi đứng vụng về. Dumpy: lùn mập, hơi chê.~Portly: đàn ông lớn tuổi mập mạp, nghe cổ điển.~a high boy~a tall boy~“lanky” /ˈlæŋki/, “youth” /juːθ/.~(lanky|dumpy|portly|(tall|short) (\w+ )?(boy|man|woman|girl|people|men))
+E He was a lanky youth who fell over chairs.~Ảnh từng là cậu nhóc cao lêu nghêu, đi đâu cũng vấp ghế.
+E My lanky cousin can’t sleep in normal beds.~Anh họ cao nhòng của mình không ngủ vừa giường thường.
+E A portly gentleman opened the door.~Một quý ông to béo mở cửa.
+E It is hard for tall people to find clothes.~Người cao khó tìm được quần áo vừa.
+T Một cậu thanh niên cao lêu nghêu đứng ở góc đường.~A lanky youth {was standing|stood} {at|on} the street corner~A lanky youth {was standing|stood} {at|on} the corner of the street
+T Người đàn ông cao đó là chú tôi.~{That|The} tall man is my uncle
+G {A lanky youth} in red shorts won the race.~Cậu thanh niên cao lêu nghêu mặc quần đùi đỏ thắng cuộc đua.
+C a youthful appearance~ə ˌjuːθfəl əˈpɪrəns~vẻ ngoài trẻ trung~woman~1~have a youthful appearance; look young for your age~Khen người lớn tuổi mà vẫn trẻ.~Khen thường ngày: You don’t look your age!~a young appearance outside~a youthful appearance~“appearance” /əˈpɪrəns/, nhấn giữa.~(youthful (\w+ )?(appearance|face|look)|look(s|ed)? (\w+ )?(young|younger|great|good|tired|nice)( for (my|your|his|her) age)?|personal appearance)
+E Fifty? No way! You look so young!~Năm mươi? Không thể nào! Trông chị trẻ quá!
+E Dad has a youthful appearance, but his knees don’t.~Ba nhìn trẻ trung, còn đầu gối thì không.
+E She looks young for her age.~Cô ấy trông trẻ hơn tuổi.
+E People spend billions on a youthful appearance.~Người ta chi hàng tỷ để trông trẻ trung.
+T Mẹ tôi có vẻ ngoài trẻ trung.~My {mother|mum|mom} has a youthful appearance
+T Anh ấy trông trẻ hơn tuổi.~He looks young for his age
+G Laughing gave her {a youthful appearance}.~Cười nhiều nên cô ấy trông trẻ trung.
+C bear a resemblance to~ˌber ə rɪˈzembləns tə~trông giống ai~mirror~~bear a (striking) resemblance to sb~Trang trọng, hay ở bài viết. Khi nói: look like sb, take after sb.~Striking = rõ tới mức ai cũng thấy.~have resemble with~bear a resemblance to~re-SEM-blance, nhấn giữa.~(((bear|bears|bore|bearing) (a|an|no|some) (\w+ )?resemblance)|look(s|ed)? (just |exactly |a lot |a bit )?like)
+E You look just like your mother in that hat!~Đội nón đó bạn giống mẹ y đúc!
+E He bears a striking resemblance to my dentist.~Ảnh giống ông nha sĩ của mình y đúc.
+E The baby looks like an old man. A cute old man.~Em bé nhìn như ông cụ. Ông cụ dễ thương.
+E The actor bears a resemblance to the young king.~Diễn viên trông giống vị vua trẻ.
+T Anh ấy giống bố như đúc.~He bears a striking resemblance to his {father|dad}~He looks {just|exactly} like his {father|dad}
+T Bạn trông giống chị gái bạn.~You look like your [{older|elder|big}] sister
+G The dog {bears a resemblance to} its owner.~Con chó trông giống chủ của nó.
+C a striking appearance~ə ˌstraɪkɪŋ əˈpɪrəns~vẻ ngoài nổi bật, cuốn hút~fire~~a striking appearance / woman / face~Đẹp lạ, nhìn một lần là nhớ. Mạnh hơn beautiful.~Strike là đánh, nên striking là “đập vào mắt”.~a hitting appearance~a striking appearance~“striking” /ˈstraɪkɪŋ/.~(striking (\w+ )?(appearance|woman|man|face|eyes|girl|lady|colours?)|(is|was|very|so|really) striking)
+E She’s not pretty, she’s striking. Very striking.~Cổ không phải xinh xinh, mà là cuốn hút. Rất cuốn hút.
+E A striking woman in green walked in.~Một phụ nữ cuốn hút mặc đồ xanh bước vào.
+E He has such striking eyes!~Mắt ảnh cuốn hút ghê!
+E Models often have a striking appearance.~Người mẫu thường có vẻ ngoài nổi bật.
+T Người phụ nữ bước vào phòng có vẻ ngoài rất nổi bật.~The {woman|lady} who {entered|walked into|came into} the room had a [very] striking appearance
+T Cô ấy có đôi mắt cuốn hút.~She has striking eyes
+G With white hair at twenty, he had {a striking appearance}.~Hai mươi tuổi tóc trắng, anh ấy có vẻ ngoài rất nổi bật.
+C smartly dressed~ˌsmɑːrtli ˈdrest~ăn mặc chỉn chu~necktie~1~smartly / casually / well dressed~Kỹ tới từng sợi tóc: immaculately groomed. Mặc thoải mái: casually dressed.~Trạng từ + dressed. Nói she was dressed in black (mặc đồ đen).~wear smart clothing dressed~smartly dressed~“dressed” /drest/, kết /st/.~((smartly|well|casually|badly|neatly|beautifully)[- ]dressed|(immaculately|well)[- ]groomed|dressed in)
+E You’re smartly dressed! Is it an interview?~Ăn mặc bảnh vậy! Đi phỏng vấn hả?
+E He was dressed in yellow, like a big lemon.~Ảnh mặc đồ vàng, như trái chanh bự.
+E Even her poodle is immaculately groomed.~Con chó của cổ cũng được chải chuốt kỹ càng.
+E Staff should be smartly dressed at all times.~Nhân viên phải luôn ăn mặc chỉn chu.
+T Anh ấy luôn ăn mặc chỉn chu.~{He's|He is} always {smartly|well} dressed
+T Cô ấy mặc đồ đen.~She {was|is} dressed in black
+G A {smartly dressed} man sold us old maps.~Một người đàn ông ăn mặc chỉn chu bán cho tụi mình mấy tấm bản đồ cũ.
+D cinema~Đi tìm người lạ~Zoe chờ một người bạn quen trên mạng ở rạp phim.
+H ask~You’re {smartly dressed} tonight! So who are we looking for?~Tối nay bạn ăn mặc bảnh ghê! Vậy mình tìm ai đây?
+Z calm~Tom. Brown eyes, and {bushy eyebrows}.~Tom. Mắt nâu, lông mày rậm.
+H tease~Him? No, that’s a dog.~Người kia hả? Không, con chó.
+Z worry~Be serious! He said he’s tall and {well-built}.~Nghiêm túc đi! Ảnh nói ảnh cao, vạm vỡ.
+H ask~What about {that lanky youth} by the popcorn?~Còn cậu cao lêu nghêu đứng cạnh bắp rang kia?
+Z wow~Oh no. He’s waving. He’s waving at me!~Trời ơi. Ảnh vẫy tay kìa. Vẫy mình!
+H joy tease~Well-built? His jumper is well-built.~Vạm vỡ hả? Cái áo len thì vạm vỡ.
+Z joy warm~Stop it! He’s brought flowers. He’s sweet.~Thôi đi! Ảnh mang hoa kìa. Dễ thương mà.
+D home~Album cũ~Hai bạn lật album ảnh gia đình của Hana.
+Z joy ask~Is this you? Look at those {chubby cheeks}!~Bạn đây hả? Nhìn má phúng phính kìa!
+H joy~I was two. I was mostly cheese.~Hồi đó hai tuổi. Người toàn phô mai không.
+Z ask~And who’s this with {the ginger hair}?~Còn ai tóc đỏ cam đây?
+H warm~Uncle Pete. And that’s Grandma, with {the oval face}.~Cậu Pete. Còn đây là bà, mặt trái xoan.
+Z wow~You {bear a striking resemblance to} her!~Bạn giống bà như đúc luôn!
+H joy warm~Everyone says that. The eyes and {the straight nose}.~Ai cũng nói vậy. Đôi mắt với cái mũi thẳng.
+Z warm~She looks like she’s about to laugh.~Bà nhìn như sắp cười.
+H warm~She always was. That photo smells of cookies.~Bà lúc nào cũng vậy. Tấm hình này có mùi bánh quy.
+D shop~Thử đồ dự tiệc~Hana thử một chiếc áo khoác đỏ.
+H ask~Honest answer. How do I look?~Nói thiệt nha. Mình nhìn sao?
+Z warm calm~The colour’s lovely with your skin. You’ve got {a lovely complexion}.~Màu này hợp da bạn lắm. Da bạn đẹp mà.
+H worry~But the arms! I’ve got {broad shoulders}, I can’t move!~Mà tay áo nè! Vai mình rộng, không cử động được!
+Z tease~Then don’t move. Just stand at the party.~Vậy đừng cử động. Cứ đứng yên ở bữa tiệc.
+H joy~Look at that lady over there. What {a striking appearance}!~Nhìn cô đằng kia kìa. Cuốn hút ghê!
+Z warm~Silver hair, and {such a slim figure}. She must be seventy.~Tóc bạc, dáng thon. Chắc bảy mươi rồi.
+H wow~Seventy? I want to be her!~Bảy mươi? Mình muốn được như bà!
+Z cheer~Then buy the red coat, Hana!~Vậy thì mua cái áo đỏ đi, Hana!
+D bus~Sáng thứ hai~Hana chạy kịp xe buýt trong gang tấc.
+Z wow joy~Good morning! What {dishevelled hair}!~Chào buổi sáng! Tóc tai rối bù kìa!
+H sad~Don’t. I slept through three alarms.~Đừng nói nữa. Mình ngủ quên qua ba cái chuông.
+Z tease~You’ve got toothpaste on your chin.~Cằm bạn dính kem đánh răng kìa.
+H worry ask~Where? Here? Did I get it?~Đâu? Đây hả? Sạch chưa?
+Z joy~Now it’s on your nose.~Giờ nó lên mũi rồi.
+H sad~I hate {shoulder-length hair}. It’s never tidy.~Mình ghét tóc ngang vai. Chẳng bao giờ gọn.
+Z calm warm~Tie it up, then. Here, have mine.~Vậy cột lên. Nè, lấy dây của mình đi.
+H ask~Do I {look young}, at least?~Ít ra mình nhìn trẻ không?
+Z tease warm~You look about six. A very tired six.~Nhìn chừng sáu tuổi. Sáu tuổi mà mệt lắm.
+H joy tease~I’ll take it!~Vậy cũng được!
+M He has ___ shoulders from years of rowing.~broad/wide-eyed/large/thick~rộng (vai)/ngây thơ/lớn/dày~Broad shoulders.
+M Grandpa has thick, ___ eyebrows.~bushy/crowded/busy/heavy~rậm/đông (người)/bận/nặng~Bushy eyebrows.
+M She bears a striking ___ to her aunt.~resemblance/similar/resemble/alike~sự giống nhau/giống (tính từ)/giống (động từ)/giống nhau (tính từ)~Bear a resemblance to.
+M The baby’s ___ cheeks make everyone smile.~chubby/portly/lanky/bushy~phúng phính/to béo (đàn ông)/cao lêu nghêu/rậm~Chubby cheeks.
+M My best friend has long, ___ hair.~fair/yellow/orange/clear~vàng nhạt/màu vàng/màu cam/trong~Fair hair, không nói yellow hair.
+M She has a ___ complexion and never wears make-up.~lovely/loving/love/loved~đẹp/đầy yêu thương/tình yêu/được yêu~A lovely complexion.
+M He ran in with ___ hair and no tie.~dishevelled/disordered/broken/dirtily~rối bù/lộn xộn (không đi với hair)/bị vỡ/một cách bẩn~Dishevelled hair.
+M For sixty, she has a very ___ appearance.~youthful/young/youth/youths~trẻ trung/trẻ/tuổi trẻ/thanh niên~A youthful appearance.
+F She has long black hairs.~hairs~hair~Mái tóc: hair không s.
+F He has a circle face and small eyes.~circle~round~A round face.
+F My sister has yellow hair and blue eyes.~yellow~fair,blonde~Fair / blonde hair.
+F You look as your mother in this photo.~as~like~Look like sb.
+F He bears a resemble to the actor.~resemble~resemblance~Resemblance là danh từ.
+F My uncle is very good-built.~good-built~well-built~Well-built.
+F The model has a striking appear.~appear~appearance~Appearance là danh từ.
+F He looks young of his age.~of~for~Young for his age.
+Y Bạn tả người ra đón ở sân bay:~He’s tall, with dark hair and glasses. / He’s high, with a dark hair and glasses. / He’s long, with dark hairs and glasses. / He’s tall, with black head and glasses.~Anh ấy cao, tóc đen, đeo kính. / (người dùng tall, hair không có a) / (sai từ, hair không s) / (sai: head)~Dark hair.
+Y Khen chị đồng nghiệp trông trẻ:~You look so young for your age! / You look so youth of your age! / You see so young for your age! / You watch so young in your age!~Trông chị trẻ hơn tuổi quá! / (youth là danh từ) / (see là thấy) / (watch là xem)~Look young for your age.
+Y Bạn thấy hai mẹ con giống nhau:~You look just like your mum! / You look just as your mum! / You are look like your mum! / You like just your mum!~Bạn giống mẹ y đúc! / (dùng like) / (sai cấu trúc) / (là bạn thích mẹ)~Look like.
+Y Cô bán áo hỏi sao không vừa:~I’ve got broad shoulders. / I’ve got fat shoulders wide. / I’ve got large of shoulders. / I’ve got far shoulders.~Vai tôi rộng. / (sai cụm) / (sai cấu trúc) / (far là xa)~Broad shoulders.
+Y Ở tiệm tóc, bạn nói:~I’d like shoulder-length hair, please. / I’d like shoulder-long hairs, please. / I’d like a hair to shoulder long, please. / I’d like shoulders hair, please.~Cho em tóc ngang vai nha. / (length, hair không s) / (sai cấu trúc) / (sai cụm)~Shoulder-length hair.
+Y Ngắm em bé của bạn:~Look at those chubby cheeks! / Look at those portly cheeks! / Look at those dumpy cheeks! / Look at those lanky cheeks!~Nhìn đôi má phúng phính kìa! / (portly tả đàn ông mập) / (dumpy hơi chê) / (lanky là cao gầy)~Chubby cheeks.
+V The portrait~Bức chân dung~In the hall of the old hotel hung a painting of a young woman. She had {fair hair}, {an oval face}, and {a straight nose}. Guests always stopped to look, because she had {a striking appearance}. One winter night, an old lady came in out of the snow. She had {dishevelled hair}, {bushy eyebrows} and a huge coat. The boy at the desk, {a lanky youth} called Ed, brought her some soup. Then he saw it. She {bore a striking resemblance to} the painting. “Yes,” she said, “that’s me. I danced here in 1959.” Ed turned on the radio. She still had {a youthful appearance} when she danced.~Trong sảnh khách sạn cũ treo bức tranh một cô gái trẻ. Cô có tóc vàng nhạt, mặt trái xoan, mũi thẳng. Khách nào cũng dừng lại ngắm vì cô có vẻ ngoài cuốn hút. Một đêm đông, một bà cụ bước vào từ trời tuyết. Tóc bà rối bù, lông mày rậm, khoác chiếc áo to đùng. Cậu lễ tân cao lêu nghêu tên Ed bưng súp cho bà. Rồi cậu nhận ra. Bà giống người trong tranh như đúc. “Ừ,” bà nói, “tôi đó. Năm 1959 tôi từng khiêu vũ ở đây.” Ed mở radio. Lúc khiêu vũ, trông bà vẫn trẻ trung.

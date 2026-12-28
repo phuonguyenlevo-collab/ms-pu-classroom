@@ -1,0 +1,198 @@
+U 31~Business~Mở tiệm nhỏ, có lời, lỗ vốn, cạnh tranh gắt gao, buôn bán phát đạt. Ai đang bán hàng sẽ thấy unit này rất gần gũi.
+S Khởi nghiệp~Mở tiệm, hợp tác, làm ăn, điều hành.
+S Tiền vào tiền ra~Có lời, lỗ, doanh số, cân đối thu chi.
+S Cạnh tranh~Đối thủ, thoả thuận, khách hàng, sản phẩm mới.
+S Lúc lên lúc xuống~Phát đạt, phá sản, việc làm, khủng hoảng.
+K annual turnover~doanh thu hằng năm
+K float a company~đưa công ty lên sàn chứng khoán
+K put in a bid~nộp hồ sơ thầu
+K win a contract~giành được hợp đồng
+K after-sales service~dịch vụ hậu mãi
+K cease trading~ngừng kinh doanh
+C set up a business~ˌset ʌp ə ˈbɪznəs~mở doanh nghiệp, mở tiệm~convenience store~1~set up / start a business; go into business~Set up nhấn chuyện dựng lên từ đầu.~Đừng dùng open cho công ty; open a shop thì được.~make up a business~set up a business~“business” /ˈbɪznəs/, chỉ hai âm.~((set|sets|setting) up|(start|starts|started|starting) (\w+ )?(\w+ )?(\w+ )?(business|company)|(go|goes|went|going) into business)
+E I’m setting up a business! I sell warm socks!~Mình mở tiệm! Mình bán vớ ấm!
+E She set up a business with one pan and a van.~Cổ khởi nghiệp với một cái chảo và một chiếc xe.
+E They went into business with their mum. She’s strict.~Tụi nó làm ăn chung với mẹ. Mẹ khó lắm.
+E Many young people dream of starting their own business.~Nhiều người trẻ mơ có công việc kinh doanh riêng.
+T Cô ấy mở một tiệm nhỏ bán đồ ăn.~She set up a small business selling food~She {has set|set} up a small food business
+T Tôi muốn tự mở doanh nghiệp.~I want to {set up|start} my own business~{I'd|I would} like to {set up|start} my own business
+G He {set up a business} fixing broken umbrellas.~Anh ấy mở tiệm sửa dù hỏng.
+C go into partnership with~ˌɡoʊ ɪntuː ˈpɑːrtnərʃɪp wɪð~hợp tác làm ăn với~handshake~~go into partnership with sb; a business partner~Cùng góp vốn, cùng chia lời.~Partner còn là người yêu, nên nói rõ: business partner.~make partner with~go into partnership with~PART-ner-ship, nhấn đầu.~(partnership|business partners?)
+E We went into partnership over a bowl of noodles.~Tụi mình bắt tay làm ăn bên tô mì.
+E My business partner is my sister. We shout politely.~Đối tác của mình là chị mình. Tụi mình la nhau một cách lịch sự.
+E He went into partnership with a man and his goat.~Ảnh hợp tác với một ông và con dê của ổng.
+E Two small firms went into partnership to cut costs.~Hai công ty nhỏ hợp tác để giảm chi phí.
+T Tôi hợp tác làm ăn với một người bạn cũ.~I went into partnership with an old friend
+T Cô ấy là đối tác kinh doanh của tôi.~{She's|She is} my business partner
+G Two bakers {went into partnership}. Now there are doughnuts.~Hai thợ bánh hợp tác. Giờ có thêm bánh vòng.
+C do business with~ˌduː ˈbɪznəs wɪð~làm ăn với~briefcase~1~do business with sb; do a lot of business in Asia~Luôn là DO, không bao giờ make.~Go on business: đi công tác.~make business with~do business with~Nối “business with” cho nhanh.~(do|does|did|doing|done) (\w+ )?(\w+ )?(\w+ )?business
+E It’s lovely doing business with you! Here’s your fish.~Làm ăn với bạn vui ghê! Cá của bạn đây.
+E We don’t do business with people who hate dogs.~Tụi mình không làm ăn với người ghét chó.
+E They did a lot of business at the night market.~Họ bán được rất nhiều ở chợ đêm.
+E It is easier to do business when you speak the language.~Biết ngôn ngữ thì làm ăn dễ hơn.
+T Công ty chúng tôi làm ăn với Nhật Bản.~Our company does business with Japan
+T Rất vui được làm ăn với anh.~{It's|It was|It is} {a pleasure|nice|great|good} doing business with you~{It's|It was|It is} {a pleasure|nice|great|good} to do business with you
+G She only {does business with} people who laugh.~Cô ấy chỉ làm ăn với người biết cười.
+C run a business~ˌrʌn ə ˈbɪznəs~điều hành công việc kinh doanh~gear~1~run a successful / small / family business~Mở rồi thì phải run: lo mọi việc hằng ngày.~Run – ran – run.~drive a business~run a business~Nối “run a” thành /rʌnə/.~(run|runs|ran|running) (shops|a|an|the|his|her|my|our|your|their|two) (\w+ )?(\w+ )?(business|shop|company|café|restaurant|hotel|stall|bakery)
+E My aunt runs a café and the whole street.~Dì mình điều hành quán cà phê và cả con đường.
+E Running a business means running everywhere.~Làm chủ nghĩa là chạy khắp nơi.
+E He runs a hotel for tired birds.~Ảnh điều hành khách sạn cho mấy con chim mệt.
+E It takes patience to run a successful business.~Cần kiên nhẫn mới điều hành được việc kinh doanh thành công.
+T Bố mẹ tôi điều hành một cửa hàng nhỏ.~My parents run a small {shop|store|business}
+T Điều hành một doanh nghiệp không dễ.~Running a business {is not|isn't} easy~{It's|It is} not easy to run a business
+G She {runs a business} from a tiny blue kitchen.~Cô ấy điều hành việc bán hàng từ căn bếp nhỏ màu xanh.
+C make a profit~ˌmeɪk ə ˈprɑːfɪt~có lời~money bag~1~make a profit of $200; make a big / small profit~Có a. Lời từ cái gì: a profit on the cakes.~Profitable (tính từ): có lời.~get profit~make a profit~PRO-fit, nhấn đầu.~profits?
+E We made a profit! Six dollars! Champagne!~Có lời rồi! Sáu đô! Khui sâm panh!
+E The lemonade stand made a bigger profit than me.~Quầy nước chanh lời hơn mình nữa.
+E She gives half her profit to the cat shelter.~Cổ tặng nửa tiền lời cho trạm mèo.
+E Most small shops make only a small profit.~Phần lớn tiệm nhỏ chỉ lời chút ít.
+T Năm nay chúng tôi có lời.~We {made|have made} a profit this year~This year[,] we {made|have made} a profit
+T Quán ăn này lời rất nhiều.~This {restaurant|food stall} makes a {big|huge|large} profit
+G Free cakes don’t {make a profit}, but they make friends.~Bánh miễn phí không có lời, nhưng có bạn.
+C make a loss~ˌmeɪk ə ˈlɔːs~lỗ vốn~chart decreasing~~make a loss ↔ make a profit~Loss là danh từ; động từ: lose money.~Đừng lẫn loss, lose (mất), loose (lỏng).~make a lost~make a loss~“loss” /lɔːs/.~(mak(e|es|ing)|made) (a|an) (\w+ )?loss|(lose|loses|lost|losing) money
+E We made a loss, but the parties were great.~Tụi mình lỗ, nhưng tiệc tùng thì vui.
+E He’s losing money and gaining weight. It’s a pie shop.~Ảnh mất tiền mà tăng cân. Tiệm bánh nướng mà.
+E They made a small loss and a big mess.~Họ lỗ nhẹ và bày bừa nặng.
+E Many new businesses make a loss in the first year.~Nhiều doanh nghiệp mới lỗ trong năm đầu.
+T Chúng tôi lỗ vốn trong hai năm đầu.~We made a loss {for|in} the first two years~{For|In} the first two years[,] we made a loss
+T Công ty đang mất tiền.~The company is losing money
+G You {make a loss} if you eat what you sell.~Bán gì ăn nấy thì lỗ là phải.
+C sales figures~ˈseɪlz ˌfɪɡjərz~số liệu bán hàng, doanh số~bar chart~~sales figures improve / fall; annual turnover~Figures ở đây là con số. Turnover: tổng doanh thu.~Sales có s: sales manager, sales team.~sale figures~sales figures~“figure” /ˈfɪɡjər/.~(sales (figures|team|manager)|sales (rose|fell|went|are|were|have|improved|increased)|turnover)
+E Our sales figures improved when we got the dog.~Từ hồi nuôi chó doanh số tụi mình khá hẳn.
+E The sales figures are up! Ring the bell!~Doanh số tăng rồi! Rung chuông đi!
+E She reads sales figures like love letters.~Cổ đọc bảng doanh số như đọc thư tình.
+E The graph shows the company’s sales figures for 2020.~Biểu đồ cho thấy doanh số của công ty năm 2020.
+T Doanh số bán hàng đã cải thiện đều đặn.~Sales figures {have improved|improved} steadily~{The|Our} sales figures {have improved|improved} steadily
+T Doanh số giảm trong mùa đông.~Sales figures {fell|fall|dropped} in [the] winter~Sales {fell|fall} in [the] winter
+G On rainy days, {the sales figures} for soup go wild.~Ngày mưa, doanh số món súp tăng vọt.
+C balance the budget~ˌbæləns ðə ˈbʌdʒɪt~cân đối thu chi~balance scale~~balance the budget / the books~Chi không vượt quá thu. On a tight budget: eo hẹp.~Dùng được cho gia đình, công ty, nhà nước.~make budget equal~balance the budget~“budget” /ˈbʌdʒɪt/.~(balanc(e|es|ed|ing) (the|our|my|his|her|their) (\w+ )?(budget|books)|(tight|small|monthly) budget)
+E I can’t balance the budget. Somebody keeps buying hats.~Mình không cân nổi thu chi. Có người cứ mua nón.
+E We’re on a tight budget, so we share one coffee.~Tụi mình eo hẹp nên uống chung một ly cà phê.
+E Mum balances the family budget on the back of a receipt.~Mẹ cân đối chi tiêu gia đình ngay sau tờ hoá đơn.
+E The government must balance the budget.~Chính phủ phải cân đối ngân sách.
+T Thật khó để cân đối thu chi khi giá cả tăng.~{It's|It is} {hard|difficult} to balance the budget when prices {rise|go up|increase}
+T Tháng này chúng tôi có ngân sách eo hẹp.~{We're|We are} on a tight budget this month~We have a tight budget this month
+G He {balances the budget} with a pencil and a sigh.~Ảnh cân đối thu chi bằng bút chì và một tiếng thở dài.
+C fierce competition~ˌfɪrs ˌkɑːmpəˈtɪʃn~cạnh tranh khốc liệt~boxing glove~~stiff / fierce / cut-throat competition; a rival company~Cut-throat là gay gắt nhất, “cắt cổ”.~Đối thủ: competitor, a rival company.~strong compete~fierce competition~“fierce” /fɪrs/, một âm.~((stiff|fierce|cut-throat|intense|tough) competition|rival (company|shop|café|companies|firm|bakery))
+E There’s fierce competition. Even the pigeons sell coffee!~Cạnh tranh dữ lắm. Tới bồ câu còn bán cà phê!
+E A rival café opened next door. Theirs has a slide!~Quán đối thủ mở sát bên. Quán họ có cầu tuột!
+E It’s cut-throat competition at the cake sale.~Hội bán bánh mà cạnh tranh khốc liệt.
+E Small shops face stiff competition from supermarkets.~Tiệm nhỏ chịu cạnh tranh gay gắt từ siêu thị.
+T Có sự cạnh tranh khốc liệt trong ngành thời trang.~There is {fierce|stiff|cut-throat|intense} competition in the fashion industry
+T Cô ấy nghỉ việc và qua làm cho công ty đối thủ.~She resigned and went to work for a rival company~She quit and went to work for a rival company
+G {Fierce competition} made both bakeries better.~Nhờ cạnh tranh gay gắt mà cả hai tiệm bánh đều ngon hơn.
+C do a deal~ˌduː ə ˈdiːl~thoả thuận làm ăn, chốt kèo~thumbs up~1~do / make / strike a deal with sb~Strike a deal: đạt được sau khi mặc cả. Đồng ý: It’s a deal!~A good deal: món hời.~play a deal~do a deal~“deal” /diːl/ dài.~((do|did|does|done|make|made|struck|strike|striking) (a|the|no) (\w+ )?deal|(s|is) a deal|good deal|(win|won) (a|the) (\w+ )?contract)
+E We’ve done a deal! He cooks, I eat.~Tụi mình chốt kèo rồi! Ảnh nấu, mình ăn.
+E Two for five dollars? It’s a deal!~Năm đô hai cái hả? Chốt!
+E She struck a deal with the farmer for cheap eggs.~Cổ thoả thuận mua trứng giá rẻ với bác nông dân.
+E The two companies did a deal last week.~Hai công ty đã đạt thoả thuận tuần trước.
+T Chúng tôi đã thoả thuận với người bán.~We {did|made|struck} a deal with the seller
+T Đó là một món hời.~{It's|It is|It was|That's|That is|That was} a good deal
+G They {did a deal} and shook hands with floury fingers.~Họ chốt kèo rồi bắt tay, tay còn dính bột.
+C customer service~ˌkʌstəmər ˈsɜːrvɪs~dịch vụ khách hàng~headphone~1~good / excellent / after-sales service~Hậu mãi: after-sales service.~Khách mua hàng: customer. Khách ở khách sạn: guest.~serve customer~customer service~CUS-to-mer SER-vice.~(customer|after-sales|good|great|excellent|terrible|slow|friendly) service
+E The customer service was a man shouting “What?”~Chăm sóc khách hàng là một ông la “Gì?”
+E Great service! He remembered my name and my knee.~Phục vụ tuyệt! Ổng nhớ tên mình, nhớ cả cái đầu gối đau.
+E Good customer service starts with “Good morning”.~Phục vụ tốt bắt đầu từ câu “Chào buổi sáng”.
+E Good customer service brings people back.~Dịch vụ khách hàng tốt khiến người ta quay lại.
+T Cửa hàng này có dịch vụ khách hàng rất tốt.~This {shop|store} has {excellent|great|very good|good} customer service
+T Dịch vụ quá chậm.~The service was too slow~It was slow service~The customer service was too slow
+G {Customer service} is just kindness with a name badge.~Chăm sóc khách hàng là tử tế có đeo bảng tên.
+C launch a new product~ˌlɔːntʃ ə nuː ˈprɑːdʌkt~tung ra sản phẩm mới~rocket~~launch a product / a campaign; carry out market research~Trước khi tung ra thì khảo sát thị trường: market research.~Launch còn là phóng tên lửa. Khác lunch!~open a new product~launch a new product~“launch” /lɔːntʃ/, khác “lunch” /lʌntʃ/.~(launch(es|ed|ing)?|market research)
+E We’re launching our new product: square doughnuts!~Tụi mình tung sản phẩm mới: bánh vòng hình vuông!
+E Our market research was one hungry uncle.~Khảo sát thị trường của tụi mình là một ông chú đói bụng.
+E They launched a drink that tastes like Tuesday.~Họ tung ra loại nước có vị ngày thứ ba.
+E Companies do market research before launching a new product.~Công ty khảo sát thị trường trước khi tung sản phẩm mới.
+T Họ sẽ tung ra sản phẩm mới vào tháng sau.~{They'll|They will} launch a new product next month~{They're|They are} {launching|going to launch} a new product next month
+T Chúng tôi khảo sát thị trường trước khi mở quán.~We {did|carried out|conducted} market research before opening the {café|cafe|shop|restaurant}
+G Never {launch a new product} on an empty stomach.~Đừng bao giờ tung sản phẩm mới lúc đang đói.
+C business is booming~ˌbɪznəs ɪz ˈbuːmɪŋ~buôn bán phát đạt~fire~1~Business is booming / slow / good.~Boom: tăng vọt. Ế ẩm: Business is slow.~Không có the ở đầu câu này.~the business is hot~business is booming~“booming” /ˈbuːmɪŋ/.~(business (is|was|has been|s) (\w+ )?(booming|slow|good|great|quiet|bad)|boom(s|ed|ing)?)
+E Business is booming! We’ve run out of spoons!~Bán đắt quá trời! Hết sạch muỗng rồi!
+E Business is slow, so I’ve named all the chairs.~Ế quá nên mình đặt tên cho hết mấy cái ghế.
+E It rained for a week, and business was booming. I sell boots.~Mưa cả tuần nên bán đắt. Mình bán ủng mà.
+E Business is booming for online shops.~Các cửa hàng trên mạng đang làm ăn phát đạt.
+T Dạo này buôn bán phát đạt.~Business is booming {these days|at the moment|lately|now}
+T Vào mùa mưa buôn bán ế ẩm.~Business is slow in the rainy season~In the rainy season[,] business is slow
+G Since the film came out, {business is booming}.~Từ hồi có bộ phim, buôn bán phát đạt.
+C go bankrupt~ˌɡoʊ ˈbæŋkrʌpt~phá sản~broken heart~~go bankrupt / go out of business; cease trading~Bankrupt: hết khả năng trả nợ. Go out of business: dẹp tiệm.~Dùng go, không dùng become bankruptcy.~go bankruptcy~go bankrupt~BANK-rupt, nhấn đầu.~(bankrupt|g(o|oes|oing|one) out of business|went out of business|(going|went|go) under|ceas(e|ed|es) trading)
+E He gave everyone free soup and went bankrupt.~Ảnh cho mọi người súp miễn phí rồi phá sản.
+E The shop went out of business, but the smell stayed.~Tiệm dẹp rồi mà mùi vẫn còn.
+E If you keep eating the stock, we’ll go bankrupt!~Bạn cứ ăn hàng vầy là phá sản đó!
+E Many small firms went bankrupt during the crisis.~Nhiều công ty nhỏ phá sản trong khủng hoảng.
+T Công ty phá sản năm ngoái.~The company went bankrupt last year~Last year[,] the company went bankrupt
+T Tiệm bánh gần nhà tôi đã đóng cửa vì ế.~The bakery near my house {went|has gone} out of business
+G They nearly {went bankrupt}, then invented the noodle hat.~Họ suýt phá sản, rồi chế ra cái nón mì.
+C create jobs~kriˌeɪt ˈdʒɑːbz~tạo việc làm~construction worker~1~create jobs for local people; take on staff~Nhận thêm người: take on staff. Cụm vàng cho Writing.~Make jobs nghe không tự nhiên.~make jobs~create jobs~cre-ATE /kriˈeɪt/.~(creat(e|es|ed|ing) (\w+ )?(\w+ )?(jobs?|work)|t(ake|aking|akes|ook|aken) on (\w+ )?(\w+ )?(staff|workers|people|waiters?|assistants?))
+E We created two jobs: washing up and tasting.~Tụi mình tạo hai việc: rửa chén và nếm thử.
+E We’re taking on new staff! Must love onions!~Tụi mình tuyển người! Phải mê hành!
+E One small bakery created jobs for half the street.~Một tiệm bánh nhỏ tạo việc cho nửa con đường.
+E Tourism creates jobs for local people.~Du lịch tạo việc làm cho người địa phương.
+T Nhà máy mới sẽ tạo ra nhiều việc làm.~The new factory will create {many|a lot of|lots of} jobs
+T Mùa hè này chúng tôi tuyển thêm nhân viên.~{We're|We are} taking on [more|extra|new] staff this summer~This summer[,] {we're|we are} taking on [more|extra|new] staff
+G A festival can {create jobs} for a whole village.~Một lễ hội có thể tạo việc làm cho cả làng.
+C an economic crisis~ən ˌiːkəˌnɑːmɪk ˈkraɪsɪs~khủng hoảng kinh tế~warning~~an economic crisis / recession; face a crisis~Số nhiều: crises /ˈkraɪsiːz/. Recession: suy thoái.~Economic: thuộc kinh tế. Economical: tiết kiệm.~an economical crisis~an economic crisis~e-co-NO-mic CRI-sis.~(economic (crisis|crises|recession|growth|problems)|recession|crisis)
+E There’s an economic crisis in my wallet.~Ví mình đang khủng hoảng kinh tế.
+E They opened in a recession and sold hope with coffee.~Họ mở quán lúc suy thoái, bán cà phê kèm hy vọng.
+E It’s a crisis! We’re out of butter!~Khủng hoảng rồi! Hết bơ!
+E Many people lost their jobs during the economic crisis.~Nhiều người mất việc trong khủng hoảng kinh tế.
+T Nhiều người mất việc trong cuộc khủng hoảng kinh tế.~Many people lost their jobs {during|in} the economic crisis
+T Tiệm nhỏ của họ sống sót qua thời suy thoái.~Their {small|little} {shop|business} survived the {recession|economic recession}
+G In {an economic crisis}, people still buy bread.~Khủng hoảng kinh tế thì người ta vẫn mua bánh mì.
+D kitchen~Ý tưởng làm giàu~Zoe đập bàn cái rầm.
+Z cheer joy~Hana! Let’s {set up a business}!~Hana! Mình mở tiệm đi!
+H ask~Selling what?~Bán gì?
+Z joy~Soup! From a bicycle! We’ll {make a profit} in a week!~Súp! Bán trên xe đạp! Một tuần là có lời!
+H calm~We should do some {market research} first.~Mình nên khảo sát thị trường trước đã.
+Z calm~I asked my uncle. He loves soup.~Mình hỏi chú mình rồi. Chú mê súp.
+H tease~So that’s one customer.~Vậy là có một khách.
+Z ask~Will you {go into partnership with} me?~Bạn hợp tác với mình không?
+H joy warm~Fine, partner. But I hold the soup.~Được, đối tác. Nhưng để mình cầm nồi súp.
+D street~Đối thủ xuất hiện~Quán súp xe đạp vừa mở, có người mở quán bên cạnh.
+Z wow~Look! {A rival company}! With an umbrella!~Nhìn kìa! Công ty đối thủ! Có cả cây dù!
+H worry~They sell soup and bread. That’s clever.~Họ bán súp kèm bánh mì. Khôn ghê.
+Z sad~We’re going to {go bankrupt}. On day two!~Mình sắp phá sản rồi. Mới ngày thứ hai!
+H calm~We have better {customer service}. Smile!~Mình phục vụ tốt hơn. Cười lên!
+Z tease~I’m smiling. A child just ran away.~Mình đang cười nè. Có đứa nhỏ mới chạy mất.
+H ask~What if we {do a deal} with them?~Hay mình thoả thuận với họ?
+Z calm~Their bread, our soup? One bill?~Bánh mì của họ, súp của mình? Tính chung?
+H joy~See? You’re a real businesswoman!~Thấy chưa? Bạn đúng là dân làm ăn!
+D office~Cuối tháng~Hai bạn ngồi đếm tiền xu trên bàn.
+H ask~So, how are {the sales figures}?~Sao, doanh số thế nào?
+Z worry~We sold two hundred bowls and we {made a loss}.~Bán hai trăm tô mà lỗ.
+H wow ask~A loss? How’s that possible?~Lỗ? Sao vậy được?
+Z sad~I gave free soup to anyone who looked sad.~Ai mặt buồn mình cũng cho súp miễn phí.
+H warm~Oh, Zoe. How many people looked sad?~Trời, Zoe. Bao nhiêu người mặt buồn?
+Z tease~Word got around. By Friday, everybody.~Tiếng lành đồn xa. Tới thứ sáu thì ai cũng buồn.
+H calm~I’ll {balance the budget}. You smell the onions.~Để mình cân đối thu chi. Bạn lo ngửi hành đi.
+Z calm~I’m good at that. {Running a business} is hard.~Cái đó mình giỏi. Điều hành tiệm khó thiệt.
+D park~Phát đạt~Hàng người dài tới tận hồ nước.
+Z joy cheer~{Business is booming}! They’re queuing past the ducks!~Bán đắt quá trời! Xếp hàng qua luôn mấy con vịt!
+H joy~We need help! Let’s {take on some staff}.~Cần người phụ! Mình tuyển thêm người đi.
+Z ask~Can we afford it? There’s {an economic crisis}, you know.~Có đủ tiền không? Đang khủng hoảng kinh tế đó.
+H warm~That’s why people need soup.~Vậy người ta mới cần súp.
+Z calm~That man there wants to {do business with} us.~Ông kia muốn làm ăn với tụi mình.
+H ask~The one in the silk tie? What does he want?~Ông thắt cà vạt lụa đó hả? Ổng muốn gì?
+Z wow~A thousand bowls. By Saturday!~Một ngàn tô. Trước thứ bảy!
+H wow cheer~Get the big pot! And your uncle!~Lấy cái nồi to đi! Gọi chú bạn luôn!
+M She ___ up a small business last year.~set/put/made/got~mở (set up)/dựng lên/bịa ra/thức dậy~Set up a business.
+M We ___ a lot of business with Korea.~do/make/play/have done with~làm (ăn)/tạo ra/chơi/đã xong với~Do business.
+M The shop went out ___ business.~of/from/to/with~(go out of: dẹp tiệm)/từ/tới/với~Go out of business.
+M We made a ___ of two hundred dollars!~profit/profitable/prophet/professional~tiền lời/có lời (tính từ)/nhà tiên tri/chuyên nghiệp~Make a profit.
+M Business is ___! We’re open all night.~booming/blooming/bombing/beaming~phát đạt/đang nở hoa/đang ném bom/cười rạng rỡ~Business is booming.
+M The new factory will ___ jobs.~create/do/invent/produce up~tạo ra/làm/phát minh/(sai cụm)~Create jobs.
+M They ___ a deal after six hours of talking.~struck/hit/beat/kicked~đạt được (thoả thuận)/đánh/đánh bại/đá~Strike a deal.
+M There’s ___ competition in this street.~fierce/angry/heavy/thick~khốc liệt/giận dữ/nặng/dày~Fierce competition.
+F They make business with Japan.~make~do~Do business with.
+F My uncle drives a family business.~drives~runs~Run a business.
+F The company went bankruptcy in May.~bankruptcy~bankrupt~Go bankrupt.
+F We made a lost last month.~lost~loss~Make a loss.
+F They are lunching a new product.~lunching~launching~Launch a product.
+F It was an economical crisis.~economical~economic~An economic crisis.
+F Did you see the sale figures?~sale~sales~Sales figures.
+F I went into partner with my cousin.~partner~partnership~Go into partnership with.
+Y Bạn khoe tiệm bán chạy:~Business is booming! / Business is bombing! / The business is hot sale! / Business is a boom boom!~Buôn bán phát đạt lắm! / (nghĩa là ném bom, thất bại) / (sai cụm) / (sai cụm)~Business is booming.
+Y Hai bên thống nhất giá:~It’s a deal! / It’s a dealing! / It’s a business! / It’s a do deal!~Chốt! / (sai dạng) / (nghĩa là một doanh nghiệp) / (sai cụm)~Do a deal.
+Y Kể về người dì mở quán ăn:~My aunt runs a small restaurant. / My aunt drives a small restaurant. / My aunt goes a small restaurant. / My aunt leads up a small restaurant.~Dì tôi điều hành một quán ăn nhỏ. / (drive là lái xe) / (sai cụm) / (sai cụm)~Run a business.
+Y Speaking: Is tourism good for your town?~Yes, it creates jobs for local people. / Yes, it makes works for local people. / Yes, it does jobs for local. / Yes, it creates job for locals people.~Có, nó tạo việc làm cho người địa phương. / (work không có s) / (sai động từ) / (sai số nhiều)~Create jobs.
+Y Khen tiệm giao hàng, đổi trả dễ:~They have excellent customer service. / They have excellent customer serve. / They serve customer excellence. / They have very well customer service.~Họ chăm sóc khách hàng rất tốt. / (sai từ loại) / (sai cụm) / (phải là good)~Customer service.
+Y Tiệm sách cũ đóng cửa luôn:~It’s gone out of business. / It’s gone off the business. / It’s gone away business. / It’s left from business out.~Tiệm dẹp rồi. / (sai cụm) / (sai cụm) / (sai cụm)~Go out of business.
+V Two shops, one wall~Hai tiệm, một bức tường~Old Mr Phan and old Mr Loc each {ran a shop}, with one wall between them. For thirty years there was {cut-throat competition}. Phan sold tea, so Loc sold tea. Loc sold cups, so Phan sold cups. Then {the recession} came. Both shops {made a loss}. Loc nearly {went bankrupt}. One night the wall fell down in a storm. They looked at each other through the dust. “Shall we {do a deal}?” said Phan. They {went into partnership} and kept the hole. Today {business is booming}. They have {taken on staff}, and the two old men sit in the middle, arguing about sugar.~Ông Phan và ông Lộc bán hàng ở hai bên cùng một bức tường. Ba mươi năm trời cạnh tranh khốc liệt. Ông Phan bán trà thì ông Lộc cũng bán trà. Ông Lộc bán ly thì ông Phan cũng bán ly. Rồi suy thoái tới. Cả hai tiệm đều lỗ. Ông Lộc suýt phá sản. Một đêm giông, bức tường sập. Hai ông nhìn nhau qua đám bụi. “Mình bắt tay làm ăn nha?” ông Phan nói. Họ hợp tác và để nguyên cái lỗ hổng. Giờ buôn bán phát đạt. Họ thuê thêm người, còn hai ông già ngồi ở giữa, cãi nhau chuyện bỏ mấy muỗng đường.
