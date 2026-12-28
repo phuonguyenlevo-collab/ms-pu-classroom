@@ -86,7 +86,7 @@ const vPin=()=>`<div class="wrap" style="max-width:520px"><form id="pinf" class=
 const vCai=()=>`<div class="wrap" style="max-width:820px"><div class="tam"><div class="sec"><h1>Còn 1 bước cài đặt</h1><p>Phần giao bài cần chỗ lưu trong Google Sheet của chị. Chị làm một lần này thôi, khoảng 3 phút.</p><ol class="buoc">
  <li>Bấm nút này để copy đoạn mã mới (đã có sẵn mật khẩu của chị):<br><button class="b red" data-a="code" style="margin-top:8px">Copy đoạn mã</button> <span id="cp" role="status"></span></li>
  <li>Mở Google Sheet kết quả của chị, bấm <b>Tiện ích mở rộng</b> → <b>Apps Script</b>.</li>
- <li>Bấm vào vùng chữ của file <b>Code.gs</b>, nhấn <b>Ctrl + A</b> rồi <b>Ctrl + V</b> để dán đè hết, xong nhấn <b>Ctrl + S</b> để lưu.</li>
+ <li>Bấm vào vùng chữ của file <b>Mã.gs</b>, nhấn <b>Ctrl + A</b> rồi <b>Ctrl + V</b> để dán đè hết, xong nhấn <b>Ctrl + S</b> để lưu.</li>
  <li>Góc trên bên phải bấm <b>Triển khai</b> → <b>Quản lý triển khai</b> → biểu tượng cây bút (Chỉnh sửa).</li>
  <li>Ô <b>Phiên bản</b> chọn <b>Phiên bản mới</b>, rồi bấm <b>Triển khai</b>. Không bấm "Tùy chọn triển khai mới" vì link web sẽ bị đổi.</li>
  <li>Quay lại đây bấm: <button class="b" data-a="tai">Kiểm tra lại</button></li></ol></div></div></div>`;
