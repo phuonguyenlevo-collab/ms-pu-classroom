@@ -264,7 +264,7 @@ select{border:2px solid var(--bd);border-radius:10px;background:var(--card);padd
 </div>
 <div id="pop" hidden></div>
 <dialog id="dlg"></dialog>
-<script src="../pu-kho.js"></script><script src="../config.js"></script><script src="shadow-voc.js?v=2"></script><script src="shadow-audio.js?v=2"></script><script defer src="shadow-ipa.js"></script><script src="shadow-garden.js?v=5"></script>
+<script src="../pu-kho.js"></script><script src="nhac.js?v=1"></script><script src="../config.js"></script><script src="shadow-voc.js?v=2"></script><script src="shadow-audio.js?v=2"></script><script defer src="shadow-ipa.js"></script><script src="shadow-garden.js?v=5"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -488,7 +488,7 @@ $('#cards').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const 
 function say(t,c){const m=$('#msg');m.textContent=t;m.className='msg '+(c||'')}
 
 /* ---------- âm thanh ---------- */
-let AC;function snd(k){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();
+let AC;function snd(k){NHAC.last=performance.now();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();
   const N={ok:[[659,0],[784,.09],[1047,.18],[1319,.29]],near:[[523,0],[659,.12]],no:[[311,0],[233,.16]],tap:[[880,0]]}[k];
   N.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+d;o.type=k==='no'?'sawtooth':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(k==='no'?.07:.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.32)})}catch(e){}}
 
@@ -655,7 +655,7 @@ $('#bPaste').onclick=()=>{const v=$('#pt').value;if(!v.trim()){$('#pmsg').textCo
   if(!c){$('#pmsg').textContent='Chưa thấy mốc giờ trong phần vừa dán. Chị chép cả mốc giờ (0:12, 0:23…) giúp em.';return}
   S.cues=c;S.off=o;S.local=true;S.lt=Date.now();S.done={};S.bad={};save();$('#pt').value='';$('#pmsg').textContent='';build();cur=0;snd('ok');view()};
 let z=LS.get('z',100);const zoom=d=>{z=Math.max(80,Math.min(210,z+d));LS.set('z',z);document.documentElement.style.setProperty('--z',z/100);$('#zV').textContent=z+'%';$('#app').classList.toggle('one',innerWidth/(z/100)<900)};
-$('#zO').onclick=()=>zoom(-10);$('#zI').onclick=()=>zoom(10);addEventListener('resize',()=>zoom(0));zoom(0);PHOUI.bindSeg();
+$('#zO').onclick=()=>zoom(-10);$('#zI').onclick=()=>zoom(10);addEventListener('resize',()=>zoom(0));zoom(0);PHOUI.bindSeg();NHAC.taps(()=>snd('tap'));
 
 function boot(){delete document.body.dataset.lock;openClip(new URLSearchParams(location.search).get('clip')||LS.get('last',PRE[0].id));pullCloud();
   const y=document.createElement('script');y.src='https://www.youtube.com/iframe_api';document.head.append(y)}

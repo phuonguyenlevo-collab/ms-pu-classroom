@@ -19,11 +19,6 @@ const mar=(f,t,v=.2)=>{tone(f,t+.01,.6,v*.8);tone(f*2,t+.01,.35,v*.14)};
 /* tiếng tích khi bấm: rất ngắn, rất nhẹ */
 const tick=()=>{const c=ac(),t=c.currentTime+.005,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(2100,t);o.frequency.exponentialRampToValueAtTime(1500,t+.03);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+.003);g.gain.exponentialRampToValueAtTime(.0004,t+.04);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.06)};
 const snd=k=>{const go=()=>{try{({ok:()=>[523,659,784,1047].forEach((f,i)=>mar(f,i*.075)),no:()=>{tone(233,0,.3,.17,'triangle');tone(185,.16,.42,.17,'triangle')},tap:tick,pop:()=>{mar(880,0,.09);mar(1319,.08,.07)},win:()=>[523,659,784,1047,784,1047,1319,1568].forEach((f,i)=>mar(f,i*.11,.2))})[k]()}catch(e){}};try{const c=ac();c.state==='running'?go():c.resume().then(go)}catch(e){}};
-/* mưa + vài nốt đàn thưa, tự sinh nên không cần file nhạc */
-let AM=null;function ambient(on){if(on&&!AM){try{const c=ac(),g=c.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(1,c.currentTime+2);g.connect(c.destination);const b=c.createBuffer(1,c.sampleRate*4,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+.03*w)/1.03;d[i]=l*2+w*.045+(Math.random()>.9996?(Math.random()-.5)*.5:0)}const n=c.createBufferSource();n.buffer=b;n.loop=true;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=2600;const rg=c.createGain();rg.gain.value=.15;n.connect(f).connect(rg).connect(g);n.start();
-  const CH=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,349.2]];let k=0;const step=()=>{if(!AM)return;const h=CH[Math.floor(k/8)%4],p=(fr,t,v)=>{const o=c.createOscillator(),q=c.createGain();o.type='triangle';o.frequency.value=fr;const s=c.currentTime+t;q.gain.setValueAtTime(0,s);q.gain.linearRampToValueAtTime(v,s+.03);q.gain.exponentialRampToValueAtTime(.0003,s+2.6);const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1300;o.connect(lp).connect(q).connect(g);o.start(s);o.stop(s+2.7)};if(k%8===0){p(h[0]/2,0,.055);p(h[2]/2,.03,.03)}if(Math.random()<.72)p(h[[0,2,1,3,2,1,3,2][k%8]]*(Math.random()<.3?2:1),Math.random()*.03,.032);k++;AM.t=setTimeout(step,520)};AM={g,n};step()}catch(e){AM=null}}
-  else if(!on&&AM){const a=AM;AM=null;clearTimeout(a.t);a.g.gain.cancelScheduledValues(0);a.g.gain.linearRampToValueAtTime(0,AC.currentTime+.6);setTimeout(()=>{a.n.stop();a.g.disconnect()},800)}
-  $('#hAm').setAttribute('aria-pressed',!!AM);$('#hAm').textContent='Mưa và nhạc: '+(AM?'bật':'tắt')}
 let cur=null;function hush(){if(cur){const a=cur;cur=null;a.onended=a.onerror=null;a.pause()}if(window.speechSynthesis)speechSynthesis.cancel()}
 /* đọc 1 câu; v = 'h' | 'b' cố định giọng. Trả về thẻ audio (null nếu dùng giọng máy) */
 function voice(t,o={}){hush();const id=CK.id(t,o.v),end=()=>{cur=null;o.end&&o.end()};
@@ -267,7 +262,7 @@ function route(){cleanup.forEach(f=>f());cleanup=[];if(dlg.open)dlg.close();PEN.
   if(m=/^on(\d*)$/.exec(h))return vReview(+m[1]||0);
   if((m=/^u(\d+)(?:\/(\w+))?$/.exec(h))&&U(+m[1])&&!lock(+m[1])){const n=+m[1];return ({talk:vTalk,cards:vCards,tr:vTr,say:vSay,ex:vEx,words:vWords,gate:vGate}[m[2]]||vUnit)(n)}
   document.body.dataset.man='map';vMap();if(m)openU(+m[1])}
-$('#hRv').onclick=()=>{if(location.hash==='#/on')route();else location.hash='#/on'};$('#hAm').onclick=()=>ambient(!AM);
+$('#hRv').onclick=()=>{if(location.hash==='#/on')route();else location.hash='#/on'};NHAC.button($('#hAm'));
 let z=LS.g('z',100);const zoom=d=>{z=Math.max(80,Math.min(210,z+d));LS.s('z',z);document.documentElement.style.setProperty('--z',z/100);$('#zV').textContent=z+'%';document.body.classList.toggle('one',innerWidth/(z/100)<900)};$('#zO').onclick=()=>zoom(-10);$('#zI').onclick=()=>zoom(10);addEventListener('resize',()=>zoom(0));zoom(0);
 
 /* khoá: chung mật khẩu 6 số với góc IELTS, chỉ lưu mã băm (giống GK trong shadow.html) */

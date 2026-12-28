@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Trang tự học IELTS Writing có khoá mật khẩu 6 số: lý thuyết từng dạng bài, bài viết mẫu được tô màu các cụm tả tăng giảm và cụm theo đề, ngân hàng cụm có giọng đọc, thực hành đặt câu và viết đoạn có AI chấm theo band descriptors, và phần trả bài ôn cụm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:ital,wght@0,500;0,700;0,800;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="pho/pho.css?v=1">
+<link rel="stylesheet" href="pho/pho.css?v=2">
 <script src="pho/pho.js?v=1"></script>
 <style>
 :root{--z:1}
@@ -290,7 +290,7 @@ nav.side{background:var(--card)!important}nav.side a.on{color:#fff}nav.side a.on
 <div id="app" class="hide">
  <header class="top" id="top"><a class="logo" href="#pho">Phố IELTS</a><nav id="kh" aria-label="Các khu phố"></nav>
   <div class="seg" id="buoi" role="group" aria-label="Buổi trên phố"><button data-m="sang">Sáng</button><button data-m="toi">Tối</button><button data-m="auto">Theo giờ</button></div>
-  <div class="tl"><button id="mn" aria-expanded="false">Mục lục</button><button id="zm" title="Thu nhỏ chữ">A−</button><button id="zp" title="Phóng to chữ">A+</button><a href="../" title="Về trang chủ web">Trang chủ</a><button id="bLock" title="Khoá lại góc IELTS">Khoá</button></div>
+  <div class="tl"><button id="bNh">Nhạc</button><button id="mn" aria-expanded="false">Mục lục</button><button id="zm" title="Thu nhỏ chữ">A−</button><button id="zp" title="Phóng to chữ">A+</button><a href="../" title="Về trang chủ web">Trang chủ</a><button id="bLock" title="Khoá lại góc IELTS">Khoá</button></div>
  </header>
  <section id="pho">
   <div id="bg"></div>
@@ -307,6 +307,7 @@ nav.side{background:var(--card)!important}nav.side a.on{color:#fff}nav.side a.on
 <div id="pop" class="hide"></div>
 
 <script src="../pu-kho.js"></script>
+<script src="nhac.js?v=1"></script>
 <script src="../config.js"></script>
 <script src="pho/data.js?v=1"></script>
 <script src="pho/art.js?v=1"></script>
@@ -332,9 +333,10 @@ function say(t,rate){return new Promise(res=>{stopAll();const k=K(t);
  try{const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,'').replace(/…/g,'...'));u.lang='en-GB';u.rate=.92;
   const v=speechSynthesis.getVoices().filter(v=>/en-GB/i.test(v.lang));if(v.length)u.voice=v.find(x=>/Natural|Online|Google/i.test(x.name))||v[0];
   u.onend=u.onerror=()=>res();speechSynthesis.speak(u)}catch(e){res()}})}
-let AC=null;const ac=()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume();return AC};
+let AC=null;const ac=()=>{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state!=='running')AC.resume();return AC};
 function tone(f,t,d,v,type){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),T=c.currentTime+t;o.type=type||'triangle';o.frequency.setValueAtTime(f,T);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+.02);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g);g.connect(c.destination);o.start(T);o.stop(T+d+.05)}
-const SFX={ok(){[784,988,1319,1568].forEach((f,i)=>tone(f,i*.07,.28,.12))},no(){tone(330,0,.18,.14,'sawtooth');tone(247,.16,.32,.12,'sawtooth')},tap(){tone(1175,0,.12,.07)},win(){[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.08,.4,.1))}};
+const SFX={ok(){[784,988,1319,1568].forEach((f,i)=>tone(f,i*.07,.28,.12))},no(){tone(330,0,.18,.14,'sawtooth');tone(247,.16,.32,.12,'sawtooth')},tap(){tone(1175,0,.12,.07)},door(){tone(880,0,.22,.07);tone(1319,.09,.34,.06)},win(){[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.08,.4,.1))}};
+Object.keys(SFX).forEach(k=>{const f=SFX[k];SFX[k]=()=>{NHAC.last=performance.now();f()}});NHAC.button($('#bNh'));NHAC.taps(()=>SFX.tap(),()=>SFX.door());
 const burst=(el,e)=>{const r=el.getBoundingClientRect();const d=document.createElement('div');d.className='burst';d.textContent=['🎉','⭐','💯','✨','🔥'][Math.random()*5|0];d.style.left=(r.left+r.width/2-16)+'px';d.style.top=(r.top-10)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)};
 const PRAISE=['Quá đỉnh!','Dữ vậy chòi!','Số một luôn!','Chuẩn band 7+!','Xuất sắc!'],OOPS=['Ê ê ê, xem lại nha!','Nào nào nào, gần đúng rồi!','Huhu, thử lại nhé!','Rồi xong :))) làm lại nha!'];
 const pick=a=>a[Math.random()*a.length|0];
