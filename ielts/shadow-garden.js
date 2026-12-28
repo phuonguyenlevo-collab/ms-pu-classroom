@@ -92,19 +92,19 @@ function run(){
   if(R.step==='copy'&&R.i>=R.ids.length)prac();
   if(R.step==='copy'||R.re){const w=R.re||R.ids[R.i],v=gOf1(w);
     D.innerHTML='<div class="gr">'+steps(R.step)+exit+'</div>'+(R.re?'<p class="ga1">Từ này vừa sai, mình chép lại '+R.n+' lần, lát nữa câu này sẽ hỏi lại.</p>':'<p class="ga1">Ải chép từ · từ '+(R.i+1)+' / '+R.ids.length+'</p>')+'<div class="g3">'+gInfo(v)+'<div><div class="bar"><b id="gk"></b><span class="pg" style="background:var(--line)"><i id="gki"></i></span><button class="btn sm" id="gh1">'+(R.how==='pen'?'⌨️ Đổi sang gõ phím':'✍️ Đổi sang viết bút')+'</button></div><div class="cps '+(R.how==='pen'?'pen':'')+'" id="cps"></div><div class="bar"><button class="btn pri" id="gnx" disabled>'+(R.re?'Luyện tiếp ▶':R.i<R.ids.length-1?'Từ tiếp theo ▶':'Qua ải, vào luyện tập ▶')+'</button></div></div></div>';
-    bindX();sayBind(D,v);voice(v.w);const N=R.n,box=$('#cps'),upd=()=>{$('#gk').textContent='Đã chép '+R.done+' / '+N;$('#gki').style.width=R.done/N*100+'%';const b=$('#gnx');if(R.done>=N&&b.disabled){b.disabled=false;snd('ok');if(R.how!=='pen')b.focus()}else if(R.done<N)b.disabled=true;save()};
+    bindX();sayBind(D,v);voice(v.w);let first=true;const N=R.n,box=$('#cps'),upd=()=>{$('#gk').textContent='Đã chép '+R.done+' / '+N;$('#gki').style.width=R.done/N*100+'%';const b=$('#gnx');if(R.done>=N&&b.disabled){b.disabled=false;snd('ok');if(!first){petals();gToast((R.how==='pen'?'Đã viết':'Đã gõ')+' đủ '+N+' lần “'+v.w+'”! 🎉');b.scrollIntoView({block:'nearest',behavior:'smooth'})}if(R.how!=='pen')b.focus()}else if(R.done<N)b.disabled=true;save()};
     $('#gh1').onclick=()=>{R.how=R.how==='pen'?'type':'pen';LS.set('gset',Object.assign(gSet(),{how:R.how}));save();run()};
     $('#gnx').onclick=()=>{R.done=0;if(R.re){R.re='';}else{S.vg=S.vg||{};S.vg[w]=Math.max(1,S.vg[w]||0);R.i++;if(R.i>=R.ids.length){prac();petals()}}save();run()};
     if(R.how==='pen'){for(let i=0;i<N;i++){const c=document.createElement('div');c.className='pb'+(i<R.done?' ok':'');c.innerHTML='<canvas aria-label="Ô viết '+(i+1)+'"></canvas><i>'+(i+1)+'</i>'+(i<2?'<span class="gd">'+esc(v.w)+'</span>':'')+'<button aria-label="Xoá ô '+(i+1)+'">✕</button>';box.append(c);const need=Math.max(40,v.w.replace(/\W/g,'').length*9);
         const cnt=()=>{R.done=box.querySelectorAll('.pb.ok').length;upd()},pad=penPad(c.querySelector('canvas'),l=>{if(l>=need&&!c.classList.contains('ok')){c.classList.add('ok');snd('tap');cnt()}});
         c.querySelector('button').onclick=()=>{pad.clear();c.classList.remove('ok');cnt()}}
-      box.insertAdjacentHTML('afterend','<p class="src">Hai ô đầu có chữ mờ để tô theo. Máy đếm ô đã viết, không soát được chính tả nét bút.</p>')}
+      box.insertAdjacentHTML('afterend','<p class="src">Hai ô đầu có chữ mờ để tô theo. Viết đủ số ô là qua.</p>')}
     else{for(let i=0;i<N;i++){const c=document.createElement('label');c.className='cb';c.innerHTML='<i>'+(i+1)+'</i><input lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lần '+(i+1)+'"'+(i<R.done?' readonly value="'+esc(v.w)+'"':'')+'>';if(i<R.done)c.classList.add('ok');box.append(c)}
       const I=[...box.querySelectorAll('input')];I.forEach((x,i)=>{x.onpaste=x.ondrop=e=>e.preventDefault();
         /* gõ đủ cả cụm thì tự qua ô sau; bỏ sb / sth thì nhấn Enter */
         const take=f=>{x.parentNode.classList.remove('no');if(!x.readOnly&&(f?gSame(x.value,v.w):gRaw(x.value)===gRaw(v.w))){x.readOnly=true;x.parentNode.classList.add('ok');R.done=box.querySelectorAll('.ok').length;snd('tap');upd();const nx=I.find(y=>!y.readOnly);if(nx)nx.focus();return true}};x.oninput=()=>take();
         x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!x.readOnly&&x.value.trim()&&!take(1)){x.parentNode.classList.add('no');snd('no')}}}});const f=I.find(y=>!y.readOnly);if(f)f.focus({preventScroll:true})}
-    upd();return}
+    upd();first=false;return}
   /* luyện tập + vòng cuối */
   if(!R.q.length){if(R.step==='prac'){R.step='final';R.q=shuf(R.ids).map(w=>({w,k:'type'}));R.tot=R.q.length;R.ok=0;R.miss=0;save();
       D.innerHTML='<div class="gr">'+steps('final')+exit+'</div><div class="gm"><h2>Vòng cuối</h2><p>Nhìn nghĩa, viết lại từ, không có gợi ý. Từ nào đúng thì nở hoa, từ nào sai thì chép lại rồi làm tới khi đúng.</p><button class="btn pri" id="gf">Vào vòng cuối ▶</button></div>';bindX();$('#gf').onclick=run;$('#gf').focus();return}
