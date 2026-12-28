@@ -1,0 +1,198 @@
+U 44~Texture~Mềm, cứng, nhám, trơn, dính tay. Unit này học bằng đầu ngón tay, và cả bằng cái lưỡi sắc bén của ai đó.
+S Da và tóc~Da khô, tóc dầu, da mịn, tay chai sần.
+S Trên đường và trong nhà~Biển động, đường xóc, gối mềm, dao bén.
+S Trong bếp~Thịt mềm, băm nhỏ, tan ra, mềm hay cứng dần.
+S Nghĩa bóng~Suôn sẻ, miệng lưỡi sắc, tình huống khó xử, dịu giọng.
+K glossy hair~tóc bóng mượt
+K a firm bed~giường cứng vừa phải
+K sticky fingers~ngón tay dính
+K a creamy texture~kết cấu mịn béo
+K a coarse joke~câu đùa thô tục
+K crushed garlic~tỏi đập dập
+C dry skin~ˌdraɪ ˈskɪn~da khô~lotion bottle~1~dry / oily / sensitive skin~Da dầu: oily. Da nhạy cảm: sensitive.~Skin không đếm được khi nói về da mình.~dried skin~dry skin~“dry” /draɪ/.~((dry|oily|sensitive|soft) skin|skin(\W?s)? (is )?(so )?dry)
+E My skin’s so dry, I leave a map on the sofa.~Da mình khô tới mức để lại bản đồ trên sofa.
+E Oily skin on Monday, dry skin on Tuesday. Pick one!~Thứ hai da dầu, thứ ba da khô. Chọn một thôi!
+E She has sensitive skin and an even more sensitive brother.~Cổ có làn da nhạy cảm và ông anh còn nhạy cảm hơn.
+E This cream is good for dry skin.~Kem này tốt cho da khô.
+T Kem này tốt cho da khô.~This cream is good for dry skin
+T Tôi có làn da nhạy cảm.~I have sensitive skin~I've got sensitive skin
+G Winter means {dry skin}, wet boots and hot soup.~Mùa đông nghĩa là da khô, giày ướt và súp nóng.
+C greasy hair~ˌɡriːsi ˈher~tóc dầu~woman red hair~~greasy / dry / glossy hair~Greasy: bết dầu. Glossy: bóng mượt (khen).~Đồ ăn nhiều dầu mỡ: greasy food.~oil hair~greasy hair~GREA-sy /ˈɡriːsi/.~((greasy|glossy|shiny|dry) (hair|food|fingers|hands)|greasy)
+E My hair’s so greasy, I could fry an egg on it.~Tóc mình bết dầu tới mức chiên trứng được luôn.
+E Glossy hair! What’s your secret? Olive oil? On purpose?~Tóc bóng mượt! Bí quyết gì? Dầu ô liu hả? Cố ý hả?
+E He shook my hand with greasy, happy fingers.~Ảnh bắt tay mình bằng mấy ngón tay dính mỡ đầy hạnh phúc.
+E You need to wash greasy hair more often.~Tóc dầu thì phải gội thường xuyên hơn.
+T Tôi có mái tóc dầu.~I have greasy hair~I've got greasy hair
+T Đồ ăn nhiều dầu mỡ không tốt cho bạn.~Greasy food {is not|isn't} good for you~Greasy food is bad for you
+G A rainy week, {greasy hair}, and still he asked her to dance.~Mưa cả tuần, tóc bết, vậy mà ảnh vẫn mời cổ nhảy.
+C smooth skin~ˌsmuːð ˈskɪn~da mịn màng~sparkles~1~smooth skin / surface; as smooth as silk~Smooth kết /ð/ rung, không phải /s/.~Trái nghĩa: rough.~smoothly skin~smooth skin~“smooth” /smuːð/.~((smooth|smoother|smoothest) (skin|surface|stones?|as|to|and)|skin(\W?s)? (is |was |felt |feels )?(\w+ )?smooth)
+E The baby’s smooth skin smells of milk and mischief.~Da em bé mịn màng, thơm mùi sữa và mùi nghịch ngợm.
+E She collects smooth stones and rough sailors’ songs.~Cổ sưu tầm đá nhẵn và mấy bài hát thuỷ thủ sần sùi.
+E My knees are as smooth as a cactus.~Đầu gối mình mịn như xương rồng.
+E The table has a smooth surface.~Cái bàn có bề mặt nhẵn.
+T Em bé có làn da mịn màng.~The baby has smooth skin~Babies have smooth skin
+T Cái bàn này có bề mặt nhẵn.~This table has a smooth surface
+G The river gave the stone {smooth skin} and no hurry.~Dòng sông cho hòn đá làn da nhẵn mịn và sự thong thả.
+C rough hands~ˌrʌf ˈhændz~đôi tay chai sần~raised hand~~rough hands / skin / surface~Rough: nhám. Nghĩa khác: a rough idea (ý đại khái).~Đọc /rʌf/, gh thành f.~harsh hand~rough hands~“rough” /rʌf/.~(rough (hands?|skin|surface|walls?|edges?|idea|sketch)|hands (are|were) (\w+ )?rough)
+E Grandpa’s rough hands could fix a watch.~Đôi tay chai sần của ông sửa được cả đồng hồ.
+E Rough hands, soft voice, excellent pancakes.~Tay thô, giọng êm, bánh kếp xuất sắc.
+E I’ve got a rough idea of where the fire exit is.~Mình biết đại khái lối thoát hiểm ở đâu.
+E He has rough hands because he works outside.~Tay ảnh chai sần vì ảnh làm việc ngoài trời.
+T Đôi tay ông ấy chai sần vì làm nông.~His hands are rough {from|because of} {farming|farm work}~He has rough hands {from|because of} {farming|farm work}
+T Bạn có thể cho tôi ý tưởng sơ bộ không?~{Can|Could} you give me a rough idea
+G {Rough hands} carried the kitten like an egg.~Đôi tay chai sần nâng con mèo con như nâng trứng.
+C rough sea~ˌrʌf ˈsiː~biển động~water wave~1~a rough / choppy / calm / smooth sea~Choppy: sóng lăn tăn dồn dập. Êm: calm, smooth.~Đi thuyền biển động hay bị seasick.~hard sea~a rough sea~“sea” /siː/.~((rough|choppy|calm|smooth) (seas?|water|waters|crossing)|sea (is|was|will be|looks) (\w+ )?(rough|choppy|calm|smooth))
+E The sea was rough, and so was the captain’s singing.~Biển động, giọng hát của thuyền trưởng cũng vậy.
+E Rough sea! Hold the soup! No, hold me!~Biển động! Giữ tô súp! Không, giữ mình!
+E In choppy water, the duck kept perfect hair.~Nước dập dềnh mà con vịt vẫn giữ bộ lông hoàn hảo.
+E The ferry was cancelled because of the rough sea.~Chuyến phà bị huỷ vì biển động.
+T Hôm nay biển động quá.~The sea is {very|so|too|really} rough today
+T Phà bị huỷ vì biển động.~The ferry was cancelled because of {the rough sea|rough seas|the rough seas|rough sea}
+G After {the rough sea}, land felt like a warm loaf.~Sau biển động, đất liền ấm như ổ bánh mì.
+C a bumpy road~ə ˌbʌmpi ˈroʊd~đường xóc~pickup truck~1~a bumpy road / ride / flight; a smooth flight~Flight: máy bay rung lắc.~Nghĩa bóng: a bumpy start (khởi đầu trục trặc).~a jumping road~a bumpy road~BUM-py.~(bumpy|smooth (road|flight|ride|journey))
+E On that bumpy road, my tea became a hat.~Trên đường xóc đó, ly trà của mình thành cái nón.
+E The road’s so bumpy, the eggs are already scrambled!~Đường xóc quá, trứng tự đánh tan luôn rồi!
+E Every love story has a bumpy road and a good bench.~Chuyện tình nào cũng có đoạn đường xóc và băng ghế tốt.
+E We had a very bumpy flight home.~Chuyến bay về của tụi mình rung lắc dữ lắm.
+T Con đường tới làng rất xóc.~The road to the village is {very|so|really} bumpy~The road to the village was {very|so|really} bumpy
+T Chúng tôi đã có một chuyến bay êm ái.~We had a smooth flight
+G {A bumpy road} shook all the songs out of us.~Đường xóc lắc hết bài hát trong tụi mình ra.
+C a soft pillow~ə ˌsɔːft ˈpɪloʊ~gối mềm~bed~~a soft / firm / hard pillow, bed, mattress~Firm: cứng vừa, tốt cho lưng. Hard: cứng ngắc.~Đất cứng: hard ground.~a tender pillow~a soft pillow~“soft” /sɔːft/.~((soft|softest|firm|hard) (pillows?|beds?|mattress(es)?|sofa|ground|chair)|pillows?|bed(\W?s)? (is )?(\w+ )?(hard|soft))
+E A soft pillow and no meetings: heaven has details.~Gối mềm và không họp hành: thiên đường có chi tiết.
+E This bed’s so hard, I think it’s a table!~Giường gì cứng quá, chắc là cái bàn!
+E The dog tested every pillow and chose my face.~Con chó thử hết mấy cái gối rồi chọn mặt mình.
+E I prefer a firm pillow to a soft one.~Mình thích gối cứng hơn gối mềm.
+T Tôi thích ngủ với gối mềm.~I {like|prefer|love} sleeping with a soft pillow~I {like|prefer|love} to sleep with a soft pillow
+T Tôi không ngủ được trên giường cứng.~I {can't|cannot} sleep {on|in} a hard bed
+G Under {the soft pillow} lay a tooth and a very fair note.~Dưới cái gối mềm có cái răng và tờ giấy rất công bằng.
+C a sharp knife~ə ˌʃɑːrp ˈnaɪf~dao bén~kitchen knife~1~a sharp knife / pencil; a blunt knife~Cùn: blunt. Chuốt bút chì: sharpen a pencil.~Số nhiều: knives.~a keen knife cut~a sharp knife~“knife” /naɪf/, k câm.~((sharp|blunt) (knife|knives|pencils?|scissors|teeth|edge)|sharpen(s|ed|ing)?|(knife|pencil|scissors)(\W?s)? (is |are |was )?(\w+ )?(sharp|blunt))
+E This knife’s so blunt, the tomato laughed at me.~Dao cùn quá, trái cà chua cười mình luôn.
+E Careful, sharp knife! And sharper kitten behind you!~Cẩn thận, dao bén! Còn con mèo bén hơn sau lưng kìa!
+E He keeps ten sharp pencils and writes with none.~Ảnh giữ mười cây bút chì nhọn mà không viết cây nào.
+E Use a sharp knife to cut the meat.~Hãy dùng dao bén để cắt thịt.
+T Dùng dao bén để cắt thịt.~Use a sharp knife to cut the meat~You need a sharp knife to cut the meat
+T Bút chì của tôi bị cùn rồi.~My pencil is blunt
+G With {a sharp knife}, she shared one plum among six.~Với con dao bén, bà chia một trái mận cho sáu người.
+C tender meat~ˌtendər ˈmiːt~thịt mềm~cut of meat~1~tender / tough meat, steak~Dai: tough. Thịt thì tender, không dùng soft.~Tender còn là dịu dàng: a tender kiss.~soft meat~tender meat~TEN-der.~(tender|tough (meat|steak|chicken|beef)|(steak|meat|chicken|beef)(\W?s)? (is |was |are |were )?(\w+ )?tough)
+E The meat’s so tender, it said thank you.~Thịt mềm tới mức nó nói cảm ơn mình.
+E My steak’s so tough, I’m calling it sir!~Miếng bò dai quá, mình phải gọi nó bằng ngài!
+E A tender goodbye, then she remembered her umbrella.~Lời tạm biệt dịu dàng, rồi cổ sực nhớ cây dù.
+E Cook it slowly and the meat will be tender.~Nấu từ từ thì thịt sẽ mềm.
+T Thịt rất mềm và ngon.~The meat {is|was} {very|so|really} tender and {delicious|tasty}
+T Miếng bít tết của tôi bị dai.~My steak {is|was} tough
+G Six hours, one pot, {tender meat}, no talking.~Sáu tiếng, một nồi, thịt mềm, không nói chuyện.
+C finely chopped~ˌfaɪnli ˈtʃɑːpt~băm nhỏ~carrot~~finely / coarsely / roughly chopped onion; crushed garlic~Finely: nhuyễn. Coarsely, roughly: to thô.~Tỏi đập: crushed garlic.~small chopped~finely chopped~“chopped” /tʃɑːpt/.~(chop(s|ped|ping)?|crushed)
+E Two finely chopped onions, and we all wept like a wedding.~Hai củ hành băm nhuyễn, cả nhà khóc như đám cưới.
+E “Roughly chopped” is my whole cooking style.~“Băm đại” là phong cách nấu ăn của mình.
+E Add crushed garlic. More. Trust me, more!~Thêm tỏi đập. Nữa. Tin mình đi, nữa!
+E Add one finely chopped onion to the pan.~Cho một củ hành băm nhuyễn vào chảo.
+T Thêm hành tây băm nhỏ vào súp.~Add [some|the] finely chopped {onion|onions} to the soup
+T Bạn cần hai tép tỏi đập dập.~You need two cloves of crushed garlic~You need two crushed garlic cloves
+G {Finely chopped} herbs fell like green snow.~Rau thơm băm nhuyễn rơi như tuyết xanh.
+C ice melts~ˌaɪs ˈmelts~băng, kem tan chảy~melting face~1~ice / snow / butter / chocolate melts; snow thaws~Thaw: tan băng, rã đông. Melt: chảy ra.~Tan trong miệng: melt in your mouth.~ice becomes water out~the ice melted~“melts” /melts/.~(melt(s|ed|ing)?|thaw(s|ed|ing)?|defrost(ed|ing)?)
+E Quick, eat faster! My ice cream’s melting into my sleeve!~Nhanh, ăn lẹ lên! Kem chảy vô tay áo mình rồi!
+E She smiled, and three years of ice melted.~Cổ cười, ba năm băng giá tan hết.
+E This cake melts in your mouth and stays on your hips.~Bánh này tan trong miệng rồi ở lại trên hông.
+E The snow melted when the sun came out.~Nắng lên thì tuyết tan.
+T Tuyết tan khi trời ấm lên.~The snow {melted|melts} when {it|the weather} {got|gets} warmer~Snow melts when {it|the weather} gets warmer
+T Kem của bạn đang chảy kìa.~Your ice cream is melting
+G When {the ice melted}, they found his other glove.~Khi băng tan, họ tìm ra chiếc bao tay còn lại.
+C go hard~ˌɡoʊ ˈhɑːrd~bị cứng lại~baguette bread~~bread goes hard / stale; fruit goes soft~GO + tính từ: đồ ăn đổi trạng thái.~Bánh quy ỉu thì cũng là go soft.~become hardly~go hard~“go hard” /ɡoʊ ˈhɑːrd/.~((go|goes|went|gone|going) (\w+ )?(hard|soft|stale))
+E The bread’s gone hard. Good news: we have a hammer.~Bánh mì cứng ngắc rồi. Tin tốt: nhà có cái búa.
+E Leave the biscuits open and they go soft and sad.~Để hở là bánh quy ỉu xìu, buồn hiu.
+E Those avocados go soft for eleven minutes a year.~Mấy trái bơ đó mỗi năm chỉ mềm đúng mười một phút.
+E Bread goes hard if you leave it out.~Bánh mì để ngoài thì bị cứng.
+T Bánh mì bị cứng rồi.~The bread {has gone|went} hard~The {bread's} gone hard
+T Trái cây sẽ mềm nếu bạn để quá lâu.~Fruit goes soft if you {leave|keep} it too long~The fruit will go soft if you {leave|keep} it too long
+G The cake {went hard}, so we built a small wall.~Bánh cứng rồi nên tụi mình xây bức tường nhỏ.
+C go smoothly~ˌɡoʊ ˈsmuːðli~diễn ra suôn sẻ~check mark button~1~everything goes smoothly; run smoothly~Go + trạng từ. Không nói go smooth.~Hay dùng cho sự kiện, kế hoạch.~go smooth good~go smoothly~SMOOTH-ly /ˈsmuːðli/.~(smoothly)
+E Everything went smoothly until the llama arrived.~Mọi chuyện suôn sẻ cho tới khi con lạc đà không bướu tới.
+E Weddings go smoothly when nobody lets Uncle Ben speak.~Đám cưới suôn sẻ khi không ai cho chú Ben phát biểu.
+E Smoothly! I said smoothly! Not into the pond!~Êm thôi! Mình nói êm mà! Đừng lao xuống ao!
+E The meeting went smoothly and finished early.~Cuộc họp suôn sẻ và xong sớm.
+T Mọi thứ đã diễn ra suôn sẻ.~{Everything|It all} went smoothly
+T Tôi hy vọng cuộc họp diễn ra suôn sẻ.~I hope the meeting goes smoothly~I hope the meeting will go smoothly
+G The plan {went smoothly} because nobody had one.~Kế hoạch suôn sẻ vì chẳng ai có kế hoạch.
+C have a sharp tongue~ˌhæv ə ˌʃɑːrp ˈtʌŋ~miệng lưỡi sắc sảo, nói lời cay~mouth~~have a sharp tongue; a sharp reply~Người hay nói lời làm đau. Không phải khen.~“tongue” /tʌŋ/, chữ ue câm.~a knife mouth~a sharp tongue~“tongue” /tʌŋ/.~(sharp (tongue|reply|words?)|tongue)
+E Aunt Rose has a sharp tongue and a soft couch.~Dì Rose miệng thì sắc mà ghế sofa thì êm.
+E Watch your tongue! The parrot’s recording!~Coi chừng cái miệng! Con vẹt đang thu đó!
+E Her sharp tongue has cost her three hairdressers.~Cái miệng sắc của cổ làm mất ba ông thợ tóc.
+E Our boss has a sharp tongue, but she is fair.~Sếp mình nói năng cay nghiệt nhưng công bằng.
+T Cô ấy có miệng lưỡi sắc sảo.~She has a sharp tongue~She has got a sharp tongue
+T Hãy cẩn thận, ông ấy nói chuyện cay lắm.~Be careful he has a sharp tongue~{Watch out|Be careful} he has got a sharp tongue
+G Behind {a sharp tongue} there is sometimes a sore tooth.~Sau cái miệng sắc đôi khi là cái răng đau.
+C a sticky situation~ə ˌstɪki ˌsɪtʃuˈeɪʃn~tình huống khó xử~honey pot~1~be in a sticky situation; sticky fingers~Thân mật. Sticky: dính.~Sticky fingers: tay dính, hoặc hay chôm đồ.~a glue problem~a sticky situation~STI-cky.~(sticky)
+E Two dates, one restaurant. A sticky situation.~Hai cuộc hẹn, một nhà hàng. Tình huống khó xử.
+E Sticky fingers, honey pot, innocent face. Case closed.~Tay dính, hũ mật, mặt ngây thơ. Phá án.
+E We’re in a sticky situation. I mean it, that’s glue!~Mình kẹt rồi. Nói thiệt đó, keo dán mà!
+E He is in a very sticky situation at work.~Ảnh đang gặp tình huống rất khó xử ở chỗ làm.
+T Tôi đang ở trong một tình huống khó xử.~{I'm|I am} in a sticky situation
+T Em bé có những ngón tay dính.~The baby has sticky fingers~The {child|kid} has sticky fingers
+G A smile got them out of {a sticky situation}.~Một nụ cười đưa họ ra khỏi tình huống khó xử.
+C sb’s voice softens~ˌvɔɪs ˈsɔːfnz~giọng dịu lại~smiling face with hearts~~a voice / an attitude softens or hardens~Soften: dịu. Harden: cứng rắn hơn.~Chữ t câm: soften /ˈsɔːfn/.~the voice goes light down~her voice softened~“soften” /ˈsɔːfn/, bỏ âm t.~(soften(s|ed|ing)?|harden(s|ed|ing)?)
+E His voice softens when he talks to tomatoes.~Giọng ổng dịu lại khi nói chuyện với cà chua.
+E Mum’s face hardened. She’d found the crayon wall.~Mặt mẹ đanh lại. Mẹ vừa thấy bức tường bút sáp.
+E Two spoons of soup, and her whole attitude softened.~Hai muỗng súp là cổ dịu hẳn.
+E Her voice softened when she saw the child.~Giọng cổ dịu lại khi thấy đứa bé.
+T Giọng anh ấy dịu lại khi thấy em bé.~His voice softened when he saw the baby
+T Thái độ của họ đã cứng rắn hơn.~Their {attitude has|attitudes have} hardened
+G At the word “home”, the old man’s {voice softened}.~Nghe chữ “nhà”, giọng ông cụ dịu lại.
+D bus~Chuyến xe xóc~Xe buýt nhỏ chạy trên đường đất.
+Z worry~{This road’s so bumpy}, my teeth are dancing!~Đường xóc quá, răng mình nhảy múa luôn!
+H calm~Hold the cake flat. Flat!~Giữ cái bánh thẳng. Thẳng!
+Z worry~It’s {melting}! It’s on my knees!~Nó chảy rồi! Dính đầy đầu gối mình!
+H tease~So much for “{everything will go smoothly}”.~Vậy mà nói “mọi thứ sẽ suôn sẻ”.
+Z sad~{My fingers are so sticky}, I can’t let go.~Tay dính quá, mình gỡ không ra.
+H ask~Who are we giving it to?~Mà mình tặng bánh cho ai vậy?
+Z warm~The driver. It’s his last day.~Bác tài. Hôm nay bác chạy chuyến cuối.
+H warm~Then he’ll love it. Knees and all.~Vậy bác sẽ thích. Kể cả cái đầu gối.
+D kitchen~Món thịt hầm~Hana dạy Zoe nấu ăn.
+H calm~The onion should be {finely chopped}.~Hành phải băm nhỏ nha.
+Z worry~{This knife’s blunt}. It’s hugging the onion.~Dao cùn quá. Nó đang ôm củ hành.
+H tease~That’s a spoon, Zoe.~Đó là cái muỗng, Zoe.
+Z wow~Oh! That explains the soup yesterday.~Ồ! Hèn chi món súp hôm qua.
+H calm~Now cook it slowly, and {the meat will be tender}.~Giờ nấu lửa nhỏ, thịt sẽ mềm.
+Z ask~How slowly?~Nhỏ cỡ nào?
+H warm~One film and a nap.~Bằng một bộ phim và một giấc ngủ trưa.
+Z joy~My kind of cooking!~Kiểu nấu này hợp mình nè!
+D shop~Tiệm kem dưỡng~Zoe thử hết mấy hũ kem trên kệ.
+Z joy~Feel this! My {skin’s as smooth} as a dolphin!~Sờ thử đi! Da mình mịn như cá heo!
+H ask~Have they got one for {dry skin}?~Có loại cho da khô không?
+Z tease~This one says it fixes {greasy hair}, too.~Loại này ghi trị được cả tóc dầu.
+H calm~I just want something for my dad’s {rough hands}.~Mình chỉ muốn mua cho đôi tay chai của ba.
+Z warm~He built boats, right?~Bác đóng thuyền đúng không?
+H warm~Forty years, in {rough seas}. He says cream is for cakes.~Bốn mươi năm, biển động cũng đi. Ba nói kem chỉ để ăn bánh.
+Z tease~Then we’ll put it in a cake tin.~Vậy mình bỏ vô hộp bánh.
+H joy~He’ll never know! Perfect!~Ba khỏi biết luôn! Hoàn hảo!
+D home~Dì Rose tới chơi~Dì của Hana nổi tiếng khó tính.
+H worry~Aunt Rose is coming. {She’s got a sharp tongue}.~Dì Rose sắp tới. Dì nói năng cay lắm.
+Z worry~And {the bread’s gone hard}! And the cat ate the ham!~Mà bánh mì cứng ngắc rồi! Mèo thì ăn hết giăm bông!
+H sad~{A sticky situation}. She’s at the door.~Khó xử rồi. Dì tới cửa rồi.
+Z calm~Give her {the soft pillow} and your best smile.~Đưa dì cái gối êm với nụ cười đẹp nhất.
+H wow~Zoe, look. The cat’s on her lap.~Zoe, nhìn kìa. Con mèo nằm trên đùi dì.
+Z wow~And {her voice has softened}! Is she singing?~Mà giọng dì dịu lại rồi! Dì đang hát hả?
+H warm~She used to have one just like him.~Hồi xưa dì có một con y chang.
+Z warm~I’ll make toast. Hard bread makes good toast.~Mình nướng bánh. Bánh cứng nướng ngon mà.
+M This cream is for people with ___ skin.~dry/dusty/dried up/thirsty~khô/bụi bặm/(sai cụm)/khát~Dry skin.
+M We had a very ___ flight because of the wind.~bumpy/lumpy/jumpy/grumpy~rung lắc/vón cục/giật mình/cáu kỉnh~A bumpy flight.
+M My pencil is ___. Can I borrow a sharpener?~blunt/blind/bland/blank~cùn/mù/nhạt nhẽo/trống~A blunt pencil.
+M The steak was so ___ that I couldn’t cut it.~tough/hardly/strict/rough~dai/hiếm khi/nghiêm khắc/nhám~Tough meat.
+M Everything went ___ at the wedding.~smoothly/smooth/softly/tenderly~suôn sẻ/(sai từ loại)/nhẹ nhàng/dịu dàng~Go smoothly.
+M The bread has ___ hard.~gone/made/done/got to~bị (go hard)/làm/làm/tới~Go hard.
+M Add one ___ chopped onion.~finely/finally/fine/faintly~nhuyễn/cuối cùng/(sai từ loại)/yếu ớt~Finely chopped.
+M Be careful. She has a sharp ___.~tongue/mouth/tooth/voice up~lưỡi (a sharp tongue)/miệng/răng/(sai cụm)~A sharp tongue.
+F Cook it slowly for soft meat.~soft~tender~Tender meat.
+F The ferry was late because of the hard sea.~hard~rough,choppy~A rough sea.
+F I hope your interview goes smooth.~smooth~smoothly~Go smoothly.
+F She has oil hair, so she washes it every day.~oil~greasy~Greasy hair.
+F Eat your ice cream before it meets!~meets~melts~Ice melts.
+F He found himself in a stick situation.~stick~sticky~A sticky situation.
+F Her voice soften when she saw the puppy.~soften~softened~A voice softens.
+F The biscuits went softly after a week.~softly~soft~Go soft, dùng tính từ.
+Y Hỏi thăm cuộc họp của bạn:~Did it go smoothly? / Did it go smooth way? / Did it run soft? / Did it went smoothly?~Có suôn sẻ không? / (sai cụm) / (sai từ) / (sai ngữ pháp)~Go smoothly.
+Y Khen món thịt của chủ nhà:~The meat’s so tender! / The meat’s so soft skin! / The meat’s so tenderly! / The meat’s so gentle!~Thịt mềm quá! / (sai cụm) / (sai từ loại) / (gentle dùng cho người)~Tender meat.
+Y Mua kem dưỡng da:~I’m looking for a cream for dry skin. / I’m looking a cream for dried skin. / I’m looking for cream of the skin dry. / I look cream to my dry.~Mình tìm kem cho da khô. / (thiếu for) / (sai trật tự) / (sai ngữ pháp)~Dry skin.
+Y Kể chuyến bay rung lắc:~We had a bumpy flight. / We had a bumping fly. / We had a jumpy flight. / We had a flight with bump.~Chuyến bay rung lắc lắm. / (sai từ) / (jumpy là hay giật mình) / (sai cụm)~A bumpy flight.
+Y Cảnh báo bạn về một người hay nói lời cay:~She has a sharp tongue. / She has a sharp mouth. / She has a spicy tongue. / She has a knife tongue.~Cổ nói năng cay lắm. / (sai cụm) / (sai từ) / (sai cụm)~A sharp tongue.
+Y Bạn lỡ hẹn hai người cùng giờ:~I’m in a sticky situation. / I’m in a stuck situation. / I’m in a gluey position. / I’m on a sticky case.~Mình đang kẹt, khó xử quá. / (sai từ) / (sai cụm) / (sai giới từ)~A sticky situation.
+V The mattress maker~Người làm nệm~Old Marta had {rough hands} and {a sharp tongue}, and she made the softest beds in the country. “Too {soft pillow}, too soft life,” she told a prince, and sold him straw. One winter a tired man came down {the bumpy road} with a sleeping child. He had no money. Marta’s {voice softened}. She cooked {tender meat} and put the child on her finest bed. In the morning {the snow had melted}, and they were gone. {Everything went smoothly} after that. Every spring a package came from the coast: a jar of cream for {dry skin}, and a drawing. In each one the child was taller. The bed was always the same size.~Bà Marta có đôi tay chai sần và miệng lưỡi sắc sảo, và bà làm ra những chiếc giường êm nhất nước. “Gối êm quá thì đời cũng nhão theo,” bà nói với một hoàng tử, rồi bán cho anh ta rơm. Một mùa đông, có người đàn ông mệt mỏi đi xuống con đường xóc, bồng theo đứa bé đang ngủ. Anh không có tiền. Giọng Marta dịu lại. Bà nấu thịt mềm và đặt đứa bé lên chiếc giường đẹp nhất. Sáng ra tuyết đã tan, và họ đi rồi. Sau đó mọi chuyện đều suôn sẻ. Mỗi mùa xuân, một gói hàng từ miền biển gửi tới: một hũ kem cho da khô, và một bức vẽ. Trong tranh đứa bé mỗi năm một cao hơn. Còn cái giường lúc nào cũng to y như vậy.

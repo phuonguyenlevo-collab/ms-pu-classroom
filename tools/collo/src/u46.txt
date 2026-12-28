@@ -1,0 +1,198 @@
+U 46~Number and frequency~Tăng vọt, giảm mạnh, giữ nguyên. Unit vàng cho IELTS Task 1, học bằng số bánh quy bị mất.
+S Bao nhiêu~Con số đáng kể, bé xíu, tổng cộng, số chẵn số lẻ.
+S Tăng~Sự tăng, tăng mạnh, tăng vọt, tăng đều.
+S Giảm và giữ nguyên~Sự giảm, giảm nhẹ, giữ nguyên, tỉ lệ sinh.
+S Tần suất~Lan rộng, hiếm gặp, cứ mãi, liên tục.
+K a unit of currency~đơn vị tiền tệ
+K a rare coin~đồng xu hiếm
+K widespread support~sự ủng hộ rộng rãi
+K arrive at a total of~tính ra tổng
+K a minute amount~lượng cực nhỏ
+K continual complaining~than phiền hoài
+C a significant number~ə sɪɡˌnɪfɪkənt ˈnʌmbər~số lượng đáng kể~input numbers~1~a significant / substantial / considerable number of + đếm được; amount of + không đếm được~Ba tính từ này thay cho big, sang hơn hẳn trong Writing.~+ danh từ số nhiều, động từ số nhiều.~a very big number of~a significant number of~sig-NI-fi-cant.~((significant|substantial|considerable|enormous|surprising) (\w+ )?(numbers?|amounts?))
+E A significant number of my socks live alone.~Một số lượng đáng kể vớ của mình sống độc thân.
+E A considerable amount of cake is missing, Officer.~Một lượng bánh đáng kể bị mất rồi, thưa anh cảnh sát.
+E She owns a surprising number of hats for one head.~Cổ có số nón đáng ngạc nhiên so với một cái đầu.
+E A significant number of people work from home.~Một số lượng đáng kể người làm việc tại nhà.
+T Một số lượng đáng kể sinh viên làm thêm.~A {significant|considerable|substantial} number of students {have|do} part-time jobs~A {significant|considerable|substantial} number of students work part-time
+T Dự án cần một số tiền đáng kể.~The project needs a {significant|considerable|substantial} amount of money
+G {A significant number} of geese turned left.~Một số lượng đáng kể ngỗng đã rẽ trái.
+C a tiny amount~ə ˌtaɪni əˈmaʊnt~một lượng bé xíu~pinching hand~~a tiny / minute amount of sth; a tiny number of~Minute nghĩa là cực nhỏ đọc /maɪˈnjuːt/, khác minute (phút).~Mạnh hơn small.~a little small amount~a tiny amount~TI-ny /ˈtaɪni/.~((tiny|minute) (\w+ )?(amounts?|numbers?|bit|piece|drop))
+E A tiny amount of chilli, he said. I can see time.~Ảnh nói cho một xíu ớt thôi. Giờ mình nhìn thấy cả thời gian.
+E Just a tiny bit of cake. That’s not tiny. Perfect.~Chỉ một miếng bánh bé xíu. Đâu có bé. Tuyệt.
+E She left a tiny amount of milk, out of politeness.~Nó chừa một chút xíu sữa, cho lịch sự.
+E Add a tiny amount of salt to the water.~Thêm một chút xíu muối vào nước.
+T Chỉ thêm một chút xíu muối.~{Just|Only} add a tiny {amount|bit} of salt~Add {just|only} a tiny {amount|bit} of salt
+T Chỉ một số rất nhỏ học sinh thi rớt.~Only a tiny number of students failed [the {exam|test}]
+G {A tiny amount} of gold, an enormous amount of digging.~Một chút xíu vàng, mà đào thì nhiều kinh khủng.
+C a total of~ə ˈtoʊtl əv~tổng cộng~abacus~1~a total of + số; come to a total of~Cộng ra: It comes to a total of 40.~Trạng từ mở câu: In total, …~the total is of 40~a total of 40~TO-tal.~((a|the) (\w+ )?total( of)?|in total)
+E That comes to a total of nine cats, madam. Per room.~Vậy tổng cộng là chín con mèo thưa bà. Mỗi phòng.
+E We’ve got a total of one umbrella and four opinions.~Tụi mình có tổng cộng một cây dù và bốn ý kiến.
+E In total, he has said sorry twice since 1987.~Tính ra ổng xin lỗi được hai lần từ năm 1987.
+E A total of 200 students took part in the survey.~Tổng cộng 200 học sinh tham gia khảo sát.
+T Tổng cộng 50 người đã đến.~A total of {fifty|50} people came~In total {fifty|50} people came
+T Hoá đơn tổng cộng là 40 đô.~The bill {comes|came} to a total of {forty|40} dollars~The bill {is|was} {forty|40} dollars in total
+G {A total of} three candles, for a hundred and three years.~Tổng cộng ba ngọn nến, cho một trăm lẻ ba tuổi.
+C an odd number~ən ˌɑːd ˈnʌmbər~số lẻ~game die~~odd numbers: 1, 3, 5; even numbers: 2, 4, 6~Odd còn là kỳ quặc: an odd man. An odd sock: chiếc vớ lẻ.~Even: chẵn.~a single number~an odd number~“odd” /ɑːd/, “even” /ˈiːvn/.~((odd|even) (numbers?|socks?))
+E There’s an odd number of guests, and he’s also odd.~Số khách bị lẻ, mà ổng cũng kỳ nữa.
+E My drawer is a home for odd socks.~Ngăn tủ của mình là mái ấm cho vớ lẻ.
+E Even numbers are too well behaved. I prefer seven.~Số chẵn ngoan quá. Mình thích số bảy hơn.
+E Houses on this side have even numbers.~Nhà bên này mang số chẵn.
+T Bảy là số lẻ và tám là số chẵn.~Seven is an odd number and eight is an even number
+T Nhà bên trái mang số lẻ.~[The] houses on the left have odd numbers
+G Always bring {an odd number} of roses.~Lúc nào cũng nên mang số hoa hồng lẻ.
+C an increase in~ən ˈɪŋkriːs ɪn~sự tăng về~chart increasing~1~an increase / a rise in the number of; an increase of 10%~IN + thứ tăng. OF + mức tăng.~Danh từ nhấn IN, động từ nhấn CREASE.~an increase of students number~an increase in the number of students~IN-crease.~((increase|rise|rises|increases) in)
+E There’s been an increase in the number of ducks in my office.~Số vịt trong văn phòng mình tăng lên.
+E An increase in tea led to a rise in gossip.~Uống trà tăng dẫn tới chuyện phiếm tăng.
+E I’d like an increase in salary and a softer chair!~Em muốn tăng lương và một cái ghế êm hơn!
+E There was an increase in the number of visitors.~Có sự gia tăng về số lượng du khách.
+T Có sự gia tăng về số lượng xe hơi.~There {was|has been|is} {an increase|a rise} in the number of cars
+T Sự gia tăng về giá cả làm mọi người lo lắng.~The {increase|rise} in prices {worries|worried} {people|everyone|everybody}
+G {An increase in} hugs was reported near platform nine.~Có báo cáo số cái ôm gia tăng ở gần sân ga số chín.
+C rise sharply~ˌraɪz ˈʃɑːrpli~tăng mạnh~rocket~1~rise / fall sharply, steeply~Rise – rose – risen. Rise tự tăng, raise cần tân ngữ.~Steeply: dốc đứng.~raise sharply~rise sharply~“rose” /roʊz/.~((rise|rises|rose|risen|rising|increase|increases|increased|go up|went up|climb|climbed) (\w+ )?(sharply|steeply|dramatically|rapidly)|(sharp|steep) (rise|increase))
+E Biscuit prices rose sharply. I took to my bed.~Giá bánh quy tăng mạnh. Mình nằm bẹp luôn.
+E His eyebrows rose sharply at the word “karaoke”.~Nghe chữ “karaoke”, chân mày ổng nhướn cao vút.
+E Noise levels rise steeply when Grandma wins at cards.~Độ ồn tăng dốc đứng khi bà thắng bài.
+E Profits rose sharply in July.~Lợi nhuận tăng mạnh trong tháng bảy.
+T Giá cả tăng mạnh vào năm 2015.~Prices {rose|increased|went up} {sharply|steeply} in 2015
+T Số lượng khách du lịch đã tăng mạnh.~The number of tourists {rose|increased|has risen|has increased} {sharply|steeply}
+G Temperatures {rose sharply}, and so did hemlines.~Nhiệt độ tăng mạnh, gấu váy cũng rút lên theo.
+C a dramatic rise~ə drəˌmætɪk ˈraɪz~sự tăng vọt~roller coaster~1~a dramatic rise / fall / change in sth~Dramatic: rất lớn và bất ngờ.~Trạng từ: dramatically.~a drama rise~a dramatic rise~dra-MA-tic.~(dramatic|dramatically)
+E A dramatic rise in cats, and a quiet fall in mice.~Mèo tăng vọt, còn chuột lặng lẽ giảm.
+E He made a dramatic exit into a cupboard.~Ổng bỏ đi đầy kịch tính, vô ngay cái tủ.
+E My mood improved dramatically at the word “cheese”.~Nghe chữ “phô mai” là tâm trạng mình tốt lên hẳn.
+E There was a dramatic rise in online shopping.~Mua sắm trên mạng tăng vọt.
+T Có sự tăng vọt về số lượng học sinh học tiếng Anh.~There was a dramatic {rise|increase} in the number of students {learning|studying} English
+T Doanh số giảm mạnh vào tháng ba.~Sales fell dramatically in March~There was a dramatic {fall|drop} in sales in March
+G {A dramatic rise} in the river, and boats at the church door.~Nước sông dâng vọt, thuyền đậu ngay cửa nhà thờ.
+C increase steadily~ɪnˌkriːs ˈstedɪli~tăng đều đặn~snail~1~increase / fall steadily, gradually, slowly~Steadily: đều. Gradually: từ từ.~Tính từ: a steady / gradual increase.~increase steady~increase steadily~STEA-di-ly /ˈstedɪli/.~(stead(y|ily)|gradual(ly)?)
+E My plant’s growing steadily. Into the neighbour’s flat.~Cây mình lớn đều đều. Lấn qua căn hộ hàng xóm.
+E His ears have increased steadily with age.~Tai ổng to đều theo tuổi.
+E Gradually, the dog moved from the floor to my pillow.~Từ từ, con chó dời từ sàn lên gối mình.
+E The population has increased steadily since 1990.~Dân số tăng đều từ năm 1990.
+T Dân số đã tăng đều đặn từ năm 2000.~The population has {increased|risen|grown} steadily since 2000
+T Nhiệt độ giảm dần dần.~The temperature {fell|dropped|decreased} {gradually|steadily}
+G The queue {increased steadily}, though the shop sold nothing.~Hàng người dài ra đều đều, dù tiệm chẳng bán gì.
+C a decline in~ə dɪˈklaɪn ɪn~sự sụt giảm~chart decreasing~1~a decline / drop / fall in the number of~Decline trang trọng hơn drop. Cũng là động từ: Sales declined.~Decline còn là từ chối lịch sự: decline an invitation.~a decline of the number~a decline in the number~de-CLINE.~((decline|drop|fall|decrease)s? in|declined|declining)
+E A decline in bees means a decline in breakfast.~Ong giảm nghĩa là bữa sáng cũng giảm.
+E There’s been a sharp drop in biscuits since you arrived.~Từ khi bạn tới, bánh quy sụt giảm mạnh.
+E He declined my offer of a second turnip.~Ổng từ chối củ cải thứ hai mình mời.
+E There has been a decline in the number of birds.~Số lượng chim đã sụt giảm.
+T Có sự sụt giảm về số lượng chim.~There has been a {decline|drop|fall|decrease} in the number of birds~There {was|is} a {decline|drop|fall|decrease} in the number of birds
+T Doanh số bán sách đã giảm.~Sales of books {declined|have declined}~Book sales {declined|have declined}~There {was|has been} a {decline|drop|fall} in book sales
+G {A decline in} letters made the postman learn to juggle.~Thư từ giảm nên bác đưa thư học tung hứng.
+C fall slightly~ˌfɔːl ˈslaɪtli~giảm nhẹ~feather~1~fall / drop / rise slightly; fall to 20%, fall by 5%~TO: xuống còn. BY: giảm bao nhiêu.~Fall – fell – fallen.~fall a little bit down~fall slightly~“slightly” /ˈslaɪtli/, gh câm.~(slight(ly)?|(fall|falls|fell|fallen|drop|dropped) (\w+ )?(\w+ )?(to|by|from) )
+E Interest in my poetry fell slightly, to nobody.~Sự quan tâm tới thơ của mình giảm nhẹ, còn không ai.
+E I’m slightly lost. I mean, I’m in Portugal.~Mình hơi lạc. Ý mình là, mình đang ở Bồ Đào Nha.
+E The soufflé fell slightly, then completely.~Cái bánh soufflé xẹp nhẹ, rồi xẹp hẳn.
+E The number of visitors fell slightly in winter.~Số lượng khách giảm nhẹ vào mùa đông.
+T Con số này giảm nhẹ vào năm 2020.~{The|This} {number|figure} {fell|dropped|decreased|declined} slightly in 2020
+T Giá giảm nhẹ xuống còn 10 đô.~The price {fell|dropped|decreased} slightly to {ten|10} dollars~Prices {fell|dropped|decreased} slightly to {ten|10} dollars
+G Hopes {fell slightly} when the magician lost his rabbit.~Hy vọng giảm nhẹ khi ảo thuật gia lạc mất con thỏ.
+C remain stable~rɪˌmeɪn ˈsteɪbl~giữ ổn định~balance scale~1~remain / stay stable, constant, the same~Remain + tính từ. Constant: không đổi.~Plateau: tăng rồi đi ngang.~stay stably~remain stable~re-MAIN STA-ble.~((remain|remains|remained|stay|stays|stayed|keep|kept) (\w+ )?(stable|constant|steady|the same|unchanged))
+E My weight has remained stable: cake in, stairs up.~Cân nặng mình ổn định: bánh vô, cầu thang lên.
+E Everything changed. The soup stayed the same.~Mọi thứ thay đổi. Món súp vẫn vậy.
+E Remain stable, tower of plates. Remain stable!~Đứng vững nha, chồng dĩa. Đứng vững!
+E The figure remained stable between 2010 and 2015.~Con số giữ ổn định từ 2010 tới 2015.
+T Giá cả giữ ổn định trong năm năm.~Prices {remained|stayed} {stable|constant|steady|the same} for five years
+T Số lượng học sinh vẫn không đổi.~The number of students {remained|stayed} {stable|constant|the same|steady|unchanged}
+G Kings came and went; the price of bread {remained stable}.~Vua đến rồi đi; giá bánh mì vẫn vậy.
+C the birth rate~ðə ˈbɜːrθ reɪt~tỉ lệ sinh~baby~~the birth / death / crime / unemployment rate rises, falls~Rate: tỉ lệ. Đi với rise, fall, không nói become more.~Task 2 về dân số hay dùng.~the born rate~the birth rate~“birth” /bɜːrθ/.~((birth|death|crime|unemployment|divorce|literacy) rates?)
+E The birth rate among my houseplants is worrying.~Tỉ lệ sinh của mấy chậu cây nhà mình thật đáng lo.
+E Crime rates fell the day Grandma got binoculars.~Từ ngày bà có ống nhòm, tỉ lệ tội phạm giảm hẳn.
+E Our rabbits have their own birth rate. And a waiting list.~Bầy thỏ nhà mình có tỉ lệ sinh riêng. Và cả danh sách chờ.
+E The birth rate has been falling in many countries.~Tỉ lệ sinh đang giảm ở nhiều nước.
+T Tỉ lệ sinh đang giảm ở nhiều nước.~The birth rate {is|has been} {falling|declining|decreasing|dropping} in many countries
+T Tỉ lệ tội phạm đã tăng năm ngoái.~The crime rate {rose|increased|went up} last year
+G In that valley, {the birth rate} depends on the band.~Ở thung lũng đó, tỉ lệ sinh tuỳ vào ban nhạc.
+C widespread damage~ˌwaɪdspred ˈdæmɪdʒ~thiệt hại trên diện rộng~tornado~~widespread damage / poverty / support / interest~Widespread: lan khắp nơi hoặc trong nhiều người.~Viết liền một chữ: widespread.~wide spreaded damage~widespread damage~WIDE-spread.~(widespread)
+E One squirrel, one kitchen, widespread damage.~Một con sóc, một căn bếp, thiệt hại diện rộng.
+E There’s widespread support for a longer lunch.~Ai cũng ủng hộ việc nghỉ trưa lâu hơn.
+E The rumour’s widespread. Even the priest knows. He told me!~Tin đồn lan khắp nơi. Cha xứ cũng biết. Cha kể mình nghe mà!
+E The storm caused widespread damage.~Cơn bão gây thiệt hại trên diện rộng.
+T Cơn bão gây thiệt hại trên diện rộng.~The storm caused widespread damage
+T Có sự ủng hộ rộng rãi cho kế hoạch này.~There {is|was} widespread support for {the|this} plan
+G {Widespread} yawning began in the second act.~Sang hồi hai, ngáp bắt đầu lan khắp nơi.
+C a rare bird~ə ˌrer ˈbɜːrd~loài chim hiếm~parrot~~a rare bird / species / disease / coin~Rare: hiếm và đặc biệt. Trạng từ: rarely.~Bò tái cũng là rare: a rare steak.~a few bird~a rare bird~“rare” /rer/.~(rare(ly|st|r)?)
+E A rare bird landed, saw the news, and left.~Một con chim hiếm đáp xuống, coi tin tức rồi bay đi.
+E Rare steak, rare weather, rare chance to sit down!~Bò tái, trời đẹp hiếm có, dịp hiếm hoi được ngồi!
+E Grandpa found a rare coin and bought a common ice cream.~Ông tìm được đồng xu hiếm rồi mua cây kem bình thường.
+E The panda is a rare animal.~Gấu trúc là loài vật quý hiếm.
+T Đây là một loài chim hiếm.~This is a rare bird~{It's|It is} a rare bird
+T Anh ấy sưu tầm những đồng xu hiếm.~He collects rare coins
+G True silence is {a rare bird} in this house.~Trong nhà này, sự im lặng thật sự là con chim hiếm.
+C keep asking~ˌkiːp ˈæskɪŋ~cứ hỏi hoài~repeat button~1~keep + V-ing: cứ làm hoài~Hay dùng khi hơi bực. Không có to.~Trang trọng hơn: constant interruptions.~keep to ask~keep asking~Keep – kept – kept.~((keep|keeps|kept|keeping) (on )?\w+ing)
+E My son keeps asking if fish get thirsty.~Con trai mình cứ hỏi hoài là cá có khát không.
+E I keep forgetting the word for “memory”.~Mình cứ quên chữ “trí nhớ” hoài.
+E Stop! You keep feeding him! He’s a ball!~Thôi! Bạn cứ cho nó ăn hoài! Nó thành trái banh rồi!
+E He kept interrupting me during the meeting.~Trong cuộc họp ảnh cứ ngắt lời mình.
+T Em trai tôi cứ hỏi tôi cùng một câu.~My {brother|little brother|younger brother} keeps asking me the same question
+T Đừng ngắt lời tôi hoài.~{Don't keep|Stop} interrupting me
+G The sea {keeps asking}, and the rocks keep thinking.~Biển cứ hỏi hoài, còn đá thì cứ suy nghĩ.
+C constant interruptions~ˌkɑːnstənt ɪntəˈrʌpʃnz~bị ngắt quãng liên tục~bell~~constant / continual interruptions, noise, complaining~Constant, continual: xảy ra hoài, thường gây bực.~Động từ: interrupt sb.~always interruptions~constant interruptions~in-ter-RUP-tions.~((constant|continual) (\w+)|interruptions?)
+E Constant interruptions! The cat rang the doorbell twice!~Bị phá hoài! Con mèo bấm chuông cửa hai lần!
+E She lives with the constant smell of cinnamon. Lucky her.~Cổ sống với mùi quế thường trực. Sướng ghê.
+E His continual humming has been set to music.~Tiếng ngân nga hoài của ổng đã được phổ nhạc.
+E I could not work because of constant interruptions.~Mình không làm việc được vì bị ngắt quãng liên tục.
+T Tôi không thể làm việc vì bị ngắt quãng liên tục.~I {can't|couldn't|cannot|could not} work because of [the] constant interruptions
+T Lời than phiền liên tục của anh ấy làm tôi khó chịu.~His {constant|continual} complaining {annoys|annoyed} me~His {constant|continual} complaints {annoy|annoyed} me
+G {Constant interruptions} are how grandmothers say hello.~Ngắt lời hoài là cách mấy bà nói lời chào.
+D office~Biểu đồ bánh quy~Zoe trình bày trước bảng.
+Z calm~As you can see, biscuits {fell slightly} on Monday.~Như bạn thấy, thứ hai bánh quy giảm nhẹ.
+H ask~And on Tuesday?~Còn thứ ba?
+Z worry~{A dramatic fall}. At eleven o’clock.~Giảm thê thảm. Lúc mười một giờ.
+H tease~Which is when you had your break.~Đúng giờ bạn nghỉ giải lao.
+Z calm~Meanwhile, crumbs {rose sharply} on my desk. Strange.~Trong lúc đó vụn bánh trên bàn mình tăng mạnh. Lạ ha.
+H tease~The apples {remained stable}, I see.~Còn táo thì giữ ổn định ha.
+Z sad~Nobody loves the apples, Hana.~Có ai thương mấy trái táo đâu Hana.
+H joy~Best report of the year. Pass me a biscuit.~Báo cáo hay nhất năm. Đưa mình cái bánh coi.
+D park~Con chim hiếm~Zoe nằm trên cỏ, đeo ống nhòm.
+Z calm~Shh! {A rare bird}. Don’t breathe.~Suỵt! Chim hiếm. Đừng thở.
+H ask~The brown one eating chips?~Con màu nâu đang ăn khoai chiên hả?
+Z worry~There’s been {a decline in} its numbers. Only forty left.~Số lượng nó đang giảm. Còn có bốn mươi con.
+H wow~{In total}? In the whole world?~Tổng cộng hả? Cả thế giới luôn?
+Z calm~Number forty-one was seen near a bakery.~Con thứ bốn mốt được thấy gần tiệm bánh.
+H joy~Look! She’s got a nest! {A tiny number of} eggs!~Nhìn kìa! Nó có tổ! Mấy quả trứng ít xíu!
+Z ask~How many? Quick!~Mấy quả? Nhanh!
+H warm~Three. Forty-four, Zoe. There’ll be forty-four.~Ba. Bốn mươi bốn đó Zoe. Sẽ là bốn mươi bốn con.
+D kitchen~Đếm khách~Hana mở tiệc, tính số ghế.
+H worry~Nine people. {An odd number}. Someone sits alone.~Chín người. Số lẻ. Có người phải ngồi một mình.
+Z cheer~I’ll bring my cousin. Ten!~Mình dẫn em họ tới. Mười!
+H calm~Then the bill comes to {a total of} ninety.~Vậy tổng tiền là chín chục.
+Z worry~That’s {a significant amount}. Can we cook?~Số tiền đáng kể đó. Mình tự nấu được không?
+H ask~For ten? The last time there was {widespread damage}.~Nấu cho mười người? Lần trước thiệt hại diện rộng đó.
+Z tease~One curtain, Hana. One.~Có một tấm rèm thôi Hana. Một.
+H tease~You {keep saying} that. It was a big curtain.~Bạn cứ nói vậy hoài. Tấm rèm bự lắm.
+Z warm~Fine. You cook, I’ll count.~Được. Bạn nấu, mình đếm.
+D school~Bài học về dân số~Zoe làm gia sư, học trò là con mèo.
+Z calm~Listen, Muffin. {The birth rate} is falling here.~Nghe nè Muffin. Tỉ lệ sinh ở đây đang giảm.
+H ask~Are you teaching the cat again?~Lại dạy con mèo hả?
+Z calm~Old people are {increasing steadily}. Muffin agrees.~Người già tăng đều đặn. Muffin đồng ý.
+H tease~No more {constant interruptions}. Muffin’s asleep.~Hết bị ngắt lời hoài rồi. Muffin ngủ rồi.
+Z sad~So was my class today. {An increase in} yawns.~Lớp mình hôm nay cũng vậy. Ngáp tăng.
+H warm~Teach them with biscuits. Real numbers, real crumbs.~Dạy bằng bánh quy đi. Số thật, vụn thật.
+Z joy~A graph they can eat! Hana, you’re a genius!~Biểu đồ ăn được! Hana, bạn là thiên tài!
+H cheer~Lesson one: profits fall when Zoe’s hungry!~Bài một: lợi nhuận giảm khi Zoe đói!
+M There was an increase ___ the number of students.~in/of/on/at~về (increase in)/của (+ mức tăng)/trên/tại~An increase in.
+M Prices ___ sharply last year.~rose/raised/risen/arose~tăng/nâng (cần tân ngữ)/(V3)/nảy sinh~Rise sharply.
+M The figure remained ___ for ten years.~stable/stability/stably/stabled~ổn định/sự ổn định/(trạng từ)/(sai từ)~Remain stable.
+M Sales fell ___ 10 percent, from 50 to 40.~by/to/in/at~(giảm) đi/xuống còn/trong/tại~Fall by.
+M Seven is an ___ number.~odd/even/old/add~lẻ/chẵn/già/cộng~An odd number.
+M The storm caused ___ damage.~widespread/wide/widely/width~trên diện rộng/rộng/(trạng từ)/chiều rộng~Widespread damage.
+M My brother keeps ___ my phone.~taking/to take/take/took~lấy (keep + V-ing)/để lấy/lấy/đã lấy~Keep doing.
+M A significant ___ of money was stolen.~amount/number/deal/piece~lượng (không đếm được)/số lượng (đếm được)/(sai cụm)/miếng~Amount of money.
+F There was a dramatic raise in prices.~raise~rise,increase~A dramatic rise.
+F The population increased steady.~steady~steadily~Increase steadily.
+F A significant amount of people came.~amount~number~Number + đếm được.
+F My son keeps ask me the same question.~ask~asking~Keep + V-ing.
+F There was a decline on sales last month.~on~in~A decline in.
+F Unemployment felt slightly in 2019.~felt~fell~Fall – fell.
+F In totally, 300 people took part.~totally~total~In total.
+F The number stayed stably for a year.~stably~stable~Stay + tính từ.
+Y Task 1: số khách tăng mạnh.~The number of visitors rose sharply. / The number of visitors raised sharply. / The visitors number is rise sharp. / The number of visitors rose sharp up.~Số khách tăng mạnh. / (raise cần tân ngữ) / (sai ngữ pháp) / (sai từ loại)~Rise sharply.
+Y Task 1: số liệu không đổi suốt mười năm.~It remained stable for ten years. / It remained stably for ten years. / It was remain stable ten years. / It remained in stable since ten years.~Nó giữ ổn định mười năm. / (sai từ loại) / (sai ngữ pháp) / (sai giới từ)~Remain stable.
+Y Em bé hỏi hoài một câu, bạn kể:~She keeps asking me why. / She keeps to ask me why. / She keeps ask me why. / She is keep asking me why.~Bé cứ hỏi mình tại sao hoài. / (keep + V-ing) / (keep + V-ing) / (sai ngữ pháp)~Keep doing.
+Y Tính tiền xong, bạn báo tổng:~It comes to a total of 90 dollars. / It comes a total to 90 dollars. / It goes at a total 90 dollars. / It makes total of 90 dollar.~Tổng cộng 90 đô. / (sai trật tự) / (sai cụm) / (thiếu mạo từ)~Come to a total of.
+Y Nói về trận bão hôm qua:~It caused widespread damage. / It caused widespread damages out. / It made wide damage spread. / It caused damage in widely.~Nó gây thiệt hại diện rộng. / (damage không s) / (sai cụm) / (sai từ loại)~Widespread damage.
+Y Chỉ cho bạn xem con chim lạ:~That’s a rare bird! / That’s a rarely bird! / That’s a few bird! / That’s a seldom bird!~Con chim hiếm đó! / (sai từ loại) / (sai từ) / (sai từ loại)~A rare bird.
+V The man who counted kindness~Người đếm lòng tốt~Mr Osei worked with numbers. {The birth rate}, {the crime rate}, the price of rice. One day he began a graph of his own: kind acts on Mill Street. The first week came to {a total of} four. Then he held a door, just to help the numbers. It {rose slightly}. He carried bags. He learned names. By spring there was {a dramatic rise}, and he could not explain it with maths. In June he fell ill, and he worried about {a decline in} the figures. On Sunday he looked out of the window. {A significant number of} people stood below, holding soup. He took his pencil. That week, the line {kept climbing} and left the page.~Ông Osei làm việc với những con số. Tỉ lệ sinh, tỉ lệ tội phạm, giá gạo. Một hôm ông vẽ biểu đồ của riêng mình: việc tử tế trên đường Mill. Tuần đầu tổng cộng được bốn. Rồi ông giữ cửa giùm người ta, chỉ để giúp con số. Nó tăng nhẹ. Ông xách đồ giùm. Ông học tên từng người. Tới mùa xuân thì tăng vọt, và ông không giải thích nổi bằng toán. Tháng sáu ông đổ bệnh, và ông lo số liệu sẽ giảm. Chủ nhật ông nhìn ra cửa sổ. Một số lượng đáng kể người đứng bên dưới, tay cầm súp. Ông lấy bút chì. Tuần đó, đường biểu đồ cứ leo mãi và vượt khỏi trang giấy.
