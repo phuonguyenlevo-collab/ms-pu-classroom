@@ -69,5 +69,6 @@ window.THEME={
  banh:{n:'Bánh sinh nhật',say:'Chép tới đâu, bánh cao tới đó',end:'Bánh xong rồi, thổi nến thôi!',mas:'1f9c1',svg:cake,bits:['1f36c','1f353','1f36d','1f369'],css:'--bg:#2ec5b6;--bg2:#1b9d90;--pri:#ff4f8b;--prid:#c9265f;--ink:#5a1748;--card:#fffaf0;--soft:#ffe6f1;--line:#ffa3c8;--c1:#ff4f8b;--c2:#ef7a12;--c3:#7a5cf0;--c4:#1397c4'},
  vutru:{n:'Bay vào vũ trụ',say:'Chép tới đâu, tên lửa bay tới đó',end:'Tới hành tinh vàng rồi!',mas:'1f47d',svg:space,move:rk,bits:['1f31f','1f6f8','1f47d'],css:'--bg:#4a1fa8;--bg2:#35127f;--pri:#ff8a1f;--prid:#c25a00;--ink:#2d1070;--card:#fff;--soft:#efe4ff;--line:#b48cf5;--c1:#e83e9c;--c2:#ef7d0c;--c3:#0ea58c;--c4:#3f6cf0'},
  long:{n:'Nuôi khủng long',say:'Chép tới đâu, khủng long lớn tới đó',end:'Khủng long lớn rồi, mở tiệc thôi!',mas:'1f996',svg:land,bits:['1f98b','1f33a','1f33b','1f41e'],css:'--bg:#4fbf56;--bg2:#2f9440;--pri:#7a4ff0;--prid:#5429c4;--ink:#23401a;--card:#fffdf0;--soft:#e8f9cf;--line:#9bd968;--c1:#f0503c;--c2:#e08600;--c3:#1c8fd0;--c4:#8a4fe8'}};
+window.THEME_K={im,at,rep,grad,wrap};
 window.THEME.set=(root,f)=>{root.querySelectorAll('.at').forEach(e=>e.classList.toggle('on',f>=+e.dataset.at&&(!e.dataset.to||f<+e.dataset.to)));for(const k in window.THEME)window.THEME[k].move&&window.THEME[k].move(f,root)};
 }

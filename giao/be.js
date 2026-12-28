@@ -8,6 +8,8 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const ICON={spk:'<path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>'},i=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
 const same=(a,b)=>{const f=s=>String(s).trim().replace(/[’‘`]/g,"'").replace(/\s+/g,' ').toLowerCase();return f(a)===f(b)};
+/* cách gọi người học theo nhóm tuổi của theme: con · em · bạn */
+const xh=B=>{const x=THEME_XH(B.th);return[x,x[0].toUpperCase()+x.slice(1)]};
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GOC=new URL('../',document.currentScript.src).href;
 const DD=s=>{const p=String(s||'').split('-');return p.length===3?`${+p[2]}/${+p[1]}`:''};
@@ -28,14 +30,14 @@ function say(w){const n=++tk;A=A||new Audio();try{speechSynthesis.cancel()}catch
 const hush=()=>{tk++;try{A&&A.pause();speechSynthesis.cancel()}catch(e){}};
 
 const pic=(w,c='')=>w.im?`<img class="pic ${/\.svg|^data:/.test(w.im)?'':'ph'} ${c}" src="${esc(/^data:/.test(w.im)?w.im:GOC+w.im)}" alt="${esc(w.vi||'')}">`:`<span class="pic noimg ${c}" aria-hidden="true">${esc(w.w[0]||'?')}</span>`;
-function roi(T,n){if(RM()||document.hidden)return;const W=innerWidth,H=innerHeight;for(let k=0;k<n;k++){const e=document.createElement('img'),z=34+Math.random()*34,x=Math.random()*W,s=(Math.random()-.5)*160;e.className='roi';e.alt='';e.src=GOC+'giao/img/'+T.bits[k%T.bits.length]+'.svg';e.style.width=e.style.height=z+'px';document.body.appendChild(e);
+function roi(T,n){if(RM()||document.hidden)return;if(T.nh==='lon')n=Math.ceil(n/3);const W=innerWidth,H=innerHeight;for(let k=0;k<n;k++){const e=document.createElement('img'),z=34+Math.random()*34,x=Math.random()*W,s=(Math.random()-.5)*160;e.className='roi';e.alt='';e.src=GOC+'giao/img/'+T.bits[k%T.bits.length]+'.svg';e.style.width=e.style.height=z+'px';document.body.appendChild(e);
  e.animate([{transform:`translate(${x}px,-80px) rotate(0)`},{transform:`translate(${x+s}px,${H+60}px) rotate(${s*4}deg)`}],{duration:1500+Math.random()*1200,delay:Math.random()*350,fill:'both',easing:'ease-in'}).onfinish=()=>e.remove()}}
 
 function run(o){
-const R=o.root,B=o.bai,demo=!!o.demo,T=THEME[B.th]||THEME.bien,$=s=>R.querySelector(s),$$=s=>[...R.querySelectorAll(s)];
+const R=o.root,B=o.bai,demo=!!o.demo,T=THEME[B.th]||THEME.bien,[xg,Xg]=xh(B),$=s=>R.querySelector(s),$$=s=>[...R.querySelectorAll(s)];
 const KEY='pu-giao-'+B.id,ST={get(){if(demo)return null;try{const v=JSON.parse(localStorage.getItem(KEY));return v&&v.upd===B.upd?v:null}catch(e){return null}},set(){if(demo||!r)return;try{localStorage.setItem(KEY,JSON.stringify(Object.assign({upd:B.upd},r)))}catch(e){}}};
 let r=ST.get(),lock=0,shown=-1,dead=0,wait=0;
-R.className='be';R.style.cssText=T.css;
+R.className='be';R.dataset.nh=T.nh;R.style.cssText=T.css;
 const tot=()=>B.words.length+B.games.length*B.q;
 const frac=()=>{if(!r)return 0;if(r.step==='end')return 1;const d=r.step==='copy'?r.wi:r.step==='game'?B.words.length+r.gi*B.q+r.qi:tot();return d/tot()*.94};
 
@@ -48,18 +50,18 @@ const top=()=>T.svg();
 const sheet=(h,c='')=>`<div class="sheet ${c}">${h}</div>`;
 function cover(){const n=B.words.reduce((a,w)=>a+w.n,0);return top()+sheet(`<p>Bài tập cô Uyên giao cho</p><h1>${esc(B.name)}</h1>${B.note?`<p class="say">${esc(B.note)}</p>`:''}<div class="tags"><span>${B.words.length} từ</span><span>Chép ${n} lần</span>${B.games.length?`<span>${B.games.length} vòng luyện</span>`:''}${DD(B.due)?`<span>Hạn ${DD(B.due)}</span>`:''}</div><button class="go" data-a="start">Bắt đầu</button>`,'mid')}
 const line=()=>`<div class="lt"><b>${esc(T.say)}</b><div class="pg"><i style="width:${Math.round(frac()*100)}%"></i></div></div>`;
-function copy(){const w=r.list[r.wi],L=w.w.length;return line()+`<div class="hd"><h2>${r.step==='redo'?'Chép lại từ con làm sai':'Chép từ vựng'}</h2><span class="cnt">Từ ${r.wi+1}/${r.list.length}</span></div>
+function copy(){const w=r.list[r.wi],L=w.w.length;return line()+`<div class="hd"><h2>${r.step==='redo'?`Chép lại từ ${xg} làm sai`:'Chép từ vựng'}</h2><span class="cnt">Từ ${r.wi+1}/${r.list.length}</span></div>
  <div class="wc">${pic(w)}<div><div class="en">${esc(w.w)}</div><div><span class="ipa">${esc(w.ipa)}</span> ${esc(w.vi)}</div></div><button class="nghe" data-a="hear" aria-label="Nghe">${i('spk')}</button></div>
  <div class="hd"><b>Chép ${w.n} lần</b>${B.mode==='any'?`<span class="seg"><button data-pen="0" class="${r.pen?'':'on'}">Gõ phím</button><button data-pen="1" class="${r.pen?'on':''}">Viết bút</button></span>`:''}</div>
  ${r.pen?PEN.pads(w.w,w.n):`<div class="cells" style="--cw:${Math.max(150,L*17+30)}px;--cw2:${Math.max(120,L*14+26)}px">${Array.from({length:w.n},(_,k)=>{const v=(r.ty[r.wi]||[])[k]||'',ok=same(v,w.w);return `<input data-c="${k}" value="${esc(v)}" class="${ok?'ok':''}" ${ok?'readonly':''} aria-label="Lần ${k+1}" placeholder="${k+1}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`}).join('')}</div>`}`+skip('Bỏ qua từ này')}
 const skip=t=>demo?`<button class="pl" data-a="skip">${t} (chỉ có khi xem thử)</button>`:'';
 function game(){const g=B.games[r.gi],q=r.q[r.qi],ear=`<button class="nghe" data-a="hear" aria-label="Nghe lại">${i('spk')}</button>`;let h='';
  const co=B.words.every(w=>w.im);if(g==='pic'||g==='listen')h=`<div class="ask">${g==='listen'?ear:q.w.im?pic(q.w):`<b>${esc(q.w.vi)}</b>`}</div><div class="o4">${q.o.map((x,k)=>{const ok=x.w===q.w.w;return `<button data-o="${k}" ${q.st?'disabled':''} class="${q.st?(ok?'ok':k===q.pick?'no':'dim'):''}">${g==='pic'?'ABCD'[k]+'. '+esc(x.w):co?pic(x):esc(x.vi)}</button>`}).join('')}</div>`;
- else if(g==='write')h=`<div class="ask">${pic(q.w)}${ear}${q.w.im?'':`<b>${esc(q.w.vi)}</b>`}</div><form class="wf"><input id="wi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="con viết từ ở đây" aria-label="Viết từ" ${q.st?'readonly':''} value="${esc(q.val||'')}"><button class="go" ${q.st?'disabled':''}>Chấm</button></form>`;
+ else if(g==='write')h=`<div class="ask">${pic(q.w)}${ear}${q.w.im?'':`<b>${esc(q.w.vi)}</b>`}</div><form class="wf"><input id="wi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${xg} viết từ ở đây" aria-label="Viết từ" ${q.st?'readonly':''} value="${esc(q.val||'')}"><button class="go" ${q.st?'disabled':''}>Chấm</button></form>`;
  else{let n=0;h=`<div class="ask">${pic(q.w)}<b>${esc(q.w.vi)}</b></div><div class="sl">${[...q.w.w].map((c,j)=>{if(c===' ')return '<span class="sp"></span>';if(!q.hole.includes(j))return `<span>${esc(c)}</span>`;const p=q.put[n++];return `<span class="hole ${q.st?(q.st===1?'ok':'no'):''}">${p==null?'':esc(p)}</span>`}).join('')}</div><div class="tl">${q.tiles.map((c,k)=>`<button data-t="${k}" ${q.used.includes(k)||q.st?'disabled':''}>${esc(c)}</button>`).join('')}</div>${q.put.length&&!q.st?'<button class="pl" data-a="undo">Bỏ chữ vừa chọn</button>':''}`}
  if(q.st)h+=q.st===1?`<div class="fb g"><img src="${GOC}giao/img/${T.mas}.svg" alt=""><span>Đúng rồi! ${esc(q.w.w)}: ${esc(q.w.vi)}</span></div>`:`<div class="fb"><img src="${GOC}giao/img/${T.mas}.svg" alt=""><span>Chưa đúng. Từ đúng là <b>${esc(q.w.w)}</b>: ${esc(q.w.vi)}</span><button class="go sm" data-a="next">Câu tiếp</button></div>`;
  return line()+`<div class="hd"><h2>Vòng ${r.gi+1}: ${g==='listen'&&!co?'Nghe, chọn nghĩa':GN[g]}</h2><span class="cnt">Câu ${r.qi+1}/${B.q}</span></div>`+h+(q.st?'':skip('Bỏ qua vòng này'))}
-function end(){const W=Object.keys(r.wrong);return `<h1>${esc(T.end)}</h1><p>Giỏi quá, ${esc(B.name)}! Con làm xong bài cô Uyên giao rồi.</p><div class="kq"><div><b>${B.words.length}</b>từ đã chép</div>${r.tot?`<div><b>${r.ok}/${r.tot}</b>câu đúng</div>`:''}<div><b>${Math.max(1,Math.round((r.ms||0)/6e4))}</b>phút</div></div>${W.length?`<p>Từ con cần nhớ thêm: <b>${W.map(esc).join(', ')}</b></p>`:''}<p class="say" id="gui" role="status">${demo?'Khi bé làm thật, kết quả tự gửi về cho chị ở đây.':''}</p><button class="pl" data-a="lai">Con muốn làm lại lần nữa</button>`}
+function end(){const W=Object.keys(r.wrong);return `<h1>${esc(T.end)}</h1><p>Giỏi quá, ${esc(B.name)}! ${Xg} làm xong bài cô Uyên giao rồi.</p><div class="kq"><div><b>${B.words.length}</b>từ đã chép</div>${r.tot?`<div><b>${r.ok}/${r.tot}</b>câu đúng</div>`:''}<div><b>${Math.max(1,Math.round((r.ms||0)/6e4))}</b>phút</div></div>${W.length?`<p>Từ ${xg} cần nhớ thêm: <b>${W.map(esc).join(', ')}</b></p>`:''}<p class="say" id="gui" role="status">${demo?'Khi học sinh làm thật, kết quả tự gửi về cho chị ở đây.':''}</p><button class="pl" data-a="lai">${Xg} muốn làm lại lần nữa</button>`}
 function paint(){if(dead)return;const cv=!r;R.classList.toggle('cover',cv);
  if(cv)R.innerHTML=cover();else{const h=r.step==='end'?end():r.step==='game'?game():copy();const s=$('.sheet');if(s&&shown>=0&&!R.dataset.cv){s.className='sheet '+(r.step==='end'?'mid':'');s.innerHTML=h}else R.innerHTML=top()+sheet(h,r.step==='end'?'mid':'')}
  R.dataset.cv=cv?'1':'';grow(cv?1:frac(),cv);
@@ -109,15 +111,15 @@ return {get r(){return r},frac,jump(f){/* chỉ dùng cho bản demo */grow(f,0)
 const KE=/^◀\s*\S{1,6}$|^\S{1,6}\s*▶$/;
 const CAM=/Chưa gọi ai|^👆 Chọn|^👤|^🤖|^[🎲👆]$|Hiện nghĩa \(GV\)|Random|Chọn HS|Gọi tên|Đáp án|DS lớp|Bảng điểm|Trang chủ|Kết thúc bài|^\W*(Key|Điểm|Lớp|Home|Lớp & điểm)\W*$|🏠|🔑|👩‍🏫/iu;
 function phan(o){
- const R=o.root,B=o.bai,T=THEME[B.th]||THEME.bien,K='pu-giao-'+B.id;let ms=0,moc=Date.now(),t=0;R.className='be cover';R.style.cssText=T.css;
+ const R=o.root,B=o.bai,T=THEME[B.th]||THEME.bien,[xg,Xg]=xh(B),K='pu-giao-'+B.id;let ms=0,moc=Date.now(),t=0;R.className='be cover';R.dataset.nh=T.nh;R.style.cssText=T.css;
  const xongRoi=()=>{let d={};try{d=JSON.parse(localStorage.getItem(K))||{}}catch(e){}return d.upd===B.upd&&d.xong};
- const cover=(x)=>{R.className='be cover';R.innerHTML=T.svg()+`<div class="sheet mid">${x?`<h1>${esc(T.end)}</h1><p>Giỏi quá, ${esc(B.name)}! Con làm xong bài cô Uyên giao rồi.</p><p class="say" id="gui" role="status"></p><button class="pl" data-a="start">Mở lại bài</button>`:`<p>Bài tập cô Uyên giao cho</p><h1>${esc(B.name)}</h1>${B.note?`<p class="say">${esc(B.note)}</p>`:''}<div class="tags"><span>${esc(B.ten)}</span>${B.phan?`<span>${esc(B.phan.t)}</span>`:''}${DD(B.due)?`<span>Hạn ${DD(B.due)}</span>`:''}</div><button class="go" data-a="start">Bắt đầu</button>`}</div>`;THEME.set(R,1)};
+ const cover=(x)=>{R.className='be cover';R.innerHTML=T.svg()+`<div class="sheet mid">${x?`<h1>${esc(T.end)}</h1><p>Giỏi quá, ${esc(B.name)}! ${Xg} làm xong bài cô Uyên giao rồi.</p><p class="say" id="gui" role="status"></p><button class="pl" data-a="start">Mở lại bài</button>`:`<p>Bài tập cô Uyên giao cho</p><h1>${esc(B.name)}</h1>${B.note?`<p class="say">${esc(B.note)}</p>`:''}<div class="tags"><span>${esc(B.ten)}</span>${B.phan?`<span>${esc(B.phan.t)}</span>`:''}${DD(B.due)?`<span>Hạn ${DD(B.due)}</span>`:''}</div><button class="go" data-a="start">Bắt đầu</button>`}</div>`;THEME.set(R,1)};
  const min=()=>Math.max(1,Math.round(ms/6e4));
  const diem=()=>{try{const s=R.querySelector('iframe').contentWindow.PU_GETSCORE();if(s&&s.tong)return{ok:+s.dung||0,tot:s.chua!=null?Math.max(+s.dung||0,s.tong-s.chua):+s.tong}}catch(e){}return{ok:0,tot:0}};
  const gui=(x,p)=>o.bao&&o.bao(Object.assign({p,xong:x,min:min(),sai:{},chep:0},diem()));
  function mo(){const u=new URL(B.path,GOC),dir=/\/$|index\.html$/.test(u.pathname)?u.pathname.replace(/index\.html$/,''):null,duoc=p=>p===u.pathname||(dir&&p.startsWith(dir))||(/-world\//.test(u.pathname)&&/\/bai\/starters-world\//.test(p));
   window.PU_GIAO={id:B.les,name:B.name,cls:B.name+' · '+B.id};R.className='be';
-  R.innerHTML=`<div class="khung"><header><b>Bài của ${esc(B.name)}${B.phan?' · '+esc(B.phan.t):''}</b><button class="go sm" data-a="nop">Con làm xong</button></header><iframe title="${esc(B.ten)}" allow="microphone; autoplay; fullscreen" allowfullscreen></iframe></div>`;
+  R.innerHTML=`<div class="khung"><header><b>Bài của ${esc(B.name)}${B.phan?' · '+esc(B.phan.t):''}</b><button class="go sm" data-a="nop">${Xg} làm xong</button></header><iframe title="${esc(B.ten)}" allow="microphone; autoplay; fullscreen" allowfullscreen></iframe></div>`;
   const f=R.querySelector('iframe');f.onload=()=>{let d;try{d=f.contentDocument;if(!duoc(f.contentWindow.location.pathname)){f.src=u.href;return}}catch(e){f.src=u.href;return}
    const F=B.phan,at=F&&['tab','sec','view'].includes(F.a)?`,button[data-${F.a}]`:'',a2=F&&['tab','sec','view'].includes(F.a2)?`,button[data-${F.a2}]`:'';
    const st=d.createElement('style');st.textContent=(F&&F.b?F.h+'{display:none!important}':F&&u.pathname===f.contentWindow.location.pathname?`${F.s}${F.s2&&F.k2!=null?','+F.s2:''}${at}${F.k2!=null?a2:''}{display:none!important}`:'')+'.gb-an{display:none!important}';d.head.appendChild(st);
@@ -131,9 +133,9 @@ function phan(o){
   f.src=u.href;gui(false,10)}
  R.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
   if(a==='start'){SFX.ting();moc=Date.now();mo()}
-  if(a==='nop'){const h=document.createElement('div');h.className='hoi';h.innerHTML='<div><h2>Con làm xong hết chưa?</h2><p style="margin:0">Bấm nộp thì cô Uyên sẽ nhận được bài của con.</p><button class="go" data-a="chac">Nộp cho cô</button><button class="pl" data-a="chua">Con làm tiếp</button></div>';R.appendChild(h)}
+  if(a==='nop'){const h=document.createElement('div');h.className='hoi';h.innerHTML=`<div><h2>${Xg} làm xong hết chưa?</h2><p style="margin:0">Bấm nộp thì cô Uyên sẽ nhận được bài của ${xg}.</p><button class="go" data-a="chac">Nộp cho cô</button><button class="pl" data-a="chua">${Xg} làm tiếp</button></div>`;R.appendChild(h)}
   if(a==='chua')b.closest('.hoi').remove();
-  if(a==='chac'){const d=[diem()];clearInterval(t);if(!o.demo)try{localStorage.setItem(K,JSON.stringify({upd:B.upd,xong:1}))}catch(x){}const k=Object.assign({p:100,xong:true,min:min(),sai:{},chep:0},d[0]);cover(1);if(o.bao)o.bao(k);if(o.demo)R.querySelector('#gui').textContent='Khi bé làm thật, kết quả tự gửi về cho chị ở đây.';SFX.win()}});
+  if(a==='chac'){const d=[diem()];clearInterval(t);if(!o.demo)try{localStorage.setItem(K,JSON.stringify({upd:B.upd,xong:1}))}catch(x){}const k=Object.assign({p:100,xong:true,min:min(),sai:{},chep:0},d[0]);cover(1);if(o.bao)o.bao(k);if(o.demo)R.querySelector('#gui').textContent='Khi học sinh làm thật, kết quả tự gửi về cho chị ở đây.';SFX.win()}});
  cover(!o.demo&&xongRoi());return{stop(){clearInterval(t)}}}
 window.GB={run,phan,shuf,pic,same,rain:roi,esc,DD,SFX,GN,GOC,say};
 }
