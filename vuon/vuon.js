@@ -190,18 +190,20 @@ const dande=n=>sv('-130 -150 260 330',`<path d="M0 180C-14 110 8 60 0 0" stroke=
 const ground=id=>{const P=PAL[id],cs=CSAC[id];return sv('0 0 1600 120',`<path d="M0 50Q200 26 420 46T860 40T1260 48T1600 36V120H0Z" fill="${P.h[2]}"/><path d="M0 74Q260 54 560 72T1100 66T1600 70V120H0Z" fill="${P.h[3]}"/>${N(40,i=>at(12+i*40.5,118-(i*7)%9,.62,[()=>VP.tulip(46,cs[i%4]),()=>VP.co(28,V.GR[i%4]),()=>VP.cuc(36,cs[(i+1)%4]),()=>VP.anh(48,cs[(i+2)%4]),()=>VP.co(26,V.GR[(i+2)%4])][i%5]()))}`,'land','none')};
 /* biến màu cho giao diện, sinh từ bảng màu */
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),tr=(a,b,k)=>'#'+rgb(a).map((v,i)=>Math.round(v*(1-k)+rgb(b)[i]*k).toString(16).padStart(2,'0')).join('');
-const css=()=>Object.entries(GD).map(([id,P])=>{const u=P.ui,n=P.nsky[0]==='#152544'?['#1d3237','#294147','#37535a','#456269','#bdd0c8']:['#2a2846','#383557','#49466d','#5a5681','#cdc7e0'];
+/* màu buổi tối: giấy, thẻ, nền nhạt, viền, chữ phụ */
+const dem=P=>P.nsky[0]==='#152544'?['#1d3237','#294147','#37535a','#456269','#bdd0c8']:['#2a2846','#383557','#49466d','#5a5681','#cdc7e0'];
+const css=()=>Object.entries(GD).map(([id,P])=>{const u=P.ui,n=dem(P);
  return `[data-s=${id}]{--paper:${u[0]};--card:#fffefb;--ink:${u[1]};--mut:${u[2]};--acc:${u[3]};--hot:${P.a2};--soft:${u[4]};--line:${u[5]};--g:${P.h[3]};--a2:${P.a2};--sk:${P.sky[0]};--cp:${u[3]};--cs:${u[4]}}[data-s=${id}] .fld{--gt:${P.h[4]};--gb:${tr(P.h[1],P.h[2],.3)};--gi:#17301a}
 [data-n="1"][data-s=${id}]{--paper:${n[0]};--card:${n[1]};--soft:${n[2]};--line:${n[3]};--mut:${n[4]};--ink:#f6f3e2;--acc:#ffd98a;--acT:#33301b;--hot:#ffc9a4;--g:${tr(P.h[4],'#26364a',.55)}}[data-n="1"][data-s=${id}] .fld{--gt:${tr(P.h[4],'#25324d',.62)};--gb:${tr(P.h[4],'#2b3352',.76)};--gi:#f6f3e2}`}).join('\n');
 const con=id=>{const k=PAL[id].con;return k==='meo'?sv('-44 -90 92 98',DG.meo(),'shp'):k==='nhim'?sv('-46 -52 92 62',DG.nhim,'shp'):k==='ga'?sv('-46 -80 92 88',DG.ga(),'shp'):sv('-42 -52 84 60',DG.chim(),'shp')};
-window.CH={goc:u=>{GOC=u},defs:()=>GR.replace(/<\/?defs>/g,'')+V.defs(),PAL,GD,css,con,scene,hold,spot,bloom,dande,ground,cloud:()=>sv("-115 -60 230 90",cloud(0,0,1,1),"cld"),mai:()=>sv('-12 -12 24 24',mai(0,0,10),'',''),AC};
+window.CH={goc:u=>{GOC=u},defs:()=>GR.replace(/<\/?defs>/g,'')+V.defs(),PAL,GD,css,dem,con,scene,hold,spot,bloom,dande,ground,cloud:()=>sv("-115 -60 230 90",cloud(0,0,1,1),"cld"),mai:()=>sv('-12 -12 24 24',mai(0,0,10),'',''),AC};
 })();
 
 /* Khu vườn dùng chung cho trang chủ + mọi bài (Ms.Uyên (Pu) Classroom). window.VUON
    VUON.st                 lựa chọn đang lưu: v (vườn), troi sang|toi|gio, tet auto|on|off, roi many|few|off, canh on|off
    VUON.set(k,v)           đổi một lựa chọn (lưu trên máy, mọi cảnh tự vẽ lại)      VUON.onChange(f)
    VUON.canh(host,kieu)    gắn cảnh vào host: 'day' đủ khung · 'khung' khung ảnh bên phải · 'bai' dải đầu bài
-   VUON.mo()               bảng Đổi vườn, sáng/tối, đồ Tết    VUON.sfx(k)  tiếng tap pick ok no end win warn
+   VUON.bang(host)         bảng chọn vườn, sáng/tối, đồ Tết (chế độ Giáo viên)    VUON.sfx(k)  tiếng tap pick ok no end win warn
    VUON.dung(x,y,n)        cánh hoa tung (đúng)               VUON.mua()   mây tới tưới cây (sai)
    VUON.bo(host)           bồ công anh đếm giờ, .set(0..1)    Màu cho bài học: biến --pv* trên <html> */
 (()=>{
@@ -211,13 +213,17 @@ const LS={g(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e
 const GD=CH.GD,CAP=[['rau','thu'],['tao','cam']],R=document.documentElement;
 const KEY={v:['pu-vuon','rau',Object.keys(GD)],troi:['pu-troi','sang',['sang','toi','gio']],tet:['pu-tet','auto',['auto','on','off']],roi:['pu-snow','many',['many','few','off']],canh:['pu-canh-bai','on',['on','off']]};
 const st={};for(const k in KEY){const[n,d,a]=KEY[k],x=LS.g(n,d);st[k]=a.includes(x)?x:d}
+/* lựa chọn chung chị đặt cho cả web (pu-chung.js) đứng trên lựa chọn riêng của máy */
+const tuChung=o=>{if(o)for(const k in KEY)if(KEY[k][2].includes(o[k]))st[k]=o[k]};try{tuChung(JSON.parse(LS.g('pu-chung','null')))}catch(e){}
 /* mùng 1 Tết từng năm. Để "auto" thì đồ Tết tự hiện từ 1 tháng trước Tết tới rằm tháng Giêng */
 const MUNG1=[[2027,1,6],[2028,0,26],[2029,1,13],[2030,1,3],[2031,0,23],[2032,1,11],[2033,0,31],[2034,1,19],[2035,1,8]];
 const toiTet=()=>{const d=new Date(),h=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());for(const m of MUNG1){const n=Math.round((Date.UTC(...m)-h)/864e5);if(n>=-14)return n}return 999};
 const laTet=()=>st.tet==='on'||(st.tet==='auto'&&toiTet()<=31),laToi=()=>{const h=new Date().getHours();return st.troi==='toi'||(st.troi==='gio'&&(h>=18||h<6))};
-const V=window.VUON={st,GD,CH,toiTet,get tet(){return laTet()},get toi(){return laToi()},get vuon(){return GD[st.v]}};
+const V=window.VUON={st,GD,CH,toiTet,get tet(){return laTet()},get toi(){return laToi()},get vuon(){return GD[st.v]},get dem(){const n=CH.dem(GD[st.v]);return{paper:n[0],card:n[1],soft:n[2],line:n[3],mut:n[4],ink:'#f6f3e2'}}};
 const nghe=[];V.onChange=f=>nghe.push(f);
 V.set=(k,v)=>{if(!KEY[k]||!KEY[k][2].includes(v))return;st[k]=v;LS.s(KEY[k][0],v);ap()};
+V.chung=o=>{const cu=JSON.stringify(st);tuChung(o);if(JSON.stringify(st)!==cu)ap()};
+V.goc=GOC;
 /* ---------- màu cho bài học: bản nền sáng, chỉ đổi theo vườn ---------- */
 const MAU={
  rau:{red:'#b93a28',redd:'#8f2a1c',soft:'#cfe8ea',soft2:'#a9d5d8',grn:'#3f7a40',grnd:'#2c5a38'},
@@ -292,7 +298,7 @@ V.put=()=>{let d=document.getElementById('vn-defs');if(!d){d=document.createElem
 V.chau=i=>{const x=CH.spot(st.v,i);clearTimeout(V.chau.t);V.chau.t=setTimeout(V.put,0);return x};
 let tr='';
 function ap(){const D=R.dataset,n=st.v+laTet();D.tet=laTet()?1:0;if(window.VUON_NHA){D.s=st.v;D.n=laToi()?1:0;D.roi=st.roi}mauBai();if(window.TET&&TET.doi){V.put();TET.doi(laTet(),{de:`<g transform="translate(100 244) scale(1.12)">${VE.O.chau('#e8744f',36,40)}<g transform="translate(0 -36)">${VE.P.duong(130,'#f9bf27',1)}</g></g>`,tet:`<g transform="translate(35 146) scale(1.05)">${VE.P.carot(1)}</g>`})}
- HOST.forEach(h=>{if(n!==tr)ve(h);else co(h)});tr=n;nghe.forEach(f=>{try{f(st)}catch(e){console.error(e)}});if(hop&&hop.open)veHop()}
+ HOST.forEach(h=>{if(n!==tr)ve(h);else co(h)});tr=n;nghe.forEach(f=>{try{f(st)}catch(e){console.error(e)}});veBang()}
 /* theo giờ: tới 18 giờ tự lên đèn */
 let cu=laToi();setInterval(()=>{if(laToi()!==cu){cu=laToi();ap()}},60000);
 /* ---------- tiếng ---------- */
@@ -333,21 +339,17 @@ V.mua=()=>{if(dangMua||it.matches||document.hidden)return;dangMua=true;const m=d
 /* ---------- bồ công anh đếm giờ ---------- */
 V.bo=host=>{const N=36,h=document.createElement('span');h.style.cssText='display:block;width:104px;height:128px;margin:0 auto 4px';h.attachShadow({mode:'open'}).innerHTML=`<style>svg{width:100%;height:100%;overflow:visible}.hat{transition:transform 3.4s ease-out,opacity 3s}.hat.x{transform:translate(var(--x),var(--y)) rotate(40deg);opacity:0}</style>`+CH.dande(N);host.prepend(h);
  return{set(f){const c=Math.ceil(Math.max(0,Math.min(1,f))*N);h.shadowRoot.querySelectorAll('.hat').forEach((e,i)=>e.classList.toggle('x',i>=c))}}};
-/* ---------- bảng Đổi vườn ---------- */
-let hop=null;const nut=(k,a)=>`<div class="r">${a.map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${st[k]===v}">${t}</button>`).join('')}</div>`;
-function veHop(){const g=GD[st.v];hop.style.cssText=`--gi:${g.ui[0]};--ch:${g.ui[1]};--mo:${g.ui[2]};--nh:${g.ui[4]};--a:${g.a2}`;
- hop.innerHTML=`<div class="d"><h2>Hôm nay ngồi vườn nào?</h2><button data-x>Đóng</button></div>
- <div class="g">${CAP.flat().map(k=>`<button data-k="v" data-v="${k}" aria-pressed="${k===st.v}"><img src="${GOC}img/v-${k}.jpg" alt="">${GD[k].ten}</button>`).join('')}</div>
+/* ---------- bảng chọn vườn, trời, Tết, lá rơi: đặt trong chế độ Giáo viên ở trang chủ ---------- */
+const nut=(k,a)=>`<div class="r">${a.map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${st[k]===v}">${t}</button>`).join('')}</div>`;
+let bang=null;function veBang(){if(!bang||!bang.isConnected)return;bang.shadowRoot.querySelector('div').innerHTML=`<div class="g">${CAP.flat().map(k=>`<button data-k="v" data-v="${k}" aria-pressed="${k===st.v}"><img src="${GOC}img/v-${k}.jpg" alt="">${GD[k].ten}</button>`).join('')}</div>
  <h3>Trời</h3>${nut('troi',[['sang','Buổi sáng'],['toi','Buổi tối'],['gio','Theo giờ thật']])}
  <h3>Trang trí Tết</h3>${nut('tet',[['auto','Tự bật khi gần Tết'],['on','Bật'],['off','Tắt']])}
  <h3>Lá và hoa rơi</h3>${nut('roi',[['many','Nhiều'],['few','Ít'],['off','Tắt']])}
- ${window.VUON_NHA?'':`<h3>Dải vườn ở đầu bài</h3>${nut('canh',[['on','Hiện'],['off','Ẩn']])}`}`}
-V.mo=()=>{if(!hop){const h=document.createElement('div');h.className='pu vn-hop';document.body.append(h);const r=h.attachShadow({mode:'open'});r.innerHTML=`<style>dialog{border:0;border-radius:28px;background:var(--gi);color:var(--ch);width:min(760px,calc(100vw - 20px));max-height:90vh;padding:20px 22px 24px;overflow:auto;box-sizing:border-box;font:700 16px/1.35 Nunito,"Be Vietnam Pro",system-ui,sans-serif}dialog::backdrop{background:#1b2c22a0}*{box-sizing:border-box}
- h2,h3{margin:0;font-family:Fraunces,Georgia,serif;line-height:1.15}h2{font-size:1.7rem}h3{font-size:1.15rem;margin:18px 0 8px}.d{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
- button{font:inherit;font-weight:800;color:inherit;border:0;border-radius:99px;background:#fff;min-height:44px;padding:6px 18px;cursor:pointer}button:focus-visible{outline:3px solid var(--a);outline-offset:2px}.r{display:flex;flex-wrap:wrap;gap:8px}[aria-pressed=true]{background:var(--a);color:#fff}.d button{background:var(--nh)}
- .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g button{padding:0 0 10px;border-radius:20px;overflow:hidden;font:700 1.08rem Fraunces,Georgia,serif}.g img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;margin-bottom:8px}.g [aria-pressed=true]{outline:4px solid var(--a)}</style><dialog aria-label="Đổi vườn"></dialog>`;
-  hop=r.querySelector('dialog');hop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target===hop)hop.close();return}if('x' in b.dataset)return hop.close();V.sfx('pick');V.set(b.dataset.k,b.dataset.v)})}
- veHop();if(!hop.open)hop.showModal()};
+ <h3>Dải vườn ở đầu mỗi bài học</h3>${nut('canh',[['on','Hiện'],['off','Ẩn']])}`}
+V.bang=host=>{bang=host;if(!host.shadowRoot){const r=host.attachShadow({mode:'open'});r.innerHTML=`<style>*{box-sizing:border-box}h3{margin:20px 0 8px;font:700 1.15rem/1.2 Fraunces,Georgia,serif}
+ button{font:800 16px/1.3 Nunito,"Be Vietnam Pro",system-ui,sans-serif;color:inherit;border:0;border-radius:99px;background:var(--soft);min-height:44px;padding:6px 18px;cursor:pointer}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.r{display:flex;flex-wrap:wrap;gap:8px}[aria-pressed=true]{background:var(--a2);color:#fff}
+ .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.g button{padding:0 0 10px;border-radius:20px;overflow:hidden;font:700 1.08rem Fraunces,Georgia,serif}.g img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:8px}.g [aria-pressed=true]{outline:4px solid var(--a2)}</style><div></div>`;
+  r.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;V.sfx('pick');V.set(b.dataset.k,b.dataset.v)})}veBang()};
 /* ---------- chữ kiểu + CSS dùng ngoài trang ---------- */
 const s=document.createElement('style');s.textContent=(window.VUON_NHA?CH.css():'')+`html[data-tet="0"] .dtet{display:none}
 .vn-loi{position:absolute;z-index:2147481500;transform:translate(-50%,-100%);background:#fffefb;color:#33291f;border-radius:20px;padding:10px 18px;font:800 17px/1.35 Nunito,"Be Vietnam Pro",sans-serif;width:max-content;max-width:min(270px,70vw);text-align:center;box-shadow:0 8px 22px #2a142044;animation:vn-loi .3s cubic-bezier(.3,1.6,.5,1)}.vn-loi::after{content:"";position:absolute;left:calc(50% + var(--mui,0px));bottom:-9px;width:18px;height:18px;margin-left:-9px;background:inherit;transform:rotate(45deg);border-radius:0 0 4px 0}@keyframes vn-loi{from{opacity:0;transform:translate(-50%,-80%) scale(.7)}}`;

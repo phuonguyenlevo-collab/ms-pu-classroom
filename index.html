@@ -6,24 +6,25 @@
 <title>Ms.Uyên (Pu) Classroom</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link id="vn-font" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="vuon/nha.css?v=1">
+<link rel="stylesheet" href="vuon/nha.css?v=1229">
 </head>
 <body>
 <!-- Khu vườn (chị duyệt 28/12/2026): cảnh, màu, sáng/tối, đồ Tết ở vuon/vuon.js (nguồn tools/vuon/); hình Tết ở tet.js -->
 <script>window.VUON_NHA=1</script>
 <script src="config.js"></script>
-<script src="tet.js?v=2"></script>
-<script src="vuon/vuon.js?v=1"></script>
-<script src="pu-music.js?v=2"></script>
+<script src="tet.js?v=1229"></script>
+<script src="vuon/vuon.js?v=1229"></script>
+<script src="pu-music.js?v=1229"></script>
+<script src="pu-chung.js?v=1229"></script>
 <script src="lessons.js"></script>
 <canvas id="sky" aria-hidden="true"></canvas>
 <section class="hero">
   <div id="canh"></div>
   <header class="top">
     <a class="logo" href="#"><i>Pu</i><b>Ms.Uyên Classroom</b></a>
-    <button class="b" id="vBtn">Đổi vườn</button>
-    <button class="b" id="nBtn"></button>
-    <button class="b" id="tetBtn"></button>
+    <button class="b" id="vBtn" hidden>Khu vườn & nhạc</button>
+    <button class="b" id="nBtn" hidden></button>
+    <button class="b" id="tetBtn" hidden></button>
     <button class="b" id="snd" aria-pressed="false" title="Bật tắt và chọn nhạc nền"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="sndt">Nhạc</span></button>
     <button class="b" id="tBtn" aria-pressed="false" title="Chế độ giáo viên">Giáo viên</button>
   </header>
@@ -66,11 +67,11 @@ const kieuOf=l=>l.kieu==='Ôn tập'||l.kieu==='Dạy học'?l.kieu:(DEF_KIEU[l.
 const XOA='Thùng rác',isDel=l=>l.kieu===XOA;
 const toA=l=>[l.g,l.mon,l.loai,l.ten,l.mota,l.id,l.path||DEF_PATH[l.id]||('bai/'+l.id+'.html'),!!l.an,l.tt||0,kieuOf(l),Array.isArray(l.files)?l.files:[]];
 const A=[];
-const GID='__kho_anh';
-function rebuild(){A.length=0;LESSONS.slice().sort((x,y)=>(x.tt||0)-(y.tt||0)).forEach(l=>{if(isDel(l)||l.id===GID)return;if(!l.an||TEACH)A.push(toA(l))})}
+const GID='__kho_anh',VID='__vuon',AN=[GID,VID];/* dòng hệ thống ẩn trong Sheet: kho ảnh, lựa chọn vườn + nhạc của cả web */
+function rebuild(){A.length=0;LESSONS.slice().sort((x,y)=>(x.tt||0)-(y.tt||0)).forEach(l=>{if(isDel(l)||AN.includes(l.id))return;if(!l.an||TEACH)A.push(toA(l))})}
 let TEACH=false,PIN=LSx.get('pu-pin','');
 rebuild();
-async function pullSheet(){if(!CFG.scriptUrl)return;try{const r=await fetch(CFG.scriptUrl+'?action=lessons');const j=await r.json();
+async function pullSheet(){if(!CFG.scriptUrl)return;try{const j=await CHUNG.tai();if(!j)return;
   if(j.lessons&&j.lessons.length){const known=new Set(j.lessons.map(l=>l.id));const extra=(window.PU_LESSONS||[]).filter(l=>!known.has(l.id));LESSONS=j.lessons.concat(extra);LSx.set('pu-lessons-cache',LESSONS);rebuild();if(typeof render==='function')render()}}catch(e){}}
 
 
@@ -104,7 +105,7 @@ PUM.onChange(setSnd);setSnd();PUM.start();
 
 /* ---------- khu vườn (vuon/vuon.js): cảnh, sáng/tối, đồ Tết ---------- */
 VUON.canh($('canh'));VUON.canh($('khung'),'khung');
-$('vBtn').onclick=()=>{SFX.tap();VUON.mo()};
+$('vBtn').onclick=()=>{SFX.tap();TVIEW='vuon';render();$('grid').scrollIntoView({behavior:'smooth',block:'start'})};
 $('nBtn').onclick=()=>{SFX.tap();VUON.set('troi',VUON.toi?'sang':'toi')};
 $('tetBtn').onclick=()=>{SFX.star();VUON.set('tet',VUON.tet?'off':'on')};
 let hoa=null;
@@ -150,7 +151,7 @@ const render=()=>{if(window.GAL)GAL.sync();
   $('count').textContent=(TEACH?'Chế độ giáo viên · ':'')+list.length+' bài · '+gi.d;
   if(YLE.includes(grade)&&!TEACH&&LSx.get('pu-yle-ok',false))$('count').insertAdjacentHTML('beforeend',' <button class="chip" id="yLock" title="Khoá lại mục Starters/Movers/Flyers trên máy này" style="margin-left:8px">🔒 Khoá lại</button>');
   $('grid').classList.toggle('teach',TEACH);
-  if(TEACH){if(TVIEW==='res'){$('grid').innerHTML=renderRes()}else if(TVIEW==='gal'&&window.GAL){$('grid').innerHTML=teachBar()+GAL.editor();GAL.bindEditor()}else{$('grid').innerHTML=renderEdit(A.filter(a=>a[0]===grade));bindEdit()}renderTabs();renderSubs();return}
+  if(TEACH){if(TVIEW==='res'){$('grid').innerHTML=renderRes()}else if(TVIEW==='vuon'){if(!$('gvVuon')){$('grid').innerHTML=renderVuon();bindVuon()}}else if(TVIEW==='gal'&&window.GAL){$('grid').innerHTML=teachBar()+GAL.editor();GAL.bindEditor()}else{$('grid').innerHTML=renderEdit(A.filter(a=>a[0]===grade));bindEdit()}renderTabs();renderSubs();return}
   let bong=0;const card=a=>`<a class="card" href="${esc(a[6])}">${VUON.CH.bloom(bong++).replace('class="fl"','class="fl on"')}<div><h3>${esc(a[3])}</h3><p><b>${esc(a[2])}</b>${a[4]?' · '+esc(a[4]):''}</p>${a[10].length?`<span class="dlb" role="button" tabindex="0" data-dl="${esc(a[5])}">📥 Tài liệu tải về (${a[10].length})</span>`:''}</div><em aria-hidden="true">›</em></a>`;
   const bySub=l=>{const ms=[...new Set(l.map(a=>a[1]))];if(ms.length<2||sub!=='Tất cả')return `<div class="grid2">${l.map(card).join('')}</div>`;
     return ms.map(m=>{const x=l.filter(a=>a[1]===m);return `<div class="msub"><span class="mic">${MI[m]||'📒'}</span>${esc(m)}<small>${x.length} bài</small></div><div class="grid2">${x.map(card).join('')}</div>`}).join('')};
@@ -176,17 +177,30 @@ const ADD='＋ Thêm mới…';
 let TVIEW='edit',RES=null;
 const modal=h=>{const d=document.createElement('div');d.className='tm';d.innerHTML=`<div class="tmc">${h}</div>`;document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)d.remove()});return d};
 async function checkPin(p){if(!CFG.scriptUrl)return true;try{const r=await fetch(CFG.scriptUrl+'?action=check&pin='+encodeURIComponent(p));const j=await r.json();return !!j.ok}catch(e){return null}}
-$('tBtn').addEventListener('click',()=>{if(TEACH){TEACH=false;$('tBtn').setAttribute('aria-pressed','false');rebuild();render();return}
+$('tBtn').addEventListener('click',()=>{if(TEACH){TEACH=false;gvNut();$('tBtn').setAttribute('aria-pressed','false');rebuild();render();return}
   const m=modal(`<h3>Chế độ giáo viên</h3><p>${CFG.scriptUrl?'Nhập mật khẩu giáo viên (đặt trong Google Apps Script).':'Chưa nối Google Sheet: thay đổi chỉ lưu trên máy này. Bấm Vào để tiếp tục.'}</p>
    <input class="tin" id="tPin" type="password" value="${esc(PIN)}" placeholder="Mật khẩu" ${CFG.scriptUrl?'':'style="display:none"'}><div class="trow"><button class="btn" id="tGo">Vào</button><span id="tMsg" class="tmsg"></span></div>`);
   const go=async()=>{const p=m.querySelector('#tPin').value.trim();m.querySelector('#tMsg').textContent='Đang kiểm tra…';const ok=await checkPin(p);
     if(ok===null){m.querySelector('#tMsg').textContent='Không kết nối được Google Sheet.';return}
     if(!ok){m.querySelector('#tMsg').textContent='Sai mật khẩu rồi cô ơi.';return}
-    PIN=p;LSx.set('pu-pin',p);TEACH=true;$('tBtn').setAttribute('aria-pressed','true');m.remove();rebuild();render();SFX.star()};
+    PIN=p;LSx.set('pu-pin',p);TEACH=true;gvNut();vCu=vKey(CHUNG.gom());$('tBtn').setAttribute('aria-pressed','true');m.remove();rebuild();render();SFX.star()};
   m.querySelector('#tGo').onclick=go;m.querySelector('#tPin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>m.querySelector('#tPin').focus(),30)});
 
 const opt=(arr,v,add)=>{const all=[...new Set(arr.concat(LESSONS.map(l=>add==='mon'?l.mon:add==='loai'?l.loai:null).filter(Boolean)).concat(v?[v]:[]))];return all.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')+(add?`<option>${ADD}</option>`:'')};
-function teachBar(){return `<div class="tbar"><b>Chế độ giáo viên</b><button class="chip" aria-pressed="${TVIEW==='edit'}" data-tv="edit">Sửa tên & phân loại</button><button class="chip" aria-pressed="${TVIEW==='gal'}" data-tv="gal">📷 Kho ảnh lớp</button><a class="chip" href="giao/soan.html" style="text-decoration:none">✉️ Giao bài tập</a><button class="chip" aria-pressed="${TVIEW==='res'}" data-tv="res">Kết quả học sinh</button><span style="flex:1"></span><span class="tmsg">${CFG.scriptUrl?'Đã nối Google Sheet':'Chưa nối Google Sheet · lưu trên máy này'}</span></div>`}
+function teachBar(){return `<div class="tbar"><b>Chế độ giáo viên</b><button class="chip" aria-pressed="${TVIEW==='edit'}" data-tv="edit">Sửa tên & phân loại</button><button class="chip" aria-pressed="${TVIEW==='vuon'}" data-tv="vuon">🌿 Khu vườn & nhạc</button><button class="chip" aria-pressed="${TVIEW==='gal'}" data-tv="gal">📷 Kho ảnh lớp</button><a class="chip" href="giao/soan.html" style="text-decoration:none">✉️ Giao bài tập</a><button class="chip" aria-pressed="${TVIEW==='res'}" data-tv="res">Kết quả học sinh</button><span style="flex:1"></span><span class="tmsg">${CFG.scriptUrl?'Đã nối Google Sheet':'Chưa nối Google Sheet · lưu trên máy này'}</span></div>`}
+/* ---------- Khu vườn & nhạc: chị chọn, cả web theo (pu-chung.js) ---------- */
+let vTin='';
+const gvNut=()=>{for(const i of['vBtn','nBtn','tetBtn'])$(i).hidden=!TEACH;PUM.gv=TEACH;closeM()};
+const vBao=t=>{vTin=t;if($('gvTin'))$('gvTin').textContent=t};
+function renderVuon(){return teachBar()+`<p class="thelp">Bấm chọn là áp dụng luôn cho <b>cả web</b>: trang chủ và mọi bài học, ai mở cũng thấy đúng vườn, đúng sáng tối và đúng bài nhạc chị chọn. Học sinh không đổi được, chỉ bật tắt tiếng trên máy của mình.</p>
+ <p class="gvtin" id="gvTin" role="status">${esc(vTin)}</p><div class="gv2"><section><h3>Hôm nay ngồi vườn nào?</h3><div id="gvVuon"></div></section><section><h3>Nhạc hôm nay</h3><div id="gvNhac">${PUM.panelHTML()}</div></section></div>`}
+function bindVuon(){VUON.bang($('gvVuon'));PUM.bindPanel($('gvNhac'))}
+/* đổi gì (kể cả nút Buổi tối, Đồ Tết, Nhạc trên đầu trang) khi đang ở chế độ Giáo viên thì tự lưu cho cả web */
+const vKey=o=>JSON.stringify(Object.assign({},o,{t:0}));let vCu='',vHen=0,vDang=false;
+function vLuu(){if(!TEACH||vKey(CHUNG.gom())===vCu)return;clearTimeout(vHen);vBao('Đang lưu cho cả web…');vHen=setTimeout(async()=>{if(vDang)return vLuu();vDang=true;const o=CHUNG.gom();vCu=vKey(o);CHUNG.dat(o);
+  let r=LESSONS.find(l=>l.id===VID);if(!r)LESSONS.push(r={id:VID,g:-1,mon:'',loai:'',ten:'Vườn và nhạc của cả web (dòng hệ thống, đừng xoá)',mota:'',an:true,tt:99998,path:'',kieu:'',files:[]});r.files=[o];
+  const s=await saveSheet();vDang=false;if(/lỗi|không lưu/i.test(s)){vCu='';vBao(s+'. Chị bấm chọn lại giúp em nha.')}else vBao(CFG.scriptUrl?'Đã áp dụng cho cả web lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+'. Học sinh mở hoặc tải lại trang là thấy.':s)},900)}
+VUON.onChange(vLuu);PUM.onChange(vLuu);
 function renderEdit(list){return teachBar()+`<p class="thelp">Sửa trực tiếp trong ô. <b>Sắp xếp:</b> kéo biểu tượng ⠿ hoặc bấm ▲▼ để đổi chỗ bài. <b>Ôn tập / Dạy học</b> quyết định bài nằm ở mục nào trên trang chủ. Môn và Loại chọn "＋ Thêm mới…" để tự đặt tên mới. Đổi khối để chuyển bài sang khối khác. Tick "Ẩn" để học sinh không thấy bài; bài đã ẩn sẽ có nút <b>🗑 Xoá</b> (bài xoá nằm trong <b>Thùng rác</b>, khôi phục lại được). Xong bấm <b>Lưu thay đổi</b>.</p>
  <div class="scroll"><table class="tt"><thead><tr><th></th><th>Thứ tự</th><th>Tên bài</th><th>Mô tả</th><th>Khối</th><th>Ôn tập / Dạy học</th><th>Môn</th><th>Loại</th><th>Tài liệu</th><th>Ẩn</th><th></th></tr></thead><tbody>${list.map(a=>{const id=a[5];return `<tr data-id="${esc(id)}" draggable="true">
  <td class="h" title="Kéo để đổi chỗ">⠿</td><td><div class="mv"><button data-mv="-1" title="Lên trên">▲</button><button data-mv="1" title="Xuống dưới">▼</button></div></td><td><input class="ti" data-f="ten" value="${esc(a[3])}"></td><td><input class="ti" data-f="mota" value="${esc(a[4])}"></td>
@@ -259,7 +273,7 @@ function bindEdit(){
   $('grid').querySelectorAll('[data-files]').forEach(b=>b.onclick=()=>{SFX.tap();filesP(b.dataset.files)});
   $('grid').querySelectorAll('[data-xoa]').forEach(b=>b.onclick=()=>{SFX.tap();delLesson(b.dataset.xoa)});
   $('tTrash').onclick=()=>{SFX.tap();trashP()};
-  $('tReset').onclick=()=>{const gk=LESSONS.find(l=>l.id===GID);LESSONS=(window.PU_LESSONS||[]).map(l=>Object.assign({},l));if(gk)LESSONS.push(gk);LSx.set('pu-lessons-cache',null);rebuild();render();$('tSaved').textContent='Đã về mặc định, bấm Lưu để cập nhật Sheet'};
+  $('tReset').onclick=()=>{const gk=LESSONS.filter(l=>AN.includes(l.id));LESSONS=(window.PU_LESSONS||[]).map(l=>Object.assign({},l));LESSONS.push(...gk);LSx.set('pu-lessons-cache',null);rebuild();render();$('tSaved').textContent='Đã về mặc định, bấm Lưu để cập nhật Sheet'};
 }
 async function loadRes(){if(!CFG.scriptUrl){RES=LSx.get('pu-queue',[]);return}
   try{const r=await fetch(CFG.scriptUrl+'?action=results&pin='+encodeURIComponent(PIN));const j=await r.json();RES=j.rows||[];if(j.error)RES={error:j.error}}catch(e){RES={error:'Không tải được kết quả'}}}
@@ -281,6 +295,6 @@ pullSheet();
 
 }
 </script>
-<script src="gallery.js?v=5"></script>
+<script src="gallery.js?v=6"></script>
 </body>
 </html>

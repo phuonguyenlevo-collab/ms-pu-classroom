@@ -8,3 +8,5 @@ Engine chung `bai/nen-tang/core.js` + `core.css`; mỗi chủ điểm 1 thư m�
 4. Khung bên trong bài: mỗi cảnh thêm `.tên .stagew`, `.tên .pgx` và kiểu chữ cái A B C D ở cuối `core.css`. Sửa file chung thì tăng `?v=` trong index.html của MỌI bài. Class hoạt hình của cảnh luôn viết `svg .x` để không trùng class của bài.
 
 Câu sửa lỗi (`fx`): lỗi gồm nhiều chữ thì nối bằng `~` trong `q` để thành một cụm bấm được, ví dụ q `If it will~snow, we will~make a snowman.`, w `will snow`, a `snows`. Nối luôn vài cụm đúng để HS không đoán ra chỗ sai.
+
+Thẻ html của bài: `<html … data-notone="khung" data-novuon>` (giữ cảnh riêng, buổi tối tự dịu theo lựa chọn của chị). Chép index.html của bài gần nhất là có sẵn.

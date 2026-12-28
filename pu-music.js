@@ -7,6 +7,10 @@ if(window.PUM)return;
 const LS={g(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const CFG=window.PU_CONFIG||{};
 const S={on:LS.g('pu-music','off')==='on',src:LS.g('pu-music-src',CFG.musicYT?'yt':'box'),yt:LS.g('pu-music-yt',CFG.musicYT||''),vol:+LS.g('pu-music-vol','45')};
+/* pu-chung.js: nhạc chị chọn cho cả web. Ai mở web cũng theo; trên từng máy chỉ bật tắt và chỉnh to nhỏ, tới khi chị chọn lại (pu-nhac-rieng nhớ máy này đã tự chỉnh từ lần chọn nào) */
+const NC=()=>{try{const o=JSON.parse(LS.g('pu-chung','null'));return o&&o.nhac?Object.assign({t:o.t},o.nhac):null}catch(e){return null}};
+const tuChung=o=>{if(!o)return;const r=LS.g('pu-nhac-rieng','')===String(o.t||(NC()||{}).t);if(!r){S.on=!!o.on;if(isFinite(o.vol))S.vol=+o.vol;if(isFinite(o.tnvol))S.tnvol=+o.tnvol;LS.s('pu-music',S.on?'on':'off')}S.src=o.src==='yt'?'yt':'box';S.yt=o.yt||'';S.bai=o.bai||'vuon';S.tn=o.tn||'vuon'};
+const rieng=()=>{const c=NC();if(c&&!PUM.gv)LS.s('pu-nhac-rieng',c.t)};
 const subs=[];const emit=()=>subs.forEach(f=>{try{f(S)}catch(e){}});
 
 /* ---------- đọc link YouTube ---------- */
@@ -24,7 +28,7 @@ function parseYT(u){u=String(u||'').trim();if(!u)return null;
 const NH={'n-vuon':['Sáng trong vườn','Hộp nhạc và đàn hạc',77.142],'n-dong':['Gió trên đồng cỏ','Piano êm, guitar rải, sáo xa',76.19],'n-lang':['Đường làng chiều','Guitar gỗ và sáo trúc',69.565],'n-ho':['Chiều bên hồ','Đàn tranh, đàn hạc, chuông gió',80],'n-mua':['Mưa nhẹ hiên nhà','Một mình piano, thật khẽ',82.758],'n-nang':['Nắng vườn cây','Guitar vui nhẹ, sáo huýt',65.454],'n-tet':['Xuân về trong vườn','Đàn tranh và sáo cho ngày Tết',66.666],'n-cho':['Chợ hoa ngày Tết','Bài nhạc Tết trước đây',0]};
 const TN={vuon:'Theo vườn','tn-dong':'Chim và gió','tn-vuon':'Suối chảy','tn-mua':'Mưa nhẹ','tn-lang':'Chiều quê','tn-dem':'Dế đêm',tat:'Tắt'},LUAN=['n-vuon','n-dong','n-lang','n-ho','n-mua','n-nang'];
 S.bai=LS.g('pu-nhac-bai','vuon');if(S.bai!=='vuon'&&S.bai!=='luan'&&!NH[S.bai])S.bai='vuon';
-S.tn=LS.g('pu-nhac-tn','vuon');if(!TN[S.tn])S.tn='vuon';S.tnvol=+LS.g('pu-nhac-tnvol','60');
+S.tn=LS.g('pu-nhac-tn','vuon');if(!TN[S.tn])S.tn='vuon';S.tnvol=+LS.g('pu-nhac-tnvol','60');tuChung(NC());if(S.bai!=='vuon'&&S.bai!=='luan'&&!NH[S.bai])S.bai='vuon';if(!TN[S.tn])S.tn='vuon';
 const ROOT=(document.currentScript&&document.currentScript.src||'').replace(/[^/]*$/,'');
 let AC=null,GN=null,GT=null,luan=+LS.g('pu-nhac-luan','0')||0,luanT=null,posI=null;const cur={},BUF={};
 const VU=()=>window.VUON,vuon=()=>VU()?VU().vuon:{nhac:'n-vuon',tn:'tn-vuon'};
@@ -80,20 +84,23 @@ function apply(){noiVuon();if(!S.on){boxStop();ytStop();return}
 const PUM=window.PUM={
   get state(){return Object.assign({},S,{err:ytErr,playing:S.on})},
   on:()=>S.on,
-  set(v){S.on=!!v;LS.s('pu-music',S.on?'on':'off');apply();emit()},
+  gv:false,/* true = đang ở chế độ Giáo viên: hiện đủ phần chọn bài */
+  chung(o){const cu=JSON.stringify(S),b=S.on;tuChung(o);if(JSON.stringify(S)===cu)return;boxVol();if(b||S.on)PUM.start(true);emit()},
+  set(v){rieng();S.on=!!v;LS.s('pu-music',S.on?'on':'off');apply();emit()},
   toggle(){PUM.set(!S.on)},
-  setVolume(v){S.vol=Math.max(0,Math.min(100,+v||0));LS.s('pu-music-vol',S.vol);boxVol();try{YP&&YP.setVolume&&YP.setVolume(S.vol)}catch(e){}emit()},
+  setVolume(v){rieng();S.vol=Math.max(0,Math.min(100,+v||0));LS.s('pu-music-vol',S.vol);boxVol();try{YP&&YP.setVolume&&YP.setVolume(S.vol)}catch(e){}emit()},
   setSource(src,link){if(link!==undefined){S.yt=String(link).trim();LS.s('pu-music-yt',S.yt)}S.src=src==='yt'?'yt':'box';LS.s('pu-music-src',S.src);if(S.src==='yt'&&!parseYT(S.yt)){ytErr=S.yt?'Link YouTube chưa đúng':'';}if(S.on)apply();emit()},
   chon(bai){S.bai=NH[bai]||bai==='luan'?bai:'vuon';LS.s('pu-nhac-bai',S.bai);if(S.src!=='box')PUM.setSource('box');else if(S.on)apply();emit()},
   chonTN(t){S.tn=TN[t]?t:'vuon';LS.s('pu-nhac-tn',S.tn);if(S.on)apply();emit()},
-  volTN(v){S.tnvol=Math.max(0,Math.min(100,+v||0));LS.s('pu-nhac-tnvol',S.tnvol);boxVol();emit()},
+  volTN(v){rieng();S.tnvol=Math.max(0,Math.min(100,+v||0));LS.s('pu-nhac-tnvol',S.tnvol);boxVol();emit()},
   parseYT,
   onChange(f){subs.push(f)},
   /* bắt đầu phát sau khi người dùng đã bấm vào trang (trình duyệt cho phép phát tiếng) */
-  start(){if(!S.on)return;apply();const go=()=>{document.removeEventListener('pointerdown',go,true);if(S.on){apply()}};document.addEventListener('pointerdown',go,true)},
+  start(ep){if(!S.on){if(ep)apply();return}apply();const go=()=>{document.removeEventListener('pointerdown',go,true);if(S.on){apply()}};document.addEventListener('pointerdown',go,true)},
   /* khung chỉnh nhạc: on/off · nguồn · link YouTube · âm lượng */
   panelHTML(){const n=S.src==='yt'?'':baiNao(),yt=S.src==='yt',b=(k,v,t,p,m='')=>`<button data-${k}="${v}" aria-pressed="${!!p}">${t}${m?`<small>${m}</small>`:''}</button>`,
-   sl=(m,t,v)=>`<label>${t}<input type="range" min="0" max="100" step="1" value="${v}" data-m="${m}"><b>${v}%</b></label>`;return `<div class="pum">
+   sl=(m,t,v)=>`<label>${t}<input type="range" min="0" max="100" step="1" value="${v}" data-m="${m}"><b>${v}%</b></label>`;if(!PUM.gv)return `<div class="pum"><div class="pum-r"><button class="pum-on" data-m="tog" aria-pressed="${S.on}">${S.on?'🎵 Đang bật':'🔇 Đang tắt'}</button><b>${yt?'Nhạc cô chọn hôm nay':NH[n][0]}</b></div><div class="pum-err">${ytErr}</div>
+  <div class="pum-vol">${sl('vol','Nhạc',S.vol)}${yt?'':sl('tnvol','Thiên nhiên',S.tnvol)}${VU()?sl('fx','Tiếng đúng, sai',VU().volFx()):''}</div></div>`;return `<div class="pum">
   <div class="pum-r"><button class="pum-on" data-m="tog" aria-pressed="${S.on}">${S.on?'🎵 Đang bật':'🔇 Đang tắt'}</button></div>
   <div class="pum-r pum-src">${b('src','box','🌿 Nhạc vườn',!yt)}${b('src','yt','▶️ YouTube',yt)}</div>
   <div class="pum-yt" ${yt?'':'hidden'}><input class="pum-link" type="url" placeholder="Dán link YouTube vào đây (video hoặc playlist)" value="${(S.yt||'').replace(/"/g,'&quot;')}"><button data-m="yt">Phát</button></div>
@@ -102,7 +109,7 @@ const PUM=window.PUM={
   <h4>Hoặc chọn một bài nghe hoài</h4><div class="pum-g">${Object.entries(NH).map(([k,v])=>b('bai',k,v[0],S.on&&k===n,v[1])).join('')}</div>
   <h4>Tiếng thiên nhiên</h4><div class="pum-r">${Object.entries(TN).map(([k,t])=>b('tn',k,t,k===S.tn)).join('')}</div></div>
   <div class="pum-vol">${sl('vol','Nhạc',S.vol)}${yt?'':sl('tnvol','Thiên nhiên',S.tnvol)}${VU()?sl('fx','Tiếng đúng, sai',VU().volFx()):''}</div>
-  <div class="pum-note">Máy này nhớ lựa chọn. Sang bài khác nhạc vẫn phát tiếp.</div></div>`},
+  <div class="pum-note">Sang bài khác nhạc vẫn phát tiếp.</div></div>`},
   bindPanel(root){if(!root)return;const q=s=>root.querySelector(s);
     const rerender=()=>{const n=q('.pum');if(!n)return;const w=document.createElement('div');w.innerHTML=PUM.panelHTML();n.replaceWith(w.firstElementChild);gan()};
     const goYT=()=>{const l=q('.pum-link').value.trim();if(!parseYT(l)){ytErr='Link YouTube chưa đúng, chị copy link trên thanh địa chỉ của video nha';q('.pum-err').textContent=ytErr;return}PUM.setSource('yt',l);if(!S.on)PUM.set(true);rerender()};
@@ -115,7 +122,7 @@ const PUM=window.PUM={
         else if(d.tn){PUM.chonTN(d.tn);if(!S.on)PUM.set(true);rerender()}};
       p.oninput=e=>{const i=e.target,m=i.dataset.m;if(!m)return;i.nextElementSibling.textContent=i.value+'%';if(m==='vol')PUM.setVolume(i.value);else if(m==='tnvol')PUM.volTN(i.value);else if(m==='fx')VU().volFx(i.value)};
       p.onchange=e=>{if(e.target.dataset.m==='fx')VU().sfx('ok')};
-      q('.pum-link').onkeydown=e=>{if(e.key==='Enter')goYT()}};
+      if(q('.pum-link'))q('.pum-link').onkeydown=e=>{if(e.key==='Enter')goYT()}};
     gan();PUM.onChange(()=>{const e=q('.pum-err');if(e)e.textContent=ytErr});}
 };
 /* CSS khung nhạc */

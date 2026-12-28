@@ -244,3 +244,6 @@ svg .bub{animation:bub 5s ease-in infinite}@keyframes bub{0%{transform:translate
 /* hết fest */
 @media(max-width:640px){.run{padding-inline:.9rem}.rope{order:3;flex:1 1 100%}.stagew,.pgx{padding:1rem .8rem 1.1rem}.stagew{margin-block:0!important}.river .stagew::before,.river .stagew::after,.river .pgx::before,.river .pgx::after{left:-16px;right:-16px}.train .stagew::before,.train .pgx::before{left:-20px;right:-20px}.pgx{width:calc(100% - 1.8rem);margin-bottom:190px}}
 @media(prefers-reduced-motion:reduce){.hero{animation:none}}
+
+/* buổi tối (chị chọn ở Giáo viên → Khu vườn & nhạc): cảnh sau bài dịu xuống */
+@media screen{html[data-dem="1"] #scn svg{filter:brightness(.42) saturate(.85)}html[data-dem="1"] .map>svg{filter:brightness(.55) saturate(.9)}}
