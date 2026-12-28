@@ -87,7 +87,12 @@ function mark(n,k,f){const a=steps(n)[k].ok;f(uS(n));const b=steps(n)[k].ok;if(!
 const finish=(n,k)=>`<div class="res g"><b class="t">Xong chặng này!</b>Căn phòng của bạn vừa có thêm ${CART.IT.find(x=>x[0]===k)[1]}.<div class="row mt"><a class="b pri" href="#/u${n}">Xem căn phòng</a></div></div>`;
 
 /* ================= HỘI THOẠI 3D ================= */
-let Stg=null;async function stage(el){if(Stg)return new Stg(el);try{Stg=(await import('./stage.js?v=3')).Stage;return new Stg(el)}catch(e){console.warn(e);el.insertAdjacentHTML('afterbegin','<div class="mu" style="padding:40px;color:#fff;text-align:center">Máy này không mở được hình 3D, bạn vẫn nghe và đọc lời thoại bình thường.</div>');return{set(){},line(){},start(){},stop(){},dispose(){}}}}
+/* Sân khấu 3D. Cảnh dựng không được (file cũ còn trong bộ nhớ trình duyệt) thì tải lại stage.js 1 lần; vẫn hỏng thì báo bằng chữ, không để khung đen. */
+let Stg=null;const SV='./stage.js?v=4';
+async function stage(el,name){
+  const mk=async u=>{const C=Stg||(await import(u)).Stage,x=new C(el);try{x.set(name)}catch(e){Stg=null;x.dispose();throw e}Stg=C;return x};
+  for(const u of [SV,SV+'&r='+Date.now()])try{return await mk(u)}catch(e){console.warn(e)}
+  el.insertAdjacentHTML('afterbegin','<div class="mu" style="padding:40px;color:#fff;text-align:center">Máy này không mở được hình 3D, bạn vẫn nghe và đọc lời thoại bình thường.</div>');return{set(){},line(){},start(){},stop(){},dispose(){}}}
 const NM=['Hana','Zoe'],env=l=>{const e=AU[CK.id(l.x,l.s?'b':'h')];return typeof e==='string'?e:''};
 const subHTML=(l,o)=>`<b class="nm">${NM[l.s]}</b><span lang="en">${esc(l.x).replace(/\{(.+?)\}/g,(m,a)=>`<mark data-k="${l.k}" role="button" tabindex="0">${a}</mark>`)}</span>${o.vi?`<span class="vn">${esc(l.v)}</span>`:''}`;
 function vTalk(n){const D=U(n),u=uS(n);let t=D.talk.findIndex((_,i)=>!u.talk[i]);if(t<0)t=0;let i=-1,play=false,st,rate=LS.g('co-rate',1),vi=LS.g('co-vi',false),seen=new Set(),tm=0,dead=false;
@@ -103,7 +108,7 @@ function vTalk(n){const D=U(n),u=uS(n);let t=D.talk.findIndex((_,i)=>!u.talk[i])
   $('#p0').onclick=go;$('#pp').onclick=()=>play?stop():go();$('#nx').onclick=()=>{if(i<0)return go();say(Math.min(i+1,T().l.length))};$('#pv').onclick=()=>i>0&&say(i-1);$('#rp').onclick=()=>i>=0&&say(i);
   $('#rt').onclick=()=>{rate=rate===1?.8:1;LS.s('co-rate',rate);if(cur)cur.playbackRate=rate;btn()};$('#vn').onclick=()=>{vi=!vi;LS.s('co-vi',vi);sub();btn()};
   $('.cine').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){stop();mini(n,+b.dataset.k)}});
-  btn();eps();chips();stage($('#sg')).then(x=>{if(dead)return x.dispose();st=x;st.set(T().set);st.start();$('#p0 span').textContent='▶ '+T().t;if(window.__co)window.__st=st});
+  btn();eps();chips();stage($('#sg'),T().set).then(x=>{if(dead)return x.dispose();st=x;st.set(T().set);st.start();$('#p0 span').textContent='▶ '+T().t;if(window.__co)window.__st=st});
   onLeave(()=>{dead=true;clearTimeout(tm);hush();if(st)st.dispose()})}
 function mini(n,k){const c=U(n).c[k],u=uS(n);ask(`<div class="row" style="flex-wrap:nowrap"><div style="width:6em;flex:none">${ic(c.e).replace('<img','<img style="width:100%;height:auto"')}</div><div><h2 lang="en">${esc(c.w)}</h2><div class="mu">/${c.i}/</div><b>${c.vi}</b></div></div><p>${c.how}</p><ul class="exs"><li>${vb(c.ex[0][0])}<div><span lang="en">${hl(c.ex[0][0],c)}</span><em>${c.ex[0][1]}</em></div></li></ul><div class="row mt">${vb(c.w)}<button class="b grn" id="sv">${u.list[k]?'Đã có trong vườn':'Trồng vào vườn hoa'}</button><button class="b" data-x>Đóng</button></div>`);voice(c.w);$('#sv').onclick=()=>{u.list[k]=1;save();snd('pop');dlg.close();toast('Đã trồng “'+c.w+'” vào vườn hoa từ vựng.')}}
 
@@ -154,7 +159,7 @@ function vSay(n){const D=U(n);let mode='rep',p=0,rec=null;const ord=D.sets.flatM
     const mv=d=>{p=(p+d+ord.length)%ord.length;draw();voice(D.c[ord[p]].ex[p%2][0])};$('#pv').onclick=()=>mv(-1);$('#nx').onclick=()=>mv(1);$('#hr').onclick=()=>voice(e[0]);$('#sl').onclick=()=>voice(e[0],{r:.72});
     $('#dn').onclick=()=>{ok1('r'+k);snd('ok');mv(1)};$('#mi').onclick=()=>{rec=listen($('#mi'),(a,er)=>{if(!$('#sx')||$('#sx').closest('[data-dead]'))return;if(!a){$('#rs').innerHTML=`<div class="res y">${micErr(er)}</div>`;return}const r=heard(a,e[0]),pc=Math.round(r.s*100),g=r.s>=.75;$('#sx').innerHTML=r.h;snd(g?'ok':'no');if(g)ok1('r'+k);$('#rs').innerHTML=`<div class="res ${g?'g':'y'}"><b class="t">${pc>=95?'Nghe rất rõ!':g?'Tốt lắm!':'Thử lại một lần nữa nhé.'}</b>Máy nghe đúng ${pc}% số từ. ${pc<100?'Chữ gạch đỏ là từ máy chưa nghe ra, có thể do micro.':''}</div>`})}}
   async function role(){let t=0,me=0,i=-1;$('#bd').innerHTML=`<div class="cine"><div><div class="stage" id="sg"><div class="sub" id="sb" hidden></div></div><div class="ctl" id="cl"></div><div id="rs"></div></div><div class="eps" id="ep"></div></div>`;
-    const x=await stage($('#sg'));if(dead||mode!=='role'||!$('#sg')){x.dispose();return}st=x;let tm=0,run=0;
+    const x=await stage($('#sg'),D.talk[t].set);if(dead||mode!=='role'||!$('#sg')){x.dispose();return}st=x;let tm=0,run=0;
     const L=()=>D.talk[t].l,menu=()=>{i=-1;run++;clearTimeout(tm);hush();st.set(D.talk[t].set);st.start();st.line(null);$('#sb').hidden=true;$('#rs').innerHTML='';$('#ep').innerHTML=D.talk.map((q,j)=>`<button class="ep ${j===t?'on':''}" data-t="${j}"><i>${j+1}</i><b>${q.t}</b><small>${q.l.length} câu</small></button>`).join('');$$('[data-t]').forEach(b=>b.onclick=()=>{t=+b.dataset.t;menu()});$('#cl').innerHTML=`<b>Bạn muốn đóng vai ai?</b>${NM.map((m,j)=>`<button class="b pri" data-r="${j}">${m}</button>`).join('')}`;$$('[data-r]').forEach(b=>b.onclick=()=>{me=+b.dataset.r;ac();go(0)})};
     const go=j=>{const r=++run;clearTimeout(tm);hush();i=j;$('#rs').innerHTML='';if(j>=L().length){st.line(null);$('#sb').hidden=true;snd('win');petals();$('#cl').innerHTML=`<div class="res g" style="width:100%"><b class="t">Bạn vừa đóng trọn vai ${NM[me]}!</b><div class="row mt"><button class="b pri" id="ot">Đổi vai</button><button class="b" id="mn">Chọn đoạn khác</button></div></div>`;$('#ot').onclick=()=>{me=1-me;go(0)};$('#mn').onclick=menu;return}
       const l=L()[j];$('#sb').hidden=false;$('#sb').innerHTML=subHTML(l,{vi:l.s===me});
