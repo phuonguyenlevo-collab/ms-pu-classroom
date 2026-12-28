@@ -254,7 +254,7 @@ select{border:2px solid var(--coc);border-radius:10px;background:#fff;padding:6p
 </div>
 <div id="pop" hidden></div>
 <dialog id="dlg"></dialog>
-<script src="../pu-kho.js"></script><script src="../config.js"></script><script src="shadow-voc.js?v=2"></script><script src="shadow-audio.js?v=2"></script><script defer src="shadow-ipa.js"></script><script src="shadow-garden.js?v=2"></script>
+<script src="../pu-kho.js"></script><script src="../config.js"></script><script src="shadow-voc.js?v=2"></script><script src="shadow-audio.js?v=2"></script><script defer src="shadow-ipa.js"></script><script src="shadow-garden.js?v=3"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -447,7 +447,7 @@ function drawList(){
 function scrollCur(){const l=$('#list'),c=l.querySelector('.cur');if(c){const y=l.scrollTop+c.getBoundingClientRect().top-l.getBoundingClientRect().top-l.clientHeight/2+c.offsetHeight/2;l.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches||Math.abs(y-l.scrollTop)>l.clientHeight*2?'auto':'smooth'})}}
 /* phụ đề Việt nằm ở dòng cuối của câu, nên dòng giữa câu mượn của dòng cuối */
 let viOn=LS.get('vi',true);const hasVi=()=>!!(S.cues&&S.cues.some(c=>c.v));
-const subOf=i=>{for(let j=i;j<U.length&&j<i+8;j++){if(U[j].s)return U[j].s;if(!U[j].p||/[.?!]["”’')\]]*$/.test(U[j].x))return''}return''};
+const subOf=i=>{for(let j=i;j<U.length&&j<i+14;j++)if(U[j].s)return U[j].s;return''};
 function show(){
   const u=U[cur];hintN=0;solved=false;say('');$('#inp').value='';btn();
   $('#chips').innerHTML=$('#cards').innerHTML='';const sv=viOn&&u?subOf(cur):'';$('#tvi').textContent=sv;$('#tvi').hidden=!sv;

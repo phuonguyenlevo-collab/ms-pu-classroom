@@ -143,7 +143,15 @@ function penPad(c,onInk){const x=c.getContext('2d');let len=0,last=null,id=null,
 
 /* ---------- phụ đề tiếng Việt ----------
    Chị dán bản chép lời tiếng Việt của YouTube (có mốc giờ). Mỗi đoạn được chia về từng câu tiếng Anh cùng khoảng giờ:
-   số câu hai bên bằng nhau thì ghép từng câu, không thì để cả đoạn. cue.v nằm ở dòng cuối của câu. */
+   rồi ghép từng câu theo thứ tự bằng pair(). cue.v nằm ở dòng cuối của câu. */
+/* ghép câu Anh với câu Việt theo đúng thứ tự, dựa vào độ dài: 1-1 là chính, khi người dịch gộp hoặc tách câu thì ghép 2-1, 1-2… Trả về [câu Anh đầu, số câu Anh, câu Việt đầu, số câu Việt] */
+function pair(A,B){
+  const n=A.length,m=B.length,sum=a=>a.reduce((x,y)=>x+y,0),k=sum(B)/sum(A),D=Array.from({length:n+1},()=>Array(m+1).fill(null));D[0][0]={c:0};
+  for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){if(!D[i][j])continue;
+    for(let a=1;a<=n-i;a++)for(let b=1;b<=m-j;b++){if(a>1&&b>1&&!(a===2&&b===2))continue;
+      const x=sum(A.slice(i,i+a))*k,y=sum(B.slice(j,j+b)),c=D[i][j].c+Math.abs(x-y)/Math.sqrt(x+y)+(a+b-2)*1.6,o=D[i+a][j+b];
+      if(!o||c<o.c)D[i+a][j+b]={c,i,j,a,b}}}
+  const R=[];for(let i=n,j=m;i>0;){const o=D[i][j];R.unshift([o.i,o.a,o.j,o.b]);i=o.i;j=o.j}return R}
 function viMerge(txt){
   const B=stamped(txt);if(!B)return null;let cred='';
   const G=B.map(o=>({t:o.t,x:o.x.replace(/\s+/g,' ').trim()})).filter(o=>{const m=/^(translator|người dịch|reviewer|biên dịch)\s*:/i.test(o.x);if(m)cred=o.x;return !m});
@@ -153,7 +161,7 @@ function viMerge(txt){
   g.forEach((ix,k)=>{const x=(carry+' '+G[k].x.replace(/\([^)]*\)/g,' ')).replace(/\s+/g,' ').trim();if(!x)return;if(!ix.length){carry=x;return}carry='';hit+=ix.length;
     const E=[];let a=[];ix.forEach(i=>{a.push(i);if(end.test(C[i].x.replace(/\([^)]*\)\s*$/,'').trim())){E.push(a);a=[]}});if(a.length)E.push(a);
     const W=(x.match(/[^.?!…]+(?:[.?!…]+["”’')\]]*|$)/g)||[x]).map(s=>s.trim()).filter(Boolean);
-    if(W.length===E.length)E.forEach((e,j)=>out[e[e.length-1]]=W[j]);else out[ix[ix.length-1]]=x});
+    pair(E.map(e=>e.reduce((n,i)=>n+C[i].x.length,0)),W.map(s=>s.length)).forEach(([i,a,j,b])=>{const e=E[i+a-1];out[e[e.length-1]]=W.slice(j,j+b).join(' ')})});
   return hit<C.filter(c=>c.p).length*.8?null:{out,cred}}
 function viDialog(){
   dlg.innerHTML='<h2>Thêm phụ đề tiếng Việt</h2><ol><li>Mở <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+clip.id+'"><b>video trên YouTube</b></a>, để YouTube tiếng Việt như bình thường.</li><li>Dưới tên kênh bấm <b>...thêm</b>, kéo xuống bấm <b>Hiện bản chép lời</b>. Chữ hiện ra phải là tiếng Việt.</li><li>Bôi đen từ câu đầu đến câu cuối, có cả mốc giờ, nhấn <kbd>Ctrl</kbd>+<kbd>C</kbd> rồi dán vào đây.</li></ol><textarea class="paste" id="vt" placeholder="Bấm vào ô này rồi nhấn Ctrl + V"></textarea><div class="msg b" id="vm" role="status"></div><div class="bar"><button class="btn grn" data-ok>Ghép phụ đề Việt</button>'+(hasVi()?'<button class="btn" data-del>Gỡ phụ đề</button>':'')+'<button class="btn" data-x>Đóng</button></div>';
