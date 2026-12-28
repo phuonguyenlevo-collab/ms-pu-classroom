@@ -99,9 +99,11 @@ const dande=n=>sv('-130 -150 260 330',`<path d="M0 180C-14 110 8 60 0 0" stroke=
 const ground=id=>{const P=PAL[id],cs=CSAC[id];return sv('0 0 1600 120',`<path d="M0 50Q200 26 420 46T860 40T1260 48T1600 36V120H0Z" fill="${P.h[2]}"/><path d="M0 74Q260 54 560 72T1100 66T1600 70V120H0Z" fill="${P.h[3]}"/>${N(40,i=>at(12+i*40.5,118-(i*7)%9,.62,[()=>VP.tulip(46,cs[i%4]),()=>VP.co(28,V.GR[i%4]),()=>VP.cuc(36,cs[(i+1)%4]),()=>VP.anh(48,cs[(i+2)%4]),()=>VP.co(26,V.GR[(i+2)%4])][i%5]()))}`,'land','none')};
 /* biến màu cho giao diện, sinh từ bảng màu */
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),tr=(a,b,k)=>'#'+rgb(a).map((v,i)=>Math.round(v*(1-k)+rgb(b)[i]*k).toString(16).padStart(2,'0')).join('');
-const css=()=>Object.entries(GD).map(([id,P])=>{const u=P.ui,n=P.nsky[0]==='#152544'?['#1d3237','#294147','#37535a','#456269','#bdd0c8']:['#2a2846','#383557','#49466d','#5a5681','#cdc7e0'];
+/* màu buổi tối: giấy, thẻ, nền nhạt, viền, chữ phụ */
+const dem=P=>P.nsky[0]==='#152544'?['#1d3237','#294147','#37535a','#456269','#bdd0c8']:['#2a2846','#383557','#49466d','#5a5681','#cdc7e0'];
+const css=()=>Object.entries(GD).map(([id,P])=>{const u=P.ui,n=dem(P);
  return `[data-s=${id}]{--paper:${u[0]};--card:#fffefb;--ink:${u[1]};--mut:${u[2]};--acc:${u[3]};--hot:${P.a2};--soft:${u[4]};--line:${u[5]};--g:${P.h[3]};--a2:${P.a2};--sk:${P.sky[0]};--cp:${u[3]};--cs:${u[4]}}[data-s=${id}] .fld{--gt:${P.h[4]};--gb:${tr(P.h[1],P.h[2],.3)};--gi:#17301a}
 [data-n="1"][data-s=${id}]{--paper:${n[0]};--card:${n[1]};--soft:${n[2]};--line:${n[3]};--mut:${n[4]};--ink:#f6f3e2;--acc:#ffd98a;--acT:#33301b;--hot:#ffc9a4;--g:${tr(P.h[4],'#26364a',.55)}}[data-n="1"][data-s=${id}] .fld{--gt:${tr(P.h[4],'#25324d',.62)};--gb:${tr(P.h[4],'#2b3352',.76)};--gi:#f6f3e2}`}).join('\n');
 const con=id=>{const k=PAL[id].con;return k==='meo'?sv('-44 -90 92 98',DG.meo(),'shp'):k==='nhim'?sv('-46 -52 92 62',DG.nhim,'shp'):k==='ga'?sv('-46 -80 92 88',DG.ga(),'shp'):sv('-42 -52 84 60',DG.chim(),'shp')};
-window.CH={goc:u=>{GOC=u},defs:()=>GR.replace(/<\/?defs>/g,'')+V.defs(),PAL,GD,css,con,scene,hold,spot,bloom,dande,ground,cloud:()=>sv("-115 -60 230 90",cloud(0,0,1,1),"cld"),mai:()=>sv('-12 -12 24 24',mai(0,0,10),'',''),AC};
+window.CH={goc:u=>{GOC=u},defs:()=>GR.replace(/<\/?defs>/g,'')+V.defs(),PAL,GD,css,dem,con,scene,hold,spot,bloom,dande,ground,cloud:()=>sv("-115 -60 230 90",cloud(0,0,1,1),"cld"),mai:()=>sv('-12 -12 24 24',mai(0,0,10),'',''),AC};
 })();
