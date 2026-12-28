@@ -1,0 +1,198 @@
+U 52~Success and failure~Thành công rực rỡ, thất bại thảm hại, và cả những lần hụt chân dễ thương. Bộ cụm cho mọi bài kể chuyện đời.
+S Thành công~Thành công lớn, thành tựu, bước đột phá, thắng lợi.
+S Nỗ lực~Tiến bộ, tận dụng, hưởng thành quả, được nể trọng.
+S Thất bại~Thất bại thảm hại, thi rớt, hỏng bét, dập tắt hy vọng.
+S Ở giữa~Có tố chất, cố gắng, bài học, cơ hội thứ hai.
+K a crowning achievement~thành tựu đỉnh cao
+K a spectacular failure~thất bại ngoạn mục
+K doomed to failure~chắc chắn thất bại
+K bring out the best in sb~khơi dậy điều tốt nhất ở ai
+K highly effective~cực kỳ hiệu quả
+K go bankrupt~phá sản
+C a great success~ə ˌɡreɪt səkˈses~thành công lớn~trophy~1~be a great / huge / brilliant success~Một sự kiện thành công: a success (đếm được).~Động từ succeed IN doing. Tính từ successful.~a great successful~a great success~suc-CESS.~((great|huge|big|brilliant|real|enormous) success|succeed|(a|the|of|to|her|his) success)
+E The party was a great success. We lost the piano.~Bữa tiệc thành công rực rỡ. Tụi mình mất cây đàn piano.
+E My soufflé was a huge success with the dog.~Món soufflé của mình thành công lớn với con chó.
+E A brilliant success! Nobody fell in this year!~Thành công rực rỡ! Năm nay không ai té xuống nước!
+E Her first novel was a great success.~Tiểu thuyết đầu tay của cổ thành công lớn.
+T Buổi hoà nhạc đã thành công lớn.~The concert was a {great|huge|big} success
+T Bộ phim thành công lớn trên khắp thế giới.~The {film|movie} was a {great|huge|big} success {around|all over} the world
+G {A great success} is often a quiet one with good shoes.~Thành công lớn thường lặng lẽ và mang đôi giày tốt.
+C a remarkable achievement~ə rɪˌmɑːrkəbl əˈtʃiːvmənt~thành tựu đáng nể~sports medal~1~a remarkable / great / crowning achievement~Động từ: achieve a goal. Achievement là kết quả nhờ công sức.~Crowning: đỉnh cao cả đời.~an archivement~a remarkable achievement~a-CHIEVE-ment.~(achiev(e|es|ed|ing|ements?))
+E Getting twins into shoes is a remarkable achievement.~Mang được giày cho cặp sinh đôi là thành tựu đáng nể.
+E His crowning achievement is a very straight shelf.~Thành tựu đỉnh cao của ảnh là một cái kệ rất thẳng.
+E What have I achieved today? I moved a chair.~Hôm nay mình đạt được gì? Mình dời cái ghế.
+E Climbing Everest is a remarkable achievement.~Leo lên Everest là một thành tựu đáng nể.
+T Đó là một thành tựu đáng nể.~{That's|That is|It's|It is|That was|It was} a {remarkable|great} achievement
+T Cô ấy đã đạt được mục tiêu của mình.~She {achieved|has achieved} her {goal|goals}
+G {A remarkable achievement}: ninety winters, still humming.~Thành tựu đáng nể: chín mươi mùa đông, vẫn ngân nga hát.
+C make a breakthrough~ˌmeɪk ə ˈbreɪkθruː~đạt bước đột phá~light bulb~1~make a breakthrough (in sth); a major breakthrough~Hay đi với science, medicine, research.~Break through là động từ, viết rời.~do a break through~make a breakthrough~BREAK-through.~(breakthroughs?|broke through)
+E I’ve made a breakthrough: the lid turns the other way.~Mình có đột phá: cái nắp phải vặn hướng kia.
+E A major breakthrough! The baby said “cheese”!~Đột phá lớn! Em bé nói được chữ “phô mai”!
+E The scientist’s breakthrough came in the bath, as usual.~Đột phá của nhà khoa học tới lúc đang tắm, như mọi khi.
+E Scientists have made a breakthrough in cancer research.~Các nhà khoa học đạt bước đột phá trong nghiên cứu ung thư.
+T Các nhà khoa học đã đạt được một bước đột phá.~[The] scientists {made|have made} a [major] breakthrough
+T Đây là một bước đột phá lớn trong y học.~This is a {major|big|great|huge} breakthrough in medicine
+G {The breakthrough} was small, and smelled of burnt toast.~Bước đột phá nho nhỏ, và có mùi bánh mì cháy.
+C win a victory~ˌwɪn ə ˈvɪktəri~giành chiến thắng~raised fist~~win / gain a victory (over sb); a narrow victory~Win a match, a prize; beat a person: We beat them.~Suýt soát: a narrow victory.~win them 3-0~beat them 3-0~VIC-to-ry.~(victor(y|ies|ious)|beat (them|him|her|us|me|the|my))
+E A narrow victory over a jar of pickles.~Chiến thắng suýt soát trước hũ dưa leo muối.
+E My gran beat me at chess, then at running.~Bà thắng mình môn cờ, rồi thắng luôn môn chạy.
+E Victory! The duvet’s inside its cover!~Chiến thắng! Ruột mền vô được vỏ rồi!
+E Our team won a victory over last year’s champions.~Đội mình thắng nhà vô địch năm ngoái.
+T Chúng tôi đánh bại họ 3–0.~We beat them {three nil|3 0|three to nothing}~We beat them by three goals
+T Đội của tôi giành một chiến thắng suýt soát.~My team won a narrow victory~Our team won a narrow victory
+G {A victory} shared with the loser tastes twice as good.~Chiến thắng chia với người thua thì ngon gấp đôi.
+C make good progress~meɪk ˌɡʊd ˈprɑːɡres~tiến bộ tốt~chart increasing~1~make good / excellent progress (with / in sth)~Không a, không s. Kém: make little progress.~Nhận xét học sinh rất hay dùng.~make a good progress~make good progress~PRO-gress.~(progress(es|ed|ing)?)
+E I’m making good progress. I’ve opened the book.~Mình tiến bộ tốt lắm. Mình mở sách ra rồi.
+E Little progress today: the snail’s still on page one.~Hôm nay tiến bộ ít: con ốc sên vẫn ở trang một.
+E Look at that progress! You missed the wall completely!~Tiến bộ ghê! Bạn né được hoàn toàn bức tường!
+E James has made good progress in maths this year.~Năm nay James tiến bộ tốt môn toán.
+T Con trai bạn đang tiến bộ tốt.~Your son is making good progress
+T Tôi không tiến bộ nhiều trong tiếng Anh.~{I'm|I am} not making much progress in English~I {haven't|have not} made much progress in English
+G {Good progress} is sometimes just a dry sock and a map.~Tiến bộ tốt đôi khi chỉ là chiếc vớ khô và tấm bản đồ.
+C take advantage of~ˌteɪk ədˈvæntɪdʒ əv~tận dụng~sun~1~take (full) advantage of an opportunity~Nghĩa tốt: tận dụng. Với NGƯỜI thì là lợi dụng!~Make the most of: cùng nghĩa, thân mật.~take advantage from~take advantage of~ad-VAN-tage.~(advantage of|make the most of|made the most of)
+E We took advantage of the sun and dried Grandpa.~Tụi mình tranh thủ nắng phơi khô ông luôn.
+E The gulls took full advantage of my open bag.~Bầy hải âu tận dụng triệt để cái túi mở của mình.
+E Make the most of it. He’s only cooking once a year.~Tranh thủ đi. Ảnh nấu mỗi năm có một lần thôi.
+E You should take advantage of this opportunity.~Bạn nên tận dụng cơ hội này.
+T Hãy tận dụng cơ hội này.~Take [full] advantage of this opportunity~Make the most of this opportunity
+T Chúng tôi tận dụng thời tiết đẹp để đi biển.~We took advantage of the {good|nice|fine|lovely} weather {to go|and went} to the beach
+G The moss {took advantage of} every quiet century.~Đám rêu tận dụng từng thế kỷ yên tĩnh.
+C the fruits of your hard work~ðə ˌfruːts əv jər ˌhɑːrd ˈwɜːrk~thành quả lao động~red apple~~enjoy the fruits of your hard work / labour~Enjoy + the fruits of: hưởng thành quả.~Hard work: danh từ. Work hard: động từ.~enjoy the fruit of work hard~enjoy the fruits of your hard work~“fruits” /fruːts/.~(fruits? of|hard work|work(s|ed|ing)? hard)
+E The fruits of my hard work: one lemon.~Thành quả lao động của mình: một trái chanh.
+E He works hard at looking busy.~Ảnh làm việc chăm chỉ để nhìn có vẻ bận.
+E Sit down, enjoy the fruits of your hard work, and pass the salt.~Ngồi xuống hưởng thành quả đi, với đưa mình hũ muối.
+E Now he can enjoy the fruits of his hard work.~Giờ ảnh có thể hưởng thành quả lao động rồi.
+T Bây giờ bạn có thể tận hưởng thành quả lao động của mình.~Now you can enjoy the fruits of your {hard work|labour|labor}
+T Cô ấy thành công nhờ làm việc chăm chỉ.~She succeeded {because of|thanks to|through} hard work~She {succeeded|was successful} because she worked hard
+G They ate {the fruits of their hard work}: warm, ugly plums.~Họ ăn thành quả lao động: mấy trái mận ấm và xấu xí.
+C win respect~ˌwɪn rɪˈspekt~được nể trọng~clapping hands~~win / earn the respect of sb; lose respect for sb~Win, earn, gain đều được. OF ai.~Respect ở đây không đếm được.~get respect by people~win their respect~re-SPECT.~(respect(s|ed|ing)?)
+E She won the respect of the geese. It took bread.~Cổ được đàn ngỗng nể trọng. Nhờ bánh mì.
+E Respect! He ate the whole onion without crying!~Nể luôn! Ảnh ăn hết củ hành không rớt giọt nào!
+E I lost all respect for him when he ironed his jeans.~Mình hết nể ảnh khi thấy ảnh ủi quần jean.
+E He has won the respect of all his teammates.~Ảnh được tất cả đồng đội nể trọng.
+T Cô ấy được đồng nghiệp nể trọng.~She {has won|won|has earned|earned} the respect of her {colleagues|co-workers|coworkers}~Her {colleagues|coworkers} respect her
+T Tôi không còn tôn trọng anh ấy nữa.~{I've|I have} lost [all] respect for him~I lost [all] respect for him
+G He {won their respect} by listening until the end.~Ông được mọi người nể vì chịu nghe tới cuối.
+C fail miserably~ˌfeɪl ˈmɪzrəbli~thất bại thảm hại~downcast face with sweat~1~fail miserably; be doomed to failure~Doomed to failure: chắc chắn hỏng từ đầu.~Danh từ: failure /ˈfeɪljər/.~fail so much miserable~fail miserably~MI-se-ra-bly.~(fail(s|ed|ing)? miserably|failures?)
+E I tried to look mysterious and failed miserably. Ketchup.~Mình cố tỏ ra bí ẩn mà thất bại thảm hại. Tương cà.
+E The plan was doomed to failure: it had ducks in it.~Kế hoạch hỏng từ trong trứng nước: có vịt trong đó.
+E A spectacular failure! Do it again, I’ll film it!~Thất bại ngoạn mục! Làm lại đi, mình quay phim!
+E He tried to give up sugar but failed miserably.~Ảnh cố bỏ đường mà thất bại thảm hại.
+T Tôi cố nướng bánh nhưng thất bại thảm hại.~I tried to {bake|make} a cake but [I] failed miserably
+T Kế hoạch đó chắc chắn thất bại.~{That|The} plan {is|was} doomed to failure
+G {Failed miserably}, slept well, began again with jam.~Thất bại thảm hại, ngủ ngon, rồi bắt đầu lại với hũ mứt.
+C fail an exam~ˌfeɪl ən ɪɡˈzæm~thi rớt~memo~1~fail / pass an exam, a test~Fail + thẳng tân ngữ, không có in, at.~Đậu: pass. Đi thi: take an exam.~fail in the exam~fail the exam~“fail” /feɪl/.~((fail|fails|failed|failing|pass|passes|passed|passing) (\w+ )?(\w+ )?(\w+ )?(exams?|tests?))
+E I failed my driving test. The horse passed.~Mình thi lái xe rớt. Con ngựa thì đậu.
+E She passed the exam and fainted into the cake.~Cổ thi đậu rồi xỉu luôn vô bánh kem.
+E You failed the test? Good. Now we can have lunch.~Bạn thi rớt hả? Tốt. Giờ đi ăn trưa được rồi.
+E He failed his final exams and had to repeat the year.~Ảnh rớt kỳ thi cuối nên phải học lại một năm.
+T Anh ấy rớt kỳ thi lái xe hai lần.~He failed his driving test twice
+T Tôi hy vọng bạn thi đậu.~I hope you pass {the|your} {exam|exams|test}
+G Everyone who ever {failed an exam} knows good soup.~Ai từng thi rớt đều biết thế nào là tô súp ngon.
+C go badly wrong~ˌɡoʊ ˌbædli ˈrɔːŋ~hỏng bét~collision~1~go (badly / horribly) wrong; something went wrong~GO wrong: trục trặc. Do wrong: làm sai.~What went wrong? Có gì trục trặc?~become wrong badly~go badly wrong~“wrong” /rɔːŋ/, w câm.~((go|goes|went|gone|going) (\w+ )?wrong)
+E The haircut went badly wrong. We call it art.~Kiểu tóc hỏng bét. Tụi mình gọi là nghệ thuật.
+E What could go wrong? asked the man with the swan.~Trục trặc gì được chớ? ông dắt con thiên nga hỏi.
+E Something’s gone wrong! The bread’s breathing!~Có gì trục trặc rồi! Ổ bánh mì đang thở!
+E Their attempt to climb the mountain went badly wrong.~Nỗ lực leo núi của họ hỏng bét.
+T Mọi thứ đều trục trặc.~Everything went [badly|horribly] wrong
+T Có gì đó đã trục trặc với chiếc máy tính.~Something {went|has gone} wrong with the computer
+G When it all {went badly wrong}, she put the kettle on.~Khi mọi thứ hỏng bét, bà bắc ấm nước lên.
+C dash sb’s hopes~ˌdæʃ ðer ˈhoʊps~dập tắt hy vọng~broken heart~~hopes are dashed; pin your hopes on sth~Hay ở bị động: Our hopes were dashed.~Vẫn nuôi hy vọng: keep your hopes up.~break the hope~dash their hopes~“dashed” /dæʃt/.~(hopes (\w+ ){0,4}dashed|dash(ed|es)? (\w+ )?hopes|(pin|pinned) (\w+ )?hopes on)
+E Our hopes were dashed: the ice cream van was a hearse.~Hy vọng tan tành: xe kem hoá ra là xe tang.
+E Rain dashed our hopes and also our paper hats.~Mưa dập tắt hy vọng và dập luôn mấy cái nón giấy.
+E I’ve pinned my hopes on this one brave sausage.~Mình đặt hết hy vọng vô cây xúc xích dũng cảm này.
+E Their hopes of winning were dashed in the last minute.~Hy vọng chiến thắng của họ bị dập tắt ở phút cuối.
+T Hy vọng của chúng tôi đã bị dập tắt.~Our hopes {were|have been} dashed
+T Chấn thương dập tắt hy vọng chiến thắng của cô ấy.~{The|Her|An} injury dashed her hopes of winning
+G {Hopes were dashed}, swept up, and planted in a pot.~Hy vọng tan vỡ, được quét lại, rồi trồng vào chậu.
+C have what it takes~ˌhæv wʌt ɪt ˈteɪks~có tố chất~flexed biceps~1~have (got) what it takes (to do sth)~Có đủ khả năng, tính cách để thành công.~Hỏi: Have you got what it takes?~have the thing takes~have what it takes~Nối “what it” /ˈwʌtɪt/.~(what it takes)
+E He’s got what it takes: rhythm, courage and a tuba.~Ảnh có đủ tố chất: nhịp điệu, can đảm và cây kèn tuba.
+E Do you have what it takes to bath this cat?~Bạn có đủ bản lĩnh tắm con mèo này không?
+E She had what it takes, plus a spare pair of socks.~Cổ có tố chất, cộng thêm đôi vớ dự phòng.
+E I think you have what it takes to be a doctor.~Mình nghĩ bạn có tố chất làm bác sĩ.
+T Bạn có tố chất để trở thành giáo viên giỏi.~You {have|have got|'ve got} what it takes to {be|become} a good teacher~You've got what it takes to {be|become} a good teacher
+T Tôi không chắc mình có đủ tố chất.~{I'm|I am} not sure [if|that|whether] I have what it takes~{I'm|I am} not sure [if|that|whether] I've got what it takes
+G The quiet boy {had what it takes}, and a very old violin.~Cậu bé ít nói có tố chất, và một cây vĩ cầm rất cũ.
+C make an effort~ˌmeɪk ən ˈefərt~cố gắng~person lifting weights~1~make an / a real / every effort to do sth~Make an effort TO do. Phí công: a waste of effort.~Worth the effort: đáng công.~do effort~make an effort~E-ffort.~(efforts?)
+E He made an effort: the slippers match the tie.~Ảnh có cố gắng: đôi dép hợp với cà vạt.
+E With great effort, the dog ignored the sausage.~Con chó cố gắng dữ lắm mới lơ được cây xúc xích.
+E Make an effort! It’s a wedding! Comb the horse!~Cố chút đi! Đám cưới mà! Chải lông con ngựa!
+E You should make an effort to speak more English.~Bạn nên cố gắng nói tiếng Anh nhiều hơn.
+T Bạn nên cố gắng nói tiếng Anh nhiều hơn.~You should make {an|more of an} effort to speak {more English|English more}
+T Nó hoàn toàn xứng đáng với công sức.~It was {well|really|definitely|totally|completely|} worth the effort~{It's|It is} {well|really|definitely|totally|completely} worth the effort
+G Even the moon {made an effort} on her birthday.~Tới mặt trăng cũng cố gắng vào ngày sinh nhật bà.
+C learn from your mistakes~ˌlɜːrn frəm jər mɪˈsteɪks~rút kinh nghiệm từ lỗi sai~books~1~learn from your mistakes; learn a lesson~Learn FROM. Bài học nhớ đời: learn a lesson the hard way.~Mắc lỗi: make a mistake.~learn by the mistake~learn from my mistakes~mis-TAKES.~((learn|learns|learned|learnt|learning) (\w+ )?(from|a|my|your|his|her|our|their) (\w+ )?(\w+ )?(mistakes?|lessons?)|mistakes?)
+E I learn from my mistakes. I’ve had an excellent education.~Mình học từ lỗi sai. Mình được giáo dục xuất sắc lắm.
+E He learned his lesson: never race a waiter.~Ảnh rút ra bài học: đừng bao giờ chạy đua với bồi bàn.
+E My favourite mistake became a pudding.~Lỗi sai mình thích nhất đã thành món pudding.
+E Everyone makes mistakes. The important thing is to learn from them.~Ai cũng mắc lỗi. Quan trọng là rút kinh nghiệm.
+T Chúng ta nên rút kinh nghiệm từ lỗi sai của mình.~We should learn from our mistakes
+T Anh ấy đã rút ra bài học.~He {learned|learnt|has learned|has learnt} {his|a} lesson
+G Old bakers {learn from their mistakes}, and eat them.~Thợ bánh già học từ lỗi sai, rồi ăn luôn chúng.
+C a second chance~ə ˌsekənd ˈtʃæns~cơ hội thứ hai~four leaf clover~~give sb / get a second chance~Give + người + a second chance.~Dùng cho tình bạn, công việc, và cả cái bánh khét.~a chance of two~a second chance~SE-cond CHANCE.~(second chances?|another chance|last chance)
+E I gave the burnt toast a second chance. It wasted it.~Mình cho miếng bánh khét cơ hội thứ hai. Nó phí mất.
+E Second chance, last chance, and one for the soup.~Cơ hội thứ hai, cơ hội cuối, và thêm một cho nồi súp.
+E Give him another chance! He’s only a very small dragon!~Cho nó thêm cơ hội đi! Nó chỉ là con rồng bé xíu!
+E Everyone deserves a second chance.~Ai cũng xứng đáng có cơ hội thứ hai.
+T Ai cũng xứng đáng có cơ hội thứ hai.~{Everyone|Everybody} deserves a second chance
+T Hãy cho tôi thêm một cơ hội.~[Please] give me {another|a second|one more} chance
+G {A second chance} looks like the first, with better boots.~Cơ hội thứ hai giống cơ hội đầu, mà mang đôi ủng tốt hơn.
+D kitchen~Cái bánh thảm hoạ~Trên bàn có thứ gì đó màu xám.
+Z sad~It’s {gone badly wrong}, Hana. Look at it.~Hỏng bét rồi Hana. Nhìn nó kìa.
+H ask~Is it a cake or a hat?~Bánh hay là nón vậy?
+Z sad~I {failed miserably}. The recipe’s crying.~Mình thất bại thảm hại. Tờ công thức cũng khóc.
+H warm~You {made an effort}. That’s the part I like.~Bạn có cố gắng. Mình thích chỗ đó.
+Z ask~Should I throw it away?~Mình vứt nó đi nha?
+H calm~Give it {a second chance}. Custard hides everything.~Cho nó cơ hội thứ hai đi. Sốt trứng che được hết.
+Z wow~Mmm! Hana! It’s good! How is it good?~Ưm! Hana! Ngon! Sao mà ngon được?
+H joy~Because you never follow the recipe!~Tại bạn có bao giờ làm theo công thức đâu!
+D office~Cuộc thi nhảy~Zoe tập nhảy giữa văn phòng.
+Z cheer~Do I {have what it takes}? Be honest!~Mình có tố chất không? Nói thật đi!
+H calm~You’re {making good progress}. Only two lamps today.~Bạn tiến bộ tốt đó. Hôm nay có hai cây đèn thôi.
+Z joy~{A breakthrough}! Watch my left foot!~Đột phá! Nhìn chân trái mình nè!
+H worry~Zoe, that was the printer.~Zoe, đó là cái máy in.
+Z calm~I {learn from my mistakes}. I’ll turn right next time.~Mình rút kinh nghiệm. Lần sau mình xoay phải.
+H ask~When’s the competition?~Khi nào thi?
+Z worry~Tonight. And my partner has the flu.~Tối nay. Mà bạn nhảy của mình bị cúm.
+H warm~Then teach me. Slowly. Far from the lamps.~Vậy dạy mình đi. Từ từ thôi. Xa mấy cây đèn ra.
+D cinema~Đêm chung kết~Hai bạn đứng sau cánh gà, đèn rực sáng.
+H worry~Our {hopes will be dashed} in one minute.~Một phút nữa là hy vọng tan tành.
+Z cheer~Never! Take my hand! {Victory} is ours!~Không đời nào! Nắm tay mình! Chiến thắng là của tụi mình!
+H wow~They’re clapping! Zoe, they’re standing up!~Họ vỗ tay kìa! Zoe, họ đứng lên hết!
+Z joy~Second place! It’s {a great success}!~Giải nhì! Thành công lớn!
+H joy~We beat the champions! I only stepped on you nine times!~Mình thắng cả nhà vô địch! Mình giẫm chân bạn có chín lần!
+Z tease~Eleven. But who’s counting?~Mười một. Mà ai đếm làm gì?
+H warm~{A remarkable achievement}, for two left feet.~Thành tựu đáng nể, với hai người toàn chân trái.
+Z warm~Four left feet, Hana.~Bốn chân trái đó Hana.
+D park~Thành quả~Hai bạn ngồi ăn mừng dưới gốc cây.
+H warm~Let’s enjoy {the fruits of our hard work}.~Mình hưởng thành quả đi.
+Z joy~Mine’s a strawberry tart. What’s yours?~Của mình là bánh dâu. Của bạn là gì?
+H calm~A chair. I’ve dreamed of sitting since Tuesday.~Một cái ghế. Mình mơ được ngồi từ hôm thứ ba.
+Z ask~Did you see old Mr Lee? You {won his respect}.~Thấy ông Lee không? Ông nể bạn lắm đó.
+H wow~He hasn’t smiled since I {failed that exam}!~Từ hồi mình rớt môn đó ông chưa cười lần nào!
+Z tease~He taught you maths, not dancing.~Ông dạy bạn toán, đâu phải dạy nhảy.
+H joy~Then let’s {take advantage of} the sun. One more dance?~Vậy tranh thủ nắng đi. Nhảy thêm bài nữa không?
+Z cheer~On the grass? With no lamps? Yes!~Trên cỏ? Không có đèn? Nhảy!
+M The party was a great ___.~success/successful/succeed/successfully~sự thành công/thành công (tính từ)/thành công (động từ)/(trạng từ)~A great success.
+M She has ___ good progress this year.~made/done/taken/given~đạt được (make progress)/làm/lấy/cho~Make progress.
+M We should take advantage ___ the good weather.~of/from/with/for~của (take advantage of)/từ/với/cho~Take advantage of.
+M He tried to help but failed ___.~miserably/miserable/misery/mysteriously~thảm hại/khốn khổ (tính từ)/nỗi khổ/bí ẩn~Fail miserably.
+M Something has ___ wrong with the car.~gone/done/made/come~bị (go wrong)/làm/tạo ra/tới~Go wrong.
+M Scientists made a ___ in the lab.~breakthrough/breakfast/breakdown/breakup~bước đột phá/bữa sáng/hư hỏng/chia tay~Make a breakthrough.
+M You’ve got what it ___!~takes/makes/gives/has~cần có (what it takes)/làm/cho/có~Have what it takes.
+M Learn ___ your mistakes.~from/by/of/with~từ (learn from)/bằng/của/với~Learn from.
+F I hope you will success in your new job.~success~succeed~Succeed là động từ.
+F She has made a excellent progresses at school.~progresses~progress~Progress không đếm được.
+F You should do an effort to be on time.~do~make~Make an effort.
+F We won them 3–1 yesterday!~won~beat~Beat + người, đội.
+F Climbing that mountain was a great archive.~archive~achievement~A great achievement.
+F Our hopes were crashed by the rain.~crashed~dashed~Hopes are dashed.
+F Please give me a two chance.~two~second~A second chance.
+F Her novel was a huge successful.~successful~success~A huge success.
+Y Chúc mừng bạn sau buổi biểu diễn:~It was a great success! / It was a great successful! / It was a great succeed! / It made a big success of!~Thành công lớn! / (sai từ loại) / (sai từ loại) / (sai cấu trúc)~A great success.
+Y Bánh nướng hỏng, bạn cười trừ:~It’s gone badly wrong! / It’s done badly wrong! / It’s become bad wrongly! / It’s gone to wrong!~Hỏng bét rồi! / (sai động từ) / (sai cụm) / (thừa to)~Go badly wrong.
+Y Nhận xét học trò với phụ huynh:~She’s making good progress. / She’s making a good progress. / She’s doing good progress. / She’s making good progressing.~Bé tiến bộ tốt. / (không có a) / (sai động từ) / (sai từ loại)~Make good progress.
+Y Động viên bạn sắp thi:~You’ve got what it takes! / You’ve got what takes it! / You’ve got it what takes! / You’ve got which it takes!~Bạn có đủ tố chất mà! / (sai trật tự) / (sai trật tự) / (sai từ)~Have what it takes.
+Y Trời đẹp hiếm có, rủ cả nhà:~Let’s take advantage of the sun! / Let’s take advantage from the sun! / Let’s get advantage of the sun! / Let’s take the advantage sun!~Tranh thủ nắng đi! / (sai giới từ) / (sai động từ) / (sai cấu trúc)~Take advantage of.
+Y Bạn lỡ hẹn, xin tha thứ:~Please give me a second chance. / Please give me the chance two. / Please give a second chance me. / Please give me a second change.~Cho mình cơ hội thứ hai nha. / (sai cụm) / (sai trật tự) / (change là thay đổi)~A second chance.
+V The museum of failures~Bảo tàng thất bại~In a side street there is a museum with no treasures. The first room has a bicycle for fish. It {failed miserably}. Beside it hangs a letter from a girl who {failed her exam} nine times. Visitors laugh, then they grow quiet. On every card is a line: what the person did next. The fish man {learned from his mistakes} and built a boat for blind sailors. The girl {made a breakthrough} at forty; her medicine is in your cupboard. The museum is {a great success}, though its founder hates the word. Near the door stands an empty shelf with your name on it. “Take your time,” says the sign. “Something will {go wrong}. Then you will {have what it takes}.” People leave smiling, and {make an effort} not to be careful.~Trong một con hẻm có một bảo tàng chẳng có báu vật nào. Phòng đầu tiên trưng bày chiếc xe đạp cho cá. Nó thất bại thảm hại. Bên cạnh treo lá thư của một cô gái thi rớt chín lần. Khách cười, rồi lặng đi. Trên mỗi tấm thẻ có một dòng: người đó đã làm gì tiếp theo. Ông làm xe cho cá rút kinh nghiệm rồi đóng thuyền cho thuỷ thủ khiếm thị. Cô gái đạt bước đột phá ở tuổi bốn mươi; thuốc của cô đang nằm trong tủ nhà bạn. Bảo tàng rất thành công, dù người sáng lập ghét chữ đó. Gần cửa có một cái kệ trống ghi tên bạn. “Cứ từ từ,” tấm bảng viết. “Rồi sẽ có gì đó trục trặc. Khi ấy bạn sẽ có đủ tố chất.” Người ta mỉm cười ra về, và cố gắng đừng quá cẩn thận.

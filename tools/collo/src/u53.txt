@@ -1,0 +1,198 @@
+U 53~Cause and effect~Gây rắc rối, để lại ấn tượng, chịu hậu quả. Unit này là xương sống của Task 2: vì sao, và rồi sao.
+S Gây ra~Gây thiệt hại, gây hoang mang, tạo vấn đề, mang lại thay đổi.
+S Kích hoạt~Dấy lên tin đồn, thu hút, cho ra kết quả, gây phẫn nộ.
+S Nguyên nhân và kết quả~Nguyên nhân sâu xa, tác hại, tác động, chịu hậu quả.
+S Ảnh hưởng~Tác động lớn, ảnh hưởng tốt, ấn tượng xấu, kết quả trực tiếp.
+K cause havoc~gây hỗn loạn
+K spark off riots~châm ngòi bạo loạn
+K an unforeseen outcome~kết cục không lường trước
+K beneficial effects~tác dụng có lợi
+K the immediate cause~nguyên nhân trực tiếp
+K a chain reaction~phản ứng dây chuyền
+C cause damage~ˌkɔːz ˈdæmɪdʒ~gây thiệt hại~tornado~1~cause (serious / a lot of) damage to sth~Damage không đếm được. Cause thường đi với chuyện xấu.~Cũng nói: cause problems, trouble, chaos, havoc.~make damages~cause damage~“cause” /kɔːz/, kết /z/.~(caus(e|es|ed|ing) (\w+ )?(\w+ )?(\w+ )?(damage|chaos|havoc|trouble))
+E One squirrel can cause a lot of damage to a wedding.~Một con sóc có thể phá banh một đám cưới.
+E My cooking caused chaos, and a small fire. Dessert?~Món mình nấu gây hỗn loạn, và một đám cháy nhỏ. Tráng miệng không?
+E The wind caused havoc among the hats.~Gió làm mấy cái nón loạn hết cả lên.
+E The storm caused serious damage to the roof.~Cơn bão gây thiệt hại nghiêm trọng cho mái nhà.
+T Trận bão đã gây thiệt hại nghiêm trọng cho mùa màng.~The storm caused serious damage to {crops|the crops}
+T Tuyết gây hỗn loạn trên đường.~[The] snow caused chaos on the roads
+G Love {caused a lot of damage} and planted an orchard.~Tình yêu phá tan hoang rồi trồng lại cả vườn cây.
+C cause concern~ˌkɔːz kənˈsɜːrn~gây lo ngại~worried face~~cause concern / alarm / anxiety / embarrassment~Trang trọng hơn worry people. Alarm: hoảng.~Cause sb + danh từ: It caused her great anxiety.~make a concern~cause concern~con-CERN.~(caus(e|es|ed|ing) (\w+ )?(\w+ )?(\w+ )?(concern|alarm|anxiety|embarrassment))
+E The noise caused concern, then came the smell.~Tiếng động gây lo ngại, rồi tới cái mùi.
+E Dad’s shorts have caused embarrassment on two continents.~Quần đùi của ba gây xấu hổ ở hai châu lục.
+E Don’t cause alarm, but the soup’s walking.~Đừng làm ai hoảng, mà nồi súp đang đi bộ.
+E The new virus has caused widespread concern.~Loại vi-rút mới gây lo ngại khắp nơi.
+T Tin tức này gây ra lo ngại.~{This|The} news {caused|has caused|causes} [widespread|great|a lot of] concern
+T Hành vi của cậu ấy khiến bố mẹ rất xấu hổ.~His behaviour caused his parents {great|a lot of} embarrassment~His behaviour caused [great|a lot of] embarrassment to his parents
+G Her silence {caused concern}; her song caused more.~Bà im lặng thì ai cũng lo; bà hát thì còn lo hơn.
+C create problems~kriˌeɪt ˈprɑːbləmz~gây rắc rối~warning~1~create / cause problems for sb; create jobs~Create dùng được cho cả tốt lẫn xấu: create jobs, opportunities.~Create awareness: nâng cao nhận thức.~make problems out~create problems~cre-ATE /kriˈeɪt/.~((creat|caus)(e|es|ed|ing) (\w+ )?(\w+ )?(problems?|jobs|opportunities|awareness|difficulties))
+E My parrot creates problems and then reports them.~Con vẹt mình gây rắc rối rồi đi mách.
+E The new shelf created problems for the old books.~Cái kệ mới gây rắc rối cho mấy cuốn sách cũ.
+E She created jobs for forty people and one duck.~Cổ tạo việc làm cho bốn mươi người và một con vịt.
+E Tourism creates jobs but also creates problems.~Du lịch tạo việc làm nhưng cũng gây ra vấn đề.
+T Du lịch tạo ra nhiều việc làm.~Tourism creates {many|a lot of|lots of} jobs
+T Điều này sẽ gây rắc rối cho mọi người.~This will {create|cause} problems for {everyone|everybody}
+G Two left shoes {created a problem} and a friendship.~Hai chiếc giày trái tạo ra rắc rối và một tình bạn.
+C bring about change~ˌbrɪŋ əˌbaʊt ˈtʃeɪndʒ~mang lại thay đổi~butterfly~1~bring about change / a revolution / the downfall of~Bring about: gây ra, thường là thay đổi lớn.~Khác lead to: dẫn tới.~bring change about to~bring about change~Nhấn a-BOUT.~((bring|brings|brought|bringing) about|(lead|leads|led|leading) to)
+E One baby brought about a complete change in the furniture.~Một em bé làm thay đổi hoàn toàn đồ đạc trong nhà.
+E Tea led to talk, and talk led to a boat.~Trà dẫn tới chuyện trò, chuyện trò dẫn tới con thuyền.
+E Cheese brought about his downfall. And his happiness.~Phô mai làm ổng sụp đổ. Và cũng làm ổng hạnh phúc.
+E The internet has brought about great changes in education.~Internet đã mang lại những thay đổi lớn trong giáo dục.
+T Công nghệ đã mang lại nhiều thay đổi.~Technology {has brought|brought} about many changes
+T Thiếu ngủ có thể dẫn tới bệnh tật.~{Lack|A lack} of sleep can lead to illness
+G Small hands {bring about} the largest springs.~Những bàn tay nhỏ mang lại mùa xuân lớn nhất.
+C spark off rumours~ˌspɑːrk ɔːf ˈruːmərz~làm dấy lên tin đồn~fire~~spark (off) rumours / riots / a debate~Spark: tia lửa. Một chuyện nhỏ làm bùng lên chuyện lớn.~Task 2: This sparked a debate.~light up the rumour~spark off rumours~“spark off” nối /ˈspɑːrkɔːf/.~(spark(s|ed|ing)? (off )?(\w+ )?(\w+ )?(rumou?rs?|riots?|debate|protests?|war|argument|interest|demonstrations?))
+E Her new hat sparked off rumours of a boat.~Cái nón mới của bà làm dấy lên tin đồn về một con thuyền.
+E One pickle sparked a debate that outlived the pickle.~Một trái dưa muối gây tranh cãi, dưa hết mà cãi chưa xong.
+E He bought two cups, and that sparked off rumours!~Ảnh mua hai cái ly, vậy là tin đồn nổi lên!
+E The article sparked a debate about school uniforms.~Bài báo làm dấy lên tranh luận về đồng phục.
+T Sự vắng mặt của cô ấy làm dấy lên tin đồn.~Her absence sparked [off] rumours~Her absence sparked [off] rumors
+T Quyết định này đã làm dấy lên một cuộc tranh luận.~{This|The} decision {sparked|has sparked} [off] a debate
+G A borrowed umbrella {sparked off rumours} for a year.~Một cây dù mượn làm dấy lên tin đồn suốt một năm.
+C attract attention~əˌtrækt əˈtenʃn~thu hút sự chú ý~eyes~1~attract attention / interest / criticism / support~Criticism: chỉ trích. Attract visitors: hút khách.~Cố ý gây chú ý: attract sb’s attention.~pull the attention~attract attention~a-TTRACT.~(attract(s|ed|ing)?|(draw|draws|drew) (\w+ )?attention)
+E Try not to attract attention, I told the tuba.~Đừng gây chú ý, mình dặn cây kèn tuba.
+E The statue attracts tourists and one lonely pigeon.~Bức tượng thu hút du khách và một con bồ câu cô đơn.
+E His pie attracted criticism, but no survivors.~Cái bánh của ổng bị chỉ trích, mà ăn sạch không còn miếng nào.
+E The festival attracts thousands of visitors every year.~Lễ hội thu hút hàng ngàn khách mỗi năm.
+T Lễ hội thu hút hàng ngàn du khách mỗi năm.~The festival attracts thousands of {tourists|visitors} every year
+T Cuốn sách của anh ấy bị chỉ trích rất nhiều.~His book {attracted|has attracted} a lot of criticism
+G A single lit window {attracted the attention} of the lost.~Một ô cửa sáng đèn gây chú ý với người lạc đường.
+C produce results~prəˌduːs rɪˈzʌlts~cho ra kết quả~bar chart~~produce results; have the opposite effect~Opposite effect: phản tác dụng.~Produce (động từ) nhấn cuối: pro-DUCE.~make out the results~produce results~pro-DUCE.~(produc(e|es|ed|ing) (\w+ )?(\w+ )?(results?|effect)|opposite effect)
+E Shouting at seeds rarely produces results.~La hét vô mấy hạt giống hiếm khi có kết quả.
+E My lullaby had the opposite effect. The baby’s dancing!~Bài ru của mình phản tác dụng. Em bé đang nhảy!
+E Ten years of research produced one result: bees like jazz.~Mười năm nghiên cứu ra một kết quả: ong thích nhạc jazz.
+E The new method has not produced any results yet.~Phương pháp mới vẫn chưa cho ra kết quả nào.
+T Nghiên cứu vẫn chưa cho ra kết quả nào.~The research {hasn't|has not} produced any results [yet]
+T Lời nói của tôi gây tác dụng ngược.~My words had the opposite effect~What I said had the opposite effect
+G Patience {produces results}, mostly tomatoes.~Kiên nhẫn sẽ ra kết quả, chủ yếu là cà chua.
+C cause an uproar~ˌkɔːz ən ˈʌprɔːr~gây phẫn nộ, ầm ĩ~megaphone~~cause an uproar / a stir~Uproar: nhiều người phản đối ầm ĩ. Stir: xôn xao, nhẹ hơn.~Hay gặp trên báo.~make a up noise~cause an uproar~UP-roar.~(uproar|cause(s|d)? a (\w+ )?stir)
+E The price of buns caused an uproar in the convent.~Giá bánh bao gây ầm ĩ trong tu viện.
+E Uproar! The queue has two ends!~Loạn rồi! Hàng này có tới hai đầu!
+E His bow tie caused a stir among the penguins.~Cái nơ của ảnh gây xôn xao trong đàn cánh cụt.
+E The new law caused an uproar in the country.~Luật mới gây phẫn nộ trong cả nước.
+T Cuốn sách đã gây phẫn nộ trong công chúng.~The book caused [a public] uproar [among the public]~The book caused an uproar [among the public]
+T Quyết định của họ gây xôn xao.~Their decision caused a stir
+G Her short hair {caused an uproar} in 1922, and a fashion.~Mái tóc ngắn của bà năm 1922 gây ầm ĩ, rồi thành mốt.
+C the underlying cause~ði ˌʌndərˌlaɪɪŋ ˈkɔːz~nguyên nhân sâu xa~deciduous tree~1~the underlying / main / immediate cause OF sth~Immediate: nguyên nhân ngay trước mắt.~Cause OF, nhưng reason FOR.~the cause for~the cause of~UN-der-ly-ing.~((underlying|main|immediate|real|root) (causes?|reasons?)|causes? of)
+E The underlying cause of the mess is four years old.~Nguyên nhân sâu xa của đống bừa bộn lên bốn tuổi.
+E The immediate cause was a banana. The rest is history.~Nguyên nhân trực tiếp là trái chuối. Còn lại là lịch sử.
+E What’s the real cause of your smile? Not the tax, surely?~Nguyên nhân thật sự làm bạn cười là gì? Đâu phải vì thuế?
+E Stress was the underlying cause of his illness.~Căng thẳng là nguyên nhân sâu xa của bệnh ảnh.
+T Nguyên nhân chính của vấn đề là gì?~What {is|was} the main cause of the problem~{What's} the main cause of the problem
+T Nghèo đói là nguyên nhân sâu xa của tội phạm.~Poverty is {the|an} underlying cause of crime
+G {The underlying cause} of the war was a very small fence.~Nguyên nhân sâu xa của cuộc chiến là cái hàng rào bé xíu.
+C adverse effects~ˌædvɜːrs ɪˈfekts~tác hại~skull~1~adverse / negative / harmful effects ON sth; positive / beneficial effects~Effect là danh từ, affect là động từ. Effects ON.~Tác dụng phụ của thuốc: side effects.~bad affects to~bad effects on~“effect” /ɪˈfekt/.~((adverse|negative|harmful|positive|beneficial|bad|good|side) effects?)
+E Side effects may include dancing.~Tác dụng phụ có thể gồm nhảy múa.
+E Late cake has positive effects on my mood and none on my jeans.~Bánh khuya tốt cho tâm trạng, mà không tốt cho quần jean.
+E Any adverse effects? Only this moustache, doctor.~Có tác hại gì không? Chỉ có bộ ria này thôi bác sĩ.
+E Social media can have adverse effects on teenagers.~Mạng xã hội có thể gây tác hại cho thanh thiếu niên.
+T Hút thuốc có tác hại tới sức khoẻ.~Smoking has {adverse|harmful|negative|bad} effects on {health|your health}
+T Tập thể dục có tác động tích cực tới tâm trạng.~Exercise has {a positive effect|positive effects} on {your mood|mood|our mood}
+G Rain had no {adverse effects} on the kissing.~Mưa không hề ảnh hưởng xấu tới nụ hôn.
+C reduce the impact~rɪˌduːs ðə ˈɪmpækt~giảm bớt tác động~umbrella~~reduce / minimise the impact of A on B~Impact OF (cái gì) ON (ai). Tăng: strengthen the impact.~Hợp đề môi trường.~make small the impact~reduce the impact~re-DUCE the IM-pact.~((reduc|minimi[sz]|lessen|strengthen|increas)(e|es|ed|ing|s)? the impact|the impact of)
+E We reduced the impact of Monday with waffles.~Tụi mình giảm bớt tác động của thứ hai bằng bánh waffle.
+E Pillows minimise the impact of my brother.~Gối giúp giảm chấn động từ anh mình.
+E To reduce the impact, I told him lying down.~Để đỡ sốc, mình kêu ảnh nằm xuống rồi mới kể.
+E We must reduce the impact of tourism on nature.~Ta phải giảm tác động của du lịch lên thiên nhiên.
+T Chúng ta phải giảm tác động của nhựa lên môi trường.~We must {reduce|minimise|minimize} the impact of plastic on the environment
+T Chính phủ muốn giảm bớt tác động của thuế mới.~The government wants to {reduce|minimise|minimize} the impact of the new {tax|taxes}
+G Trees {reduce the impact} of noise, and of neighbours.~Cây giảm tác động của tiếng ồn, và của hàng xóm.
+C suffer the consequences~ˌsʌfər ðə ˈkɑːnsɪkwensɪz~chịu hậu quả~face with thermometer~1~suffer / face / take the consequences (of sth)~Consequences số nhiều, thường là kết quả xấu.~As a consequence: do đó, vì vậy.~get the consequence bad~suffer the consequences~CON-se-quen-ces.~(consequences?)
+E Eat my yoghurt and suffer the consequences.~Ăn sữa chua của mình thì chịu hậu quả.
+E He ignored the wet floor sign. The consequences were loud.~Ảnh lơ tấm bảng sàn ướt. Hậu quả nghe rất to.
+E She faced the consequences bravely, with a spoon.~Cổ dũng cảm đối mặt hậu quả, bằng một cái muỗng.
+E If you do not study, you will suffer the consequences.~Không học thì bạn sẽ phải chịu hậu quả.
+T Bạn sẽ phải chịu hậu quả.~{You'll|You will} have to {suffer|face} the consequences~{You'll|You will} {suffer|face} the consequences
+T Quyết định đó có hậu quả nghiêm trọng.~{That|The} decision had serious consequences
+G He told her he loved her, and {faced the consequences}: five children.~Ông tỏ tình, và chịu hậu quả: năm đứa con.
+C have a huge effect on~ˌhæv ə ˌhjuːdʒ ɪˈfekt ɑːn~ảnh hưởng cực lớn tới~collision~1~have a huge / major / great effect, impact ON~HAVE, không phải make. Major impact: trang trọng.~Động từ một chữ: affect sth (không có on).~affect on~have an effect on~“huge” /hjuːdʒ/.~((have|has|had|having) (a|an|no|little|much) (\w+ )?(\w+ )?(effect|impact)|affect(s|ed|ing)?)
+E Butter has had a huge effect on my personality.~Bơ có ảnh hưởng cực lớn tới tính cách mình.
+E Your advice had no effect on the goat.~Lời khuyên của bạn không ảnh hưởng gì tới con dê.
+E The moon affects the sea, and Aunt Rose.~Mặt trăng ảnh hưởng tới biển, và tới dì Rose.
+E The accident had a huge effect on her life.~Tai nạn đó ảnh hưởng cực lớn tới đời cổ.
+T Internet có ảnh hưởng rất lớn tới cuộc sống của chúng ta.~The internet {has|has had} a {huge|major|big|great|massive} {effect|impact} on our {lives|life}
+T Thời tiết ảnh hưởng tới tâm trạng của tôi.~The weather affects my mood~The weather has an effect on my mood
+G One teacher {had a huge effect on} a whole village.~Một cô giáo ảnh hưởng cực lớn tới cả ngôi làng.
+C a good influence on~ə ˌɡʊd ˈɪnfluəns ɑːn~ảnh hưởng tốt tới~smiling face with halo~1~be a good / bad influence on sb; have influence over sb~Nói về NGƯỜI: She is a good influence on him.~Influence OVER: có quyền chi phối.~a good influence for~a good influence on~IN-flu-ence.~(influenc(e|es|ed|ing))
+E You’re a bad influence. Is there more cake?~Bạn làm hư mình rồi. Còn bánh nữa không?
+E The library is a good influence on the pigeons.~Thư viện ảnh hưởng tốt tới đám bồ câu.
+E Grandma has great influence over the soup and the mayor.~Bà rất có quyền với nồi súp và với thị trưởng.
+E Her older sister is a good influence on her.~Chị cổ có ảnh hưởng tốt tới cổ.
+T Bạn bè có ảnh hưởng lớn tới thanh thiếu niên.~Friends have {a big|a great|a strong|great|a huge} influence on teenagers
+T Anh ấy là một ảnh hưởng xấu đối với em trai bạn.~{He's|He is} a bad influence on your {brother|little brother|younger brother}
+G The quiet dog was {a good influence on} the loud boy.~Con chó điềm tĩnh ảnh hưởng tốt tới cậu bé ồn ào.
+C make a bad impression~ˌmeɪk ə ˌbæd ɪmˈpreʃn~để lại ấn tượng xấu~necktie~1~make / create a good / bad impression on sb~Make an impression ON sb. First impressions: ấn tượng đầu.~Get the impression that: có cảm giác rằng.~do bad impression~make a bad impression~im-PRE-ssion.~(impress(ions?|es|ed|ive)?)
+E He made a bad impression, mainly on the cushion.~Ảnh để lại ấn tượng xấu, chủ yếu trên cái nệm.
+E First impressions! Hide the skeleton! It’s plastic!~Ấn tượng đầu tiên! Giấu bộ xương đi! Bằng nhựa thôi!
+E Her handshake left an impression on three of my fingers.~Cái bắt tay của cổ để lại dấu ấn trên ba ngón tay mình.
+E It makes a bad impression if you arrive late.~Đến trễ thì gây ấn tượng xấu.
+T Tôi muốn tạo ấn tượng tốt với sếp mới.~I want to make a good impression on {my|the} new boss
+T Đến trễ sẽ gây ấn tượng xấu.~{Being|Arriving|Coming} late {makes|creates|will make} a bad impression
+G He {made a bad impression}, then stayed to wash up.~Ảnh gây ấn tượng xấu, rồi ở lại rửa chén.
+C a direct result of~ə dəˌrekt rɪˈzʌlt əv~kết quả trực tiếp của~link~~a direct / an inevitable result of sth; as a result, …; result in~As a result: do đó (mở câu). Result IN: dẫn tới.~Result FROM: do cái gì mà ra.~the result by direct~a direct result of~di-RECT re-SULT.~((direct|indirect|inevitable) results?|as a result|result(s|ed|ing)? (in|from))
+E My cold is a direct result of your surprise party. In a lake.~Mình cảm là do bữa tiệc bất ngờ của bạn. Dưới hồ.
+E He sang. As a result, the glasses left us.~Ảnh hát. Kết quả là mấy cái ly bỏ tụi mình ra đi.
+E Two pots of glue resulted in one very long hug.~Hai hũ keo dẫn tới một cái ôm rất dài.
+E The accident was a direct result of bad weather.~Tai nạn là kết quả trực tiếp của thời tiết xấu.
+T Tai nạn là kết quả trực tiếp của việc lái xe quá nhanh.~The accident was {a|the} direct result of {driving too fast|speeding|fast driving}
+T Anh ấy không học. Kết quả là anh ấy thi rớt.~He {didn't|did not} study As a result he failed [the {exam|test}]
+G This garden is {a direct result of} one lost wallet.~Khu vườn này là kết quả trực tiếp của một cái ví bị mất.
+D street~Một cây chuối~Zoe đứng giữa chợ, xung quanh đồ đổ ngổn ngang.
+H wow~What a mess! What {caused all this chaos}?~Bừa bộn quá! Cái gì gây ra hỗn loạn vậy?
+Z worry~A banana peel. Just one.~Một cái vỏ chuối. Có một cái thôi.
+H ask~And {the underlying cause}?~Còn nguyên nhân sâu xa?
+Z sad~Me. I was dancing with a melon.~Mình. Mình đang nhảy với trái dưa.
+H worry~Then the man with the eggs fell, and then what?~Rồi chú bán trứng té, rồi sao nữa?
+Z worry~The drums, the ducks, the cheese. Yes.~Trống, vịt, phô mai. Ừ.
+H calm~{As a result}, you’re sweeping. Here’s a broom.~Kết quả là bạn phải quét. Chổi nè.
+Z sad~Fine. I’ll {suffer the consequences}.~Được. Mình chịu hậu quả vậy.
+D office~Tin đồn~Ai cũng thì thầm khi Hana đi ngang.
+H worry~Why’s everyone staring? Am I {attracting attention}?~Sao ai cũng nhìn mình vậy? Mình gây chú ý hả?
+Z tease~You smiled at the lift man. It {sparked off rumours}.~Bạn cười với anh thang máy. Tin đồn nổi lên rồi.
+H wow~I sneezed! It wasn’t a smile!~Mình hắt xì mà! Có cười đâu!
+Z calm~Too late. It’s {caused an uproar} in Accounts.~Trễ rồi. Bên Kế toán ầm ĩ rồi.
+H worry~I must {make a bad impression} now. Quickly.~Giờ mình phải gây ấn tượng xấu. Lẹ lên.
+Z ask~Shall I tell them you eat soup with a fork?~Mình kể là bạn ăn súp bằng nĩa nha?
+H sad~That {had the opposite effect}. Look, he’s bringing a fork.~Phản tác dụng rồi. Nhìn kìa, ảnh mang nĩa tới.
+Z joy~Hana! He’s blushing!~Hana! Ảnh đỏ mặt kìa!
+D home~Em họ tới chơi~Cậu em họ bảy tuổi ở lại cuối tuần.
+Z cheer~I’m {a good influence on} him! He ate a carrot!~Mình ảnh hưởng tốt tới nó nha! Nó ăn cà rốt rồi!
+H tease~He ate it because you said it was a sword.~Nó ăn vì bạn nói đó là thanh kiếm.
+Z calm~It {produced results}, didn’t it?~Thì cũng có kết quả mà?
+H worry~He’s fighting the curtains now. It’s {causing damage}.~Giờ nó đang đánh nhau với rèm cửa. Hư đồ hết.
+Z worry~Oh. {Side effects}.~Ồ. Tác dụng phụ.
+H calm~Tell him knights take baths.~Nói nó là hiệp sĩ phải đi tắm đi.
+Z wow~It worked! He’s running to the bathroom!~Được luôn! Nó chạy vô phòng tắm rồi!
+H joy~You see? Swords {create problems}, bubbles solve them.~Thấy chưa? Kiếm gây rắc rối, bong bóng giải quyết hết.
+D tea~Một cái ghế trống~Hai bạn nói về cô giáo cũ.
+H warm~Miss Ivy {had a huge effect on} me.~Cô Ivy ảnh hưởng cực lớn tới mình.
+Z ask~What did she do?~Cô làm gì?
+H calm~When my mum was ill, she sat beside me. Every lunch.~Hồi mẹ mình bệnh, cô ngồi cạnh mình. Trưa nào cũng vậy.
+Z sad~Without saying anything?~Cô không nói gì hả?
+H warm~Just half a sandwich. It {brought about} everything I am.~Chỉ nửa ổ bánh mì. Nhờ đó mới có mình bây giờ.
+Z warm~One sandwich, one lifetime. That’s {the impact of} a good teacher.~Một ổ bánh mì, một đời người. Đó là tác động của một cô giáo tốt.
+H sad~I heard she’s not well. It’s {causing us concern}.~Nghe nói cô không khoẻ. Ai cũng lo.
+Z cheer~Then get your coat. I’ll make the sandwich.~Vậy lấy áo khoác đi. Mình làm bánh mì.
+M The storm ___ serious damage.~caused/did up/made/gave~gây ra/(sai cụm)/làm/cho~Cause damage.
+M Smoking has harmful effects ___ your health.~on/to/for/in~lên (effects on)/tới/cho/trong~Effects on.
+M The festival ___ thousands of visitors.~attracts/attacks/attaches/attends~thu hút/tấn công/đính kèm/tham dự~Attract visitors.
+M What was the main ___ of the accident?~cause/course/case/clause~nguyên nhân/khoá học/trường hợp/mệnh đề~The cause of.
+M She wants to make a good ___ on her new boss.~impression/expression/depression/impressive~ấn tượng/biểu cảm/trầm cảm/(tính từ)~Make an impression on.
+M Lack of sleep can ___ to health problems.~lead/bring/cause/make~dẫn (lead to)/mang/gây ra (không có to)/làm~Lead to.
+M If you break the rules, you’ll suffer the ___.~consequences/sequences/conferences/confidence~hậu quả/chuỗi/hội nghị/sự tự tin~Suffer the consequences.
+M The news sparked ___ rumours in the village.~off/up/in/away~(làm dấy) lên/lên/trong/đi xa~Spark off.
+F The flood made serious damage to the farms.~made~caused~Cause damage.
+F Technology has a big affect on our lives.~affect~effect,impact~Effect là danh từ.
+F The weather effects my mood.~effects~affects~Affect là động từ.
+F He is a bad influence for his little brother.~for~on~Influence on.
+F What is the main reason of the problem?~reason~cause~Cause of, reason for.
+F Tourism makes many jobs for local people.~makes~creates~Create jobs.
+F The internet has brought up many changes.~up~about~Bring about change.
+F You did a good impression at the interview.~did~made~Make an impression.
+Y Task 2: tác hại của mạng xã hội với tuổi teen.~It can have adverse effects on teenagers. / It can have adverse affects on teenagers. / It can make adverse effects to teenagers. / It can effect bad teenagers.~Nó có thể gây tác hại cho tuổi teen. / (affect là động từ) / (sai động từ, giới từ) / (sai ngữ pháp)~Adverse effects on.
+Y Dặn em trước buổi phỏng vấn:~Try to make a good impression. / Try to do a good impression. / Try to make a good expression. / Try to make good impress.~Cố tạo ấn tượng tốt nha. / (sai động từ) / (expression là biểu cảm) / (sai từ loại)~Make a good impression.
+Y Hỏi vì sao vụ tai nạn xảy ra:~What was the cause of the accident? / What was the cause for accident of? / What was the reason of accident? / What did cause accident the?~Nguyên nhân vụ tai nạn là gì? / (sai cấu trúc) / (reason for) / (sai trật tự)~The cause of.
+Y Task 2: internet thay đổi giáo dục nhiều.~It has brought about great changes. / It has brought up great changes. / It has bring about great changes. / It has brought great changes out.~Nó mang lại những thay đổi lớn. / (bring up là nuôi dưỡng) / (sai V3) / (sai cụm)~Bring about change.
+Y Cảnh báo đứa em cứ trốn học:~You’ll suffer the consequences. / You’ll suffer the sequences. / You’ll make the consequences. / You’ll suffering consequence it.~Em sẽ phải chịu hậu quả đó. / (sequences là chuỗi) / (sai động từ) / (sai ngữ pháp)~Suffer the consequences.
+Y Bạn rủ mình ăn bánh hoài, mình trách yêu:~You’re a bad influence on me! / You’re a bad influence to me of! / You’re bad influenza on me! / You’re a wrong influence for me!~Bạn làm hư mình rồi đó! / (sai giới từ) / (influenza là cúm) / (sai từ)~A bad influence on.
+V The butterfly shop~Tiệm bươm bướm~In a coastal town a woman sold paper butterflies. She gave one to a crying boy. It {had a huge effect on} him; he stopped crying and gave his seat to a sailor. The sailor missed his boat. This {caused concern}, then {sparked off rumours}, then {led to} a wedding. The captain who sailed without him found an empty sea, and safe weather. Years later a scientist came to study {the underlying cause} of the town’s good luck. He asked questions and {attracted attention}. His work {produced no results}. On his last day he bought a paper butterfly for his daughter, whom he had not called for years. He looked at it a long time. Some effects, he wrote, {cause no damage} at all.~Ở một thị trấn ven biển, có người phụ nữ bán bươm bướm giấy. Bà tặng một con cho cậu bé đang khóc. Nó ảnh hưởng cực lớn tới cậu; cậu nín khóc rồi nhường ghế cho một thuỷ thủ. Anh thuỷ thủ lỡ tàu. Chuyện đó gây lo lắng, rồi dấy lên tin đồn, rồi dẫn tới một đám cưới. Ông thuyền trưởng đi mà thiếu anh gặp biển vắng và trời yên. Nhiều năm sau, một nhà khoa học tới nghiên cứu nguyên nhân sâu xa của vận may ở thị trấn. Ông hỏi han đủ điều và gây chú ý. Công trình của ông không cho ra kết quả nào. Ngày cuối, ông mua một con bươm bướm giấy cho con gái, người ông nhiều năm chưa gọi điện. Ông nhìn nó thật lâu. Có những tác động, ông viết, không hề gây hại gì.
