@@ -5,7 +5,7 @@ window.LESSON={key:'m8-prob-v1',title:'Theoretical Probability'};
 /* ---------- từ vựng: w từ · pos loại · ipa phiên âm · vi nghĩa · e định nghĩa dễ · h hiểu nôm na · x ví dụ · xv nghĩa ví dụ · c hình · t dễ nhầm ---------- */
 const V=(w,pos,ipa,vi,c,e,h,x,xv,t)=>({w,pos,ipa,vi,c,e,h,x,xv,t});
 const VOC={
-wp:[
+wp:{title:'What is Probability?',w:[
 V('probability','n','/ˌprɒbəˈbɪləti/','xác suất','🎲','how likely something is to happen','Con số cho biết một chuyện dễ hay khó xảy ra. Luôn nằm từ 0 đến 1.','The probability of heads is 0.5.','Xác suất ra mặt ngửa là 0,5.'),
 V('chance','n','/tʃɑːns/','khả năng, cơ hội','🍀','another word for probability','Cách nói đời thường của probability.','There is a good chance of rain today.','Hôm nay nhiều khả năng mưa.'),
 V('impossible','adj','/ɪmˈpɒsəbl/','không thể xảy ra','🚫','it can never happen (probability 0)','Im- là "không", possible là "có thể".','It is impossible to roll a 7 on a normal die.','Không thể gieo ra số 7 trên xúc xắc thường.'),
@@ -16,8 +16,8 @@ V('certain','adj','/ˈsɜːtn/','chắc chắn xảy ra','✅','it will definite
 V('probability scale','n','/ˌprɒbəˈbɪləti skeɪl/','thang xác suất','📏','a line from 0 to 1 that shows how likely an event is','Giống cây thước dài từ 0 đến 1. Càng về bên phải càng dễ xảy ra.','Mark 0.25 on the probability scale.','Đánh dấu 0,25 lên thang xác suất.'),
 V('fraction','n','/ˈfrækʃn/','phân số','🍕','a number like 1/2 or 3/4','Phần của một cái bánh.','Write the answer as a fraction.','Viết đáp án dưới dạng phân số.'),
 V('decimal','n','/ˈdesɪml/','số thập phân','🔟','a number with a point, like 0.25','Tiếng Anh dùng dấu CHẤM: 0.25 (tiếng Việt viết 0,25).','0.5 is a decimal.','0,5 là số thập phân.'),
-V('percentage','n','/pəˈsentɪdʒ/','phần trăm','💯','a number out of 100, like 25%','Số thập phân nhân với 100 rồi thêm dấu %.','Write 0.75 as a percentage.','Viết 0,75 dưới dạng phần trăm.')],
-fm:[
+V('percentage','n','/pəˈsentɪdʒ/','phần trăm','💯','a number out of 100, like 25%','Số thập phân nhân với 100 rồi thêm dấu %.','Write 0.75 as a percentage.','Viết 0,75 dưới dạng phần trăm.')]},
+fm:{title:'Theoretical Probability',w:[
 V('event','n','/ɪˈvent/','biến cố (chuyện mình đang xét)','🎪','the thing you are interested in, like "rolling an even number"','Chuyện mà đề bài hỏi xác suất. Không phải "sự kiện" kiểu buổi lễ.','The event is "getting tails".','Biến cố là "ra mặt sấp".'),
 V('outcome','n','/ˈaʊtkʌm/','kết quả có thể xảy ra','🎯','one possible result','Mỗi lần thử ra đúng 1 kết quả.','A die has 6 outcomes.','Xúc xắc có 6 kết quả.','event gồm một hoặc NHIỀU outcome: "số chẵn" gồm 3 outcome 2, 4, 6.'),
 V('possible outcomes','n','/ˌpɒsəbl ˈaʊtkʌmz/','tất cả kết quả có thể','🧺','all of the results that could happen','Đếm HẾT, không bỏ sót. Số này nằm ở mẫu số.','A coin has 2 possible outcomes.','Đồng xu có 2 kết quả có thể.'),
@@ -28,8 +28,8 @@ V('relative frequency','n','/ˌrelətɪv ˈfriːkwənsi/','tần suất (kết q
 V('numerator','n','/ˈnjuːməreɪtə/','tử số (số ở trên)','⬆️','the top number of a fraction','Số kết quả mình muốn nằm ở đây.','The numerator is 3.','Tử số là 3.'),
 V('denominator','n','/dɪˈnɒmɪneɪtə/','mẫu số (số ở dưới)','⬇️','the bottom number of a fraction','Mẹo: Denominator → Down (ở dưới).','The denominator is 6.','Mẫu số là 6.'),
 V('simplify','v','/ˈsɪmplɪfaɪ/','rút gọn','✂️','make a fraction as simple as possible','3/6 rút gọn thành 1/2.','Simplify 4/36 to 1/9.','Rút gọn 4/36 thành 1/9.'),
-V('at random','adv','/ət ˈrændəm/','ngẫu nhiên, chọn đại','🙈','without looking or choosing','Nhắm mắt lấy đại, không lựa. Cùng nghĩa với randomly.','Pick a marble at random.','Lấy ngẫu nhiên một viên bi.')],
-sg:[
+V('at random','adv','/ət ˈrændəm/','ngẫu nhiên, chọn đại','🙈','without looking or choosing','Nhắm mắt lấy đại, không lựa. Cùng nghĩa với randomly.','Pick a marble at random.','Lấy ngẫu nhiên một viên bi.')]},
+sg:{title:'Coins, Spinners, Dice & More',w:[
 V('toss','v','/tɒs/','tung (đồng xu)','🪙','throw a coin into the air (also: flip)','toss a coin = flip a coin.','Toss a coin twice.','Tung đồng xu hai lần.'),
 V('heads','n','/hedz/','mặt ngửa (mặt có hình đầu người)','🙂','the side of a coin with a head on it','Viết tắt là H.','I got heads!','Mình ra mặt ngửa!','Luôn có -s: heads, tails.'),
 V('tails','n','/teɪlz/','mặt sấp (mặt còn lại)','⭐','the other side of a coin','Viết tắt là T.','What is the probability of tails?','Xác suất ra mặt sấp là bao nhiêu?'),
@@ -42,8 +42,8 @@ V('land on','v','/ˈlænd ɒn/','dừng lại ở','🛬','stop on a colour or n
 V('sector','n','/ˈsektə/','phần, ô (hình quạt)','🍰','one part of a circle','Một miếng bánh trên vòng quay. Chỉ đếm số ô khi các ô BẰNG NHAU.','The spinner has 8 equal sectors.','Vòng quay có 8 ô bằng nhau.'),
 V('marble','n','/ˈmɑːbl/','viên bi','🔮','a small glass ball','Bi ve để chơi bắn bi.','There are 13 marbles in the bag.','Trong túi có 13 viên bi.'),
 V('striped','adj','/straɪpt/','có sọc','🦓','with lines','Sọc như ngựa vằn.','2 marbles are striped.','Có 2 viên bi sọc.'),
-V('spotty','adj','/ˈspɒti/','có chấm, đốm','🐞','with small round marks','Chấm như bọ rùa.','1 marble is spotty.','Có 1 viên bi chấm.')],
-rq:[
+V('spotty','adj','/ˈspɒti/','có chấm, đốm','🐞','with small round marks','Chấm như bọ rùa.','1 marble is spotty.','Có 1 viên bi chấm.')]},
+rq:{title:'Read the Question',w:[
 V('at least','phr','/ət ˈliːst/','ít nhất là (tính cả số đó)','≥','this number or more','"at least 3" = 3, 4, 5… CÓ tính số 3.','Roll at least 3.','Gieo được ít nhất là 3.','at least 3 KHÁC more than 3 (4, 5, 6…).'),
 V('at most','phr','/ət ˈməʊst/','nhiều nhất là (tính cả số đó)','≤','this number or less','"at most 3" = 3, 2, 1… CÓ tính số 3.','Pick at most 3.','Lấy được số nhiều nhất là 3.'),
 V('greater than','phr','/ˈɡreɪtə ðən/','lớn hơn (không tính số đó)','>','bigger than, more than','"greater than 4" trên xúc xắc: chỉ có 5 và 6.','A number greater than 4.','Một số lớn hơn 4.'),
@@ -53,8 +53,8 @@ V('even number','n','/ˈiːvn ˈnʌmbə/','số chẵn','2️⃣','2, 4, 6, 8…
 V('odd number','n','/ˈɒd ˈnʌmbə/','số lẻ','1️⃣','1, 3, 5, 7…','Chia 2 dư 1.','5 is an odd number.','5 là số lẻ.'),
 V('prime number','n','/ˈpraɪm ˈnʌmbə/','số nguyên tố','🥇','a number with exactly two factors: 1 and itself','2, 3, 5, 7… Số 1 KHÔNG phải số nguyên tố, số 2 thì PHẢI.','7 is a prime number.','7 là số nguyên tố.'),
 V('multiple','n','/ˈmʌltɪpl/','bội số','✖️','a number in the times table of another number','Bội của 3: 3, 6, 9, 12…','9 is a multiple of 3.','9 là bội của 3.'),
-V('factor','n','/ˈfæktə/','ước số','➗','a number that divides exactly into another number','Ước của 12: 1, 2, 3, 4, 6, 12.','4 is a factor of 12.','4 là ước của 12.','multiple thì to dần, factor thì nhỏ hơn hoặc bằng.')],
-ss:[
+V('factor','n','/ˈfæktə/','ước số','➗','a number that divides exactly into another number','Ước của 12: 1, 2, 3, 4, 6, 12.','4 is a factor of 12.','4 là ước của 12.','multiple thì to dần, factor thì nhỏ hơn hoặc bằng.')]},
+ss:{title:'Multiple Events & Sample Space',w:[
 V('multiple events','n','/ˈmʌltɪpl ɪˈvents/','nhiều biến cố (làm từ 2 việc trở lên)','🔁','more than one thing happening','Tung xu 2 lần, gieo 2 xúc xắc…','Tossing two coins is an example of multiple events.','Tung hai đồng xu là ví dụ về nhiều biến cố.'),
 V('twice','adv','/twaɪs/','hai lần','✌️','two times','once = 1 lần, twice = 2 lần.','Toss a coin twice.','Tung đồng xu hai lần.'),
 V('combination','n','/ˌkɒmbɪˈneɪʃn/','tổ hợp, cách kết hợp','🧩','one way to put the results together','Ghép kết quả lần 1 với lần 2: H với T.','There are 4 combinations.','Có 4 cách kết hợp.'),
@@ -63,8 +63,8 @@ V('sample space diagram','n','/ˈsɑːmpl speɪs ˈdaɪəɡræm/','bảng không
 V('score','n','/skɔː/','điểm số nhận được','🔢','the number you get from the game','Đề hay cho: nhân (hoặc cộng) hai xúc xắc để ra score.','The score is 12.','Điểm nhận được là 12.'),
 V('multiply','v','/ˈmʌltɪplaɪ/','nhân','✖️','times two numbers together','3 multiplied by 4 = 12.','Multiply the two numbers.','Nhân hai số với nhau.'),
 V('sum','n','/sʌm/','tổng (kết quả phép cộng)','➕','what you get when you add','The sum of 3 and 4 = 7.','The sum of the two dice is 7.','Tổng hai xúc xắc là 7.','sum (cộng) KHÁC product (tích, kết quả phép nhân).'),
-V('unique','adj','/juˈniːk/','duy nhất, riêng biệt','☝️','the only one of its kind','Mỗi ô trong bảng là 1 kết quả riêng.','Each unique outcome has a probability of 1/4.','Mỗi kết quả riêng biệt có xác suất 1/4.')],
-id:[
+V('unique','adj','/juˈniːk/','duy nhất, riêng biệt','☝️','the only one of its kind','Mỗi ô trong bảng là 1 kết quả riêng.','Each unique outcome has a probability of 1/4.','Mỗi kết quả riêng biệt có xác suất 1/4.')]},
+id:{title:'Independent vs Dependent Events',w:[
 V('independent events','n','/ˌɪndɪˈpendənt ɪˈvents/','biến cố độc lập','🕊️','one event does NOT change the probability of the other','In- là "không", depend là "phụ thuộc". Chuyện ai nấy lo.','Two coin tosses are independent events.','Hai lần tung xu là hai biến cố độc lập.'),
 V('dependent events','n','/dɪˈpendənt ɪˈvents/','biến cố phụ thuộc','⛓️','one event CAN change the probability of the other','Lần 1 làm lần 2 thay đổi theo.','Eating two sweets from a bag: dependent events.','Ăn 2 viên kẹo từ một túi: biến cố phụ thuộc.'),
 V('affect','v','/əˈfekt/','ảnh hưởng đến','👉','change something','affect = làm cho cái khác thay đổi.','The first pick affects the second pick.','Lần lấy đầu ảnh hưởng lần lấy sau.','affect (động từ) KHÁC effect (danh từ).'),
@@ -72,29 +72,29 @@ V('occur','v','/əˈkɜː/','xảy ra','⚡','happen','Từ trang trọng của 
 V('replace','v','/rɪˈpleɪs/','trả lại chỗ cũ','🔄','put it back','Trong bài xác suất: lấy ra rồi BỎ LẠI vào hộp.','She replaces the pen.','Bạn ấy trả bút lại hộp.','Ở đây KHÔNG phải "thay bằng cái mới".'),
 V('without replacement','phr','/wɪˈðaʊt rɪˈpleɪsmənt/','không trả lại','✋','you keep it, you do not put it back','Mẫu số lần 2 giảm đi 1.','Two pens are picked without replacement.','Lấy hai cây bút, không trả lại.'),
 V('both','det','/bəʊθ/','cả hai','👯','the two of them','"both black" = cây 1 đen VÀ cây 2 đen.','Both pens are black.','Cả hai cây bút đều đen.'),
-V('stationery','n','/ˈsteɪʃənri/','đồ dùng học tập, văn phòng phẩm','🖊️','pens, paper, rulers…','Mẹo: stationEry có chữ E như Envelope (phong bì).','a stationery box','hộp đựng đồ dùng học tập','stationAry (chữ a) = đứng yên.')],
-mx:[
+V('stationery','n','/ˈsteɪʃənri/','đồ dùng học tập, văn phòng phẩm','🖊️','pens, paper, rulers…','Mẹo: stationEry có chữ E như Envelope (phong bì).','a stationery box','hộp đựng đồ dùng học tập','stationAry (chữ a) = đứng yên.')]},
+mx:{title:'Mutually Exclusive Events',w:[
 V('mutually exclusive events','n','/ˌmjuːtʃuəli ɪkˈskluːsɪv ɪˈvents/','biến cố xung khắc','🚦','events that cannot happen at the same time','mutually = lẫn nhau, exclusive = loại trừ. Có cái này thì KHÔNG có cái kia.','Turning left and turning right are mutually exclusive.','Rẽ trái và rẽ phải là xung khắc.'),
 V('at the same time','phr','/ət ðə ˌseɪm ˈtaɪm/','cùng một lúc','⏰','together, in the same moment','Câu hỏi vàng: "Hai chuyện này xảy ra cùng lúc được không?"','You cannot be in Hanoi and Danang at the same time.','Không thể vừa ở Hà Nội vừa ở Đà Nẵng cùng lúc.'),
 V('overlap','v, n','/ˌəʊvəˈlæp/ (v) · /ˈəʊvəlæp/ (n)','chồng lên nhau, phần chung','⭕','share the same part','Hai vòng tròn có phần chung = có thể xảy ra cùng lúc.','The two circles overlap.','Hai vòng tròn chồng lên nhau.'),
-V('add up to','phr v','/æd ˈʌp tə/','cộng lại bằng','➕','the total is','Cộng tất cả lại được…','The probabilities add up to 1.','Các xác suất cộng lại bằng 1.')],
-cp:[
+V('add up to','phr v','/æd ˈʌp tə/','cộng lại bằng','➕','the total is','Cộng tất cả lại được…','The probabilities add up to 1.','Các xác suất cộng lại bằng 1.')]},
+cp:{title:'Complements',w:[
 V('complement','n','/ˈkɒmplɪmənt/','phần bù (biến cố đối)','🌓','everything that is NOT in the event','Phần còn lại. "Mưa" thì phần bù là "không mưa".','The complement of "rain" is "no rain".','Phần bù của "mưa" là "không mưa".','complEment (phần bù) KHÁC complIment (lời khen).'),
 V('set','n','/set/','tập hợp','🧮','a group of things','Tập các kết quả: {2, 4, 6}.','the set of even numbers','tập hợp các số chẵn'),
 V('portion','n','/ˈpɔːʃn/','phần','🍰','a part of the whole','Phần còn thiếu của cái bánh.','What portion is missing?','Còn thiếu phần nào?'),
 V('missing','adj','/ˈmɪsɪŋ/','còn thiếu','🕵️','not there','Ô trống cần tìm.','Find the missing probability.','Tìm xác suất còn thiếu.'),
 V('survey','n','/ˈsɜːveɪ/','cuộc khảo sát','📝','asking many people the same questions','Đi hỏi ý kiến nhiều người.','In a survey, pupils said how they travel.','Trong một khảo sát, học sinh cho biết các em đi lại bằng gì.'),
-V('method of travel','n','/ˌmeθəd əv ˈtrævl/','cách đi lại','🚲','how you go somewhere','Xe đạp, đi bộ, xe buýt, ô tô…','The most popular method of travel is walking.','Cách đi phổ biến nhất là đi bộ.')],
-tr:[
+V('method of travel','n','/ˌmeθəd əv ˈtrævl/','cách đi lại','🚲','how you go somewhere','Xe đạp, đi bộ, xe buýt, ô tô…','The most popular method of travel is walking.','Cách đi phổ biến nhất là đi bộ.')]},
+tr:{title:'Probability Tree Diagrams',w:[
 V('probability tree','n','/ˌprɒbəˈbɪləti triː/','cây xác suất','🌳','a diagram with branches that shows events one after another','Hình vẽ rẽ nhánh như cành cây, nằm ngang.','Draw a probability tree.','Vẽ cây xác suất.'),
 V('branch','n','/brɑːntʃ/','nhánh','🌿','one line of the tree','Mỗi nhánh là 1 kết quả, có ghi xác suất.','Write 1/2 on each branch.','Ghi 1/2 lên mỗi nhánh.'),
 V('visualise','v','/ˈvɪʒuəlaɪz/','hình dung bằng hình ảnh','👀','see it as a picture','Vẽ ra cho dễ thấy.','A tree helps you visualise the events.','Cây giúp em hình dung các biến cố.'),
 V('one after the other','phr','/wʌn ˌɑːftə ði ˈʌðə/','lần lượt, cái này rồi tới cái kia','👣','first one, then the next','Làm lần 1 xong mới tới lần 2.','Toss the coins one after the other.','Tung lần lượt từng đồng xu.'),
-V('multiply along','phr v','/ˈmʌltɪplaɪ əˈlɒŋ/','nhân dọc theo (nhánh)','➡️','times the numbers on the path','Đi từ gốc ra ngọn, gặp số nào nhân số đó.','Multiply along the branches.','Nhân dọc theo các nhánh.','Nhân DỌC theo nhánh, CỘNG các kết quả ở cuối nhánh.')],
-rd:[
+V('multiply along','phr v','/ˈmʌltɪplaɪ əˈlɒŋ/','nhân dọc theo (nhánh)','➡️','times the numbers on the path','Đi từ gốc ra ngọn, gặp số nào nhân số đó.','Multiply along the branches.','Nhân dọc theo các nhánh.','Nhân DỌC theo nhánh, CỘNG các kết quả ở cuối nhánh.')]},
+rd:{title:'Reading · The School Fair',w:[
 V('stall','n','/stɔːl/','gian hàng','🎪','a small open shop or game table at a fair','Bàn trò chơi ở hội chợ.','a game stall','gian trò chơi'),
 V('token','n','/ˈtəʊkən/','thẻ, xu nhựa','🪙','a round piece used instead of money','Xu để chơi game, không phải tiền thật.','a silver token','thẻ bạc'),
-V('prize','n','/praɪz/','phần thưởng','🏆','something you win','Quà khi thắng.','win a prize','trúng thưởng','prize (giải thưởng) KHÁC price (giá tiền).')]
+V('prize','n','/praɪz/','phần thưởng','🏆','something you win','Quà khi thắng.','win a prize','trúng thưởng','prize (giải thưởng) KHÁC price (giá tiền).')]}
 };
 /* nút chữ ALIAS: dạng số nhiều / biến thể trong câu → từ gốc */
 R.ALIAS={probabilities:'probability',chances:'chance',events:'event',outcomes:'outcome',spinners:'spinner',marbles:'marble',sectors:'sector',fractions:'fraction',decimals:'decimal',percentages:'percentage','favourable outcome':'favourable outcomes','possible outcome':'possible outcomes','even numbers':'even number','odd numbers':'odd number','prime numbers':'prime number',multiples:'multiple',factors:'factor',combinations:'combination',branches:'branch',tossed:'toss',tosses:'toss',flip:'toss',rolled:'roll',rolls:'roll',rolling:'roll','lands on':'land on','landing on':'land on',replaces:'replace',replaced:'replace',replacing:'replace',affects:'affect',occurs:'occur','add up to':'add up to','mutually exclusive':'mutually exclusive events','independent':'independent events','dependent':'dependent events','more than':'greater than',randomly:'at random',complements:'complement',tokens:'token',prizes:'prize',stalls:'stall',multiplied:'multiply',experiments:'experiment'};
@@ -104,7 +104,7 @@ const M=(qq,v,o,m,a,e,x)=>Object.assign({t:'m',q:qq,v,o,m,a,e},x||{});
 const FORM=`<div class="calc center" style="font-size:1.25em"><b>Probability (P) = <span class="fr"><i style="color:${C.num}">number of favourable outcomes</i><i style="color:${C.den}">number of possible outcomes</i></span></b></div>`;
 R.TOPICS=[
 /* ================= PHẦN 1 ================= */
-{id:'wp',part:1,n:'What is Probability?',vn:'Xác suất là gì? Thang từ 0 đến 1',ic:'📏',voc:VOC.wp,
+{id:'wp',part:1,n:'What is Probability?',vn:'Xác suất là gì? Thang từ 0 đến 1',ic:'📏',voc:VOC.wp.w,
  notes:[
  {h:'Probability is …',html:`<p><b>Probability</b> is how <b>likely</b> something is to happen. We also say <b>chance</b>.</p><p>We can write it in 3 ways:</p><div class="three"><div>${fr(1,4)}<span>fraction</span></div><div>0.25<span>decimal</span></div><div>25%<span>percentage</span></div></div><p>A probability is <b>never less than 0</b> and <b>never more than 1</b>.</p>`,vi:'Xác suất cho biết một chuyện dễ hay khó xảy ra. Viết được 3 cách: phân số, số thập phân, phần trăm (cùng một giá trị). Xác suất không bao giờ nhỏ hơn 0 hay lớn hơn 1 (100%).',say:'Probability is how likely something is to happen. We also say chance. We can write it as a fraction, a decimal or a percentage.'},
  {h:'The probability scale · step by step',st:'scale',vi:'Bấm "Xem từng bước" để thang hiện dần từng mốc.'},
@@ -119,7 +119,7 @@ R.TOPICS=[
  {t:'tick',q:'Tick ALL the ways to write an even chance.',v:'Chọn TẤT CẢ cách viết khả năng ngang nhau (50–50).',o:['1/2','0.05','50%','5/10','5%','0.5'],a:[0,2,3,5],e:'1/2 = 5/10 = 0.5 = 50%. Còn 0.05 = 5%, rất nhỏ.'},
  {t:'cz',q:'Complete the notes.',v:'Hoàn thành ghi chú.',txt:'Probability tells us how {{likely}} something is to happen. If it can never happen, it is {{impossible}} and the probability is {{0}}. If it always happens, it is {{certain}} and the probability is {{1}}. We show this on a probability {{scale}}.',x:['fair'],z:'Xác suất cho biết một chuyện dễ xảy ra tới mức nào. Nếu không bao giờ xảy ra thì là không thể, xác suất bằng 0. Nếu luôn xảy ra thì là chắc chắn, xác suất bằng 1. Ta biểu diễn trên thang xác suất.',e:'0 = impossible, 1 = certain.'}]},
 
-{id:'fm',part:1,n:'Theoretical Probability',vn:'Xác suất lý thuyết và công thức',ic:'🧠',voc:VOC.fm,
+{id:'fm',part:1,n:'Theoretical Probability',vn:'Xác suất lý thuyết và công thức',ic:'🧠',voc:VOC.fm.w,
  notes:[
  {h:'The formula',html:FORM+`<ul><li><b style="color:${C.num}">Favourable outcomes</b> are the results that we <b>want</b> to happen.</li><li><b style="color:${C.den}">Possible outcomes</b> are <b>all</b> of the results that could happen.</li></ul><p>We write <b>P(event)</b>. We read it: “the probability of the event”.</p>`,vi:'Xác suất = số kết quả MÌNH MUỐN ÷ TẤT CẢ kết quả có thể. Số mình muốn viết ở trên (tử số), tất cả viết ở dưới (mẫu số). P(event) đọc là "xác suất của biến cố".',say:'Probability equals the number of favourable outcomes over the number of possible outcomes. Favourable outcomes are the results that we want. Possible outcomes are all of the results that could happen.'},
  {h:'3 steps · Rolling an even number',st:'even',vi:'Câu nào cũng làm theo đúng 3 bước này: đếm tất cả → đếm cái mình muốn → viết phân số và rút gọn.'},
@@ -137,7 +137,7 @@ R.TOPICS=[
  M('Leo tosses a fair coin 20 times and gets 13 heads. What is the THEORETICAL probability of heads?','Leo tung đồng xu cân đối 20 lần, ra 13 mặt ngửa. Xác suất LÝ THUYẾT ra mặt ngửa là bao nhiêu?',['13/20','1/2','7/20','1/20'],['đây là tần suất (kết quả thật)','lý thuyết: 1 trong 2 mặt','tần suất mặt sấp','không có nghĩa'],1,'Lý thuyết không phụ thuộc kết quả thật: đồng xu có 2 mặt, 1 mặt ngửa → 1/2. Còn 13/20 là relative frequency.'),
  P('Leo gets 13 heads in 20 tosses. What is the RELATIVE FREQUENCY of heads?','Leo ra 13 mặt ngửa trong 20 lần tung. TẦN SUẤT ra mặt ngửa là bao nhiêu?',13,20,'Kết quả thật ÷ số lần thử = 13/20 = 0.65 = 65%.')]},
 
-{id:'sg',part:1,n:'Coins, Spinners, Dice & More',vn:'Nhiều tình huống: đồng xu, vòng quay, xúc xắc, túi bi, thẻ, chữ cái…',ic:'🎡',voc:VOC.sg,
+{id:'sg',part:1,n:'Coins, Spinners, Dice & More',vn:'Nhiều tình huống: đồng xu, vòng quay, xúc xắc, túi bi, thẻ, chữ cái…',ic:'🎡',voc:VOC.sg.w,
  notes:[
  {h:'🎮 Model 4 · Probability Playground (8 games)',ph:'play',vi:'Mô hình chính của bài: chọn đồ chơi ở trên, chọn biến cố, nhìn các ô viền xanh (kết quả mình muốn) rồi đọc phân số. Sau đó bấm chơi thử 1 lần hoặc 100 lần.'},
  {h:'🎮 Model 5 · Roll and toss in 3D',w3:'throw',vi:'Gieo xúc xắc, tung đồng xu 3D. Kéo tay hoặc chuột để xoay bàn.'},
@@ -155,7 +155,7 @@ R.TOPICS=[
  M('Bag A has 3 red and 2 blue marbles. Bag B has 5 red and 5 blue marbles. Which bag gives you a better chance of red?','Túi A có 3 đỏ, 2 xanh. Túi B có 5 đỏ, 5 xanh. Túi nào dễ lấy trúng bi đỏ hơn?',['Bag A','Bag B','They are the same.','You cannot tell.'],['3/5 = 60%','5/10 = 50%','bằng nhau','không biết được'],0,'So PHÂN SỐ chứ không so số viên: A = 3/5 = 60%, B = 5/10 = 50% → chọn túi A, dù túi B có nhiều bi đỏ hơn.',{svg:F.bags2()}),
  P('A fair die is rolled. What is P(a prime number)?','Gieo xúc xắc cân đối. P(số nguyên tố) là bao nhiêu?',3,6,'Số nguyên tố: 2, 3, 5 (số 1 không phải) → 3/6 = 1/2.')]},
 
-{id:'rq',part:1,n:'Read the Question',vn:'Đọc đề cho đúng: at least, at most, more than, inclusive…',ic:'🔎',voc:VOC.rq,
+{id:'rq',part:1,n:'Read the Question',vn:'Đọc đề cho đúng: at least, at most, more than, inclusive…',ic:'🔎',voc:VOC.rq.w,
  notes:[
  {h:'🎮 Model 6 · The question decoder',ph:'decode',vi:'Bấm từng cụm từ khó, máy tô xanh những số ĐƯỢC TÍNH. Đây là chỗ hay sai nhất, nên bấm hết 15 cụm nha!'},
  {h:'Does it include the number?',html:`<table class="cmp"><tr><th>Phrase</th><th>Sign</th><th>On a die</th><th>Includes 4?</th></tr><tr><td>at least 4 · 4 or more</td><td>≥ 4</td><td>4, 5, 6</td><td>✅ yes</td></tr><tr><td>greater than 4 · more than 4</td><td>&gt; 4</td><td>5, 6</td><td>❌ no</td></tr><tr><td>at most 4 · 4 or less</td><td>≤ 4</td><td>1, 2, 3, 4</td><td>✅ yes</td></tr><tr><td>less than 4</td><td>&lt; 4</td><td>1, 2, 3</td><td>❌ no</td></tr></table>`,vi:'Mẹo: có "than" thì KHÔNG tính số đó. Có "at" hoặc "or" (at least, at most, or more, or less) thì CÓ tính số đó.',say:'At least 4 means 4, 5 or 6. Greater than 4 means 5 or 6. At most 4 means 1, 2, 3 or 4. Less than 4 means 1, 2 or 3.'},
@@ -171,7 +171,7 @@ R.TOPICS=[
  M('Ben rolls a die. He says: “At least 4 means 5 or 6, so P = 2/6.” What is his mistake?','Ben gieo xúc xắc và nói: "At least 4 là 5 hoặc 6, nên P = 2/6". Bạn ấy sai ở đâu?',['He forgot the number 4.','He forgot the number 3.','He should use 5 as the denominator.','There is no mistake.'],['quên tính số 4 → đúng ra là 3/6','số 3 không được tính','mẫu số luôn là 6','có sai mà'],0,'At least 4 tính cả số 4: 4, 5, 6 → 3/6 = 1/2.')]},
 
 /* ================= PHẦN 2 ================= */
-{id:'ss',part:2,n:'Multiple Events & Sample Space',vn:'Nhiều biến cố và bảng không gian mẫu',ic:'🗂️',voc:VOC.ss,
+{id:'ss',part:2,n:'Multiple Events & Sample Space',vn:'Nhiều biến cố và bảng không gian mẫu',ic:'🗂️',voc:VOC.ss.w,
  notes:[
  {h:'Toss a coin twice · step by step',st:'two',vi:'Lập bảng để KHÔNG BỎ SÓT kết quả nào.'},
  {h:'Why use a sample space diagram?',html:`<p>A <b>sample space diagram</b> is a table showing <b>all</b> of the possible outcomes.</p><div class="calc center"><b>number of possible outcomes = rows × columns</b></div><p>2 coins: 2 × 2 = <b>4</b> &nbsp;·&nbsp; 2 dice: 6 × 6 = <b>36</b> &nbsp;·&nbsp; 1 coin and 1 die: 2 × 6 = <b>12</b></p>`,vi:'Bảng không gian mẫu liệt kê hết mọi kết quả. Tổng số kết quả = số hàng × số cột. Hai đồng xu: 4. Hai xúc xắc: 36. Một xu và một xúc xắc: 12.',say:'A sample space diagram is a table showing all of the possible outcomes. Two coins have 4 possible outcomes. Two dice have 36 possible outcomes.'},
@@ -189,7 +189,7 @@ R.TOPICS=[
  {t:'nb',q:'You toss a coin and roll a die. Complete.',v:'Tung 1 đồng xu và gieo 1 xúc xắc. Điền số.',tpl:'possible outcomes = 2 × 6 = _<br>P(heads and a 6) = _',a:[12,[1,12]],show:['12','1/12'],e:'12 kết quả, chỉ 1 kết quả là (H, 6) → 1/12.'},
  M('An ice cream shop has 3 flavours and 2 toppings. You choose 1 flavour and 1 topping. How many combinations are there?','Tiệm kem có 3 vị và 2 loại topping. Chọn 1 vị và 1 topping. Có bao nhiêu cách kết hợp?',['5','6','8','9'],['3 + 2 (cộng là sai)','3 × 2 ✓','không phải','3 × 3'],1,'Mỗi vị ghép được với 2 topping → 3 × 2 = 6 cách.')]},
 
-{id:'id',part:2,n:'Independent vs Dependent Events',vn:'Biến cố độc lập và biến cố phụ thuộc',ic:'🔄',voc:VOC.id,
+{id:'id',part:2,n:'Independent vs Dependent Events',vn:'Biến cố độc lập và biến cố phụ thuộc',ic:'🔄',voc:VOC.id.w,
  notes:[
  {h:'What is the difference?',html:`<div class="two"><div class="vbox w"><b>🕊️ Independent events</b><p>do <b>not</b> affect the probability of the other event.</p><p>🪙 toss a coin, then 🎲 roll a die</p><p>🖊️ pick a pen, <b>replace</b> it, pick again</p></div><div class="vbox f"><b>⛓️ Dependent events</b><p><b>can</b> affect the probability of the other event.</p><p>🍬 eat a sweet, then take another one</p><p>🖊️ pick a pen, <b>keep</b> it, pick again</p></div></div>`,vi:'ĐỘC LẬP: chuyện trước không làm thay đổi chuyện sau (tung xu, hoặc lấy rồi TRẢ LẠI). PHỤ THUỘC: chuyện trước làm chuyện sau thay đổi (lấy rồi GIỮ, ăn mất, không trả lại).',say:'Independent events do not affect the probability of the other event. Dependent events can affect the probability of the other event.'},
  {h:'🎮 Model 8 · The pen box: replace or keep?',ph:'pens',vi:'Chọn "trả lại" hoặc "giữ luôn", bấm lấy bút 2 lần và nhìn các thanh màu thay đổi (hoặc đứng yên).'},
@@ -206,7 +206,7 @@ R.TOPICS=[
  M('A fair coin lands on heads 5 times in a row. What is P(heads) on the next toss?','Đồng xu cân đối ra mặt ngửa 5 lần liên tiếp. Lần tung tiếp theo P(mặt ngửa) là bao nhiêu?',['less than 1/2','exactly 1/2','more than 1/2','0'],['nhỏ hơn 1/2','đúng 1/2','lớn hơn 1/2','không thể'],1,'Đồng xu không có trí nhớ! Các lần tung độc lập nhau nên luôn là 1/2.')]},
 
 /* ================= PHẦN 3 ================= */
-{id:'mx',part:3,n:'Mutually Exclusive Events',vn:'Biến cố xung khắc: không thể xảy ra cùng lúc',ic:'🚦',voc:VOC.mx,
+{id:'mx',part:3,n:'Mutually Exclusive Events',vn:'Biến cố xung khắc: không thể xảy ra cùng lúc',ic:'🚦',voc:VOC.mx.w,
  notes:[
  {h:'They cannot happen at the same time',html:`${F.road()}<p><b>Mutually exclusive events</b> are events that <b>cannot</b> happen at the same time.</p><ul><li>↩️ turning left and turning right</li><li>✈️ being in Danang and in Hanoi at 9 a.m. tomorrow</li><li>🎂 turning 13 and turning 30 on your birthday this year</li></ul>`,vi:'Biến cố XUNG KHẮC: có cái này thì không có cái kia. Ví dụ: đang rẽ trái thì không thể rẽ phải; 9 giờ sáng mai không thể vừa ở Đà Nẵng vừa ở Hà Nội; sinh nhật năm nay không thể vừa tròn 13 vừa tròn 30.',say:'Mutually exclusive events are events that cannot happen at the same time.'},
  {h:'🎮 Model 9 · Do the circles overlap?',ph:'venn',vi:'Chọn biến cố A và B khi gieo xúc xắc. Vòng tròn TÁCH RỜI = xung khắc. Vòng tròn CHỒNG lên nhau = không xung khắc.'},
@@ -221,7 +221,7 @@ R.TOPICS=[
  {t:'bt',q:'A spinner has 4 colours. Find the missing probability.',v:'Vòng quay có 4 màu. Tìm xác suất còn thiếu.',rows:[['colour','red','blue','green','yellow'],['P','0.2','0.35','0.15','_']],a:[[3,10]],show:['0.3'],e:'1 − 0.2 − 0.35 − 0.15 = 0.3.'},
  M('These lists show ALL the outcomes of 4 spinners. Which list is IMPOSSIBLE?','Mỗi danh sách là TẤT CẢ kết quả của một vòng quay. Danh sách nào KHÔNG THỂ có?',['0.5, 0.5','0.2, 0.3, 0.5','0.4, 0.4, 0.4','0.1, 0.9'],['tổng = 1 ✓','tổng = 1 ✓','tổng = 1.2 ✗','tổng = 1 ✓'],2,'Tất cả kết quả cộng lại phải bằng 1. 0.4 + 0.4 + 0.4 = 1.2 → sai.')]},
 
-{id:'cp',part:3,n:'Complements',vn:'Phần bù: P(not E) = 1 − P(E)',ic:'🌓',voc:VOC.cp,
+{id:'cp',part:3,n:'Complements',vn:'Phần bù: P(not E) = 1 − P(E)',ic:'🌓',voc:VOC.cp.w,
  notes:[
  {h:'The complement of an event',html:`<p>The <b>complement</b> of an event E is the set of all outcomes that are <b>NOT</b> in E.</p><div class="calc center" style="font-size:1.35em"><b>P(not E) = 1 − P(E)</b></div><p>Ask yourself: <i>What portion is missing from the total?</i></p>`,vi:'Phần bù của biến cố E là mọi kết quả KHÔNG thuộc E. Vì tất cả cộng lại bằng 1 nên lấy 1 trừ đi là ra. Hỏi: "Còn thiếu phần nào để đủ 1?"',say:'The complement of an event is the set of all outcomes that are not in the event. The probability of not E equals 1 minus the probability of E.'},
  {h:'🎮 Model 10 · E and not E',ph:'comp',vi:'100 ô vuông = 100%. Xanh dương là E, vàng là phần còn lại (phần bù). Kéo thanh trượt để thấy hai phần luôn cộng lại bằng 1.'},
@@ -237,7 +237,7 @@ R.TOPICS=[
  P('⭐ Challenge: You toss 3 coins. What is P(at least one head)? Use the complement.','Thử thách: Tung 3 đồng xu. P(ít nhất một mặt ngửa) là bao nhiêu? Dùng phần bù.',7,8,'Phần bù là "không có mặt ngửa nào" = TTT = 1/2 × 1/2 × 1/2 = 1/8. Vậy 1 − 1/8 = 7/8. Nhanh hơn đếm nhiều!')]},
 
 /* ================= PHẦN 4 ================= */
-{id:'tr',part:4,n:'Probability Tree Diagrams',vn:'Cây xác suất: nhân dọc theo nhánh',ic:'🌳',voc:VOC.tr,
+{id:'tr',part:4,n:'Probability Tree Diagrams',vn:'Cây xác suất: nhân dọc theo nhánh',ic:'🌳',voc:VOC.tr.w,
  notes:[
  {h:'Flip two coins · build the tree',st:'tree',vi:'Cây vẽ từ trái sang phải. Mỗi lần rẽ là một lần thử.'},
  {h:'The 3 rules of a tree',html:`<ol class="steps"><li><b>Multiply along</b> the branches.</li><li><b>Add</b> the answers at the ends if there is more than one path.</li><li>The branches from one point always <b>add up to 1</b>.</li></ol><p>P(one head and one tail) = P(HT) + P(TH) = ${fr(1,4)} + ${fr(1,4)} = ${fr(1,2)}</p>`,vi:'3 quy tắc: (1) đi DỌC theo nhánh thì NHÂN; (2) có nhiều đường cùng thoả đề thì CỘNG kết quả ở cuối; (3) các nhánh cùng xuất phát từ một điểm luôn cộng lại bằng 1 (dùng để kiểm tra bài).',say:'Multiply along the branches. Add the answers at the ends if there is more than one path. The branches from one point always add up to 1.'},
@@ -254,7 +254,7 @@ R.TOPICS=[
  {t:'p',q:'P(rain) = 0.2 each day. What is P(no rain on both days)?',v:'Mỗi ngày P(mưa) = 0,2. P(cả hai ngày đều không mưa) là bao nhiêu?',a:[64,100],e:'P(không mưa) = 1 − 0.2 = 0.8. 0.8 × 0.8 = 0.64.'},
  M('One branch says 3/7. There are only two branches from that point. What is the other one?','Một nhánh ghi 3/7. Từ điểm đó chỉ có hai nhánh. Nhánh còn lại là bao nhiêu?',['3/7','4/7','7/3','1/7'],['cộng lại chỉ được 6/7','3/7 + 4/7 = 1 ✓','lớn hơn 1, không thể','cộng lại được 4/7'],1,'Các nhánh cùng gốc cộng lại bằng 1 → 1 − 3/7 = 4/7.')]},
 
-{id:'rd',part:4,n:'Reading · The School Fair',vn:'Đọc hiểu: bốn gian trò chơi ở hội chợ trường',ic:'🎪',voc:VOC.rd,notes:[],
+{id:'rd',part:4,n:'Reading · The School Fair',vn:'Đọc hiểu: bốn gian trò chơi ở hội chợ trường',ic:'🎪',voc:VOC.rd.w,notes:[],
  read:`<h3>The School Fair</h3><p>Grade 8 is running four game stalls at the school fair. Every game uses probability, so smart players can find the best one!</p><p><b>🎡 Lucky Wheel.</b> The wheel has 8 equal sectors: 1 gold, 3 blue and 4 white. Gold wins a big teddy bear. Blue wins a pencil. White wins nothing.</p><p><b>🦆 Duck Pond.</b> There are 20 toy ducks in the water, and 5 of them have a star under them. You pick a duck at random, look under it, and put it back. Then you pick again. Two stars win a big teddy bear.</p><p><b>📦 Mystery Box.</b> The box has 10 tokens: 4 silver and 6 black. You take one token and keep it. Then you take another one. Two silver tokens win a big teddy bear.</p><p><b>🎲 Dice Duel.</b> You roll two fair dice and add the numbers. If the total is 10 or more, you win a big teddy bear.</p>`,
  rv:['Khối 8 mở bốn gian trò chơi ở hội chợ trường. Trò nào cũng dùng xác suất, nên bạn nào thông minh sẽ tìm ra trò dễ thắng nhất!','Vòng quay may mắn: vòng có 8 ô bằng nhau: 1 vàng, 3 xanh, 4 trắng. Vàng trúng gấu bông lớn, xanh trúng bút chì, trắng không trúng gì.','Hồ vịt: có 20 con vịt đồ chơi, 5 con có ngôi sao ở dưới. Em lấy ngẫu nhiên 1 con, xem rồi trả lại, sau đó lấy lần nữa. Hai ngôi sao thì trúng gấu bông lớn.','Hộp bí mật: hộp có 10 thẻ: 4 bạc, 6 đen. Em lấy một thẻ và giữ luôn, rồi lấy thêm một thẻ. Hai thẻ bạc thì trúng gấu bông lớn.','Đấu xúc xắc: em gieo hai xúc xắc cân đối rồi cộng lại. Tổng từ 10 trở lên thì trúng gấu bông lớn.'],
  qs:[
