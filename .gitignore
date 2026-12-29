@@ -1,4 +1,6 @@
 __pycache__/
 
-# Phố Collocation: mp3 từ Unit 6 chỉ nằm trên kho R2 (tools/collo/README.md)
-ielts/collo/audio/*.mp3
+# Mp3 giọng đọc chỉ nằm trên kho R2 (tools/kho_r2/README.md): đẩy bằng day_len.py --lam trước khi push main
+*.mp3
+!assets/**/*.mp3
+!vuon/**/*.mp3

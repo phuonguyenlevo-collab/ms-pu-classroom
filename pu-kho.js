@@ -1,15 +1,16 @@
 /* =====================================================================
    PU-KHO · lấy file mp3 từ kho ngoài (Cloudflare R2) thay cho GitHub
-   - KHO = địa chỉ kho, kết thúc bằng "/". Để trống '' = TẮT, web dùng mp3 trong repo như cũ.
+   - Từ 29/12/2026 mp3 giọng đọc CHỈ nằm trên kho, trong repo đã xoá (còn assets/ và vuon/).
+   - KHO = địa chỉ kho, kết thúc bằng "/". Để trống '' = TẮT (muốn tắt thật thì phải đưa mp3 về lại repo).
    - File trong kho giữ đúng đường dẫn như trong repo (vd voice/chung/abc.mp3).
-   - Kho lỗi / thiếu file → tự quay về mp3 trong repo; repo cũng không có → bài đọc giọng máy như trước.
+   - Kho lỗi / im quá lâu → tự gọi kho lại 1 lần; vẫn không được → bài đọc giọng máy như trước.
    - Thử trên 1 máy trước khi bật cho cả web: localStorage pu-kho-thu = địa chỉ kho ('off' = tắt).
    pu-kit.js tự nạp file này; trang không dùng pu-kit thì gắn thẻ script riêng. Hướng dẫn: tools/kho_r2/README.md
    ===================================================================== */
 (function(){
 let KHO='https://pu-kho.mspuclassroom.workers.dev/';
 const BO=/^(assets|vuon)\//;   /* nhạc nền, tiếng khu vườn đi qua WebAudio nên giữ trong repo */
-const CHO=6000;                /* kho im lặng quá lâu (ms) thì đổi về repo */
+const CHO=8000;                /* kho im lặng quá lâu (ms) thì gọi lại */
 if(window.PU_KHO)return;
 const ME=document.currentScript;if(!ME||!window.HTMLMediaElement)return;
 const ROOT=new URL('.',ME.src).href;
@@ -17,9 +18,9 @@ try{const t=localStorage.getItem('pu-kho-thu');if(t)KHO=t==='off'?'':t}catch(e){
 window.PU_KHO={url:KHO};
 if(!KHO)return;
 
-/* địa chỉ mp3 trong repo → {kho, goc}; không phải mp3 của web thì trả null */
+/* địa chỉ mp3 trong web → {kho, goc = địa chỉ gọi lại lần 2}; không phải mp3 của web thì trả null */
 function map(u){try{const x=new URL(u,document.baseURI),h=x.href;if(!h.startsWith(ROOT)||!/\.mp3$/i.test(x.pathname))return null;
-  const p=h.slice(ROOT.length);return BO.test(p)?null:{kho:KHO+p,goc:h}}catch(e){return null}}
+  const p=h.slice(ROOT.length);return BO.test(p)?null:{kho:KHO+p,goc:KHO+p+(p.includes('?')?'&':'?')+'lai=1'}}catch(e){return null}}
 
 const P=HTMLMediaElement.prototype,SRC=Object.getOwnPropertyDescriptor(P,'src'),play0=P.play;
 function veGoc(a){const g=a.__goc;if(!g)return;const r=a.playbackRate;a.__goc=null;a.__doi=true;SRC.set.call(a,g);a.playbackRate=r}
@@ -42,5 +43,5 @@ window.addEventListener('error',e=>{const a=e.target;if(!(a instanceof HTMLMedia
 /* fetch(…mp3) (game Bắt cóc) */
 const F0=window.fetch;
 if(F0)window.fetch=function(u,o){const m=typeof u==='string'?map(u):null;if(!m)return F0.apply(this,arguments);
-  return F0.call(window,m.kho,o).then(r=>{if(!r.ok)throw 0;return r}).catch(()=>F0.call(window,u,o))};
+  return F0.call(window,m.kho,o).then(r=>{if(!r.ok)throw 0;return r}).catch(()=>F0.call(window,m.goc,o))};
 })();
