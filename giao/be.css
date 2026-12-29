@@ -79,3 +79,5 @@ html,body{margin:0}
 .be[data-nh=lon] .kq div:nth-child(n){background:var(--soft);color:var(--ink);border-radius:14px}
 /* điện thoại: thanh tiến độ xuống dòng riêng cho đủ dài */
 @container(max-width:640px){.lt{flex-wrap:wrap;gap:6px}.lt .pg{flex:1 0 100%}}
+/* không cho bôi đen chữ để copy; ô gõ vẫn chọn được để sửa */
+.be{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.be :is(input,textarea){-webkit-user-select:text;user-select:text}

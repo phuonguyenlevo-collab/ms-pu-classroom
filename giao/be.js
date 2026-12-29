@@ -33,6 +33,23 @@ const pic=(w,c='')=>w.im?`<img class="pic ${/\.svg|^data:/.test(w.im)?'':'ph'} $
 function roi(T,n){if(RM()||document.hidden)return;if(T.nh==='lon')n=Math.ceil(n/3);const W=innerWidth,H=innerHeight;for(let k=0;k<n;k++){const e=document.createElement('img'),z=34+Math.random()*34,x=Math.random()*W,s=(Math.random()-.5)*160;e.className='roi';e.alt='';e.src=GOC+'giao/img/'+T.bits[k%T.bits.length]+'.svg';e.style.width=e.style.height=z+'px';document.body.appendChild(e);
  e.animate([{transform:`translate(${x}px,-80px) rotate(0)`},{transform:`translate(${x+s}px,${H+60}px) rotate(${s*4}deg)`}],{duration:1500+Math.random()*1200,delay:Math.random()*350,fill:'both',easing:'ease-in'}).onfinish=()=>e.remove()}}
 
+/* ---------- chặn copy, dán để học sinh tự gõ từng chữ ----------
+   goc = trang của bé (chat=1: chặn cả gợi ý bàn phím) hoặc document của bài có sẵn trong khung (chỉ chặn dán, kéo thả, copy).
+   Chữ gõ tay mỗi lần chỉ thêm 1 ký tự (vài bàn phím điện thoại gộp 2), nên chữ hiện ra một lượt là dán, gợi ý hoặc đọc bằng giọng. */
+function chan(goc,xg,chat){
+ const X=new AbortController(),on=(t,f)=>goc.addEventListener(t,f,{capture:true,signal:X.signal}),D=goc.ownerDocument||goc;let gio=0;
+ const la=t=>t&&t.matches&&(chat?t.matches('input[data-c],#wi'):t.matches('input,textarea,[contenteditable]'));
+ const nhac=()=>{let n=D.querySelector('.gb-nhac');if(!n){n=D.createElement('div');n.className='gb-nhac';n.setAttribute('role','status');n.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483000;background:#33251d;color:#fff;font:700 18px/1.4 "Be Vietnam Pro",system-ui,sans-serif;padding:11px 22px;border-radius:14px;max-width:92vw;text-align:center;pointer-events:none';D.body.appendChild(n)}n.textContent=`${xg[0].toUpperCase()+xg.slice(1)} tự gõ từng chữ nha, không dán được đâu.`;clearTimeout(gio);gio=setTimeout(()=>n.remove(),2600)};
+ const cam=e=>{if(la(e.target)){e.preventDefault();e.stopPropagation();nhac()}};
+ on('paste',cam);on('drop',cam);
+ on('dragstart',e=>e.preventDefault());
+ on('copy',e=>e.preventDefault());on('cut',e=>e.preventDefault());
+ on('beforeinput',e=>{const t=e.target,k=e.inputType||'';if(!la(t))return;
+  if(/^insertFrom(Paste|Drop|Yank)/.test(k)||(chat&&(k==='insertReplacementText'||k==='insertFromDictation'||(k==='insertText'&&(e.data||'').length>1))))return cam(e);t._cu=t.value});
+ if(chat){on('contextmenu',e=>e.preventDefault());
+  on('input',e=>{const t=e.target;if(!la(t))return;const cu=t._cu==null?t._gb||'':t._cu;t._cu=null;if(t.value.length-cu.length>2){t.value=cu;e.stopPropagation();nhac();t.blur();t.focus({preventScroll:true})/* để bàn phím điện thoại quên chữ đang gợi ý */}t._gb=t.value})}
+ return()=>X.abort()}
+
 function run(o){
 const R=o.root,B=o.bai,demo=!!o.demo,T=THEME[B.th]||THEME.bien,[xg,Xg]=xh(B),$=s=>R.querySelector(s),$$=s=>[...R.querySelectorAll(s)];
 const KEY='pu-giao-'+B.id,ST={get(){if(demo)return null;try{const v=JSON.parse(localStorage.getItem(KEY));return v&&v.upd===B.upd?v:null}catch(e){return null}},set(){if(demo||!r)return;try{localStorage.setItem(KEY,JSON.stringify(Object.assign({upd:B.upd},r)))}catch(e){}}};
@@ -100,12 +117,12 @@ const click=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;wait
 const input=e=>{const t=e.target;if(!t.dataset.c||!r)return;wait=Date.now();const w=r.list[r.wi],a=r.ty[r.wi]||(r.ty[r.wi]=[]);a[t.dataset.c]=t.value;t.classList.toggle('no',!w.w.toLowerCase().replace(/[’‘]/g,"'").startsWith(t.value.replace(/[’‘]/g,"'").toLowerCase()));
  if(same(t.value,w.w)){t.classList.remove('no');t.classList.add('ok');t.readOnly=true;const left=$$('.cells input:not([readonly])');if(!left.length)return done();SFX.ting();left[0].focus();ST.set()}};
 const submit=e=>{e.preventDefault();if(!r||r.step!=='game')return;const q=r.q[r.qi];q.val=$('#wi').value;if(q.val.trim())judge(same(q.val,q.w.w))};
-const stop=e=>{if(e.target.dataset&&e.target.dataset.c!=null)e.preventDefault()}; /* không cho dán để khỏi gõ */
-R.addEventListener('click',click);R.addEventListener('input',input);R.addEventListener('submit',submit);if(!demo)R.addEventListener('paste',stop);
+const thaChan=chan(R,xg,1);
+R.addEventListener('click',click);R.addEventListener('input',input);R.addEventListener('submit',submit);
 PEN.onfull=()=>{if(r&&(r.step==='copy'||r.step==='redo'))done()};PEN.onbox=()=>{wait=Date.now();SFX.ting()};
 if(r)enter();else paint();
 return {get r(){return r},frac,jump(f){/* chỉ dùng cho bản demo */grow(f,0);const b=$('.pg i');if(b)b.style.width=Math.round(f*100)+'%'},word,
- stop(){dead=1;hush();clearInterval(tick);R.removeEventListener('click',click);R.removeEventListener('input',input);R.removeEventListener('submit',submit)}}}
+ stop(){dead=1;hush();thaChan();clearInterval(tick);R.removeEventListener('click',click);R.removeEventListener('input',input);R.removeEventListener('submit',submit)}}}
 /* ---------- giao một phần bài có sẵn: mở bài trong khung, chỉ để lại đúng phần được giao ---------- */
 /* nút nhảy qua phần kế bên, kiểu “◀ II” “IV ▶” */
 const KE=/^◀\s*\S{1,6}$|^\S{1,6}\s*▶$/;
@@ -123,6 +140,7 @@ function phan(o){
   const f=R.querySelector('iframe');f.onload=()=>{let d;try{d=f.contentDocument;if(!duoc(f.contentWindow.location.pathname)){f.src=u.href;return}}catch(e){f.src=u.href;return}
    const F=B.phan,at=F&&['tab','sec','view'].includes(F.a)?`,button[data-${F.a}]`:'',a2=F&&['tab','sec','view'].includes(F.a2)?`,button[data-${F.a2}]`:'';
    const st=d.createElement('style');st.textContent=(F&&F.b?F.h+'{display:none!important}':F&&u.pathname===f.contentWindow.location.pathname?`${F.s}${F.s2&&F.k2!=null?','+F.s2:''}${at}${F.k2!=null?a2:''}{display:none!important}`:'')+'.gb-an{display:none!important}';d.head.appendChild(st);
+   chan(d,xg,0);
    d.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');if(h[0]==='#')return;let p='';try{p=new URL(a.href).pathname}catch(x){}if(!duoc(p)||a.target==='_blank'){e.preventDefault();e.stopPropagation()}},true);
    const bam=(s,a,k)=>{const c=d.querySelector(s);if(!c)return 0;const L=[...c.querySelectorAll('button')],b=a?L.find(x=>x.dataset[a]===String(k)):L[k];if(!b)return 0;b.click();return 1};
    let buoc=F?F.b?10:0:2;clearInterval(t);t=setInterval(()=>{if(!f.isConnected||f.contentDocument!==d)return clearInterval(t);
