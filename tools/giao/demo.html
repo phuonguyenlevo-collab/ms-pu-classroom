@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo hình thưởng và game bài giao</title>
+<meta name="claude:search" content="Bản chơi thử trang bài tập về nhà của lớp tiếng Anh cô Uyên. Chọn một trong 22 theme, gõ từ để thấy hình 3D hiện trong từng ô như ly cà phê bốc khói hay xe đua chạy vào, chơi 4 game từ vựng riêng của theme đó, hoặc làm thử cả bài có nhạc nền.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="giao/be.css">
+<style>
+body{background:#fff6df;color:#3a2a1e;font-family:"Be Vietnam Pro",system-ui,sans-serif}
+#dk{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 14px;padding-right:128px;background:#b93a28;color:#fff;position:relative}
+#dk select,#dk button{font:700 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:46px;border:0;border-radius:12px;padding:6px 14px;cursor:pointer}
+#dk select{background:#fff;color:#3a2a1e;max-width:100%}#dk button{background:#8d2617;color:#fff}#dk button[aria-pressed=true]{background:#ffd35c;color:#3a2a1e}
+#dk .t{display:flex;flex-wrap:wrap;gap:6px}#nutnhac{position:absolute;top:10px;right:12px}
+#giup{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 16px;font-size:16px}#giup button{font:700 16px "Be Vietnam Pro",system-ui,sans-serif;min-height:44px;border:0;border-radius:12px;background:#2f7a4f;color:#fff;padding:6px 16px;cursor:pointer}
+#be{--tru:235px;min-height:auto}.chiGo .pl[data-a=skip]{display:none}
+#kho{padding:6px 16px 40px;max-width:1240px;margin:auto}#kho h2{font-size:26px;margin:22px 0 8px}
+.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:14px}
+.th{border-radius:18px;overflow:hidden;background:var(--card);color:var(--ink);display:grid}.th header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;background:var(--bg2);color:#fff;font-weight:700;font-size:18px}.th header button{font:700 15px "Be Vietnam Pro",system-ui,sans-serif;border:0;border-radius:10px;min-height:40px;padding:4px 14px;background:#fff;color:#3a2a1e;cursor:pointer}
+.ds{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));padding:14px 8px 10px}.ds button{border:0;background:none;height:84px;position:relative;cursor:pointer;padding:0}@media(max-width:620px){.ds{grid-template-columns:repeat(4,minmax(0,1fr))}#dk{padding-right:14px}#dk select{max-width:calc(100% - 120px)}#be{--tru:270px}}
+</style></head>
+<body>
+<div id="dk"><select id="th" aria-label="Chọn theme"></select><div class="t" id="tab"></div></div>
+<div id="giup"></div><div id="kho" hidden></div><div id="be"></div>
+<script></script>
+<script src="pen-kit.js"></script><script src="pu-music.js"></script><script src="ielts/nhac.js"></script><script src="giao/nhac.js"></script><script src="giao/theme.js"></script><script src="giao/theme2.js"></script><script src="giao/thuong.js"></script><script src="giao/trochoi.js"></script><script src="giao/game.js"></script><script src="giao/be.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),I='bai/starters-gr/img/',W=a=>a.map(([w,ipa,vi,im])=>({w,ipa,vi,im:im?I+im+'.svg':'',n:8}));
+/* từ mẫu cho 3 lứa tuổi */
+const TU={be:W([['duck','/dʌk/','con vịt','1f986'],['apple','/ˈæpl/','quả táo','1f34e'],['frog','/frɒɡ/','con ếch','1f438'],['banana','/bəˈnɑːnə/','quả chuối','1f34c'],['cat','/kæt/','con mèo','1f408'],['fish','/fɪʃ/','con cá','1f41f']]),
+teen:W([['traffic','/ˈtræfɪk/','giao thông'],['forest','/ˈfɒrɪst/','khu rừng'],['library','/ˈlaɪbrəri/','thư viện'],['energy','/ˈenədʒi/','năng lượng'],['pollution','/pəˈluːʃn/','sự ô nhiễm'],['festival','/ˈfestɪvl/','lễ hội']]),
+lon:W([['meeting','/ˈmiːtɪŋ/','cuộc họp'],['deadline','/ˈdedlaɪn/','hạn chót'],['colleague','/ˈkɒliːɡ/','đồng nghiệp'],['schedule','/ˈʃedjuːl/','lịch trình'],['budget','/ˈbʌdʒɪt/','ngân sách'],['experience','/ɪkˈspɪəriəns/','kinh nghiệm']])};
+const NH=[['be','Bé nhỏ'],['teen','Lớp 6 đến 9'],['lon','Người lớn']],TH=k=>Object.keys(THEME).filter(t=>THEME[t].nh===k);
+let th='cafe',che='go',g=null,au=0;
+$('#th').innerHTML=NH.map(([k,t])=>`<optgroup label="${t}">${TH(k).map(x=>`<option value="${x}">${THEME[x].n}</option>`).join('')}</optgroup>`).join('');
+const bai=(games,n,m)=>({id:'DEMO',upd:1,name:{be:'Bé An',teen:'Minh',lon:'Chị Lan'}[THEME[th].nh],th,words:TU[THEME[th].nh].slice(0,m).map(w=>({...w,n})),mode:'any',games,q:4,redo:games.length===1?0:2,note:''});
+function tab(){const L=[['go','Gõ từ']].concat([1,2,3,4].map(k=>['choi'+k,GAME.ten(th,k-1)]),[['ca','Làm cả bài'],['kho','Hình của 22 theme']]);$('#tab').innerHTML=L.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===che}">${t}</button>`).join('');$('#th').value=th}
+function mo(){clearInterval(au);if(g){g.stop();g=null}tab();document.body.className=che==='ca'?'':'chiGo';const B=$('#be');B.innerHTML='';B.hidden=che==='kho';$('#kho').hidden=che!=='kho';const U=$('#giup');
+ if(che==='kho'){U.textContent='Bấm vào từng hình để xem lại lúc nó hiện ra.';return kho()}
+ if(che==='go'){U.innerHTML='<span>Gõ từ vào từng ô, xong ô nào hình hiện ô đó.</span><button id="tu">Gõ giúp chị</button>';g=GB.run({root:B,bai:bai([],8,3),demo:1});B.querySelector('[data-a=start]').click();$('#tu').onclick=tuGo;return}
+ if(che==='ca'){U.textContent='Một bài đầy đủ: chép 6 từ, mỗi từ 2 lần, rồi 2 game xen 2 vòng luyện. Nút Bỏ qua ở dưới chỉ có trong bản xem thử.';g=GB.run({root:B,bai:Object.assign(bai(['choi1','listen','choi2','order'],2,6),{}),demo:1});return}
+ U.textContent='Chọn sai thì nghĩa của từ đó hiện ra, rồi chọn lại.';const b=bai([che],1,6);g=GB.run({root:B,bai:b,demo:1,vao:1})}
+/* máy tự gõ cho chị xem */
+function tuGo(){clearInterval(au);au=setInterval(()=>{const e=$('#be .cells input:not([readonly])');if(!e)return;const w=g.word().w;e.value=w.slice(0,e.value.length+1);e.dispatchEvent(new Event('input',{bubbles:true}))},110)}
+function kho(){const K=$('#kho');if(K.innerHTML)return;K.innerHTML=NH.map(([k,t])=>`<h2>${t}</h2><div class="hg">${TH(k).map(x=>`<div class="th" data-th="${x}" style="${THEME[x].css}"><header>${THEME[x].n}<button data-mo="${x}">Mở theme này</button></header><div class="ds">${THUONG.D[x].map((_,i)=>`<button class="xong" data-i="${i}" aria-label="Hình ${i+1}">${THUONG.o(x,i,1)}</button>`).join('')}</div></div>`).join('')}</div>`).join('');
+ K.onclick=e=>{const m=e.target.closest('[data-mo]');if(m){th=m.dataset.mo;che='go';mo();scrollTo(0,0);return}const b=e.target.closest('[data-i]');if(b)THUONG.no(b,b.closest('.th').dataset.th,+b.dataset.i)}}
+$('#th').onchange=e=>{th=e.target.value;if(che==='kho')che='go';mo()};
+$('#tab').onclick=e=>{const b=e.target.closest('button');if(b){che=b.dataset.k;mo()}};
+GNHAC.nut();GNHAC.chay=1;addEventListener('click',e=>{if(e.isTrusted)GNHAC.bat()},{once:true});
+window.__d={get g(){return g},go(t,c){th=t;che=c;mo()}};mo();
+}
+</script></body></html>

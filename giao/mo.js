@@ -11,7 +11,7 @@ async function gui(){if(dang||XEM)return;const d=ls.g(QK);if(!d)return ghi('');d
 let xong=0,nh='be',xg='con';function ghi(k){const e=$('#gui');if(!e||!xong)return;e.textContent=k==='loi'?`Chưa gửi được cho cô vì mạng yếu. ${nh==='be'?'Ba mẹ':xg==='em'?'Em':'Bạn'} để trang mở thêm chút nha, máy đang gửi lại.`:ls.g(QK)?'Đang gửi kết quả cho cô…':`Cô Uyên đã nhận được kết quả của ${xg}.`}
 function bao(o){if(XEM)return;xong=o.xong;ls.s(QK,Object.assign({action:'giaoBao',id:ID},o));ghi('');clearTimeout(hen);if(o.xong||Date.now()-luc>20000)gui();else hen=setTimeout(gui,20000)}
 addEventListener('online',gui);addEventListener('pagehide',()=>{const d=!XEM&&ls.g(QK);if(d&&navigator.sendBeacon)navigator.sendBeacon(URL_,new Blob([JSON.stringify(d)],{type:'text/plain;charset=utf-8'}))});
-function chay(B){document.title='Bài tập của '+B.name;nh=(THEME[B.th]||THEME.bien).nh;xg=THEME_XH(B.th);const o={root:$('#be'),bai:B,demo:XEM,bao};B.kind==='part'?GB.phan(o):GB.run(o);if(ls.g(QK))gui()}
+function chay(B){document.title='Bài tập của '+B.name;nh=(THEME[B.th]||THEME.bien).nh;xg=THEME_XH(B.th);const o={root:$('#be'),bai:B,demo:XEM,bao};if(B.kind==='part')GB.phan(o);else{GNHAC.nut();GB.run(o)}if(ls.g(QK))gui()}
 (async()=>{if(!ID)return loi('Link này thiếu mã bài. Mở lại đúng link cô gửi giúp cô nha.');
  let B=null,net=1;try{const j=await(await fetch(URL_+'?action=giao&id='+ID)).json();if('giao' in j)B=j.giao;else net=0}catch(e){net=0}
  if(B)ls.s(LK,B);else if(!net)B=ls.g(LK);
