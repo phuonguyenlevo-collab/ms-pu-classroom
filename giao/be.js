@@ -40,7 +40,7 @@ function roi(T,n){const bo=HINH(T);if(RM()||document.hidden)return;if(T.nh==='lo
    Chữ gõ tay mỗi lần chỉ thêm 1 ký tự (vài bàn phím điện thoại gộp 2), nên chữ hiện ra một lượt là dán, gợi ý hoặc đọc bằng giọng. */
 function chan(goc,xg,chat){
  const X=new AbortController(),on=(t,f)=>goc.addEventListener(t,f,{capture:true,signal:X.signal}),D=goc.ownerDocument||goc;let gio=0;
- const la=t=>t&&t.matches&&(chat?t.matches('input[data-c],#wi'):t.matches('input,textarea,[contenteditable]'));
+ const la=t=>t&&t.matches&&(chat?t.matches('input[data-c],#wi,.goo'):t.matches('input,textarea,[contenteditable]'));
  const nhac=()=>{let n=D.querySelector('.gb-nhac');if(!n){n=D.createElement('div');n.className='gb-nhac';n.setAttribute('role','status');n.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483000;background:#33251d;color:#fff;font:700 18px/1.4 "Be Vietnam Pro",system-ui,sans-serif;padding:11px 22px;border-radius:14px;max-width:92vw;text-align:center;pointer-events:none';D.body.appendChild(n)}n.textContent=`${xg[0].toUpperCase()+xg.slice(1)} tự gõ từng chữ nha, không dán được đâu.`;clearTimeout(gio);gio=setTimeout(()=>n.remove(),2600)};
  const cam=e=>{if(la(e.target)){e.preventDefault();e.stopPropagation();nhac()}};
  on('paste',cam);on('drop',cam);
@@ -126,7 +126,7 @@ const click=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;wait
  if(d.t){const q=r.q[r.qi];if(q.st||q.used.includes(+d.t))return;q.used.push(+d.t);q.put.push(q.tiles[d.t]);if(q.put.length===q.hole.length)return judge(q.hole.every((j,n)=>q.w.w[j].toLowerCase()===q.put[n]));SFX.tap();return paint()}};
 const input=e=>{const t=e.target;if(!t.dataset.c||!r)return;wait=Date.now();const w=r.list[r.wi],a=r.ty[r.wi]||(r.ty[r.wi]=[]);a[t.dataset.c]=t.value;const oc=t.closest('.oc'),dn=w.w.toLowerCase().startsWith(t.value.toLowerCase());if(oc)oc.querySelector('.tq').style.setProperty('--f',dn?t.value.length/w.w.length:0);if(t.value&&dn)THUONG.keu('go');t.classList.toggle('no',!w.w.toLowerCase().replace(/[’‘]/g,"'").startsWith(t.value.replace(/[’‘]/g,"'").toLowerCase()));
  if(same(t.value,w.w)){t.classList.remove('no');t.classList.add('ok');t.readOnly=true;if(oc){oc.classList.add('xong');THUONG.no(oc,th,mon(+t.dataset.c))}const left=$$('.cells input:not([readonly])');if(!left.length)return done();left[0].focus();ST.set()}};
-const submit=e=>{e.preventDefault();if(!r||r.step!=='game')return;const q=r.q[r.qi];q.val=$('#wi').value;if(q.val.trim())judge(same(q.val,q.w.w))};
+const submit=e=>{e.preventDefault();if(e.target.closest('.san'))return;if(!r||r.step!=='game')return;const q=r.q[r.qi];q.val=$('#wi').value;if(q.val.trim())judge(same(q.val,q.w.w))};
 const thaChan=chan(R,xg,1);
 R.addEventListener('click',click);R.addEventListener('input',input);R.addEventListener('submit',submit);
 PEN.onfull=()=>{if(r&&(r.step==='copy'||r.step==='redo'))done()};PEN.onbox=()=>{wait=Date.now();veBut(1)};

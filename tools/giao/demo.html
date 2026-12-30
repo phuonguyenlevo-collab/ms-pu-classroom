@@ -33,12 +33,12 @@ const NH=[['be','Bé nhỏ'],['teen','Lớp 6 đến 9'],['lon','Người lớn'
 let th='cafe',che='go',g=null,au=0;
 $('#th').innerHTML=NH.map(([k,t])=>`<optgroup label="${t}">${TH(k).map(x=>`<option value="${x}">${THEME[x].n}</option>`).join('')}</optgroup>`).join('');
 const bai=(games,n,m)=>({id:'DEMO',upd:1,name:{be:'Bé An',teen:'Minh',lon:'Chị Lan'}[THEME[th].nh],th,words:TU[THEME[th].nh].slice(0,m).map(w=>({...w,n})),mode:'any',games,q:4,redo:games.length===1?0:2,note:''});
-function tab(){const L=[['go','Gõ từ']].concat([1,2,3,4].map(k=>['choi'+k,GAME.ten(th,k-1)]),[['ca','Làm cả bài'],['kho','Hình của 22 theme']]);$('#tab').innerHTML=L.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===che}">${t}</button>`).join('');$('#th').value=th}
+function tab(){const L=[['go','Gõ từ']].concat([5,1,2,3,4].map(k=>['choi'+k,(k===5?'⌨️ ':'')+GAME.ten(th,k-1)]),[['ca','Làm cả bài'],['kho','Hình của 22 theme']]);$('#tab').innerHTML=L.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===che}">${t}</button>`).join('');$('#th').value=th}
 function mo(){clearInterval(au);if(g){g.stop();g=null}tab();document.body.className=che==='ca'?'':'chiGo';const B=$('#be');B.innerHTML='';B.hidden=che==='kho';$('#kho').hidden=che!=='kho';const U=$('#giup');
  if(che==='kho'){U.textContent='Bấm vào từng hình để xem lại lúc nó hiện ra.';return kho()}
  if(che==='go'){U.innerHTML='<span>Gõ từ vào từng ô, xong ô nào hình hiện ô đó.</span><button id="tu">Gõ giúp chị</button>';g=GB.run({root:B,bai:bai([],8,3),demo:1});B.querySelector('[data-a=start]').click();$('#tu').onclick=tuGo;return}
- if(che==='ca'){U.textContent='Một bài đầy đủ: chép 6 từ, mỗi từ 2 lần, rồi 2 game xen 2 vòng luyện. Nút Bỏ qua ở dưới chỉ có trong bản xem thử.';g=GB.run({root:B,bai:Object.assign(bai(['choi1','listen','choi2','order'],2,6),{}),demo:1});return}
- U.textContent='Chọn sai thì nghĩa của từ đó hiện ra, rồi chọn lại.';const b=bai([che],1,6);g=GB.run({root:B,bai:b,demo:1,vao:1})}
+ if(che==='ca'){U.textContent='Một bài đầy đủ: chép 6 từ, mỗi từ 2 lần, rồi 2 game và 1 vòng luyện, có game gõ nguyên từ. Nút Bỏ qua ở dưới chỉ có trong bản xem thử.';g=GB.run({root:B,bai:Object.assign(bai(['choi1','listen','choi5'],2,6),{}),demo:1});return}
+ U.textContent=che==='choi5'?'Gõ nguyên từ vào ô, mỗi chữ đúng là có chuyển động. Bấm bóng đèn để được gợi ý một chữ.':'Chọn sai thì nghĩa của từ đó hiện ra, rồi chọn lại.';const b=bai([che],1,6);g=GB.run({root:B,bai:b,demo:1,vao:1})}
 /* máy tự gõ cho chị xem */
 function tuGo(){clearInterval(au);au=setInterval(()=>{const e=$('#be .cells input:not([readonly])');if(!e)return;const w=g.word().w;e.value=w.slice(0,e.value.length+1);e.dispatchEvent(new Event('input',{bubbles:true}))},110)}
 function kho(){const K=$('#kho');if(K.innerHTML)return;K.innerHTML=NH.map(([k,t])=>`<h2>${t}</h2><div class="hg">${TH(k).map(x=>`<div class="th" data-th="${x}" style="${THEME[x].css}"><header>${THEME[x].n}<button data-mo="${x}">Mở theme này</button></header><div class="ds">${THUONG.D[x].map((_,i)=>`<button class="xong" data-i="${i}" aria-label="Hình ${i+1}">${THUONG.o(x,i,1)}</button>`).join('')}</div></div>`).join('')}</div>`).join('');
