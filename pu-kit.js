@@ -357,7 +357,7 @@ function filesP(){const fs=lessonFiles();const p=openPanel(`<h3>📥 Tài liệu
 async function freshFiles(){if(!LID||!window.CHUNG)return;try{const j=await CHUNG.tai();if(!j)return;const m=(j.lessons||[]).find(x=>x.id===LID);if(!m)return;FRESH=m;
   const d=document.querySelector('.pu-dock');if(!d)return;let b=d.querySelector('.pu-fl');const n=lessonFiles().length;
   if(!n){if(b)b.remove();return}if(!b){b=document.createElement('button');b.dataset.a='files';b.className='pu-fl';const sub=d.querySelector('[data-a="submit"]');d.insertBefore(b,sub)}b.textContent='📥 Tài liệu ('+n+')'}catch(e){}}
-function meP(){const p=openPanel(`<h3>${P.mode==='group'?'Cả lớp đang làm':'Xin chào '+esc(P.name)+'!'}</h3><p>Bài: ${esc(lessonMeta().ten||'')}</p><div class="pu-row"><button class="pu-btn" data-x="change">Đổi tên / chế độ</button>${P.snow?`<button class="pu-btn" data-x="snow">${P.snowOn()?'Tắt hoa rơi':'Bật hoa rơi'}</button>`:''}<button class="pu-btn" data-x="santa">${coTet()?(goatOn()?'🐐 Tắt chú dê khi sai':'🐐 Bật chú dê khi sai'):(goatOn()?'🌧️ Tắt mây tưới cây khi sai':'🌧️ Bật mây tưới cây khi sai')}</button><button class="pu-btn" data-x="lixi">${coTet()?(lixiOn()?'🧧 Tắt tiền rơi khi đúng':'🧧 Bật tiền rơi khi đúng'):(lixiOn()?'🌸 Tắt cánh hoa khi đúng':'🌸 Bật cánh hoa khi đúng')}</button><button class="pu-btn" data-x="close">Đóng</button></div>`);
+function meP(){const p=openPanel(`<h3>${P.mode==='group'?'Cả lớp đang làm':'Xin chào '+esc(P.name)+'!'}</h3><p>Bài: ${esc(lessonMeta().ten||'')}</p><div class="pu-row"><button class="pu-btn" data-x="change">Đổi tên / chế độ</button>${P.snow?`<button class="pu-btn" data-x="snow">${P.snowOn()?'Tắt hoa rơi':'Bật hoa rơi'}</button>`:''}<button class="pu-btn" data-x="santa">${coTet()?(goatOn()?'🐐 Tắt chú dê khi sai':'🐐 Bật chú dê khi sai'):(goatOn()?'😜 Tắt trò trêu khi sai':'😜 Bật trò trêu khi sai')}</button><button class="pu-btn" data-x="lixi">${coTet()?(lixiOn()?'🧧 Tắt tiền rơi khi đúng':'🧧 Bật tiền rơi khi đúng'):(lixiOn()?'🌸 Tắt cánh hoa khi đúng':'🌸 Bật cánh hoa khi đúng')}</button><button class="pu-btn" data-x="close">Đóng</button></div>`);
   p.onclick=e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='change'){try{sessionStorage.removeItem('pu-session')}catch(e){}location.reload()}else if(x.dataset.x==='snow'){P.snow();meP()}else if(x.dataset.x==='santa'){LS.set('pu-santa',!goatOn());if(goatOn())goat();meP()}else if(x.dataset.x==='lixi'){LS.set('pu-lixi',!lixiOn());if(lixiOn())lixi(24);meP()}else closePanel()}}
 
 /* đồng hồ */
@@ -715,9 +715,9 @@ function daiVuon(){const b=document.body,D=document.documentElement;const muon=!
   /* luống hoa ở cuối bài */
   const c=document.createElement('div');c.className='pu pu-dat';c.setAttribute('aria-hidden','true');c.style.margin=`40px -${cs.paddingRight} -${cs.paddingBottom} -${cs.paddingLeft}`;const ve=()=>{c.innerHTML=VN().CH.ground(VN().st.v)};ve();VN().put();b.appendChild(c);boDai=()=>{go();d.remove();c.remove()};boDai.ve=ve}
 
-/* ---------- ĐÚNG: cánh hoa tung · SAI: mây tới tưới cây (vuon.js). Khi bật đồ Tết: tiền lì xì rơi · chú dê (tet.js) ----------
+/* ---------- ĐÚNG: cánh hoa, lá rơi · SAI: nhánh cây khô rơi, hai bạn nhỏ hiện ra trêu (vuon.js). Khi bật đồ Tết: tiền lì xì rơi · chú dê (tet.js) ----------
    Tự chạy khi bài gọi PU.sfx('ok'|'no'), hoặc khi ô vừa bấm bị đánh dấu đúng / sai bằng class.
-   Tắt/bật ở nút tên góc dưới trái (pu-santa = chú dê, pu-lixi = tiền rơi). Bài có <html data-nosanta> thì không có chú dê. */
+   Tắt/bật ở nút tên góc dưới trái (pu-santa = trò trêu / chú dê, pu-lixi = tiền rơi). Bài có <html data-nosanta> thì không có trò trêu, chú dê. */
 const goatOn=()=>!('nosanta' in document.documentElement.dataset)&&LS.get('pu-santa',true),lixiOn=()=>LS.get('pu-lixi',true);
 function goat(){if(!goatOn())return;if(!coTet())return VN().mua();const t=T();if(t)t.goat()}
 function lixi(n){if(!lixiOn())return;if(!coTet())return VN().dung(undefined,undefined,n);const t=T();if(t)t.money(n)}

@@ -58,7 +58,10 @@ const vol=()=>Math.max(0,Math.min(1,+LS.g('pu-fx-vol','80')/100));
 V.volFx=v=>{if(v!==undefined){LS.s('pu-fx-vol',Math.round(v));if(GF)GF.gain.value=vol()}return Math.round(vol()*100)};
 function ac(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();GF=AC.createGain();GF.gain.value=vol();GF.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
 const tai=n=>BUF[n]=BUF[n]||fetch(GOC+'a/s-'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ac().decodeAudioData(b,ok,no))).catch(()=>{delete BUF[n]});
-async function keu(n){try{ac()}catch(e){return}const b=await tai(n);if(!b){const t=window.TET&&TET.snd[{ok3:'ok',oktet:'ok'}[n]||n];if(t)t();return}const s=AC.createBufferSource();s.buffer=b;s.connect(GF);s.start()}
+/* tiếng mới tới thì tiếng trước nhỏ dần rồi tắt, bấm liên tục không bị chồng tiếng (chị dặn 30/12: chồng nhau rất nhức đầu) */
+let dangKeu=null,luotKeu=0;
+async function keu(n,rieng){try{ac()}catch(e){return}const id=rieng?0:++luotKeu,b=await tai(n);if(id&&id!==luotKeu&&/tap|pick/.test(n))return;if(!b){const t=window.TET&&TET.snd[{ok3:'ok',oktet:'ok'}[n]||n];if(t)t();return}
+ const s=AC.createBufferSource(),g=AC.createGain(),t=AC.currentTime;s.buffer=b;s.connect(g).connect(GF);if(!rieng){if(dangKeu){dangKeu.g.gain.setTargetAtTime(0,t,.07);try{dangKeu.s.stop(t+.5)}catch(e){}}dangKeu={s,g}}s.start()}
 V.sfx=k=>{const t=laTet();
  if(k==='ok'){chuoi++;return keu(chuoi%3===0?'ok3':t?'oktet':'ok')}
  if(k==='no'){chuoi=0;if(t&&window.TET&&TET.snd.no){TET.snd.no();return}return keu('no')}
@@ -75,18 +78,31 @@ function chao(g){thoiChao&&thoiChao();const w=g.dataset.ng,di=g.closest('.wk')||
  b.textContent=t;document.body.append(b);const W=R.clientWidth,m=b.offsetWidth/2+8,x0=r.left+r.width/2,x=Math.min(W-m,Math.max(m,x0));
  b.style.left=x+scrollX+'px';b.style.top=Math.max(b.offsetHeight+6,r.top-6)+scrollY+'px';b.style.setProperty('--mui',Math.max(-m+34,Math.min(m-34,x0-x))+'px');
  const het=()=>{clearTimeout(h);b.remove();di.classList.remove('dung');g.classList.remove('nhun');au&&au.pause();thoiChao=null},h=setTimeout(het,w?5600:2200);thoiChao=het}
-/* ---------- đúng: cánh hoa tung · sai: mây tới tưới cây ---------- */
-const it=matchMedia('(prefers-reduced-motion: reduce)');let FX=null,cx=innerWidth/2,cy=innerHeight/2,dangMua=false;
-addEventListener('pointerdown',e=>{cx=e.clientX;cy=e.clientY},true);
+/* ---------- đúng: cánh hoa và lá rơi (roi.js) · sai: nhánh cây khô rơi, hai bạn nhỏ hiện ra trêu (nhoc.js) ---------- */
+const it=matchMedia('(prefers-reduced-motion: reduce)');let FX=null;
 const fx=()=>{if(FX&&FX.isConnected)return FX.shadowRoot;FX=document.createElement('div');FX.className='pu vn-fx';FX.style.cssText='position:fixed;inset:0;z-index:2147483200;pointer-events:none;overflow:hidden';FX.setAttribute('aria-hidden','true');FX.attachShadow({mode:'open'});document.body.append(FX);return FX.shadowRoot};
-const FXC=`<style>.c{position:absolute;width:26px;height:26px;animation:pt var(--t) ease-out both}.c svg{width:100%;height:100%;display:block}@keyframes pt{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
-.m{position:absolute;right:max(3vw,14px);bottom:0;width:clamp(120px,15vw,170px);animation:len 3.4s both}.m .fl{width:42%;display:block;margin:0 auto;overflow:visible;animation:lac .5s .9s 3}.m .fl .no{opacity:0}.cld{position:absolute;left:0;bottom:100%;width:100%;animation:troi 3.4s both;overflow:visible}
-.m i{position:absolute;bottom:96%;width:5px;height:14px;border-radius:5px;background:#6fb3d2;opacity:0;animation:drp .7s linear}
-@keyframes len{0%,100%{transform:translateY(130%)}12%,86%{transform:none}}@keyframes troi{0%{transform:translateX(90%);opacity:0}20%,80%{transform:none;opacity:1}100%{transform:translateX(-60%);opacity:0}}@keyframes lac{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}@keyframes drp{from{opacity:1}to{transform:translateY(80px);opacity:.2}}</style>`;
-const lop=()=>{const r=fx();if(!r.firstChild)r.innerHTML=FXC;return r};
-V.dung=(x=cx,y=cy,n=16)=>{if(it.matches||document.hidden)return;const F=lop(),c=['#ee8f6f','#f7c65b','#e2768e','#b08fd0','#9ccb77'];for(let i=0;i<Math.min(n,60);i++){const d=document.createElement('div'),a=Math.random()*6.283,q=70+Math.random()*170;d.className='c';d.style.cssText=`left:${x-13}px;top:${y-13}px;--x:${Math.cos(a)*q}px;--y:${Math.sin(a)*q*.7-90}px;--r:${Math.random()*500}deg;--t:${1.3+Math.random()}s`;
- d.innerHTML=`<svg viewBox="-12 -12 24 24"><path d="M0-10C8-6 7 6 0 10C-7 6-8-6 0-10Z" fill="${c[i%5]}"/></svg>`;F.append(d);setTimeout(()=>d.remove(),2400)}};
-V.mua=()=>{if(dangMua||it.matches||document.hidden)return;dangMua=true;const m=document.createElement('div');m.className='m';m.innerHTML=CH.bloom((Math.random()*4)|0)+CH.cloud()+Array.from({length:14},(_,k)=>`<i style="left:${26+Math.random()*46}%;animation-delay:${.8+k*.1}s"></i>`).join('');lop().append(m);setTimeout(()=>{m.remove();dangMua=false},3500)};
+const FXC='<style>#r svg{position:absolute;overflow:visible;left:0;top:0;will-change:transform}</style><div id="r"></div><div id="n"></div>';
+const lop=k=>{const r=fx();if(!r.firstChild)r.innerHTML=FXC;return r.getElementById(k)};
+const RO=window.VUON_ROI,NH=window.VUON_NHOC;RO.dat(()=>lop('r'),()=>st.v);
+let dungLuc=0;
+V.dung=(x,y,n=16)=>{cui();const t=Date.now();if(t-dungLuc<600||it.matches||document.hidden)return;dungLuc=t;RO.hoa(n>30?60:36)};
+/* câu trêu: [b = cậu nhóc, g = cô nhóc, lời, trò riêng nếu có], tiếng vuon/v/tr-<vi|en>-<số>.mp3 */
+const TR={"vi": [["b", "Lêu lêu lêu, sai rồi nha!"], ["g", "Lêu lêu, hụt mất rồi nè!"], ["b", "Ha ha ha! Trật lất rồi kìa!"], ["g", "Hi hi hi! Suýt trúng luôn á!"], ["b", "Đố bạn chọn đúng đó!"], ["g", "Lêu lêu lêu, đọc kỹ đề chưa vậy ta?"], ["b", "Ê ê, cành khô rụng đầy đầu kìa!"], ["g", "Trời ơi, đoán mò phải không?"], ["b", "Hù! Hết hồn chưa!", "ngo"], ["g", "Ném cà chua nè!", "ca"], ["b", "Né ra, né ra, ngỗng tới nè!", "ngong"], ["g", "Không không không, sai rồi nha!", "kinh"], ["b", "Ủa, sao lộn ngược hết trơn vậy?", "treo"]], "en": [["b", "Ha ha ha ha! Missed it!"], ["g", "Nah nah nah nah nah nah!"], ["b", "Nah nah nah nah! You missed!"], ["g", "Ha ha ha ha! Oopsie daisy!"], ["b", "Ha ha ha! Nice try, silly billy!"], ["g", "Hee hee hee! So close!"], ["b", "Ha ha ha ha ha ha ha!"], ["g", "Nah nah nah nah! Try again!"], ["g", "Boo! I got you! Ha ha ha!", "ngo"], ["b", "Tomato time! Splat!", "ca"], ["g", "Honk honk! Out of my way!", "ngong"], ["b", "No, no, no! Not that one!", "kinh"], ["g", "Look! I am upside down! Hee hee hee!", "treo"]]};
+let tuiTro=[],tuiCau={},luotTr=0,catNhoc=null,auTr=null,giuTr=0,saiLuc=0;
+const xao=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const layCau=(l,w,loc)=>{const k=l+w;let T=tuiCau[k];if(!T||!T.length)T=tuiCau[k]=xao(TR[l].map((t,i)=>i).filter(i=>TR[l][i][0]===w&&!TR[l][i][2]));const j=loc?T.findIndex(i=>loc.test(TR[l][i][1])):0;return T.splice(Math.max(0,j),1)[0]};
+/* bài đang đọc (mp3, giọng máy, bài nghe) thì hai bạn nhỏ chỉ làm trò, không nói đè */
+const DOC=new Set(),MP=HTMLMediaElement.prototype,choi=MP.play;MP.play=function(){if(!this.loop&&this!==auTr){DOC.forEach(a=>{if(a.paused||a.ended)DOC.delete(a)});DOC.add(this)}return choi.apply(this,arguments)};
+const dangDoc=()=>(window.speechSynthesis&&speechSynthesis.speaking)||[...DOC].some(a=>!a.paused&&!a.ended&&!a.muted&&a.volume>0);
+function cui(){clearInterval(giuTr);if(auTr){auTr.pause();auTr=null}if(catNhoc){catNhoc();catNhoc=null}}
+/* đủ 10 trò mới lặp lại; cậu nhóc và cô nhóc thay phiên; tiếng Việt, tiếng Anh xen kẽ */
+V.treu=tro=>{if(!tro){if(!tuiTro.length)tuiTro=xao(Object.keys(NH.TEN));tro=tuiTro.shift()}
+ const l=['vi','en','en','vi'][luotTr%4];let w='bg'[luotTr%2],i;luotTr++;const r=TR[l].findIndex(t=>t[2]===tro);
+ if(r>=0&&(/^(ngo|ngong|ca)$/.test(tro)||luotTr%3)){i=r;w=TR[l][r][0]}else i=layCau(l,w,tro==='cuoi'?/ha ha|hi hi|hee/i:null);
+ cui();const a=auTr=new Audio(`${GOC}v/tr-${l}-${i}.mp3`),dien=d=>{if(auTr!==a||catNhoc)return;catNhoc=NH.dien(lop('n'),tro,w,TR[l][i][1],l,d,()=>keu('bep',1));let t0=Date.now(),da=0;
+  giuTr=setInterval(()=>{if(auTr!==a)return clearInterval(giuTr);const t=(Date.now()-t0)/1000;if(dangDoc()){a.pause();da=1;clearInterval(giuTr);return}if(!da&&t>=NH.TRE[tro]){da=1;a.volume=Math.min(1,vol()*1.1);a.play().catch(()=>{})}if(t>9)clearInterval(giuTr)},70)};
+ a.preload='auto';a.onloadedmetadata=()=>dien(isFinite(a.duration)?a.duration:2);setTimeout(()=>dien(2),700);a.load()};
+V.mua=()=>{const t=Date.now();if(t-saiLuc<700||it.matches||document.hidden)return;saiLuc=t;RO.canh();V.treu()};
 /* ---------- bồ công anh đếm giờ ---------- */
 V.bo=host=>{const N=36,h=document.createElement('span');h.style.cssText='display:block;width:104px;height:128px;margin:0 auto 4px';h.attachShadow({mode:'open'}).innerHTML=`<style>svg{width:100%;height:100%;overflow:visible}.hat{transition:transform 3.4s ease-out,opacity 3s}.hat.x{transform:translate(var(--x),var(--y)) rotate(40deg);opacity:0}</style>`+CH.dande(N);host.prepend(h);
  return{set(f){const c=Math.ceil(Math.max(0,Math.min(1,f))*N);h.shadowRoot.querySelectorAll('.hat').forEach((e,i)=>e.classList.toggle('x',i>=c))}}};
