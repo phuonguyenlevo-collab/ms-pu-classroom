@@ -1,0 +1,595 @@
+# Họ từ cho phần chép word form. Mỗi dòng 1 họ: từ loại(n v a r) nghĩa; … → node tools/giao/ho.js
+beauty n vẻ đẹp; beautiful a xinh đẹp; beautifully r một cách đẹp đẽ; beautify v làm đẹp
+access n/v sự tiếp cận, truy cập; accessibility n khả năng tiếp cận; accessible a dễ tiếp cận
+act v hành động, diễn; action n hành động; activity n hoạt động; active a năng động; actively r một cách năng động
+actor n diễn viên nam; actress n diễn viên nữ; act v diễn xuất
+add v thêm vào; addition n sự thêm vào, phép cộng; additional a thêm, bổ sung
+adapt v thích nghi; adaptation n sự thích nghi; adaptable a dễ thích nghi
+admire v ngưỡng mộ; admiration n sự ngưỡng mộ; admirer n người hâm mộ; admirable a đáng ngưỡng mộ
+admit v thừa nhận, cho vào; admission n sự cho vào, sự thừa nhận
+adopt v nhận nuôi, áp dụng; adoption n sự nhận nuôi, sự áp dụng; adopted a được nhận nuôi
+adore v yêu quý; adoration n sự yêu quý; adorable a đáng yêu
+advance v tiến bộ, tiến lên; advancement n sự tiến bộ; advanced a tiên tiến, nâng cao
+advantage n lợi thế; advantageous a có lợi; disadvantage n bất lợi
+adventure n cuộc phiêu lưu; adventurer n nhà thám hiểm; adventurous a thích phiêu lưu
+advertise v quảng cáo; advertisement n mẩu quảng cáo; advertiser n nhà quảng cáo
+advise v khuyên; advice n lời khuyên; adviser n người cố vấn; advisable a nên làm
+afford v có đủ tiền; affordability n mức giá phải chăng; affordable a giá phải chăng
+affect v ảnh hưởng tới; effect n sự ảnh hưởng, kết quả; effective a hiệu quả; effectively r một cách hiệu quả
+agree v đồng ý; agreement n sự đồng ý; agreeable a dễ chịu, tán thành; disagree v không đồng ý
+amaze v làm kinh ngạc; amazement n sự kinh ngạc; amazing a tuyệt vời; amazingly r một cách đáng kinh ngạc
+ambition n tham vọng, hoài bão; ambitious a có hoài bão; ambitiously r một cách tham vọng
+ancestor n tổ tiên; ancestry n dòng dõi; ancestral a thuộc tổ tiên
+anger n cơn giận; angry a tức giận; angrily r một cách giận dữ
+announce v thông báo; announcement n lời thông báo; announcer n phát thanh viên
+anxiety n sự lo lắng; anxious a lo lắng; anxiously r một cách lo lắng
+apologize v xin lỗi; apology n lời xin lỗi; apologetic a tỏ ý hối lỗi
+appear v xuất hiện; appearance n vẻ ngoài, sự xuất hiện; disappear v biến mất
+apply v nộp đơn, áp dụng; application n đơn xin, ứng dụng; applicant n người nộp đơn
+appoint v bổ nhiệm; appointment n cuộc hẹn
+appreciate v trân trọng; appreciation n sự trân trọng; appreciative a biết trân trọng
+argue v tranh cãi; argument n cuộc tranh cãi; argumentative a hay cãi
+arrange v sắp xếp; arrangement n sự sắp xếp
+arrive v đến nơi; arrival n sự đến nơi
+art n nghệ thuật; artist n hoạ sĩ, nghệ sĩ; artistic a có tính nghệ thuật; artistically r một cách nghệ thuật
+assist v hỗ trợ; assistance n sự hỗ trợ; assistant n trợ lý
+astonish v làm sửng sốt; astonishment n sự sửng sốt; astonishing a đáng kinh ngạc; astonishingly r một cách đáng kinh ngạc
+attach v gắn, đính kèm; attachment n tệp đính kèm, sự gắn bó; attached a được đính kèm
+attend v tham dự; attendance n sự tham dự; attendee n người tham dự
+attention n sự chú ý; attentive a chăm chú; attentively r một cách chăm chú
+attract v thu hút; attraction n sự thu hút, điểm tham quan; attractive a hấp dẫn; attractively r một cách hấp dẫn
+authenticity n tính xác thực; authentic a đích thực; authentically r một cách chân thực
+automate v tự động hoá; automation n sự tự động hoá; automatic a tự động; automatically r một cách tự động
+avoid v tránh; avoidance n sự tránh né; avoidable a có thể tránh; unavoidable a không thể tránh
+awake a tỉnh giấc; awaken v đánh thức; awakening n sự thức tỉnh
+awareness n sự nhận thức; aware a nhận thức được; unaware a không hay biết
+bake v nướng bánh; baker n thợ làm bánh; bakery n tiệm bánh
+begin v bắt đầu; beginning n phần đầu; beginner n người mới bắt đầu
+behave v cư xử; behaviour n hành vi, cách cư xử
+believe v tin tưởng; belief n niềm tin; believable a đáng tin; unbelievable a không thể tin được
+benefit n/v lợi ích, có lợi cho; beneficial a có lợi; beneficially r một cách có lợi
+biology n sinh học; biologist n nhà sinh học; biological a thuộc sinh học
+bore v làm chán; boredom n sự buồn chán; bored a cảm thấy chán; boring a nhàm chán
+brightness n độ sáng; brighten v làm sáng lên; bright a sáng, thông minh; brightly r một cách rực rỡ
+build v xây dựng; building n toà nhà; builder n thợ xây
+business n việc kinh doanh; busy a bận rộn; busily r một cách bận rộn
+calculate v tính toán; calculation n phép tính; calculator n máy tính bỏ túi
+calm a/v bình tĩnh, làm dịu; calmness n sự bình tĩnh; calmly r một cách bình tĩnh
+camp v/n cắm trại, trại; camper n người cắm trại; camping n hoạt động cắm trại; campsite n khu cắm trại
+care n/v sự chăm sóc, quan tâm; careful a cẩn thận; carefully r một cách cẩn thận; careless a bất cẩn; carelessly r một cách bất cẩn
+carve v chạm khắc; carving n đồ chạm khắc; carver n thợ chạm khắc
+celebrate v ăn mừng; celebration n lễ kỷ niệm; celebratory a mang tính ăn mừng
+centre n trung tâm; central a ở trung tâm; centralize v tập trung hoá; centrally r ở vị trí trung tâm
+certainty n sự chắc chắn; certain a chắc chắn; certainly r chắc chắn là; uncertain a không chắc
+challenge n/v thử thách; challenger n người thách đấu; challenging a đầy thử thách
+champion n nhà vô địch; championship n giải vô địch
+change v/n thay đổi, sự thay đổi; changeable a hay thay đổi
+character n tính cách, nhân vật; characteristic n đặc điểm; characterize v mô tả đặc điểm
+charity n tổ chức từ thiện; charitable a từ thiện, nhân hậu; charitably r một cách nhân hậu
+charm n/v nét quyến rũ, làm say mê; charming a duyên dáng; charmingly r một cách duyên dáng
+cheapness n sự rẻ; cheap a rẻ; cheaply r với giá rẻ
+chemist n nhà hoá học, dược sĩ; chemistry n môn hoá học; chemical a/n thuộc hoá học, hoá chất
+child n đứa trẻ; childhood n tuổi thơ; childish a trẻ con, ấu trĩ
+choose v lựa chọn; choice n sự lựa chọn; choosy a kén chọn
+class n lớp học; classmate n bạn cùng lớp; classroom n phòng học
+classify v phân loại; classification n sự phân loại
+clean v/a lau dọn, sạch sẽ; cleaner n người dọn dẹp; cleanliness n sự sạch sẽ; cleanly r một cách sạch sẽ
+clarity n sự rõ ràng; clear a rõ ràng; clearly r một cách rõ ràng; clarify v làm rõ
+cleverness n sự thông minh; clever a thông minh; cleverly r một cách khéo léo
+cloud n đám mây; cloudy a nhiều mây; cloudless a không một gợn mây
+collect v sưu tầm, thu thập; collection n bộ sưu tập; collector n người sưu tầm; collective a tập thể
+colour n/v màu sắc, tô màu; colourful a nhiều màu sắc; colourless a không màu; colourfully r một cách sặc sỡ
+combine v kết hợp; combination n sự kết hợp; combined a được kết hợp
+comedy n hài kịch; comedian n diễn viên hài; comic a/n hài hước, truyện tranh
+comfort n/v sự thoải mái, an ủi; comfortable a thoải mái; comfortably r một cách thoải mái; uncomfortable a không thoải mái
+commerce n thương mại; commercial a/n thuộc thương mại, quảng cáo trên tivi; commercially r về mặt thương mại
+communicate v giao tiếp; communication n sự giao tiếp; communicative a cởi mở, dễ giao tiếp
+commute v đi lại hằng ngày; commuter n người đi làm bằng xe hằng ngày
+compare v so sánh; comparison n sự so sánh; comparative a so sánh, tương đối; comparatively r tương đối
+compete v thi đấu; competition n cuộc thi; competitor n đối thủ, thí sinh; competitive a mang tính cạnh tranh; competitively r một cách cạnh tranh
+complain v phàn nàn; complaint n lời phàn nàn; complainant n người khiếu nại
+complete v/a hoàn thành, trọn vẹn; completion n sự hoàn thành; completely r hoàn toàn
+compose v sáng tác; composer n nhà soạn nhạc; composition n bài sáng tác, thành phần
+concentrate v tập trung; concentration n sự tập trung, nồng độ; concentrated a đậm đặc
+conclude v kết luận; conclusion n phần kết luận; conclusive a mang tính kết luận
+confide v tâm sự, giãi bày; confidence n sự tự tin; confident a tự tin; confidently r một cách tự tin
+confirm v xác nhận; confirmation n sự xác nhận
+congestion n sự tắc nghẽn; congested a tắc nghẽn
+congratulate v chúc mừng; congratulation n lời chúc mừng
+connect v kết nối; connection n sự kết nối; connected a được kết nối; disconnect v ngắt kết nối
+conserve v bảo tồn, giữ gìn; conservation n sự bảo tồn; conservationist n nhà bảo tồn
+consider v cân nhắc; consideration n sự cân nhắc; considerate a chu đáo; considerately r một cách chu đáo
+construct v xây dựng; construction n sự xây dựng; constructive a mang tính xây dựng; constructively r một cách xây dựng
+consume v tiêu thụ; consumer n người tiêu dùng; consumption n sự tiêu thụ
+contain v chứa đựng; container n vật chứa, hộp đựng; content n nội dung
+contaminate v làm nhiễm bẩn; contamination n sự nhiễm bẩn; contaminated a bị nhiễm bẩn
+contest n cuộc thi; contestant n thí sinh
+continue v tiếp tục; continuation n sự tiếp tục; continuous a liên tục; continuously r một cách liên tục
+contribute v đóng góp; contribution n sự đóng góp; contributor n người đóng góp
+convenience n sự tiện lợi; convenient a tiện lợi; conveniently r một cách thuận tiện; inconvenient a bất tiện
+cook v/n nấu ăn, đầu bếp; cooker n bếp, nồi nấu; cookery n nghề nấu ăn
+cooperate v hợp tác; cooperation n sự hợp tác; cooperative a có tinh thần hợp tác; cooperatively r một cách hợp tác
+correct v/a sửa, đúng; correction n sự sửa lỗi; correctly r một cách chính xác; incorrect a không đúng
+craft n nghề thủ công; craftsman n thợ thủ công; craftsmanship n tay nghề thủ công
+create v tạo ra; creation n sự sáng tạo, tác phẩm; creativity n óc sáng tạo; creative a sáng tạo; creatively r một cách sáng tạo
+crowd n đám đông; crowded a đông đúc; overcrowded a quá đông
+culture n văn hoá; cultural a thuộc văn hoá; culturally r về mặt văn hoá
+curiosity n sự tò mò; curious a tò mò; curiously r một cách tò mò
+custom n phong tục; customary a theo phong tục; customarily r theo lệ thường
+cycle v/n đạp xe, chu kỳ; cyclist n người đi xe đạp; cycling n môn đạp xe
+dance v/n nhảy múa, điệu nhảy; dancer n vũ công; dancing n hoạt động nhảy múa
+danger n mối nguy hiểm; endanger v gây nguy hiểm; dangerous a nguy hiểm; dangerously r một cách nguy hiểm; endangered a có nguy cơ tuyệt chủng
+decide v quyết định; decision n quyết định; decisive a quyết đoán; decisively r một cách quyết đoán
+decorate v trang trí; decoration n đồ trang trí; decorator n người trang trí; decorative a để trang trí
+deep a sâu; depth n độ sâu; deepen v làm sâu thêm; deeply r một cách sâu sắc
+dehydrate v làm mất nước; dehydration n sự mất nước; dehydrated a bị mất nước
+demand v/n đòi hỏi, nhu cầu; demanding a đòi hỏi cao
+democracy n nền dân chủ; democratic a dân chủ; democratically r một cách dân chủ
+demonstrate v minh hoạ, chứng minh; demonstration n sự minh hoạ; demonstrator n người minh hoạ
+density n mật độ, khối lượng riêng; dense a dày đặc; densely r một cách dày đặc
+depend v phụ thuộc; dependence n sự phụ thuộc; dependent a phụ thuộc; dependable a đáng tin cậy
+describe v miêu tả; description n bài miêu tả; descriptive a có tính miêu tả
+design v/n thiết kế, bản thiết kế; designer n nhà thiết kế
+destroy v phá huỷ; destruction n sự phá huỷ; destructive a có sức phá huỷ; destructively r một cách tàn phá
+detect v phát hiện; detection n sự phát hiện; detective n thám tử; detector n máy dò
+determine v quyết tâm, xác định; determination n sự quyết tâm; determined a quyết tâm
+devastate v tàn phá; devastation n sự tàn phá; devastating a có sức tàn phá
+develop v phát triển; development n sự phát triển; developer n nhà phát triển; developed a đã phát triển
+die v chết; death n cái chết; dead a đã chết; deadly a chết người
+differ v khác nhau; difference n sự khác biệt; different a khác; differently r theo cách khác
+difficulty n sự khó khăn; difficult a khó
+digest v tiêu hoá; digestion n sự tiêu hoá; digestive a thuộc tiêu hoá; indigestion n chứng khó tiêu
+direct v/a hướng dẫn, trực tiếp; direction n phương hướng; director n đạo diễn, giám đốc; directly r một cách trực tiếp
+dirt n bụi bẩn; dirty a bẩn; dirtily r một cách bẩn thỉu
+discover v khám phá; discovery n sự khám phá; discoverer n người khám phá
+discuss v thảo luận; discussion n cuộc thảo luận
+distance n khoảng cách; distant a xa xôi; distantly r một cách xa cách
+distribute v phân phối; distribution n sự phân phối; distributor n nhà phân phối
+diversity n sự đa dạng; diversify v đa dạng hoá; diverse a đa dạng; diversely r một cách đa dạng
+divide v chia; division n phép chia, sự phân chia; divisible a chia hết
+donate v quyên góp; donation n khoản quyên góp; donor n người quyên góp, hiến tặng
+doubt n/v sự nghi ngờ; doubtful a nghi ngờ; doubtfully r một cách nghi ngờ; undoubtedly r không còn nghi ngờ gì
+drama n kịch; dramatic a kịch tính; dramatically r một cách đột ngột, kịch tính
+draw v vẽ; drawing n bức vẽ; drawer n ngăn kéo
+drive v lái xe; driver n tài xế; driverless a không người lái
+drum n cái trống; drummer n tay trống
+dust n bụi; dusty a đầy bụi
+eagerness n sự háo hức; eager a háo hức; eagerly r một cách háo hức
+earn v kiếm tiền; earnings n thu nhập; earner n người kiếm tiền
+ease n/v sự dễ dàng, làm dịu; easy a dễ; easily r một cách dễ dàng
+east n phía đông; eastern a thuộc phía đông
+economy n nền kinh tế; economist n nhà kinh tế; economic a thuộc kinh tế; economical a tiết kiệm; economically r về mặt kinh tế
+educate v giáo dục; education n nền giáo dục; educator n nhà giáo dục; educational a mang tính giáo dục
+effort n nỗ lực; effortless a không tốn sức; effortlessly r một cách nhẹ nhàng
+electricity n điện; electrician n thợ điện; electric a chạy bằng điện; electrical a thuộc về điện; electrically r bằng điện
+electronics n ngành điện tử; electronic a điện tử; electronically r bằng phương tiện điện tử
+elegance n sự thanh lịch; elegant a thanh lịch; elegantly r một cách thanh lịch
+embarrass v làm ngượng; embarrassment n sự ngượng ngùng; embarrassed a cảm thấy ngượng; embarrassing a gây ngượng; embarrassingly r một cách đáng ngượng
+emotion n cảm xúc; emotional a dễ xúc động; emotionally r về mặt cảm xúc
+employ v tuyển dụng; employment n việc làm; employer n nhà tuyển dụng; employee n nhân viên
+encourage v khuyến khích; encouragement n sự khuyến khích; encouraging a đáng khích lệ
+energy n năng lượng; energetic a tràn đầy năng lượng; energetically r một cách hăng hái
+enjoy v thích thú; enjoyment n sự thích thú; enjoyable a thú vị; enjoyably r một cách thú vị
+enter v đi vào; entrance n lối vào; entry n sự đi vào, bài dự thi
+entertain v giải trí; entertainment n sự giải trí; entertainer n nghệ sĩ giải trí; entertaining a mang tính giải trí
+enthusiasm n sự nhiệt tình; enthusiast n người say mê; enthusiastic a nhiệt tình; enthusiastically r một cách nhiệt tình
+environment n môi trường; environmentalist n nhà môi trường học; environmental a thuộc môi trường; environmentally r về mặt môi trường
+equality n sự bình đẳng; equal a bằng nhau; equally r một cách bằng nhau; inequality n sự bất bình đẳng
+equip v trang bị; equipment n thiết bị
+erupt v phun trào; eruption n sự phun trào
+estimate v/n ước tính, sự ước tính; estimation n sự ước lượng
+ethnicity n sắc tộc; ethnic a thuộc dân tộc; ethnically r về mặt dân tộc
+evaporate v bay hơi; evaporation n sự bay hơi
+evidence n bằng chứng; evident a hiển nhiên; evidently r rõ ràng là
+examine v kiểm tra, khám; examination n kỳ thi, sự khám; examiner n giám khảo
+excellence n sự xuất sắc; excel v làm xuất sắc; excellent a xuất sắc; excellently r một cách xuất sắc
+excite v gây hào hứng; excitement n sự hào hứng; excited a cảm thấy hào hứng; exciting a thú vị; excitedly r một cách hào hứng
+exhaust v làm kiệt sức; exhaustion n sự kiệt sức; exhausted a kiệt sức; exhausting a gây mệt lử
+exhibit v trưng bày; exhibition n buổi triển lãm; exhibitor n người trưng bày
+exist v tồn tại; existence n sự tồn tại; existing a hiện có
+expand v mở rộng; expansion n sự mở rộng; expansive a rộng lớn
+expect v mong đợi; expectation n sự mong đợi; expected a được mong đợi; unexpected a bất ngờ; unexpectedly r một cách bất ngờ
+expense n chi phí; expensive a đắt; expensively r một cách tốn kém; inexpensive a không đắt
+experience n/v kinh nghiệm, trải qua; experienced a có kinh nghiệm; inexperienced a thiếu kinh nghiệm
+experiment n/v thí nghiệm; experimental a mang tính thử nghiệm; experimentally r bằng thí nghiệm
+expert n/a chuyên gia, thành thạo; expertise n chuyên môn; expertly r một cách thành thạo
+explain v giải thích; explanation n lời giải thích; explanatory a để giải thích
+explode v phát nổ; explosion n vụ nổ; explosive a/n dễ nổ, chất nổ
+explore v khám phá; exploration n sự thám hiểm; explorer n nhà thám hiểm; exploratory a mang tính thăm dò
+express v diễn đạt; expression n sự diễn đạt, nét mặt; expressive a giàu cảm xúc; expressively r một cách biểu cảm
+extend v kéo dài, mở rộng; extension n sự mở rộng; extensive a rộng lớn; extensively r một cách rộng rãi
+extinction n sự tuyệt chủng; extinct a đã tuyệt chủng
+facility n cơ sở vật chất; facilitate v tạo điều kiện; facilitator n người hỗ trợ
+fail v thất bại, thi trượt; failure n sự thất bại
+fame n danh tiếng; famous a nổi tiếng; famously r một cách nổi tiếng
+fantasy n sự tưởng tượng; fantastic a tuyệt vời; fantastically r một cách tuyệt vời
+farm n nông trại; farmer n nông dân; farming n nghề nông
+fashion n thời trang; fashionable a hợp thời trang; fashionably r một cách sành điệu
+fear n/v nỗi sợ; fearful a sợ hãi; fearless a gan dạ; fearlessly r một cách gan dạ
+fertilise v bón phân, thụ tinh; fertilisation n sự thụ tinh; fertiliser n phân bón; fertile a màu mỡ
+finance n tài chính; financial a thuộc tài chính; financially r về mặt tài chính
+flexibility n sự linh hoạt; flexible a linh hoạt; flexibly r một cách linh hoạt
+flight n chuyến bay; fly v bay
+fog n sương mù; foggy a có sương mù
+forget v quên; forgetfulness n tính hay quên; forgetful a hay quên; forgettable a dễ bị quên; unforgettable a không thể quên
+form n/v hình thức, tạo thành; formation n sự hình thành; formal a trang trọng; formally r một cách trang trọng; informal a thân mật
+fortune n vận may, gia tài; fortunate a may mắn; fortunately r may mắn thay; unfortunately r không may là
+found v thành lập; foundation n sự thành lập, nền tảng; founder n người sáng lập
+fragrance n hương thơm; fragrant a thơm; fragrantly r một cách thơm ngát
+freedom n sự tự do; free a/v tự do, giải thoát; freely r một cách tự do
+frequency n tần suất; frequent a thường xuyên; frequently r một cách thường xuyên
+freshness n sự tươi mới; freshen v làm tươi mới; fresh a tươi; freshly r vừa mới
+friend n bạn bè; friendship n tình bạn; friendliness n sự thân thiện; friendly a thân thiện; befriend v kết bạn
+fright n nỗi sợ; frighten v làm hoảng sợ; frightened a sợ hãi; frightening a đáng sợ
+fun n niềm vui; funny a vui nhộn, buồn cười
+function n/v chức năng, hoạt động; functional a hữu dụng; functionally r về mặt chức năng
+fury n cơn thịnh nộ; furious a giận dữ; furiously r một cách giận dữ
+garden n khu vườn; gardener n người làm vườn; gardening n việc làm vườn
+generate v tạo ra, phát điện; generation n thế hệ; generator n máy phát điện
+generosity n sự hào phóng; generous a hào phóng; generously r một cách hào phóng
+gene n gen; genetics n di truyền học; genetic a thuộc di truyền; genetically r về mặt di truyền
+gentleness n sự dịu dàng; gentle a dịu dàng; gently r một cách nhẹ nhàng
+geography n địa lý; geographer n nhà địa lý; geographical a thuộc địa lý; geographically r về mặt địa lý
+germinate v nảy mầm; germination n sự nảy mầm
+globe n quả địa cầu; globalization n sự toàn cầu hoá; global a toàn cầu; globally r trên toàn cầu
+grace n sự duyên dáng; graceful a duyên dáng; gracefully r một cách duyên dáng
+gratitude n lòng biết ơn; grateful a biết ơn; gratefully r một cách biết ơn
+greatness n sự vĩ đại; great a tuyệt vời, to lớn; greatly r rất nhiều
+greet v chào hỏi; greeting n lời chào
+grow v lớn lên, trồng; growth n sự tăng trưởng; grower n người trồng
+guide v/n hướng dẫn, hướng dẫn viên; guidance n sự chỉ dẫn
+guitar n đàn ghi ta; guitarist n nghệ sĩ ghi ta
+habit n thói quen; habitual a theo thói quen; habitually r theo thói quen
+handicraft n nghề thủ công; handmade a làm bằng tay; handy a tiện dụng
+happiness n niềm hạnh phúc; happy a vui vẻ, hạnh phúc; happily r một cách vui vẻ; unhappy a không vui
+hardness n độ cứng; harden v làm cứng; hard a/r cứng, chăm chỉ; hardly r hầu như không
+harm n/v sự gây hại; harmful a có hại; harmless a vô hại; harmfully r một cách có hại
+hazard n mối nguy hiểm; hazardous a nguy hiểm; hazardously r một cách nguy hiểm
+health n sức khoẻ; healthy a khoẻ mạnh; healthily r một cách lành mạnh; unhealthy a không lành mạnh
+heat n/v nhiệt, làm nóng; heater n máy sưởi; hot a nóng; hotly r một cách nóng nảy
+heaviness n sự nặng nề; heavy a nặng; heavily r một cách nặng nề
+help v/n giúp đỡ, sự giúp đỡ; helper n người giúp đỡ; helpful a hữu ích; helpfully r một cách hữu ích; helpless a bất lực
+height n chiều cao; heighten v nâng cao; high a/r cao; highly r rất, ở mức cao
+history n lịch sử; historian n nhà sử học; historic a có ý nghĩa lịch sử; historical a thuộc lịch sử; historically r về mặt lịch sử
+honesty n sự trung thực; honest a trung thực; honestly r một cách trung thực; dishonest a không trung thực
+hope v/n hy vọng, niềm hy vọng; hopeful a đầy hy vọng; hopefully r hy vọng là; hopeless a vô vọng
+hospitality n lòng hiếu khách; hospitable a hiếu khách; hospitably r một cách hiếu khách
+humour n sự hài hước; humorous a hài hước; humorously r một cách hài hước
+hunger n cơn đói; hungry a đói; hungrily r một cách thèm thuồng
+hunt v săn bắn; hunter n thợ săn; hunting n việc săn bắn
+hurry n/v sự vội vàng, vội; hurried a vội vã; hurriedly r một cách vội vã
+hygiene n vệ sinh; hygienic a hợp vệ sinh; hygienically r một cách hợp vệ sinh
+ice n nước đá; icy a lạnh giá, đóng băng
+identify v nhận dạng; identity n danh tính; identification n sự nhận dạng; identical a giống hệt; identically r một cách giống hệt
+illustrate v minh hoạ; illustration n hình minh hoạ; illustrator n hoạ sĩ minh hoạ; illustrative a có tính minh hoạ
+imagine v tưởng tượng; imagination n trí tưởng tượng; imaginative a giàu trí tưởng tượng; imaginary a không có thật; imaginatively r một cách giàu tưởng tượng
+importance n tầm quan trọng; important a quan trọng; importantly r quan trọng là; unimportant a không quan trọng
+impress v gây ấn tượng; impression n ấn tượng; impressive a ấn tượng; impressively r một cách ấn tượng
+improve v cải thiện; improvement n sự cải thiện; improved a được cải thiện
+include v bao gồm; inclusion n sự bao gồm; inclusive a bao gồm tất cả; including a kể cả
+increase v/n tăng lên, sự gia tăng; increasing a đang tăng; increasingly r ngày càng
+independence n sự độc lập; independent a độc lập; independently r một cách độc lập
+indicate v chỉ ra; indication n dấu hiệu; indicator n chất chỉ thị, chỉ số; indicative a biểu thị
+individual n/a cá nhân, riêng lẻ; individuality n cá tính; individually r từng người một
+industry n ngành công nghiệp; industrialize v công nghiệp hoá; industrial a thuộc công nghiệp; industrially r về mặt công nghiệp
+infect v lây nhiễm; infection n sự lây nhiễm; infectious a dễ lây
+inform v thông báo; information n thông tin; informative a nhiều thông tin; informatively r một cách bổ ích
+injure v làm bị thương; injury n vết thương; injured a bị thương
+innovate v đổi mới; innovation n sự đổi mới; innovator n người đổi mới; innovative a có tính đổi mới
+inspire v truyền cảm hứng; inspiration n nguồn cảm hứng; inspiring a truyền cảm hứng; inspired a được truyền cảm hứng
+instruct v hướng dẫn; instruction n lời hướng dẫn; instructor n người hướng dẫn; instructive a bổ ích
+intelligence n trí thông minh; intelligent a thông minh; intelligently r một cách thông minh
+interact v tương tác; interaction n sự tương tác; interactive a có tính tương tác; interactively r một cách tương tác
+interest n/v sự quan tâm, làm thích thú; interested a quan tâm, thích; interesting a thú vị; interestingly r một cách thú vị
+intervene v can thiệp; intervention n sự can thiệp
+interview n/v cuộc phỏng vấn, phỏng vấn; interviewer n người phỏng vấn; interviewee n người được phỏng vấn
+introduce v giới thiệu; introduction n sự giới thiệu; introductory a mở đầu
+invent v phát minh; invention n phát minh; inventor n nhà phát minh; inventive a có óc sáng chế
+invest v đầu tư; investment n sự đầu tư; investor n nhà đầu tư
+invite v mời; invitation n lời mời; inviting a hấp dẫn, mời gọi
+involve v bao gồm, liên quan; involvement n sự tham gia; involved a có liên quan
+isolate v cô lập; isolation n sự cô lập; isolated a bị cô lập, hẻo lánh
+journal n tạp chí, nhật ký; journalist n nhà báo; journalism n nghề báo
+judge v/n đánh giá, giám khảo; judgement n sự đánh giá; judgemental a hay phán xét
+kindness n lòng tốt; kind a tốt bụng; kindly r một cách tử tế; unkind a không tử tế
+know v biết; knowledge n kiến thức; knowledgeable a hiểu biết rộng; knowledgeably r một cách am hiểu
+laugh v cười; laughter n tiếng cười; laughable a nực cười
+laziness n sự lười biếng; lazy a lười biếng; lazily r một cách lười biếng
+lead v dẫn dắt; leader n người lãnh đạo; leadership n khả năng lãnh đạo; leading a hàng đầu
+learn v học; learner n người học; learning n việc học
+legend n truyền thuyết; legendary a huyền thoại
+length n chiều dài; lengthen v kéo dài; long a dài; lengthy a dài dòng
+library n thư viện; librarian n thủ thư
+life n cuộc sống; live v sống; alive a còn sống; lively a sống động; living a/n đang sống, việc mưu sinh
+lightness n sự nhẹ; lighten v làm nhẹ, làm sáng; light a/n nhẹ, ánh sáng; lightly r một cách nhẹ nhàng
+limit v/n giới hạn; limitation n sự hạn chế; limited a có hạn; unlimited a không giới hạn
+literature n văn học; literacy n khả năng đọc viết; literary a thuộc văn học; literate a biết đọc biết viết
+locate v xác định vị trí; location n địa điểm; located a toạ lạc
+loss n sự mất mát; lose v mất, thua; loser n người thua cuộc; lost a bị lạc, bị mất
+loudness n độ to; loud a to, ồn; loudly r một cách ồn ào
+love n/v tình yêu, yêu; lover n người yêu thích; lovely a đáng yêu; loving a đầy yêu thương; lovingly r một cách trìu mến
+luck n sự may mắn; lucky a may mắn; luckily r may mắn thay; unlucky a không may
+luxury n sự xa xỉ; luxurious a sang trọng; luxuriously r một cách sang trọng
+magic n phép thuật; magician n ảo thuật gia; magical a kỳ diệu; magically r một cách kỳ diệu
+magnificence n sự tráng lệ; magnificent a tráng lệ; magnificently r một cách tráng lệ
+maintain v duy trì; maintenance n sự bảo trì
+manage v quản lý; management n sự quản lý; manager n người quản lý; manageable a có thể kiểm soát
+manufacture v/n sản xuất, sự sản xuất; manufacturer n nhà sản xuất; manufacturing n ngành sản xuất
+marry v kết hôn; marriage n hôn nhân; married a đã kết hôn
+mathematics n toán học; mathematician n nhà toán học; mathematical a thuộc toán học; mathematically r về mặt toán học
+maturity n sự trưởng thành; mature a/v chín chắn, trưởng thành; immature a non nớt; maturely r một cách chín chắn
+mean v có nghĩa là; meaning n ý nghĩa; meaningful a có ý nghĩa; meaningfully r một cách có ý nghĩa; meaningless a vô nghĩa
+measure v đo; measurement n số đo; measurable a đo được
+medicine n thuốc, y học; medical a thuộc y tế; medically r về mặt y tế
+memory n ký ức, trí nhớ; memorize v học thuộc; memorable a đáng nhớ; memorably r một cách đáng nhớ
+mess n sự bừa bộn; messy a bừa bộn; messily r một cách bừa bộn
+mix v trộn; mixture n hỗn hợp; mixer n máy trộn; mixed a hỗn hợp
+modernity n tính hiện đại; modernize v hiện đại hoá; modern a hiện đại; modernization n sự hiện đại hoá
+mountain n ngọn núi; mountaineer n người leo núi; mountainous a nhiều núi
+move v di chuyển; movement n sự chuyển động; mover n người khuân vác; moving a cảm động
+music n âm nhạc; musician n nhạc sĩ, nhạc công; musical a thuộc âm nhạc; musically r về mặt âm nhạc
+mystery n điều bí ẩn; mysterious a bí ẩn; mysteriously r một cách bí ẩn
+nation n quốc gia; nationality n quốc tịch; national a thuộc quốc gia; nationally r trên toàn quốc; international a quốc tế
+nature n thiên nhiên; naturalist n nhà tự nhiên học; natural a tự nhiên; naturally r một cách tự nhiên
+necessity n sự cần thiết; necessary a cần thiết; necessarily r nhất thiết; unnecessary a không cần thiết
+neighbour n hàng xóm; neighbourhood n khu dân cư; neighbouring a lân cận
+nerve n dây thần kinh, sự can đảm; nervousness n sự hồi hộp; nervous a hồi hộp; nervously r một cách hồi hộp
+neutralise v trung hoà; neutralisation n sự trung hoà; neutral a trung tính
+noise n tiếng ồn; noisy a ồn ào; noisily r một cách ồn ào
+nomad n người du mục; nomadic a du mục
+north n phía bắc; northern a thuộc phía bắc
+nutrition n dinh dưỡng; nutrient n chất dinh dưỡng; nutritious a bổ dưỡng; nutritionist n chuyên gia dinh dưỡng
+obedience n sự vâng lời; obey v vâng lời; obedient a ngoan ngoãn; obediently r một cách ngoan ngoãn
+obesity n bệnh béo phì; obese a béo phì
+observe v quan sát; observation n sự quan sát; observer n người quan sát; observant a tinh ý
+occasion n dịp; occasional a thỉnh thoảng; occasionally r thỉnh thoảng
+occupy v chiếm giữ; occupation n nghề nghiệp; occupied a bận, có người dùng
+offend v xúc phạm; offence n sự xúc phạm; offensive a gây khó chịu
+office n văn phòng; officer n sĩ quan, viên chức; official a/n chính thức, quan chức; officially r một cách chính thức
+operate v vận hành, phẫu thuật; operation n sự vận hành, ca mổ; operator n người vận hành
+oppose v phản đối; opposition n sự phản đối; opponent n đối thủ; opposite a đối diện, trái ngược
+option n sự lựa chọn; opt v chọn; optional a tuỳ chọn; optionally r không bắt buộc
+organize v tổ chức; organization n tổ chức; organizer n người tổ chức; organized a có tổ chức
+origin n nguồn gốc; originate v bắt nguồn; original a ban đầu, độc đáo; originally r ban đầu
+ornament n đồ trang trí; ornamental a để trang trí; ornamentally r để trang trí
+own v sở hữu; owner n chủ sở hữu; ownership n quyền sở hữu
+paint v/n sơn, vẽ; painter n hoạ sĩ; painting n bức tranh
+participate v tham gia; participation n sự tham gia; participant n người tham gia
+passion n niềm đam mê; passionate a đam mê; passionately r một cách say mê
+patience n sự kiên nhẫn; patient a/n kiên nhẫn, bệnh nhân; patiently r một cách kiên nhẫn; impatient a thiếu kiên nhẫn
+peace n hoà bình; peaceful a yên bình; peacefully r một cách yên bình
+perfection n sự hoàn hảo; perfect a/v hoàn hảo; perfectly r một cách hoàn hảo
+perform v biểu diễn; performance n buổi biểu diễn; performer n người biểu diễn
+permit v cho phép; permission n sự cho phép; permissible a được phép
+permanence n sự lâu dài; permanent a lâu dài; permanently r mãi mãi
+person n người; personality n tính cách; personal a cá nhân; personally r về phần cá nhân
+persuade v thuyết phục; persuasion n sự thuyết phục; persuasive a có sức thuyết phục; persuasively r một cách thuyết phục
+photograph n/v bức ảnh, chụp ảnh; photographer n nhiếp ảnh gia; photography n nhiếp ảnh; photographic a thuộc nhiếp ảnh
+physics n vật lý; physicist n nhà vật lý; physical a thuộc thể chất, vật lý; physically r về mặt thể chất
+piano n đàn dương cầm; pianist n nghệ sĩ dương cầm
+plant n/v cây, trồng cây; plantation n đồn điền; planter n chậu trồng cây
+play v/n chơi, vở kịch; player n người chơi; playground n sân chơi; playful a tinh nghịch; playfully r một cách tinh nghịch
+please v làm hài lòng; pleasure n niềm vui; pleasant a dễ chịu; pleased a hài lòng; pleasantly r một cách dễ chịu
+poison n/v chất độc, đầu độc; poisonous a có độc; poisonously r một cách độc hại
+politeness n sự lịch sự; polite a lịch sự; politely r một cách lịch sự; impolite a bất lịch sự
+pollinate v thụ phấn; pollination n sự thụ phấn; pollinator n vật thụ phấn; pollen n phấn hoa
+pollute v làm ô nhiễm; pollution n sự ô nhiễm; pollutant n chất gây ô nhiễm; polluted a bị ô nhiễm
+popularity n sự phổ biến; popularize v phổ biến; popular a phổ biến, được yêu thích; popularly r một cách phổ biến
+possess v sở hữu; possession n tài sản, sự sở hữu; possessive a sở hữu
+possibility n khả năng; possible a có thể; possibly r có lẽ; impossible a không thể
+pot n cái nồi, chậu; potter n thợ gốm; pottery n đồ gốm
+poverty n sự nghèo khó; poor a nghèo; poorly r một cách kém cỏi
+power n/v sức mạnh, cấp điện; powerful a mạnh mẽ; powerfully r một cách mạnh mẽ; powerless a bất lực
+practise v luyện tập; practice n sự luyện tập; practical a thực tế; practically r trên thực tế
+predict v dự đoán; prediction n lời dự đoán; predictable a dễ đoán; unpredictable a khó đoán
+prefer v thích hơn; preference n sự ưa thích; preferable a tốt hơn; preferably r tốt hơn là
+prepare v chuẩn bị; preparation n sự chuẩn bị; prepared a đã chuẩn bị; preparatory a để chuẩn bị
+present v/n trình bày, món quà; presentation n bài thuyết trình; presenter n người dẫn chương trình
+preserve v bảo tồn; preservation n sự bảo tồn; preservative n chất bảo quản; preserved a được bảo quản
+prevent v ngăn chặn; prevention n sự phòng ngừa; preventive a để phòng ngừa; preventable a có thể ngăn ngừa
+price n giá cả; pricey a đắt đỏ; priceless a vô giá
+print v in; printer n máy in; printing n việc in ấn
+privacy n sự riêng tư; privatize v tư nhân hoá; private a riêng tư; privately r một cách riêng tư
+probability n xác suất, khả năng xảy ra; probable a có khả năng; probably r có lẽ; improbable a khó xảy ra
+produce v sản xuất; production n sự sản xuất; product n sản phẩm; producer n nhà sản xuất; productive a năng suất
+profession n nghề nghiệp; professional a/n chuyên nghiệp, người chuyên nghiệp; professionally r một cách chuyên nghiệp
+profit n lợi nhuận; profitable a có lãi; profitably r một cách có lãi
+promise v/n hứa, lời hứa; promising a đầy hứa hẹn; promisingly r một cách hứa hẹn
+promote v thúc đẩy, quảng bá; promotion n sự thăng chức, khuyến mãi; promoter n người quảng bá; promotional a mang tính quảng bá
+pronounce v phát âm; pronunciation n cách phát âm; pronounceable a có thể phát âm
+proportion n tỉ lệ; proportional a tỉ lệ thuận; proportionally r theo tỉ lệ
+prosper v phát đạt; prosperity n sự thịnh vượng; prosperous a thịnh vượng; prosperously r một cách thịnh vượng
+protect v bảo vệ; protection n sự bảo vệ; protector n người bảo vệ; protective a che chở; protectively r một cách che chở
+pride n niềm tự hào; proud a tự hào; proudly r một cách tự hào
+public a/n công cộng, công chúng; publicity n sự quảng bá; publicize v quảng bá; publicly r một cách công khai
+punctuality n sự đúng giờ; punctual a đúng giờ; punctually r một cách đúng giờ
+puppet n con rối; puppeteer n nghệ nhân múa rối; puppetry n nghệ thuật múa rối
+purity n sự tinh khiết; purify v làm sạch, lọc; pure a tinh khiết; purely r hoàn toàn
+quality n chất lượng; qualify v đủ điều kiện; qualification n bằng cấp; qualified a đủ trình độ
+quickness n sự nhanh chóng; quicken v tăng tốc; quick a nhanh; quickly r một cách nhanh chóng
+quietness n sự yên tĩnh; quieten v làm im lặng; quiet a yên tĩnh; quietly r một cách yên lặng
+rain n/v mưa; rainy a có mưa
+react v phản ứng; reaction n phản ứng; reactivity n độ phản ứng; reactive a dễ phản ứng
+read v đọc; reader n người đọc; reading n việc đọc; readable a dễ đọc
+reality n thực tế; realize v nhận ra; real a thật; really r thật sự; realistic a thực tế
+reason n lý do; reasonable a hợp lý; reasonably r một cách hợp lý; unreasonable a vô lý
+receive v nhận; receipt n biên lai; receiver n người nhận; reception n quầy lễ tân, sự tiếp nhận; receptionist n nhân viên lễ tân
+recognize v nhận ra; recognition n sự công nhận; recognizable a dễ nhận ra; recognizably r một cách dễ nhận ra
+recommend v giới thiệu, đề xuất; recommendation n lời giới thiệu; recommended a được khuyên dùng
+record v/n ghi lại, bản ghi; recorder n máy ghi âm; recording n bản ghi âm
+recycle v tái chế; recycling n việc tái chế; recyclable a có thể tái chế; recycled a được tái chế
+reduce v giảm bớt; reduction n sự giảm; reduced a đã giảm
+reflect v phản chiếu; reflection n sự phản chiếu; reflective a phản quang
+refuse v từ chối; refusal n sự từ chối
+region n vùng; regional a thuộc vùng; regionally r theo vùng
+regularity n sự đều đặn; regular a đều đặn, thường xuyên; regularly r một cách đều đặn; irregular a không đều
+regulate v điều chỉnh; regulation n quy định; regulator n bộ điều chỉnh
+relate v liên quan; relation n mối quan hệ; relationship n mối quan hệ; relative n/a họ hàng, tương đối; relatively r tương đối
+relax v thư giãn; relaxation n sự thư giãn; relaxed a thoải mái; relaxing a mang tính thư giãn
+reliability n sự đáng tin; rely v dựa vào; reliable a đáng tin cậy; reliably r một cách đáng tin; unreliable a không đáng tin
+religion n tôn giáo; religious a thuộc tôn giáo; religiously r một cách sùng đạo
+reluctance n sự miễn cưỡng; reluctant a miễn cưỡng; reluctantly r một cách miễn cưỡng
+remark n/v lời nhận xét; remarkable a đáng chú ý; remarkably r một cách đáng chú ý
+remind v nhắc nhở; reminder n lời nhắc
+remove v loại bỏ; removal n sự loại bỏ; removable a có thể tháo ra
+renew v làm mới, gia hạn; renewal n sự đổi mới; renewable a có thể tái tạo
+rent v/n thuê, tiền thuê; rental n sự cho thuê; renter n người thuê
+replace v thay thế; replacement n sự thay thế; replaceable a có thể thay thế
+report v/n báo cáo, bản báo cáo; reporter n phóng viên; reportedly r theo như tin đưa
+reproduce v sinh sản; reproduction n sự sinh sản; reproductive a thuộc sinh sản
+require v yêu cầu; requirement n yêu cầu; required a bắt buộc
+research n/v nghiên cứu; researcher n nhà nghiên cứu
+reserve v đặt trước; reservation n sự đặt chỗ; reserved a đã đặt trước, dè dặt
+reside v cư trú; residence n nơi cư trú; resident n cư dân; residential a thuộc khu dân cư
+resist v chống lại; resistance n sự kháng cự; resistant a có sức chống chịu
+resolve v giải quyết; resolution n quyết tâm, giải pháp
+respect v/n tôn trọng, sự tôn trọng; respectful a lễ phép; respectfully r một cách lễ phép; respectable a đáng kính; disrespectful a thiếu tôn trọng
+respond v phản hồi; response n sự phản hồi; responsive a phản hồi nhanh
+responsibility n trách nhiệm; responsible a có trách nhiệm; responsibly r một cách có trách nhiệm; irresponsible a vô trách nhiệm
+restore v phục hồi; restoration n sự phục hồi; restorer n người phục chế
+reuse v/n tái sử dụng; reusable a có thể tái sử dụng
+revise v ôn tập, chỉnh sửa; revision n sự ôn tập
+rich a giàu; riches n của cải; enrich v làm giàu thêm; richly r một cách phong phú
+ride v cưỡi, đi xe; rider n người cưỡi, người đi xe
+risk n/v rủi ro, liều; risky a mạo hiểm
+rural a thuộc nông thôn; urban a thuộc thành thị; urbanize v đô thị hoá; urbanization n sự đô thị hoá
+sadness n nỗi buồn; sadden v làm buồn; sad a buồn; sadly r một cách buồn bã
+safety n sự an toàn; save v cứu, tiết kiệm; safe a an toàn; safely r một cách an toàn; unsafe a không an toàn
+sail v đi thuyền buồm; sailor n thuỷ thủ; sailing n môn chèo thuyền buồm
+satisfy v làm hài lòng; satisfaction n sự hài lòng; satisfied a hài lòng; satisfying a gây hài lòng
+scare v/n làm sợ, nỗi sợ; scared a sợ hãi; scary a đáng sợ
+scene n cảnh; scenery n phong cảnh; scenic a có phong cảnh đẹp; scenically r về mặt phong cảnh
+scholar n học giả; scholarship n học bổng; scholarly a uyên bác
+science n khoa học; scientist n nhà khoa học; scientific a thuộc khoa học; scientifically r về mặt khoa học
+sculpt v điêu khắc; sculpture n tác phẩm điêu khắc; sculptor n nhà điêu khắc
+season n mùa; seasonal a theo mùa; seasonally r theo mùa
+security n an ninh; secure a/v an toàn, bảo vệ; securely r một cách chắc chắn; insecure a bất an
+sense n/v giác quan, cảm nhận; sensitivity n sự nhạy cảm; sensitive a nhạy cảm; sensibly r một cách hợp lý; sensible a biết điều, hợp lý
+separate v/a tách ra, riêng biệt; separation n sự tách ra; separately r một cách riêng rẽ
+seriousness n sự nghiêm túc; serious a nghiêm trọng, nghiêm túc; seriously r một cách nghiêm túc
+serve v phục vụ; service n dịch vụ; server n người phục vụ, máy chủ; servant n người hầu
+settle v định cư; settlement n khu định cư; settler n người định cư
+share v chia sẻ; sharing n sự chia sẻ; shared a dùng chung
+sharpness n độ sắc; sharpen v mài sắc, gọt; sharp a sắc, nhọn; sharply r một cách đột ngột
+shop n/v cửa hàng, mua sắm; shopper n người mua sắm; shopping n việc mua sắm
+shorten v rút ngắn; shortage n sự thiếu hụt; short a ngắn; shortly r ngay sau đó
+shyness n sự nhút nhát; shy a nhút nhát; shyly r một cách rụt rè
+sight n thị giác, cảnh đẹp; sightseeing n việc ngắm cảnh; sightseer n người đi ngắm cảnh
+significance n ý nghĩa, tầm quan trọng; signify v biểu thị; significant a đáng kể; significantly r một cách đáng kể
+similarity n sự giống nhau; similar a giống nhau; similarly r tương tự
+simplicity n sự đơn giản; simplify v đơn giản hoá; simple a đơn giản; simply r một cách đơn giản
+sincerity n sự chân thành; sincere a chân thành; sincerely r một cách chân thành
+sing v hát; singer n ca sĩ; song n bài hát; singing n việc ca hát
+skate v trượt băng, trượt ván; skater n người trượt; skating n môn trượt băng
+ski v trượt tuyết; skier n người trượt tuyết; skiing n môn trượt tuyết
+skill n kỹ năng; skilled a lành nghề; skilful a khéo léo; skilfully r một cách khéo léo
+sleep v/n ngủ, giấc ngủ; sleepy a buồn ngủ; asleep a đang ngủ; sleepless a mất ngủ; sleepily r một cách ngái ngủ
+slowness n sự chậm chạp; slow a/v chậm, làm chậm lại; slowly r một cách chậm rãi
+smoothness n sự trơn tru; smooth a nhẵn, êm; smoothly r một cách suôn sẻ
+snow n/v tuyết, tuyết rơi; snowy a có tuyết
+society n xã hội; socialize v giao lưu; social a thuộc xã hội; sociable a hoà đồng; socially r về mặt xã hội
+softness n sự mềm mại; soften v làm mềm; soft a mềm; softly r một cách nhẹ nhàng
+solve v giải quyết; solution n giải pháp, dung dịch; solvable a có thể giải; solver n người giải
+south n phía nam; southern a thuộc phía nam
+space n không gian; spacious a rộng rãi; spaciously r một cách rộng rãi
+speak v nói; speech n bài phát biểu; speaker n người nói, loa; speechless a không nói nên lời; spoken a được nói ra
+specialize v chuyên về; speciality n đặc sản; specialist n chuyên gia; special a đặc biệt; specially r một cách đặc biệt
+specify v chỉ rõ; specification n thông số; specific a cụ thể; specifically r một cách cụ thể
+spectacle n cảnh tượng; spectator n khán giả; spectacular a ngoạn mục; spectacularly r một cách ngoạn mục
+speed n/v tốc độ, tăng tốc; speedy a nhanh; speedily r một cách nhanh chóng
+spice n gia vị; spicy a cay
+spirit n tinh thần; spiritual a thuộc tinh thần; spiritually r về mặt tinh thần
+sponsor v/n tài trợ, nhà tài trợ; sponsorship n sự tài trợ
+sport n thể thao; sporty a khoẻ khoắn, mê thể thao; sportsman n vận động viên
+spot n đốm, địa điểm; spotty a nổi mụn; spotless a sạch bong
+stability n sự ổn định; stabilise v làm ổn định; stable a ổn định; unstable a không ổn định
+steepness n độ dốc; steep a dốc; steeply r một cách dốc đứng
+stick v/n dán, que; sticker n hình dán; sticky a dính
+store v/n lưu trữ, cửa hàng; storage n sự lưu trữ
+storm n cơn bão; stormy a có bão
+strength n sức mạnh; strengthen v làm mạnh thêm; strong a khoẻ, mạnh; strongly r một cách mạnh mẽ
+stress n/v sự căng thẳng, nhấn mạnh; stressed a bị căng thẳng; stressful a gây căng thẳng; stressfully r một cách căng thẳng
+study v/n học, sự học; student n học sinh, sinh viên; studious a chăm học; studiously r một cách chăm chỉ
+style n phong cách; stylist n nhà tạo mẫu; stylish a hợp thời trang; stylishly r một cách phong cách
+substitute v/n thay thế, vật thay thế; substitution n sự thay thế
+succeed v thành công; success n sự thành công; successful a thành công; successfully r một cách thành công; unsuccessful a không thành công
+suggest v gợi ý; suggestion n lời gợi ý; suggestive a mang tính gợi ý
+suit v/n phù hợp, bộ com lê; suitability n sự phù hợp; suitable a phù hợp; suitably r một cách phù hợp; unsuitable a không phù hợp
+summary n bản tóm tắt; summarise v tóm tắt
+sun n mặt trời; sunny a có nắng; sunburnt a bị cháy nắng
+supply v/n cung cấp, nguồn cung; supplier n nhà cung cấp
+support v/n ủng hộ, sự ủng hộ; supporter n người ủng hộ; supportive a hay động viên; supportively r một cách khích lệ
+surprise n/v sự ngạc nhiên, làm ngạc nhiên; surprised a cảm thấy ngạc nhiên; surprising a gây ngạc nhiên; surprisingly r một cách đáng ngạc nhiên
+surround v bao quanh; surroundings n môi trường xung quanh; surrounding a xung quanh
+survive v sống sót; survival n sự sống sót; survivor n người sống sót
+suspect v/n nghi ngờ, nghi phạm; suspicion n sự nghi ngờ; suspicious a đáng ngờ; suspiciously r một cách đáng ngờ
+sustain v duy trì; sustainability n sự bền vững; sustainable a bền vững; sustainably r một cách bền vững
+sweetness n vị ngọt; sweeten v làm ngọt; sweet a ngọt; sweetly r một cách ngọt ngào
+swim v bơi; swimmer n người bơi; swimming n môn bơi lội
+talent n tài năng; talented a có tài
+talk v/n nói chuyện, cuộc nói chuyện; talker n người nói; talkative a nói nhiều
+taste v/n nếm, vị; tasty a ngon; tasteless a nhạt nhẽo; tastefully r một cách tinh tế
+teach v dạy; teacher n giáo viên; teaching n việc dạy học
+technology n công nghệ; technologist n chuyên gia công nghệ; technological a thuộc công nghệ; technologically r về mặt công nghệ
+technique n kỹ thuật; technician n kỹ thuật viên; technical a thuộc kỹ thuật; technically r về mặt kỹ thuật
+tense a căng thẳng; tension n sự căng thẳng, lực căng; tensely r một cách căng thẳng
+terror n nỗi kinh hoàng; terrify v làm khiếp sợ; terrible a kinh khủng; terribly r một cách kinh khủng
+thank v cảm ơn; thankfulness n lòng biết ơn; thankful a biết ơn; thankfully r may thay
+think v suy nghĩ; thought n suy nghĩ; thinker n nhà tư tưởng; thoughtful a chu đáo; thoughtfully r một cách chu đáo
+thirst n cơn khát; thirsty a khát nước; thirstily r một cách khát khao
+threat n mối đe doạ; threaten v đe doạ; threatening a mang tính đe doạ; threatened a bị đe doạ
+tidiness n sự gọn gàng; tidy a/v gọn gàng, dọn dẹp; tidily r một cách gọn gàng; untidy a bừa bộn
+tire v làm mệt; tiredness n sự mệt mỏi; tired a mệt; tiring a gây mệt; tirelessly r một cách không mệt mỏi
+tour n/v chuyến tham quan; tourism n ngành du lịch; tourist n khách du lịch; touristy a đông khách du lịch
+toxin n độc tố; toxicity n độc tính; toxic a độc hại
+tradition n truyền thống; traditional a thuộc truyền thống; traditionally r theo truyền thống
+train v/n huấn luyện, tàu hoả; training n sự huấn luyện; trainer n huấn luyện viên; trainee n thực tập sinh
+transfer v/n chuyển, sự chuyển; transferable a có thể chuyển
+translate v dịch; translation n bản dịch; translator n người phiên dịch
+transport n/v giao thông, vận chuyển; transportation n sự vận chuyển; transporter n phương tiện chuyên chở
+travel v/n đi du lịch, việc đi lại; traveller n người đi du lịch
+treat v đối xử, điều trị; treatment n sự điều trị; treatable a chữa được
+trend n xu hướng; trendy a hợp mốt; trendily r một cách hợp mốt
+tribe n bộ lạc; tribal a thuộc bộ lạc
+trust v/n tin tưởng, sự tin tưởng; trustworthy a đáng tin cậy
+truth n sự thật; true a đúng, thật; truly r thật sự; truthful a thành thật
+type n/v loại, đánh máy; typical a điển hình; typically r thường thì
+ugliness n sự xấu xí; ugly a xấu xí
+understand v hiểu; understanding n sự hiểu biết; understandable a dễ hiểu; misunderstand v hiểu lầm
+uniqueness n sự độc đáo; unique a độc đáo; uniquely r một cách độc đáo
+unite v đoàn kết; unity n sự đoàn kết; united a đoàn kết
+urgency n sự khẩn cấp; urgent a khẩn cấp; urgently r một cách khẩn cấp
+use v/n sử dụng, công dụng; user n người dùng; useful a hữu ích; usefully r một cách hữu ích; useless a vô dụng
+usual a thông thường; usually r thường xuyên; unusual a khác thường; unusually r một cách khác thường
+vaccinate v tiêm phòng; vaccination n sự tiêm phòng; vaccine n vắc xin
+value n/v giá trị, coi trọng; valuable a quý giá; valuables n đồ có giá trị; valueless a không có giá trị
+vary v thay đổi; variety n sự đa dạng; variation n sự biến đổi; various a nhiều loại; variable n/a biến số, hay thay đổi
+vegetable n rau củ; vegetarian n/a người ăn chay
+vibrate v rung; vibration n sự rung động; vibrant a sôi động
+view n/v quang cảnh, xem; viewer n người xem; viewpoint n quan điểm
+vigour n sức sống; vigorous a mạnh mẽ; vigorously r một cách mạnh mẽ
+village n ngôi làng; villager n dân làng
+violin n đàn vĩ cầm; violinist n nghệ sĩ vĩ cầm
+vision n thị lực, tầm nhìn; visualise v hình dung; visual a thuộc thị giác; visually r về mặt thị giác; visible a có thể nhìn thấy
+visit v/n thăm, chuyến thăm; visitor n khách tham quan
+volcano n núi lửa; volcanic a thuộc núi lửa
+volunteer n/v tình nguyện viên, tình nguyện; voluntary a tự nguyện; voluntarily r một cách tự nguyện
+walk v/n đi bộ; walker n người đi bộ; walking n việc đi bộ
+warmth n sự ấm áp; warm a/v ấm, làm ấm; warmly r một cách nồng nhiệt
+warn v cảnh báo; warning n lời cảnh báo
+waste v/n lãng phí, rác thải; wasteful a lãng phí; wastefully r một cách lãng phí
+water n/v nước, tưới; watery a loãng, nhiều nước
+weakness n điểm yếu; weaken v làm yếu đi; weak a yếu; weakly r một cách yếu ớt
+weave v dệt; weaver n thợ dệt; weaving n nghề dệt
+weigh v cân; weight n cân nặng; weighty a nặng nề; weightless a không trọng lượng
+west n phía tây; western a thuộc phía tây
+wide a rộng; width n chiều rộng; widen v mở rộng; widely r một cách rộng rãi
+win v chiến thắng; winner n người chiến thắng; winning a thắng cuộc
+wind n gió; windy a có gió
+wisdom n sự khôn ngoan; wise a khôn ngoan; wisely r một cách khôn ngoan
+wonder n/v kỳ quan, tự hỏi; wonderful a tuyệt vời; wonderfully r một cách tuyệt vời
+wood n gỗ; wooden a bằng gỗ
+work v/n làm việc, công việc; worker n công nhân; workable a khả thi
+worry v/n lo lắng, nỗi lo; worried a lo lắng; worrying a đáng lo
+write v viết; writer n nhà văn; writing n bài viết, kỹ năng viết; written a được viết ra
+youth n tuổi trẻ, thanh niên; young a trẻ; youthful a trẻ trung

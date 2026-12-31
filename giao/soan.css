@@ -122,3 +122,9 @@ textarea{resize:vertical}
 .kho small{display:block;font-weight:500;font-size:14px;line-height:1.3;color:var(--soft)}.kho .sg b{font-weight:700}
 .sg.da button{border-style:solid;padding:3px 10px 3px 14px}.sg.da svg{width:16px;height:16px}
 .t3{background:#e4f1df;color:#1f5a26}
+
+/* word form dưới mỗi từ */
+.wfr{margin:12px 0 4px}.hotu{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 7px;align-items:center;padding:0 0 6px 64px}.hotu>b{font-size:14px;color:var(--soft)}
+.hotu>button{border:2px solid var(--line);background:#fff;border-radius:11px;min-height:40px;padding:2px 11px;text-align:left}.hotu>button b{font-size:16px}.hotu>button small{display:inline;font-size:14px}.hotu>.on{background:#f1f8e6;border-color:var(--leaf)}.hotu>.on b::before{content:"✓ ";color:var(--leaf)}.hotu>.them{border-style:dashed;font-weight:700;font-size:15px}
+.themf{flex:1 0 100%}.themf input{width:auto;flex:1 1 150px}.themf select{width:auto;flex:0 1 130px;min-height:44px;border:2px solid var(--line);border-radius:11px;background:#fff;padding:0 8px}
+@media(max-width:700px){.hotu{padding-left:0}}

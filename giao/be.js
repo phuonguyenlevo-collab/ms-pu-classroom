@@ -1,7 +1,7 @@
 /* =====================================================================
    be.js · trang của học sinh khi mở link giao bài (giao/?b=MÃ)
    GB.run({root,bai,demo,luu,bao}) : root = khung vẽ, bai = nội dung bài giao, demo = bản xem thử (không lưu, không báo điểm)
-   Nội dung bai: {id,upd,name,due,note,kind:'voc'|'part',th:theme,words:[{w,n,ipa,vi,im,au}],moi:[từ gây nhiễu {w,im}],mode,games,q,redo, les,ten,path,phan}
+   Nội dung bai: {id,upd,name,due,note,kind:'voc'|'part',th:theme,words:[{w,n,ipa,vi,im,au, p:loại từ, fam:[{w,ipa,p,vi,au}] các dạng từ chép tiếp ngay sau từ này}],moi:[từ gây nhiễu {w,im}],mode,games,q,redo, les,ten,path,phan}
    ===================================================================== */
 {
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -12,6 +12,7 @@ const same=(a,b)=>{const f=s=>String(s).trim().replace(/[’‘`]/g,"'").replace
 const xh=B=>{const x=THEME_XH(B.th);return[x,x[0].toUpperCase()+x.slice(1)]};
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GOC=new URL('../',document.currentScript.src).href;
+const LOAI={n:'danh từ',v:'động từ',a:'tính từ',r:'trạng từ'},loai=p=>String(p||'').split('/').map(x=>LOAI[x]).filter(Boolean).join(', ');
 const DD=s=>{const p=String(s||'').split('-');return p.length===3?`${+p[2]}/${+p[1]}`:''};
 const GN={pic:'Nhìn hình, chọn từ',listen:'Nghe, chọn hình',gap:'Điền chữ còn thiếu',order:'Xếp chữ thành từ',write:'Nghe và tự viết lại'};
 
@@ -59,22 +60,25 @@ const KEY='pu-giao-'+B.id,ST={get(){if(demo)return null;try{const v=JSON.parse(l
 let r=ST.get(),lock=0,shown=-1,dead=0,wait=0;
 R.className='be';R.dataset.nh=T.nh;R.style.cssText=T.css;
 const th=THEME[B.th]?B.th:'bien',laChoi=g=>/^choi/.test(g),soCau=g=>laChoi(g)?Math.max(B.q+2,5):B.q;let choi=null;
-const tot=()=>B.words.length+B.games.reduce((a,g)=>a+soCau(g),0);
-const frac=()=>{if(!r)return 0;if(r.step==='end')return 1;const d=r.step==='copy'?r.wi:r.step==='game'?B.words.length+B.games.slice(0,r.gi).reduce((a,g)=>a+soCau(g),0)+r.qi:tot();return d/tot()*.94};
+/* danh sách chép: mỗi từ rồi tới các dạng từ của nó. gi = từ thứ mấy, k = dạng thứ mấy, of = từ này có mấy dạng */
+const CHEP=B.words.flatMap((w,gi)=>[w,...(w.fam||[])].map((f,k,a)=>({w:f.w,n:w.n,ipa:f.ipa,vi:f.vi,au:f.au,p:f.p,im:w.im,gi,k,of:a.length})));
+const tot=()=>CHEP.length+B.games.reduce((a,g)=>a+soCau(g),0);
+const frac=()=>{if(!r)return 0;if(r.step==='end')return 1;const d=r.step==='copy'?r.wi:r.step==='game'?CHEP.length+B.games.slice(0,r.gi).reduce((a,g)=>a+soCau(g),0)+r.qi:tot();return d/tot()*.94};
 
 /* ---------- báo về cho cô ---------- */
-function bao(){if(o.bao&&r)o.bao({p:Math.round(frac()*100),xong:r.step==='end',min:Math.max(1,Math.round((r.ms||0)/6e4)),ok:r.ok,tot:r.tot,sai:r.wrong,chep:r.step==='copy'?r.wi:B.words.length})}
+function bao(){if(o.bao&&r)o.bao({p:Math.round(frac()*100),xong:r.step==='end',min:Math.max(1,Math.round((r.ms||0)/6e4)),ok:r.ok,tot:r.tot,sai:r.wrong,chep:r.step==='copy'?(r.list[r.wi]&&r.list[r.wi].gi!=null?r.list[r.wi].gi:r.wi):B.words.length})}
 const tick=setInterval(()=>{if(dead)return clearInterval(tick);if(r&&r.step!=='end'&&!document.hidden&&Date.now()-wait<12e4){r.ms=(r.ms||0)+5000;ST.set()}},5000);
 
 /* ---------- vẽ ---------- */
 const top=()=>T.svg();
 const sheet=(h,c='')=>`<div class="sheet ${c}">${h}</div>`;
-function cover(){const n=B.words.reduce((a,w)=>a+w.n,0);return top()+sheet(`<p>Bài tập cô Uyên giao cho</p><h1>${esc(B.name)}</h1>${B.note?`<p class="say">${esc(B.note)}</p>`:''}<div class="tags"><span>${B.words.length} từ</span><span>Chép ${n} lần</span>${B.games.length?`<span>${B.games.length} vòng luyện</span>`:''}${DD(B.due)?`<span>Hạn ${DD(B.due)}</span>`:''}</div><button class="go" data-a="start">Bắt đầu</button>`,'mid')}
+function cover(){const n=CHEP.reduce((a,w)=>a+w.n,0);return top()+sheet(`<p>Bài tập cô Uyên giao cho</p><h1>${esc(B.name)}</h1>${B.note?`<p class="say">${esc(B.note)}</p>`:''}<div class="tags"><span>${B.words.length} từ</span>${CHEP.length>B.words.length?`<span>${CHEP.length-B.words.length} word form</span>`:''}<span>Chép ${n} lần</span>${B.games.length?`<span>${B.games.length} vòng luyện</span>`:''}${DD(B.due)?`<span>Hạn ${DD(B.due)}</span>`:''}</div><button class="go" data-a="start">Bắt đầu</button>`,'mid')}
 const line=()=>`<div class="lt"><b>${esc(T.say)}</b><div class="pg"><i style="width:${Math.round(frac()*100)}%"></i></div></div>`;
-function copy(){const w=r.list[r.wi],L=w.w.length;return line()+`<div class="hd"><h2>${r.step==='redo'?`Chép lại từ ${xg} làm sai`:'Chép từ vựng'}</h2><span class="cnt">Từ ${r.wi+1}/${r.list.length}</span></div>
- <div class="wc">${pic(w)}<div><div class="en">${esc(w.w)}</div><div><span class="ipa">${esc(w.ipa)}</span> ${esc(w.vi)}</div></div><button class="nghe" data-a="hear" aria-label="Nghe">${i('spk')}</button></div>
+function copy(){const w=r.list[r.wi],L=w.w.length,nhom=w.of>1?r.list.filter(x=>x.gi===w.gi):[];return line()+`<div class="hd"><h2>${r.step==='redo'?`Chép lại từ ${xg} làm sai`:'Chép từ vựng'}</h2><span class="cnt">Từ ${r.step==='copy'&&w.gi!=null?`${w.gi+1}/${B.words.length}`:`${r.wi+1}/${r.list.length}`}</span></div>
+ ${nhom.filter(x=>x.k<w.k).map(x=>`<div class="wf-d"><i aria-hidden="true">✓</i><b>${esc(x.w)}</b><span>${loai(x.p)}</span><em>${esc(x.vi)}</em></div>`).join('')}
+ <div class="wc ${w.k?'wf-moi':''}">${pic(w)}<div><div class="en">${esc(w.w)}</div><div class="nghia">${esc(w.vi)}</div><div class="phu"><span class="ipa">${esc(w.ipa)}</span>${loai(w.p)?`<span class="loai">${loai(w.p)}</span>`:''}</div></div><button class="nghe" data-a="hear" aria-label="Nghe">${i('spk')}</button></div>
  <div class="hd"><b>Chép ${w.n} lần</b>${B.mode==='any'?`<span class="seg"><button data-pen="0" class="${r.pen?'':'on'}">Gõ phím</button><button data-pen="1" class="${r.pen?'on':''}">Viết bút</button></span>`:''}</div>
- ${r.pen?PEN.pads(w.w,w.n):`<div class="cells" style="--cw:${Math.max(150,L*17+30)}px;--cw2:${Math.max(120,L*14+26)}px">${Array.from({length:w.n},(_,k)=>{const v=(r.ty[r.wi]||[])[k]||'',ok=same(v,w.w);return `<label class="oc ${ok?'xong':''}"><input data-c="${k}" value="${esc(v)}" class="${ok?'ok':''}" ${ok?'readonly':''} aria-label="Lần ${k+1}" placeholder="${k+1}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${THUONG.o(th,mon(k),ok?1:v.length/L)}</label>`}).join('')}</div>`}`+skip('Bỏ qua từ này')}
+ ${r.pen?PEN.pads(w.w,w.n):`<div class="cells" style="--cw:${Math.max(150,L*17+30)}px;--cw2:${Math.max(120,L*14+26)}px">${Array.from({length:w.n},(_,k)=>{const v=(r.ty[r.wi]||[])[k]||'',ok=same(v,w.w);return `<label class="oc ${ok?'xong':''}"><input data-c="${k}" value="${esc(v)}" class="${ok?'ok':''}" ${ok?'readonly':''} aria-label="Lần ${k+1}" placeholder="${k+1}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${THUONG.o(th,mon(k),ok?1:v.length/L)}</label>`}).join('')}</div>`}${w.k<w.of-1?`<div class="wf-t">Chép xong thì tới: ${nhom.filter(x=>x.k>w.k).map(x=>`<span>${loai(x.p)||'dạng tiếp theo'}</span>`).join('')}</div>`:''}`+skip('Bỏ qua từ này')}
 const mon=k=>r.wi*3+k;
 /* chế độ viết bút: ô nào viết xong cũng có hình ở góc */
 const veBut=vua=>$$('.pk-cell').forEach(c=>{const i=+c.dataset.pki;if(!c.querySelector('.tq'))c.insertAdjacentHTML('beforeend',THUONG.o(th,mon(i),1));const x=c.classList.contains('ink');c.classList.toggle('xong',x);if(vua&&x&&!c.dataset.da)THUONG.no(c,th,mon(i));if(x)c.dataset.da=1;else delete c.dataset.da});
@@ -85,7 +89,7 @@ function game(){const g=B.games[r.gi];if(laChoi(g))return line()+`<div class="hd
  else{let n=0;h=`<div class="ask">${pic(q.w)}<b>${esc(q.w.vi)}</b></div><div class="sl">${[...q.w.w].map((c,j)=>{if(c===' ')return '<span class="sp"></span>';if(!q.hole.includes(j))return `<span>${esc(c)}</span>`;const p=q.put[n++];return `<span class="hole ${q.st?(q.st===1?'ok':'no'):''}">${p==null?'':esc(p)}</span>`}).join('')}</div><div class="tl">${q.tiles.map((c,k)=>`<button data-t="${k}" ${q.used.includes(k)||q.st?'disabled':''}>${esc(c)}</button>`).join('')}</div>${q.put.length&&!q.st?'<button class="pl" data-a="undo">Bỏ chữ vừa chọn</button>':''}`}
  if(q.st)h+=q.st===1?`<div class="fb g"><img src="${GOC}giao/img/${T.mas}.svg" alt=""><span>Đúng rồi! ${esc(q.w.w)}: ${esc(q.w.vi)}</span></div>`:`<div class="fb"><img src="${GOC}giao/img/${T.mas}.svg" alt=""><span>Chưa đúng. Từ đúng là <b>${esc(q.w.w)}</b>: ${esc(q.w.vi)}</span><button class="go sm" data-a="next">Câu tiếp</button></div>`;
  return line()+`<div class="hd"><h2>Vòng ${r.gi+1}: ${g==='listen'&&!co?'Nghe, chọn nghĩa':GN[g]}</h2><span class="cnt">Câu ${r.qi+1}/${B.q}</span></div>`+h+(q.st?'':skip('Bỏ qua vòng này'))}
-function end(){const W=Object.keys(r.wrong);return `<h1>${esc(T.end)}</h1><p>Giỏi quá, ${esc(B.name)}! ${Xg} làm xong bài cô Uyên giao rồi.</p><div class="kq"><div><b>${B.words.length}</b>từ đã chép</div>${r.tot?`<div><b>${r.ok}/${r.tot}</b>câu đúng</div>`:''}<div><b>${Math.max(1,Math.round((r.ms||0)/6e4))}</b>phút</div></div>${W.length?`<p>Từ ${xg} cần nhớ thêm: <b>${W.map(esc).join(', ')}</b></p>`:''}<p class="say" id="gui" role="status">${demo?'Khi học sinh làm thật, kết quả tự gửi về cho chị ở đây.':''}</p><button class="pl" data-a="lai">${Xg} muốn làm lại lần nữa</button>`}
+function end(){const W=Object.keys(r.wrong);return `<h1>${esc(T.end)}</h1><p>Giỏi quá, ${esc(B.name)}! ${Xg} làm xong bài cô Uyên giao rồi.</p><div class="kq"><div><b>${CHEP.length}</b>từ đã chép</div>${r.tot?`<div><b>${r.ok}/${r.tot}</b>câu đúng</div>`:''}<div><b>${Math.max(1,Math.round((r.ms||0)/6e4))}</b>phút</div></div>${W.length?`<p>Từ ${xg} cần nhớ thêm: <b>${W.map(esc).join(', ')}</b></p>`:''}<p class="say" id="gui" role="status">${demo?'Khi học sinh làm thật, kết quả tự gửi về cho chị ở đây.':''}</p><button class="pl" data-a="lai">${Xg} muốn làm lại lần nữa</button>`}
 function paint(){if(dead)return;const cv=!r;R.classList.toggle('cover',cv);if(choi){choi.stop();choi=null}const dc=!cv&&r.step==='game'&&laChoi(B.games[r.gi]);R.classList.toggle('choi',!!dc);
  if(cv)R.innerHTML=cover();else{const h=r.step==='end'?end():r.step==='game'?game():copy();const s=$('.sheet');if(s&&shown>=0&&!R.dataset.cv){s.className='sheet '+(r.step==='end'?'mid':'');s.innerHTML=h}else R.innerHTML=top()+sheet(h,r.step==='end'?'mid':'')}
  R.dataset.cv=cv?'1':'';grow(cv?1:frac(),cv);
@@ -101,15 +105,17 @@ function qs(g){const pool=shuf(B.words),out=[],all=[...new Map([...B.words,...(B
  const co=B.words.every(w=>w.im);for(let k=0;k<soCau(g);k++){const w=pool[k%pool.length],x=shuf(all.filter(y=>y.w.toLowerCase()!==w.w.toLowerCase()&&(!laChoi(g)||y.vi!==w.vi)&&(g!=='listen'||(co?y.im:y.vi&&y.vi!==w.vi)))),L=[...w.w],lt=L.map((c,j)=>/[a-z]/i.test(c)?j:-1).filter(j=>j>=0),hole=g==='gap'?shuf(lt).slice(0,lt.length>5?2:1).sort((a,b)=>a-b):lt,low=hole.map(j=>L[j].toLowerCase());
  const seen=B.words.map(y=>y.w);const near=[...x.filter(y=>seen.includes(y.w)),...x.filter(y=>!seen.includes(y.w))];
  out.push({w,o:shuf([w,...near.slice(0,3)]),hole,tiles:shuf([...low,...(g==='gap'?shuf([...'aeioultrsnm'].filter(c=>!low.includes(c))).slice(0,4):[])]),put:[],used:[],st:0})}return out}
-function start(ngay){PEN.clear();r={step:'copy',wi:0,ty:{},gi:0,qi:0,list:B.words.map(w=>({...w})),wrong:{},ok:0,tot:0,ms:0,pen:B.mode==='pen'};wait=Date.now();if(ngay===1)return;enter();bao()}
+function start(ngay){PEN.clear();r={step:'copy',wi:0,ty:{},gi:0,qi:0,list:CHEP.map(w=>({...w})),wrong:{},ok:0,tot:0,ms:0,pen:B.mode==='pen'};wait=Date.now();if(ngay===1)return;enter();bao()}
 function word(){return r.step==='game'?r.q[r.qi].w:r.list[r.wi]}
-function enter(){lock=0;if(r.step==='game'&&laChoi(B.games[r.gi])&&r.qi>=r.q.length){r.gi++;return next()}paint();const c=r.step==='copy'||r.step==='redo';if(c||['listen','write'].includes(B.games[r.gi])&&r.step==='game')say(word());
+function enter(){lock=0;if(r.step==='game'&&laChoi(B.games[r.gi])&&r.qi>=r.q.length){r.gi++;return next()}paint();const c=r.step==='copy'||r.step==='redo';if(c)hien();if(c||['listen','write'].includes(B.games[r.gi])&&r.step==='game')say(word());
  if(c)full()}
+/* sang dạng từ mới thì cuộn cho thấy cả thẻ từ lẫn ô chép */
+function hien(){if(R!==document.body)return;const w=$('.wc'),o=$('.cells,.pk-pad');if(!w||!o)return;let y=0;for(let e=w;e;e=e.offsetParent)y+=e.offsetTop;const d=y+w.offsetHeight+o.offsetTop-w.offsetTop-w.offsetHeight+Math.min(o.offsetHeight,240);if(y-14<scrollY||d>scrollY+innerHeight)scrollTo({top:Math.max(0,y-14),behavior:RM()?'auto':'smooth'})}
 /* mở lại bài đúng lúc từ này đã chép đủ → đi tiếp luôn */
 function full(){const w=r.list[r.wi];if(r.pen?PEN.count(w.w,w.n)>=w.n:Array.from({length:w.n}).every((_,k)=>same((r.ty[r.wi]||[])[k]||'',w.w)))done()}
 function done(){if(lock||dead)return;lock=1;SFX.ok();rain(12);R.classList.add('vui');setTimeout(()=>R.classList.remove('vui'),950);const me=r;setTimeout(()=>{if(dead||r!==me)return;r.wi++;if(r.wi<r.list.length){enter();bao();return}if(r.step==='redo')return finish();r.gi=0;next()},1000)}
 function next(){if(r.gi<B.games.length){r.step='game';r.qi=0;r.q=qs(B.games[r.gi]);enter();return bao()}
- const W=B.words.filter(w=>r.wrong[w.w]);if(W.length&&B.redo){r.step='redo';r.wi=0;r.ty={};PEN.clear();r.list=W.map(w=>({...w,n:B.redo}));enter();return bao()}finish()}
+ const W=B.words.filter(w=>r.wrong[w.w]);if(W.length&&B.redo){r.step='redo';r.wi=0;r.ty={};PEN.clear();r.list=W.map(w=>({...w,fam:undefined,n:B.redo}));enter();return bao()}finish()}
 function finish(){r.step='end';hush();paint();SFX.win();rain(36);bao();window.scrollTo&&R===document.body&&scrollTo(0,0)}
 function judge(ok,p){const q=r.q[r.qi],me=r;if(q.st)return;q.st=ok?1:2;q.pick=p;r.tot++;if(ok){r.ok++;SFX.ok();rain(7)}else{r.wrong[q.w.w]=(r.wrong[q.w.w]||0)+1;SFX.no()}paint();if(ok)setTimeout(()=>{if(!dead&&r===me&&r.q[r.qi]===q)nextQ()},1300)}
 function nextQ(){r.qi++;if(r.qi>=B.q){r.gi++;return next()}enter()}
@@ -130,7 +136,7 @@ const submit=e=>{e.preventDefault();if(e.target.closest('.san'))return;if(!r||r.
 const thaChan=chan(R,xg,1);
 R.addEventListener('click',click);R.addEventListener('input',input);R.addEventListener('submit',submit);
 PEN.onfull=()=>{if(r&&(r.step==='copy'||r.step==='redo'))done()};PEN.onbox=()=>{wait=Date.now();veBut(1)};
-if(r)enter();else if(o.vao){/* xem thử: vào thẳng vòng luyện, không cần chép */start(1);r.wi=B.words.length;next()}else paint();
+if(r)enter();else if(o.vao){/* xem thử: vào thẳng vòng luyện, không cần chép */start(1);r.wi=CHEP.length;next()}else paint();
 return {get r(){return r},frac,jump(f){/* chỉ dùng cho bản demo */grow(f,0);const b=$('.pg i');if(b)b.style.width=Math.round(f*100)+'%'},word,
  stop(){dead=1;if(choi)choi.stop();hush();thaChan();clearInterval(tick);R.removeEventListener('click',click);R.removeEventListener('input',input);R.removeEventListener('submit',submit)}}}
 /* ---------- giao một phần bài có sẵn: mở bài trong khung, chỉ để lại đúng phần được giao ---------- */
