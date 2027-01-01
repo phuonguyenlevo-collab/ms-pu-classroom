@@ -226,7 +226,10 @@ const CSS=`
 .pu-ink.draw{pointer-events:auto;cursor:crosshair}
 .pu-ink.white{background:#fff}
 .pu-ink.draw.tx{cursor:text}
-.pu-txed{position:fixed;z-index:2147482750;min-width:160px;min-height:1.4em;margin:0;padding:2px 6px;border:2px dashed currentColor;border-radius:8px;background:rgba(255,255,255,.72);font-weight:700;font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.3;resize:none;overflow:hidden;outline:none;white-space:pre;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.pu-txmv{position:fixed;z-index:2147482760;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#1f5a26;color:#fff;font:700 17px system-ui,sans-serif;cursor:move;touch-action:none;box-shadow:0 2px 8px rgba(0,0,0,.25);user-select:none}
+.pu-bbar .txo{display:none}.pu-bbar.txm .txo{display:inline-flex}.pu-bbar.txm .sz{display:none}.pu-bbar button.txo{min-width:32px;padding:3px 6px}
+.pu-bbar .fsv{align-items:center;justify-content:center;min-width:34px;height:38px;border-radius:10px;background:#fffbe9;color:#4a1407;font:800 14px system-ui,sans-serif}
+.pu-txed{position:fixed;z-index:2147482750;min-width:160px;min-height:1.4em;margin:0;padding:2px 6px;border:2px dashed currentColor;border-radius:8px;background:rgba(255,255,255,.72);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.3;resize:none;overflow:hidden;outline:none;white-space:pre;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .pu-board{position:fixed;left:0;right:0;bottom:62px;z-index:2147482800;display:flex;justify-content:center;pointer-events:none;padding:0 8px}
 .pu-board.top{bottom:auto;top:22px}
 .pu-bbar{pointer-events:auto;display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center;max-width:100%;padding:5px 7px;background:#1f5a26;border:3px solid #4a1407;border-radius:18px;box-shadow:4px 4px 0 #4a1407}
@@ -446,7 +449,8 @@ function classP(){const st=TD();const R=P.roster;const live=R.filter(n=>!st.off.
      Đóng tab thì trình duyệt không cho hỏi → lần sau mở bài sẽ hỏi giữ hay xoá ghi chú cũ.
    - 5 bài có bảng vẽ riêng che kín màn hình (#nb có canvas, nút #bNote) → dùng bảng này thay. */
 const INK_K='pu-ink-'+LID,NOTE_K='pu-board-'+LID;
-const INK={strokes:[],hist:[],open:false,draw:true,tool:'pen',col:'#e63946',size:6,white:false,hide:false,cv:null,cx:null,w:null,ta:null,raf:0,cache:new Map()};
+const INK={strokes:[],hist:[],open:false,draw:true,tool:'pen',col:'#e63946',size:6,white:false,hide:false,cv:null,cx:null,w:null,ta:null,raf:0,cache:new Map(),fs:LS.get('pu-tx-fs',28),bold:LS.get('pu-tx-b',true)};
+const TXZ=[14,16,18,20,24,28,32,36,40,48,56,64,80,96];
 const r1=v=>Math.round(v*10)/10;
 const noteText=()=>INK.ta?INK.ta.value:(LS.get(NOTE_K,{}).notes||'');
 const inkHas=()=>INK.strokes.length>0||!!String(noteText()).trim();
@@ -481,11 +485,11 @@ function aBase(k){if(k==='W')return INK.white?{x:0,y:0,clip:null}:null;if(INK.wh
   if(canScroll(e)){x+=e.clientLeft-e.scrollLeft;y+=e.clientTop-e.scrollTop;clip=[r.left,r.top,r.right,r.bottom]}
   else{let p=e.parentElement;while(p&&p!==document.body&&p!==document.documentElement){if(canScroll(p)){const q=p.getBoundingClientRect();clip=[q.left,q.top,q.right,q.bottom];break}p=p.parentElement}}
   return{x,y,clip}}
-const TXF=fs=>`700 ${fs}px "Be Vietnam Pro",system-ui,sans-serif`,TXS={3:20,6:28,12:40};
-function txBox(cx,s){cx.save();cx.font=TXF(s.fs);const L=String(s.txt||'').split('\n');let w=0;for(const l of L)w=Math.max(w,cx.measureText(l).width);cx.restore();return[w,L.length*s.fs*1.3,L]}
+const TXF=(fs,wt)=>`${wt||700} ${fs}px "Be Vietnam Pro",system-ui,sans-serif`,TXS={3:20,6:28,12:40};
+function txBox(cx,s){cx.save();cx.font=TXF(s.fs,s.wt);const L=String(s.txt||'').split('\n');let w=0;for(const l of L)w=Math.max(w,cx.measureText(l).width);cx.restore();return[w,L.length*s.fs*1.3,L]}
 function sDraw(cx,s,b){const p=s.p,n=p.length;if(!n||s._ed)return;cx.save();
   if(s.t==='tx'){if(b.clip){cx.beginPath();cx.rect(b.clip[0],b.clip[1],b.clip[2]-b.clip[0],b.clip[3]-b.clip[1]);cx.clip()}
-    const[,,L]=txBox(cx,s),x=p[0]+b.x,y=p[1]+b.y;cx.font=TXF(s.fs);cx.textBaseline='top';cx.lineJoin='round';
+    const[,,L]=txBox(cx,s),x=p[0]+b.x,y=p[1]+b.y;cx.font=TXF(s.fs,s.wt);cx.textBaseline='top';cx.lineJoin='round';
     L.forEach((l,i)=>{const yy=y+i*s.fs*1.3+s.fs*.1;cx.lineWidth=Math.max(3,s.fs/7);cx.strokeStyle='rgba(255,255,255,.9)';cx.strokeText(l,x,yy);cx.fillStyle=s.c;cx.fillText(l,x,yy)});cx.restore();return}
   if(b.clip){cx.beginPath();cx.rect(b.clip[0],b.clip[1],b.clip[2]-b.clip[0],b.clip[3]-b.clip[1]);cx.clip()}
   cx.globalAlpha=s.t==='hl'?.35:1;cx.strokeStyle=cx.fillStyle=s.c;cx.lineWidth=s.w;cx.lineCap='round';cx.lineJoin='round';
@@ -519,18 +523,26 @@ function passClick(x,y,e){const t=under(x,y);if(!t||t===document.documentElement
 /* ⌨️ gõ chữ thẳng lên bài: bấm chỗ nào gõ chỗ đó (chữ cũng dính theo bài như nét bút) */
 function txHit(x,y){const L=new Map();for(let i=INK.strokes.length-1;i>=0;i--){const s=INK.strokes[i];if(s.t!=='tx')continue;let b=L.get(s.a);if(b===undefined){b=aBase(s.a);L.set(s.a,b)}if(!b)continue;
   const[w,h]=txBox(INK.cx,s),X=s.p[0]+b.x,Y=s.p[1]+b.y;if(x>=X-6&&x<=X+w+6&&y>=Y-6&&y<=Y+h+6)return s}return null}
-function txEnd(){const E=INK.ed;if(!E)return;INK.ed=null;const{s,ta,old}=E;const v=ta.value.replace(/\s+$/,'');ta.remove();delete s._ed;
+function txEnd(){const E=INK.ed;if(!E)return;INK.ed=null;const{s,ta,old}=E;const v=ta.value.replace(/\s+$/,'');ta.remove();if(E.mv)E.mv.remove();delete s._ed;
   INK.hist.push(old);if(INK.hist.length>60)INK.hist.shift();
   const i=INK.strokes.indexOf(s);if(!v){if(i>=0)INK.strokes.splice(i,1)}else{const n=Object.assign({},s,{txt:v});if(i>=0)INK.strokes[i]=n;else INK.strokes.push(n)}
   if(!v&&!old.includes(s))INK.hist.pop();inkSave();req()}
-function txPlace(){const E=INK.ed;if(!E)return;const b=aBase(E.s.a);if(!b){E.ta.style.display='none';return}E.ta.style.display='';E.ta.style.left=(E.s.p[0]+b.x-8)+'px';E.ta.style.top=(E.s.p[1]+b.y-4)+'px'}
+function txPlace(){const E=INK.ed;if(!E)return;const b=aBase(E.s.a);if(!b){E.ta.style.display=E.mv.style.display='none';return}E.ta.style.display=E.mv.style.display='';const X=E.s.p[0]+b.x-8,Y=E.s.p[1]+b.y-4;E.ta.style.left=X+'px';E.ta.style.top=Y+'px';E.mv.style.left=(X-36)+'px';E.mv.style.top=(Y+2)+'px'}
 function txFit(){const E=INK.ed;if(!E)return;const ta=E.ta;ta.style.height='auto';ta.style.width='auto';ta.style.width=Math.max(160,ta.scrollWidth+24)+'px';ta.style.height=ta.scrollHeight+'px'}
-function txStyle(){const E=INK.ed;if(!E)return;E.s.c=INK.col;E.s.fs=TXS[INK.size]||28;E.ta.style.color=E.s.c;E.ta.style.fontSize=E.s.fs+'px';txFit()}
+function txStyle(){const E=INK.ed;if(!E)return;E.s.c=INK.col;E.s.fs=INK.fs;E.s.wt=INK.bold?700:400;E.ta.style.color=E.s.c;E.ta.style.fontSize=E.s.fs+'px';E.ta.style.fontWeight=E.s.wt;txFit()}
+function txBar(){const w=INK.w;if(!w)return;const bar=w.querySelector('.pu-bbar');bar.classList.toggle('txm',INK.tool==='tx');w.querySelector('.fsv').textContent=INK.fs;w.querySelector('[data-f="b"]').classList.toggle('on',!!INK.bold)}
+function txMove(s,x0,y0,x,y,p0){s.p[0]=r1(p0[0]+x-x0);s.p[1]=r1(p0[1]+y-y0)}
 function txOpen(x,y){txEnd();let s=txHit(x,y);const old=INK.strokes.slice();
   if(!s){let k='W',b={x:0,y:0};if(!INK.white){const a=pickA(x,y);k=aPath(a);if(k!=='D')INK.cache.set(k,a);b=aBase(k)||b}
-    s={a:k,t:'tx',c:INK.col,fs:TXS[INK.size]||28,p:[r1(x-b.x),r1(y-b.y-(TXS[INK.size]||28)*.65)],txt:''}}
+    s={a:k,t:'tx',c:INK.col,fs:INK.fs,wt:INK.bold?700:400,p:[r1(x-b.x),r1(y-b.y-INK.fs*.65)],txt:''}}
+  else{INK.fs=s.fs||28;INK.bold=(s.wt||700)>=600;INK.col=s.c;if(INK.w)INK.w.querySelectorAll('[data-c]').forEach(z=>z.classList.toggle('on',z.dataset.c===s.c));txBar()}
   s._ed=1;const ta=document.createElement('textarea');ta.className='pu pu-txed';ta.value=s.txt||'';ta.rows=1;ta.spellcheck=false;ta.placeholder='Gõ ghi chú…';
-  ta.style.color=s.c;ta.style.fontSize=s.fs+'px';document.body.appendChild(ta);INK.ed={s,ta,old};txPlace();txFit();req();try{ta.focus({preventScroll:true})}catch(x){}
+  ta.style.color=s.c;ta.style.fontSize=s.fs+'px';ta.style.fontWeight=s.wt||700;document.body.appendChild(ta);
+  const mv=document.createElement('div');mv.className='pu pu-txmv';mv.textContent='✥';mv.title='Giữ và kéo để di chuyển khung chữ';document.body.appendChild(mv);INK.ed={s,ta,old,mv};
+  let M=null;mv.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{mv.setPointerCapture(e.pointerId)}catch(x){}M={id:e.pointerId,x0:e.clientX,y0:e.clientY,p0:s.p.slice()}});
+  mv.addEventListener('pointermove',e=>{if(!M||M.id!==e.pointerId)return;txMove(s,M.x0,M.y0,e.clientX,e.clientY,M.p0);txPlace()});
+  const mvEnd=e=>{if(!M||M.id!==e.pointerId)return;M=null;setTimeout(()=>{try{ta.focus({preventScroll:true})}catch(x){}},0)};mv.addEventListener('pointerup',mvEnd);mv.addEventListener('pointercancel',mvEnd);
+  mv.addEventListener('mousedown',e=>e.preventDefault());txPlace();txFit();req();try{ta.focus({preventScroll:true})}catch(x){}
   ta.addEventListener('input',txFit);
   ta.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'||(e.key==='Enter'&&(e.ctrlKey||e.metaKey))){e.preventDefault();txEnd()}});
   ta.addEventListener('keyup',e=>e.stopPropagation());ta.addEventListener('keypress',e=>e.stopPropagation());
@@ -549,7 +561,10 @@ function inkLayer(){if(INK.cv)return;
       if((e.width||0)>40||(e.height||0)>40)return}
     if(G){if(G.kind!=='pan'&&e.pointerType==='pen'&&G.type==='touch')dropLive();else return}
     e.preventDefault();
-    if(INK.tool==='tx'){const x=e.clientX,y=e.clientY;if(INK.ed){txEnd();return}txOpen(x,y);return}
+    if(INK.tool==='tx'){const x=e.clientX,y=e.clientY;if(INK.ed){txEnd();return}const h=txHit(x,y);
+      if(!h){txOpen(x,y);return}try{cv.setPointerCapture(e.pointerId)}catch(x){}
+      INK.hist.push(INK.strokes.slice());if(INK.hist.length>60)INK.hist.shift();const i=INK.strokes.indexOf(h),n=Object.assign({},h,{p:h.p.slice()});INK.strokes[i]=n;
+      G={kind:'mv',id:e.pointerId,type:e.pointerType,x0:x,y0:y,t0:Date.now(),moved:0,s:n,p0:h.p.slice()};return}
     try{cv.setPointerCapture(e.pointerId)}catch(x){}
     const x=e.clientX,y=e.clientY;G={kind:INK.tool==='er'?'er':'draw',id:e.pointerId,type:e.pointerType,x0:x,y0:y,t0:Date.now(),moved:0,did:false};
     INK.hist.push(INK.strokes.slice());if(INK.hist.length>60)INK.hist.shift();
@@ -559,13 +574,16 @@ function inkLayer(){if(INK.cv)return;
   cv.addEventListener('pointermove',e=>{
     if(e.pointerType==='touch'&&tp.has(e.pointerId)){tp.set(e.pointerId,[e.clientX,e.clientY]);
       if(G&&G.kind==='pan'){const c=cen(),dx=c[0]-G.c[0],dy=c[1]-G.c[1];G.c=c;scrollBy2(scroller(G.t,-dy),-dx,-dy);return}}
-    if(!G||G.id!==e.pointerId)return;const x=e.clientX,y=e.clientY;G.moved=Math.max(G.moved,Math.hypot(x-G.x0,y-G.y0));
+    if(!G){if(INK.tool==='tx'&&e.pointerType!=='touch')cv.style.cursor=txHit(e.clientX,e.clientY)?'move':'';return}
+    if(G.id!==e.pointerId)return;const x=e.clientX,y=e.clientY;G.moved=Math.max(G.moved,Math.hypot(x-G.x0,y-G.y0));
+    if(G.kind==='mv'){if(G.moved>=6){txMove(G.s,G.x0,G.y0,x,y,G.p0);req()}return}
     let list=e.getCoalescedEvents?e.getCoalescedEvents():null;if(!list||!list.length)list=[e];
     if(G.kind==='draw'){const p=G.s.p;for(const c of list){const px=r1(c.clientX-G.b.x),py=r1(c.clientY-G.b.y);if(Math.abs(px-p[p.length-2])+Math.abs(py-p[p.length-1])>=1.5)p.push(px,py)}req()}
     else for(const c of list)if(erase(c.clientX,c.clientY))G.did=true});
   const end=e=>{
     if(e.pointerType==='touch'&&tp.has(e.pointerId)){tp.delete(e.pointerId);if(G&&G.kind==='pan'){if(!tp.size)G=null;else panStart();return}}
     if(!G||G.id!==e.pointerId)return;const g=G;G=null;
+    if(g.kind==='mv'){if(g.moved<6){INK.strokes=INK.hist.pop();req();txOpen(g.x0,g.y0)}else{inkSave();req()}return}
     const tap=e.type==='pointerup'&&g.moved<6&&Date.now()-g.t0<350&&!INK.white;
     if(tap&&!(g.kind==='er'&&g.did)){if(INK.hist.length)INK.strokes=INK.hist.pop();req();passClick(g.x0,g.y0,e);return}
     if(g.kind==='er'&&!g.did){INK.hist.pop();return}
@@ -580,7 +598,7 @@ function inkLayer(){if(INK.cv)return;
   new MutationObserver(req).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden','open']});
   setInterval(()=>{if(INK.strokes.length)req()},500);
 }
-function inkMode(){const cv=INK.cv;if(!cv)return;const dr=INK.white||(INK.open&&INK.draw);cv.classList.toggle('draw',dr);cv.classList.toggle('white',INK.white);cv.classList.toggle('tx',INK.tool==='tx');if(!dr||INK.tool!=='tx')txEnd();
+function inkMode(){const cv=INK.cv;if(!cv)return;const dr=INK.white||(INK.open&&INK.draw);cv.classList.toggle('draw',dr);cv.classList.toggle('white',INK.white);cv.classList.toggle('tx',INK.tool==='tx');if(INK.tool!=='tx')cv.style.cursor='';if(!dr||INK.tool!=='tx')txEnd();txBar();
   const w=INK.w;if(!w)return;const m=w.querySelector('[data-x="mode"]');m.classList.toggle('int',!dr);m.textContent=dr?'✏️ Đang vẽ':'👆 Bấm bài';m.title=dr?'Bấm để tắt bút, thao tác bài như bình thường (nét vẫn giữ)':'Bấm để vẽ tiếp';
   w.querySelector('[data-x="white"]').textContent=INK.white?'⬜ Bỏ trắng':'⬜ Trắng';const hd=w.querySelector('[data-x="hide"]');hd.textContent=INK.hide?'🙈 Hiện nét':'👁 Ẩn';hd.title=INK.hide?'Hiện lại nét vẽ':'Ẩn tạm nét vẽ';req()}
 function inkClose(){txEnd();INK.open=false;INK.white=false;if(INK.ta){LS.set(NOTE_K,{notes:INK.ta.value});INK.ta.remove();INK.ta=null}if(INK.w){INK.w.parentNode.remove();INK.w=null}inkMode()}
@@ -592,18 +610,20 @@ function board(){closePanel();inkLayer();if(INK.open){inkClose();return}
   <button data-x="mode" class="mode"></button><i></i>
   ${['#e63946','#1f6fd0','#1f9a5a','#111','#ffd23f'].map(c=>`<button class="sw${c===INK.col?' on':''}" data-c="${c}" style="background:${c}" title="Màu"></button>`).join('')}<i></i>
   <button data-t="pen"${B==='pen'?' class="on"':''}>✏️ Bút</button><button data-t="hl"${B==='hl'?' class="on"':''} title="Bút dạ quang tô chữ">🖍️ Tô</button><button data-t="tx"${B==='tx'?' class="on"':''} title="Gõ chữ bằng bàn phím: bấm lên bài chỗ nào, gõ chỗ đó">⌨️ Gõ chữ</button><button data-t="er"${B==='er'?' class="on"':''}>🧽 Tẩy</button><i></i>
-  <button data-s="3"${S===3?' class="on"':''} title="Nét nhỏ">•</button><button data-s="6"${S===6?' class="on"':''} title="Nét vừa">●</button><button data-s="12"${S===12?' class="on"':''} title="Nét to">⬤</button><i></i>
+  <button data-s="3" class="sz${S===3?' on':''}" title="Nét nhỏ">•</button><button data-s="6" class="sz${S===6?' on':''}" title="Nét vừa">●</button><button data-s="12" class="sz${S===12?' on':''}" title="Nét to">⬤</button>
+  <button data-f="-" class="txo" title="Chữ nhỏ lại">A−</button><span class="txo fsv" title="Cỡ chữ">28</span><button data-f="+" class="txo" title="Chữ to lên">A+</button><button data-f="b" class="txo" title="Chữ đậm / chữ thường" style="font-size:18px;font-family:Georgia,serif">B</button><i></i>
   <button data-x="undo" title="Hoàn tác">↶</button><button data-x="clear" title="Xoá hết nét vẽ (Hoàn tác được)">🗑 Xoá hết</button><button data-x="hide"></button><button data-x="white" title="Bảng trắng che bài để giảng riêng"></button><button data-x="notes" title="Khung ghi chú riêng bên phải màn hình">🗒</button>
   <button data-x="flip" title="Chuyển thanh công cụ lên trên / xuống dưới">⇅</button><button data-x="close" class="cl" title="Cất thanh công cụ, nét vẫn giữ trên bài">✕ Cất bút</button></div></div>`).firstElementChild;
   INK.w=w;const saved=LS.get(NOTE_K,{});
   const ta=document.createElement('textarea');ta.className='pu pu-notes';ta.placeholder='Gõ ghi chú giảng bài ở đây…';ta.value=saved.notes||'';ta.style.display=ta.value?'block':'none';w.parentNode.appendChild(ta);INK.ta=ta;ta.oninput=inkSave;
-  w.addEventListener('mousedown',e=>{if(INK.ed&&e.target.closest('[data-c],[data-s]'))e.preventDefault()});
+  w.addEventListener('mousedown',e=>{if(INK.ed&&e.target.closest('[data-c],[data-s],[data-f]'))e.preventDefault()});
   const on=(sel,b)=>w.querySelectorAll(sel).forEach(z=>z.classList.toggle('on',z===b));
   w.querySelector('.pu-bbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.c){INK.col=b.dataset.c;on('[data-c]',b);if(INK.tool==='er'){INK.tool='pen';on('[data-t]',w.querySelector('[data-t="pen"]'))}INK.draw=true;INK.hide=false}
-    else if(b.dataset.t){INK.tool=b.dataset.t;on('[data-t]',b);INK.draw=true;INK.hide=false;if(INK.tool==='tx'&&!LS.get('pu-tx-tip',false)){LS.set('pu-tx-tip',true);toast('Bấm lên bài chỗ muốn ghi rồi gõ · Enter xuống dòng · Esc hoặc bấm ra ngoài là xong · bấm lại chữ cũ để sửa')}}
+    else if(b.dataset.t){INK.tool=b.dataset.t;on('[data-t]',b);INK.draw=true;INK.hide=false;if(INK.tool==='tx'&&!LS.get('pu-tx-tip',false)){LS.set('pu-tx-tip',true);toast('Bấm lên bài chỗ muốn ghi rồi gõ · Enter xuống dòng · Esc hoặc bấm ra ngoài là xong · bấm chữ cũ để sửa · giữ chữ kéo đi (hoặc nút ✥) để di chuyển · A− A+ cỡ chữ · B chữ đậm')}}
     else if(b.dataset.s){INK.size=+b.dataset.s;on('[data-s]',b);INK.draw=true}
-    if((b.dataset.c||b.dataset.s)&&INK.ed){txStyle();setTimeout(()=>INK.ed&&INK.ed.ta.focus(),0)}
+    else if(b.dataset.f){const f=b.dataset.f;if(f==='b')INK.bold=!INK.bold;else{let i=TXZ.findIndex(z=>z>=INK.fs);if(i<0)i=TXZ.length-1;i=Math.max(0,Math.min(TXZ.length-1,i+(f==='+'?1:-1)));INK.fs=TXZ[i]}LS.set('pu-tx-fs',INK.fs);LS.set('pu-tx-b',INK.bold);txBar()}
+    if((b.dataset.c||b.dataset.f)&&INK.ed){txStyle();setTimeout(()=>INK.ed&&INK.ed.ta.focus(),0)}
     else{const k=b.dataset.x;
       if(k==='mode'){if(INK.white)INK.white=false;else INK.draw=!INK.draw}
       else if(k==='undo'){txEnd();if(INK.hist.length){INK.strokes=INK.hist.pop();inkSave()}}
