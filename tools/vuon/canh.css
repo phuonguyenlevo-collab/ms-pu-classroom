@@ -14,7 +14,7 @@ svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .wk{transform:translateX(300px);animation:wk var(--t) var(--d) linear infinite}.wk .lg{animation:lg 1.3s var(--d) ease-in-out infinite}.bb{animation:bb 1.3s ease-in-out infinite}.wh{animation:wh 3s linear infinite}
 .lay{animation:lay 6.5s var(--d) ease-in-out infinite}.cc{animation:cc 6.5s linear infinite}
 .roi{animation:roi var(--t) var(--d) linear infinite}.lat{animation:lat 4.4s var(--d) ease-in-out infinite}
-[data-roi=off] .roi{display:none}[data-roi=few] .roi-g:nth-child(3n+1) .roi,[data-roi=few] .roi-g:nth-child(3n+2) .roi{display:none}
+.ne{transform-box:fill-box;transform-origin:center}[data-roi=off] .roi{display:none}[data-roi=few] .roi-g:nth-child(3n+1) .roi,[data-roi=few] .roi-g:nth-child(3n+2) .roi{display:none}
 .gio{stroke-dasharray:32 103;stroke-dashoffset:0;opacity:0;animation:gio 12s var(--d) ease-in infinite}.gn{animation:gn 1s var(--d) linear infinite}
 .duoi{animation:duoi 3.4s ease-in-out infinite;transform-origin:14px -6px}.nhay{animation:nhay 6s var(--d) infinite}
 /* buổi tối: chỉ còn đèn đường, không có người */

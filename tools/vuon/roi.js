@@ -14,7 +14,7 @@ function KHO(){const L=R(80,170),k=R(-16,16),c=P(['#7a5233','#8a5f3a','#6a452b']
   if(Math.random()<.45)o+=`<g transform="translate(${x2} ${y2}) rotate(${z>0?-40:-140}) scale(.7)"><path d="M0 0C9 3 9 15 1 21C-7 15-8 5 0 0Z" fill="${P(['#b5793a','#c9934c','#9c5f33'])}"/><path d="M0 2L1 17" stroke="#6a452b" opacity=".6"/></g>`});
  return o+`<path d="${up}${dn}Z" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><path d="M${-L*.42} ${pt(.08)[1]-L*.018}L${-L*.12} ${pt(.38)[1]-L*.014}" stroke="${s}" stroke-width="2.200" stroke-linecap="round" opacity=".8"/><ellipse cx="${-L/2}" cy="0" rx="${L*.022}" ry="${L*.052}" fill="#d9b483"/>`}
 let D=[],raf=0,tr=0;
-function them(h,o){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('width',1);e.setAttribute('height',1);e.innerHTML=`<g transform="scale(${o.k})">${h}</g>`;e.style.transform='translate(-300px,-300px)';HO().append(e);D.push({e,t:-o.tre,...o});if(!raf){tr=performance.now();raf=requestAnimationFrame(ve)}}
+function them(h,o){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('width',1);e.setAttribute('height',1);e.innerHTML=`<g class="ne"><g transform="scale(${o.k})">${h}</g></g>`;e.style.transform='translate(-300px,-300px)';HO().append(e);D.push({e,t:-o.tre,...o});if(!raf){tr=performance.now();raf=requestAnimationFrame(ve)}}
 function ve(n){const d=Math.min(.05,(n-tr)/1000);tr=n;const H=innerHeight;D=D.filter(o=>{o.t+=d;if(o.t<0)return 1;let x,y,a,op=1;
  if(o.canh){ // nhánh khô: rơi nhanh dần, chạm đáy nảy nhẹ rồi nằm yên, mờ đi
   if(!o.nam){o.vy+=1500*d;o.y+=o.vy*d;o.a+=o.va*d;o.x+=o.vx*d;if(o.y>H-o.day&&o.vy>0){o.y=H-o.day;o.vy*=-.3;o.va*=-.35;o.vx*=.4;if(++o.nay>2){o.nam=o.t}}}
@@ -29,4 +29,4 @@ function hoaRoi(n){const W=innerWidth;n=Math.min(n,70-D.length);for(let i=0;i<n;
  them(m,{k:R(.95,1.8),tre:R(0,1.1),x:(i+Math.random())/n*W,v:R(210,360),f:R(1.6,3),p:R(0,6.3),w:R(24,60),g:R(-26,26),r:R(-50,50)})}}
 function canhRoi(){D=D.filter(o=>!o.canh||(o.e.remove(),0));const W=innerWidth,n=W<600?5:8;for(let i=0;i<n;i++)them(KHO(),{canh:1,k:W<600?.75:1.1,tre:i*.06+R(0,.12),x:(i+R(.2,.8))/n*W,y:-90,vx:R(-40,40),vy:R(60,220),a:R(-70,70),va:R(-130,130),day:R(14,46),nay:0});
  for(let i=0;i<6;i++)them(LA('#b5793a','#6a452b'),{k:R(.6,1),tre:R(.1,.7),x:R(0,W),v:R(240,340),f:2,p:R(0,6),w:36,g:0,r:40})}
-return{dat(h,v){HO=h;VO=v},hoa:hoaRoi,canh:canhRoi,mot:motHoa}})();
+return{dat(h,v){HO=h;VO=v},hoa:hoaRoi,canh:canhRoi,mot:motHoa,manh:(l,c)=>l===2?LA(P(HOA_MAU[VO()][1]),'#2c4a1c'):l?CANH(c):HOA(c)}})();

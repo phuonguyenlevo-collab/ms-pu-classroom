@@ -38,7 +38,7 @@ window.PU_GETSCORE=()=>{let dung=0,lam=0,tong=0;SECS.forEach(s=>s.items.forEach(
     # index.html: nạp qua pu-kit
     p = os.path.join(d, 'index.html'); s = open(p, encoding='utf-8').read()
     s2 = re.sub(r'<script src="data\.js"></script>\s*<script src="app\.js"></script>',
-                f'<script src="../../pu-kit.js?v=1232" data-id="{lid}" data-load="data.js,app.js" data-tools="board"></script>', s, count=1)
+                f'<script src="../../pu-kit.js?v=1233" data-id="{lid}" data-load="data.js,app.js" data-tools="board"></script>', s, count=1)
     if s2 == s: print('  ! index.html không đổi')
     s2 = s2.replace('title="Đổi lớp: Quỳnh Anh / lớp 9 đông">👥 Lớp 9', 'title="Đổi học sinh / chế độ">👥 Cả lớp')
     open(p, 'w', encoding='utf-8').write(s2)
