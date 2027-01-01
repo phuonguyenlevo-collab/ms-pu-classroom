@@ -109,9 +109,7 @@ textarea{resize:vertical}
 @media(max-width:600px){.th4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* trả từ vựng tại lớp */
 .dw button{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:13px;padding:7px 11px;text-align:left;opacity:.5}.dw button.on{opacity:1;border-color:var(--leaf);background:#f1f8e6}
-#choi{position:fixed;inset:0;z-index:60;overflow:auto}.tbt{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 16px;color:#fff}.tbt b{flex:1;font-size:21px}.tbt .pl,.tbt .seg{color:var(--ink)}@media(max-width:600px){.tbt b{flex:1 0 100%}}
-.tra .scene{height:clamp(150px,24cqi,270px)!important}.tra .ask .en{font-size:40px;font-weight:800;color:var(--c1)}
-.cham{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.cham .dg{background:#1b8f3e;box-shadow:0 6px 0 #0f6328}.cham .sai{background:#d3222e;box-shadow:0 6px 0 #951018}
+#choi{position:fixed;inset:0;z-index:60;overflow:auto}
 /* theme chia theo lứa tuổi */
 .nh{margin-bottom:12px}.nh button{flex:1 1 130px;text-align:center}.th4{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}.th4 b small{display:block;font-weight:500;font-size:14px;color:#6d5a4a}
 @media(max-width:600px){.th4{grid-template-columns:repeat(2,minmax(0,1fr))!important}}

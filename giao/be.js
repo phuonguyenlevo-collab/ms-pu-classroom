@@ -41,9 +41,9 @@ function roi(T,n){const bo=HINH(T);if(RM()||document.hidden)return;if(T.nh==='lo
    Chữ gõ tay mỗi lần chỉ thêm 1 ký tự (vài bàn phím điện thoại gộp 2), nên chữ hiện ra một lượt là dán, gợi ý hoặc đọc bằng giọng. */
 function chan(goc,xg,chat){
  const X=new AbortController(),on=(t,f)=>goc.addEventListener(t,f,{capture:true,signal:X.signal}),D=goc.ownerDocument||goc;let gio=0;
- const la=t=>t&&t.matches&&(chat?t.matches('input[data-c],#wi,.goo'):t.matches('input,textarea,[contenteditable]'));
+ const la=t=>t&&t.matches&&(chat?t.matches('input[data-c],#wi,.goo,#tra:not([data-vi])'):t.matches('input,textarea,[contenteditable]'));
  const nhac=()=>{let n=D.querySelector('.gb-nhac');if(!n){n=D.createElement('div');n.className='gb-nhac';n.setAttribute('role','status');n.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483000;background:#33251d;color:#fff;font:700 18px/1.4 "Be Vietnam Pro",system-ui,sans-serif;padding:11px 22px;border-radius:14px;max-width:92vw;text-align:center;pointer-events:none';D.body.appendChild(n)}n.textContent=`${xg[0].toUpperCase()+xg.slice(1)} tự gõ từng chữ nha, không dán được đâu.`;clearTimeout(gio);gio=setTimeout(()=>n.remove(),2600)};
- const cam=e=>{if(la(e.target)){e.preventDefault();e.stopPropagation();nhac()}};
+ const cam=e=>{if(la(e.target)||e.target.matches&&e.target.matches('#tra')){e.preventDefault();e.stopPropagation();nhac()}};
  on('paste',cam);on('drop',cam);
  on('dragstart',e=>e.preventDefault());
  on('copy',e=>e.preventDefault());on('cut',e=>e.preventDefault());
@@ -171,5 +171,5 @@ function phan(o){
   if(a==='chua')b.closest('.hoi').remove();
   if(a==='chac'){const d=[diem()];clearInterval(t);if(!o.demo)try{localStorage.setItem(K,JSON.stringify({upd:B.upd,xong:1}))}catch(x){}const k=Object.assign({p:100,xong:true,min:min(),sai:{},chep:0},d[0]);cover(1);if(o.bao)o.bao(k);if(o.demo)R.querySelector('#gui').textContent='Khi học sinh làm thật, kết quả tự gửi về cho chị ở đây.';SFX.win()}});
  cover(!o.demo&&xongRoi());return{stop(){clearInterval(t)}}}
-window.GB={run,phan,shuf,pic,same,rain:roi,esc,DD,SFX,GN,GOC,say};
+window.GB={run,phan,shuf,pic,same,rain:roi,esc,DD,SFX,GN,GOC,say,hush,chan};
 }

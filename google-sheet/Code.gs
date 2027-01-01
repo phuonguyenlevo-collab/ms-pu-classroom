@@ -74,7 +74,7 @@ function doGet(e) {
   if (p.action === 'giao') {
     const r = sheet_(SHEET_GIAO, COT_GIAO).getDataRange().getValues().slice(1).find(x => String(x[0]) === String(p.id || '').toUpperCase());
     if (!r) return out_({ giao: null });
-    return out_({ giao: Object.assign(JSON.parse(r[13]), { id: String(r[0]) }) });
+    return out_({ giao: Object.assign(JSON.parse(r[13]), { id: String(r[0]) }, r[4] === 'Đã xong' ? { da: 1 } : {}) });
   }
   if (p.action === 'check') return out_({ ok: p.pin === MAT_KHAU });
   return out_({ ok: true, hello: 'Ms.Uyên (Pu) Classroom' });
@@ -156,6 +156,7 @@ function giao_(d) {
   if (d.action === 'giaoBao') {
     if (at < 1) return { error: 'Không có bài này' };
     const r = V[at], cu = r[4] === 'Đã xong';
+    if (cu && f(r[13]).kind === 'tra') return { ok: true }; // trả từ vựng chỉ tính lần nộp đầu
     if (!r[6]) r[6] = now;
     if (d.xong) { r[4] = 'Đã xong'; r[5] = 100; r[7] = now; }
     else if (!cu) { r[4] = 'Đang làm'; r[5] = Math.min(99, so(d.p)); }
