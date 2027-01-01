@@ -81,9 +81,10 @@ function chao(g){thoiChao&&thoiChao();const w=g.dataset.ng,di=g.closest('.wk')||
 /* ---------- đúng: cánh hoa và lá rơi (roi.js) · sai: nhánh cây khô rơi, hai bạn nhỏ hiện ra trêu (nhoc.js) ---------- */
 const it=matchMedia('(prefers-reduced-motion: reduce)');let FX=null;
 const fx=()=>{if(FX&&FX.isConnected)return FX.shadowRoot;FX=document.createElement('div');FX.className='pu vn-fx';FX.style.cssText='position:fixed;inset:0;z-index:2147483200;pointer-events:none;overflow:hidden';FX.setAttribute('aria-hidden','true');FX.attachShadow({mode:'open'});document.body.append(FX);return FX.shadowRoot};
-const FXC='<style>#r svg{position:absolute;overflow:visible;left:0;top:0;will-change:transform}</style><div id="r"></div><div id="n"></div>';
+const FXC='<style>#r .ne{transform-box:fill-box;transform-origin:center}#r svg{position:absolute;overflow:visible;left:0;top:0;will-change:transform}</style><div id="r"></div><div id="n"></div>';
 const lop=k=>{const r=fx();if(!r.firstChild)r.innerHTML=FXC;return r.getElementById(k)};
 const RO=window.VUON_ROI,NH=window.VUON_NHOC;RO.dat(()=>lop('r'),()=>st.v);
+VUON_CHAM.goc(()=>FX&&FX.isConnected?FX.shadowRoot:null);VUON_CHAM.goc(()=>({querySelectorAll:q=>HOST.flatMap(h=>{const r=h.el.shadowRoot.querySelector('.vr');return r&&!r.classList.contains('nghi')?[...r.querySelectorAll(q)]:[]})}));V.keuBung=()=>keu('tap');
 let dungLuc=0;
 V.dung=(x,y,n=16)=>{cui();const t=Date.now();if(t-dungLuc<600||it.matches||document.hidden)return;dungLuc=t;RO.hoa(n>30?60:36)};
 /* câu trêu: [b = cậu nhóc, g = cô nhóc, lời, trò riêng nếu có], tiếng vuon/v/tr-<vi|en>-<số>.mp3 */

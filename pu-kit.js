@@ -218,7 +218,7 @@ const CSS=`
 .pu-lights{position:fixed;top:0;left:0;right:0;height:15px;z-index:2147481000;pointer-events:none;display:flex;justify-content:space-between;padding:0 6px;border-top:2px solid #ffc21a;overflow:hidden}
 .pu-lights svg{width:12px;height:15px;flex:none;transform-origin:50% 0;animation:pu-du 4s ease-in-out infinite alternate}.pu-lights svg:nth-child(2n){animation-delay:-2s}
 @keyframes pu-du{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-.pu-la{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:900}.pu-la i{position:absolute;top:0;animation:puLa var(--t) var(--d) linear infinite}.pu-la svg{display:block;overflow:visible;margin-left:-14px;animation:puLac var(--s) ease-in-out infinite alternate}
+.pu-la{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:900}.pu-la i{position:absolute;top:0;animation:puLa var(--t) var(--d) linear infinite}.pu-la .ne{display:block}.pu-la svg{display:block;overflow:visible;margin-left:-14px;animation:puLac var(--s) ease-in-out infinite alternate}
 @keyframes puLa{from{transform:translate(0,-50px)}to{transform:translate(var(--x),calc(100vh + 50px))}}@keyframes puLac{from{transform:translateX(calc(0px - var(--l))) rotate(-50deg)}to{transform:translateX(var(--l)) rotate(65deg)}}
 .pu-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147480500}
 @media (prefers-reduced-motion:reduce){.pu-lights svg{animation:none}}
@@ -260,7 +260,7 @@ function laRoi(){const D=document.documentElement,v=VN(),cu=document.querySelect
   const hep=innerWidth<700,n=!on||muc==='off'?0:Math.round((hep?12:24)*(muc==='few'?.45:1)),dau=[v.st.v,n,hep].join();if(cu&&laDau===dau)return;laDau=dau;cu&&cu.remove();if(!n)return;
   const R=(a,b)=>a+Math.random()*(b-a),d=document.createElement('div');d.className='pu pu-la';d.setAttribute('aria-hidden','true');
   d.innerHTML=Array.from({length:n},(_,i)=>{const giua=i%3===2,x=giua?R(14,86):i%3?R(hep?93:94,99):R(1,6),t=R(13,22);
-    return `<i style="left:${x.toFixed(1)}%;--t:${t.toFixed(1)}s;--d:-${R(0,t).toFixed(1)}s;--x:${R(-26,26).toFixed(0)}px;opacity:${giua?.5:.95}"><svg viewBox="-20 -20 40 40" style="width:${(hep?R(22,30):giua?R(24,32):R(36,54)).toFixed(0)}px;--s:${R(3.4,5.6).toFixed(1)}s;--l:${R(14,30).toFixed(0)}px">${VUON_ROI.mot()}</svg></i>`}).join('');
+    return `<i style="left:${x.toFixed(1)}%;--t:${t.toFixed(1)}s;--d:-${R(0,t).toFixed(1)}s;--x:${R(-26,26).toFixed(0)}px;opacity:${giua?.5:.95}"><b class="ne"><svg viewBox="-20 -20 40 40" style="width:${(hep?R(22,30):giua?R(24,32):R(36,54)).toFixed(0)}px;--s:${R(3.4,5.6).toFixed(1)}s;--l:${R(14,30).toFixed(0)}px">${VUON_ROI.mot()}</svg></b></i>`}).join('');
   document.body.appendChild(d)}
 addEventListener('resize',()=>{clearTimeout(laRoi.h);laRoi.h=setTimeout(()=>{if(document.querySelector('.pu-la'))laRoi()},400)});
 /* ---------- trang trí Tết chung: dây hoa mai treo + hoa mai rơi ---------- */
