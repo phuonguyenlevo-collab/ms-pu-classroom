@@ -169,7 +169,7 @@ const CSS=`
 .pu-dai{position:relative;display:block;height:clamp(160px,28vh,250px);overflow:hidden;background:#cfe6d6}.pu-dai .pu-canh{--cao:clamp(160px,28vh,250px)}.pu-dai .pu-btn{position:absolute;right:16px;top:14px;z-index:2}.pu-dai::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--pv-nen);clip-path:ellipse(62% 100% at 50% 100%);pointer-events:none}
 .pu-nen{position:fixed;inset:0;z-index:-1;pointer-events:none;background:center/cover no-repeat}.pu-nen::after{content:"";position:absolute;inset:0;background:var(--pv-nen);opacity:.76}
 .pu-dat{position:relative;line-height:0;pointer-events:none;overflow:hidden}html[data-dem="1"] .pu-dat svg{filter:brightness(.5) saturate(.85)}.pu-dat svg{width:100%;height:clamp(70px,9vw,120px);display:block}
-@media print{.pu-nen,.pu-dat,.pu-dai,.pu-dock,.pu-lights,.pu-snow{display:none!important}}
+@media print{.pu-nen,.pu-dat,.pu-dai,.pu-dock,.pu-lights,.pu-snow,.pu-la{display:none!important}}
 .pu-card p{margin:8px 0;color:#4d5a4f;font-size:15px}
 .pu-in{width:100%;min-height:54px;border:3px solid #4a1407;border-radius:14px;padding:8px 16px;font-size:20px;font-weight:800;margin:12px 0}
 .pu-ta{width:100%;min-height:180px;border:3px solid #4a1407;border-radius:14px;padding:10px 14px;font-size:16px;font-weight:600;line-height:1.5}
@@ -218,6 +218,8 @@ const CSS=`
 .pu-lights{position:fixed;top:0;left:0;right:0;height:15px;z-index:2147481000;pointer-events:none;display:flex;justify-content:space-between;padding:0 6px;border-top:2px solid #ffc21a;overflow:hidden}
 .pu-lights svg{width:12px;height:15px;flex:none;transform-origin:50% 0;animation:pu-du 4s ease-in-out infinite alternate}.pu-lights svg:nth-child(2n){animation-delay:-2s}
 @keyframes pu-du{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.pu-la{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:900}.pu-la i{position:absolute;top:0;animation:puLa var(--t) var(--d) linear infinite}.pu-la svg{display:block;overflow:visible;margin-left:-14px;animation:puLac var(--s) ease-in-out infinite alternate}
+@keyframes puLa{from{transform:translate(0,-50px)}to{transform:translate(var(--x),calc(100vh + 50px))}}@keyframes puLac{from{transform:translateX(calc(0px - var(--l))) rotate(-50deg)}to{transform:translateX(var(--l)) rotate(65deg)}}
 .pu-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147480500}
 @media (prefers-reduced-motion:reduce){.pu-lights svg{animation:none}}
 .pu-ink{position:fixed;left:0;top:0;width:100%;height:100%;z-index:2147481800;pointer-events:none;touch-action:none}
@@ -248,9 +250,22 @@ let toastT;function toast(t){let d=document.querySelector('.pu-toast');if(!d){d=
 P.toast=toast;
 
 
+/* ---------- hoa lá rơi nhẹ suốt lúc làm bài (chị dặn 1/1/2027: trong bài cũng phải rơi như trang chủ) ----------
+   Phần lớn rơi ở hai mép màn hình; chiếc nào đi ngang giữa bài thì nhỏ và mờ để không che chữ. Nhiều / ít / tắt theo lựa chọn ở Giáo viên → Khu vườn & nhạc;
+   từng máy tắt được ở nút tên góc dưới trái (pu-la-roi). Bài có cảnh riêng (data-novuon), game và bài giao riêng thì không có. */
+let laDau='';
+function laRoi(){const D=document.documentElement,v=VN(),cu=document.querySelector('.pu-la');
+  if(GIAO||!v||!window.VUON_ROI||!toneOn()||window.PU_GAMEMUSIC||D.hasAttribute('data-novuon')||matchMedia('(prefers-reduced-motion: reduce)').matches){cu&&cu.remove();return}
+  const on=LS.get('pu-la-roi',true),muc=v.st.roi;if(muc!=='off'){P.snow=x=>{LS.set('pu-la-roi',x==null?!LS.get('pu-la-roi',true):x);laRoi()};P.snowOn=()=>LS.get('pu-la-roi',true)}
+  const hep=innerWidth<700,n=!on||muc==='off'?0:Math.round((hep?12:24)*(muc==='few'?.45:1)),dau=[v.st.v,n,hep].join();if(cu&&laDau===dau)return;laDau=dau;cu&&cu.remove();if(!n)return;
+  const R=(a,b)=>a+Math.random()*(b-a),d=document.createElement('div');d.className='pu pu-la';d.setAttribute('aria-hidden','true');
+  d.innerHTML=Array.from({length:n},(_,i)=>{const giua=i%3===2,x=giua?R(14,86):i%3?R(hep?93:94,99):R(1,6),t=R(13,22);
+    return `<i style="left:${x.toFixed(1)}%;--t:${t.toFixed(1)}s;--d:-${R(0,t).toFixed(1)}s;--x:${R(-26,26).toFixed(0)}px;opacity:${giua?.5:.95}"><svg viewBox="-20 -20 40 40" style="width:${(hep?R(22,30):giua?R(24,32):R(36,54)).toFixed(0)}px;--s:${R(3.4,5.6).toFixed(1)}s;--l:${R(14,30).toFixed(0)}px">${VUON_ROI.mot()}</svg></i>`}).join('');
+  document.body.appendChild(d)}
+addEventListener('resize',()=>{clearTimeout(laRoi.h);laRoi.h=setTimeout(()=>{if(document.querySelector('.pu-la'))laRoi()},400)});
 /* ---------- trang trí Tết chung: dây hoa mai treo + hoa mai rơi ---------- */
 function tetDeco(){const t=T();if(!t)return;
-  if(!coTet()){document.querySelectorAll('.pu-lights,.pu-snow').forEach(e=>e.remove());P.snow=null;return}if(document.querySelector('.pu-snow'))return;
+  if(!coTet()){document.querySelectorAll('.pu-lights,.pu-snow').forEach(e=>e.remove());P.snow=null;laRoi();return}document.querySelectorAll('.pu-la').forEach(e=>e.remove());if(document.querySelector('.pu-snow'))return;
   if(!document.querySelector('.pu-lights')){const l=document.createElement('div');l.className='pu pu-lights';l.setAttribute('aria-hidden','true');const n=Math.max(8,Math.round(innerWidth/44));
     l.innerHTML=Array.from({length:n},(_,i)=>`<svg viewBox="0 0 40 50"><path d="M20 0V12" stroke="#e39a00" stroke-width="3"/>${i%4===3?t.U('den',7,0,26,48):t.U('mai',2,10,36,36)}</svg>`).join('');document.body.appendChild(l)}
   let on=LS.get('pu-snow-lesson',!document.querySelector('[class*="snow"],[id*="snow"]'));
@@ -359,7 +374,7 @@ function filesP(){const fs=lessonFiles();const p=openPanel(`<h3>📥 Tài liệu
 async function freshFiles(){if(!LID||!window.CHUNG)return;try{const j=await CHUNG.tai();if(!j)return;const m=(j.lessons||[]).find(x=>x.id===LID);if(!m)return;FRESH=m;
   const d=document.querySelector('.pu-dock');if(!d)return;let b=d.querySelector('.pu-fl');const n=lessonFiles().length;
   if(!n){if(b)b.remove();return}if(!b){b=document.createElement('button');b.dataset.a='files';b.className='pu-fl';const sub=d.querySelector('[data-a="submit"]');d.insertBefore(b,sub)}b.textContent='📥 Tài liệu ('+n+')'}catch(e){}}
-function meP(){const p=openPanel(`<h3>${P.mode==='group'?'Cả lớp đang làm':'Xin chào '+esc(P.name)+'!'}</h3><p>Bài: ${esc(lessonMeta().ten||'')}</p><div class="pu-row"><button class="pu-btn" data-x="change">Đổi tên / chế độ</button>${P.snow?`<button class="pu-btn" data-x="snow">${P.snowOn()?'Tắt hoa rơi':'Bật hoa rơi'}</button>`:''}<button class="pu-btn" data-x="santa">${coTet()?(goatOn()?'🐐 Tắt chú dê khi sai':'🐐 Bật chú dê khi sai'):(goatOn()?'😜 Tắt trò trêu khi sai':'😜 Bật trò trêu khi sai')}</button><button class="pu-btn" data-x="lixi">${coTet()?(lixiOn()?'🧧 Tắt tiền rơi khi đúng':'🧧 Bật tiền rơi khi đúng'):(lixiOn()?'🌸 Tắt cánh hoa khi đúng':'🌸 Bật cánh hoa khi đúng')}</button><button class="pu-btn" data-x="close">Đóng</button></div>`);
+function meP(){const p=openPanel(`<h3>${P.mode==='group'?'Cả lớp đang làm':'Xin chào '+esc(P.name)+'!'}</h3><p>Bài: ${esc(lessonMeta().ten||'')}</p><div class="pu-row"><button class="pu-btn" data-x="change">Đổi tên / chế độ</button>${P.snow?`<button class="pu-btn" data-x="snow">${P.snowOn()?'🍃 Tắt hoa lá rơi':'🍃 Bật hoa lá rơi'}</button>`:''}<button class="pu-btn" data-x="santa">${coTet()?(goatOn()?'🐐 Tắt chú dê khi sai':'🐐 Bật chú dê khi sai'):(goatOn()?'😜 Tắt trò trêu khi sai':'😜 Bật trò trêu khi sai')}</button><button class="pu-btn" data-x="lixi">${coTet()?(lixiOn()?'🧧 Tắt tiền rơi khi đúng':'🧧 Bật tiền rơi khi đúng'):(lixiOn()?'🌸 Tắt cánh hoa khi đúng':'🌸 Bật cánh hoa khi đúng')}</button><button class="pu-btn" data-x="close">Đóng</button></div>`);
   p.onclick=e=>{const x=e.target.closest('[data-x]');if(!x)return;if(x.dataset.x==='change'){try{sessionStorage.removeItem('pu-session')}catch(e){}location.reload()}else if(x.dataset.x==='snow'){P.snow();meP()}else if(x.dataset.x==='santa'){LS.set('pu-santa',!goatOn());if(goatOn())goat();meP()}else if(x.dataset.x==='lixi'){LS.set('pu-lixi',!lixiOn());if(lixiOn())lixi(24);meP()}else closePanel()}}
 
 /* đồng hồ */

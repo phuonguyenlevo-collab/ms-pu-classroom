@@ -224,11 +224,13 @@ function ve(n){const d=Math.min(.05,(n-tr)/1000);tr=n;const H=innerHeight;D=D.fi
  if(op<=0||y>H+60){o.e.remove();return 0}
  o.e.style.opacity=op;o.e.style.transform=`translate(${x}px,${y}px) rotate(${a}deg)`+(o.canh?'':` scaleX(${(.55+.45*Math.cos(o.t*o.f*.9+o.p)).toFixed(3)})`);return 1});
  raf=D.length?requestAnimationFrame(ve):0}
-function hoaRoi(n){const[,l,h]=HOA_MAU[VO()],W=innerWidth;n=Math.min(n,70-D.length);for(let i=0;i<n;i++){const z=Math.random(),c=P(h),m=z<.38?(VO()==='thu'&&Math.random()<.5?PHONG(P(l)):LA(P(l),'#2c4a1c')):z<.88?CANH(c):HOA(c);
+/* một chiếc lá, cánh hoa hoặc bông hoa bất kỳ theo màu vườn đang chọn */
+function motHoa(){const[,l,h]=HOA_MAU[VO()],z=Math.random(),c=P(h);return z<.38?(VO()==='thu'&&Math.random()<.5?PHONG(P(l)):LA(P(l),'#2c4a1c')):z<.88?CANH(c):HOA(c)}
+function hoaRoi(n){const W=innerWidth;n=Math.min(n,70-D.length);for(let i=0;i<n;i++){const m=motHoa();
  them(m,{k:R(.95,1.8),tre:R(0,1.1),x:(i+Math.random())/n*W,v:R(210,360),f:R(1.6,3),p:R(0,6.3),w:R(24,60),g:R(-26,26),r:R(-50,50)})}}
 function canhRoi(){D=D.filter(o=>!o.canh||(o.e.remove(),0));const W=innerWidth,n=W<600?5:8;for(let i=0;i<n;i++)them(KHO(),{canh:1,k:W<600?.75:1.1,tre:i*.06+R(0,.12),x:(i+R(.2,.8))/n*W,y:-90,vx:R(-40,40),vy:R(60,220),a:R(-70,70),va:R(-130,130),day:R(14,46),nay:0});
  for(let i=0;i<6;i++)them(LA('#b5793a','#6a452b'),{k:R(.6,1),tre:R(.1,.7),x:R(0,W),v:R(240,340),f:2,p:R(0,6),w:36,g:0,r:40})}
-return{dat(h,v){HO=h;VO=v},hoa:hoaRoi,canh:canhRoi}})();
+return{dat(h,v){HO=h;VO=v},hoa:hoaRoi,canh:canhRoi,mot:motHoa}})();
 
 /* Hai bạn nhỏ trêu khi sai: 10 trò. VUON_NHOC.dien(host, trò, 'b'|'g', lời, tiếng, giây) → trả hàm cất */
 window.VUON_NHOC=(()=>{
